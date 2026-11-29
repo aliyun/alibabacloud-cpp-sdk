@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const GetLatestThirdAppAccessTokenShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AuthorizerId, authorizerId_);
       DARABONBA_PTR_TO_JSON(BusinessChannel, businessChannel_);
+      DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_TO_JSON(Resource, resourceShrink_);
     };
     friend void from_json(const Darabonba::Json& j, GetLatestThirdAppAccessTokenShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AuthorizerId, authorizerId_);
       DARABONBA_PTR_FROM_JSON(BusinessChannel, businessChannel_);
+      DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_FROM_JSON(Resource, resourceShrink_);
     };
     GetLatestThirdAppAccessTokenShrinkRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authorizerId_ == nullptr
-        && this->businessChannel_ == nullptr && this->resourceShrink_ == nullptr; };
+        && this->businessChannel_ == nullptr && this->endUserId_ == nullptr && this->resourceShrink_ == nullptr; };
     // authorizerId Field Functions 
     bool hasAuthorizerId() const { return this->authorizerId_ != nullptr;};
     void deleteAuthorizerId() { this->authorizerId_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline GetLatestThirdAppAccessTokenShrinkRequest& setBusinessChannel(string businessChannel) { DARABONBA_PTR_SET_VALUE(businessChannel_, businessChannel) };
 
 
+    // endUserId Field Functions 
+    bool hasEndUserId() const { return this->endUserId_ != nullptr;};
+    void deleteEndUserId() { this->endUserId_ = nullptr;};
+    inline string getEndUserId() const { DARABONBA_PTR_GET_DEFAULT(endUserId_, "") };
+    inline GetLatestThirdAppAccessTokenShrinkRequest& setEndUserId(string endUserId) { DARABONBA_PTR_SET_VALUE(endUserId_, endUserId) };
+
+
     // resourceShrink Field Functions 
     bool hasResourceShrink() const { return this->resourceShrink_ != nullptr;};
     void deleteResourceShrink() { this->resourceShrink_ = nullptr;};
@@ -58,11 +67,11 @@ namespace Models
 
   protected:
     // The WyId of the user used when the token was created. It must correspond to the current account and the target cloud desktop, and cannot be replaced by a username.
-    // 
-    // This parameter is required.
     shared_ptr<string> authorizerId_ {};
-    // The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.
+    // The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or any other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.
     shared_ptr<string> businessChannel_ {};
+    // The convenience username under the current tenant. Used when AuthorizerId is not provided or is empty.
+    shared_ptr<string> endUserId_ {};
     // The target single cloud desktop resource. You must provide this object along with ResourceType and ResourceId when calling this operation. Pass it as a JSON object to specify only one cloud desktop. Wildcards or authorization for all cloud desktops are not supported.
     shared_ptr<string> resourceShrink_ {};
   };
