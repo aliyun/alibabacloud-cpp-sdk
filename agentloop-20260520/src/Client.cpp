@@ -42,6 +42,63 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Adds an audit transformation object to the list.
+ *
+ * @description ## Request description
+ * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+ * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+ * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+ * - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+ * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+ * - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+ * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+ *
+ * @param request AddAuditConversionSourceRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddAuditConversionSourceResponse
+ */
+AddAuditConversionSourceResponse Client::addAuditConversionSourceWithOptions(const string &agentSpace, const string &type, const string &instanceID, const AddAuditConversionSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddAuditConversionSource"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/audit/sources/" , Darabonba::Encode::Encoder::percentEncode(type) , "/" , Darabonba::Encode::Encoder::percentEncode(instanceID))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddAuditConversionSourceResponse>();
+}
+
+/**
+ * @summary Adds an audit transformation object to the list.
+ *
+ * @description ## Request description
+ * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+ * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+ * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+ * - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+ * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+ * - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+ * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+ *
+ * @param request AddAuditConversionSourceRequest
+ * @return AddAuditConversionSourceResponse
+ */
+AddAuditConversionSourceResponse Client::addAuditConversionSource(const string &agentSpace, const string &type, const string &instanceID, const AddAuditConversionSourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return addAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+}
+
+/**
  * @summary Appends structured data rows to a specified dataset without requiring the client to construct SQL statements.
  *
  * @param request AddDatasetDataRequest
@@ -567,6 +624,14 @@ CreateEvaluatorResponse Client::createEvaluatorWithOptions(const string &agentSp
     body["properties"] = request.getProperties();
   }
 
+  if (!!request.hasSkills()) {
+    body["skills"] = request.getSkills();
+  }
+
+  if (!!request.hasStatus()) {
+    body["status"] = request.getStatus();
+  }
+
   if (!!request.hasType()) {
     body["type"] = request.getType();
   }
@@ -640,6 +705,10 @@ CreateEvaluatorSkillResponse Client::createEvaluatorSkillWithOptions(const strin
 
   if (!!request.hasEnable()) {
     body["enable"] = request.getEnable();
+  }
+
+  if (!!request.hasEvaluatorVersion()) {
+    body["evaluatorVersion"] = request.getEvaluatorVersion();
   }
 
   if (!!request.hasFiles()) {
@@ -854,6 +923,75 @@ CreateExperimentRunResponse Client::createExperimentRun(const string &agentSpace
 }
 
 /**
+ * @summary Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
+ *
+ * @param request CreateMultiModalTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateMultiModalTaskResponse
+ */
+CreateMultiModalTaskResponse Client::createMultiModalTaskWithOptions(const CreateMultiModalTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentSpace()) {
+    body["agentSpace"] = request.getAgentSpace();
+  }
+
+  if (!!request.hasArgs()) {
+    body["args"] = request.getArgs();
+  }
+
+  if (!!request.hasArn()) {
+    body["arn"] = request.getArn();
+  }
+
+  if (!!request.hasEvaluatorRef()) {
+    body["evaluatorRef"] = request.getEvaluatorRef();
+  }
+
+  if (!!request.hasOssRegion()) {
+    body["ossRegion"] = request.getOssRegion();
+  }
+
+  if (!!request.hasPrompt()) {
+    body["prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasTaskName()) {
+    body["taskName"] = request.getTaskName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateMultiModalTask"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/media-processings")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateMultiModalTaskResponse>();
+}
+
+/**
+ * @summary Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
+ *
+ * @param request CreateMultiModalTaskRequest
+ * @return CreateMultiModalTaskResponse
+ */
+CreateMultiModalTaskResponse Client::createMultiModalTask(const CreateMultiModalTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createMultiModalTaskWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.
  *
  * @param request CreateOptimizeRunRequest
@@ -974,6 +1112,22 @@ CreateOptimizeTaskResponse Client::createOptimizeTask(const string &agentSpace, 
 /**
  * @summary Creates a pipeline.
  *
+ * @description ## OSS import
+ * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+ * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+ * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+ * - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+ * ### Sample OSS creation request
+ * ```json
+ * {
+ *   "pipelineName": "robot_import_example",
+ *   "pipeline": {"nodes": []},
+ *   "source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+ *   "sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+ *   "executePolicy": {"mode": "RunOnce"}
+ * }
+ * ```
+ *
  * @param request CreatePipelineRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -997,6 +1151,10 @@ CreatePipelineResponse Client::createPipelineWithOptions(const string &agentSpac
 
   if (!!request.hasPipeline()) {
     body["pipeline"] = request.getPipeline();
+  }
+
+  if (!!request.hasPipelineKind()) {
+    body["pipelineKind"] = request.getPipelineKind();
   }
 
   if (!!request.hasPipelineName()) {
@@ -1032,6 +1190,22 @@ CreatePipelineResponse Client::createPipelineWithOptions(const string &agentSpac
 
 /**
  * @summary Creates a pipeline.
+ *
+ * @description ## OSS import
+ * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+ * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+ * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+ * - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+ * ### Sample OSS creation request
+ * ```json
+ * {
+ *   "pipelineName": "robot_import_example",
+ *   "pipeline": {"nodes": []},
+ *   "source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+ *   "sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+ *   "executePolicy": {"mode": "RunOnce"}
+ * }
+ * ```
  *
  * @param request CreatePipelineRequest
  * @return CreatePipelineResponse
@@ -1393,6 +1567,10 @@ DeleteEvaluatorSkillResponse Client::deleteEvaluatorSkillWithOptions(const strin
   json query = {};
   if (!!request.hasAgentSpace()) {
     query["agentSpace"] = request.getAgentSpace();
+  }
+
+  if (!!request.hasEvaluatorVersion()) {
+    query["evaluatorVersion"] = request.getEvaluatorVersion();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1771,6 +1949,59 @@ GetAgentSpaceResponse Client::getAgentSpace(const string &agentSpace, const GetA
 }
 
 /**
+ * @summary Queries whether an audit transformation object is selected.
+ *
+ * @description ## Request description
+ * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+ * - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+ * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+ * - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+ * - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+ *
+ * @param request GetAuditConversionSourceRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAuditConversionSourceResponse
+ */
+GetAuditConversionSourceResponse Client::getAuditConversionSourceWithOptions(const string &agentSpace, const string &type, const string &instanceID, const GetAuditConversionSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAuditConversionSource"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/audit/sources/" , Darabonba::Encode::Encoder::percentEncode(type) , "/" , Darabonba::Encode::Encoder::percentEncode(instanceID))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAuditConversionSourceResponse>();
+}
+
+/**
+ * @summary Queries whether an audit transformation object is selected.
+ *
+ * @description ## Request description
+ * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+ * - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+ * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+ * - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+ * - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+ *
+ * @param request GetAuditConversionSourceRequest
+ * @return GetAuditConversionSourceResponse
+ */
+GetAuditConversionSourceResponse Client::getAuditConversionSource(const string &agentSpace, const string &type, const string &instanceID, const GetAuditConversionSourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+}
+
+/**
  * @summary Queries the context store.
  *
  * @param request GetContextStoreRequest
@@ -2031,6 +2262,10 @@ GetEvaluatorSkillResponse Client::getEvaluatorSkillWithOptions(const string &nam
     query["agentSpace"] = request.getAgentSpace();
   }
 
+  if (!!request.hasEvaluatorVersion()) {
+    query["evaluatorVersion"] = request.getEvaluatorVersion();
+  }
+
   if (!!request.hasVersion()) {
     query["version"] = request.getVersion();
   }
@@ -2269,9 +2504,11 @@ GetPipelineResponse Client::getPipeline(const string &agentSpace, const string &
 }
 
 /**
- * @summary Queries the details of a single run, including the data window, execute status, retry information, run statistics, and fault message.
+ * @summary Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
  *
- * @description Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and fault message.
+ * @description Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+ * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+ * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
  *
  * @param request GetPipelineRunRequest
  * @param headers map
@@ -2298,9 +2535,11 @@ GetPipelineRunResponse Client::getPipelineRunWithOptions(const string &agentSpac
 }
 
 /**
- * @summary Queries the details of a single run, including the data window, execute status, retry information, run statistics, and fault message.
+ * @summary Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
  *
- * @description Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and fault message.
+ * @description Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+ * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+ * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
  *
  * @param request GetPipelineRunRequest
  * @return GetPipelineRunResponse
@@ -2485,7 +2724,7 @@ ListContextStoreAPIKeysResponse Client::listContextStoreAPIKeys(const string &ag
 }
 
 /**
- * @summary Queries the list of context stores.
+ * @summary Queries a list of context stores.
  *
  * @param request ListContextStoresRequest
  * @param headers map
@@ -2534,7 +2773,7 @@ ListContextStoresResponse Client::listContextStoresWithOptions(const string &age
 }
 
 /**
- * @summary Queries the list of context stores.
+ * @summary Queries a list of context stores.
  *
  * @param request ListContextStoresRequest
  * @return ListContextStoresResponse
@@ -2788,7 +3027,7 @@ ListEvaluationTasksResponse Client::listEvaluationTasks(const ListEvaluationTask
 }
 
 /**
- * @summary Queries the list of skills for an evaluator.
+ * @summary Queries the list of evaluator skills.
  *
  * @param request ListEvaluatorSkillsRequest
  * @param headers map
@@ -2800,6 +3039,10 @@ ListEvaluatorSkillsResponse Client::listEvaluatorSkillsWithOptions(const string 
   json query = {};
   if (!!request.hasAgentSpace()) {
     query["agentSpace"] = request.getAgentSpace();
+  }
+
+  if (!!request.hasEvaluatorVersion()) {
+    query["evaluatorVersion"] = request.getEvaluatorVersion();
   }
 
   if (!!request.hasMaxResults()) {
@@ -2829,7 +3072,7 @@ ListEvaluatorSkillsResponse Client::listEvaluatorSkillsWithOptions(const string 
 }
 
 /**
- * @summary Queries the list of skills for an evaluator.
+ * @summary Queries the list of evaluator skills.
  *
  * @param request ListEvaluatorSkillsRequest
  * @return ListEvaluatorSkillsResponse
@@ -3170,9 +3413,9 @@ ListOptimizeTasksResponse Client::listOptimizeTasks(const string &agentSpace, co
 }
 
 /**
- * @summary Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+ * @summary Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
  *
- * @description Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
+ * @description Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
  *
  * @param request ListPipelineRunsRequest
  * @param headers map
@@ -3225,9 +3468,9 @@ ListPipelineRunsResponse Client::listPipelineRunsWithOptions(const string &agent
 }
 
 /**
- * @summary Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+ * @summary Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
  *
- * @description Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
+ * @description Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
  *
  * @param request ListPipelineRunsRequest
  * @return ListPipelineRunsResponse
@@ -3239,7 +3482,9 @@ ListPipelineRunsResponse Client::listPipelineRuns(const string &agentSpace, cons
 }
 
 /**
- * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and cursor-based pagination.
+ * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+ *
+ * @description Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
  *
  * @param request ListPipelinesRequest
  * @param headers map
@@ -3255,6 +3500,10 @@ ListPipelinesResponse Client::listPipelinesWithOptions(const string &agentSpace,
 
   if (!!request.hasNextToken()) {
     query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPipelineKind()) {
+    query["pipelineKind"] = request.getPipelineKind();
   }
 
   if (!!request.hasPipelineName()) {
@@ -3292,7 +3541,9 @@ ListPipelinesResponse Client::listPipelinesWithOptions(const string &agentSpace,
 }
 
 /**
- * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and cursor-based pagination.
+ * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+ *
+ * @description Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
  *
  * @param request ListPipelinesRequest
  * @return ListPipelinesResponse
@@ -3419,11 +3670,11 @@ PausePipelineResponse Client::pausePipeline(const string &agentSpace, const stri
  * @summary Previews a pipeline. Runs a trial query based on the specified data source, node orchestration, and time range without creating pipeline resources, and returns a small amount of sample data to authenticate parameter settings and preview processing results.
  *
  * @description ## Request description
- * - **agentSpace** must be an existing AgentSpace instance under the current account.
- * - **source.type** currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
- * - **pipeline.nodes** must contain at least one `Source` node and cannot be empty.
- * - **fromTime** and **toTime** are UNIX timestamps in seconds. **fromTime** must be earlier than **toTime**.
- * - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+ * - agentSpace must be an AgentSpace created under the current account.
+ * - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+ * - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
+ * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
+ * - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
  *
  * @param request PreviewPipelineRequest
  * @param headers map
@@ -3471,11 +3722,11 @@ PreviewPipelineResponse Client::previewPipelineWithOptions(const string &agentSp
  * @summary Previews a pipeline. Runs a trial query based on the specified data source, node orchestration, and time range without creating pipeline resources, and returns a small amount of sample data to authenticate parameter settings and preview processing results.
  *
  * @description ## Request description
- * - **agentSpace** must be an existing AgentSpace instance under the current account.
- * - **source.type** currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
- * - **pipeline.nodes** must contain at least one `Source` node and cannot be empty.
- * - **fromTime** and **toTime** are UNIX timestamps in seconds. **fromTime** must be earlier than **toTime**.
- * - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+ * - agentSpace must be an AgentSpace created under the current account.
+ * - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+ * - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
+ * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
+ * - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
  *
  * @param request PreviewPipelineRequest
  * @return PreviewPipelineResponse
@@ -3484,6 +3735,61 @@ PreviewPipelineResponse Client::previewPipeline(const string &agentSpace, const 
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return previewPipelineWithOptions(agentSpace, request, headers, runtime);
+}
+
+/**
+ * @summary Removes an audit transformation object from the list.
+ *
+ * @description ## Request description
+ * - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+ * - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+ * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+ * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+ * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+ * - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+ *
+ * @param request RemoveAuditConversionSourceRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveAuditConversionSourceResponse
+ */
+RemoveAuditConversionSourceResponse Client::removeAuditConversionSourceWithOptions(const string &agentSpace, const string &type, const string &instanceID, const RemoveAuditConversionSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveAuditConversionSource"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/audit/sources/" , Darabonba::Encode::Encoder::percentEncode(type) , "/" , Darabonba::Encode::Encoder::percentEncode(instanceID))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveAuditConversionSourceResponse>();
+}
+
+/**
+ * @summary Removes an audit transformation object from the list.
+ *
+ * @description ## Request description
+ * - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+ * - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+ * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+ * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+ * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+ * - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+ *
+ * @param request RemoveAuditConversionSourceRequest
+ * @return RemoveAuditConversionSourceResponse
+ */
+RemoveAuditConversionSourceResponse Client::removeAuditConversionSource(const string &agentSpace, const string &type, const string &instanceID, const RemoveAuditConversionSourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return removeAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
 }
 
 /**
@@ -3754,7 +4060,7 @@ TerminatePipelineResponse Client::terminatePipeline(const string &agentSpace, co
 }
 
 /**
- * @summary Removes tags.
+ * @summary Disassociates tags.
  *
  * @param tmpReq UntagResourcesRequest
  * @param headers map
@@ -3809,7 +4115,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Removes tags.
+ * @summary Disassociates tags.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
@@ -4153,6 +4459,10 @@ UpdateEvaluatorResponse Client::updateEvaluatorWithOptions(const string &agentSp
     body["config"] = request.getConfig();
   }
 
+  if (!!request.hasCreateVersion()) {
+    body["createVersion"] = request.getCreateVersion();
+  }
+
   if (!!request.hasDescription()) {
     body["description"] = request.getDescription();
   }
@@ -4163,6 +4473,14 @@ UpdateEvaluatorResponse Client::updateEvaluatorWithOptions(const string &agentSp
 
   if (!!request.hasProperties()) {
     body["properties"] = request.getProperties();
+  }
+
+  if (!!request.hasSkills()) {
+    body["skills"] = request.getSkills();
+  }
+
+  if (!!request.hasStatus()) {
+    body["status"] = request.getStatus();
   }
 
   if (!!request.hasVersion()) {
@@ -4236,6 +4554,10 @@ UpdateEvaluatorSkillResponse Client::updateEvaluatorSkillWithOptions(const strin
     body["enable"] = request.getEnable();
   }
 
+  if (!!request.hasEvaluatorVersion()) {
+    body["evaluatorVersion"] = request.getEvaluatorVersion();
+  }
+
   if (!!request.hasFiles()) {
     body["files"] = request.getFiles();
   }
@@ -4269,6 +4591,67 @@ UpdateEvaluatorSkillResponse Client::updateEvaluatorSkill(const string &name, co
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateEvaluatorSkillWithOptions(name, skillName, request, headers, runtime);
+}
+
+/**
+ * @summary Updates the status of an evaluator version.
+ *
+ * @description Publishes a saved evaluator draft, takes a published version offline, or brings an offline version back online.
+ *
+ * @param request UpdateEvaluatorVersionStatusRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateEvaluatorVersionStatusResponse
+ */
+UpdateEvaluatorVersionStatusResponse Client::updateEvaluatorVersionStatusWithOptions(const string &agentSpace, const string &name, const UpdateEvaluatorVersionStatusRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasExpectedStatus()) {
+    body["expectedStatus"] = request.getExpectedStatus();
+  }
+
+  if (!!request.hasStatus()) {
+    body["status"] = request.getStatus();
+  }
+
+  if (!!request.hasVersion()) {
+    body["version"] = request.getVersion();
+  }
+
+  if (!!request.hasVersionDescription()) {
+    body["versionDescription"] = request.getVersionDescription();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateEvaluatorVersionStatus"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/evaluators/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/" , Darabonba::Encode::Encoder::percentEncode(name) , "/version-status")},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateEvaluatorVersionStatusResponse>();
+}
+
+/**
+ * @summary Updates the status of an evaluator version.
+ *
+ * @description Publishes a saved evaluator draft, takes a published version offline, or brings an offline version back online.
+ *
+ * @param request UpdateEvaluatorVersionStatusRequest
+ * @return UpdateEvaluatorVersionStatusResponse
+ */
+UpdateEvaluatorVersionStatusResponse Client::updateEvaluatorVersionStatus(const string &agentSpace, const string &name, const UpdateEvaluatorVersionStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateEvaluatorVersionStatusWithOptions(agentSpace, name, request, headers, runtime);
 }
 
 /**

@@ -88,7 +88,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentSpace_ {};
-    // The number of entries returned per page. Default value: 20. Maximum value: 100.
+    // The number of entries to return per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The fuzzy search condition for the evaluator name.
     shared_ptr<string> name_ {};

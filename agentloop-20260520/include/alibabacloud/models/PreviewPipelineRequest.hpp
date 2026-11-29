@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_PREVIEWPIPELINEREQUEST_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <alibabacloud/models/PipelineOssSource.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -42,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(dataset, dataset_);
         DARABONBA_PTR_TO_JSON(inputFields, inputFields_);
         DARABONBA_PTR_TO_JSON(logstore, logstore_);
+        DARABONBA_PTR_TO_JSON(oss, oss_);
         DARABONBA_PTR_TO_JSON(trajectory, trajectory_);
         DARABONBA_PTR_TO_JSON(type, type_);
       };
@@ -49,6 +51,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(dataset, dataset_);
         DARABONBA_PTR_FROM_JSON(inputFields, inputFields_);
         DARABONBA_PTR_FROM_JSON(logstore, logstore_);
+        DARABONBA_PTR_FROM_JSON(oss, oss_);
         DARABONBA_PTR_FROM_JSON(trajectory, trajectory_);
         DARABONBA_PTR_FROM_JSON(type, type_);
       };
@@ -122,7 +125,7 @@ namespace Models
 
 
         protected:
-          // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs only the fixed column agent_trajectory, and this parameter no longer affects the output.
+          // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.
           shared_ptr<vector<string>> columns_ {};
           // Specifies whether to enable trajectory enrichment.
           shared_ptr<bool> enabled_ {};
@@ -139,7 +142,7 @@ namespace Models
 
 
       protected:
-        // The trajectory enrichment configuration. Trajectory data is mounted into the cleaning results based on trace_id. When data is written to the dataset, it is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        // Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
         shared_ptr<Trajectory::Enrich> enrich_ {};
       };
 
@@ -194,7 +197,7 @@ namespace Models
         shared_ptr<string> logstore_ {};
         // The name of the SLS project.
         shared_ptr<string> project_ {};
-        // The filtered query statement (SLS query and analysis syntax).
+        // The filtered query statement, which uses the SLS query and analysis syntax.
         shared_ptr<string> query_ {};
       };
 
@@ -238,7 +241,7 @@ namespace Models
       protected:
         // The name of the field.
         shared_ptr<string> name_ {};
-        // The data type of the field. Valid values: text, long, double, and json.
+        // The type of the field. Valid values: text, long, double, and json.
         shared_ptr<string> type_ {};
       };
 
@@ -282,12 +285,12 @@ namespace Models
       protected:
         // The name of the source dataset.
         shared_ptr<string> dataset_ {};
-        // The data filter condition for the dataset.
+        // The data filtering conditions for the dataset.
         shared_ptr<string> filter_ {};
       };
 
       virtual bool empty() const override { return this->dataset_ == nullptr
-        && this->inputFields_ == nullptr && this->logstore_ == nullptr && this->trajectory_ == nullptr && this->type_ == nullptr; };
+        && this->inputFields_ == nullptr && this->logstore_ == nullptr && this->oss_ == nullptr && this->trajectory_ == nullptr && this->type_ == nullptr; };
       // dataset Field Functions 
       bool hasDataset() const { return this->dataset_ != nullptr;};
       void deleteDataset() { this->dataset_ = nullptr;};
@@ -315,6 +318,15 @@ namespace Models
       inline Source& setLogstore(Source::Logstore && logstore) { DARABONBA_PTR_SET_RVALUE(logstore_, logstore) };
 
 
+      // oss Field Functions 
+      bool hasOss() const { return this->oss_ != nullptr;};
+      void deleteOss() { this->oss_ = nullptr;};
+      inline const PipelineOssSource & getOss() const { DARABONBA_PTR_GET_CONST(oss_, PipelineOssSource) };
+      inline PipelineOssSource getOss() { DARABONBA_PTR_GET(oss_, PipelineOssSource) };
+      inline Source& setOss(const PipelineOssSource & oss) { DARABONBA_PTR_SET_VALUE(oss_, oss) };
+      inline Source& setOss(PipelineOssSource && oss) { DARABONBA_PTR_SET_RVALUE(oss_, oss) };
+
+
       // trajectory Field Functions 
       bool hasTrajectory() const { return this->trajectory_ != nullptr;};
       void deleteTrajectory() { this->trajectory_ = nullptr;};
@@ -332,15 +344,17 @@ namespace Models
 
 
     protected:
-      // The dataset datasource config in the current AgentSpace.
+      // The datasource config for the dataset in the current AgentSpace.
       shared_ptr<Source::Dataset> dataset_ {};
-      // The input fields and their data types. This applies to all data source types.
+      // The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.
       shared_ptr<vector<Source::InputFields>> inputFields_ {};
-      // The Simple Log Service (SLS) Logstore datasource config.
+      // The datasource config for Simple Log Service (SLS) Logstore.
       shared_ptr<Source::Logstore> logstore_ {};
-      // The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+      // When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+      shared_ptr<PipelineOssSource> oss_ {};
+      // The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
       shared_ptr<Source::Trajectory> trajectory_ {};
-      // The type of the data source. Currently, SLS is supported.
+      // The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.
       shared_ptr<string> type_ {};
     };
 
@@ -414,7 +428,7 @@ namespace Models
       protected:
         // The ID of the node.
         shared_ptr<string> id_ {};
-        // The parameters of the node. The parameters are in key-value format and vary based on the node type.
+        // The parameters of the node. This is a key-value structure and varies based on the node type.
         Darabonba::Json parameters_ {};
         // The type of the node.
         shared_ptr<string> type_ {};
@@ -431,7 +445,7 @@ namespace Models
 
 
     protected:
-      // The list of nodes.
+      // The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.
       shared_ptr<vector<Pipeline::Nodes>> nodes_ {};
     };
 
@@ -470,13 +484,13 @@ namespace Models
 
 
   protected:
-    // The start time of the preview data window. The value is a UNIX timestamp in seconds.
+    // The start time of the preview data window, in UNIX seconds.
     shared_ptr<int64_t> fromTime_ {};
     // The pipeline configuration, including node orchestration.
     shared_ptr<PreviewPipelineRequest::Pipeline> pipeline_ {};
     // The data source of the pipeline.
     shared_ptr<PreviewPipelineRequest::Source> source_ {};
-    // The end time of the preview data window. The value is a UNIX timestamp in seconds.
+    // The end time of the preview data window, in UNIX seconds.
     shared_ptr<int64_t> toTime_ {};
   };
 

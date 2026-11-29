@@ -76,7 +76,7 @@ namespace Models
     protected:
       // The tag key.
       shared_ptr<string> key_ {};
-      // The tag value.
+      // The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
       shared_ptr<string> value_ {};
     };
 
@@ -115,7 +115,7 @@ namespace Models
 
 
   protected:
-    // The pagination token. An empty value indicates that no additional pages exist.
+    // The pagination token. If no next page exists, this value is empty.
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<vector<string>> resourceId_ {};
@@ -123,7 +123,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
+    // The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};
   };
 

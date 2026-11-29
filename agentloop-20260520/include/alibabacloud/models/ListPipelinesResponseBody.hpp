@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_LISTPIPELINESRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <alibabacloud/models/PipelineOssSource.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -41,9 +42,16 @@ namespace Models
     class Pipelines : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Pipelines& obj) { 
+        DARABONBA_PTR_TO_JSON(committedWatermark, committedWatermark_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(executePolicy, executePolicy_);
+        DARABONBA_PTR_TO_JSON(lastRunId, lastRunId_);
+        DARABONBA_PTR_TO_JSON(lastRunStatus, lastRunStatus_);
+        DARABONBA_PTR_TO_JSON(nextTriggerTime, nextTriggerTime_);
+        DARABONBA_PTR_TO_JSON(pausedReason, pausedReason_);
+        DARABONBA_PTR_TO_JSON(pipeline, pipeline_);
+        DARABONBA_PTR_TO_JSON(pipelineKind, pipelineKind_);
         DARABONBA_PTR_TO_JSON(pipelineName, pipelineName_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
         DARABONBA_PTR_TO_JSON(scheduleStatus, scheduleStatus_);
@@ -51,12 +59,20 @@ namespace Models
         DARABONBA_PTR_TO_JSON(sink, sink_);
         DARABONBA_PTR_TO_JSON(source, source_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(version, version_);
         DARABONBA_PTR_TO_JSON(workspace, workspace_);
       };
       friend void from_json(const Darabonba::Json& j, Pipelines& obj) { 
+        DARABONBA_PTR_FROM_JSON(committedWatermark, committedWatermark_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(executePolicy, executePolicy_);
+        DARABONBA_PTR_FROM_JSON(lastRunId, lastRunId_);
+        DARABONBA_PTR_FROM_JSON(lastRunStatus, lastRunStatus_);
+        DARABONBA_PTR_FROM_JSON(nextTriggerTime, nextTriggerTime_);
+        DARABONBA_PTR_FROM_JSON(pausedReason, pausedReason_);
+        DARABONBA_PTR_FROM_JSON(pipeline, pipeline_);
+        DARABONBA_PTR_FROM_JSON(pipelineKind, pipelineKind_);
         DARABONBA_PTR_FROM_JSON(pipelineName, pipelineName_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
         DARABONBA_PTR_FROM_JSON(scheduleStatus, scheduleStatus_);
@@ -64,6 +80,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(sink, sink_);
         DARABONBA_PTR_FROM_JSON(source, source_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(version, version_);
         DARABONBA_PTR_FROM_JSON(workspace, workspace_);
       };
       Pipelines() = default ;
@@ -83,6 +100,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(dataset, dataset_);
           DARABONBA_PTR_TO_JSON(inputFields, inputFields_);
           DARABONBA_PTR_TO_JSON(logstore, logstore_);
+          DARABONBA_PTR_TO_JSON(oss, oss_);
           DARABONBA_PTR_TO_JSON(trajectory, trajectory_);
           DARABONBA_PTR_TO_JSON(type, type_);
         };
@@ -90,6 +108,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(dataset, dataset_);
           DARABONBA_PTR_FROM_JSON(inputFields, inputFields_);
           DARABONBA_PTR_FROM_JSON(logstore, logstore_);
+          DARABONBA_PTR_FROM_JSON(oss, oss_);
           DARABONBA_PTR_FROM_JSON(trajectory, trajectory_);
           DARABONBA_PTR_FROM_JSON(type, type_);
         };
@@ -163,7 +182,7 @@ namespace Models
 
 
           protected:
-            // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs only the fixed column agent_trajectory, and this parameter no longer affects the output.
+            // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
             shared_ptr<vector<string>> columns_ {};
             // Specifies whether to enable trajectory enrichment.
             shared_ptr<bool> enabled_ {};
@@ -180,7 +199,7 @@ namespace Models
 
 
         protected:
-          // The trajectory enrichment configuration. It mounts trajectory data into the scrubbing result based on the trace_id. When writing to the dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.
+          // The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.
           shared_ptr<Trajectory::Enrich> enrich_ {};
         };
 
@@ -235,7 +254,7 @@ namespace Models
           shared_ptr<string> logstore_ {};
           // The name of the SLS project.
           shared_ptr<string> project_ {};
-          // The data filtered query statement, which uses the SLS query and analysis syntax.
+          // The filtered query statement (SLS query and analysis syntax).
           shared_ptr<string> query_ {};
         };
 
@@ -279,7 +298,7 @@ namespace Models
         protected:
           // The name of the field.
           shared_ptr<string> name_ {};
-          // The type of the field. Valid values: text, long, double, and json.
+          // The data type of the field. Valid values: text, long, double, and json.
           shared_ptr<string> type_ {};
         };
 
@@ -323,12 +342,12 @@ namespace Models
         protected:
           // The name of the source dataset.
           shared_ptr<string> dataset_ {};
-          // The data filter condition for the dataset.
+          // The filter conditions for the dataset.
           shared_ptr<string> filter_ {};
         };
 
         virtual bool empty() const override { return this->dataset_ == nullptr
-        && this->inputFields_ == nullptr && this->logstore_ == nullptr && this->trajectory_ == nullptr && this->type_ == nullptr; };
+        && this->inputFields_ == nullptr && this->logstore_ == nullptr && this->oss_ == nullptr && this->trajectory_ == nullptr && this->type_ == nullptr; };
         // dataset Field Functions 
         bool hasDataset() const { return this->dataset_ != nullptr;};
         void deleteDataset() { this->dataset_ = nullptr;};
@@ -356,6 +375,15 @@ namespace Models
         inline Source& setLogstore(Source::Logstore && logstore) { DARABONBA_PTR_SET_RVALUE(logstore_, logstore) };
 
 
+        // oss Field Functions 
+        bool hasOss() const { return this->oss_ != nullptr;};
+        void deleteOss() { this->oss_ = nullptr;};
+        inline const PipelineOssSource & getOss() const { DARABONBA_PTR_GET_CONST(oss_, PipelineOssSource) };
+        inline PipelineOssSource getOss() { DARABONBA_PTR_GET(oss_, PipelineOssSource) };
+        inline Source& setOss(const PipelineOssSource & oss) { DARABONBA_PTR_SET_VALUE(oss_, oss) };
+        inline Source& setOss(PipelineOssSource && oss) { DARABONBA_PTR_SET_RVALUE(oss_, oss) };
+
+
         // trajectory Field Functions 
         bool hasTrajectory() const { return this->trajectory_ != nullptr;};
         void deleteTrajectory() { this->trajectory_ = nullptr;};
@@ -373,15 +401,17 @@ namespace Models
 
 
       protected:
-        // The dataset datasource config in the current AgentSpace.
+        // The Dataset datasource config under the current AgentSpace.
         shared_ptr<Source::Dataset> dataset_ {};
-        // The input fields and their types, applicable to all data source types.
+        // The input fields and their data types. For OSS sources, the fields are derived from the file structure.
         shared_ptr<vector<Source::InputFields>> inputFields_ {};
-        // The Simple Log Service (SLS) Logstore datasource config.
+        // The SLS Logstore datasource config.
         shared_ptr<Source::Logstore> logstore_ {};
-        // The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it by feature.
+        // When source.type is set to oss, source.oss echoes format, region, roleArn, and uri. The initial version does not have available formatOptions configuration keys, and empty configurations are not included in the response.
+        shared_ptr<PipelineOssSource> oss_ {};
+        // The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends the data by feature.
         shared_ptr<Source::Trajectory> trajectory_ {};
-        // The data source type. Valid values: logstore, dataset, and trace. The trace value indicates a trajectory signal-driven processing mode. The validity of the enumerated values is verified by the server.
+        // The data source type. Valid values: logstore, dataset, trace, and oss. The trace type indicates a trajectory signal-driven processing mode. The validity of the enum values is verified by the server.
         shared_ptr<string> type_ {};
       };
 
@@ -582,9 +612,9 @@ namespace Models
 
 
             protected:
-              // The destination dataset of the route.
+              // The destination dataset for the route.
               shared_ptr<Sink::Dataset> dataset_ {};
-              // The destination type of the route. Currently, only dataset is supported.
+              // The sink type for the route. Currently, only dataset is supported.
               shared_ptr<string> type_ {};
             };
 
@@ -616,9 +646,9 @@ namespace Models
           protected:
             // The route expression in Search Processing Language (SPL). Only where, project, and extend are supported.
             shared_ptr<string> expression_ {};
-            // The ID of the route.
+            // The route ID.
             shared_ptr<string> id_ {};
-            // The write destination of the route.
+            // The sink for the route.
             shared_ptr<Routes::Sink> sink_ {};
           };
 
@@ -708,7 +738,7 @@ namespace Models
           protected:
             // The default destination dataset.
             shared_ptr<DefaultSink::Dataset> dataset_ {};
-            // The default destination type. Currently, only dataset is supported.
+            // The default sink type. Currently, only dataset is supported.
             shared_ptr<string> type_ {};
           };
 
@@ -740,7 +770,7 @@ namespace Models
 
 
         protected:
-          // The default write destination used when no conditional route is matched.
+          // The default sink used when no conditional route is matched.
           shared_ptr<Condition::DefaultSink> defaultSink_ {};
           // The route matching mode. Currently, only all is supported.
           shared_ptr<string> matchMode_ {};
@@ -776,12 +806,103 @@ namespace Models
 
 
       protected:
-        // The conditional routing configuration. This is used only when the sink type is condition.
+        // The conditional routing configuration. This parameter is used only when the sink type is condition.
         shared_ptr<Sink::Condition> condition_ {};
-        // The destination dataset configuration for the dataset sink. This is used only when the sink type is dataset.
+        // The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is dataset.
         shared_ptr<Sink::Dataset> dataset_ {};
-        // The destination type. Valid values: dataset, condition.
+        // The sink type. Valid values: dataset and condition.
         shared_ptr<string> type_ {};
+      };
+
+      class Pipeline : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Pipeline& obj) { 
+          DARABONBA_PTR_TO_JSON(nodes, nodes_);
+        };
+        friend void from_json(const Darabonba::Json& j, Pipeline& obj) { 
+          DARABONBA_PTR_FROM_JSON(nodes, nodes_);
+        };
+        Pipeline() = default ;
+        Pipeline(const Pipeline &) = default ;
+        Pipeline(Pipeline &&) = default ;
+        Pipeline(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Pipeline() = default ;
+        Pipeline& operator=(const Pipeline &) = default ;
+        Pipeline& operator=(Pipeline &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Nodes : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Nodes& obj) { 
+            DARABONBA_PTR_TO_JSON(id, id_);
+            DARABONBA_ANY_TO_JSON(parameters, parameters_);
+            DARABONBA_PTR_TO_JSON(type, type_);
+          };
+          friend void from_json(const Darabonba::Json& j, Nodes& obj) { 
+            DARABONBA_PTR_FROM_JSON(id, id_);
+            DARABONBA_ANY_FROM_JSON(parameters, parameters_);
+            DARABONBA_PTR_FROM_JSON(type, type_);
+          };
+          Nodes() = default ;
+          Nodes(const Nodes &) = default ;
+          Nodes(Nodes &&) = default ;
+          Nodes(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Nodes() = default ;
+          Nodes& operator=(const Nodes &) = default ;
+          Nodes& operator=(Nodes &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->id_ == nullptr
+        && this->parameters_ == nullptr && this->type_ == nullptr; };
+          // id Field Functions 
+          bool hasId() const { return this->id_ != nullptr;};
+          void deleteId() { this->id_ = nullptr;};
+          inline string getId() const { DARABONBA_PTR_GET_DEFAULT(id_, "") };
+          inline Nodes& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
+
+
+          // parameters Field Functions 
+          bool hasParameters() const { return this->parameters_ != nullptr;};
+          void deleteParameters() { this->parameters_ = nullptr;};
+          inline           const Darabonba::Json & getParameters() const { DARABONBA_GET(parameters_) };
+          Darabonba::Json & getParameters() { DARABONBA_GET(parameters_) };
+          inline Nodes& setParameters(const Darabonba::Json & parameters) { DARABONBA_SET_VALUE(parameters_, parameters) };
+          inline Nodes& setParameters(Darabonba::Json && parameters) { DARABONBA_SET_RVALUE(parameters_, parameters) };
+
+
+          // type Field Functions 
+          bool hasType() const { return this->type_ != nullptr;};
+          void deleteType() { this->type_ = nullptr;};
+          inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+          inline Nodes& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+        protected:
+          // The node ID.
+          shared_ptr<string> id_ {};
+          // The node parameters. The parameters use a key-value structure and vary based on the node type.
+          Darabonba::Json parameters_ {};
+          // The node type.
+          shared_ptr<string> type_ {};
+        };
+
+        virtual bool empty() const override { return this->nodes_ == nullptr; };
+        // nodes Field Functions 
+        bool hasNodes() const { return this->nodes_ != nullptr;};
+        void deleteNodes() { this->nodes_ = nullptr;};
+        inline const vector<Pipeline::Nodes> & getNodes() const { DARABONBA_PTR_GET_CONST(nodes_, vector<Pipeline::Nodes>) };
+        inline vector<Pipeline::Nodes> getNodes() { DARABONBA_PTR_GET(nodes_, vector<Pipeline::Nodes>) };
+        inline Pipeline& setNodes(const vector<Pipeline::Nodes> & nodes) { DARABONBA_PTR_SET_VALUE(nodes_, nodes) };
+        inline Pipeline& setNodes(vector<Pipeline::Nodes> && nodes) { DARABONBA_PTR_SET_RVALUE(nodes_, nodes) };
+
+
+      protected:
+        // The list of orchestration nodes.
+        shared_ptr<vector<Pipeline::Nodes>> nodes_ {};
       };
 
       class ExecutePolicy : public Darabonba::Model {
@@ -847,9 +968,9 @@ namespace Models
 
 
         protected:
-          // The scheduling start time as a UNIX timestamp in seconds.
+          // The start time of the scheduling. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> fromTime_ {};
-          // The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.
+          // The scheduling interval, such as 1h or 30m.
           shared_ptr<string> interval_ {};
         };
 
@@ -891,9 +1012,9 @@ namespace Models
 
 
         protected:
-          // The start time of the time slice as a UNIX timestamp in seconds.
+          // The start time of the time slice. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> fromTime_ {};
-          // The end time of the time slice as a UNIX timestamp in seconds.
+          // The end time of the time slice. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> toTime_ {};
         };
 
@@ -925,7 +1046,7 @@ namespace Models
 
 
         protected:
-          // The bootstrap history start time as a UNIX timestamp in seconds. It has the same precision as runOnce or scheduled fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from the grid-aligned time and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and only processes incremental data.
+          // The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
           shared_ptr<int64_t> fromTime_ {};
         };
 
@@ -966,19 +1087,28 @@ namespace Models
 
 
       protected:
-        // The continuous execution configuration. This is used when the type is trace. The processing frequency is a fixed value managed by the server.
+        // The continuous execution configuration. This configuration is used when type is set to trace. The processing frequency is a fixed value managed by the server.
         shared_ptr<ExecutePolicy::Continuous> continuous_ {};
-        // The scheduling mode. Valid values: RunOnce for single execution, Scheduled for periodic execution, and Continuous for continuous execution. Continuous mode is only for trace data sources. The processing frequency is a fixed value managed by the server, and data is automatically processed at minute intervals after the trace is completed.
+        // The scheduling mode. RunOnce indicates one-time execution, and Scheduled indicates periodic scheduling.
         shared_ptr<string> mode_ {};
-        // The parameters for single execution. This field has a value only when the mode is RunOnce.
+        // The parameters for one-time execution. This field has a value only when mode is set to RunOnce.
         shared_ptr<ExecutePolicy::RunOnce> runOnce_ {};
-        // The parameters for periodic scheduling. This field has a value only when the mode is Scheduled.
+        // The parameters for periodic scheduling. This field has a value only when mode is set to Scheduled.
         shared_ptr<ExecutePolicy::Scheduled> scheduled_ {};
       };
 
-      virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->description_ == nullptr && this->executePolicy_ == nullptr && this->pipelineName_ == nullptr && this->regionId_ == nullptr && this->scheduleStatus_ == nullptr
-        && this->scheduleType_ == nullptr && this->sink_ == nullptr && this->source_ == nullptr && this->updateTime_ == nullptr && this->workspace_ == nullptr; };
+      virtual bool empty() const override { return this->committedWatermark_ == nullptr
+        && this->createTime_ == nullptr && this->description_ == nullptr && this->executePolicy_ == nullptr && this->lastRunId_ == nullptr && this->lastRunStatus_ == nullptr
+        && this->nextTriggerTime_ == nullptr && this->pausedReason_ == nullptr && this->pipeline_ == nullptr && this->pipelineKind_ == nullptr && this->pipelineName_ == nullptr
+        && this->regionId_ == nullptr && this->scheduleStatus_ == nullptr && this->scheduleType_ == nullptr && this->sink_ == nullptr && this->source_ == nullptr
+        && this->updateTime_ == nullptr && this->version_ == nullptr && this->workspace_ == nullptr; };
+      // committedWatermark Field Functions 
+      bool hasCommittedWatermark() const { return this->committedWatermark_ != nullptr;};
+      void deleteCommittedWatermark() { this->committedWatermark_ = nullptr;};
+      inline int64_t getCommittedWatermark() const { DARABONBA_PTR_GET_DEFAULT(committedWatermark_, 0L) };
+      inline Pipelines& setCommittedWatermark(int64_t committedWatermark) { DARABONBA_PTR_SET_VALUE(committedWatermark_, committedWatermark) };
+
+
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -1000,6 +1130,50 @@ namespace Models
       inline Pipelines::ExecutePolicy getExecutePolicy() { DARABONBA_PTR_GET(executePolicy_, Pipelines::ExecutePolicy) };
       inline Pipelines& setExecutePolicy(const Pipelines::ExecutePolicy & executePolicy) { DARABONBA_PTR_SET_VALUE(executePolicy_, executePolicy) };
       inline Pipelines& setExecutePolicy(Pipelines::ExecutePolicy && executePolicy) { DARABONBA_PTR_SET_RVALUE(executePolicy_, executePolicy) };
+
+
+      // lastRunId Field Functions 
+      bool hasLastRunId() const { return this->lastRunId_ != nullptr;};
+      void deleteLastRunId() { this->lastRunId_ = nullptr;};
+      inline string getLastRunId() const { DARABONBA_PTR_GET_DEFAULT(lastRunId_, "") };
+      inline Pipelines& setLastRunId(string lastRunId) { DARABONBA_PTR_SET_VALUE(lastRunId_, lastRunId) };
+
+
+      // lastRunStatus Field Functions 
+      bool hasLastRunStatus() const { return this->lastRunStatus_ != nullptr;};
+      void deleteLastRunStatus() { this->lastRunStatus_ = nullptr;};
+      inline string getLastRunStatus() const { DARABONBA_PTR_GET_DEFAULT(lastRunStatus_, "") };
+      inline Pipelines& setLastRunStatus(string lastRunStatus) { DARABONBA_PTR_SET_VALUE(lastRunStatus_, lastRunStatus) };
+
+
+      // nextTriggerTime Field Functions 
+      bool hasNextTriggerTime() const { return this->nextTriggerTime_ != nullptr;};
+      void deleteNextTriggerTime() { this->nextTriggerTime_ = nullptr;};
+      inline int64_t getNextTriggerTime() const { DARABONBA_PTR_GET_DEFAULT(nextTriggerTime_, 0L) };
+      inline Pipelines& setNextTriggerTime(int64_t nextTriggerTime) { DARABONBA_PTR_SET_VALUE(nextTriggerTime_, nextTriggerTime) };
+
+
+      // pausedReason Field Functions 
+      bool hasPausedReason() const { return this->pausedReason_ != nullptr;};
+      void deletePausedReason() { this->pausedReason_ = nullptr;};
+      inline string getPausedReason() const { DARABONBA_PTR_GET_DEFAULT(pausedReason_, "") };
+      inline Pipelines& setPausedReason(string pausedReason) { DARABONBA_PTR_SET_VALUE(pausedReason_, pausedReason) };
+
+
+      // pipeline Field Functions 
+      bool hasPipeline() const { return this->pipeline_ != nullptr;};
+      void deletePipeline() { this->pipeline_ = nullptr;};
+      inline const Pipelines::Pipeline & getPipeline() const { DARABONBA_PTR_GET_CONST(pipeline_, Pipelines::Pipeline) };
+      inline Pipelines::Pipeline getPipeline() { DARABONBA_PTR_GET(pipeline_, Pipelines::Pipeline) };
+      inline Pipelines& setPipeline(const Pipelines::Pipeline & pipeline) { DARABONBA_PTR_SET_VALUE(pipeline_, pipeline) };
+      inline Pipelines& setPipeline(Pipelines::Pipeline && pipeline) { DARABONBA_PTR_SET_RVALUE(pipeline_, pipeline) };
+
+
+      // pipelineKind Field Functions 
+      bool hasPipelineKind() const { return this->pipelineKind_ != nullptr;};
+      void deletePipelineKind() { this->pipelineKind_ = nullptr;};
+      inline string getPipelineKind() const { DARABONBA_PTR_GET_DEFAULT(pipelineKind_, "") };
+      inline Pipelines& setPipelineKind(string pipelineKind) { DARABONBA_PTR_SET_VALUE(pipelineKind_, pipelineKind) };
 
 
       // pipelineName Field Functions 
@@ -1055,6 +1229,13 @@ namespace Models
       inline Pipelines& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // version Field Functions 
+      bool hasVersion() const { return this->version_ != nullptr;};
+      void deleteVersion() { this->version_ = nullptr;};
+      inline int32_t getVersion() const { DARABONBA_PTR_GET_DEFAULT(version_, 0) };
+      inline Pipelines& setVersion(int32_t version) { DARABONBA_PTR_SET_VALUE(version_, version) };
+
+
       // workspace Field Functions 
       bool hasWorkspace() const { return this->workspace_ != nullptr;};
       void deleteWorkspace() { this->workspace_ = nullptr;};
@@ -1063,7 +1244,9 @@ namespace Models
 
 
     protected:
-      // The time when the pipeline was created, in ISO 8601 UTC format.
+      // The timestamp of the committed watermark.
+      shared_ptr<int64_t> committedWatermark_ {};
+      // The time when the pipeline was created. The time is in the ISO 8601 standard in UTC.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> createTime_ {};
@@ -1071,22 +1254,36 @@ namespace Models
       shared_ptr<string> description_ {};
       // The execution policy.
       shared_ptr<Pipelines::ExecutePolicy> executePolicy_ {};
+      // The ID of the last run.
+      shared_ptr<string> lastRunId_ {};
+      // The status of the last run.
+      shared_ptr<string> lastRunStatus_ {};
+      // The timestamp for the next scheduled trigger.
+      shared_ptr<int64_t> nextTriggerTime_ {};
+      // The reason why the scheduling is paused.
+      shared_ptr<string> pausedReason_ {};
+      // The pipeline orchestration configuration.
+      shared_ptr<Pipelines::Pipeline> pipeline_ {};
+      // The pipeline type.
+      shared_ptr<string> pipelineKind_ {};
       // The name of the pipeline.
       shared_ptr<string> pipelineName_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The scheduling status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.
+      // The schedule status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.
       shared_ptr<string> scheduleStatus_ {};
-      // The scheduling type. Valid values: RunOnce for single execution, Scheduled for periodic scheduling, and Continuous for continuous execution driven by trace source signals.
+      // The schedule type. Valid values: RunOnce for one-time execution, and Scheduled for periodic scheduling.
       shared_ptr<string> scheduleType_ {};
       // The pipeline sink, which is the destination for data writing.
       shared_ptr<Pipelines::Sink> sink_ {};
       // The data source of the pipeline.
       shared_ptr<Pipelines::Source> source_ {};
-      // The time when the pipeline was last updated. The time is in the ISO 8601 UTC format.
+      // The time when the pipeline was last updated. The time is in the ISO 8601 standard in UTC.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> updateTime_ {};
+      // The version number of the pipeline configuration.
+      shared_ptr<int32_t> version_ {};
       // The workspace associated with the pipeline.
       shared_ptr<string> workspace_ {};
     };
@@ -1131,7 +1328,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page specified in the request.
+    // The maximum number of entries per page specified in the request. This value is echoed in the response.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page. An empty string indicates that the current page is the last page.
     shared_ptr<string> nextToken_ {};

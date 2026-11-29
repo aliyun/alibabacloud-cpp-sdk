@@ -45,6 +45,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(cpuCores, cpuCores_);
         DARABONBA_PTR_TO_JSON(cpuSec, cpuSec_);
         DARABONBA_PTR_TO_JSON(elapsedMillisecond, elapsedMillisecond_);
+        DARABONBA_PTR_TO_JSON(failedRows, failedRows_);
         DARABONBA_PTR_TO_JSON(hasSQL, hasSQL_);
         DARABONBA_PTR_TO_JSON(isAccurate, isAccurate_);
         DARABONBA_PTR_TO_JSON(keys, keys_);
@@ -55,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(progress, progress_);
         DARABONBA_PTR_TO_JSON(scanBytes, scanBytes_);
         DARABONBA_PTR_TO_JSON(schema, schema_);
+        DARABONBA_PTR_TO_JSON(skippedRows, skippedRows_);
         DARABONBA_PTR_TO_JSON(terms, terms_);
         DARABONBA_PTR_TO_JSON(whereQuery, whereQuery_);
       };
@@ -65,6 +67,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(cpuCores, cpuCores_);
         DARABONBA_PTR_FROM_JSON(cpuSec, cpuSec_);
         DARABONBA_PTR_FROM_JSON(elapsedMillisecond, elapsedMillisecond_);
+        DARABONBA_PTR_FROM_JSON(failedRows, failedRows_);
         DARABONBA_PTR_FROM_JSON(hasSQL, hasSQL_);
         DARABONBA_PTR_FROM_JSON(isAccurate, isAccurate_);
         DARABONBA_PTR_FROM_JSON(keys, keys_);
@@ -75,6 +78,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(progress, progress_);
         DARABONBA_PTR_FROM_JSON(scanBytes, scanBytes_);
         DARABONBA_PTR_FROM_JSON(schema, schema_);
+        DARABONBA_PTR_FROM_JSON(skippedRows, skippedRows_);
         DARABONBA_PTR_FROM_JSON(terms, terms_);
         DARABONBA_PTR_FROM_JSON(whereQuery, whereQuery_);
       };
@@ -91,9 +95,9 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->aggQuery_ == nullptr
         && this->columnTypes_ == nullptr && this->count_ == nullptr && this->cpuCores_ == nullptr && this->cpuSec_ == nullptr && this->elapsedMillisecond_ == nullptr
-        && this->hasSQL_ == nullptr && this->isAccurate_ == nullptr && this->keys_ == nullptr && this->limited_ == nullptr && this->mode_ == nullptr
-        && this->processedBytes_ == nullptr && this->processedRows_ == nullptr && this->progress_ == nullptr && this->scanBytes_ == nullptr && this->schema_ == nullptr
-        && this->terms_ == nullptr && this->whereQuery_ == nullptr; };
+        && this->failedRows_ == nullptr && this->hasSQL_ == nullptr && this->isAccurate_ == nullptr && this->keys_ == nullptr && this->limited_ == nullptr
+        && this->mode_ == nullptr && this->processedBytes_ == nullptr && this->processedRows_ == nullptr && this->progress_ == nullptr && this->scanBytes_ == nullptr
+        && this->schema_ == nullptr && this->skippedRows_ == nullptr && this->terms_ == nullptr && this->whereQuery_ == nullptr; };
       // aggQuery Field Functions 
       bool hasAggQuery() const { return this->aggQuery_ != nullptr;};
       void deleteAggQuery() { this->aggQuery_ = nullptr;};
@@ -136,6 +140,13 @@ namespace Models
       void deleteElapsedMillisecond() { this->elapsedMillisecond_ = nullptr;};
       inline int64_t getElapsedMillisecond() const { DARABONBA_PTR_GET_DEFAULT(elapsedMillisecond_, 0L) };
       inline Meta& setElapsedMillisecond(int64_t elapsedMillisecond) { DARABONBA_PTR_SET_VALUE(elapsedMillisecond_, elapsedMillisecond) };
+
+
+      // failedRows Field Functions 
+      bool hasFailedRows() const { return this->failedRows_ != nullptr;};
+      void deleteFailedRows() { this->failedRows_ = nullptr;};
+      inline int64_t getFailedRows() const { DARABONBA_PTR_GET_DEFAULT(failedRows_, 0L) };
+      inline Meta& setFailedRows(int64_t failedRows) { DARABONBA_PTR_SET_VALUE(failedRows_, failedRows) };
 
 
       // hasSQL Field Functions 
@@ -212,6 +223,13 @@ namespace Models
       inline Meta& setSchema(map<string, MetaSchemaValue> && schema) { DARABONBA_PTR_SET_RVALUE(schema_, schema) };
 
 
+      // skippedRows Field Functions 
+      bool hasSkippedRows() const { return this->skippedRows_ != nullptr;};
+      void deleteSkippedRows() { this->skippedRows_ = nullptr;};
+      inline int64_t getSkippedRows() const { DARABONBA_PTR_GET_DEFAULT(skippedRows_, 0L) };
+      inline Meta& setSkippedRows(int64_t skippedRows) { DARABONBA_PTR_SET_VALUE(skippedRows_, skippedRows) };
+
+
       // terms Field Functions 
       bool hasTerms() const { return this->terms_ != nullptr;};
       void deleteTerms() { this->terms_ = nullptr;};
@@ -229,9 +247,9 @@ namespace Models
 
 
     protected:
-      // The SPL statement for aggregation analysis.
+      // The Search Processing Language (SPL) statement for aggregation analysis.
       shared_ptr<string> aggQuery_ {};
-      // The mapping from column names to data types, such as string, long, double, or json.
+      // meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
       shared_ptr<vector<string>> columnTypes_ {};
       // The number of matched log entries.
       shared_ptr<int32_t> count_ {};
@@ -241,29 +259,33 @@ namespace Models
       shared_ptr<double> cpuSec_ {};
       // The query duration in milliseconds.
       shared_ptr<int64_t> elapsedMillisecond_ {};
-      // Indicates whether an SQL query is used.
+      // The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+      shared_ptr<int64_t> failedRows_ {};
+      // Specifies whether an SQL query is used.
       shared_ptr<bool> hasSQL_ {};
-      // Indicates whether nanosecond-level ordering is enabled.
+      // Specifies whether nanosecond-level ordering is enabled.
       shared_ptr<bool> isAccurate_ {};
       // The list of result column names.
       shared_ptr<vector<string>> keys_ {};
-      // The maximum number of returned rows.
+      // The maximum number of returned result rows.
       shared_ptr<int32_t> limited_ {};
       // The query mode identifier.
       shared_ptr<int32_t> mode_ {};
-      // The number of processed data bytes.
+      // The number of bytes of processed data.
       shared_ptr<int64_t> processedBytes_ {};
       // The number of processed log rows.
       shared_ptr<int64_t> processedRows_ {};
-      // The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.
+      // The SLS query progress. A value of Complete indicates that the query is completed.
       shared_ptr<string> progress_ {};
-      // The number of scanned raw data bytes.
+      // The number of bytes of scanned raw data.
       shared_ptr<int64_t> scanBytes_ {};
-      // The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.
+      // The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
       shared_ptr<map<string, MetaSchemaValue>> schema_ {};
+      // The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+      shared_ptr<int64_t> skippedRows_ {};
       // The column types and aggregation information.
       shared_ptr<vector<Darabonba::Json>> terms_ {};
-      // The SPL statement for the filter condition.
+      // The SPL statement for filter conditions.
       shared_ptr<string> whereQuery_ {};
     };
 
@@ -295,7 +317,7 @@ namespace Models
 
 
   protected:
-    // The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.
+    // data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
     shared_ptr<vector<map<string, string>>> data_ {};
     // The query metadata.
     shared_ptr<PreviewPipelineResponseBody::Meta> meta_ {};

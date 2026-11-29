@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(displayName, displayName_);
       DARABONBA_PTR_TO_JSON(enable, enable_);
+      DARABONBA_PTR_TO_JSON(evaluatorVersion, evaluatorVersion_);
       DARABONBA_PTR_TO_JSON(files, files_);
       DARABONBA_PTR_TO_JSON(skillName, skillName_);
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(displayName, displayName_);
       DARABONBA_PTR_FROM_JSON(enable, enable_);
+      DARABONBA_PTR_FROM_JSON(evaluatorVersion, evaluatorVersion_);
       DARABONBA_PTR_FROM_JSON(files, files_);
       DARABONBA_PTR_FROM_JSON(skillName, skillName_);
       DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
@@ -97,13 +99,13 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // The remark for the file.
+      // The remark of the file.
       shared_ptr<string> remark_ {};
     };
 
     virtual bool empty() const override { return this->agentSpace_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->enable_ == nullptr && this->files_ == nullptr && this->skillName_ == nullptr
-        && this->clientToken_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->enable_ == nullptr && this->evaluatorVersion_ == nullptr && this->files_ == nullptr
+        && this->skillName_ == nullptr && this->clientToken_ == nullptr; };
     // agentSpace Field Functions 
     bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
     void deleteAgentSpace() { this->agentSpace_ = nullptr;};
@@ -132,6 +134,13 @@ namespace Models
     inline CreateEvaluatorSkillRequest& setEnable(bool enable) { DARABONBA_PTR_SET_VALUE(enable_, enable) };
 
 
+    // evaluatorVersion Field Functions 
+    bool hasEvaluatorVersion() const { return this->evaluatorVersion_ != nullptr;};
+    void deleteEvaluatorVersion() { this->evaluatorVersion_ = nullptr;};
+    inline string getEvaluatorVersion() const { DARABONBA_PTR_GET_DEFAULT(evaluatorVersion_, "") };
+    inline CreateEvaluatorSkillRequest& setEvaluatorVersion(string evaluatorVersion) { DARABONBA_PTR_SET_VALUE(evaluatorVersion_, evaluatorVersion) };
+
+
     // files Field Functions 
     bool hasFiles() const { return this->files_ != nullptr;};
     void deleteFiles() { this->files_ = nullptr;};
@@ -156,25 +165,27 @@ namespace Models
 
 
   protected:
-    // The AgentSpace name.
+    // The name of the AgentSpace.
     // 
     // This parameter is required.
     shared_ptr<string> agentSpace_ {};
-    // The skill description.
+    // The description of the skill.
     shared_ptr<string> description_ {};
     // The display name of the skill.
     shared_ptr<string> displayName_ {};
     // Specifies whether to enable the skill.
     shared_ptr<bool> enable_ {};
+    // The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+    shared_ptr<string> evaluatorVersion_ {};
     // The list of skill files.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateEvaluatorSkillRequest::Files>> files_ {};
-    // The skill name.
+    // The name of the skill.
     // 
     // This parameter is required.
     shared_ptr<string> skillName_ {};
-    // The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.
+    // The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
     shared_ptr<string> clientToken_ {};
   };
 

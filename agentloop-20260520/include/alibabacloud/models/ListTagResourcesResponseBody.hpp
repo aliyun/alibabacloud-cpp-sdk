@@ -96,7 +96,7 @@ namespace Models
       shared_ptr<string> resourceType_ {};
       // The tag key.
       shared_ptr<string> tagKey_ {};
-      // The tag value.
+      // The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -126,7 +126,7 @@ namespace Models
 
 
   protected:
-    // The pagination token. An empty value indicates that no additional pages exist.
+    // The pagination token. If no next page exists, this value is empty.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

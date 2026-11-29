@@ -54,7 +54,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(startTime, startTime_);
         DARABONBA_ANY_TO_JSON(stats, stats_);
         DARABONBA_PTR_TO_JSON(status, status_);
+        DARABONBA_PTR_TO_JSON(taskVersion, taskVersion_);
         DARABONBA_PTR_TO_JSON(toTime, toTime_);
+        DARABONBA_PTR_TO_JSON(totalCount, totalCount_);
         DARABONBA_PTR_TO_JSON(triggerTime, triggerTime_);
         DARABONBA_PTR_TO_JSON(triggerType, triggerType_);
       };
@@ -72,7 +74,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(startTime, startTime_);
         DARABONBA_ANY_FROM_JSON(stats, stats_);
         DARABONBA_PTR_FROM_JSON(status, status_);
+        DARABONBA_PTR_FROM_JSON(taskVersion, taskVersion_);
         DARABONBA_PTR_FROM_JSON(toTime, toTime_);
+        DARABONBA_PTR_FROM_JSON(totalCount, totalCount_);
         DARABONBA_PTR_FROM_JSON(triggerTime, triggerTime_);
         DARABONBA_PTR_FROM_JSON(triggerType, triggerType_);
       };
@@ -90,7 +94,8 @@ namespace Models
       virtual bool empty() const override { return this->agentSpaceName_ == nullptr
         && this->attempt_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->finishTime_ == nullptr && this->fromTime_ == nullptr
         && this->maxAttempts_ == nullptr && this->nextRetryTime_ == nullptr && this->pipelineName_ == nullptr && this->runId_ == nullptr && this->startTime_ == nullptr
-        && this->stats_ == nullptr && this->status_ == nullptr && this->toTime_ == nullptr && this->triggerTime_ == nullptr && this->triggerType_ == nullptr; };
+        && this->stats_ == nullptr && this->status_ == nullptr && this->taskVersion_ == nullptr && this->toTime_ == nullptr && this->totalCount_ == nullptr
+        && this->triggerTime_ == nullptr && this->triggerType_ == nullptr; };
       // agentSpaceName Field Functions 
       bool hasAgentSpaceName() const { return this->agentSpaceName_ != nullptr;};
       void deleteAgentSpaceName() { this->agentSpaceName_ = nullptr;};
@@ -184,11 +189,25 @@ namespace Models
       inline Runs& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+      // taskVersion Field Functions 
+      bool hasTaskVersion() const { return this->taskVersion_ != nullptr;};
+      void deleteTaskVersion() { this->taskVersion_ = nullptr;};
+      inline int32_t getTaskVersion() const { DARABONBA_PTR_GET_DEFAULT(taskVersion_, 0) };
+      inline Runs& setTaskVersion(int32_t taskVersion) { DARABONBA_PTR_SET_VALUE(taskVersion_, taskVersion) };
+
+
       // toTime Field Functions 
       bool hasToTime() const { return this->toTime_ != nullptr;};
       void deleteToTime() { this->toTime_ = nullptr;};
       inline int64_t getToTime() const { DARABONBA_PTR_GET_DEFAULT(toTime_, 0L) };
       inline Runs& setToTime(int64_t toTime) { DARABONBA_PTR_SET_VALUE(toTime_, toTime) };
+
+
+      // totalCount Field Functions 
+      bool hasTotalCount() const { return this->totalCount_ != nullptr;};
+      void deleteTotalCount() { this->totalCount_ = nullptr;};
+      inline int64_t getTotalCount() const { DARABONBA_PTR_GET_DEFAULT(totalCount_, 0L) };
+      inline Runs& setTotalCount(int64_t totalCount) { DARABONBA_PTR_SET_VALUE(totalCount_, totalCount) };
 
 
       // triggerTime Field Functions 
@@ -206,21 +225,21 @@ namespace Models
 
 
     protected:
-      // The name of the AgentSpace to which the run belongs.
+      // The name of the AgentSpace where the run is located.
       shared_ptr<string> agentSpaceName_ {};
-      // The current attempt number.
+      // The current number of retries.
       shared_ptr<int32_t> attempt_ {};
       // The semantic error code.
       shared_ptr<string> errorCode_ {};
-      // The error message.
+      // The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
       shared_ptr<string> errorMessage_ {};
       // The finish time in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> finishTime_ {};
-      // The start time of the data window. The value is a UNIX timestamp in seconds.
+      // The start time of the data window in UNIX seconds.
       shared_ptr<int64_t> fromTime_ {};
-      // The maximum number of attempts.
+      // The maximum number of retries.
       shared_ptr<int32_t> maxAttempts_ {};
       // The next retry time in ISO 8601 UTC format.
       // 
@@ -230,16 +249,22 @@ namespace Models
       shared_ptr<string> pipelineName_ {};
       // Run Id
       shared_ptr<string> runId_ {};
-      // The start time of the execution in ISO 8601 UTC format.
+      // The execution start time in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> startTime_ {};
-      // The run statistics metrics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).
+      // The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
+      // 
+      // For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
       Darabonba::Json stats_ {};
       // The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
       shared_ptr<string> status_ {};
-      // The end time of the data window. The value is a UNIX timestamp in seconds.
+      // The frozen task version number.
+      shared_ptr<int32_t> taskVersion_ {};
+      // The end time of the data window in UNIX seconds.
       shared_ptr<int64_t> toTime_ {};
+      // The total number of input records.
+      shared_ptr<int64_t> totalCount_ {};
       // The trigger time in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
@@ -288,11 +313,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page specified in the request. This value is echoed in the response.
+    // The maximum number of entries per page specified in the request. This is an echoed value.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page. An empty string indicates that the current page is the last page.
     shared_ptr<string> nextToken_ {};
-    // The request ID. You can use this ID to locate the request when troubleshooting issues.
+    // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
     // The list of runs.
     shared_ptr<vector<ListPipelineRunsResponseBody::Runs>> runs_ {};

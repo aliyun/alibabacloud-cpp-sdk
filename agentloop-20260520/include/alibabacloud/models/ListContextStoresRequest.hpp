@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The name of the context store used for filtering. Exact match is supported. If this parameter is not specified, no filtering is performed.
+    // The name of the context store used to filter results. Exact match is supported. If you do not specify this parameter, no filtering is applied.
     shared_ptr<string> contextStoreName_ {};
-    // The type of the context store used for filtering, such as experience or memory. If this parameter is not specified, no filtering is performed.
+    // The type of the context store used to filter results, such as experience or memory. If you do not specify this parameter, no filtering is applied.
     shared_ptr<string> contextType_ {};
     // The maximum number of context stores to return in the current request. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token. To retrieve the next page, pass the nextToken value from the previous response. Do not specify this parameter for the first request.
     shared_ptr<string> nextToken_ {};
-    // The data source type of the memory context store used for filtering. Valid values: manual, trajectory, and dataset. If this parameter is not specified, no filtering is performed.
+    // The memory data source type used to filter results. Valid values: manual, trajectory, and dataset. If you do not specify this parameter, no filtering is applied.
     shared_ptr<string> sourceType_ {};
   };
 

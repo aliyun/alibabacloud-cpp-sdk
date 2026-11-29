@@ -14,11 +14,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListEvaluatorSkillsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(agentSpace, agentSpace_);
+      DARABONBA_PTR_TO_JSON(evaluatorVersion, evaluatorVersion_);
       DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
     };
     friend void from_json(const Darabonba::Json& j, ListEvaluatorSkillsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(agentSpace, agentSpace_);
+      DARABONBA_PTR_FROM_JSON(evaluatorVersion, evaluatorVersion_);
       DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
     };
@@ -34,12 +36,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentSpace_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+        && this->evaluatorVersion_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
     // agentSpace Field Functions 
     bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
     void deleteAgentSpace() { this->agentSpace_ = nullptr;};
     inline string getAgentSpace() const { DARABONBA_PTR_GET_DEFAULT(agentSpace_, "") };
     inline ListEvaluatorSkillsRequest& setAgentSpace(string agentSpace) { DARABONBA_PTR_SET_VALUE(agentSpace_, agentSpace) };
+
+
+    // evaluatorVersion Field Functions 
+    bool hasEvaluatorVersion() const { return this->evaluatorVersion_ != nullptr;};
+    void deleteEvaluatorVersion() { this->evaluatorVersion_ = nullptr;};
+    inline string getEvaluatorVersion() const { DARABONBA_PTR_GET_DEFAULT(evaluatorVersion_, "") };
+    inline ListEvaluatorSkillsRequest& setEvaluatorVersion(string evaluatorVersion) { DARABONBA_PTR_SET_VALUE(evaluatorVersion_, evaluatorVersion) };
 
 
     // maxResults Field Functions 
@@ -61,7 +70,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentSpace_ {};
-    // The number of entries per page.
+    // The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+    shared_ptr<string> evaluatorVersion_ {};
+    // The maximum number of results per page.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};

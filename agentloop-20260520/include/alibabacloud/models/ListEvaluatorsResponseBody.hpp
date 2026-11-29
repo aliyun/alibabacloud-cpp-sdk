@@ -49,6 +49,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(metricName, metricName_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_ANY_TO_JSON(properties, properties_);
+        DARABONBA_PTR_TO_JSON(selectable, selectable_);
+        DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(type, type_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       };
@@ -61,6 +63,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(metricName, metricName_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_ANY_FROM_JSON(properties, properties_);
+        DARABONBA_PTR_FROM_JSON(selectable, selectable_);
+        DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(type, type_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       };
@@ -77,7 +81,8 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->annotations_ == nullptr
         && this->createdAt_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->latestVersion_ == nullptr && this->metricName_ == nullptr
-        && this->name_ == nullptr && this->properties_ == nullptr && this->type_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->name_ == nullptr && this->properties_ == nullptr && this->selectable_ == nullptr && this->status_ == nullptr && this->type_ == nullptr
+        && this->updatedAt_ == nullptr; };
       // annotations Field Functions 
       bool hasAnnotations() const { return this->annotations_ != nullptr;};
       void deleteAnnotations() { this->annotations_ = nullptr;};
@@ -138,6 +143,20 @@ namespace Models
       inline Evaluators& setProperties(Darabonba::Json && properties) { DARABONBA_SET_RVALUE(properties_, properties) };
 
 
+      // selectable Field Functions 
+      bool hasSelectable() const { return this->selectable_ != nullptr;};
+      void deleteSelectable() { this->selectable_ = nullptr;};
+      inline bool getSelectable() const { DARABONBA_PTR_GET_DEFAULT(selectable_, false) };
+      inline Evaluators& setSelectable(bool selectable) { DARABONBA_PTR_SET_VALUE(selectable_, selectable) };
+
+
+      // status Field Functions 
+      bool hasStatus() const { return this->status_ != nullptr;};
+      void deleteStatus() { this->status_ = nullptr;};
+      inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+      inline Evaluators& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
       // type Field Functions 
       bool hasType() const { return this->type_ != nullptr;};
       void deleteType() { this->type_ = nullptr;};
@@ -155,7 +174,7 @@ namespace Models
     protected:
       // The list of annotation tags.
       shared_ptr<vector<string>> annotations_ {};
-      // The creation time. The value is a UNIX timestamp in seconds.
+      // The creation time, as a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdAt_ {};
       // The evaluator description.
       shared_ptr<string> description_ {};
@@ -169,9 +188,13 @@ namespace Models
       shared_ptr<string> name_ {};
       // The evaluator properties.
       Darabonba::Json properties_ {};
+      // Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+      shared_ptr<bool> selectable_ {};
+      // The status of the latest evaluator version. DRAFT indicates a draft, PUBLISHED indicates published, and OFFLINE indicates offline.
+      shared_ptr<string> status_ {};
       // The evaluator type.
       shared_ptr<string> type_ {};
-      // The update time. The value is a UNIX timestamp in seconds.
+      // The update time, as a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedAt_ {};
     };
 
@@ -217,7 +240,7 @@ namespace Models
   protected:
     // The list of evaluator summaries.
     shared_ptr<vector<ListEvaluatorsResponseBody::Evaluators>> evaluators_ {};
-    // The number of entries per page used for this request.
+    // The number of entries per page used in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};

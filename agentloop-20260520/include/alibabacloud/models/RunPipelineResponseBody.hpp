@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The name of the AgentSpace.
+    // The name of the AgentSpace where the pipeline is located.
     shared_ptr<string> agentSpaceName_ {};
     // The name of the pipeline.
     shared_ptr<string> pipelineName_ {};

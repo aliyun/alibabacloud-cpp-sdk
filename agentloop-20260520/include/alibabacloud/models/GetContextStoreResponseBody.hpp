@@ -190,7 +190,7 @@ namespace Models
 
 
       protected:
-        // The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.
+        // The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.
         shared_ptr<vector<string>> allowedActions_ {};
         // Specifies whether to enable deduplication in event mode. Default value: true.
         shared_ptr<bool> dedupe_ {};
@@ -202,7 +202,7 @@ namespace Models
         shared_ptr<string> mode_ {};
         // The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.
         shared_ptr<double> similarityThreshold_ {};
-        // The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+        // The number of days before memories expire. A value of 0 indicates that memories do not expire.
         shared_ptr<int32_t> ttlDays_ {};
       };
 
@@ -294,13 +294,13 @@ namespace Models
 
 
       protected:
-        // The processing progress. For memory trajectory, the value is {processTimeNs, watermarkMs}. For dataset, the value is {seq}. For manual, the value is {}. For experience dataset follow, the seq uses an exact int64 decimal string.
+        // The processing progress. For memory trajectory, the format is {processTimeNs, watermarkMs}. For dataset, the format is {seq}. For manual, the format is {}. The seq for experience dataset follow uses an exact int64 decimal string.
         Darabonba::Json checkpoint_ {};
-        // The current reserved sequence window {after,until,runId} for experience dataset follow. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
+        // The current reserved sequence window for experience dataset follow, formatted as {after, until, runId}. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
         shared_ptr<map<string, string>> currentWindow_ {};
         // The last desensitized error message. This field is empty when the status is normal.
         shared_ptr<string> lastError_ {};
-        // The run ID of the last successful automatic application to the native experience library. This is for audit purposes only.
+        // The run ID of the last successful automatic application to the native experience library. This field is for audit purposes only.
         shared_ptr<string> lastRunId_ {};
         // The time when the window was last processed, in ISO 8601 UTC format.
         shared_ptr<string> lastWindowAt_ {};
@@ -387,7 +387,7 @@ namespace Models
         protected:
           // The continuous consumption mode, which is fixed to follow.
           shared_ptr<string> mode_ {};
-          // The initial consumed append sequence number, which is a decimal string of a non-negative int64. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
+          // The initial consumed append sequence number, which is a decimal string of a non-negative int64 value. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
           shared_ptr<string> startSeq_ {};
         };
 
@@ -476,13 +476,13 @@ namespace Models
 
 
           protected:
-            // The JSONPath for agentId. Default value: $.agent_name.
+            // The JSONPath of agentId. Default value: $.agent_name.
             shared_ptr<string> agentId_ {};
-            // The JSONPath for appId. Default value: $.service_names[0].
+            // The JSONPath of appId. Default value: $.service_names[0].
             shared_ptr<string> appId_ {};
-            // The JSONPath for runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.
+            // The JSONPath of runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.
             shared_ptr<string> runId_ {};
-            // The JSONPath for userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.
+            // The JSONPath of userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.
             shared_ptr<string> userId_ {};
           };
 
@@ -557,7 +557,7 @@ namespace Models
           protected:
             // The list of agent names. An explicitly empty list returns a 400 error.
             shared_ptr<vector<string>> agentNames_ {};
-            // Specifies whether to exclude degraded trajectories. Default value: false, which means degraded trajectories are included.
+            // Specifies whether to exclude degraded trajectories. Default value: false, which indicates that degraded trajectories are included.
             shared_ptr<bool> excludeDegraded_ {};
             // The minimum number of steps, which must be greater than or equal to 0.
             shared_ptr<int32_t> minStepCount_ {};
@@ -622,11 +622,11 @@ namespace Models
           shared_ptr<string> logstore_ {};
           // The polling interval in seconds. Valid values: 60 to 3600. Default value: 300.
           shared_ptr<int32_t> pollIntervalSeconds_ {};
-          // The scope field mapping. Dot paths, array indices, and quoted property keys are supported. An empty string indicates no mapping.
+          // The scope field mapping. Dot paths, array subscripts, and quoted property keys are supported. An empty string indicates no mapping.
           shared_ptr<Trajectory::ScopeMapping> scopeMapping_ {};
-          // The default mapping version for trajectory identity. Valid values: 1: Retains legacy rules. 2: Reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
+          // The default mapping version for trajectory identity. A value of 1 retains legacy rules, and a value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
           shared_ptr<int32_t> scopeMappingVersion_ {};
-          // The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the default is the creation time.
+          // The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the creation time is used by default.
           // 
           // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
           shared_ptr<string> startTime_ {};
@@ -712,7 +712,7 @@ namespace Models
             shared_ptr<string> mode_ {};
             // The starting __dataset_seq for the follow mode.
             shared_ptr<int64_t> startSeq_ {};
-            // The dataset version specified for the fixed mode.
+            // The Dataset version specified for the fixed mode.
             shared_ptr<string> version_ {};
           };
 
@@ -813,13 +813,13 @@ namespace Models
 
 
           protected:
-            // The description of the field. This parameter is required when usage is set to extraction-input and is appended to the extraction prompt.
+            // The description of the field. This parameter is required when usage is set to extraction-input. The description is appended to the extraction prompt.
             shared_ptr<string> description_ {};
-            // Specifies whether the field is a sensitive field.
+            // Specifies whether the field is sensitive.
             shared_ptr<bool> sensitive_ {};
             // The name of the source field.
             shared_ptr<string> sourceField_ {};
-            // The target write path, such as metadata.customerTier.
+            // The target path for writing, such as metadata.customerTier.
             shared_ptr<string> target_ {};
             // The usage of the field. Valid values: extraction-input: Participates in extraction. ignore: Ignored.
             shared_ptr<string> usage_ {};
@@ -878,15 +878,15 @@ namespace Models
         protected:
           // The list of custom field declarations.
           shared_ptr<vector<Dataset::CustomFields>> customFields_ {};
-          // The name of the dataset in the same AgentSpace. This parameter cannot be modified after creation.
+          // The name of the Dataset in the same AgentSpace. The name cannot be changed after creation.
           shared_ptr<string> datasetName_ {};
-          // The row filter conditions.
+          // The row filter condition.
           shared_ptr<Dataset::Filter> filter_ {};
           // The polling interval in seconds. Valid values: 60 to 3600. Default value: 300.
           shared_ptr<int32_t> pollIntervalSeconds_ {};
-          // The row schema contract of the dataset. The value is fixed to MemorySourceV1 in the current phase.
+          // The row schema contract of the Dataset. The value is fixed to MemorySourceV1 in the current phase.
           shared_ptr<string> schemaContract_ {};
-          // The version consumption policy of the dataset.
+          // The version consumption policy of the Dataset.
           shared_ptr<Dataset::VersionPolicy> versionPolicy_ {};
         };
 
@@ -972,7 +972,7 @@ namespace Models
 
 
       protected:
-        // The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belongs upon creation.
+        // The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged upon creation.
         shared_ptr<string> agentSpace_ {};
         // The DatasetBinding v1 shared with the optimization task, which retains fixed column validation, supplementary column usage, and all or window selection.
         Darabonba::Json binding_ {};
@@ -982,7 +982,7 @@ namespace Models
         shared_ptr<string> datasetName_ {};
         // The input format of the dataset. For the experience store, the dataset source is atif.
         shared_ptr<string> format_ {};
-        // The maximum number of records read in a single dataset operation. Valid values: 1 to 1000.
+        // The maximum number of records read in a single dataset read operation. Valid values: 1 to 1000.
         shared_ptr<int32_t> maxRecords_ {};
         // The start time for data backfilling, in ISO 8601 UTC format.
         // 
@@ -990,9 +990,9 @@ namespace Models
         shared_ptr<string> startTime_ {};
         // The trajectory datasource config for the memory type. This parameter is required when the type is memory and source.type is trajectory.
         shared_ptr<Source::Trajectory> trajectory_ {};
-        // The source type, which can be trajectory or dataset. For the experience type, if this parameter is not passed, trajectory is used. For Dataset, the datasetName, format, and binding at this level are used. The default is manual, and versionPolicy.mode=follow continuously processes and automatically applies to the experience store. For the memory type, if this parameter is not passed, it indicates manual (only AddContexts writes). Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
+        // The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If dataset is used, the datasetName, format, and binding at this level are used. The default is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, manual is used, meaning only AddContexts writes are allowed. Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
         shared_ptr<string> type_ {};
-        // The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes by append sequence number. This parameter cannot be changed after creation.
+        // The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This parameter cannot be changed after creation.
         shared_ptr<Source::VersionPolicy> versionPolicy_ {};
       };
 
@@ -1026,7 +1026,7 @@ namespace Models
 
 
       protected:
-        // The scope fields that require at least one non-empty value. Valid values: userId, agentId, appId, and runId.
+        // Specifies that at least one of the scope fields must be non-empty. Valid values for the elements: userId, agentId, appId, and runId.
         shared_ptr<vector<string>> requiredAnyOf_ {};
       };
 
@@ -1300,9 +1300,9 @@ namespace Models
       protected:
         // The list of memory categories.
         shared_ptr<vector<string>> categories_ {};
-        // The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.
+        // The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
         shared_ptr<string> customInstructions_ {};
-        // The list of exclusion rules. Content that matches these rules is not extracted.
+        // The list of exclusion rules. Content that matches the rules is not extracted.
         shared_ptr<vector<string>> excludeRules_ {};
         // The configuration of the extraction model.
         shared_ptr<ExtractionPolicy::Model> model_ {};
@@ -1431,7 +1431,7 @@ namespace Models
 
 
         protected:
-          // The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.
+          // The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.
           shared_ptr<vector<string>> allowedActions_ {};
           // Specifies whether to enable deduplication in event mode. Default value: true.
           shared_ptr<bool> dedupe_ {};
@@ -1443,7 +1443,7 @@ namespace Models
           shared_ptr<string> mode_ {};
           // The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.
           shared_ptr<double> similarityThreshold_ {};
-          // The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+          // The number of days before memories expire. A value of 0 indicates that memories do not expire.
           shared_ptr<int32_t> ttlDays_ {};
         };
 
@@ -1556,11 +1556,11 @@ namespace Models
       protected:
         // The list of memory categories.
         shared_ptr<vector<string>> categories_ {};
-        // The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.
+        // The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
         shared_ptr<string> customInstructions_ {};
         // Specifies whether to execute this policy for new input. Default value: true. Disabling the policy does not delete historical memories.
         shared_ptr<bool> enabled_ {};
-        // The list of exclusion rules. Content that matches these rules is not extracted.
+        // The list of exclusion rules. Content that matches the rules is not extracted.
         shared_ptr<vector<string>> excludeRules_ {};
         // The configuration of the extraction model.
         shared_ptr<ExtractionPolicies::Model> model_ {};
@@ -1568,9 +1568,9 @@ namespace Models
         shared_ptr<string> name_ {};
         // The preset policy. Valid values: fact, toc-profile, tob-digital-twin, and custom. Default value: fact.
         shared_ptr<string> preset_ {};
-        // The independent storage rules for this policy. If this parameter is omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.
+        // The independent storage rules for this policy. If omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.
         shared_ptr<ExtractionPolicies::StoragePolicy> storagePolicy_ {};
-        // The stable ID of the extraction policy. It must start with a letter and can contain only letters, digits, underscores, and hyphens. The maximum length is 64 characters. The ID must be unique within the same context library and remains unchanged when the name or instructions are modified.
+        // The stable ID of the extraction policy. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. The ID is unique within the same context library and remains unchanged when the name or instructions are modified.
         // 
         // This parameter is required.
         shared_ptr<string> strategyId_ {};
@@ -1616,7 +1616,7 @@ namespace Models
       protected:
         // The name of the Logstore for the audit logs of the experience store.
         shared_ptr<string> logstore_ {};
-        // The name of the SLS project where the audit logs of the experience store are stored.
+        // The name of the SLS project where the audit logs for the experience store are stored.
         shared_ptr<string> project_ {};
       };
 
@@ -1667,9 +1667,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether to write item events for dropped candidates during recall. Default value: false.
+        // Specifies whether to write item events for candidates dropped during recall. Default value: false.
         shared_ptr<bool> droppedCandidates_ {};
-        // The query recording mode for recall. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
+        // The recording method for recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
         shared_ptr<string> queryMode_ {};
         // The number of days to retain audit logs. Valid values: 1 to 180. Default value: 30.
         shared_ptr<int32_t> retentionDays_ {};
@@ -1846,17 +1846,17 @@ namespace Models
       shared_ptr<Config::Audit> audit_ {};
       // The location of the Simple Log Service (SLS) audit logs for the experience store, which is read by the console by using the existing GetLogs permission.
       shared_ptr<Config::AuditLogStore> auditLogStore_ {};
-      // The extraction policies. A total of 1 to 10 policies can be configured. The strategyVersion field indicates the snapshot version of the global configuration.
+      // The extraction policies. You can configure 1 to 10 policies. The strategyVersion indicates the snapshot version of the global configuration.
       shared_ptr<vector<Config::ExtractionPolicies>> extractionPolicies_ {};
       // The extraction policy for the memory type.
       shared_ptr<Config::ExtractionPolicy> extractionPolicy_ {};
-      // The system-assigned coordinates of the event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.
+      // The coordinates of the system-assigned event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.
       shared_ptr<Config::InnerSource> innerSource_ {};
-      // The metadata field mapping. The key is the business field and the value is the storage field.
+      // The metadata field mapping. The key is the business field, and the value is the storage field.
       shared_ptr<map<string, string>> metadataField_ {};
       // The experience mining interval. Valid values: 1h, 6h, 12h, and 1d. Default value: 1d.
       shared_ptr<string> miningInterval_ {};
-      // The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This value is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
+      // The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This name is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
       shared_ptr<string> miningTaskName_ {};
       // The observability resource coordinates for the memory type.
       shared_ptr<Config::Observability> observability_ {};
@@ -1868,11 +1868,11 @@ namespace Models
       shared_ptr<int64_t> runtimeRecallRevision_ {};
       // The scope constraint policy.
       shared_ptr<Config::ScopePolicy> scopePolicy_ {};
-      // The list of service names, which works with source.agentSpace to locate the trace data source. This parameter cannot be modified in the current phase.
+      // The list of service names, which are used together with source.agentSpace to locate the trace data source. The list cannot be changed in the current phase.
       shared_ptr<vector<string>> serviceNames_ {};
-      // The datasource config passed by the user, which serves only as the root identity of the data source.
+      // The datasource config provided by the user, which serves only as the root identity of the data source.
       shared_ptr<Config::Source> source_ {};
-      // The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. The checkpoint is retained when the process is paused or restarted.
+      // The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. Pausing and restarting retain the checkpoint.
       shared_ptr<Config::SourceStatus> sourceStatus_ {};
       // The actual storage modes of each policy. A hybrid library includes both event and upsert modes.
       shared_ptr<vector<string>> storageModes_ {};
@@ -1964,7 +1964,7 @@ namespace Models
     shared_ptr<GetContextStoreResponseBody::Config> config_ {};
     // The name of the context store.
     shared_ptr<string> contextStoreName_ {};
-    // The type of the context store, such as experience (experience store) or memory (memory store).
+    // The type of the context store, such as experience for experience store and memory for memory store.
     shared_ptr<string> contextType_ {};
     // The time when the context library was created, in ISO 8601 UTC format.
     // 
@@ -1976,7 +1976,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The status of the context store. Valid values: ACTIVE, INITIALIZING, and FAILED.
+    // The status of the context store, such as ACTIVE, INITIALIZING, or FAILED.
     shared_ptr<string> status_ {};
     // The time when the context library was last updated, in ISO 8601 UTC format.
     // 

@@ -19,9 +19,12 @@
 #include <alibabacloud/models/IndexJsonKey.hpp>
 #include <alibabacloud/models/IndexKey.hpp>
 #include <alibabacloud/models/OfflineExperimentConfig.hpp>
+#include <alibabacloud/models/PipelineOssSource.hpp>
 #include <alibabacloud/models/SelectedDataStrategy.hpp>
 #include <alibabacloud/models/RunStrategies.hpp>
 #include <alibabacloud/models/MetaSchemaValue.hpp>
+#include <alibabacloud/models/AddAuditConversionSourceRequest.hpp>
+#include <alibabacloud/models/AddAuditConversionSourceResponse.hpp>
 #include <alibabacloud/models/AddDatasetDataRequest.hpp>
 #include <alibabacloud/models/AddDatasetDataResponseBody.hpp>
 #include <alibabacloud/models/AddDatasetDataResponse.hpp>
@@ -58,6 +61,9 @@
 #include <alibabacloud/models/CreateExperimentRunRequest.hpp>
 #include <alibabacloud/models/CreateExperimentRunResponseBody.hpp>
 #include <alibabacloud/models/CreateExperimentRunResponse.hpp>
+#include <alibabacloud/models/CreateMultiModalTaskRequest.hpp>
+#include <alibabacloud/models/CreateMultiModalTaskResponseBody.hpp>
+#include <alibabacloud/models/CreateMultiModalTaskResponse.hpp>
 #include <alibabacloud/models/CreateOptimizeRunRequest.hpp>
 #include <alibabacloud/models/CreateOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/CreateOptimizeRunResponse.hpp>
@@ -115,6 +121,9 @@
 #include <alibabacloud/models/GetAgentSpaceRequest.hpp>
 #include <alibabacloud/models/GetAgentSpaceResponseBody.hpp>
 #include <alibabacloud/models/GetAgentSpaceResponse.hpp>
+#include <alibabacloud/models/GetAuditConversionSourceRequest.hpp>
+#include <alibabacloud/models/GetAuditConversionSourceResponseBody.hpp>
+#include <alibabacloud/models/GetAuditConversionSourceResponse.hpp>
 #include <alibabacloud/models/GetContextStoreRequest.hpp>
 #include <alibabacloud/models/GetContextStoreResponseBody.hpp>
 #include <alibabacloud/models/GetContextStoreResponse.hpp>
@@ -214,6 +223,8 @@
 #include <alibabacloud/models/PreviewPipelineRequest.hpp>
 #include <alibabacloud/models/PreviewPipelineResponseBody.hpp>
 #include <alibabacloud/models/PreviewPipelineResponse.hpp>
+#include <alibabacloud/models/RemoveAuditConversionSourceRequest.hpp>
+#include <alibabacloud/models/RemoveAuditConversionSourceResponse.hpp>
 #include <alibabacloud/models/ResumePipelineRequest.hpp>
 #include <alibabacloud/models/ResumePipelineResponseBody.hpp>
 #include <alibabacloud/models/ResumePipelineResponse.hpp>
@@ -254,6 +265,9 @@
 #include <alibabacloud/models/UpdateEvaluatorSkillRequest.hpp>
 #include <alibabacloud/models/UpdateEvaluatorSkillResponseBody.hpp>
 #include <alibabacloud/models/UpdateEvaluatorSkillResponse.hpp>
+#include <alibabacloud/models/UpdateEvaluatorVersionStatusRequest.hpp>
+#include <alibabacloud/models/UpdateEvaluatorVersionStatusResponseBody.hpp>
+#include <alibabacloud/models/UpdateEvaluatorVersionStatusResponse.hpp>
 #include <alibabacloud/models/UpdateExperimentPlanRequest.hpp>
 #include <alibabacloud/models/UpdateExperimentPlanResponseBody.hpp>
 #include <alibabacloud/models/UpdateExperimentPlanResponse.hpp>
