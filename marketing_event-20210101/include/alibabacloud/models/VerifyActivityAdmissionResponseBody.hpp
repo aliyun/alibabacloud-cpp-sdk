@@ -46,6 +46,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Address, address_);
         DARABONBA_PTR_TO_JSON(AdmissionDate, admissionDate_);
         DARABONBA_PTR_TO_JSON(AllowedDates, allowedDates_);
+        DARABONBA_PTR_TO_JSON(ChannelName, channelName_);
+        DARABONBA_PTR_TO_JSON(CustomerLabels, customerLabels_);
         DARABONBA_PTR_TO_JSON(Decision, decision_);
         DARABONBA_PTR_TO_JSON(EndTime, endTime_);
         DARABONBA_PTR_TO_JSON(MaskedIdCardNo, maskedIdCardNo_);
@@ -61,6 +63,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Address, address_);
         DARABONBA_PTR_FROM_JSON(AdmissionDate, admissionDate_);
         DARABONBA_PTR_FROM_JSON(AllowedDates, allowedDates_);
+        DARABONBA_PTR_FROM_JSON(ChannelName, channelName_);
+        DARABONBA_PTR_FROM_JSON(CustomerLabels, customerLabels_);
         DARABONBA_PTR_FROM_JSON(Decision, decision_);
         DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
         DARABONBA_PTR_FROM_JSON(MaskedIdCardNo, maskedIdCardNo_);
@@ -82,9 +86,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->activityId_ == nullptr
-        && this->activityName_ == nullptr && this->address_ == nullptr && this->admissionDate_ == nullptr && this->allowedDates_ == nullptr && this->decision_ == nullptr
-        && this->endTime_ == nullptr && this->maskedIdCardNo_ == nullptr && this->name_ == nullptr && this->registrationStatus_ == nullptr && this->signedIn_ == nullptr
-        && this->signinTime_ == nullptr && this->startTime_ == nullptr; };
+        && this->activityName_ == nullptr && this->address_ == nullptr && this->admissionDate_ == nullptr && this->allowedDates_ == nullptr && this->channelName_ == nullptr
+        && this->customerLabels_ == nullptr && this->decision_ == nullptr && this->endTime_ == nullptr && this->maskedIdCardNo_ == nullptr && this->name_ == nullptr
+        && this->registrationStatus_ == nullptr && this->signedIn_ == nullptr && this->signinTime_ == nullptr && this->startTime_ == nullptr; };
       // activityId Field Functions 
       bool hasActivityId() const { return this->activityId_ != nullptr;};
       void deleteActivityId() { this->activityId_ = nullptr;};
@@ -120,6 +124,22 @@ namespace Models
       inline vector<string> getAllowedDates() { DARABONBA_PTR_GET(allowedDates_, vector<string>) };
       inline Data& setAllowedDates(const vector<string> & allowedDates) { DARABONBA_PTR_SET_VALUE(allowedDates_, allowedDates) };
       inline Data& setAllowedDates(vector<string> && allowedDates) { DARABONBA_PTR_SET_RVALUE(allowedDates_, allowedDates) };
+
+
+      // channelName Field Functions 
+      bool hasChannelName() const { return this->channelName_ != nullptr;};
+      void deleteChannelName() { this->channelName_ = nullptr;};
+      inline string getChannelName() const { DARABONBA_PTR_GET_DEFAULT(channelName_, "") };
+      inline Data& setChannelName(string channelName) { DARABONBA_PTR_SET_VALUE(channelName_, channelName) };
+
+
+      // customerLabels Field Functions 
+      bool hasCustomerLabels() const { return this->customerLabels_ != nullptr;};
+      void deleteCustomerLabels() { this->customerLabels_ = nullptr;};
+      inline const vector<string> & getCustomerLabels() const { DARABONBA_PTR_GET_CONST(customerLabels_, vector<string>) };
+      inline vector<string> getCustomerLabels() { DARABONBA_PTR_GET(customerLabels_, vector<string>) };
+      inline Data& setCustomerLabels(const vector<string> & customerLabels) { DARABONBA_PTR_SET_VALUE(customerLabels_, customerLabels) };
+      inline Data& setCustomerLabels(vector<string> && customerLabels) { DARABONBA_PTR_SET_RVALUE(customerLabels_, customerLabels) };
 
 
       // decision Field Functions 
@@ -184,6 +204,8 @@ namespace Models
       shared_ptr<string> address_ {};
       shared_ptr<string> admissionDate_ {};
       shared_ptr<vector<string>> allowedDates_ {};
+      shared_ptr<string> channelName_ {};
+      shared_ptr<vector<string>> customerLabels_ {};
       shared_ptr<string> decision_ {};
       shared_ptr<string> endTime_ {};
       shared_ptr<string> maskedIdCardNo_ {};

@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ActivityId, activityId_);
         DARABONBA_PTR_TO_JSON(ChannelName, channelName_);
         DARABONBA_PTR_TO_JSON(CompanyName, companyName_);
+        DARABONBA_PTR_TO_JSON(CustomerLabels, customerLabels_);
         DARABONBA_PTR_TO_JSON(CustomerName, customerName_);
         DARABONBA_PTR_TO_JSON(Email, email_);
         DARABONBA_PTR_TO_JSON(Id, id_);
@@ -60,6 +61,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ActivityId, activityId_);
         DARABONBA_PTR_FROM_JSON(ChannelName, channelName_);
         DARABONBA_PTR_FROM_JSON(CompanyName, companyName_);
+        DARABONBA_PTR_FROM_JSON(CustomerLabels, customerLabels_);
         DARABONBA_PTR_FROM_JSON(CustomerName, customerName_);
         DARABONBA_PTR_FROM_JSON(Email, email_);
         DARABONBA_PTR_FROM_JSON(Id, id_);
@@ -80,8 +82,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->activityId_ == nullptr
-        && this->channelName_ == nullptr && this->companyName_ == nullptr && this->customerName_ == nullptr && this->email_ == nullptr && this->id_ == nullptr
-        && this->isVipCustomer_ == nullptr && this->mobile_ == nullptr && this->QRCode_ == nullptr && this->reportFields_ == nullptr; };
+        && this->channelName_ == nullptr && this->companyName_ == nullptr && this->customerLabels_ == nullptr && this->customerName_ == nullptr && this->email_ == nullptr
+        && this->id_ == nullptr && this->isVipCustomer_ == nullptr && this->mobile_ == nullptr && this->QRCode_ == nullptr && this->reportFields_ == nullptr; };
       // activityId Field Functions 
       bool hasActivityId() const { return this->activityId_ != nullptr;};
       void deleteActivityId() { this->activityId_ = nullptr;};
@@ -101,6 +103,15 @@ namespace Models
       void deleteCompanyName() { this->companyName_ = nullptr;};
       inline string getCompanyName() const { DARABONBA_PTR_GET_DEFAULT(companyName_, "") };
       inline Data& setCompanyName(string companyName) { DARABONBA_PTR_SET_VALUE(companyName_, companyName) };
+
+
+      // customerLabels Field Functions 
+      bool hasCustomerLabels() const { return this->customerLabels_ != nullptr;};
+      void deleteCustomerLabels() { this->customerLabels_ = nullptr;};
+      inline const vector<string> & getCustomerLabels() const { DARABONBA_PTR_GET_CONST(customerLabels_, vector<string>) };
+      inline vector<string> getCustomerLabels() { DARABONBA_PTR_GET(customerLabels_, vector<string>) };
+      inline Data& setCustomerLabels(const vector<string> & customerLabels) { DARABONBA_PTR_SET_VALUE(customerLabels_, customerLabels) };
+      inline Data& setCustomerLabels(vector<string> && customerLabels) { DARABONBA_PTR_SET_RVALUE(customerLabels_, customerLabels) };
 
 
       // customerName Field Functions 
@@ -156,6 +167,8 @@ namespace Models
       shared_ptr<int64_t> activityId_ {};
       shared_ptr<string> channelName_ {};
       shared_ptr<string> companyName_ {};
+      // 返回当前报名实际关联的有效标签。无标签时为空数组。
+      shared_ptr<vector<string>> customerLabels_ {};
       shared_ptr<string> customerName_ {};
       shared_ptr<string> email_ {};
       shared_ptr<int64_t> id_ {};
