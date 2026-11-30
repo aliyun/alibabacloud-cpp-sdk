@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The type of moderation service. Valid values include \\`nickname_detection\\` for user nicknames. Other values are to be determined.
+    // The type of moderation service. Valid values include \`nickname_detection\` for user nicknames. Other values are to be determined.
     shared_ptr<string> service_ {};
     // The ID of the task that you want to cancel.
     shared_ptr<string> serviceParameters_ {};

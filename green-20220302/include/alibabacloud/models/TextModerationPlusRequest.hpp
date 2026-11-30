@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The type of the moderation service.
     shared_ptr<string> service_ {};
-    // The set of parameters required for the moderation service. The value must be a JSON string.
+    // The parameter set required for the moderation service. The value is a JSON string.
     shared_ptr<string> serviceParameters_ {};
   };
 

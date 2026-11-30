@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The base64-encoded string of the document.
+    // The Base64-encoded document string.
     shared_ptr<string> fileBase64Str_ {};
-    // The base64-encoded string of the image.
+    // The Base64-encoded image string.
     shared_ptr<string> imageBase64Str_ {};
     // Service
     shared_ptr<string> service_ {};

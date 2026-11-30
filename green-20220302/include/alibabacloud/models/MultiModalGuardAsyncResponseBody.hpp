@@ -75,7 +75,7 @@ namespace Models
     protected:
       // The custom data ID.
       shared_ptr<string> dataId_ {};
-      // The ID of the asynchronous task.
+      // The task ID, which identifies the asynchronous task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -112,13 +112,13 @@ namespace Models
 
 
   protected:
-    // The response code. A value of 200 indicates that the request was successful.
+    // The response code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The response data.
     shared_ptr<MultiModalGuardAsyncResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

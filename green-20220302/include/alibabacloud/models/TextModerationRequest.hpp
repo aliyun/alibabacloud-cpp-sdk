@@ -48,9 +48,13 @@ namespace Models
 
 
   protected:
-    // The type of moderation service. Valid values:
+    // The type of the moderation service. Valid values:
+    // - nickname_detection: user nickname
+    // - chat_detection: chat interaction
+    // - comment_detection: feed comment
+    // - pgc_detection: PGC educational material
     shared_ptr<string> service_ {};
-    // The parameters for the moderation service. The value must be a JSON string.
+    // The parameter set required for the moderation service. The value is a JSON string.
     shared_ptr<string> serviceParameters_ {};
   };
 

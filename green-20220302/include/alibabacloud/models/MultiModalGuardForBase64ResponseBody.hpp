@@ -155,7 +155,7 @@ namespace Models
           shared_ptr<float> confidence_ {};
           // The description.
           shared_ptr<string> description_ {};
-          // The extension information.
+          // The extended information.
           Darabonba::Json ext_ {};
           // The label.
           shared_ptr<string> label_ {};
@@ -200,7 +200,7 @@ namespace Models
         shared_ptr<string> level_ {};
         // The result.
         shared_ptr<vector<Detail::Result>> result_ {};
-        // The suggested action.
+        // The recommended action.
         shared_ptr<string> suggestion_ {};
         // The category.
         shared_ptr<string> type_ {};
@@ -236,7 +236,7 @@ namespace Models
       shared_ptr<string> dataId_ {};
       // The details.
       shared_ptr<vector<Data::Detail>> detail_ {};
-      // The suggested action.
+      // The recommended action.
       shared_ptr<string> suggestion_ {};
     };
 
@@ -275,7 +275,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<int32_t> code_ {};
-    // The response data.
+    // The data.
     shared_ptr<MultiModalGuardForBase64ResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};

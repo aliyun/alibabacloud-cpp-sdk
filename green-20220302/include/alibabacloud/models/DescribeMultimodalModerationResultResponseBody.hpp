@@ -120,9 +120,9 @@ namespace Models
 
 
         protected:
-          // Description of the Label field.
+          // The description of the Label field.
           shared_ptr<string> description_ {};
-          // Risk label.
+          // The risk label.
           shared_ptr<string> label_ {};
         };
 
@@ -137,7 +137,7 @@ namespace Models
 
 
       protected:
-        // Main post moderation results.
+        // The main post moderation results.
         shared_ptr<vector<MainData::Results>> results_ {};
       };
 
@@ -200,9 +200,9 @@ namespace Models
 
 
         protected:
-          // Description of the Label field.
+          // The description of the Label field.
           shared_ptr<string> description_ {};
-          // Risk label.
+          // The risk label.
           shared_ptr<string> label_ {};
         };
 
@@ -263,9 +263,9 @@ namespace Models
 
 
           protected:
-            // Description of the Label field.
+            // The description of the Label field.
             shared_ptr<string> description_ {};
-            // Risk label.
+            // The risk label.
             shared_ptr<string> label_ {};
           };
 
@@ -280,7 +280,7 @@ namespace Models
 
 
         protected:
-          // Comment moderation results.
+          // The comment moderation results.
           shared_ptr<vector<CommentDatasItem::Results>> results_ {};
         };
 
@@ -305,9 +305,9 @@ namespace Models
 
 
       protected:
-        // Moderation results.
+        // The moderation results.
         shared_ptr<vector<CommentDatas::CommentDatasItem>> commentDatas_ {};
-        // Comment moderation results.
+        // The comment moderation results.
         shared_ptr<vector<CommentDatas::Results>> results_ {};
       };
 
@@ -353,15 +353,15 @@ namespace Models
 
 
     protected:
-      // Comment moderation results.
+      // The comment moderation results.
       shared_ptr<vector<Data::CommentDatas>> commentDatas_ {};
-      // The dataId value passed in the API request. This field is absent if no dataId was provided in the request.
+      // The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
       shared_ptr<string> dataId_ {};
-      // Main post moderation results.
+      // The main post moderation results.
       shared_ptr<Data::MainData> mainData_ {};
-      // The ReqId field returned by the asynchronous moderation API.
+      // The ReqId field returned by the asynchronous moderation operation.
       shared_ptr<string> reqId_ {};
-      // Risk level.
+      // The risk level.
       shared_ptr<string> riskLevel_ {};
     };
 
@@ -398,11 +398,11 @@ namespace Models
 
 
   protected:
-    // The error code, which matches the HTTP status code.
+    // The error code, which is consistent with the HTTP status code.
     shared_ptr<int64_t> code_ {};
     // The returned data.
     shared_ptr<DescribeMultimodalModerationResultResponseBody::Data> data_ {};
-    // The response message for this request.
+    // The response message for the request.
     shared_ptr<string> msg_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

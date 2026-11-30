@@ -48,10 +48,10 @@ namespace Models
 
 
   protected:
-    // The services supported by the enhanced file moderation edition.
+    // The services supported by the enhanced file moderation.
     shared_ptr<string> service_ {};
-    // The parameter set required by the moderation service, in JSON character string format.
-    // - taskId: Required. The URL of the object to be moderated. Make sure that the URL is accessible via public network access.
+    // The set of parameters required by the moderation service, in JSON character string format.
+    // - taskId: Required. The URL of the object to be moderated. Ensure that the URL is accessible via public network access.
     shared_ptr<string> serviceParameters_ {};
   };
 

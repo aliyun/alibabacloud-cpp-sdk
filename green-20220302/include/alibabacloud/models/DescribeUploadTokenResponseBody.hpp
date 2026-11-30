@@ -130,17 +130,17 @@ namespace Models
     protected:
       // The AccessKey ID of the temporary credential for file upload.
       shared_ptr<string> accessKeyId_ {};
-      // The temporary authorization secret.
+      // The AccessKey secret of the temporary credential.
       shared_ptr<string> accessKeySecret_ {};
-      // The bucket name.
+      // The name of the bucket.
       shared_ptr<string> bucketName_ {};
       // The expiration time.
       shared_ptr<int32_t> expiration_ {};
-      // The file prefix.
+      // The file name prefix.
       shared_ptr<string> fileNamePrefix_ {};
       // The internal endpoint of OSS.
       shared_ptr<string> ossInternalEndPoint_ {};
-      // The Internet endpoint of OSS.
+      // The public endpoint of OSS.
       shared_ptr<string> ossInternetEndPoint_ {};
       // The security token of the temporary credential for file upload.
       shared_ptr<string> securityToken_ {};
@@ -179,7 +179,7 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The returned data.
     shared_ptr<DescribeUploadTokenResponseBody::Data> data_ {};

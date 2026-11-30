@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> data_ {};
     // The message.
     shared_ptr<string> msg_ {};
-    // The ID of the platform request. This ID is used to troubleshoot issues.
+    // The platform request ID used for troubleshooting.
     shared_ptr<string> reqId_ {};
   };
 

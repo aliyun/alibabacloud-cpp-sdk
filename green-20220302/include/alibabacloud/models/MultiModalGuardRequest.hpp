@@ -48,13 +48,17 @@ namespace Models
 
 
   protected:
-    // The type of the moderation service. Valid values:
+    // The moderation service category. Valid values:
     // 
-    // - query_security_check: AI input content moderation.
-    // 
-    // - response_security_check: AI-generated content moderation.
+    // - query_security_check_pro: Pro edition of AI input content security detection.
+    // - response_security_check_pro: Pro edition of AI-generated content security detection.
+    // - img_query_security_check: AIGC input image security detection.
+    // - img_response_security_check: AIGC output image security detection.
+    // - text_img_mix_guard: Multimodal (text and image) security detection.
+    // - file_security_sync_check: AIGC input or output file security detection.
+    // - text_file_sec_sync_check: Multimodal (text and file) real-time security detection.
     shared_ptr<string> service_ {};
-    // The set of parameters required for the moderation service. The value must be a JSON string.
+    // The parameter set required for the moderation service, in JSON string format. The input parameter for text content is content (String), the input parameter for image content is imageUrls (JSONArray), and the input parameter for file content is fileUrls (JSONArray).
     shared_ptr<string> serviceParameters_ {};
   };
 

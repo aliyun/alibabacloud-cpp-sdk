@@ -90,7 +90,7 @@ namespace Models
 
 
       protected:
-        // The number of credits consumed.
+        // The consumed credits.
         shared_ptr<double> credits_ {};
       };
 
@@ -134,15 +134,15 @@ namespace Models
 
 
     protected:
-      // The timestamp when the session was created.
+      // The timestamp when the session is created.
       shared_ptr<int64_t> created_ {};
-      // The value of DataId passed in the API request. This field is not returned if DataId is not specified in the request.
+      // The value of dataId passed in the API request. If no value is passed in the request, this field is not returned.
       shared_ptr<string> dataId_ {};
-      // For streaming output, this value is null during generation. When generation ends, the value is stop if the generation stopped due to a stop token.
+      // If streaming output is used, the value is null during generation. If the generation ends because of a stop token, the value is stop.
       shared_ptr<string> finishReason_ {};
       // The output result.
       shared_ptr<string> output_ {};
-      // The credits usage information.
+      // The credits usage.
       shared_ptr<Data::Usage> usage_ {};
     };
 

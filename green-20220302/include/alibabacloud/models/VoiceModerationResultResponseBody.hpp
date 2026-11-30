@@ -238,7 +238,7 @@ namespace Models
 
 
           protected:
-            // The custom keyword.
+            // The custom word.
             shared_ptr<string> keyWords_ {};
             // The name of the custom library.
             shared_ptr<string> libName_ {};
@@ -301,9 +301,9 @@ namespace Models
 
 
         protected:
-          // The confidence score.
+          // The confidence level.
           shared_ptr<float> confidence_ {};
-          // The matched custom libraries.
+          // The list of matched custom libraries.
           shared_ptr<vector<Result::CustomizedHit>> customizedHit_ {};
           // The description.
           shared_ptr<string> description_ {};
@@ -311,9 +311,9 @@ namespace Models
           shared_ptr<string> label_ {};
           // The risk level.
           shared_ptr<string> riskLevel_ {};
-          // A list of risk positions.
+          // The list of risk positions.
           shared_ptr<vector<Result::RiskPositions>> riskPositions_ {};
-          // The matched risky content.
+          // The matched risk content.
           shared_ptr<string> riskWords_ {};
         };
 
@@ -431,43 +431,43 @@ namespace Models
 
 
       protected:
-        // The description of the label.
+        // The label description.
         shared_ptr<string> descriptions_ {};
-        // The end time of the slice, in seconds.
+        // The end time of the segment, in seconds.
         shared_ptr<int64_t> endTime_ {};
         // The end timestamp of the slice, in milliseconds.
         shared_ptr<int64_t> endTimestamp_ {};
-        // Extended information.
+        // The extended field.
         shared_ptr<string> extend_ {};
         // The matched violation labels.
         shared_ptr<string> labels_ {};
-        // A reserved field.
+        // The reserved field.
         Darabonba::Json originAlgoResult_ {};
         // The text detection results.
         shared_ptr<vector<SliceDetails::Result>> result_ {};
-        // The risk level, which is determined based on the configured thresholds for high and low risk scores. Valid values:
+        // The risk level. It is returned based on the configured high and low risk scores. Valid values:
         // 
-        // - `high`: high risk
+        // - high: High risk.
         // 
-        // - `medium`: medium risk
+        // - medium: Medium risk.
+        //  
+        // - low: Low risk.
         // 
-        // - `low`: low risk
-        // 
-        // - `none`: no risk detected
+        // - none: No risk detected.
         shared_ptr<string> riskLevel_ {};
-        // Details about the matched risk.
+        // The matched risk details.
         shared_ptr<string> riskTips_ {};
         // The matched risk keywords.
         shared_ptr<string> riskWords_ {};
-        // The risk score. The value ranges from 0 to 99.
+        // The risk score. The default range is 0 to 99.
         shared_ptr<float> score_ {};
-        // The start time of the slice, in seconds.
+        // The start time of the segment, in seconds.
         shared_ptr<int64_t> startTime_ {};
         // The start timestamp of the slice, in milliseconds.
         shared_ptr<int64_t> startTimestamp_ {};
-        // The transcribed text of the audio slice.
+        // The transcribed text of the segmented audio.
         shared_ptr<string> text_ {};
-        // The temporary URL of the audio slice.
+        // The temporary URL of the segmented audio file.
         shared_ptr<string> url_ {};
       };
 
@@ -526,27 +526,27 @@ namespace Models
 
 
     protected:
-      // The value of the `dataId` parameter you specified in the request. This parameter is returned only if you specified it in the request.
+      // The value of dataId passed in the API request. If it is not passed in the request, this field is not returned.
       shared_ptr<string> dataId_ {};
       // The unique ID of the live stream.
       shared_ptr<string> liveId_ {};
       // The ID of the manual review task.
       shared_ptr<string> manualTaskId_ {};
-      // The risk level, which is determined based on the configured thresholds for high and low risk scores. Valid values:
+      // The risk level. It is returned based on the configured high and low risk scores. Valid values:
       // 
-      // - `high`: high risk
+      // - high: High risk.
       // 
-      // - `medium`: medium risk
+      // - medium: Medium risk.
+      //  
+      // - low: Low risk.
       // 
-      // - `low`: low risk
-      // 
-      // - `none`: no risk detected
+      // - none: No risk detected.
       shared_ptr<string> riskLevel_ {};
-      // The slice results.
+      // The segment results.
       shared_ptr<vector<Data::SliceDetails>> sliceDetails_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> taskId_ {};
-      // The task URL.
+      // The URL of the task.
       shared_ptr<string> url_ {};
     };
 
@@ -585,11 +585,11 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<int32_t> code_ {};
-    // The data returned.
+    // The returned data.
     shared_ptr<VoiceModerationResultResponseBody::Data> data_ {};
-    // The response message.
+    // The response message of the request.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

@@ -153,15 +153,15 @@ namespace Models
       protected:
         // The processing type.
         shared_ptr<string> processType_ {};
-        // The name of the OSS bucket that stores the masked object.
+        // The name of the OSS bucket that stores the redacted object.
         shared_ptr<string> resultOssBucketName_ {};
-        // The name of the OSS object for the masked data.
+        // The name of the redacted OSS object.
         shared_ptr<string> resultOssObjectName_ {};
-        // The region of the masked OSS object.
+        // The region of the redacted OSS object.
         shared_ptr<string> resultOssRegionId_ {};
-        // The temporary URL of the masked object.
+        // The temporary URL of the redacted object.
         shared_ptr<string> resultUrl_ {};
-        // The URL of the object before masking.
+        // The source URL before redaction.
         shared_ptr<string> sourceUrl_ {};
         // The status.
         shared_ptr<string> status_ {};
@@ -313,16 +313,16 @@ namespace Models
 
 
             protected:
-              // The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+              // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
               shared_ptr<float> confidence_ {};
               // The label description.
               shared_ptr<string> description_ {};
-              // The extended information of the moderation result.
+              // The extended information of the detection result.
               Darabonba::Json ext_ {};
               // The label.
               shared_ptr<string> label_ {};
               // The risk level. Valid values:
-              // - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+              // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
               // - medium: Medium risk.
               // - low: Low risk.
               // - none: No risk detected.
@@ -363,22 +363,21 @@ namespace Models
 
           protected:
             // The risk level. Valid values:
-            // - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+            // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
             // - medium: Medium risk.
             // - low: Low risk.
             // - none: No risk detected.
             shared_ptr<string> level_ {};
-            // The moderation result.
+            // The detection result.
             shared_ptr<vector<Detail::Result>> result_ {};
             // The moderation suggestion. Valid values:
-            // 
-            // - block: Block the content.
-            // - pass: Allow the content.
-            // - watch: Review the content.
-            // - mask: Mask the content.
+            // - block: Block.
+            // - pass: Pass.
+            // - watch: Monitor.
+            // - mask: Redact.
             shared_ptr<string> suggestion_ {};
-            // The moderation type. Valid values:
-            // - contentModeration: Content compliance moderation.
+            // The detection type. Valid values:
+            // - contentModeration: Content compliance detection.
             // - promptAttack: Prompt attack detection.
             // - sensitiveData: Sensitive content detection.
             // - modelHallucination: Model hallucination detection.
@@ -441,20 +440,19 @@ namespace Models
 
 
         protected:
-          // The list of moderation results.
+          // The list of detection results.
           shared_ptr<vector<Frames::Detail>> detail_ {};
           // The error code.
           shared_ptr<int32_t> errorCode_ {};
           // The error message.
           shared_ptr<string> errorMsg_ {};
-          // The position of the captured frame.
+          // The frame offset.
           shared_ptr<float> offset_ {};
           // The moderation suggestion. Valid values:
-          // 
-          // - block: Block the content.
-          // - pass: Allow the content.
-          // - watch: Review the content.
-          // - mask: Mask the content.
+          // - block: Block.
+          // - pass: Pass.
+          // - watch: Monitor.
+          // - mask: Redact.
           shared_ptr<string> suggestion_ {};
           // The absolute timestamp, in milliseconds.
           shared_ptr<int64_t> timestamp_ {};
@@ -488,16 +486,15 @@ namespace Models
 
 
       protected:
-        // The frame moderation results.
+        // The frame detection results.
         shared_ptr<vector<FrameResult::Frames>> frames_ {};
         // The number of segments.
         shared_ptr<int32_t> sliceNum_ {};
         // The moderation suggestion. Valid values:
-        // 
-        // - block: Block the content.
-        // - pass: Allow the content.
-        // - watch: Review the content.
-        // - mask: Mask the content.
+        // - block: Block.
+        // - pass: Pass.
+        // - watch: Monitor.
+        // - mask: Redact.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -645,16 +642,16 @@ namespace Models
 
 
             protected:
-              // The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+              // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
               shared_ptr<float> confidence_ {};
               // The label description.
               shared_ptr<string> description_ {};
-              // The extended information of the moderation result.
+              // The extended information of the detection result.
               Darabonba::Json ext_ {};
               // The label.
               shared_ptr<string> label_ {};
               // The risk level. Valid values:
-              // - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+              // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
               // - medium: Medium risk.
               // - low: Low risk.
               // - none: No risk detected.
@@ -695,22 +692,21 @@ namespace Models
 
           protected:
             // The risk level. Valid values:
-            // - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+            // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
             // - medium: Medium risk.
             // - low: Low risk.
             // - none: No risk detected.
             shared_ptr<string> level_ {};
-            // The list of moderation results.
+            // The list of detection results.
             shared_ptr<vector<Detail::Result>> result_ {};
             // The moderation suggestion. Valid values:
-            // 
-            // - block: Block the content.
-            // - pass: Allow the content.
-            // - watch: Review the content.
-            // - mask: Mask the content.
+            // - block: Block.
+            // - pass: Pass.
+            // - watch: Monitor.
+            // - mask: Redact.
             shared_ptr<string> suggestion_ {};
-            // The moderation type. Valid values:
-            // - contentModeration: Content compliance moderation.
+            // The detection type. Valid values:
+            // - contentModeration: Content compliance detection.
             // - promptAttack: Prompt attack detection.
             // - sensitiveData: Sensitive content detection.
             // - modelHallucination: Model hallucination detection.
@@ -765,18 +761,17 @@ namespace Models
 
 
         protected:
-          // The moderation details.
+          // The detection details.
           shared_ptr<vector<SliceDetails::Detail>> detail_ {};
           // The end time of the segment, in seconds.
           shared_ptr<int64_t> endTime_ {};
           // The start time of the segment, in seconds.
           shared_ptr<int64_t> startTime_ {};
           // The moderation suggestion. Valid values:
-          // 
-          // - block: Block the content.
-          // - pass: Allow the content.
-          // - watch: Review the content.
-          // - mask: Mask the content.
+          // - block: Block.
+          // - pass: Pass.
+          // - watch: Monitor.
+          // - mask: Redact.
           shared_ptr<string> suggestion_ {};
           // The transcribed text of the audio segment.
           shared_ptr<string> text_ {};
@@ -877,22 +872,21 @@ namespace Models
 
 
     protected:
-      // The segmented audio moderation results.
+      // The segmented results of audio moderation.
       shared_ptr<Data::AudioResult> audioResult_ {};
-      // The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
+      // The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
       shared_ptr<string> dataId_ {};
       // The list of video frame capture results.
       shared_ptr<Data::FrameResult> frameResult_ {};
       // The unique ID of the live stream.
       shared_ptr<string> liveId_ {};
-      // The data masking result.
+      // The data redaction result.
       shared_ptr<Data::RedactResult> redactResult_ {};
       // The suggestion. Valid values:
-      // 
-      // - block: Block the content.
-      // - pass: Allow the content.
-      // - watch: Review the content.
-      // - mask: Mask the content.
+      // - block: Block.
+      // - pass: Pass.
+      // - watch: Monitor.
+      // - mask: Redact.
       shared_ptr<string> suggestion_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};

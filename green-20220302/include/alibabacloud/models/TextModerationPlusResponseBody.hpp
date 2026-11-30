@@ -225,11 +225,11 @@ namespace Models
 
 
         protected:
-          // The end position of the non-compliant word.
+          // The end position of the sensitive word.
           shared_ptr<int32_t> endPos_ {};
-          // The non-compliant word.
+          // The violating keyword.
           shared_ptr<string> riskWord_ {};
-          // The start position of the non-compliant word.
+          // The start position of the sensitive word.
           shared_ptr<int32_t> startPos_ {};
         };
 
@@ -271,9 +271,9 @@ namespace Models
 
 
         protected:
-          // The keywords that were hit, separated by commas.
+          // The matched keywords, separated by commas.
           shared_ptr<string> keyWords_ {};
-          // The name of the keyword library.
+          // The name of the library.
           shared_ptr<string> libName_ {};
         };
 
@@ -326,17 +326,17 @@ namespace Models
 
 
       protected:
-        // The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.
+        // The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         shared_ptr<float> confidence_ {};
-        // The custom keywords that were hit.
+        // The custom keyword matches.
         shared_ptr<vector<Result::CustomizedHit>> customizedHit_ {};
-        // The description of the label.
+        // The label description.
         shared_ptr<string> description_ {};
         // The label.
         shared_ptr<string> label_ {};
-        // The position information of the risk words.
+        // The position information of risk words.
         shared_ptr<vector<Result::RiskPositions>> riskPositions_ {};
-        // The risk keywords that were hit.
+        // The matched risk keywords.
         shared_ptr<string> riskWords_ {};
       };
 
@@ -387,7 +387,7 @@ namespace Models
 
 
         protected:
-          // The output.
+          // The output content.
           shared_ptr<string> outputText_ {};
         };
 
@@ -402,7 +402,7 @@ namespace Models
 
 
       protected:
-        // The LLM output.
+        // The output content of the large language model.
         shared_ptr<Ext::LlmContent> llmContent_ {};
       };
 
@@ -519,11 +519,11 @@ namespace Models
 
 
       protected:
-        // The suggested answer.
+        // The answer.
         shared_ptr<string> answer_ {};
-        // The label that was hit.
+        // The matched label.
         shared_ptr<string> hitLabel_ {};
-        // The name of the keyword library that was hit.
+        // The name of the matched library.
         shared_ptr<string> hitLibName_ {};
       };
 
@@ -640,25 +640,24 @@ namespace Models
 
 
     protected:
-      // The AccountId from the request.
+      // The AccountId parameter specified in the request.
       shared_ptr<string> accountId_ {};
-      // The suggested actions.
+      // The suggestion.
       shared_ptr<vector<Data::Advice>> advice_ {};
       // The attack level.
       shared_ptr<string> attackLevel_ {};
-      // The prompt attack detection results.
+      // The prompt attack detection result.
       shared_ptr<vector<Data::AttackResult>> attackResult_ {};
-      // The ID of the data that was moderated.
-      // 
-      // > If you specify the \\`dataId\\` parameter in the request, the value of this parameter is returned.
+      // The data ID of the moderated object.
+      // > If dataId is specified in the request parameters, the corresponding data ID is returned here.
       shared_ptr<string> dataId_ {};
       // The detected language.
       shared_ptr<string> detectedLanguage_ {};
-      // The auxiliary information.
+      // The auxiliary reference information for the text.
       shared_ptr<Data::Ext> ext_ {};
-      // The ID of the manual review task.
+      // The ID of the manual moderation task.
       shared_ptr<string> manualTaskId_ {};
-      // The moderation results.
+      // The result.
       shared_ptr<vector<Data::Result>> result_ {};
       // The risk level.
       shared_ptr<string> riskLevel_ {};
@@ -666,7 +665,7 @@ namespace Models
       shared_ptr<float> score_ {};
       // The sensitivity level.
       shared_ptr<string> sensitiveLevel_ {};
-      // The sensitive data detection results.
+      // The sensitive data detection result.
       shared_ptr<vector<Data::SensitiveResult>> sensitiveResult_ {};
       // The translated content.
       shared_ptr<string> translatedContent_ {};
@@ -705,13 +704,13 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
-    // The data that is returned.
+    // The moderation result data.
     shared_ptr<TextModerationPlusResponseBody::Data> data_ {};
-    // A human-readable description of the error.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

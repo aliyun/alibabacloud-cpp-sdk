@@ -151,15 +151,19 @@ namespace Models
 
 
         protected:
-          // The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+          // The confidence score, ranging from 0 to 100, rounded to two decimal places.
           shared_ptr<float> confidence_ {};
-          // The description of the label.
+          // The label description.
           shared_ptr<string> description_ {};
-          // The extended information about the detection results.
+          // The extended information of the detection results.
           Darabonba::Json ext_ {};
           // The label.
           shared_ptr<string> label_ {};
-          // The risk level.
+          // The risk level. Valid values:
+          // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+          // - medium: Medium risk.
+          // - low: Low risk.
+          // - none: No risk detected.
           shared_ptr<string> level_ {};
         };
 
@@ -196,13 +200,30 @@ namespace Models
 
 
       protected:
-        // The risk level.
+        // The risk level. Valid values:
+        // - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+        // - medium: Medium risk.
+        // - low: Low risk.
+        // - none: No risk detected.
         shared_ptr<string> level_ {};
         // The detection results.
         shared_ptr<vector<Detail::Result>> result_ {};
-        // The moderation suggestion. Valid values: -**block**: The content is non-compliant. -**pass**: The content is compliant.
+        // The moderation suggestion. Valid values:
+        // 
+        // - block: Block the content.
+        // - pass: Allow the content.
+        // - watch: Monitor the content.
+        // - mask: Mask the content.
         shared_ptr<string> suggestion_ {};
-        // The type.
+        // The detection type. Valid values:
+        // - contentModeration: content compliance detection.
+        // - promptAttack: prompt attack detection.
+        // - sensitiveData: sensitive content detection.
+        // - modelHallucination: model hallucination.
+        // - maliciousFile: malicious file detection.
+        // - maliciousUrl: malicious URL detection.
+        // - waterMark: digital watermark identifier.
+        // - customLabel: custom detection agent.
         shared_ptr<string> type_ {};
       };
 
@@ -232,11 +253,16 @@ namespace Models
 
 
     protected:
-      // The data ID of the detection object.
+      // The data ID of the detected object.
       shared_ptr<string> dataId_ {};
       // The detection details.
       shared_ptr<vector<Data::Detail>> detail_ {};
-      // The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.
+      // The moderation suggestion. Valid values:
+      // 
+      // - block: Block the content.
+      // - pass: Allow the content.
+      // - watch: Monitor the content.
+      // - mask: Mask the content.
       shared_ptr<string> suggestion_ {};
     };
 
