@@ -354,6 +354,23 @@ namespace Green20220302
       Models::MultiModalAgentSSEResponse multiModalAgentSSE(const Models::MultiModalAgentSSERequest &request);
 
       /**
+       * @summary Performs asynchronous multimodal detection.
+       *
+       * @param request MultiModalAsyncCancelRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MultiModalAsyncCancelResponse
+       */
+      Models::MultiModalAsyncCancelResponse multiModalAsyncCancelWithOptions(const Models::MultiModalAsyncCancelRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs asynchronous multimodal detection.
+       *
+       * @param request MultiModalAsyncCancelRequest
+       * @return MultiModalAsyncCancelResponse
+       */
+      Models::MultiModalAsyncCancelResponse multiModalAsyncCancel(const Models::MultiModalAsyncCancelRequest &request);
+
+      /**
        * @summary Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
        *
        * @param request MultiModalGuardRequest

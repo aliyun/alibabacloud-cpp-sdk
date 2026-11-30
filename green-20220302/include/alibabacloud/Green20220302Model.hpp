@@ -49,6 +49,9 @@
 #include <alibabacloud/models/MultiModalAgentSSERequest.hpp>
 #include <alibabacloud/models/MultiModalAgentSSEResponseBody.hpp>
 #include <alibabacloud/models/MultiModalAgentSSEResponse.hpp>
+#include <alibabacloud/models/MultiModalAsyncCancelRequest.hpp>
+#include <alibabacloud/models/MultiModalAsyncCancelResponseBody.hpp>
+#include <alibabacloud/models/MultiModalAsyncCancelResponse.hpp>
 #include <alibabacloud/models/MultiModalGuardRequest.hpp>
 #include <alibabacloud/models/MultiModalGuardResponseBody.hpp>
 #include <alibabacloud/models/MultiModalGuardResponse.hpp>

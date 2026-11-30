@@ -902,6 +902,52 @@ MultiModalAgentSSEResponse Client::multiModalAgentSSE(const MultiModalAgentSSERe
 }
 
 /**
+ * @summary Performs asynchronous multimodal detection.
+ *
+ * @param request MultiModalAsyncCancelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return MultiModalAsyncCancelResponse
+ */
+MultiModalAsyncCancelResponse Client::multiModalAsyncCancelWithOptions(const MultiModalAsyncCancelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasService()) {
+    query["Service"] = request.getService();
+  }
+
+  if (!!request.hasServiceParameters()) {
+    query["ServiceParameters"] = request.getServiceParameters();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "MultiModalAsyncCancel"},
+    {"version" , "2022-03-02"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<MultiModalAsyncCancelResponse>();
+}
+
+/**
+ * @summary Performs asynchronous multimodal detection.
+ *
+ * @param request MultiModalAsyncCancelRequest
+ * @return MultiModalAsyncCancelResponse
+ */
+MultiModalAsyncCancelResponse Client::multiModalAsyncCancel(const MultiModalAsyncCancelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return multiModalAsyncCancelWithOptions(request, runtime);
+}
+
+/**
  * @summary Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
  *
  * @param request MultiModalGuardRequest
