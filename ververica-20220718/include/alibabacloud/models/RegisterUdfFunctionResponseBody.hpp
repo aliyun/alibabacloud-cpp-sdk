@@ -87,21 +87,21 @@ namespace Models
 
 
   protected:
-    // The information about the UDF.
+    // The user-defined function information.
     shared_ptr<UdfFunction> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // - The business error code is returned if success is false.
+    //  
+    // - This value is empty if success is true.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // - The business error message is returned if success is false.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - This value is empty if success is true.
     shared_ptr<string> errorMessage_ {};
-    // The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+    // The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

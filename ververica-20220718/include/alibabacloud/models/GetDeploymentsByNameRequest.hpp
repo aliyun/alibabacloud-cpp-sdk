@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to exclude job summary information, such as jobName and status, from the response. Set this to true to return only the JobId and improve performance.
+    // Specifies whether to ignore the job summary information, such as jobName and status, in the response and return only the JobId to improve performance.
     shared_ptr<bool> ignoreJobSummary_ {};
-    // Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, to reduce the response size.
+    // Specifies whether to ignore the resource configuration information, such as parallelism and the number of CUs, to reduce the response data size.
     shared_ptr<bool> ignoreResourceSetting_ {};
   };
 

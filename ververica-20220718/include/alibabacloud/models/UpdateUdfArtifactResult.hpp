@@ -84,10 +84,15 @@ namespace Models
 
 
   protected:
+    // The colliding classes.
     shared_ptr<vector<UdfClass>> collidingClasses_ {};
+    // The update message.
     shared_ptr<string> message_ {};
+    // The missing classes.
     shared_ptr<vector<UdfClass>> missingClasses_ {};
+    // The updated UDF artifact.
     shared_ptr<UdfArtifact> udfArtifact_ {};
+    // Indicates whether the update was successful.
     shared_ptr<bool> updateSuccess_ {};
   };
 

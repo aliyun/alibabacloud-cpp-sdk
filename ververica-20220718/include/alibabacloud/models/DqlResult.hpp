@@ -64,8 +64,11 @@ namespace Models
 
 
   protected:
+    // The index of the corresponding SQL statement.
     shared_ptr<int32_t> statementIndex_ {};
+    // The preview submission result.
     shared_ptr<SubmitPreviewResult> submitPreviewResult_ {};
+    // The list of table query results.
     shared_ptr<vector<TableResult>> tableResults_ {};
   };
 

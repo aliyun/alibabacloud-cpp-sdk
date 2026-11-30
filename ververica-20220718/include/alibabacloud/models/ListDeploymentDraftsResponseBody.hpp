@@ -116,27 +116,27 @@ namespace Models
 
 
   protected:
-    // A list of job drafts that match the query. This parameter is returned if the request is successful. If the request fails, this parameter is empty.
+    // The list of job drafts that meet the query conditions. If success is false, this value is empty.
     shared_ptr<vector<DeploymentDraft>> data_ {};
-    // - If the request fails, the error code is returned.
-    // 
-    // - If the request is successful, this parameter is empty.
+    // - If success is false, the business error code is returned.
+    //  
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the request fails, the error message is returned.
+    // - If success is false, the business error message is returned.
     // 
-    // - If the request is successful, this parameter is empty.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. If this parameter is not empty and its value is not 200, the request failed.
+    // The business status code. If the value is not empty and is not 200, the business processing failed.
     shared_ptr<int32_t> httpCode_ {};
-    // The page number of the returned page.
+    // The page number.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries on the returned page.
+    // The number of elements on the requested page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries that match the query.
+    // The total number of elements that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};
   };
 

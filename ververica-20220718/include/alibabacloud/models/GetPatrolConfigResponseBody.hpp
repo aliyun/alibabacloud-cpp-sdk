@@ -120,9 +120,9 @@ namespace Models
 
 
       protected:
-        // The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
+        // The list of deployment IDs. This parameter is valid only when the scopeType parameter is set to DEPLOYMENTS.
         shared_ptr<vector<string>> deploymentIds_ {};
-        // The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+        // The tag mapping. This parameter is valid only when the scopeType parameter is set to TAGS. The key is the tag name, and the value is a list of tag values.
         shared_ptr<map<string, vector<string>>> tags_ {};
       };
 
@@ -202,24 +202,24 @@ namespace Models
 
 
     protected:
-      // The configuration creation time, in milliseconds (UNIX timestamp).
+      // The time when the configuration was created. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> configCreatedAt_ {};
-      // The configuration update time, in milliseconds (UNIX timestamp).
+      // The time when the configuration was updated. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> configUpdatedAt_ {};
-      // The cron expression that defines the inspection scheduling time.
+      // The cron expression that defines the inspection schedule.
       shared_ptr<string> cron_ {};
-      // Indicates whether inspection is enabled.
+      // Indicates whether the inspection is enabled.
       shared_ptr<bool> enabled_ {};
-      // The namespace.
+      // The project name.
       shared_ptr<string> namespace_ {};
-      // The next inspection time, in milliseconds (UNIX timestamp).
+      // The next inspection time. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> nextPatrolAt_ {};
       // The inspection scope configuration.
       shared_ptr<Data::ScopeConfig> scopeConfig_ {};
       // The inspection scope type. Valid values:
-      // - ALL: inspects all deployments.
-      // - TAGS: filters deployments by tag.
-      // - DEPLOYMENTS: inspects specified deployments.
+      // - ALL: Inspects all deployments.
+      // - TAGS: Filters deployments by tag.
+      // - DEPLOYMENTS: Inspects specified deployments.
       shared_ptr<string> scopeType_ {};
       // The time zone.
       shared_ptr<string> timezone_ {};
@@ -274,17 +274,17 @@ namespace Models
 
 
   protected:
-    // The inspection configuration response data.
+    // The inspection configuration data.
     shared_ptr<GetPatrolConfigResponseBody::Data> data_ {};
-    // The error code. This field is not empty when success is false. This field is empty when success is true.
+    // The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorCode_ {};
-    // The error message. This field is not empty when success is false. This field is empty when success is true.
+    // The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. The value is always 200. Use the success field to determine whether the request was successful.
+    // The HTTP status code. The value is fixed to 200. The success parameter indicates whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

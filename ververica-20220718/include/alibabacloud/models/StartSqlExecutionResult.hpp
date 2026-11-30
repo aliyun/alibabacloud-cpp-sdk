@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // Indicates whether the execution is newly created. A value of false indicates that an existing non-terminal execution is reused.
     shared_ptr<bool> newlyCreated_ {};
+    // The ID of the SQL execution in UUID format.
     shared_ptr<string> sqlExecutionId_ {};
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -87,21 +87,21 @@ namespace Models
 
 
   protected:
-    // The details of the job draft.
+    // The job draft information.
     shared_ptr<DeploymentDraft> data_ {};
-    // - The error code returned if the request fails.
-    // 
-    // - If the request is successful, this parameter is empty.
+    // - If the success parameter is false, a business error code is returned.
+    //  
+    // - If the success parameter is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // - The error message returned if the request fails.
+    // - If the success parameter is false, a business error message is returned.
     // 
-    // - If the request is successful, this parameter is empty.
+    // - If the success parameter is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value other than 200 indicates that the request failed.
+    // The business status code. If the value is not empty and is not 200, the business processing failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

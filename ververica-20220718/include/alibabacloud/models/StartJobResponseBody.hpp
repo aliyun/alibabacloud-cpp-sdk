@@ -97,25 +97,25 @@ namespace Models
 
 
   protected:
-    // The detailed information about the access denial.
+    // The details of the access denial. This is returned only when the user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
-    // - When \\`success\\` is \\`true\\`, the created instance information is returned.
+    // - If success is true, the created instance information is returned.
     // 
-    // - Returns an empty value if \\`success\\` is false.
+    // - If success is false, a null value is returned.
     shared_ptr<Job> data_ {};
-    // - If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.
-    // 
-    // - When success is true, an empty value is returned.
+    // - If success is false, the business error code is returned.
+    //  
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If success is false, a business error message is returned.
+    // - If success is false, the business error message is returned.
     // 
-    // - When \\`success\\` is true, an empty value is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // Fixed value: 200.
+    // The fixed value 200.
     shared_ptr<int32_t> httpCode_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the service request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

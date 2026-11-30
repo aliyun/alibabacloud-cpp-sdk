@@ -69,9 +69,13 @@ namespace Models
 
 
   protected:
+    // The detailed results of the deep check for the job draft.
     shared_ptr<DraftValidationDetail> draftValidationDetail_ {};
+    // The result message of the deep check for the job draft.
     shared_ptr<string> message_ {};
+    // Indicates whether the deep check for the job draft was successful.
     shared_ptr<bool> success_ {};
+    // The status of the asynchronous check task.
     shared_ptr<string> ticketStatus_ {};
   };
 

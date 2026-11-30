@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The data structure that represents the resources for the deployment target.
+    // The data structure that represents the resources of the deployment target.
     shared_ptr<ResourceSpec> body_ {};
-    // The name of the deployment target.
+    // The deployment target name.
     // 
     // This parameter is required.
     shared_ptr<string> deploymentTargetName_ {};

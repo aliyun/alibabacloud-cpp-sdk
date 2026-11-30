@@ -60,8 +60,11 @@ namespace Models
 
 
   protected:
+    // The update time.
     shared_ptr<int64_t> lastUpdateTime_ {};
+    // The IDs of the deployment jobs running on the session cluster.
     shared_ptr<vector<string>> referenceDeploymentIds_ {};
+    // The start time.
     shared_ptr<int64_t> startedAt_ {};
   };
 

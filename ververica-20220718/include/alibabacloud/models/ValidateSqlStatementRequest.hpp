@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The content of the code that you want to verify.
+    // The SQL content to be validated.
     // 
     // This parameter is required.
     shared_ptr<SqlStatementWithContext> body_ {};

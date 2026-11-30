@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // The data structure of the deleted session cluster.
+    // The data structure that represents the deleted session cluster.
     shared_ptr<SessionCluster> data_ {};
-    // This parameter is not empty and indicates the error code if \\`success\\` is \\`false\\`. This parameter is empty if \\`success\\` is \\`true\\`.
+    // The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorCode_ {};
-    // This parameter is not empty and indicates the error message if \\`success\\` is \\`false\\`. This parameter is empty if \\`success\\` is \\`true\\`.
+    // The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value of 200 is returned. The \\`success\\` parameter indicates whether the request was successful.
+    // The business status code. The value is fixed to 200. Use the success parameter to check whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

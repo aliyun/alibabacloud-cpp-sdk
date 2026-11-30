@@ -103,13 +103,21 @@ namespace Models
 
 
   protected:
+    // The creation time of the run event.
     shared_ptr<string> createdAt_ {};
+    // The job ID.
     shared_ptr<string> deploymentId_ {};
+    // The run event ID.
     shared_ptr<string> eventId_ {};
+    // The run event name.
     shared_ptr<string> eventName_ {};
+    // The job instance ID.
     shared_ptr<string> jobId_ {};
+    // The run event message.
     shared_ptr<string> message_ {};
+    // The project.
     shared_ptr<string> namespace_ {};
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

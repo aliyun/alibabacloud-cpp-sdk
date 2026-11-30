@@ -89,6 +89,7 @@ namespace Models
   protected:
     // The computed column.
     shared_ptr<string> expression_ {};
+    // The logical data type of the column.
     shared_ptr<string> logicalType_ {};
     // The metadata information.
     shared_ptr<MetadataInfo> metadataInfo_ {};
@@ -96,9 +97,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // Specifies whether the column can have a null value.
+    // Indicates whether the column is nullable.
     shared_ptr<bool> nullable_ {};
-    // The data type of the column.
+    // The field type.
     shared_ptr<string> type_ {};
   };
 

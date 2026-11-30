@@ -101,8 +101,9 @@ namespace Models
     shared_ptr<string> diagnoseId_ {};
     // The diagnostic time.
     shared_ptr<int64_t> diagnoseTime_ {};
+    // The health score. Valid values: 0 to 100 when not null.
     shared_ptr<int32_t> healthScore_ {};
-    // The namespace.
+    // The project namespace.
     shared_ptr<string> namespace_ {};
     // The risk level.
     shared_ptr<string> riskLevel_ {};

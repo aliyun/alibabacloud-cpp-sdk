@@ -50,7 +50,9 @@ namespace Models
   protected:
     // The deployment mode.
     shared_ptr<string> mode_ {};
-    // The name of the queue used for the deployment.
+    // The name.
+    // - perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.
+    // - session type: Use the session cluster name.
     shared_ptr<string> name_ {};
   };
 

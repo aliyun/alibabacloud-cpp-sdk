@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The path of the Flink UI.
+    // The path of the Flink REST API. For example, you can use /jobs/jobid/config to obtain the configuration information of the job corresponding to the job ID. For more information, see the [Flink community REST API documentation](https://nightlies.apache.org/flink/flink-docs-release-1.19/zh/docs/ops/rest_api/).
     // 
     // This parameter is required.
     shared_ptr<string> flinkApiPath_ {};
@@ -74,15 +74,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
-    // The resource ID.
+    // The ID of the resource. If the resource type is jobs, use the job ID. If the resource type is sessionclusters, use the name of the session cluster.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
     // The type of the resource. Valid values:
-    // 
-    // - jobs
-    // 
-    // - sessionclusters
+    // <ul>
+    // <li>
+    // jobs
+    // </li>
+    // <li>
+    // sessionclusters
+    // </li>
+    // </ul>
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

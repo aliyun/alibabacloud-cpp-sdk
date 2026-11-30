@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The failure time.
     shared_ptr<int64_t> failedAt_ {};
+    // The failure message.
     shared_ptr<string> message_ {};
+    // The failure cause.
     shared_ptr<string> reason_ {};
   };
 

@@ -125,30 +125,31 @@ namespace Models
 
 
   protected:
+    // The details of the access denial. This parameter is returned only when the user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
-    // - An array of job instances for a successful request (when `success` is `true`).
+    // - If success is true, the information of all instances that meet the conditions is returned.
     // 
-    // - An empty array for a failed request (when `success` is `false`).
+    // - If success is false, null is returned.
     shared_ptr<vector<Job>> data_ {};
-    // - The error code for a failed request (when `success` is `false`).
-    // 
-    // - An empty string if the request is successful (when `success` is `true`).
+    // - If success is false, the error code is returned.
+    //  
+    // - If success is true, null is returned.
     shared_ptr<string> errorCode_ {};
-    // - The error message for a failed request (when `success` is `false`).
+    // - If success is false, the error message is returned.
     // 
-    // - An empty string if the request is successful (when `success` is `true`).
+    // - If success is true, null is returned.
     shared_ptr<string> errorMessage_ {};
-    // A fixed value of 200.
+    // The HTTP status code. Fixed value: 200.
     shared_ptr<int32_t> httpCode_ {};
-    // The page number of the returned results.
+    // The page number.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries returned on the current page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries that match the query.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};
   };
 

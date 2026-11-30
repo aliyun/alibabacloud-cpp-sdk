@@ -82,15 +82,15 @@ namespace Models
 
 
   protected:
-    // Job ID
+    // The job ID.
     shared_ptr<string> deploymentId_ {};
-    // Job instance ID
+    // The job instance ID.
     shared_ptr<string> jobId_ {};
-    // Job variables
+    // The job variables.
     shared_ptr<vector<LocalVariable>> localVariables_ {};
-    // Resource queue for job execution
+    // The resource queue for job execution.
     shared_ptr<string> resourceQueueName_ {};
-    // Job start offset settings
+    // The job startup position settings.
     shared_ptr<DeploymentRestoreStrategy> restoreStrategy_ {};
   };
 

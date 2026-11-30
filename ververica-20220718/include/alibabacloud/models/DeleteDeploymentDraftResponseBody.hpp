@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // - If \\`success\\` is \\`false\\`, an error code is returned.
-    // 
-    // - If \\`success\\` is \\`true\\`, this parameter is empty.
+    // - If success is false, the business error code is returned.
+    //  
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If \\`success\\` is \\`false\\`, an error message is returned.
+    // - If success is false, the business error message is returned.
     // 
-    // - If \\`success\\` is \\`true\\`, this parameter is empty.
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value other than 200 indicates that the request failed.
+    // Indicates whether the business request is successful. If this value is not empty and is not 200, the business processing fails.
     shared_ptr<int32_t> httpCode_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -121,15 +121,25 @@ namespace Models
 
 
   protected:
+    // The job ID.
     shared_ptr<string> deploymentId_ {};
+    // The expected state.
     shared_ptr<string> expectedState_ {};
+    // The modification time.
     shared_ptr<string> modifiedAt_ {};
+    // The modifier.
     shared_ptr<string> modifier_ {};
+    // The modifier name.
     shared_ptr<string> modifierName_ {};
+    // The project namespace ID.
     shared_ptr<string> namespace_ {};
+    // The scheduled plan ID.
     shared_ptr<string> scheduledPlanId_ {};
+    // The scheduled plan name.
     shared_ptr<string> scheduledPlanName_ {};
+    // The actual state.
     shared_ptr<string> statusState_ {};
+    // The workspace ID.
     shared_ptr<string> workspace_ {};
   };
 

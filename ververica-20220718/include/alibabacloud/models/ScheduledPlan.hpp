@@ -171,20 +171,35 @@ namespace Models
 
 
   protected:
+    // The creation time.
     shared_ptr<string> createdAt_ {};
+    // The creator.
     shared_ptr<string> creator_ {};
+    // The creator name.
     shared_ptr<string> creatorName_ {};
+    // The job instance ID.
     shared_ptr<string> deploymentId_ {};
+    // The modification time.
     shared_ptr<string> modifiedAt_ {};
+    // The modifier.
     shared_ptr<string> modifier_ {};
+    // The modifier name.
     shared_ptr<string> modifierName_ {};
+    // The scheduled plan name.
     shared_ptr<string> name_ {};
+    // The namespace ID.
     shared_ptr<string> namespace_ {};
+    // The scheduled plan source.
     shared_ptr<string> origin_ {};
+    // The periodic scheduling policies.
     shared_ptr<vector<PeriodicSchedulingPolicy>> periodicSchedulingPolicies_ {};
+    // The scheduled plan ID.
     shared_ptr<string> scheduledPlanId_ {};
+    // The scheduled plan status.
     shared_ptr<string> status_ {};
+    // Indicates whether the scheduled plan is updated by a user.
     shared_ptr<bool> updatedByUser_ {};
+    // The workspace ID.
     shared_ptr<string> workspace_ {};
   };
 

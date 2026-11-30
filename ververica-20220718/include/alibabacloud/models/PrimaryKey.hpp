@@ -77,8 +77,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> constraintName_ {};
+    // CONSTRAINT_TYPE_INVALID;
+    // CONSTRAINT_TYPE_PRIMARY_KEY;
+    // CONSTRAINT_TYPE_UNIQUE;
+    // 
     // This parameter is required.
     shared_ptr<string> constraintType_ {};
+    // Specifies whether the primary key constraint is enforced by the system.
+    // 
     // This parameter is required.
     shared_ptr<bool> enforced_ {};
   };

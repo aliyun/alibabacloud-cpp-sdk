@@ -87,21 +87,21 @@ namespace Models
 
 
   protected:
-    // The lineage information.
+    // The details of the lineage information.
     shared_ptr<LineageInfo> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // - When success is false, returns the business error code.
+    //  
+    // - When success is true, returns an empty value.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // - When success is false, returns the business error message.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - When success is true, returns an empty value.
     shared_ptr<string> errorMessage_ {};
-    // The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+    // The business status code, which is always 200. The success parameter indicates whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

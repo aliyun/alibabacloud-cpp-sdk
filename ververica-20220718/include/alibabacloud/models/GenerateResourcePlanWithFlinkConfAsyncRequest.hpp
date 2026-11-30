@@ -40,7 +40,7 @@ namespace Models
 
 
   protected:
-    // The Flink configuration that is used to generate a resource plan.
+    // The Flink configuration required to generate the resource plan.
     Darabonba::Json body_ {};
   };
 

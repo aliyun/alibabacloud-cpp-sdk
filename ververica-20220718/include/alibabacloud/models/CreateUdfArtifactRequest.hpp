@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The resource file of the UDF.
+    // The custom function resource file.
     // 
     // This parameter is required.
     shared_ptr<UdfArtifact> body_ {};

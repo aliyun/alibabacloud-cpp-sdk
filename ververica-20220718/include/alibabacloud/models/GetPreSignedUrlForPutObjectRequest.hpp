@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The file name.
+    // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};
   };

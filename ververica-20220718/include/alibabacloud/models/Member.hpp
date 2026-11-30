@@ -48,17 +48,11 @@ namespace Models
 
 
   protected:
-    // The member ID.
+    // The member UID.
     // 
     // This parameter is required.
     shared_ptr<string> member_ {};
-    // The role of the member.
-    // 
-    // Valid values:
-    // 
-    // *   EDITOR
-    // *   VIEWER
-    // *   ADMIN
+    // The member role.
     shared_ptr<string> role_ {};
   };
 

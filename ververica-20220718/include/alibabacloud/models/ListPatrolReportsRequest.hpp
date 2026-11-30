@@ -94,32 +94,19 @@ namespace Models
 
 
   protected:
-    // The end time of the query. Unit: milliseconds (UNIX timestamp).
+    // The end time for the query, in milliseconds.
     shared_ptr<int64_t> endDate_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> page_ {};
-    // Filters reports by inspection scope type. Valid values:
-    // 
-    // - ALL
-    // - TAGS
-    // - DEPLOYMENTS
+    // The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.
     shared_ptr<string> scopeType_ {};
     // The number of entries per page. Default value: 20. Maximum value: 200.
     shared_ptr<int32_t> size_ {};
-    // The start time of the query. Unit: milliseconds (UNIX timestamp).
+    // The start time for the query, in milliseconds.
     shared_ptr<int64_t> startDate_ {};
-    // Filters reports by status. Valid values:
-    // 
-    // - PENDING
-    // - IN_PROGRESS
-    // - COMPLETED
-    // - FAILED
+    // The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.
     shared_ptr<string> status_ {};
-    // Filters reports by trigger type. Valid values:
-    // 
-    // - CRON
-    // - MANUAL
-    // - INNER_API
+    // The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.
     shared_ptr<string> triggerType_ {};
   };
 

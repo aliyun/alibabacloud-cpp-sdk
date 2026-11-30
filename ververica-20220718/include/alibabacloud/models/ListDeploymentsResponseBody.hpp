@@ -116,27 +116,24 @@ namespace Models
 
 
   protected:
-    // - When success is true, returns a list of jobs that meet the query conditions;
-    // 
-    // - When success is false, returns an empty value.
+    // - If success is true, the list of jobs that meet the query conditions is returned.
+    // - If success is false, a null value is returned.
     shared_ptr<vector<Deployment>> data_ {};
-    // - When success is false, returns a business error code;
-    // 
-    // - When success is true, returns an empty value.
+    // - If success is false, the business error code is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // - When success is false, returns a business error message;
-    // 
-    // - When success is true, returns an empty value.
+    // - If success is false, the business error message is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // Static field with a fixed value of 200.
+    // Fixed value: 200.
     shared_ptr<int32_t> httpCode_ {};
-    // Pagination parameter: page index, indicating the requested page number.
+    // The index of the requested page.
     shared_ptr<int32_t> pageIndex_ {};
-    // Pagination parameter: the number of elements on the requested page.
+    // The number of elements on the requested page.
     shared_ptr<int32_t> pageSize_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request succeeded.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
     // The total number of elements that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};

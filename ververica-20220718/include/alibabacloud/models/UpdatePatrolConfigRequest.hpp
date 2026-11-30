@@ -127,9 +127,9 @@ namespace Models
 
 
   protected:
-    // The cron expression that defines the inspection scheduling time.
+    // The Cron expression that defines the inspection schedule.
     shared_ptr<string> cron_ {};
-    // Specifies whether to enable the inspection.
+    // Specifies whether to enable inspection.
     shared_ptr<bool> enabled_ {};
     // The inspection scope configuration.
     shared_ptr<UpdatePatrolConfigRequest::ScopeConfig> scopeConfig_ {};

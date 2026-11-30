@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The name of the class that corresponds to the UDF.
+    // The class name of the custom function.
     // 
     // This parameter is required.
     shared_ptr<string> className_ {};
-    // The name of the resource that corresponds to the UDF that you want to delete.
+    // The name of the custom function resource associated with the custom function to delete.
     // 
     // This parameter is required.
     shared_ptr<string> udfArtifactName_ {};

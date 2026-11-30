@@ -161,19 +161,33 @@ namespace Models
 
 
   protected:
+    // The creation time.
     shared_ptr<string> createdAt_ {};
+    // The creator.
     shared_ptr<string> creator_ {};
+    // The creator name.
     shared_ptr<string> creatorName_ {};
+    // The job ID.
     shared_ptr<string> deploymentId_ {};
+    // The execution ID.
     shared_ptr<string> jobResourceUpgradingId_ {};
+    // The modification time.
     shared_ptr<string> modifiedAt_ {};
+    // The modifier.
     shared_ptr<string> modifier_ {};
+    // The modifier name.
     shared_ptr<string> modifierName_ {};
+    // The execution name.
     shared_ptr<string> name_ {};
+    // The namespace ID.
     shared_ptr<string> namespace_ {};
+    // The execution source.
     shared_ptr<string> origin_ {};
+    // The job instance ID.
     shared_ptr<string> originJobId_ {};
+    // The job resource change status.
     shared_ptr<ScheduledPlanExecutedStatus> status_ {};
+    // The workspace ID.
     shared_ptr<string> workspace_ {};
   };
 

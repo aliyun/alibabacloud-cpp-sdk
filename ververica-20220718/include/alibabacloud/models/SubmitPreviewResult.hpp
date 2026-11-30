@@ -61,8 +61,11 @@ namespace Models
 
 
   protected:
+    // The query ID.
     shared_ptr<string> queryId_ {};
+    // session id
     shared_ptr<string> sessionId_ {};
+    // The list of result table schemas returned by the SQL query preview.
     shared_ptr<vector<TableSchema>> tableSchemas_ {};
   };
 

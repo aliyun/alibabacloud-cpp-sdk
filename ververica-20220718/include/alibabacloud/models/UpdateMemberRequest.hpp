@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The permission information about the member.
+    // The details of the member authorization information.
     shared_ptr<Member> body_ {};
   };
 

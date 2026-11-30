@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The statement index.
     shared_ptr<int32_t> index_ {};
+    // The error or status information.
     shared_ptr<string> message_ {};
+    // The single SQL script.
     shared_ptr<string> sqlScript_ {};
+    // The statement status.
     shared_ptr<string> statusState_ {};
+    // The statement type (DQL / DML_OR_DDL).
     shared_ptr<string> type_ {};
   };
 

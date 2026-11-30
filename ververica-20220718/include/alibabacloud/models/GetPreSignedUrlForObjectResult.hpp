@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The JAR storage path.
     shared_ptr<string> jarUrl_ {};
+    // The presigned URL.
     shared_ptr<string> preSignedUrl_ {};
   };
 

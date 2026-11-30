@@ -237,7 +237,7 @@ namespace Models
       protected:
         // The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.
         shared_ptr<vector<string>> deploymentIds_ {};
-        // The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+        // The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
         shared_ptr<map<string, vector<string>>> tags_ {};
       };
 
@@ -311,11 +311,11 @@ namespace Models
 
 
         protected:
-          // The number of critical-level jobs.
+          // The number of jobs at the Critical level.
           shared_ptr<int32_t> critical_ {};
-          // The number of info-level jobs.
+          // The number of jobs at the Info level.
           shared_ptr<int32_t> info_ {};
-          // The number of warning-level jobs.
+          // The number of jobs at the Warning level.
           shared_ptr<int32_t> warning_ {};
         };
 
@@ -501,7 +501,7 @@ namespace Models
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> completedAt_ {};
-      // The creation time.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createdAt_ {};
@@ -519,7 +519,7 @@ namespace Models
       shared_ptr<string> triggerType_ {};
       // The list of unhealthy jobs.
       shared_ptr<vector<Data::UnhealthyJobs>> unhealthyJobs_ {};
-      // The update time.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> updatedAt_ {};
@@ -576,15 +576,15 @@ namespace Models
   protected:
     // The inspection report details.
     shared_ptr<GetPatrolReportDetailResponseBody::Data> data_ {};
-    // The business error code. This value is not empty when success is false. This value is empty when success is true.
+    // The business error code. This value is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The business error message. This value is not empty when success is false. This value is empty when success is true.
+    // The business error message. This value is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is always 200. Use success to determine whether the business request was successful.
+    // The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

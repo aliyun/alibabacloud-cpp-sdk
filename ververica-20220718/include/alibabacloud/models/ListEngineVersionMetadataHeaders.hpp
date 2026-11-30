@@ -52,7 +52,7 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The workspace ID.
+    // The workspace ID. You can view the ID by clicking **More** > **Workspace Details** for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the workspace for which you have edit permissions. The returned value is WorkspaceId.
     // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};

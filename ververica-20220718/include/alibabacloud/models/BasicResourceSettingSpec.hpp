@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The number of CPU cores.
     shared_ptr<double> cpu_ {};
-    // The capacity of the memory. Unit: GiB.
+    // The memory size, in GiB.
     shared_ptr<string> memory_ {};
   };
 

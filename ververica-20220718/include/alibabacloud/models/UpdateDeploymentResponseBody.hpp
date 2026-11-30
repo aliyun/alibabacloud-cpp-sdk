@@ -87,23 +87,23 @@ namespace Models
 
 
   protected:
-    // - If the value of success was true, the information about the deployment after the update was returned.
+    // - If success is true, the updated job information is returned.
     // 
-    // - If the value of success was false, a null value was returned.
+    // - If success is false, a null value is returned.
     shared_ptr<Deployment> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // - If success is false, a business error code is returned.
+    //  
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // - If success is false, a business error message is returned.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The value was fixed to 200.
+    // The fixed value 200.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

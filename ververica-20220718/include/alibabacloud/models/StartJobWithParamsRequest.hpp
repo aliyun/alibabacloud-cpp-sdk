@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // Parameters to start the job instance.
+    // The startup parameters for the job instance.
     shared_ptr<JobStartParameters> body_ {};
   };
 

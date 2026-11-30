@@ -121,25 +121,25 @@ namespace Models
 
 
   protected:
-    // Creator UID.
+    // The UID of the creator.
     shared_ptr<string> creator_ {};
-    // Deployment execution mode.
+    // The execution mode of the deployment.
     shared_ptr<string> executionMode_ {};
-    // Label name.
+    // The label name.
     shared_ptr<string> labelKey_ {};
-    // Tag values. Multiple values are separated by semicolons.
+    // The label values. Separate multiple values with semicolons.
     shared_ptr<string> labelValueArray_ {};
-    // Modifier UID.
+    // The UID of the modifier.
     shared_ptr<string> modifier_ {};
-    // Deployment name.
+    // The deployment name.
     shared_ptr<string> name_ {};
-    // Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.
+    // The index of the requested page. Minimum value: 1. Default value: 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.
+    // The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // Sorting method. Supports returning data in descending order by creation time or updated time.
+    // The sorting method. Data can be returned in descending order of creation time or modification time.
     shared_ptr<string> sortName_ {};
-    // The status of the latest job for the deployment.
+    // The latest job status of the deployment.
     shared_ptr<string> status_ {};
   };
 

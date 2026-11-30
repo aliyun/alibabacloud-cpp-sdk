@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The resources for the deployment target.
+    // The deployment target resource.
     shared_ptr<Resource> body_ {};
-    // The name of the deployment target.
+    // The deployment target name.
     // 
     // This parameter is required.
     shared_ptr<string> deploymentTargetName_ {};

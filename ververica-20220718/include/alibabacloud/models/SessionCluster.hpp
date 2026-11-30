@@ -199,22 +199,39 @@ namespace Models
 
 
   protected:
+    // The resource settings.
     shared_ptr<BasicResourceSetting> basicResourceSetting_ {};
+    // The creation time.
     shared_ptr<int64_t> createdAt_ {};
+    // The creator.
     shared_ptr<string> creator_ {};
+    // The name of the creator.
     shared_ptr<string> creatorName_ {};
+    // The deployment target.
     shared_ptr<string> deploymentTargetName_ {};
+    // The DPI engine version.
     shared_ptr<string> engineVersion_ {};
+    // The Flink configuration.
     Darabonba::Json flinkConf_ {};
+    // The job labels.
     Darabonba::Json labels_ {};
+    // The log configuration.
     shared_ptr<Logging> logging_ {};
+    // The modification time.
     shared_ptr<int64_t> modifiedAt_ {};
+    // The modifier.
     shared_ptr<string> modifier_ {};
+    // The name of the modifier.
     shared_ptr<string> modifierName_ {};
+    // The name of the session cluster.
     shared_ptr<string> name_ {};
+    // The namespace.
     shared_ptr<string> namespace_ {};
+    // The ID of the session cluster.
     shared_ptr<string> sessionClusterId_ {};
+    // The status information of the session cluster.
     shared_ptr<SessionClusterStatus> status_ {};
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

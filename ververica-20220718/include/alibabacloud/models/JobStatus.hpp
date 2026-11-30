@@ -81,20 +81,21 @@ namespace Models
 
 
   protected:
-    // The status of the current job. Valid values:
-    // 
-    // *   STARTING
-    // *   RUNNING
-    // *   CANCELLING
-    // *   FAILED
-    // *   CANCELLED
-    // *   FINISHED
+    // The current status of the instance. Valid values:
+    // - STARTING: Starting.
+    // - RUNNING: Running.
+    // - CANCELLING: Stopping.
+    // - FAILED: Failed.
+    // - CANCELLED: Stopped.
+    // - FINISHED: Completed.
     shared_ptr<string> currentJobStatus_ {};
-    // The information about the job failure. This parameter is valid when the value of the currentJobStatus parameter is FAILED.
+    // The instance failure information. This data structure has a value when the job status is FAILED.
     shared_ptr<JobFailure> failure_ {};
+    // The health score. The value ranges from 0 to 100 when it is not empty.
     shared_ptr<int32_t> healthScore_ {};
+    // The risk level.
     shared_ptr<string> riskLevel_ {};
-    // The details of the job. This parameter is valid when the value of the currentJobStatus parameter is RUNNING.
+    // The instance running information. This data structure has a value when the job status is RUNNING.
     shared_ptr<JobStatusRunning> running_ {};
   };
 

@@ -64,8 +64,11 @@ namespace Models
 
 
   protected:
+    // The allocated resources.
     shared_ptr<ResourceSpec> limit_ {};
+    // The guaranteed resources.
     shared_ptr<ResourceSpec> request_ {};
+    // The used resources.
     shared_ptr<ResourceSpec> used_ {};
   };
 

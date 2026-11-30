@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The project name.
     shared_ptr<string> namespace_ {};
+    // The user role.
     shared_ptr<string> role_ {};
+    // The workspace ID.
     shared_ptr<string> workspaceId_ {};
   };
 

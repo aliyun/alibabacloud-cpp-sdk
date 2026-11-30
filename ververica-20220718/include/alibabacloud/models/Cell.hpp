@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The string value of the cell.
     shared_ptr<string> value_ {};
   };
 

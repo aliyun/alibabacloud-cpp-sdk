@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The parameter that is used to create the variable.
+    // The data content for creating a variable.
     // 
     // This parameter is required.
     shared_ptr<Variable> body_ {};

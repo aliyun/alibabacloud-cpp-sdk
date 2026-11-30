@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the job draft to be validated.
     shared_ptr<string> deploymentDraftId_ {};
+    // The name of the deployment target used for validation.
     shared_ptr<string> deploymentTargetName_ {};
   };
 

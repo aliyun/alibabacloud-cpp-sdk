@@ -416,6 +416,10 @@
 #include <alibabacloud/models/ListSessionClustersHeaders.hpp>
 #include <alibabacloud/models/ListSessionClustersResponseBody.hpp>
 #include <alibabacloud/models/ListSessionClustersResponse.hpp>
+#include <alibabacloud/models/ListUploadedArtifactsHeaders.hpp>
+#include <alibabacloud/models/ListUploadedArtifactsRequest.hpp>
+#include <alibabacloud/models/ListUploadedArtifactsResponseBody.hpp>
+#include <alibabacloud/models/ListUploadedArtifactsResponse.hpp>
 #include <alibabacloud/models/ListVariablesHeaders.hpp>
 #include <alibabacloud/models/ListVariablesRequest.hpp>
 #include <alibabacloud/models/ListVariablesResponseBody.hpp>

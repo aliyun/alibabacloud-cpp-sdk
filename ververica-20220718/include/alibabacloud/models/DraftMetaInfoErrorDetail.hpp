@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The error message of the metadata validation.
     shared_ptr<string> message_ {};
+    // The reason for the metadata validation failure.
     shared_ptr<string> reason_ {};
   };
 

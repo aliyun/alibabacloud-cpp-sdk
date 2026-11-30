@@ -89,19 +89,19 @@ namespace Models
   protected:
     // The deployment result of the job draft.
     shared_ptr<AsyncDraftDeployResult> data_ {};
-    // - The error code. This parameter is returned when the request fails.
-    // 
-    // - If the request is successful, this parameter is empty.
+    // - If success is false, the business error code is returned.
+    //  
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - The error message. This parameter is returned when the request fails.
+    // - If success is false, the business error message is returned.
     // 
-    // - If the request is successful, this parameter is empty.
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value other than 200 indicates that the request failed.
+    // The business status code. If the value is not empty and is not 200, the business processing failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

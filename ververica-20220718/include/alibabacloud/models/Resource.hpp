@@ -53,7 +53,10 @@ namespace Models
 
 
   protected:
+    // The specification configuration of the elastic resource.
     shared_ptr<ResourceSpec> elasticResource_ {};
+    // The fixed resource.
+    // 
     // This parameter is required.
     shared_ptr<ResourceSpec> fixedResource_ {};
   };

@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The ID of the execution instance for the workflow node.
     shared_ptr<string> executionId_ {};
+    // The name of the project workspace.
     shared_ptr<string> namespace_ {};
+    // The ID of the resource associated with the workflow node.
     shared_ptr<string> resourceId_ {};
+    // The execution status of the workflow node.
     shared_ptr<string> status_ {};
+    // The type of the workflow node.
     shared_ptr<string> type_ {};
+    // The workspace ID.
     shared_ptr<string> workspace_ {};
   };
 

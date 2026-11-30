@@ -61,8 +61,11 @@ namespace Models
 
 
   protected:
+    // The message returned when retrieving the query result.
     shared_ptr<string> resultMessage_ {};
+    // The type of the query result.
     shared_ptr<string> resultType_ {};
+    // The list of result tables in the query result.
     shared_ptr<vector<TableResult>> tableResults_ {};
   };
 

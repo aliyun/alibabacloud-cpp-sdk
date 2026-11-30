@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The parameters to stop the job instance.
+    // The parameters for stopping a job instance.
     // 
     // This parameter is required.
     shared_ptr<StopJobRequestBody> body_ {};

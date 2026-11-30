@@ -61,13 +61,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> deploymentId_ {};
-    // The description of the savepoint.
+    // The description of the job snapshot.
     shared_ptr<string> description_ {};
     // Specifies whether to use the native format mode. Valid values:
     // 
-    // - true: The native format mode is used.
+    // - true: Use.
     // 
-    // - false: The native format mode is not used.
+    // - false: Do not use.
     shared_ptr<bool> nativeFormat_ {};
   };
 

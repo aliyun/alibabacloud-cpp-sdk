@@ -87,21 +87,21 @@ namespace Models
 
 
   protected:
-    // The folder information data structure.
+    // The data structure of the folder information.
     shared_ptr<Folder> data_ {};
-    // - When success is false, a business error code is returned.
+    // - When success is false, the business error code is returned.
     //  
     // - When success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - When success is false, a business error message is returned.
+    // - When success is false, the business error message is returned.
     // 
     // - When success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The business status code. If this value is not empty and is not 200, the business request failed.
+    // The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful. If this parameter is not empty and its value is not 200, the business processing failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

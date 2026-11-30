@@ -77,7 +77,7 @@ namespace Models
 
 
     protected:
-      // The generated report ID.
+      // The ID of the generated report.
       shared_ptr<string> reportId_ {};
       // The report status.
       shared_ptr<string> status_ {};
@@ -130,13 +130,13 @@ namespace Models
 
 
   protected:
-    // The response data of the triggered inspection.
+    // The response data for the triggered inspection.
     shared_ptr<TriggerPatrolResponseBody::Data> data_ {};
-    // When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.
+    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.
+    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is uniformly 200. Use success to determine whether the business request is successful.
+    // The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

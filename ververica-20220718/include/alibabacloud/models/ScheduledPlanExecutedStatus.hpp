@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The restart type.
     shared_ptr<string> restartType_ {};
+    // The current status.
     shared_ptr<string> statusState_ {};
   };
 

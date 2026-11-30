@@ -169,11 +169,11 @@ namespace Models
 
 
     protected:
-      // The original tool parameter key-value pairs.
+      // The original key-value pairs of the tool parameters.
       Darabonba::Json args_ {};
       // The display name of the tool.
       shared_ptr<string> displayName_ {};
-      // The approval item ID, used when returning hitlDecisions.
+      // The ID of the approval item, which is used when passing back hitlDecisions.
       shared_ptr<string> hitlId_ {};
       // The name of the intercepted tool.
       shared_ptr<string> toolName_ {};
@@ -288,31 +288,31 @@ namespace Models
 
 
   protected:
-    // Indicates whether this text segment is complete (the last segment of the message it belongs to).
+    // Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.
     shared_ptr<bool> completed_ {};
     // The localized display name of the tool.
     shared_ptr<string> displayName_ {};
-    // The error message when the tool call fails (only when success is false).
+    // The error message when the call fails. This parameter is returned only when success is false.
     shared_ptr<string> errorMessage_ {};
-    // The error type when the tool call fails (only when success is false).
+    // The error type when the call fails. This parameter is returned only when success is false.
     shared_ptr<string> errorType_ {};
     // The event type.
     shared_ptr<string> event_ {};
-    // The tool input key-value pairs. The structure varies depending on the toolName.
+    // The key-value pairs of the tool input parameters. The structure varies based on the toolName.
     Darabonba::Json input_ {};
-    // The list of items pending approval.
+    // The list of pending approval items.
     shared_ptr<vector<ChatAiAgentResponseBody::Items>> items_ {};
-    // The error message (for error events).
+    // The error message for an error event.
     shared_ptr<string> message_ {};
-    // The session ID for this conversation.
+    // The ID of the current session.
     shared_ptr<string> sessionId_ {};
-    // Indicates whether the tool calling invoke is successful.
+    // Specifies whether the tool invoke is successful.
     shared_ptr<string> success_ {};
     // The text output from the assistant.
     shared_ptr<string> text_ {};
-    // The tool calling ID, used to pair the invoke call and result.
+    // The tool invoke ID, which is used to pair the invoke and result.
     shared_ptr<string> toolCallId_ {};
-    // The tool function name.
+    // The name of the tool function.
     shared_ptr<string> toolName_ {};
     // The token usage.
     shared_ptr<ChatAiAgentResponseBody::Usage> usage_ {};

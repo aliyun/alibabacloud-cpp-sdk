@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+      // The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.
       shared_ptr<string> ticketId_ {};
     };
 
@@ -120,15 +120,15 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<ValidateDeploymentDraftAsyncResponseBody::Data> data_ {};
-    // The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+    // The business error code. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+    // The business error message. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The status code. This is always 200. Use the success parameter to determine if the request was successful.
+    // The business status code, which is always 200. The success field indicates whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

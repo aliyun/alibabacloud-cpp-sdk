@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The report date in ISO format such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId. This parameter is used to retrieve the latest report for the specified date.
+    // The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.
     shared_ptr<string> date_ {};
-    // The report ID. Specify either this parameter or date. The reportId parameter takes priority over the date parameter.
+    // The report ID. Specify either this parameter or date. The reportId parameter takes precedence.
     shared_ptr<string> reportId_ {};
-    // The time zone. Used together with the date parameter. Default value: UTC.
+    // The time zone used in conjunction with the date parameter. Default value: UTC.
     shared_ptr<string> timezone_ {};
   };
 

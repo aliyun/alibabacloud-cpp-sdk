@@ -116,19 +116,25 @@ namespace Models
 
 
   protected:
-    // - If the value of success was false, a null value was returned.
+    // The data.
     // 
-    // - If the value of success was true, the authorization information was returned.
+    // - If success is false, no value is returned.
+    // 
+    // - If success is true, the authorization information is returned.
     shared_ptr<vector<Member>> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // The error code.
+    //  
+    // - If success is false, an error code is returned.
+    //  
+    // - If success is true, no value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // The error message.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - If success is false, an error message is returned.
+    // 
+    // - If success is true, no value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+    // The HTTP status code. The value is always 200. Use the success field to check whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The page number.
     shared_ptr<int32_t> pageIndex_ {};
@@ -136,9 +142,9 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};
   };
 

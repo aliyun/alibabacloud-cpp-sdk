@@ -84,23 +84,23 @@ namespace Models
 
 
   protected:
-    // - If the value of success was true, the result of the proxy request was returned.
+    // - If the success parameter is set to true, the result of the proxy request is returned.
     // 
-    // - If the value of success was false, a null value was returned.
+    // - If the success parameter is set to false, an empty value is returned.
     shared_ptr<string> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // - If the success parameter is set to false, the business error code is returned.
+    //  
+    // - If the success parameter is set to true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // - If the success parameter is set to false, the business error message is returned.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - If the success parameter is set to true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The value was fixed to 200.
+    // The HTTP status code. The value is fixed as 200.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

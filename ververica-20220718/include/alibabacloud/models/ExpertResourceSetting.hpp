@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The basic resource configuration of the JobManager.
+    // The basic resource settings for JobManager.
     shared_ptr<BasicResourceSettingSpec> jobmanagerResourceSettingSpec_ {};
-    // The resource configuration plan of the deployment in expert mode.
+    // The resource configuration plan for expert mode.
     shared_ptr<string> resourcePlan_ {};
   };
 

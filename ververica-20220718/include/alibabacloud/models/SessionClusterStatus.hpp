@@ -63,8 +63,11 @@ namespace Models
 
 
   protected:
+    // The current status of the session cluster.
     shared_ptr<string> currentSessionClusterStatus_ {};
+    // The session cluster failure information.
     shared_ptr<SessionClusterFailureInfo> failure_ {};
+    // The session cluster running information.
     shared_ptr<SessionClusterRunningInfo> running_ {};
   };
 

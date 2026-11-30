@@ -122,7 +122,7 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message returned if the request fails. This parameter is empty if the request is successful.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine if the request was successful.
+    // The HTTP status code. The value is always 200. Use the \`success\` parameter to determine if the request was successful.
     shared_ptr<int32_t> httpCode_ {};
     // A paging parameter that specifies the page index to return.
     shared_ptr<int32_t> pageIndex_ {};

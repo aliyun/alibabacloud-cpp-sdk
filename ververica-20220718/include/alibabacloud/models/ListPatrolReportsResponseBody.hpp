@@ -167,7 +167,7 @@ namespace Models
         protected:
           // The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
           shared_ptr<vector<string>> deploymentIds_ {};
-          // The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+          // The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
           shared_ptr<map<string, vector<string>>> tags_ {};
         };
 
@@ -323,7 +323,7 @@ namespace Models
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mmZ
         shared_ptr<string> completedAt_ {};
-        // The creation time.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mmZ
         shared_ptr<string> createdAt_ {};
@@ -331,9 +331,9 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The number of inspected jobs.
         shared_ptr<int32_t> inspectedJobs_ {};
-        // The namespace.
+        // The project name.
         shared_ptr<string> namespace_ {};
-        // The number of jobs with delay and backpressure.
+        // The number of jobs with latency and backpressure.
         shared_ptr<int32_t> problemDelayBackpressureCount_ {};
         // The number of jobs with unhealthy checkpoints.
         shared_ptr<int32_t> problemUnhealthyCheckpointCount_ {};
@@ -341,11 +341,11 @@ namespace Models
         shared_ptr<int32_t> problemUnhealthyCount_ {};
         // The report ID.
         shared_ptr<string> reportId_ {};
-        // The number of jobs with a Critical risk level.
+        // The number of jobs with a critical risk level.
         shared_ptr<int32_t> riskCriticalCount_ {};
-        // The number of jobs with an Info risk level.
+        // The number of jobs with an info risk level.
         shared_ptr<int32_t> riskInfoCount_ {};
-        // The number of jobs with a Warning risk level.
+        // The number of jobs with a warning risk level.
         shared_ptr<int32_t> riskWarningCount_ {};
         // The inspection scope configuration.
         shared_ptr<Items::ScopeConfig> scopeConfig_ {};
@@ -361,7 +361,7 @@ namespace Models
         shared_ptr<int32_t> totalJobs_ {};
         // The trigger type.
         shared_ptr<string> triggerType_ {};
-        // The update time.
+        // The update time. The value is a UNIX timestamp in milliseconds.
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mmZ
         shared_ptr<string> updatedAt_ {};
@@ -406,9 +406,9 @@ namespace Models
       shared_ptr<vector<Data::Items>> items_ {};
       // The current page number.
       shared_ptr<int32_t> page_ {};
-      // The number of records per page.
+      // The number of entries per page.
       shared_ptr<int32_t> size_ {};
-      // The total number of records.
+      // The total number of entries.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -459,17 +459,17 @@ namespace Models
 
 
   protected:
-    // The paginated data of inspection reports.
+    // The paged data of inspection reports.
     shared_ptr<ListPatrolReportsResponseBody::Data> data_ {};
-    // The business error code. This value is not empty when success is false. This value is empty when success is true.
+    // The business error code. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The business error message. This value is not empty when success is false. This value is empty when success is true.
+    // The business error message. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is always 200. Use the success field to determine whether the business request was successful.
+    // The business status code, which is always 200. Use the success field to determine whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

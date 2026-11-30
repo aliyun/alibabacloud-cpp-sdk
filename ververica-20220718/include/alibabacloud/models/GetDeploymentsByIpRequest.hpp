@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The destination IP address. This parameter is used to match the destination sink address of a job.
+    // The destination IP address, which is used to match the destination write address of the job.
     shared_ptr<string> dstIp_ {};
-    // The destination port. Use this parameter with dstIp.
+    // The destination port, which is used together with dstIp.
     shared_ptr<string> dstPort_ {};
-    // Specifies whether to exclude the job summary from the response. If you exclude the summary, only deployment information is returned. This improves performance.
+    // Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.
     shared_ptr<bool> ignoreJobSummary_ {};
-    // Specifies whether to exclude resource configuration information. This reduces the size of the returned data.
+    // Specifies whether to ignore the resource configuration information to reduce the response size.
     shared_ptr<bool> ignoreResourceSetting_ {};
-    // The source IP address. This parameter is used to match the input source address of a job.
+    // The source IP address, which is used to match the input source address of the job.
     shared_ptr<string> srcIp_ {};
-    // The source port. Use this parameter with srcIp for an exact match of the connection.
+    // The source port, which is used together with srcIp for an exact match of the connection.
     shared_ptr<string> srcPort_ {};
   };
 

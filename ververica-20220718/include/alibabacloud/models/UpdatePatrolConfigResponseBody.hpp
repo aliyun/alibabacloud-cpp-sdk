@@ -202,17 +202,17 @@ namespace Models
 
 
     protected:
-      // The configuration creation time, in milliseconds (UNIX timestamp).
+      // The time when the configuration was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> configCreatedAt_ {};
-      // The configuration update time, in milliseconds (UNIX timestamp).
+      // The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> configUpdatedAt_ {};
-      // The cron expression that defines the inspection scheduling time.
+      // The Cron expression that defines the inspection schedule.
       shared_ptr<string> cron_ {};
-      // Specifies whether to enable the inspection.
+      // Specifies whether to enable inspection.
       shared_ptr<bool> enabled_ {};
-      // The namespace.
+      // The project name.
       shared_ptr<string> namespace_ {};
-      // The next inspection time, in milliseconds (UNIX timestamp).
+      // The next inspection time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> nextPatrolAt_ {};
       // The inspection scope configuration.
       shared_ptr<Data::ScopeConfig> scopeConfig_ {};
@@ -271,17 +271,17 @@ namespace Models
 
 
   protected:
-    // The inspection configuration response data.
+    // The response data for the inspection configuration.
     shared_ptr<UpdatePatrolConfigResponseBody::Data> data_ {};
-    // The error code. This parameter is not empty when success is false. This parameter is empty when success is true.
+    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is not empty when success is false. This parameter is empty when success is true.
+    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.
+    // The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

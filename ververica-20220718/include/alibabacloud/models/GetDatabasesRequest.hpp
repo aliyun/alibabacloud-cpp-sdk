@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The database name. If this parameter is left empty, information about all databases is returned.
+    // The database name. If this parameter is left empty, the information of all databases is returned.
     shared_ptr<string> databaseName_ {};
   };
 

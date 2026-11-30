@@ -112,18 +112,23 @@ namespace Models
 
 
   protected:
+    // Specifies whether to run the query script in batch mode.
     shared_ptr<string> batchMode_ {};
+    // The description of the query script file.
     shared_ptr<string> description_ {};
-    // The query script name. This field is required when creating a SqlFile.
+    // The name of the query script. This field is required when you create a SqlFile.
     shared_ptr<string> name_ {};
+    // The name of the project workspace.
     shared_ptr<string> namespace_ {};
-    // The parent folder ID. This field is required when creating a SqlFile.
+    // The ID of the parent folder. This field is required when you create a SqlFile.
     shared_ptr<string> parentId_ {};
-    // The session cluster for running the query script. This field is required when creating a SqlFile.
+    // The session cluster used to run the query script. This field is required when you create a SqlFile.
     shared_ptr<string> sessionClusterName_ {};
+    // The unique ID of the query script file.
     shared_ptr<string> sqlFileId_ {};
-    // The SQL script. This field is required when creating a SqlFile.
+    // The SQL script. This field is required when you create a SqlFile.
     shared_ptr<string> sqlScript_ {};
+    // The workspace ID.
     shared_ptr<string> workspace_ {};
   };
 

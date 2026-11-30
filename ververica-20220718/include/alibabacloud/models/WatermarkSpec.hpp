@@ -57,10 +57,11 @@ namespace Models
 
 
   protected:
-    // The column of the event time attribute.
+    // The column for the event time property.
     shared_ptr<string> column_ {};
     // The watermark expression.
     shared_ptr<string> watermarkExpression_ {};
+    // The watermark type.
     shared_ptr<string> watermarkType_ {};
   };
 

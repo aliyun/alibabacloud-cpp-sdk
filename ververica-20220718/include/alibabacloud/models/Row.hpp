@@ -42,6 +42,7 @@ namespace Models
 
 
   protected:
+    // The list of cells corresponding to each column in the row.
     shared_ptr<vector<Cell>> cells_ {};
   };
 

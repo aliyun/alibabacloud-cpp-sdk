@@ -79,7 +79,7 @@ namespace Models
     protected:
       // The supplementary information about stopping the query script.
       shared_ptr<string> message_ {};
-      // Indicates whether the stop instruction was successfully initiated.
+      // Indicates whether the stop command is successfully initiated.
       shared_ptr<bool> success_ {};
     };
 
@@ -132,15 +132,15 @@ namespace Models
   protected:
     // SqlExecutionStopResult
     shared_ptr<StopSqlExecutionResponseBody::Data> data_ {};
-    // The business error code. This parameter is not empty when success is false. This parameter is empty when success is true.
+    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The business error message. This parameter is not empty when success is false. This parameter is empty when success is true.
+    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is always 200. Use success to determine whether the business request was successful.
+    // The business status code, which is always 200. The success parameter indicates whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

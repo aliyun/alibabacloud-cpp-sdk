@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // The returned data, which represents the details of SQL validation results.
+    // The details of the SQL validation result.
     shared_ptr<SqlStatementValidationResult> data_ {};
-    // If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+    // The business error code. This parameter is not empty when success is false and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+    // The business error message. This parameter is not empty when success is false and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The status code returned. The value was fixed to 200.
+    // The business status code, which is always 200.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

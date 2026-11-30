@@ -61,10 +61,11 @@ namespace Models
 
 
   protected:
-    // The ID of the collect sink operator.
+    // The ID of the collect sink operator corresponding to the result table.
     shared_ptr<string> collectSinkOperatorId_ {};
+    // The change information for each row in the result table.
     shared_ptr<vector<RowUpdate>> rowUpdates_ {};
-    // The name of the table.
+    // The name of the result table.
     shared_ptr<string> tableName_ {};
   };
 

@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The parameter object for the job draft.
+    // The job draft parameter object.
     shared_ptr<DraftValidateParams> body_ {};
   };
 

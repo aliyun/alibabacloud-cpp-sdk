@@ -64,8 +64,11 @@ namespace Models
 
 
   protected:
+    // The list of fault details for the data validation of the job draft metadata.
     shared_ptr<vector<DraftMetaInfoErrorDetail>> draftMetaInfoErrorDetails_ {};
+    // The error details of the SQL check.
     shared_ptr<ValidationErrorDetails> sqlErrorDetail_ {};
+    // The SQL check result.
     shared_ptr<string> sqlValidationResult_ {};
   };
 

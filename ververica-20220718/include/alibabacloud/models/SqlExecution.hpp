@@ -144,17 +144,29 @@ namespace Models
 
 
   protected:
+    // Specifies whether the batch mode is used.
     shared_ptr<bool> batchMode_ {};
+    // The description.
     shared_ptr<string> description_ {};
+    // The error or status message.
     shared_ptr<string> message_ {};
+    // The name.
     shared_ptr<string> name_ {};
+    // The namespace.
     shared_ptr<string> namespace_ {};
+    // The session cluster name.
     shared_ptr<string> sessionClusterName_ {};
+    // The SQL execution ID.
     shared_ptr<string> sqlExecutionId_ {};
+    // The associated SQL file ID.
     shared_ptr<string> sqlFileId_ {};
+    // The SQL script content.
     shared_ptr<string> sqlScript_ {};
+    // The execution status.
     shared_ptr<string> state_ {};
+    // The execution information of each statement in the SQL script.
     shared_ptr<vector<SqlStatement>> statements_ {};
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

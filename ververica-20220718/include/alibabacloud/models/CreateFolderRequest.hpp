@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The structure of data in the folder.
+    // The data structure of the folder.
     shared_ptr<Folder> body_ {};
   };
 

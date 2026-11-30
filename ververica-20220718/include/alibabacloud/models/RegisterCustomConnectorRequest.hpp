@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The URL in which the JAR package of the custom connector is stored. The platform must be able to access this address.
+    // The URL where the JAR package of the custom connector is stored. The platform must be able to access this URL.
     // 
     // This parameter is required.
     shared_ptr<string> jarUrl_ {};

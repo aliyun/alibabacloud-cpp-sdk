@@ -100,12 +100,19 @@ namespace Models
 
 
   protected:
+    // Indicates whether the one-time trigger is completed.
     shared_ptr<bool> isFinished_ {};
+    // The one-time trigger time.
     shared_ptr<int64_t> onlyOnceTriggerTime_ {};
+    // Indicates whether the one-time trigger has expired.
     shared_ptr<bool> onlyOnceTriggerTimeIsExpired_ {};
+    // The trigger cycle.
     shared_ptr<string> periodicSchedulingLevel_ {};
+    // The periodic trigger values.
     shared_ptr<vector<int32_t>> periodicSchedulingValues_ {};
+    // The periodic trigger time.
     shared_ptr<int64_t> periodicTriggerTime_ {};
+    // The job resource settings.
     shared_ptr<BriefResourceSetting> resourceSetting_ {};
   };
 

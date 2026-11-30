@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The information about the variable after the update.
+    // The complete data content of the updated variable.
     // 
     // This parameter is required.
     shared_ptr<Variable> body_ {};

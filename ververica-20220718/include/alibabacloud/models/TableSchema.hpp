@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The ID of the collect sink operator.
+    // The ID of the collection operator corresponding to the result table.
     shared_ptr<string> collectSinkOperatorId_ {};
-    // The schema of the table.
+    // The structural information of the result table, such as columns and data types.
     shared_ptr<Schema> schema_ {};
-    // The name of the table.
+    // The name of the result table.
     shared_ptr<string> tableName_ {};
   };
 

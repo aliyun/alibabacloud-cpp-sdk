@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // This data structure represents the scheduled plan to be created.
+    // The data structure that represents the scheduled plan to be created.
     shared_ptr<ScheduledPlan> body_ {};
   };
 

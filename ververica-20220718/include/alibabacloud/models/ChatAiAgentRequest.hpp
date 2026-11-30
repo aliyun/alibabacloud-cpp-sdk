@@ -95,9 +95,9 @@ namespace Models
 
 
       protected:
-        // Deployment ID
+        // The deployment job ID.
         shared_ptr<string> deploymentId_ {};
-        // Job ID
+        // The job instance ID.
         shared_ptr<string> jobId_ {};
       };
 
@@ -166,9 +166,9 @@ namespace Models
 
 
     protected:
-      // The approval decision. Valid values: approve and deny.
+      // The approval decision.
       shared_ptr<string> decision_ {};
-      // The approval item ID corresponding to the hitlPending event.
+      // The ID of the approval item in the corresponding hitlPending event.
       shared_ptr<string> hitlId_ {};
     };
 
@@ -207,13 +207,13 @@ namespace Models
 
 
   protected:
-    // The list of Human-in-the-Loop (HITL) approval decisions, used to resume a session interrupted by a hitlPending event.
+    // The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.
     shared_ptr<vector<ChatAiAgentRequest::HitlDecisions>> hitlDecisions_ {};
-    // The resource references, including jobs and skill lists.
+    // The resource references, including the list of jobs and skills.
     shared_ptr<ChatAiAgentRequest::Refs> refs_ {};
-    // The session ID. If not specified, the server generates one. For multi-turn conversations, pass the same value across requests.
+    // The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.
     shared_ptr<string> sessionId_ {};
-    // The user natural language input. The value must be 1 to 64,000 characters in length.
+    // The natural language input from the user (1 to 64,000 characters).
     shared_ptr<string> userMessage_ {};
   };
 

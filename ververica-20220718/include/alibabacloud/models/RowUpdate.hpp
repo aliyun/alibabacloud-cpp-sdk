@@ -51,7 +51,9 @@ namespace Models
 
 
   protected:
+    // The changed row data.
     shared_ptr<Row> row_ {};
+    // The change type of the row data.
     shared_ptr<string> rowKind_ {};
   };
 

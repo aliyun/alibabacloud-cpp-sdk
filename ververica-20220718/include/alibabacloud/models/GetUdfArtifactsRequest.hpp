@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the JAR or Python file that corresponds to the UDF.
+    // The name of the JAR or Python file corresponding to the UDF.
     shared_ptr<string> udfArtifactName_ {};
   };
 

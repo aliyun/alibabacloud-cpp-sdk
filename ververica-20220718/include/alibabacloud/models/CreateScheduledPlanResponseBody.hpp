@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // This data structure represents the created scheduled plan.
+    // The data structure that represents the scheduled plan to be created.
     shared_ptr<ScheduledPlan> data_ {};
-    // If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
+    // The business error code. This field is not empty when the success field is false, and is empty when the success field is true.
     shared_ptr<string> errorCode_ {};
-    // If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
+    // The business error message. This field is not empty when the success field is false, and is empty when the success field is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code. This is always 200. Use the success parameter to determine if the business request was successful.
+    // The business status code, which is always 200. Use the success field to determine whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

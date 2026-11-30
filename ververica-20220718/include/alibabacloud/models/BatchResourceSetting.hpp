@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The resource parameters in basic mode.
+    // The basic mode resource settings.
     shared_ptr<BasicResourceSetting> basicResourceSetting_ {};
     // The maximum number of slots.
     shared_ptr<int64_t> maxSlot_ {};

@@ -62,6 +62,7 @@ namespace Models
 
 
   protected:
+    // The catalog extension configuration.
     shared_ptr<map<string, string>> extensionConf_ {};
     // The catalog name.
     // 

@@ -66,12 +66,13 @@ namespace Models
 
 
   protected:
-    // The ID of the deployed job. If you specify this parameter, the operation returns events only for this job.
+    // The ID of the deployed job.
     shared_ptr<string> deploymentId_ {};
+    // The name of the deployed job.
     shared_ptr<string> deploymentName_ {};
-    // The page number to retrieve. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 100.
+    // The number of elements on the requested page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
   };
 

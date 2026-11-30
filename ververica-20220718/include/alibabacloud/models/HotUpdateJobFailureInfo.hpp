@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The error level.
+    // The error severity.
     shared_ptr<string> failureSeverity_ {};
     // The error message.
     shared_ptr<string> message_ {};

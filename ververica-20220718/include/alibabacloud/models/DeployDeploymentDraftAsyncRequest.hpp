@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The job draft and deployment information.
+    // The job draft and deployment stage information.
     // 
     // This parameter is required.
     shared_ptr<DraftDeployParams> body_ {};

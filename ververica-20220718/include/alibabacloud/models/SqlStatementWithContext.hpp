@@ -82,17 +82,17 @@ namespace Models
   protected:
     // The additional dependencies.
     shared_ptr<vector<string>> additionalDependencies_ {};
-    // Specifies whether the deployment is a batch deployment.
+    // Specifies whether the job is a batch job.
     // 
     // This parameter is required.
     shared_ptr<bool> batchMode_ {};
-    // The Realtime Compute for Apache Flink configuration.
+    // The Flink configuration.
     Darabonba::Json flinkConfiguration_ {};
-    // The code of the deployment.
+    // The code content.
     // 
     // This parameter is required.
     shared_ptr<string> statement_ {};
-    // The engine version.
+    // The DPI engine version.
     shared_ptr<string> versionName_ {};
   };
 

@@ -83,12 +83,19 @@ namespace Models
 
 
   protected:
+    // The comment on the AI model.
     shared_ptr<string> comment_ {};
+    // The input data structure of the AI model.
     shared_ptr<Schema> inputSchema_ {};
+    // The name of the AI model.
+    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
+    // The configuration items of the AI model.
+    // 
     // This parameter is required.
     shared_ptr<map<string, string>> options_ {};
+    // The output data structure of the AI model.
     shared_ptr<Schema> outputSchema_ {};
   };
 

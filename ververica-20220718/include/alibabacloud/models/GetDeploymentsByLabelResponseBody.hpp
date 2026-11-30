@@ -88,17 +88,17 @@ namespace Models
 
 
   protected:
-    // The details of the deployed jobs.
+    // The data structure that describes a complete deployed job.
     shared_ptr<vector<Deployment>> data_ {};
-    // The error code. This parameter is returned only if the request fails.
+    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is returned only if the request fails.
+    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value of 200 is returned for a successful request. To determine whether an API call is successful, check the \\`success\\` parameter.
+    // The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

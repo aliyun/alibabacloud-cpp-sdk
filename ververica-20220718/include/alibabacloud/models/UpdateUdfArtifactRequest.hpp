@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The details of the JAR file of the UDF.
+    // The details of the custom function file.
     // 
     // This parameter is required.
     shared_ptr<UdfArtifact> body_ {};

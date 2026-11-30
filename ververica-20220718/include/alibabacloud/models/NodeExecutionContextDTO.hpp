@@ -41,6 +41,7 @@ namespace Models
 
 
   protected:
+    // The context key-value pairs passed during workflow node execution.
     shared_ptr<map<string, string>> context_ {};
   };
 

@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The information to update the job draft.
+    // The information used to update the job draft.
     // 
     // This parameter is required.
     shared_ptr<DeploymentDraft> body_ {};

@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // The data structure of the created session cluster.
+    // The data structure that represents the session cluster to be created.
     shared_ptr<SessionCluster> data_ {};
-    // The error code returned if the request fails. This parameter is empty if the request is successful.
+    // The error code. This field is not empty and indicates the business error code when success is false. This field is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request fails. This parameter is empty if the request is successful.
+    // The error message. This field is not empty and indicates the business error message when success is false. This field is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value of 200 is returned. Use the success parameter to determine whether the request was successful.
+    // The business status code, which is always 200. Use the success field to determine whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The parameters about the lineage information.
+    // The parameter struct for lineage information.
     shared_ptr<GetLineageInfoParams> body_ {};
   };
 

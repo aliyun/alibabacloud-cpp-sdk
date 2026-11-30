@@ -297,61 +297,59 @@ namespace Models
 
 
   protected:
-    // Job instance content template.
+    // The content template of the job instance.
     shared_ptr<Artifact> artifact_ {};
-    // Batch mode resource settings.
+    // The resource settings for batch mode.
     shared_ptr<BatchResourceSetting> batchResourceSetting_ {};
-    // Creation time.
+    // The creation time.
     shared_ptr<string> createdAt_ {};
-    // Creator.
+    // The creator.
     shared_ptr<string> creator_ {};
-    // Creator name.
+    // The name of the creator.
     shared_ptr<string> creatorName_ {};
-    // Deployment ID.
+    // The ID of the deployed job.
     shared_ptr<string> deploymentId_ {};
-    // Deployment name.
+    // The name of the deployed job.
     shared_ptr<string> deploymentName_ {};
-    // Job instance end time.
+    // The end time of the job instance.
     shared_ptr<int64_t> endTime_ {};
-    // Job engine version.
+    // The DPI engine version of the job.
     shared_ptr<string> engineVersion_ {};
-    // Job instance execution mode.
-    // 
-    // - STREAM: Stream mode.
-    // 
-    // - BATCH: Batch mode.
+    // The execution mode of the job instance. Valid values:
+    // - STREAMING: streaming mode
+    // - BATCH: batch mode
     shared_ptr<string> executionMode_ {};
-    // Full parameter settings for the job instance.
+    // The full parameter settings of the job instance.
     Darabonba::Json flinkConf_ {};
-    // Job instance ID.
+    // The ID of the job instance.
     shared_ptr<string> jobId_ {};
-    // Job variables.
+    // The job variables.
     shared_ptr<vector<LocalVariable>> localVariables_ {};
-    // Job instance log configuration.
+    // The log configuration of the job instance.
     shared_ptr<Logging> logging_ {};
-    // Job instance resource information.
+    // The resource information of the job instance.
     shared_ptr<JobMetric> metric_ {};
-    // Modification time.
+    // The modification time.
     shared_ptr<string> modifiedAt_ {};
-    // Modifier.
+    // The modifier.
     shared_ptr<string> modifier_ {};
-    // Modifier name.
+    // The name of the modifier.
     shared_ptr<string> modifierName_ {};
     // The name of the namespace.
     shared_ptr<string> namespace_ {};
-    // Job instance startup policy.
+    // The startup strategy of the job instance.
     shared_ptr<DeploymentRestoreStrategy> restoreStrategy_ {};
-    // If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.
+    // The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.
     shared_ptr<string> sessionClusterName_ {};
-    // Job instance start time.
+    // The start time of the job instance.
     shared_ptr<int64_t> startTime_ {};
-    // Job instance status.
+    // The status of the job instance.
     shared_ptr<JobStatus> status_ {};
-    // Stream mode resource settings.
+    // The resource settings for streaming mode.
     shared_ptr<StreamingResourceSetting> streamingResourceSetting_ {};
-    // User job parameter settings.
+    // The parameter settings of the user job.
     Darabonba::Json userFlinkConf_ {};
-    // Workspace.
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

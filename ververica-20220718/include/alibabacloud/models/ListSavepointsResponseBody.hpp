@@ -116,19 +116,19 @@ namespace Models
 
 
   protected:
-    // - If the value of success was true, a list of savepoints was returned.
+    // - If success is true, a list of snapshots that meet the query conditions is returned.
     // 
-    // - If the value of success was false, a null value was returned.
+    // - If success is false, an empty value is returned.
     shared_ptr<vector<Savepoint>> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // - If success is false, the error code is returned.
+    //  
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the value of success was false, an error message was returned.
+    // - If success is false, the error message is returned.
     // 
-    // - If the value of success was true, a null value was returned.
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The value was fixed to 200.
+    // The HTTP status code. Fixed value: 200.
     shared_ptr<int32_t> httpCode_ {};
     // The page number.
     shared_ptr<int32_t> pageIndex_ {};
@@ -136,9 +136,9 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};
   };
 

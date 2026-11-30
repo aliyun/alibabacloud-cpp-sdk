@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The content of the deployment.
+    // The deployment content.
     // 
     // This parameter is required.
     shared_ptr<Deployment> body_ {};

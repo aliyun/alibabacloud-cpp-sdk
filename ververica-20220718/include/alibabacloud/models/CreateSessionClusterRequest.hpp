@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The data structure of the session cluster to create.
+    // The data structure that represents the session cluster to be created.
     shared_ptr<SessionCluster> body_ {};
   };
 

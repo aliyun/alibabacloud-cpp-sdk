@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // This data structure represents the deleted deployment target.
+    // The data structure that represents the deleted deployment target.
     shared_ptr<DeploymentTarget> data_ {};
-    // The error code. This parameter is returned when success is false. If success is true, this parameter is empty.
+    // The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is returned when success is false. If success is true, this parameter is empty.
+    // The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
     shared_ptr<string> errorMessage_ {};
-    // The status code. The value is always 200. Use the success parameter to determine if the request was successful.
+    // The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

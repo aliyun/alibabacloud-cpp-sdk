@@ -87,21 +87,21 @@ namespace Models
 
 
   protected:
-    // The result of the dynamic update.
+    // The dynamic update result.
     shared_ptr<HotUpdateJobResult> data_ {};
-    // - If the success parameter is false, an error code is returned.
-    // 
-    // - If the success parameter is true, this parameter is empty.
+    // - If success is false, the business error code is returned.
+    //  
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If the success parameter is false, an error message is returned.
+    // - If success is false, the business error message is returned.
     // 
-    // - If the success parameter is true, this parameter is empty.
+    // - If success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. A value of 200 is always returned. The success parameter indicates whether the request was successful.
+    // The business status code, which is always 200. Use the success parameter to check whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

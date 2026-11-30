@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The page number. Minimum value: 1. Default value: 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries per page. Valid values: 1 to 100. Default value: 10.
+    // The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
   };
 

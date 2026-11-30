@@ -40,7 +40,7 @@ namespace Models
 
 
   protected:
-    // The job parameter configuration.
+    // The job parameter settings.
     Darabonba::Json newFlinkConf_ {};
   };
 

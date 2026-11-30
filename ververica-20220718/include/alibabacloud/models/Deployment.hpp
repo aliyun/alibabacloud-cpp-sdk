@@ -276,57 +276,55 @@ namespace Models
 
 
   protected:
-    // The data structure required to start the deployed job.
+    // The data structure that is required for a user to start a deployed job.
     shared_ptr<Artifact> artifact_ {};
-    // Resource settings for a batch job.
+    // The batch job resource settings.
     shared_ptr<BatchResourceSetting> batchResourceSetting_ {};
-    // Creation time.
+    // The creation time.
     shared_ptr<string> createdAt_ {};
-    // Creator.
+    // The creator.
     shared_ptr<string> creator_ {};
-    // Name of the creator.
+    // The name of the creator.
     shared_ptr<string> creatorName_ {};
-    // Indicates whether the deployed job has been modified after it was started.
+    // The flag that indicates whether the deployed job has been modified after it was started.
     shared_ptr<bool> deploymentHasChanged_ {};
-    // Deployed job ID.
+    // The ID of the deployed job.
     shared_ptr<string> deploymentId_ {};
-    // Deployment target.
+    // The deployment target.
     shared_ptr<BriefDeploymentTarget> deploymentTarget_ {};
-    // Description.
+    // The description.
     shared_ptr<string> description_ {};
-    // Engine version.
+    // The DPI engine version.
     shared_ptr<string> engineVersion_ {};
-    // Execution mode.
-    // 
-    // - STREAMING: stream mode.
-    // 
-    // - BATCH: batch mode.
+    // The execution mode. Valid values:
+    // - STREAMING: streaming mode
+    // - BATCH: batch mode
     shared_ptr<string> executionMode_ {};
-    // Flink configuration.
+    // The Flink configuration.
     Darabonba::Json flinkConf_ {};
-    // A summary of information about the job instances under the deployed job.
+    // The summary of job instance information for the deployed job.
     shared_ptr<JobSummary> jobSummary_ {};
-    // Job labels.
+    // The job labels.
     Darabonba::Json labels_ {};
-    // Job variables.
+    // The job variables.
     shared_ptr<vector<LocalVariable>> localVariables_ {};
-    // Log configuration.
+    // The log configuration.
     shared_ptr<Logging> logging_ {};
-    // Modification time.
+    // The modification time.
     shared_ptr<string> modifiedAt_ {};
-    // Modifier.
+    // The modifier.
     shared_ptr<string> modifier_ {};
-    // Name of the modifier.
+    // The name of the modifier.
     shared_ptr<string> modifierName_ {};
-    // Deployed job name.
+    // The name of the deployed job.
     shared_ptr<string> name_ {};
-    // The name of the namespace.
+    // The name of the project space.
     shared_ptr<string> namespace_ {};
-    // Associated job draft ID.
+    // The ID of the associated job draft.
     shared_ptr<string> referencedDeploymentDraftId_ {};
-    // Resource settings for a stream job.
+    // The streaming job resource settings.
     shared_ptr<StreamingResourceSetting> streamingResourceSetting_ {};
-    // Workspace.
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

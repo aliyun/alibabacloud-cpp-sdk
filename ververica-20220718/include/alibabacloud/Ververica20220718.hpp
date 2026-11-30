@@ -21,7 +21,7 @@ namespace Ververica20220718
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary This operation applies a scheduled plan.
+       * @summary Executes a scheduled plan.
        *
        * @param headers ApplyScheduledPlanHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Ververica20220718
       Models::ApplyScheduledPlanResponse applyScheduledPlanWithOptions(const string &_namespace, const string &scheduledPlanId, const Models::ApplyScheduledPlanHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This operation applies a scheduled plan.
+       * @summary Executes a scheduled plan.
        *
        * @return ApplyScheduledPlanResponse
        */
@@ -55,7 +55,10 @@ namespace Ververica20220718
       Models::CancelSqlPreviewResponse cancelSqlPreview(const string &_namespace, const Models::CancelSqlPreviewRequest &request);
 
       /**
-       * @summary Initiates a streaming conversation with an AI Agent.
+       * @summary Initiates a streaming conversation with an AI agent.
+       *
+       * @description Initiates a streaming conversation with an AI agent.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request ChatAiAgentRequest
        * @param headers ChatAiAgentHeaders
@@ -65,7 +68,10 @@ namespace Ververica20220718
       FutureGenerator<Models::ChatAiAgentResponse> chatAiAgentWithSSE(const string &_namespace, const Models::ChatAiAgentRequest &request, const Models::ChatAiAgentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates a streaming conversation with an AI Agent.
+       * @summary Initiates a streaming conversation with an AI agent.
+       *
+       * @description Initiates a streaming conversation with an AI agent.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request ChatAiAgentRequest
        * @param headers ChatAiAgentHeaders
@@ -75,7 +81,10 @@ namespace Ververica20220718
       Models::ChatAiAgentResponse chatAiAgentWithOptions(const string &_namespace, const Models::ChatAiAgentRequest &request, const Models::ChatAiAgentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates a streaming conversation with an AI Agent.
+       * @summary Initiates a streaming conversation with an AI agent.
+       *
+       * @description Initiates a streaming conversation with an AI agent.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request ChatAiAgentRequest
        * @return ChatAiAgentResponse
@@ -83,7 +92,10 @@ namespace Ververica20220718
       Models::ChatAiAgentResponse chatAiAgent(const string &_namespace, const Models::ChatAiAgentRequest &request);
 
       /**
-       * @summary Creates a deployment.
+       * @summary Creates a deployed job.
+       *
+       * @description Creates a deployed job.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, append the `AlibabaCloud-Agent-Skills/custom` identifier to the `User-Agent` request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateDeploymentRequest
        * @param headers CreateDeploymentHeaders
@@ -93,7 +105,10 @@ namespace Ververica20220718
       Models::CreateDeploymentResponse createDeploymentWithOptions(const string &_namespace, const Models::CreateDeploymentRequest &request, const Models::CreateDeploymentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a deployment.
+       * @summary Creates a deployed job.
+       *
+       * @description Creates a deployed job.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, append the `AlibabaCloud-Agent-Skills/custom` identifier to the `User-Agent` request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateDeploymentRequest
        * @return CreateDeploymentResponse
@@ -102,6 +117,9 @@ namespace Ververica20220718
 
       /**
        * @summary Creates a draft for an SQL or data ingestion job.
+       *
+       * @description Creates a draft for an SQL or data ingestion job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateDeploymentDraftRequest
        * @param headers CreateDeploymentDraftHeaders
@@ -112,6 +130,9 @@ namespace Ververica20220718
 
       /**
        * @summary Creates a draft for an SQL or data ingestion job.
+       *
+       * @description Creates a draft for an SQL or data ingestion job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateDeploymentDraftRequest
        * @return CreateDeploymentDraftResponse
@@ -139,7 +160,8 @@ namespace Ververica20220718
       /**
        * @summary Creates a deployment target.
        *
-       * @description The previous API for creating deployment targets supported only fixed or elastic resources. This new API supports fixed resources, elastic resources, and mixed mode.
+       * @description The original API operation for creating a deployment target only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or a mixed pattern.
+       * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend installing and using the [platform\\"s official skill encapsulation](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateDeploymentTargetV2Request
        * @param headers CreateDeploymentTargetV2Headers
@@ -151,7 +173,8 @@ namespace Ververica20220718
       /**
        * @summary Creates a deployment target.
        *
-       * @description The previous API for creating deployment targets supported only fixed or elastic resources. This new API supports fixed resources, elastic resources, and mixed mode.
+       * @description The original API operation for creating a deployment target only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or a mixed pattern.
+       * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend installing and using the [platform\\"s official skill encapsulation](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateDeploymentTargetV2Request
        * @return CreateDeploymentTargetV2Response
@@ -160,6 +183,9 @@ namespace Ververica20220718
 
       /**
        * @summary Creates a folder.
+       *
+       * @description Creates a folder.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateFolderRequest
        * @param headers CreateFolderHeaders
@@ -171,13 +197,19 @@ namespace Ververica20220718
       /**
        * @summary Creates a folder.
        *
+       * @description Creates a folder.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
        * @param request CreateFolderRequest
        * @return CreateFolderResponse
        */
       Models::CreateFolderResponse createFolder(const string &_namespace, const Models::CreateFolderRequest &request);
 
       /**
-       * @summary Adds a user to a namespace as a member and grants permissions to the user.
+       * @summary Adds a user to a specified workspace and grants the corresponding permissions.
+       *
+       * @description Adds a user to a specified workspace and grants the corresponding permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateMemberRequest
        * @param headers CreateMemberHeaders
@@ -187,7 +219,10 @@ namespace Ververica20220718
       Models::CreateMemberResponse createMemberWithOptions(const string &_namespace, const Models::CreateMemberRequest &request, const Models::CreateMemberHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a user to a namespace as a member and grants permissions to the user.
+       * @summary Adds a user to a specified workspace and grants the corresponding permissions.
+       *
+       * @description Adds a user to a specified workspace and grants the corresponding permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateMemberRequest
        * @return CreateMemberResponse
@@ -195,7 +230,10 @@ namespace Ververica20220718
       Models::CreateMemberResponse createMember(const string &_namespace, const Models::CreateMemberRequest &request);
 
       /**
-       * @summary Creates a savepoint.
+       * @summary Creates a snapshot.
+       *
+       * @description Creates a snapshot.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateSavepointRequest
        * @param headers CreateSavepointHeaders
@@ -205,7 +243,10 @@ namespace Ververica20220718
       Models::CreateSavepointResponse createSavepointWithOptions(const string &_namespace, const Models::CreateSavepointRequest &request, const Models::CreateSavepointHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a savepoint.
+       * @summary Creates a snapshot.
+       *
+       * @description Creates a snapshot.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request CreateSavepointRequest
        * @return CreateSavepointResponse
@@ -233,6 +274,9 @@ namespace Ververica20220718
       /**
        * @summary Creates a session cluster.
        *
+       * @description Creates a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+       *
        * @param request CreateSessionClusterRequest
        * @param headers CreateSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -243,6 +287,9 @@ namespace Ververica20220718
       /**
        * @summary Creates a session cluster.
        *
+       * @description Creates a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+       *
        * @param request CreateSessionClusterRequest
        * @return CreateSessionClusterResponse
        */
@@ -251,7 +298,7 @@ namespace Ververica20220718
       /**
        * @summary Creates a SQL query script job file.
        *
-       * @description The original interface for creating deployment targets only supports creating deployment targets with fixed resources or elastic resources. The new interface supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
+       * @description The original API operation for creating deployment targets only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
        *
        * @param request CreateSqlFileRequest
        * @param headers CreateSqlFileHeaders
@@ -263,7 +310,7 @@ namespace Ververica20220718
       /**
        * @summary Creates a SQL query script job file.
        *
-       * @description The original interface for creating deployment targets only supports creating deployment targets with fixed resources or elastic resources. The new interface supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
+       * @description The original API operation for creating deployment targets only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
        *
        * @param request CreateSqlFileRequest
        * @return CreateSqlFileResponse
@@ -271,7 +318,10 @@ namespace Ververica20220718
       Models::CreateSqlFileResponse createSqlFile(const string &_namespace, const Models::CreateSqlFileRequest &request);
 
       /**
-       * @summary Parses all user-defined function (UDF) methods in your JAR or Python file and creates an artifact configuration for a UDF.
+       * @summary Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+       *
+       * @description Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateUdfArtifactRequest
        * @param headers CreateUdfArtifactHeaders
@@ -281,7 +331,10 @@ namespace Ververica20220718
       Models::CreateUdfArtifactResponse createUdfArtifactWithOptions(const string &_namespace, const Models::CreateUdfArtifactRequest &request, const Models::CreateUdfArtifactHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Parses all user-defined function (UDF) methods in your JAR or Python file and creates an artifact configuration for a UDF.
+       * @summary Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+       *
+       * @description Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request CreateUdfArtifactRequest
        * @return CreateUdfArtifactResponse
@@ -290,6 +343,9 @@ namespace Ververica20220718
 
       /**
        * @summary Creates a variable.
+       *
+       * @description Creates a variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request CreateVariableRequest
        * @param headers CreateVariableHeaders
@@ -301,13 +357,19 @@ namespace Ververica20220718
       /**
        * @summary Creates a variable.
        *
+       * @description Creates a variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
+       *
        * @param request CreateVariableRequest
        * @return CreateVariableResponse
        */
       Models::CreateVariableResponse createVariable(const string &_namespace, const Models::CreateVariableRequest &request);
 
       /**
-       * @summary Deletes a registered custom connector from a workspace.
+       * @summary Deletes a registered custom connector.
+       *
+       * @description Deletes a registered custom connector.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers DeleteCustomConnectorHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -316,14 +378,20 @@ namespace Ververica20220718
       Models::DeleteCustomConnectorResponse deleteCustomConnectorWithOptions(const string &_namespace, const string &connectorName, const Models::DeleteCustomConnectorHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a registered custom connector from a workspace.
+       * @summary Deletes a registered custom connector.
+       *
+       * @description Deletes a registered custom connector.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteCustomConnectorResponse
        */
       Models::DeleteCustomConnectorResponse deleteCustomConnector(const string &_namespace, const string &connectorName);
 
       /**
-       * @summary Deletes a deployment based on the deployment ID.
+       * @summary Deletes a deployed job by job ID.
+       *
+       * @description Deletes a deployed job by job ID.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param headers DeleteDeploymentHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -332,7 +400,10 @@ namespace Ververica20220718
       Models::DeleteDeploymentResponse deleteDeploymentWithOptions(const string &_namespace, const string &deploymentId, const Models::DeleteDeploymentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a deployment based on the deployment ID.
+       * @summary Deletes a deployed job by job ID.
+       *
+       * @description Deletes a deployed job by job ID.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @return DeleteDeploymentResponse
        */
@@ -361,7 +432,10 @@ namespace Ververica20220718
       Models::DeleteDeploymentByNameResponse deleteDeploymentByName(const string &_namespace, const Models::DeleteDeploymentByNameRequest &request);
 
       /**
-       * @summary Deletes a draft of an SQL or data ingestion job. The draft cannot be deleted if it has any published or running deployment.
+       * @summary Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+       *
+       * @description Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers DeleteDeploymentDraftHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -370,7 +444,10 @@ namespace Ververica20220718
       Models::DeleteDeploymentDraftResponse deleteDeploymentDraftWithOptions(const string &_namespace, const string &deploymentDraftId, const Models::DeleteDeploymentDraftHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a draft of an SQL or data ingestion job. The draft cannot be deleted if it has any published or running deployment.
+       * @summary Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+       *
+       * @description Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteDeploymentDraftResponse
        */
@@ -378,6 +455,10 @@ namespace Ververica20220718
 
       /**
        * @summary Deletes a deployment target.
+       *
+       * @description Deletes a deployment target.
+       * Before calling this operation, prepare a valid workspace ID and namespace. To view the workspace ID, click More > Workspace Details for the target workspace in the Realtime Compute for Apache Flink console. The default namespace is WorkspaceName-default (or WorkspaceName-default-ha for cross-zone workspaces). You can also call the ListEditableNamespace operation to query namespaces that you have permissions to edit. This operation returns the WorkspaceId and Namespace parameters.
+       * > **AI and agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers DeleteDeploymentTargetHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -388,12 +469,19 @@ namespace Ververica20220718
       /**
        * @summary Deletes a deployment target.
        *
+       * @description Deletes a deployment target.
+       * Before calling this operation, prepare a valid workspace ID and namespace. To view the workspace ID, click More > Workspace Details for the target workspace in the Realtime Compute for Apache Flink console. The default namespace is WorkspaceName-default (or WorkspaceName-default-ha for cross-zone workspaces). You can also call the ListEditableNamespace operation to query namespaces that you have permissions to edit. This operation returns the WorkspaceId and Namespace parameters.
+       * > **AI and agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @return DeleteDeploymentTargetResponse
        */
       Models::DeleteDeploymentTargetResponse deleteDeploymentTarget(const string &_namespace, const string &deploymentTargetName);
 
       /**
-       * @summary Deletes an empty folder. If files or folders exist in a folder, the folder cannot be deleted.
+       * @summary Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+       *
+       * @description Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param headers DeleteFolderHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -402,14 +490,20 @@ namespace Ververica20220718
       Models::DeleteFolderResponse deleteFolderWithOptions(const string &_namespace, const string &folderId, const Models::DeleteFolderHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an empty folder. If files or folders exist in a folder, the folder cannot be deleted.
+       * @summary Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+       *
+       * @description Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @return DeleteFolderResponse
        */
       Models::DeleteFolderResponse deleteFolder(const string &_namespace, const string &folderId);
 
       /**
-       * @summary Deletes the information about a job that is not in the running state in a deployment.
+       * @summary Deletes non-running job instances for a job.
+       *
+       * @description You can call the DeleteJob operation to delete non-running job instances for a job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers DeleteJobHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -418,14 +512,20 @@ namespace Ververica20220718
       Models::DeleteJobResponse deleteJobWithOptions(const string &_namespace, const string &jobId, const Models::DeleteJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the information about a job that is not in the running state in a deployment.
+       * @summary Deletes non-running job instances for a job.
+       *
+       * @description You can call the DeleteJob operation to delete non-running job instances for a job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteJobResponse
        */
       Models::DeleteJobResponse deleteJob(const string &_namespace, const string &jobId);
 
       /**
-       * @summary Revokes the permissions from a member.
+       * @summary Deletes the specified user permissions.
+       *
+       * @description Deletes the specified user permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers DeleteMemberHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -434,14 +534,20 @@ namespace Ververica20220718
       Models::DeleteMemberResponse deleteMemberWithOptions(const string &_namespace, const string &member, const Models::DeleteMemberHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes the permissions from a member.
+       * @summary Deletes the specified user permissions.
+       *
+       * @description Deletes the specified user permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteMemberResponse
        */
       Models::DeleteMemberResponse deleteMember(const string &_namespace, const string &member);
 
       /**
-       * @summary Deletes a savepoint.
+       * @summary Deletes a snapshot.
+       *
+       * @description Deletes a snapshot.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers DeleteSavepointHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -450,7 +556,10 @@ namespace Ververica20220718
       Models::DeleteSavepointResponse deleteSavepointWithOptions(const string &_namespace, const string &savepointId, const Models::DeleteSavepointHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a savepoint.
+       * @summary Deletes a snapshot.
+       *
+       * @description Deletes a snapshot.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteSavepointResponse
        */
@@ -475,6 +584,9 @@ namespace Ververica20220718
       /**
        * @summary Deletes a session cluster.
        *
+       * @description Deletes a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
        * @param headers DeleteSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteSessionClusterResponse
@@ -483,6 +595,9 @@ namespace Ververica20220718
 
       /**
        * @summary Deletes a session cluster.
+       *
+       * @description Deletes a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return DeleteSessionClusterResponse
        */
@@ -511,7 +626,10 @@ namespace Ververica20220718
       Models::DeleteSqlFileResponse deleteSqlFile(const string &_namespace, const string &sqlFileId, const Models::DeleteSqlFileRequest &request);
 
       /**
-       * @summary Deletes a user-defined function (UDF) resource. You must delete all UDFs registered with the resource before you can delete the resource.
+       * @summary Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+       *
+       * @description Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param headers DeleteUdfArtifactHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -520,14 +638,20 @@ namespace Ververica20220718
       Models::DeleteUdfArtifactResponse deleteUdfArtifactWithOptions(const string &_namespace, const string &udfArtifactName, const Models::DeleteUdfArtifactHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a user-defined function (UDF) resource. You must delete all UDFs registered with the resource before you can delete the resource.
+       * @summary Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+       *
+       * @description Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @return DeleteUdfArtifactResponse
        */
       Models::DeleteUdfArtifactResponse deleteUdfArtifact(const string &_namespace, const string &udfArtifactName);
 
       /**
-       * @summary Deletes an existing user-defined function (UDF) from a Realtime Compute for Apache Flink workspace.
+       * @summary Deletes a registered custom function.
+       *
+       * @description Deletes a registered custom function.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request DeleteUdfFunctionRequest
        * @param headers DeleteUdfFunctionHeaders
@@ -537,7 +661,10 @@ namespace Ververica20220718
       Models::DeleteUdfFunctionResponse deleteUdfFunctionWithOptions(const string &_namespace, const string &functionName, const Models::DeleteUdfFunctionRequest &request, const Models::DeleteUdfFunctionHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an existing user-defined function (UDF) from a Realtime Compute for Apache Flink workspace.
+       * @summary Deletes a registered custom function.
+       *
+       * @description Deletes a registered custom function.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request DeleteUdfFunctionRequest
        * @return DeleteUdfFunctionResponse
@@ -546,6 +673,9 @@ namespace Ververica20220718
 
       /**
        * @summary Deletes a variable.
+       *
+       * @description Deletes a variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers DeleteVariableHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -556,12 +686,18 @@ namespace Ververica20220718
       /**
        * @summary Deletes a variable.
        *
+       * @description Deletes a variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @return DeleteVariableResponse
        */
       Models::DeleteVariableResponse deleteVariable(const string &_namespace, const string &name);
 
       /**
-       * @summary Deploys a draft of an SQL job.
+       * @summary Deploys an SQL job draft.
+       *
+       * @description Deploys an SQL job draft.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request DeployDeploymentDraftAsyncRequest
        * @param headers DeployDeploymentDraftAsyncHeaders
@@ -571,7 +707,10 @@ namespace Ververica20220718
       Models::DeployDeploymentDraftAsyncResponse deployDeploymentDraftAsyncWithOptions(const string &_namespace, const Models::DeployDeploymentDraftAsyncRequest &request, const Models::DeployDeploymentDraftAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deploys a draft of an SQL job.
+       * @summary Deploys an SQL job draft.
+       *
+       * @description Deploys an SQL job draft.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request DeployDeploymentDraftAsyncRequest
        * @return DeployDeploymentDraftAsyncResponse
@@ -579,7 +718,10 @@ namespace Ververica20220718
       Models::DeployDeploymentDraftAsyncResponse deployDeploymentDraftAsync(const string &_namespace, const Models::DeployDeploymentDraftAsyncRequest &request);
 
       /**
-       * @summary Runs metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       * @summary Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       *
+       * @description Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ExecuteSqlStatementRequest
        * @param headers ExecuteSqlStatementHeaders
@@ -589,7 +731,10 @@ namespace Ververica20220718
       Models::ExecuteSqlStatementResponse executeSqlStatementWithOptions(const string &_namespace, const Models::ExecuteSqlStatementRequest &request, const Models::ExecuteSqlStatementHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Runs metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       * @summary Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       *
+       * @description Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ExecuteSqlStatementRequest
        * @return ExecuteSqlStatementResponse
@@ -597,7 +742,10 @@ namespace Ververica20220718
       Models::ExecuteSqlStatementResponse executeSqlStatement(const string &_namespace, const Models::ExecuteSqlStatementRequest &request);
 
       /**
-       * @summary Retrieves the execution result of an SQL data query submitted through the platform.
+       * @summary Retrieves the execution results of SQL data queries submitted on the platform.
+       *
+       * @description Retrieves the execution results of SQL data queries submitted on the platform.
+       * Before calling this operation, prepare the query script and its execution record. First, prepare a folder. You can call CreateFolder to create a folder. The Folder.folderId parameter in the response is the folder ID. Then, call CreateSqlFile to create a query script. Set parentId to the folder ID, sessionClusterName to the name of the session cluster where the query script runs, and sqlScript to the script content. Obtain the query script ID from the SqlFile.sqlFileId parameter in the response. Next, call StartSqlExecution to submit the execution task. Use the StartSqlExecutionResult.sqlExecutionId parameter returned by StartSqlExecution as the path parameter for this operation.
        *
        * @param request FetchSqlExecutionResultRequest
        * @param headers FetchSqlExecutionResultHeaders
@@ -607,7 +755,10 @@ namespace Ververica20220718
       Models::FetchSqlExecutionResultResponse fetchSqlExecutionResultWithOptions(const string &_namespace, const string &sqlExecutionId, const Models::FetchSqlExecutionResultRequest &request, const Models::FetchSqlExecutionResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the execution result of an SQL data query submitted through the platform.
+       * @summary Retrieves the execution results of SQL data queries submitted on the platform.
+       *
+       * @description Retrieves the execution results of SQL data queries submitted on the platform.
+       * Before calling this operation, prepare the query script and its execution record. First, prepare a folder. You can call CreateFolder to create a folder. The Folder.folderId parameter in the response is the folder ID. Then, call CreateSqlFile to create a query script. Set parentId to the folder ID, sessionClusterName to the name of the session cluster where the query script runs, and sqlScript to the script content. Obtain the query script ID from the SqlFile.sqlFileId parameter in the response. Next, call StartSqlExecution to submit the execution task. Use the StartSqlExecutionResult.sqlExecutionId parameter returned by StartSqlExecution as the path parameter for this operation.
        *
        * @param request FetchSqlExecutionResultRequest
        * @return FetchSqlExecutionResultResponse
@@ -633,7 +784,10 @@ namespace Ververica20220718
       Models::FetchSqlPreviewResultsResponse fetchSqlPreviewResults(const string &_namespace, const Models::FetchSqlPreviewResultsRequest &request);
 
       /**
-       * @summary Provides a proxy for Realtime Compute for Apache Flink requests.
+       * @summary Retrieves information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+       *
+       * @description You can call this operation to retrieve information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request FlinkApiProxyRequest
        * @param headers FlinkApiProxyHeaders
@@ -643,7 +797,10 @@ namespace Ververica20220718
       Models::FlinkApiProxyResponse flinkApiProxyWithOptions(const Models::FlinkApiProxyRequest &request, const Models::FlinkApiProxyHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides a proxy for Realtime Compute for Apache Flink requests.
+       * @summary Retrieves information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+       *
+       * @description You can call this operation to retrieve information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request FlinkApiProxyRequest
        * @return FlinkApiProxyResponse
@@ -651,7 +808,10 @@ namespace Ververica20220718
       Models::FlinkApiProxyResponse flinkApiProxy(const Models::FlinkApiProxyRequest &request);
 
       /**
-       * @summary Submits a ticket that applies for asynchronous generation of the fine-grained resources. This operation returns the ID of the ticket for you to query the asynchronous generation result.
+       * @summary Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+       *
+       * @description Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+       * > **AI/Agent call guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GenerateResourcePlanWithFlinkConfAsyncRequest
        * @param headers GenerateResourcePlanWithFlinkConfAsyncHeaders
@@ -661,7 +821,10 @@ namespace Ververica20220718
       Models::GenerateResourcePlanWithFlinkConfAsyncResponse generateResourcePlanWithFlinkConfAsyncWithOptions(const string &_namespace, const string &deploymentId, const Models::GenerateResourcePlanWithFlinkConfAsyncRequest &request, const Models::GenerateResourcePlanWithFlinkConfAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a ticket that applies for asynchronous generation of the fine-grained resources. This operation returns the ID of the ticket for you to query the asynchronous generation result.
+       * @summary Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+       *
+       * @description Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+       * > **AI/Agent call guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GenerateResourcePlanWithFlinkConfAsyncRequest
        * @return GenerateResourcePlanWithFlinkConfAsyncResponse
@@ -669,7 +832,7 @@ namespace Ververica20220718
       Models::GenerateResourcePlanWithFlinkConfAsyncResponse generateResourcePlanWithFlinkConfAsync(const string &_namespace, const string &deploymentId, const Models::GenerateResourcePlanWithFlinkConfAsyncRequest &request);
 
       /**
-       * @summary Retrieves the execution plan for an application.
+       * @summary Retrieves the execution plan of an application.
        *
        * @param request GetAppliedScheduledPlanRequest
        * @param headers GetAppliedScheduledPlanHeaders
@@ -679,7 +842,7 @@ namespace Ververica20220718
       Models::GetAppliedScheduledPlanResponse getAppliedScheduledPlanWithOptions(const string &_namespace, const Models::GetAppliedScheduledPlanRequest &request, const Models::GetAppliedScheduledPlanHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the execution plan for an application.
+       * @summary Retrieves the execution plan of an application.
        *
        * @param request GetAppliedScheduledPlanRequest
        * @return GetAppliedScheduledPlanResponse
@@ -705,7 +868,10 @@ namespace Ververica20220718
       Models::GetAutopilotPolicyResponse getAutopilotPolicy(const string &_namespace, const string &deploymentId, const Models::GetAutopilotPolicyRequest &request);
 
       /**
-       * @summary Retrieves the details of a specified catalog or all catalogs.
+       * @summary Queries the details of a specified catalog or all catalogs.
+       *
+       * @description Retrieves the details of a specified catalog or all catalogs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetCatalogsRequest
        * @param headers GetCatalogsHeaders
@@ -715,7 +881,10 @@ namespace Ververica20220718
       Models::GetCatalogsResponse getCatalogsWithOptions(const string &_namespace, const Models::GetCatalogsRequest &request, const Models::GetCatalogsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a specified catalog or all catalogs.
+       * @summary Queries the details of a specified catalog or all catalogs.
+       *
+       * @description Retrieves the details of a specified catalog or all catalogs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetCatalogsRequest
        * @return GetCatalogsResponse
@@ -723,7 +892,10 @@ namespace Ververica20220718
       Models::GetCatalogsResponse getCatalogs(const string &_namespace, const Models::GetCatalogsRequest &request);
 
       /**
-       * @summary Retrieves information about a specified database or lists all databases under a specified catalog.
+       * @summary Queries the information of databases in a specified catalog or lists all databases.
+       *
+       * @description Queries the information of databases in a specified catalog or lists all databases.
+       * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request GetDatabasesRequest
        * @param headers GetDatabasesHeaders
@@ -733,7 +905,10 @@ namespace Ververica20220718
       Models::GetDatabasesResponse getDatabasesWithOptions(const string &_namespace, const string &catalogName, const Models::GetDatabasesRequest &request, const Models::GetDatabasesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about a specified database or lists all databases under a specified catalog.
+       * @summary Queries the information of databases in a specified catalog or lists all databases.
+       *
+       * @description Queries the information of databases in a specified catalog or lists all databases.
+       * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request GetDatabasesRequest
        * @return GetDatabasesResponse
@@ -741,7 +916,10 @@ namespace Ververica20220718
       Models::GetDatabasesResponse getDatabases(const string &_namespace, const string &catalogName, const Models::GetDatabasesRequest &request);
 
       /**
-       * @summary Checks the deployment result of a job draft.
+       * @summary Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+       *
+       * @description Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetDeployDeploymentDraftResultHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -750,14 +928,20 @@ namespace Ververica20220718
       Models::GetDeployDeploymentDraftResultResponse getDeployDeploymentDraftResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetDeployDeploymentDraftResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks the deployment result of a job draft.
+       * @summary Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+       *
+       * @description Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetDeployDeploymentDraftResultResponse
        */
       Models::GetDeployDeploymentDraftResultResponse getDeployDeploymentDraftResult(const string &_namespace, const string &ticketId);
 
       /**
-       * @summary Obtains the details of a deployment.
+       * @summary Retrieves the details of a deployed job.
+       *
+       * @description Retrieves the details of a deployed job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetDeploymentHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -766,14 +950,20 @@ namespace Ververica20220718
       Models::GetDeploymentResponse getDeploymentWithOptions(const string &_namespace, const string &deploymentId, const Models::GetDeploymentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the details of a deployment.
+       * @summary Retrieves the details of a deployed job.
+       *
+       * @description Retrieves the details of a deployed job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetDeploymentResponse
        */
       Models::GetDeploymentResponse getDeployment(const string &_namespace, const string &deploymentId);
 
       /**
-       * @summary Retrieves the details of an SQL or data ingestion job draft.
+       * @summary Retrieves the details of an SQL job draft.
+       *
+       * @description Retrieves the details of an SQL job draft.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers GetDeploymentDraftHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -782,14 +972,20 @@ namespace Ververica20220718
       Models::GetDeploymentDraftResponse getDeploymentDraftWithOptions(const string &_namespace, const string &deploymentDraftId, const Models::GetDeploymentDraftHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of an SQL or data ingestion job draft.
+       * @summary Retrieves the details of an SQL job draft.
+       *
+       * @description Retrieves the details of an SQL job draft.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @return GetDeploymentDraftResponse
        */
       Models::GetDeploymentDraftResponse getDeploymentDraft(const string &_namespace, const string &deploymentDraftId);
 
       /**
-       * @summary Before using an API to edit, validate, or deploy a job draft, you must acquire an edit lock to prevent conflicts between user interface (UI) and API operations. Acquiring this lock requires either the "Develop SQL/YAML Job (Create, Edit)" or "Unlock SQL/YAML Job Draft" permission.
+       * @summary Acquires the edit lock for a job draft to prevent conflicts between console and API operations.
+       *
+       * @description When you call the API to edit a job draft, you must first acquire the edit lock to prevent conflicts between console operations and API operations.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetDeploymentDraftLockRequest
        * @param headers GetDeploymentDraftLockHeaders
@@ -799,7 +995,10 @@ namespace Ververica20220718
       Models::GetDeploymentDraftLockResponse getDeploymentDraftLockWithOptions(const string &_namespace, const Models::GetDeploymentDraftLockRequest &request, const Models::GetDeploymentDraftLockHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Before using an API to edit, validate, or deploy a job draft, you must acquire an edit lock to prevent conflicts between user interface (UI) and API operations. Acquiring this lock requires either the "Develop SQL/YAML Job (Create, Edit)" or "Unlock SQL/YAML Job Draft" permission.
+       * @summary Acquires the edit lock for a job draft to prevent conflicts between console and API operations.
+       *
+       * @description When you call the API to edit a job draft, you must first acquire the edit lock to prevent conflicts between console operations and API operations.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetDeploymentDraftLockRequest
        * @return GetDeploymentDraftLockResponse
@@ -807,9 +1006,10 @@ namespace Ververica20220718
       Models::GetDeploymentDraftLockResponse getDeploymentDraftLock(const string &_namespace, const Models::GetDeploymentDraftLockRequest &request);
 
       /**
-       * @summary Gets a list of deployed jobs and their information on a node by a specified IP address.
+       * @summary Queries the list and details of deployed jobs on a node by specifying an IP address.
        *
-       * @description Use this operation to query for associated Flink deployments based on the source or destination IP address and port of a network connection.
+       * @description This operation queries associated deployed Flink jobs by using the source IP address and port or the destination IP address and port in a network connection.
+       * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetDeploymentsByIpRequest
        * @param headers GetDeploymentsByIpHeaders
@@ -819,9 +1019,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByIpResponse getDeploymentsByIpWithOptions(const string &_namespace, const Models::GetDeploymentsByIpRequest &request, const Models::GetDeploymentsByIpHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Gets a list of deployed jobs and their information on a node by a specified IP address.
+       * @summary Queries the list and details of deployed jobs on a node by specifying an IP address.
        *
-       * @description Use this operation to query for associated Flink deployments based on the source or destination IP address and port of a network connection.
+       * @description This operation queries associated deployed Flink jobs by using the source IP address and port or the destination IP address and port in a network connection.
+       * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetDeploymentsByIpRequest
        * @return GetDeploymentsByIpResponse
@@ -829,9 +1030,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByIpResponse getDeploymentsByIp(const string &_namespace, const Models::GetDeploymentsByIpRequest &request);
 
       /**
-       * @summary Queries a list of deployed jobs and their information by a specified label.
+       * @summary Queries the list of deployed jobs and job information associated with specified labels.
        *
-       * @description Queries a list of deployed jobs and their details by a specified job label. The query performs an exact match on the `labelKey` and `labelValue`.
+       * @description This operation queries the list of deployed jobs and their details associated with specified job labels. It supports exact matching by labelKey and labelValue.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetDeploymentsByLabelRequest
        * @param headers GetDeploymentsByLabelHeaders
@@ -841,9 +1043,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByLabelResponse getDeploymentsByLabelWithOptions(const string &_namespace, const Models::GetDeploymentsByLabelRequest &request, const Models::GetDeploymentsByLabelHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of deployed jobs and their information by a specified label.
+       * @summary Queries the list of deployed jobs and job information associated with specified labels.
        *
-       * @description Queries a list of deployed jobs and their details by a specified job label. The query performs an exact match on the `labelKey` and `labelValue`.
+       * @description This operation queries the list of deployed jobs and their details associated with specified job labels. It supports exact matching by labelKey and labelValue.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetDeploymentsByLabelRequest
        * @return GetDeploymentsByLabelResponse
@@ -851,7 +1054,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByLabelResponse getDeploymentsByLabel(const string &_namespace, const Models::GetDeploymentsByLabelRequest &request);
 
       /**
-       * @summary Retrieves deployed job instances by name from a specified workspace and namespace.
+       * @summary Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+       *
+       * @description Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetDeploymentsByNameRequest
        * @param headers GetDeploymentsByNameHeaders
@@ -861,7 +1067,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByNameResponse getDeploymentsByNameWithOptions(const string &_namespace, const string &deploymentName, const Models::GetDeploymentsByNameRequest &request, const Models::GetDeploymentsByNameHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves deployed job instances by name from a specified workspace and namespace.
+       * @summary Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+       *
+       * @description Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetDeploymentsByNameRequest
        * @return GetDeploymentsByNameResponse
@@ -869,7 +1078,10 @@ namespace Ververica20220718
       Models::GetDeploymentsByNameResponse getDeploymentsByName(const string &_namespace, const string &deploymentName, const Models::GetDeploymentsByNameRequest &request);
 
       /**
-       * @summary Retrieves runtime events.
+       * @summary Retrieves run events.
+       *
+       * @description Retrieves run events.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetEventsRequest
        * @param headers GetEventsHeaders
@@ -879,7 +1091,10 @@ namespace Ververica20220718
       Models::GetEventsResponse getEventsWithOptions(const string &_namespace, const Models::GetEventsRequest &request, const Models::GetEventsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves runtime events.
+       * @summary Retrieves run events.
+       *
+       * @description Retrieves run events.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetEventsRequest
        * @return GetEventsResponse
@@ -887,7 +1102,10 @@ namespace Ververica20220718
       Models::GetEventsResponse getEvents(const string &_namespace, const Models::GetEventsRequest &request);
 
       /**
-       * @summary Retrieves the details of a specific folder.
+       * @summary Retrieves the details of a folder.
+       *
+       * @description Retrieves the details of a folder.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetFolderRequest
        * @param headers GetFolderHeaders
@@ -897,7 +1115,10 @@ namespace Ververica20220718
       Models::GetFolderResponse getFolderWithOptions(const string &_namespace, const Models::GetFolderRequest &request, const Models::GetFolderHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a specific folder.
+       * @summary Retrieves the details of a folder.
+       *
+       * @description Retrieves the details of a folder.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetFolderRequest
        * @return GetFolderResponse
@@ -905,7 +1126,10 @@ namespace Ververica20220718
       Models::GetFolderResponse getFolder(const string &_namespace, const Models::GetFolderRequest &request);
 
       /**
-       * @summary Obtains the asynchronous generation result of fine-grained resources based on the ID of the ticket that applies for an asynchronous generation.
+       * @summary Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+       *
+       * @description Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetGenerateResourcePlanResultHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -914,14 +1138,20 @@ namespace Ververica20220718
       Models::GetGenerateResourcePlanResultResponse getGenerateResourcePlanResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetGenerateResourcePlanResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the asynchronous generation result of fine-grained resources based on the ID of the ticket that applies for an asynchronous generation.
+       * @summary Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+       *
+       * @description Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetGenerateResourcePlanResultResponse
        */
       Models::GetGenerateResourcePlanResultResponse getGenerateResourcePlanResult(const string &_namespace, const string &ticketId);
 
       /**
-       * @summary Retrieves the result of a hot update for a job.
+       * @summary Retrieves the result of a dynamic update for a job.
+       *
+       * @description Retrieves the result of a dynamic update for a job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetHotUpdateJobResultHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -930,14 +1160,20 @@ namespace Ververica20220718
       Models::GetHotUpdateJobResultResponse getHotUpdateJobResultWithOptions(const string &_namespace, const string &jobHotUpdateId, const Models::GetHotUpdateJobResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the result of a hot update for a job.
+       * @summary Retrieves the result of a dynamic update for a job.
+       *
+       * @description Retrieves the result of a dynamic update for a job.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetHotUpdateJobResultResponse
        */
       Models::GetHotUpdateJobResultResponse getHotUpdateJobResult(const string &_namespace, const string &jobHotUpdateId);
 
       /**
-       * @summary Retrieves detailed information about a job instance.
+       * @summary Retrieves the details of a job instance.
+       *
+       * @description Retrieves the details of a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetJobHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -946,14 +1182,20 @@ namespace Ververica20220718
       Models::GetJobResponse getJobWithOptions(const string &_namespace, const string &jobId, const Models::GetJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves detailed information about a job instance.
+       * @summary Retrieves the details of a job instance.
+       *
+       * @description Retrieves the details of a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetJobResponse
        */
       Models::GetJobResponse getJob(const string &_namespace, const string &jobId);
 
       /**
-       * @summary Performs intelligent diagnostics on a job and retrieves information about abnormal diagnostic items.
+       * @summary Diagnoses a job and retrieves information about abnormal diagnostic items.
+       *
+       * @description Diagnoses a job and retrieves information about abnormal diagnostic items.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform-packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers GetJobDiagnosisHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -962,14 +1204,20 @@ namespace Ververica20220718
       Models::GetJobDiagnosisResponse getJobDiagnosisWithOptions(const string &_namespace, const string &deploymentId, const string &jobId, const Models::GetJobDiagnosisHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs intelligent diagnostics on a job and retrieves information about abnormal diagnostic items.
+       * @summary Diagnoses a job and retrieves information about abnormal diagnostic items.
+       *
+       * @description Diagnoses a job and retrieves information about abnormal diagnostic items.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform-packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @return GetJobDiagnosisResponse
        */
       Models::GetJobDiagnosisResponse getJobDiagnosis(const string &_namespace, const string &deploymentId, const string &jobId);
 
       /**
-       * @summary Obtains the latest startup logs of a job.
+       * @summary Retrieves the latest startup log of a job instance.
+       *
+       * @description Retrieves the latest startup log of a job instance.
+       * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate and call the OpenAPI client directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param headers GetLatestJobStartLogHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -978,14 +1226,20 @@ namespace Ververica20220718
       Models::GetLatestJobStartLogResponse getLatestJobStartLogWithOptions(const string &_namespace, const string &deploymentId, const Models::GetLatestJobStartLogHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the latest startup logs of a job.
+       * @summary Retrieves the latest startup log of a job instance.
+       *
+       * @description Retrieves the latest startup log of a job instance.
+       * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate and call the OpenAPI client directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @return GetLatestJobStartLogResponse
        */
       Models::GetLatestJobStartLogResponse getLatestJobStartLog(const string &_namespace, const string &deploymentId);
 
       /**
-       * @summary Obtains the lineage information of a deployment.
+       * @summary Retrieves the lineage information of jobs and data.
+       *
+       * @description Retrieves the lineage information of jobs and data.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetLineageInfoRequest
        * @param headers GetLineageInfoHeaders
@@ -995,7 +1249,10 @@ namespace Ververica20220718
       Models::GetLineageInfoResponse getLineageInfoWithOptions(const Models::GetLineageInfoRequest &request, const Models::GetLineageInfoHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the lineage information of a deployment.
+       * @summary Retrieves the lineage information of jobs and data.
+       *
+       * @description Retrieves the lineage information of jobs and data.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetLineageInfoRequest
        * @return GetLineageInfoResponse
@@ -1003,7 +1260,10 @@ namespace Ververica20220718
       Models::GetLineageInfoResponse getLineageInfo(const Models::GetLineageInfoRequest &request);
 
       /**
-       * @summary Queries the permissions of a member.
+       * @summary Queries the details of user authorization.
+       *
+       * @description Retrieves the member information of a project workspace.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetMemberHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1012,7 +1272,10 @@ namespace Ververica20220718
       Models::GetMemberResponse getMemberWithOptions(const string &_namespace, const string &member, const Models::GetMemberHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the permissions of a member.
+       * @summary Queries the details of user authorization.
+       *
+       * @description Retrieves the member information of a project workspace.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetMemberResponse
        */
@@ -1020,6 +1283,9 @@ namespace Ververica20220718
 
       /**
        * @summary Retrieves the inspection configuration.
+       *
+       * @description Retrieves the inspection configuration.
+       * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetPatrolConfigRequest
        * @param headers GetPatrolConfigHeaders
@@ -1031,6 +1297,9 @@ namespace Ververica20220718
       /**
        * @summary Retrieves the inspection configuration.
        *
+       * @description Retrieves the inspection configuration.
+       * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+       *
        * @param request GetPatrolConfigRequest
        * @return GetPatrolConfigResponse
        */
@@ -1038,6 +1307,9 @@ namespace Ververica20220718
 
       /**
        * @summary Retrieves the details of an inspection report.
+       *
+       * @description Retrieves the details of an inspection report.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request GetPatrolReportDetailRequest
        * @param headers GetPatrolReportDetailHeaders
@@ -1049,13 +1321,16 @@ namespace Ververica20220718
       /**
        * @summary Retrieves the details of an inspection report.
        *
+       * @description Retrieves the details of an inspection report.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @param request GetPatrolReportDetailRequest
        * @return GetPatrolReportDetailResponse
        */
       Models::GetPatrolReportDetailResponse getPatrolReportDetail(const string &_namespace, const Models::GetPatrolReportDetailRequest &request);
 
       /**
-       * @summary 获取上传文件URL
+       * @summary Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
        *
        * @param request GetPreSignedUrlForPutObjectRequest
        * @param headers GetPreSignedUrlForPutObjectHeaders
@@ -1065,7 +1340,7 @@ namespace Ververica20220718
       Models::GetPreSignedUrlForPutObjectResponse getPreSignedUrlForPutObjectWithOptions(const string &_namespace, const Models::GetPreSignedUrlForPutObjectRequest &request, const Models::GetPreSignedUrlForPutObjectHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取上传文件URL
+       * @summary Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
        *
        * @param request GetPreSignedUrlForPutObjectRequest
        * @return GetPreSignedUrlForPutObjectResponse
@@ -1073,7 +1348,10 @@ namespace Ververica20220718
       Models::GetPreSignedUrlForPutObjectResponse getPreSignedUrlForPutObject(const string &_namespace, const Models::GetPreSignedUrlForPutObjectRequest &request);
 
       /**
-       * @summary Queries details of a savepoint and checkpoint.
+       * @summary Retrieves the details of savepoints and system checkpoints.
+       *
+       * @description Retrieves the details of savepoints and system checkpoints.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers GetSavepointHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1082,7 +1360,10 @@ namespace Ververica20220718
       Models::GetSavepointResponse getSavepointWithOptions(const string &_namespace, const string &savepointId, const Models::GetSavepointHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries details of a savepoint and checkpoint.
+       * @summary Retrieves the details of savepoints and system checkpoints.
+       *
+       * @description Retrieves the details of savepoints and system checkpoints.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @return GetSavepointResponse
        */
@@ -1090,6 +1371,9 @@ namespace Ververica20220718
 
       /**
        * @summary Retrieves a session cluster.
+       *
+       * @description Retrieves a session cluster.
+       * > **AI/Agent call guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers GetSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1099,6 +1383,9 @@ namespace Ververica20220718
 
       /**
        * @summary Retrieves a session cluster.
+       *
+       * @description Retrieves a session cluster.
+       * > **AI/Agent call guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @return GetSessionClusterResponse
        */
@@ -1123,7 +1410,10 @@ namespace Ververica20220718
       Models::GetSqlFileResponse getSqlFile(const string &_namespace, const string &sqlFileId, const Models::GetSqlFileRequest &request);
 
       /**
-       * @summary Retrieves the details of a specific table or information about all tables under a specified database in a catalog.
+       * @summary Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+       *
+       * @description Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetTablesRequest
        * @param headers GetTablesHeaders
@@ -1133,7 +1423,10 @@ namespace Ververica20220718
       Models::GetTablesResponse getTablesWithOptions(const string &_namespace, const string &catalogName, const string &databaseName, const Models::GetTablesRequest &request, const Models::GetTablesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a specific table or information about all tables under a specified database in a catalog.
+       * @summary Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+       *
+       * @description Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetTablesRequest
        * @return GetTablesResponse
@@ -1141,7 +1434,10 @@ namespace Ververica20220718
       Models::GetTablesResponse getTables(const string &_namespace, const string &catalogName, const string &databaseName, const Models::GetTablesRequest &request);
 
       /**
-       * @summary Obtains the details of the JAR or Python file that corresponds to the user-defined function (UDF) that you upload and create.
+       * @summary Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+       *
+       * @description Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetUdfArtifactsRequest
        * @param headers GetUdfArtifactsHeaders
@@ -1151,7 +1447,10 @@ namespace Ververica20220718
       Models::GetUdfArtifactsResponse getUdfArtifactsWithOptions(const string &_namespace, const Models::GetUdfArtifactsRequest &request, const Models::GetUdfArtifactsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the details of the JAR or Python file that corresponds to the user-defined function (UDF) that you upload and create.
+       * @summary Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+       *
+       * @description Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request GetUdfArtifactsRequest
        * @return GetUdfArtifactsResponse
@@ -1159,7 +1458,10 @@ namespace Ververica20220718
       Models::GetUdfArtifactsResponse getUdfArtifacts(const string &_namespace, const Models::GetUdfArtifactsRequest &request);
 
       /**
-       * @summary Queries the depth validation result of a job draft by ticket ID.
+       * @summary Queries the deep check results of a stream draft by ticket ID.
+       *
+       * @description Queries the deep check results of a stream draft by ticket ID.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers GetValidateDeploymentDraftResultHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1168,14 +1470,20 @@ namespace Ververica20220718
       Models::GetValidateDeploymentDraftResultResponse getValidateDeploymentDraftResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetValidateDeploymentDraftResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the depth validation result of a job draft by ticket ID.
+       * @summary Queries the deep check results of a stream draft by ticket ID.
+       *
+       * @description Queries the deep check results of a stream draft by ticket ID.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return GetValidateDeploymentDraftResultResponse
        */
       Models::GetValidateDeploymentDraftResultResponse getValidateDeploymentDraftResult(const string &_namespace, const string &ticketId);
 
       /**
-       * @summary Dynamically updates parameters or resources of a deployment that is running.
+       * @summary Dynamically updates the parameters or resources of a running job.
+       *
+       * @description Dynamically updates the parameters or resources of a running job.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers HotUpdateJobHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1184,7 +1492,10 @@ namespace Ververica20220718
       Models::HotUpdateJobResponse hotUpdateJobWithOptions(const string &_namespace, const string &jobId, const Models::HotUpdateJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Dynamically updates parameters or resources of a deployment that is running.
+       * @summary Dynamically updates the parameters or resources of a running job.
+       *
+       * @description Dynamically updates the parameters or resources of a running job.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @return HotUpdateJobResponse
        */
@@ -1209,7 +1520,10 @@ namespace Ververica20220718
       Models::ListAutopilotTuningHistoriesResponse listAutopilotTuningHistories(const string &_namespace, const string &deploymentId, const Models::ListAutopilotTuningHistoriesRequest &request);
 
       /**
-       * @summary Obtains a list of existing custom connectors.
+       * @summary Queries the list of registered custom connectors.
+       *
+       * @description Queries the list of registered custom connectors.
+       * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers ListCustomConnectorsHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1218,14 +1532,20 @@ namespace Ververica20220718
       Models::ListCustomConnectorsResponse listCustomConnectorsWithOptions(const string &_namespace, const Models::ListCustomConnectorsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of existing custom connectors.
+       * @summary Queries the list of registered custom connectors.
+       *
+       * @description Queries the list of registered custom connectors.
+       * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @return ListCustomConnectorsResponse
        */
       Models::ListCustomConnectorsResponse listCustomConnectors(const string &_namespace);
 
       /**
-       * @summary Retrieves a list of SQL or data ingestion job drafts.
+       * @summary Queries a list of SQL and data ingestion job drafts.
+       *
+       * @description Retrieves a list of SQL and data ingestion job drafts.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListDeploymentDraftsRequest
        * @param headers ListDeploymentDraftsHeaders
@@ -1235,7 +1555,10 @@ namespace Ververica20220718
       Models::ListDeploymentDraftsResponse listDeploymentDraftsWithOptions(const string &_namespace, const Models::ListDeploymentDraftsRequest &request, const Models::ListDeploymentDraftsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of SQL or data ingestion job drafts.
+       * @summary Queries a list of SQL and data ingestion job drafts.
+       *
+       * @description Retrieves a list of SQL and data ingestion job drafts.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListDeploymentDraftsRequest
        * @return ListDeploymentDraftsResponse
@@ -1243,7 +1566,10 @@ namespace Ververica20220718
       Models::ListDeploymentDraftsResponse listDeploymentDrafts(const string &_namespace, const Models::ListDeploymentDraftsRequest &request);
 
       /**
-       * @summary Obtains a list of clusters in which deployments can be deployed. The cluster can be a session cluster or a per-job cluster.
+       * @summary Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+       *
+       * @description Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+       * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListDeploymentTargetsRequest
        * @param headers ListDeploymentTargetsHeaders
@@ -1253,7 +1579,10 @@ namespace Ververica20220718
       Models::ListDeploymentTargetsResponse listDeploymentTargetsWithOptions(const string &_namespace, const Models::ListDeploymentTargetsRequest &request, const Models::ListDeploymentTargetsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of clusters in which deployments can be deployed. The cluster can be a session cluster or a per-job cluster.
+       * @summary Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+       *
+       * @description Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+       * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListDeploymentTargetsRequest
        * @return ListDeploymentTargetsResponse
@@ -1261,7 +1590,10 @@ namespace Ververica20220718
       Models::ListDeploymentTargetsResponse listDeploymentTargets(const string &_namespace, const Models::ListDeploymentTargetsRequest &request);
 
       /**
-       * @summary Retrieve information about all deployed jobs.
+       * @summary Retrieves information about all deployed jobs.
+       *
+       * @description Retrieves information about all deployed jobs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ListDeploymentsRequest
        * @param headers ListDeploymentsHeaders
@@ -1271,7 +1603,10 @@ namespace Ververica20220718
       Models::ListDeploymentsResponse listDeploymentsWithOptions(const string &_namespace, const Models::ListDeploymentsRequest &request, const Models::ListDeploymentsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieve information about all deployed jobs.
+       * @summary Retrieves information about all deployed jobs.
+       *
+       * @description Retrieves information about all deployed jobs.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ListDeploymentsRequest
        * @return ListDeploymentsResponse
@@ -1297,7 +1632,10 @@ namespace Ververica20220718
       Models::ListEditableNamespaceResponse listEditableNamespace(const Models::ListEditableNamespaceRequest &request);
 
       /**
-       * @summary Obtains a list of engine versions that are supported by Realtime Compute for Apache Flink.
+       * @summary Retrieves a list of DPI engine versions supported by the system.
+       *
+       * @description Retrieves a list of DPI engine versions supported by the system.
+       * > **AI/Agent invocation guidelines**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param headers ListEngineVersionMetadataHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1306,14 +1644,20 @@ namespace Ververica20220718
       Models::ListEngineVersionMetadataResponse listEngineVersionMetadataWithOptions(const Models::ListEngineVersionMetadataHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of engine versions that are supported by Realtime Compute for Apache Flink.
+       * @summary Retrieves a list of DPI engine versions supported by the system.
+       *
+       * @description Retrieves a list of DPI engine versions supported by the system.
+       * > **AI/Agent invocation guidelines**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @return ListEngineVersionMetadataResponse
        */
       Models::ListEngineVersionMetadataResponse listEngineVersionMetadata();
 
       /**
-       * @summary Retrieves information about all job instances for a specified deployment.
+       * @summary Retrieves information about all job instances of a deployed job.
+       *
+       * @description Retrieves information about all job instances of a deployed job.
+       * > **AI/Agent invocation guide**: When calling this API in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListJobsRequest
        * @param headers ListJobsHeaders
@@ -1323,7 +1667,10 @@ namespace Ververica20220718
       Models::ListJobsResponse listJobsWithOptions(const string &_namespace, const Models::ListJobsRequest &request, const Models::ListJobsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about all job instances for a specified deployment.
+       * @summary Retrieves information about all job instances of a deployed job.
+       *
+       * @description Retrieves information about all job instances of a deployed job.
+       * > **AI/Agent invocation guide**: When calling this API in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse
@@ -1331,7 +1678,10 @@ namespace Ververica20220718
       Models::ListJobsResponse listJobs(const string &_namespace, const Models::ListJobsRequest &request);
 
       /**
-       * @summary Queries the mappings between the ID and permissions of a member in a specific namespace.
+       * @summary Queries the mapping between user UIDs and authorizations in a specific project.
+       *
+       * @description Queries the mapping between user UIDs and authorizations in a specific project.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListMembersRequest
        * @param headers ListMembersHeaders
@@ -1341,7 +1691,10 @@ namespace Ververica20220718
       Models::ListMembersResponse listMembersWithOptions(const string &_namespace, const Models::ListMembersRequest &request, const Models::ListMembersHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the mappings between the ID and permissions of a member in a specific namespace.
+       * @summary Queries the mapping between user UIDs and authorizations in a specific project.
+       *
+       * @description Queries the mapping between user UIDs and authorizations in a specific project.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListMembersRequest
        * @return ListMembersResponse
@@ -1349,7 +1702,10 @@ namespace Ververica20220718
       Models::ListMembersResponse listMembers(const string &_namespace, const Models::ListMembersRequest &request);
 
       /**
-       * @summary Queries the list of inspection reports.
+       * @summary Queries inspection reports.
+       *
+       * @description Queries inspection reports.
+       * > **AI/Agent invocation guide**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ListPatrolReportsRequest
        * @param headers ListPatrolReportsHeaders
@@ -1359,7 +1715,10 @@ namespace Ververica20220718
       Models::ListPatrolReportsResponse listPatrolReportsWithOptions(const string &_namespace, const Models::ListPatrolReportsRequest &request, const Models::ListPatrolReportsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of inspection reports.
+       * @summary Queries inspection reports.
+       *
+       * @description Queries inspection reports.
+       * > **AI/Agent invocation guide**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ListPatrolReportsRequest
        * @return ListPatrolReportsResponse
@@ -1367,7 +1726,10 @@ namespace Ververica20220718
       Models::ListPatrolReportsResponse listPatrolReports(const string &_namespace, const Models::ListPatrolReportsRequest &request);
 
       /**
-       * @summary Obtains a list of savepoints or checkpoints.
+       * @summary Retrieves a list of job snapshots.
+       *
+       * @description Retrieves a list of job snapshots.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListSavepointsRequest
        * @param headers ListSavepointsHeaders
@@ -1377,7 +1739,10 @@ namespace Ververica20220718
       Models::ListSavepointsResponse listSavepointsWithOptions(const string &_namespace, const Models::ListSavepointsRequest &request, const Models::ListSavepointsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of savepoints or checkpoints.
+       * @summary Retrieves a list of job snapshots.
+       *
+       * @description Retrieves a list of job snapshots.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListSavepointsRequest
        * @return ListSavepointsResponse
@@ -1403,7 +1768,7 @@ namespace Ververica20220718
       Models::ListScheduledPlanResponse listScheduledPlan(const string &_namespace, const Models::ListScheduledPlanRequest &request);
 
       /**
-       * @summary Retrieves the execution history of a scheduled plan.
+       * @summary Retrieves the execution history of scheduled plans.
        *
        * @param request ListScheduledPlanExecutedHistoryRequest
        * @param headers ListScheduledPlanExecutedHistoryHeaders
@@ -1413,7 +1778,7 @@ namespace Ververica20220718
       Models::ListScheduledPlanExecutedHistoryResponse listScheduledPlanExecutedHistoryWithOptions(const string &_namespace, const Models::ListScheduledPlanExecutedHistoryRequest &request, const Models::ListScheduledPlanExecutedHistoryHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the execution history of a scheduled plan.
+       * @summary Retrieves the execution history of scheduled plans.
        *
        * @param request ListScheduledPlanExecutedHistoryRequest
        * @return ListScheduledPlanExecutedHistoryResponse
@@ -1421,7 +1786,10 @@ namespace Ververica20220718
       Models::ListScheduledPlanExecutedHistoryResponse listScheduledPlanExecutedHistory(const string &_namespace, const Models::ListScheduledPlanExecutedHistoryRequest &request);
 
       /**
-       * @summary This operation lists session clusters.
+       * @summary Retrieves a list of session clusters.
+       *
+       * @description Retrieves a list of session clusters.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers ListSessionClustersHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1430,14 +1798,38 @@ namespace Ververica20220718
       Models::ListSessionClustersResponse listSessionClustersWithOptions(const string &_namespace, const Models::ListSessionClustersHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This operation lists session clusters.
+       * @summary Retrieves a list of session clusters.
+       *
+       * @description Retrieves a list of session clusters.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @return ListSessionClustersResponse
        */
       Models::ListSessionClustersResponse listSessionClusters(const string &_namespace);
 
       /**
-       * @summary Obtains a list of variables.
+       * @summary Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+       *
+       * @param request ListUploadedArtifactsRequest
+       * @param headers ListUploadedArtifactsHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListUploadedArtifactsResponse
+       */
+      Models::ListUploadedArtifactsResponse listUploadedArtifactsWithOptions(const string &_namespace, const Models::ListUploadedArtifactsRequest &request, const Models::ListUploadedArtifactsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+       *
+       * @param request ListUploadedArtifactsRequest
+       * @return ListUploadedArtifactsResponse
+       */
+      Models::ListUploadedArtifactsResponse listUploadedArtifacts(const string &_namespace, const Models::ListUploadedArtifactsRequest &request);
+
+      /**
+       * @summary Retrieves a list of variables.
+       *
+       * @description Retrieves a list of variables.
+       * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListVariablesRequest
        * @param headers ListVariablesHeaders
@@ -1447,7 +1839,10 @@ namespace Ververica20220718
       Models::ListVariablesResponse listVariablesWithOptions(const string &_namespace, const Models::ListVariablesRequest &request, const Models::ListVariablesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of variables.
+       * @summary Retrieves a list of variables.
+       *
+       * @description Retrieves a list of variables.
+       * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request ListVariablesRequest
        * @return ListVariablesResponse
@@ -1455,7 +1850,10 @@ namespace Ververica20220718
       Models::ListVariablesResponse listVariables(const string &_namespace, const Models::ListVariablesRequest &request);
 
       /**
-       * @summary Registers a custom connector in a namespace. The registered custom connector can be used in SQL statements.
+       * @summary Registers a custom connector in a project. The registered custom connector can be used in SQL.
+       *
+       * @description Registers a custom connector in a project. The registered custom connector can be used in SQL.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request RegisterCustomConnectorRequest
        * @param headers RegisterCustomConnectorHeaders
@@ -1465,7 +1863,10 @@ namespace Ververica20220718
       Models::RegisterCustomConnectorResponse registerCustomConnectorWithOptions(const string &_namespace, const Models::RegisterCustomConnectorRequest &request, const Models::RegisterCustomConnectorHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers a custom connector in a namespace. The registered custom connector can be used in SQL statements.
+       * @summary Registers a custom connector in a project. The registered custom connector can be used in SQL.
+       *
+       * @description Registers a custom connector in a project. The registered custom connector can be used in SQL.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request RegisterCustomConnectorRequest
        * @return RegisterCustomConnectorResponse
@@ -1473,7 +1874,10 @@ namespace Ververica20220718
       Models::RegisterCustomConnectorResponse registerCustomConnector(const string &_namespace, const Models::RegisterCustomConnectorRequest &request);
 
       /**
-       * @summary Registers specific or all of the user-defined functions (UDFs) that are parsed from the JAR files. The registered functions can be used in SQL statements.
+       * @summary Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+       *
+       * @description Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request RegisterUdfFunctionRequest
        * @param headers RegisterUdfFunctionHeaders
@@ -1483,7 +1887,10 @@ namespace Ververica20220718
       Models::RegisterUdfFunctionResponse registerUdfFunctionWithOptions(const string &_namespace, const Models::RegisterUdfFunctionRequest &request, const Models::RegisterUdfFunctionHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers specific or all of the user-defined functions (UDFs) that are parsed from the JAR files. The registered functions can be used in SQL statements.
+       * @summary Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+       *
+       * @description Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request RegisterUdfFunctionRequest
        * @return RegisterUdfFunctionResponse
@@ -1493,7 +1900,7 @@ namespace Ververica20220718
       /**
        * @deprecated OpenAPI StartJob is deprecated
        *
-       * @summary Create and start a job instance.
+       * @summary Creates and starts a job instance.
        *
        * @param request StartJobRequest
        * @param headers StartJobHeaders
@@ -1505,7 +1912,7 @@ namespace Ververica20220718
       /**
        * @deprecated OpenAPI StartJob is deprecated
        *
-       * @summary Create and start a job instance.
+       * @summary Creates and starts a job instance.
        *
        * @param request StartJobRequest
        * @return StartJobResponse
@@ -1514,6 +1921,9 @@ namespace Ververica20220718
 
       /**
        * @summary Starts a job instance.
+       *
+       * @description Starts a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request StartJobWithParamsRequest
        * @param headers StartJobWithParamsHeaders
@@ -1525,6 +1935,9 @@ namespace Ververica20220718
       /**
        * @summary Starts a job instance.
        *
+       * @description Starts a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
        * @param request StartJobWithParamsRequest
        * @return StartJobWithParamsResponse
        */
@@ -1532,6 +1945,9 @@ namespace Ververica20220718
 
       /**
        * @summary Starts a session cluster.
+       *
+       * @description Starts a session cluster.
+       * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers StartSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1541,6 +1957,9 @@ namespace Ververica20220718
 
       /**
        * @summary Starts a session cluster.
+       *
+       * @description Starts a session cluster.
+       * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
        *
        * @return StartSessionClusterResponse
        */
@@ -1565,7 +1984,7 @@ namespace Ververica20220718
       Models::StartSqlExecutionResponse startSqlExecution(const string &_namespace, const Models::StartSqlExecutionRequest &request);
 
       /**
-       * @summary Stops the application of a scheduled plan.
+       * @summary Stops the scheduled plan of an application.
        *
        * @param headers StopApplyScheduledPlanHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1574,7 +1993,7 @@ namespace Ververica20220718
       Models::StopApplyScheduledPlanResponse stopApplyScheduledPlanWithOptions(const string &_namespace, const string &scheduledPlanId, const Models::StopApplyScheduledPlanHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops the application of a scheduled plan.
+       * @summary Stops the scheduled plan of an application.
        *
        * @return StopApplyScheduledPlanResponse
        */
@@ -1582,6 +2001,9 @@ namespace Ververica20220718
 
       /**
        * @summary Stops a job instance.
+       *
+       * @description Stops a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request StopJobRequest
        * @param headers StopJobHeaders
@@ -1593,6 +2015,9 @@ namespace Ververica20220718
       /**
        * @summary Stops a job instance.
        *
+       * @description Stops a job instance.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @param request StopJobRequest
        * @return StopJobResponse
        */
@@ -1600,6 +2025,9 @@ namespace Ververica20220718
 
       /**
        * @summary Stops a session cluster.
+       *
+       * @description Stops a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param headers StopSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1610,12 +2038,15 @@ namespace Ververica20220718
       /**
        * @summary Stops a session cluster.
        *
+       * @description Stops a session cluster.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @return StopSessionClusterResponse
        */
       Models::StopSessionClusterResponse stopSessionCluster(const string &_namespace, const string &sessionClusterName);
 
       /**
-       * @summary Executes an SQL query script task.
+       * @summary Stops an SQL data query script task.
        *
        * @param request StopSqlExecutionRequest
        * @param headers StopSqlExecutionHeaders
@@ -1625,7 +2056,7 @@ namespace Ververica20220718
       Models::StopSqlExecutionResponse stopSqlExecutionWithOptions(const string &_namespace, const string &sqlExecutionId, const Models::StopSqlExecutionRequest &request, const Models::StopSqlExecutionHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Executes an SQL query script task.
+       * @summary Stops an SQL data query script task.
        *
        * @param request StopSqlExecutionRequest
        * @return StopSqlExecutionResponse
@@ -1653,6 +2084,9 @@ namespace Ververica20220718
       /**
        * @summary Triggers an inspection.
        *
+       * @description Triggers an inspection.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @param request TriggerPatrolRequest
        * @param headers TriggerPatrolHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1662,6 +2096,9 @@ namespace Ververica20220718
 
       /**
        * @summary Triggers an inspection.
+       *
+       * @description Triggers an inspection.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request TriggerPatrolRequest
        * @return TriggerPatrolResponse
@@ -1687,7 +2124,10 @@ namespace Ververica20220718
       Models::UpdateAutopilotPolicyResponse updateAutopilotPolicy(const string &_namespace, const string &deploymentId, const Models::UpdateAutopilotPolicyRequest &request);
 
       /**
-       * @summary Updates information about a deployment.
+       * @summary Updates the information of a deployed job.
+       *
+       * @description Updates the information of a deployed job.
+       * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request UpdateDeploymentRequest
        * @param headers UpdateDeploymentHeaders
@@ -1697,7 +2137,10 @@ namespace Ververica20220718
       Models::UpdateDeploymentResponse updateDeploymentWithOptions(const string &_namespace, const string &deploymentId, const Models::UpdateDeploymentRequest &request, const Models::UpdateDeploymentHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates information about a deployment.
+       * @summary Updates the information of a deployed job.
+       *
+       * @description Updates the information of a deployed job.
+       * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request UpdateDeploymentRequest
        * @return UpdateDeploymentResponse
@@ -1723,7 +2166,10 @@ namespace Ververica20220718
       Models::UpdateDeploymentByNameResponse updateDeploymentByName(const string &_namespace, const Models::UpdateDeploymentByNameRequest &request);
 
       /**
-       * @summary Updates the draft of an SQL or data ingestion job.
+       * @summary Updates an SQL or data ingestion job draft.
+       *
+       * @description Updates an SQL or data ingestion job draft.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateDeploymentDraftRequest
        * @param headers UpdateDeploymentDraftHeaders
@@ -1733,7 +2179,10 @@ namespace Ververica20220718
       Models::UpdateDeploymentDraftResponse updateDeploymentDraftWithOptions(const string &_namespace, const string &deploymentDraftId, const Models::UpdateDeploymentDraftRequest &request, const Models::UpdateDeploymentDraftHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the draft of an SQL or data ingestion job.
+       * @summary Updates an SQL or data ingestion job draft.
+       *
+       * @description Updates an SQL or data ingestion job draft.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateDeploymentDraftRequest
        * @return UpdateDeploymentDraftResponse
@@ -1761,7 +2210,8 @@ namespace Ververica20220718
       /**
        * @summary Updates a deployment target.
        *
-       * @description This new API operation updates deployment targets that use fixed resources, elastic resources, or mixed mode. The previous operation supported only fixed and elastic resources.
+       * @description The original API operation for updating deployment targets only supported creating deployment targets for fixed or elastic resources. The new API operation supports updating deployment targets for fixed resources, elastic resources, or mixed pattern deployment targets.
+       * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request UpdateDeploymentTargetV2Request
        * @param headers UpdateDeploymentTargetV2Headers
@@ -1773,7 +2223,8 @@ namespace Ververica20220718
       /**
        * @summary Updates a deployment target.
        *
-       * @description This new API operation updates deployment targets that use fixed resources, elastic resources, or mixed mode. The previous operation supported only fixed and elastic resources.
+       * @description The original API operation for updating deployment targets only supported creating deployment targets for fixed or elastic resources. The new API operation supports updating deployment targets for fixed resources, elastic resources, or mixed pattern deployment targets.
+       * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request UpdateDeploymentTargetV2Request
        * @return UpdateDeploymentTargetV2Response
@@ -1781,7 +2232,10 @@ namespace Ververica20220718
       Models::UpdateDeploymentTargetV2Response updateDeploymentTargetV2(const string &_namespace, const string &deploymentTargetName, const Models::UpdateDeploymentTargetV2Request &request);
 
       /**
-       * @summary Updates a folder.
+       * @summary Updates the information of a folder.
+       *
+       * @description Updates the information of a folder.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request UpdateFolderRequest
        * @param headers UpdateFolderHeaders
@@ -1791,7 +2245,10 @@ namespace Ververica20220718
       Models::UpdateFolderResponse updateFolderWithOptions(const string &_namespace, const string &folderId, const Models::UpdateFolderRequest &request, const Models::UpdateFolderHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a folder.
+       * @summary Updates the information of a folder.
+       *
+       * @description Updates the information of a folder.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request UpdateFolderRequest
        * @return UpdateFolderResponse
@@ -1799,7 +2256,10 @@ namespace Ververica20220718
       Models::UpdateFolderResponse updateFolder(const string &_namespace, const string &folderId, const Models::UpdateFolderRequest &request);
 
       /**
-       * @summary Updates the permissions of one or more members in a specific namespace.
+       * @summary Updates the permissions of one or more users in a specific project workspace.
+       *
+       * @description Updates the permissions of one or more users in a specific project workspace.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateMemberRequest
        * @param headers UpdateMemberHeaders
@@ -1809,7 +2269,10 @@ namespace Ververica20220718
       Models::UpdateMemberResponse updateMemberWithOptions(const string &_namespace, const Models::UpdateMemberRequest &request, const Models::UpdateMemberHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the permissions of one or more members in a specific namespace.
+       * @summary Updates the permissions of one or more users in a specific project workspace.
+       *
+       * @description Updates the permissions of one or more users in a specific project workspace.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateMemberRequest
        * @return UpdateMemberResponse
@@ -1818,6 +2281,9 @@ namespace Ververica20220718
 
       /**
        * @summary Updates the inspection configuration.
+       *
+       * @description Updates the inspection configuration.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated Skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdatePatrolConfigRequest
        * @param headers UpdatePatrolConfigHeaders
@@ -1828,6 +2294,9 @@ namespace Ververica20220718
 
       /**
        * @summary Updates the inspection configuration.
+       *
+       * @description Updates the inspection configuration.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated Skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdatePatrolConfigRequest
        * @return UpdatePatrolConfigResponse
@@ -1855,6 +2324,9 @@ namespace Ververica20220718
       /**
        * @summary Updates a session cluster.
        *
+       * @description Updates a session cluster.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
+       *
        * @param request UpdateSessionClusterRequest
        * @param headers UpdateSessionClusterHeaders
        * @param runtime runtime options for this request RuntimeOptions
@@ -1864,6 +2336,9 @@ namespace Ververica20220718
 
       /**
        * @summary Updates a session cluster.
+       *
+       * @description Updates a session cluster.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
        *
        * @param request UpdateSessionClusterRequest
        * @return UpdateSessionClusterResponse
@@ -1889,7 +2364,10 @@ namespace Ververica20220718
       Models::UpdateSqlFileResponse updateSqlFile(const string &_namespace, const string &sqlFileId, const Models::UpdateSqlFileRequest &request);
 
       /**
-       * @summary Updates the JAR file of the user-defined function (UDF) that you create.
+       * @summary Updates an existing custom function file.
+       *
+       * @description Updates an existing custom function file.
+       * > **AI/Agent invocation guide**: When calling this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateUdfArtifactRequest
        * @param headers UpdateUdfArtifactHeaders
@@ -1899,7 +2377,10 @@ namespace Ververica20220718
       Models::UpdateUdfArtifactResponse updateUdfArtifactWithOptions(const string &_namespace, const string &udfArtifactName, const Models::UpdateUdfArtifactRequest &request, const Models::UpdateUdfArtifactHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the JAR file of the user-defined function (UDF) that you create.
+       * @summary Updates an existing custom function file.
+       *
+       * @description Updates an existing custom function file.
+       * > **AI/Agent invocation guide**: When calling this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateUdfArtifactRequest
        * @return UpdateUdfArtifactResponse
@@ -1907,7 +2388,10 @@ namespace Ververica20220718
       Models::UpdateUdfArtifactResponse updateUdfArtifact(const string &_namespace, const string &udfArtifactName, const Models::UpdateUdfArtifactRequest &request);
 
       /**
-       * @summary Updates the information about a variable in a namespace.
+       * @summary Updates a project-level variable.
+       *
+       * @description Updates a project-level variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateVariableRequest
        * @param headers UpdateVariableHeaders
@@ -1917,7 +2401,10 @@ namespace Ververica20220718
       Models::UpdateVariableResponse updateVariableWithOptions(const string &_namespace, const string &name, const Models::UpdateVariableRequest &request, const Models::UpdateVariableHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the information about a variable in a namespace.
+       * @summary Updates a project-level variable.
+       *
+       * @description Updates a project-level variable.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request UpdateVariableRequest
        * @return UpdateVariableResponse
@@ -1925,9 +2412,10 @@ namespace Ververica20220718
       Models::UpdateVariableResponse updateVariable(const string &_namespace, const string &name, const Models::UpdateVariableRequest &request);
 
       /**
-       * @summary Asynchronously performs an in-depth check of a Flink job draft to validate its syntax and resource configuration.
+       * @summary Asynchronously performs a deep check on a Flink job draft, including syntax checks and resource configuration validation.
        *
-       * @description This API asynchronously validates a job draft. It conducts end-to-end compliance and compatibility checks on the draft\\"s configuration before it is submitted for deployment.
+       * @description This operation asynchronously performs a deep validation on a job draft. It is used to check the end-to-end compliance and compatibility of job draft configurations that have not been submitted for deployment.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ValidateDeploymentDraftAsyncRequest
        * @param headers ValidateDeploymentDraftAsyncHeaders
@@ -1937,9 +2425,10 @@ namespace Ververica20220718
       Models::ValidateDeploymentDraftAsyncResponse validateDeploymentDraftAsyncWithOptions(const string &_namespace, const Models::ValidateDeploymentDraftAsyncRequest &request, const Models::ValidateDeploymentDraftAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Asynchronously performs an in-depth check of a Flink job draft to validate its syntax and resource configuration.
+       * @summary Asynchronously performs a deep check on a Flink job draft, including syntax checks and resource configuration validation.
        *
-       * @description This API asynchronously validates a job draft. It conducts end-to-end compliance and compatibility checks on the draft\\"s configuration before it is submitted for deployment.
+       * @description This operation asynchronously performs a deep validation on a job draft. It is used to check the end-to-end compliance and compatibility of job draft configurations that have not been submitted for deployment.
+       * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ValidateDeploymentDraftAsyncRequest
        * @return ValidateDeploymentDraftAsyncResponse
@@ -1947,7 +2436,10 @@ namespace Ververica20220718
       Models::ValidateDeploymentDraftAsyncResponse validateDeploymentDraftAsync(const string &_namespace, const Models::ValidateDeploymentDraftAsyncRequest &request);
 
       /**
-       * @summary Verifies the code of an SQL deployment.
+       * @summary Validates the SQL job code.
+       *
+       * @description Validates the SQL job code.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ValidateSqlStatementRequest
        * @param headers ValidateSqlStatementHeaders
@@ -1957,7 +2449,10 @@ namespace Ververica20220718
       Models::ValidateSqlStatementResponse validateSqlStatementWithOptions(const string &_namespace, const Models::ValidateSqlStatementRequest &request, const Models::ValidateSqlStatementHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Verifies the code of an SQL deployment.
+       * @summary Validates the SQL job code.
+       *
+       * @description Validates the SQL job code.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request ValidateSqlStatementRequest
        * @return ValidateSqlStatementResponse

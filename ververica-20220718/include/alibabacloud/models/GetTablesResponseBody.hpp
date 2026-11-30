@@ -88,21 +88,21 @@ namespace Models
 
 
   protected:
-    // The list and details of tables that meet the conditions when success is true. This value is empty when success is false.
+    // If success is true, the list and details of the tables that meet the conditions are returned. If success is false, an empty value is returned.
     shared_ptr<vector<Table>> data_ {};
-    // - If success is false, a business error code is returned.
+    // - If success is false, the business error code is returned.
     // 
     // - If success is true, an empty value is returned.
     shared_ptr<string> errorCode_ {};
-    // - If success is false, a business error message is returned.
+    // - If success is false, the business error message is returned.
     // 
     // - If success is true, an empty value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+    // The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

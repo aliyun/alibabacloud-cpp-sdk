@@ -116,23 +116,23 @@ namespace Models
 
 
   protected:
-    // The list of jobs that meet the filter criteria. This parameter is returned only when the request is successful.
+    // The list of jobs that meet the conditions. This field is returned when success is true, and is empty when success is false.
     shared_ptr<vector<ScheduledPlanExecutedInfo>> data_ {};
-    // The error code that is returned if the request fails.
+    // The business error code. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request fails.
+    // The business error message. This field is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine whether the request was successful.
+    // The business status code, which is always 200. Use the success field to determine whether the business request is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The page number of the returned page.
+    // The page number for pagination.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries on the returned page.
+    // The number of entries per page for pagination.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries that meet the filter criteria.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalSize_ {};
   };
 

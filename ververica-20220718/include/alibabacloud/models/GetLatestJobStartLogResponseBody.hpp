@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // If the value of success was false, the latest logs of the deployment were returned. If the value of success was true, a null value was returned.
+    // The latest job run log. This parameter is not empty when success is true, and is empty when success is false.
     shared_ptr<string> data_ {};
-    // If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorCode_ {};
-    // If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
     shared_ptr<string> errorMessage_ {};
-    // The status code returned. The value was fixed to 200.
+    // The business status code, which is always 200.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the business request is successful.
     shared_ptr<bool> success_ {};
   };
 

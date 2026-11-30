@@ -91,17 +91,17 @@ namespace Models
     shared_ptr<SqlStatementExecuteResult> data_ {};
     // - If success is false, a business error code is returned.
     //  
-    // - If success is true, an empty value is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
     // - If success is false, a business error message is returned.
     // 
-    // - If success is true, an empty value is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+    // The business status code, which is always 200. The success parameter indicates whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

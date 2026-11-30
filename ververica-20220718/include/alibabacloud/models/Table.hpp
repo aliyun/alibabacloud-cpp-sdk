@@ -107,17 +107,22 @@ namespace Models
   protected:
     // The comment.
     shared_ptr<string> comment_ {};
+    // The table metadata.
     shared_ptr<map<string, string>> metadata_ {};
-    // The name of the table.
+    // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The partition key column.
+    // The partition keys.
     shared_ptr<vector<string>> partitionKeys_ {};
-    // The parameter configurations of the table.
+    // The table parameter settings.
     Darabonba::Json properties_ {};
-    // The schema information about the table.
+    // The table schema information.
     shared_ptr<Schema> schema_ {};
+    // TABLE;
+    //   MATERIALIZED_TABLE;
+    //   VIEW;
+    // 
     // This parameter is required.
     shared_ptr<string> tableType_ {};
   };
