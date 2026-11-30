@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous task used to query the result by calling QueryAsyncTaskResult.
+      // The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.
       shared_ptr<string> taskId_ {};
     };
 
@@ -111,11 +111,11 @@ namespace Models
   protected:
     // The status code, such as success.
     shared_ptr<string> code_ {};
-    // The asynchronous task submission result.
+    // The submission result of the asynchronous task.
     shared_ptr<GeneralImageGenerationResponseBody::Data> data_ {};
     // The error message. This parameter is not returned for normal calls.
     shared_ptr<string> message_ {};
-    // The request ID. It is used to identify a unique request.
+    // The request ID, which is used to identify a unique request call.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
     shared_ptr<bool> success_ {};

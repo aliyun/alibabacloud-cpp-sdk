@@ -130,45 +130,33 @@ namespace Models
 
 
   protected:
-    // The task type. Select the generation method.   
-    // text_to_image: Generate images using only text descriptions.   
-    // image_to_image: Generate or edit images based on existing images.
+    // The task type. Select the generation method. Valid values:   
+    // - text_to_image: Generates an image using only text descriptions.   
+    // - image_to_image: Generates or edits an image based on an existing image.
     // 
     // This parameter is required.
     shared_ptr<string> jobType_ {};
-    // The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer visual effects and supports more reference images.
+    // The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.
     // 
     // This parameter is required.
     shared_ptr<string> mode_ {};
     // The number of images generated per call. Valid values: 1 to 4. Default value: 1.
     shared_ptr<int32_t> n_ {};
-    // The specific operation for image generation or editing. Only one operation can be selected. Valid values:   
-    // [general] scenario
-    // *   general_generate (General generation)
-    //     
-    // *   outpaint (AI outpainting)
-    //     
-    // [product_ecommerce] scenario
-    //     
-    // *   scene_generate (Scene image generation)
-    //     
-    // *   product_replace (Product replacement)
-    //     
-    // [cloth_ecommerce] scenario
-    //     
-    // *   model_generate (Model image generation)
-    //     
-    // [product_ecommerce] scenario & [cloth_ecommerce] scenario
-    //     
-    // *   detail_generate (Detail image generation)
-    //     
-    // *   selling_point_generate (Selling point image generation)
-    //     
-    // *   scene_variation (Scene variation)
-    //     
-    // *   subject_extract (Subject extraction)
-    //     
-    // *   recolor (Recolor)
+    // The specific operation for image generation or editing. Only one operation can be selected. Valid values:
+    // - For the general scenario:
+    //   - general_generate: General generation.
+    //   - outpaint: AI outpainting.
+    // - For the product_ecommerce scenario:
+    //   - scene_generate: Scene image generation.
+    //   - product_replace: Product replacement.
+    // - For the cloth_ecommerce scenario:
+    //   - model_generate: Model image generation.
+    // - For both the product_ecommerce and cloth_ecommerce scenarios:
+    //   - detail_generate: Detail image generation.
+    //   - selling_point_generate: Selling point image generation.
+    //   - scene_variation: Scene variation.
+    //   - subject_extract: Subject extraction.
+    //   - recolor: Recolor.
     // 
     // This parameter is required.
     shared_ptr<string> operation_ {};
@@ -176,20 +164,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> prompt_ {};
-    // Specifies whether automatic optimization is enabled for the entered prompt. When the optimization is enabled, it completes image details to make the generated effect closer to the description. Default value: true.
+    // Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.
     shared_ptr<bool> promptExtend_ {};
     // The aspect ratio of the image. Valid values: 1:1, 2:3, 3:2, 4:3, 3:4, 16:9, and 9:16. Default value: 1:1.
     shared_ptr<string> ratio_ {};
-    // The URLs of the reference images. Enter publicly accessible links.
-    // Used only for image-to-image generation. Not supported for text-to-image generation.
+    // The URLs of the reference images. Enter publicly accessible URLs.
+    // This parameter is used only when generating images from images. It is not supported for generating images from text.
     // The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.
     shared_ptr<string> referenceUrlShrink_ {};
     // The resolution of the output image. Valid values: 1K and 2K. Default value: 1K.
     shared_ptr<string> resolution_ {};
-    // The scenario. Valid values: general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.
-    // *   If the task type is text_to_image, only general is supported.
-    //     
-    // *   If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
+    // The scenario. Valid values:
+    // - general: General scenario.
+    // - product_ecommerce: General product scenario.
+    // - cloth_ecommerce: Apparel and accessories scenario.
+    // Only one scenario can be selected.
+    // - If the task type is text_to_image, only general is supported.
+    // - If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
     // 
     // This parameter is required.
     shared_ptr<string> scene_ {};

@@ -81,7 +81,7 @@ namespace Models
 
 
     protected:
-      // The video duration, which varies based on Intent.goal: auto_video supports 5 to 15 seconds, scripted_video supports 5 to 30 seconds, and camera_motion generates a fixed 10-second video and returns two 5-second videos.
+      // The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.
       // 
       // This parameter is required.
       shared_ptr<int64_t> duration_ {};
@@ -89,7 +89,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> quality_ {};
-      // The aspect ratio, which varies based on Intent.goal: auto_video and scripted_video only support 9:16, and camera_motion only supports 3:4.
+      // The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.
       shared_ptr<string> ratio_ {};
     };
 
@@ -140,12 +140,12 @@ namespace Models
 
 
     protected:
-      // The placement channel.
+      // The delivery channel.
       shared_ptr<string> channel_ {};
       // The business goal. Valid values:
-      // - camera_motion: camera movement mode. Generates the video based on a fixed 360° camera movement logic.
-      // - scripted_video: scripted mode. Generates the video based on the provided script or prompt.
-      // - auto_video: scriptless mode. Automatically plans the script and generates the video without a provided script.
+      // - camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.
+      // - scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.
+      // - auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.
       shared_ptr<string> goal_ {};
       // The script or prompt.
       shared_ptr<string> script_ {};
@@ -157,12 +157,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AssetBindings, assetBindings_);
         DARABONBA_ANY_TO_JSON(Extra, extra_);
         DARABONBA_PTR_TO_JSON(Images, images_);
+        DARABONBA_PTR_TO_JSON(OrbitProfile, orbitProfile_);
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Input& obj) { 
         DARABONBA_PTR_FROM_JSON(AssetBindings, assetBindings_);
         DARABONBA_ANY_FROM_JSON(Extra, extra_);
         DARABONBA_PTR_FROM_JSON(Images, images_);
+        DARABONBA_PTR_FROM_JSON(OrbitProfile, orbitProfile_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
       };
       Input() = default ;
@@ -223,26 +225,26 @@ namespace Models
 
 
       protected:
-        // The asset index, such as 0, 1, 2, or 3, which must be consistent with the index of the image URL.
+        // The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.
         shared_ptr<int32_t> assetIndex_ {};
         // The description of the image. Examples:   
-        // 1. Description for look_reference: front full-body try-on reference image of the person.   
-        // 2. Description for scene_reference: specified apparel showcase scene.   
+        // 1. Description for look_reference: front full-body outfit reference image of the person.   
+        // 2. Description for scene_reference: specified apparel display scene.   
         // 3. Description for garment_reference:   
-        // - Front view of the top.   
-        // - Back view of the bottom.   
-        // - Side view of the shoes.
+        // ● Front of the top.   
+        // ● Back of the bottom.   
+        // ● Side of the shoes.
         shared_ptr<string> description_ {};
-        // The asset slot. Select one of the following three values: look_reference, scene_reference, or garment_reference.   
+        // The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.   
         // Description:   
-        // - look_reference: corresponds to the full-body try-on effect image of the person (overall visual).   
-        // - scene_reference: corresponds to the scene reference image (usually the cover main image).   
-        // - garment_reference: corresponds to all product detail images (including front, back, and side views of clothes, shoes, skirts, and other partial close-ups).
+        // look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).   
+        // scene_reference: corresponds to the scene reference image (usually the cover main image).   
+        // garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).
         shared_ptr<string> slot_ {};
       };
 
       virtual bool empty() const override { return this->assetBindings_ == nullptr
-        && this->extra_ == nullptr && this->images_ == nullptr && this->title_ == nullptr; };
+        && this->extra_ == nullptr && this->images_ == nullptr && this->orbitProfile_ == nullptr && this->title_ == nullptr; };
       // assetBindings Field Functions 
       bool hasAssetBindings() const { return this->assetBindings_ != nullptr;};
       void deleteAssetBindings() { this->assetBindings_ = nullptr;};
@@ -270,6 +272,13 @@ namespace Models
       inline Input& setImages(vector<string> && images) { DARABONBA_PTR_SET_RVALUE(images_, images) };
 
 
+      // orbitProfile Field Functions 
+      bool hasOrbitProfile() const { return this->orbitProfile_ != nullptr;};
+      void deleteOrbitProfile() { this->orbitProfile_ = nullptr;};
+      inline string getOrbitProfile() const { DARABONBA_PTR_GET_DEFAULT(orbitProfile_, "") };
+      inline Input& setOrbitProfile(string orbitProfile) { DARABONBA_PTR_SET_VALUE(orbitProfile_, orbitProfile) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -282,11 +291,16 @@ namespace Models
       shared_ptr<vector<Input::AssetBindings>> assetBindings_ {};
       // The extended information.
       Darabonba::Json extra_ {};
-      // The list of product image URLs (1 to 8 images), which must be accessible over the Internet.
+      // The list of product image URLs (1 to 8 images). The URLs must be accessible over the Internet.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> images_ {};
-      // The product title. Only the first 60 characters are used.
+      // The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:
+      // - model-spin: model self-rotation.
+      // - camera-orbit: 360° camera orbit.
+      // If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.
+      shared_ptr<string> orbitProfile_ {};
+      // The product title. A maximum of the first 60 characters are captured.
       // 
       // This parameter is required.
       shared_ptr<string> title_ {};
@@ -326,7 +340,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<VideoGenerationRequest::Input> input_ {};
-    // The intent parameters. Currently unavailable.
+    // The intent parameters. This parameter is currently unavailable.
     shared_ptr<VideoGenerationRequest::Intent> intent_ {};
     // The output parameters.
     // 
