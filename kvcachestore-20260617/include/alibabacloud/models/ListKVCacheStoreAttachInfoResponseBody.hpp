@@ -179,25 +179,25 @@ namespace Models
 
 
     protected:
-      // The time of the last attachment. The time follows the ISO 8601 standard. If the instance is not attached, the value is null.
+      // The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
       shared_ptr<string> attachedAt_ {};
       // The capacity of the file system. Unit: GiB.
       shared_ptr<int64_t> capacity_ {};
-      // The serial number (SN) of the NVMe channel disk. This value is returned only when protocol is set to nvme and the channel is bound in the current round. If other protocols are used or the channel is not bound, the value is null.
+      // The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
       shared_ptr<string> controlSn_ {};
-      // The ID of the compute resource, such as the ECS instance ID or the Lingjun compute node ID.
+      // The compute-side instance ID.
       shared_ptr<string> instanceId_ {};
       // KVCacheStore KvcsId
       shared_ptr<string> kvcsId_ {};
       // The ID of the file system-level mount point.
       shared_ptr<string> mountPointId_ {};
-      // The NGUID of the KVCacheStore data disk. This value is returned only when protocol is set to nvme and the NGUID is generated for the instance. If other protocols are used or the NGUID is missing, the value is null.
+      // The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
       shared_ptr<string> nguid_ {};
-      // The access channel protocol of the instance. Valid values: vsc (VSC channel) and nvme (TDC NVMe channel).
+      // The access channel protocol. Valid values: vsc and nvme.
       shared_ptr<string> protocol_ {};
       // The region where the instance is deployed.
       shared_ptr<string> regionId_ {};
-      // The attachment status. Valid values: Attaching, Attached, and Detaching. After an instance is detached, the record is deleted and not returned.
+      // The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
       shared_ptr<string> status_ {};
       // The instance type. Valid value: kvcs.
       shared_ptr<string> type_ {};
@@ -254,17 +254,17 @@ namespace Models
 
 
   protected:
-    // The list of attachment information.
+    // The list of mount information.
     shared_ptr<vector<ListKVCacheStoreAttachInfoResponseBody::AttachInfos>> attachInfos_ {};
-    // The pagination token. It is used to query the next batch of data.
+    // The query token, which is used to query the next batch of data.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID. The request ID is returned regardless of whether the call is successful.
+    // The request ID. This ID is returned regardless of whether the call is successful.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned for the paged query.
+    // The total number of entries returned for paging in a paged query.
     shared_ptr<int64_t> totalCount_ {};
   };
 

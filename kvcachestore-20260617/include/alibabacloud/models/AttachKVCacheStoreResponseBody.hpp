@@ -103,7 +103,7 @@ namespace Models
       shared_ptr<string> errorMessage_ {};
       // KVCacheStore KvcsId
       shared_ptr<string> kvcsId_ {};
-      // The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
+      // The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is already complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
       shared_ptr<string> status_ {};
       // The ID of the VSC on the compute side.
       shared_ptr<string> vscId_ {};
@@ -130,7 +130,7 @@ namespace Models
   protected:
     // The list of mount results.
     shared_ptr<vector<AttachKVCacheStoreResponseBody::AttachResults>> attachResults_ {};
-    // The request ID. This ID is returned regardless of whether the API call is successful.
+    // The request ID. This ID is returned regardless of whether the API call succeeds.
     shared_ptr<string> requestId_ {};
   };
 

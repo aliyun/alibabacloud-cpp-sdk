@@ -37,6 +37,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const DetachResults& obj) { 
         DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
         DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(KvcsId, kvcsId_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(VscId, vscId_);
@@ -44,6 +45,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, DetachResults& obj) { 
         DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
         DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(KvcsId, kvcsId_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(VscId, vscId_);
@@ -60,7 +62,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->errorCode_ == nullptr
-        && this->errorMessage_ == nullptr && this->kvcsId_ == nullptr && this->status_ == nullptr && this->vscId_ == nullptr; };
+        && this->errorMessage_ == nullptr && this->instanceId_ == nullptr && this->kvcsId_ == nullptr && this->status_ == nullptr && this->vscId_ == nullptr; };
       // errorCode Field Functions 
       bool hasErrorCode() const { return this->errorCode_ != nullptr;};
       void deleteErrorCode() { this->errorCode_ = nullptr;};
@@ -73,6 +75,13 @@ namespace Models
       void deleteErrorMessage() { this->errorMessage_ = nullptr;};
       inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
       inline DetachResults& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+
+
+      // instanceId Field Functions 
+      bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+      void deleteInstanceId() { this->instanceId_ = nullptr;};
+      inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+      inline DetachResults& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
       // kvcsId Field Functions 
@@ -97,13 +106,18 @@ namespace Models
 
 
     protected:
-      // The error code returned when the operation fails. This field is null when the operation succeeds.
+      // The error code returned when the operation fails. This parameter is null when the operation succeeds.
       shared_ptr<string> errorCode_ {};
-      // The error message returned when the operation fails. This field is null when the operation succeeds.
+      // The error message returned when the operation fails. This parameter is null when the operation succeeds.
       shared_ptr<string> errorMessage_ {};
+      // The ID of the compute instance.
+      shared_ptr<string> instanceId_ {};
       // KVCacheStore KvcsId
       shared_ptr<string> kvcsId_ {};
-      // The operation result. Valid values: DETACHING (the request is accepted and the asynchronous unmount operation is in progress; this value is also returned for idempotent calls), Success (synchronous verification passed and asynchronous operation completed), and Failed (the operation failed).
+      // The operation result. Valid values:
+      // - DETACHING: The request is accepted and the asynchronous detach operation is in progress. This value is also returned for idempotent calls.
+      // - Success: The synchronous verification is passed and the asynchronous operation is complete.
+      // - Failed: The operation failed.
       shared_ptr<string> status_ {};
       // The ID of the VSC on the compute side.
       shared_ptr<string> vscId_ {};
@@ -128,9 +142,9 @@ namespace Models
 
 
   protected:
-    // The list of unmount results.
+    // The list of detach results.
     shared_ptr<vector<DetachKVCacheStoreResponseBody::DetachResults>> detachResults_ {};
-    // The request ID. This ID is returned regardless of whether the API call succeeds.
+    // The request ID. This ID is returned regardless of whether the operation is successful.
     shared_ptr<string> requestId_ {};
   };
 

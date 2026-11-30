@@ -21,10 +21,10 @@ namespace Kvcachestore20260617
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Mounts multiple KVCache instances to the virtualization side.
+       * @summary Mounts multiple KVCache instances to the virtualization side in batches.
        *
        * @description * This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
-       * * The KVCacheStore must be in the Available or InUse state to be mounted.
+       * * The KVCacheStore must be in the Available or InUse state before it can be mounted.
        *
        * @param request AttachKVCacheStoreRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -33,10 +33,10 @@ namespace Kvcachestore20260617
       Models::AttachKVCacheStoreResponse attachKVCacheStoreWithOptions(const Models::AttachKVCacheStoreRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Mounts multiple KVCache instances to the virtualization side.
+       * @summary Mounts multiple KVCache instances to the virtualization side in batches.
        *
        * @description * This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
-       * * The KVCacheStore must be in the Available or InUse state to be mounted.
+       * * The KVCacheStore must be in the Available or InUse state before it can be mounted.
        *
        * @param request AttachKVCacheStoreRequest
        * @return AttachKVCacheStoreResponse
@@ -130,9 +130,9 @@ namespace Kvcachestore20260617
       Models::DescribeZonesResponse describeZones(const Models::DescribeZonesRequest &request);
 
       /**
-       * @summary Unmounts multiple KVCache instances from the virtualization stack.
+       * @summary Detaches multiple KVCache instances from the virtualization side.
        *
-       * @description * This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query mount records. If no record is found for the specified KvcsId and VscId, the unmount operation is complete.
+       * @description * This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. If no record is found for the specified KvcsId and VscId, the detach operation is complete.
        *
        * @param request DetachKVCacheStoreRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -141,9 +141,9 @@ namespace Kvcachestore20260617
       Models::DetachKVCacheStoreResponse detachKVCacheStoreWithOptions(const Models::DetachKVCacheStoreRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unmounts multiple KVCache instances from the virtualization stack.
+       * @summary Detaches multiple KVCache instances from the virtualization side.
        *
-       * @description * This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query mount records. If no record is found for the specified KvcsId and VscId, the unmount operation is complete.
+       * @description * This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. If no record is found for the specified KvcsId and VscId, the detach operation is complete.
        *
        * @param request DetachKVCacheStoreRequest
        * @return DetachKVCacheStoreResponse
@@ -168,12 +168,12 @@ namespace Kvcachestore20260617
       Models::GetKVCacheStoreResponse getKVCacheStore(const Models::GetKVCacheStoreRequest &request);
 
       /**
-       * @summary Queries the attachment information of multiple KVCache instances.
+       * @summary Queries the mount information of KVCache instances in batches.
        *
        * @description * This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
-       * * A KVCacheStore can be attached to multiple VSCs. Multiple attachment records may be returned for each KVCacheStore.
-       * * This operation supports batch queries. You can query up to 100 KVCacheStores in a single request.
-       * * This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are specified, cursor-based pagination takes precedence.
+       * * A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
+       * * This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.
+       * * This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are provided, cursor-based pagination takes precedence.
        *
        * @param request ListKVCacheStoreAttachInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -182,12 +182,12 @@ namespace Kvcachestore20260617
       Models::ListKVCacheStoreAttachInfoResponse listKVCacheStoreAttachInfoWithOptions(const Models::ListKVCacheStoreAttachInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the attachment information of multiple KVCache instances.
+       * @summary Queries the mount information of KVCache instances in batches.
        *
        * @description * This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
-       * * A KVCacheStore can be attached to multiple VSCs. Multiple attachment records may be returned for each KVCacheStore.
-       * * This operation supports batch queries. You can query up to 100 KVCacheStores in a single request.
-       * * This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are specified, cursor-based pagination takes precedence.
+       * * A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
+       * * This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.
+       * * This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are provided, cursor-based pagination takes precedence.
        *
        * @param request ListKVCacheStoreAttachInfoRequest
        * @return ListKVCacheStoreAttachInfoResponse
