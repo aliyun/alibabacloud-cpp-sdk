@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to correct the image distortion.
+    // Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.
     shared_ptr<bool> dewarp_ {};
-    // The Base64-encoded image.
+    // The Base64-encoded image data, without the data: prefix and MIME declaration.
     shared_ptr<string> imageBase64_ {};
-    // The URL of the image.
+    // The image URL.
     shared_ptr<string> imageUrl_ {};
-    // The request ID.
+    // The request ID provided by the caller. A UUID is recommended.
     shared_ptr<string> requestId_ {};
   };
 

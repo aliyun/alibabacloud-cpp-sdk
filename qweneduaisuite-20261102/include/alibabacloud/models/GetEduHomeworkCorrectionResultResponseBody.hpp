@@ -44,6 +44,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(questionResults, questionResults_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(taskId, taskId_);
+        DARABONBA_PTR_TO_JSON(usage, usage_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(angle, angle_);
@@ -51,6 +52,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(questionResults, questionResults_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(taskId, taskId_);
+        DARABONBA_PTR_FROM_JSON(usage, usage_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -63,6 +65,50 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Usage : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Usage& obj) { 
+          DARABONBA_PTR_TO_JSON(completionTokens, completionTokens_);
+          DARABONBA_PTR_TO_JSON(promptTokens, promptTokens_);
+        };
+        friend void from_json(const Darabonba::Json& j, Usage& obj) { 
+          DARABONBA_PTR_FROM_JSON(completionTokens, completionTokens_);
+          DARABONBA_PTR_FROM_JSON(promptTokens, promptTokens_);
+        };
+        Usage() = default ;
+        Usage(const Usage &) = default ;
+        Usage(Usage &&) = default ;
+        Usage(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Usage() = default ;
+        Usage& operator=(const Usage &) = default ;
+        Usage& operator=(Usage &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->completionTokens_ == nullptr
+        && this->promptTokens_ == nullptr; };
+        // completionTokens Field Functions 
+        bool hasCompletionTokens() const { return this->completionTokens_ != nullptr;};
+        void deleteCompletionTokens() { this->completionTokens_ = nullptr;};
+        inline int32_t getCompletionTokens() const { DARABONBA_PTR_GET_DEFAULT(completionTokens_, 0) };
+        inline Usage& setCompletionTokens(int32_t completionTokens) { DARABONBA_PTR_SET_VALUE(completionTokens_, completionTokens) };
+
+
+        // promptTokens Field Functions 
+        bool hasPromptTokens() const { return this->promptTokens_ != nullptr;};
+        void deletePromptTokens() { this->promptTokens_ = nullptr;};
+        inline int32_t getPromptTokens() const { DARABONBA_PTR_GET_DEFAULT(promptTokens_, 0) };
+        inline Usage& setPromptTokens(int32_t promptTokens) { DARABONBA_PTR_SET_VALUE(promptTokens_, promptTokens) };
+
+
+      protected:
+        // The number of output tokens.
+        shared_ptr<int32_t> completionTokens_ {};
+        // The number of input tokens.
+        shared_ptr<int32_t> promptTokens_ {};
+      };
+
       class QuestionResults : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const QuestionResults& obj) { 
@@ -251,15 +297,19 @@ namespace Models
 
 
         protected:
-          // The coordinate group of the user\\"s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+          // The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
           shared_ptr<vector<AnswerResults::AnswerPoints>> answerPoints_ {};
-          // The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+          // The coordinates of the grading mark point.
           shared_ptr<AnswerResults::CheckPoint> checkPoint_ {};
-          // The grading conclusion, such as `correct`, `wrong`, or `partial`.
+          // The grading result. Valid values:
+          // 
+          // - **true**: Correct.
+          // - **false**: Incorrect.
+          // - **unknown**: Unable to determine.
           shared_ptr<string> checkResult_ {};
           // The ground truth.
           shared_ptr<string> standardAnswer_ {};
-          // The student\\"s answer.
+          // The student answer.
           shared_ptr<string> userAnswer_ {};
         };
 
@@ -320,27 +370,27 @@ namespace Models
 
 
       protected:
-        // The array of answering and grading results for the question. For more information, see the following table.
+        // The answer points and grading results.
         shared_ptr<vector<QuestionResults::AnswerResults>> answerResults_ {};
-        // Indicates whether the task is finished:
+        // Specifies whether the task is completed. Valid values:
         // 
-        // - **true**: The task is finished.
-        // - **false**: The task is not finished.
+        // - **true**: The task is completed.
+        // - **false**: The task is not completed.
         shared_ptr<bool> finish_ {};
-        // The text content of the question.
+        // The question content text, which can include LaTeX, line breaks, and whitespace.
         shared_ptr<string> questionContent_ {};
         // The question ID.
         shared_ptr<string> questionId_ {};
-        // The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+        // The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
         shared_ptr<vector<vector<QuestionResults::QuestionPoints>>> questionPoints_ {};
         // The question type.
         shared_ptr<string> questionType_ {};
-        // The question analysis or solution.
+        // The question analysis and solution.
         shared_ptr<string> solution_ {};
       };
 
       virtual bool empty() const override { return this->angle_ == nullptr
-        && this->dewarpUrl_ == nullptr && this->questionResults_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr; };
+        && this->dewarpUrl_ == nullptr && this->questionResults_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr && this->usage_ == nullptr; };
       // angle Field Functions 
       bool hasAngle() const { return this->angle_ != nullptr;};
       void deleteAngle() { this->angle_ = nullptr;};
@@ -378,17 +428,32 @@ namespace Models
       inline Data& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
+      // usage Field Functions 
+      bool hasUsage() const { return this->usage_ != nullptr;};
+      void deleteUsage() { this->usage_ = nullptr;};
+      inline const Data::Usage & getUsage() const { DARABONBA_PTR_GET_CONST(usage_, Data::Usage) };
+      inline Data::Usage getUsage() { DARABONBA_PTR_GET(usage_, Data::Usage) };
+      inline Data& setUsage(const Data::Usage & usage) { DARABONBA_PTR_SET_VALUE(usage_, usage) };
+      inline Data& setUsage(Data::Usage && usage) { DARABONBA_PTR_SET_RVALUE(usage_, usage) };
+
+
     protected:
-      // The rotation angle of the image in the clockwise direction, in degrees.
+      // The image rotation angle in the clockwise direction, in degrees.
       shared_ptr<int64_t> angle_ {};
-      // The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.
+      // The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.
       shared_ptr<string> dewarpUrl_ {};
-      // The array of question recognition and grading results. For more information, see the following table.
+      // The question recognition and grading results.
       shared_ptr<vector<Data::QuestionResults>> questionResults_ {};
-      // The task status.
+      // The task status. Valid values:
+      // 
+      // - **running**: The task is running.
+      // - **success**: The task is successful.
+      // - **failed**: The task failed.
       shared_ptr<string> status_ {};
       // The unique identifier of the task.
       shared_ptr<string> taskId_ {};
+      // The token usage, returned after the task is completed.
+      shared_ptr<Data::Usage> usage_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
@@ -424,11 +489,11 @@ namespace Models
 
 
   protected:
-    // The API status.
+    // The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.
     shared_ptr<string> code_ {};
-    // The business data. This field is usually empty when the task fails.
+    // The business data. This field is usually empty when the request fails.
     shared_ptr<GetEduHomeworkCorrectionResultResponseBody::Data> data_ {};
-    // The request error message.
+    // The error message. A value of success indicates a successful request. An error description indicates a failed request.
     shared_ptr<string> message_ {};
     // The request ID, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};

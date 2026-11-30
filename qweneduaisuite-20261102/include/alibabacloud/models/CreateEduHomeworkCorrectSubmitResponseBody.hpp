@@ -251,15 +251,18 @@ namespace Models
 
 
         protected:
-          // The coordinate group of the user\\"s answering area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+          // The coordinate group of the user\"s answer area. It generally contains four vertex coordinates, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
           shared_ptr<vector<AnswerResults::AnswerPoints>> answerPoints_ {};
-          // The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+          // The coordinates of the grading mark point.
           shared_ptr<AnswerResults::CheckPoint> checkPoint_ {};
-          // The grading conclusion, such as `correct`, `wrong`, or `partial`.
+          // The grading result. Valid values:
+          // - **true**: Correct.
+          // - **false**: Incorrect.
+          // - **unknown**: Unable to determine.
           shared_ptr<string> checkResult_ {};
           // The ground truth.
           shared_ptr<string> standardAnswer_ {};
-          // The student\\"s answer.
+          // The student\"s answer.
           shared_ptr<string> userAnswer_ {};
         };
 
@@ -320,18 +323,18 @@ namespace Models
 
 
       protected:
-        // The array of answering and grading results for the question.
+        // The answer points and grading results.
         shared_ptr<vector<QuestionResults::AnswerResults>> answerResults_ {};
         // Specifies whether the task is completed. Valid values:
         // 
         // - **true**: The task is completed.
         // - **false**: The task is not completed.
         shared_ptr<bool> finish_ {};
-        // The text content of the question.
+        // The text content of the question, which can include LaTeX, line breaks, and whitespace.
         shared_ptr<string> questionContent_ {};
         // The question ID.
         shared_ptr<string> questionId_ {};
-        // The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+        // The coordinates of the question area, represented as a two-dimensional array. Each block contains four {x,y} points, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
         shared_ptr<vector<vector<QuestionResults::QuestionPoints>>> questionPoints_ {};
         // The question type.
         shared_ptr<string> questionType_ {};
@@ -379,13 +382,16 @@ namespace Models
 
 
     protected:
-      // The rotation angle of the image in the clockwise direction, in degrees.
+      // The clockwise rotation angle of the image, in degrees.
       shared_ptr<int64_t> angle_ {};
-      // The URL of the corrected image. If `dewarp` is set to `false`, the original image is returned.
+      // The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the URL of the rotated original image.
       shared_ptr<string> dewarpUrl_ {};
-      // The array of question recognition and grading results.
+      // The question recognition and grading results.
       shared_ptr<vector<Data::QuestionResults>> questionResults_ {};
-      // The task status.
+      // The task status. The submission operation always returns running. Valid values:
+      // - **running**: The task is running.
+      // - **success**: The task is successful.
+      // - **failed**: The task failed.
       shared_ptr<string> status_ {};
       // The unique identifier of the task, which must be included in subsequent queries.
       shared_ptr<string> taskId_ {};
@@ -424,13 +430,13 @@ namespace Models
 
 
   protected:
-    // The API status.
+    // The result code. If the request is processed normally, the value is SUCCESS. If the request fails, the value is a specific error code.
     shared_ptr<string> code_ {};
-    // The import command.
+    // The result data.
     shared_ptr<CreateEduHomeworkCorrectSubmitResponseBody::Data> data_ {};
-    // The request error message.
+    // The error message. If the request is successful, the value is success. If the request fails, the value is the error description.
     shared_ptr<string> message_ {};
-    // The request ID of the caller.
+    // The request ID provided by the caller.
     shared_ptr<string> requestId_ {};
   };
 

@@ -82,9 +82,9 @@ namespace Models
 
 
     protected:
-      // The **failure code**. For more information, see 3.4.
+      // **Failure code**. See 3.4.
       shared_ptr<string> failCode_ {};
-      // The **failure description**.
+      // **Failure description**.
       shared_ptr<string> failMessage_ {};
       // The activation status. Valid values:
       // - ACTIVE: Activated.
@@ -130,9 +130,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The activation result.
     shared_ptr<GetQwenEduApiActivationStatusResponseBody::Data> data_ {};
-    // The request error message.
+    // The error message of the request.
     shared_ptr<string> message_ {};
-    // The **POP request ID**. This field is not returned if signature verification or identity authentication fails.
+    // **POP request ID**. This parameter is not returned if signature verification or identity authentication fails.
     shared_ptr<string> requestId_ {};
   };
 

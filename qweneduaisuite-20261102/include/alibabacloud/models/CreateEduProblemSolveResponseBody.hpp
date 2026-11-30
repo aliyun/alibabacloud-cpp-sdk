@@ -156,8 +156,8 @@ namespace Models
         // The current thinking content.
         shared_ptr<string> content_ {};
         // The thinking status. Valid values:
-        // - processing: The thinking process is in progress.
-        // - complete: The thinking process is complete.
+        // - processing: Processing.
+        // - complete: Complete.
         shared_ptr<string> status_ {};
       };
 
@@ -201,15 +201,15 @@ namespace Models
 
 
     protected:
-      // The complete question resolution content in Markdown format, including the deduction process and the final result.
+      // The complete problem-solving content in Markdown format, including the deduction process and the final result.
       shared_ptr<string> content_ {};
-      // The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.
+      // The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.
       shared_ptr<string> imageUrl_ {};
-      // The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.
+      // The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.
       shared_ptr<string> questionId_ {};
       // The current question status. Valid values:
-      // - processing: The question is being processed.
-      // - complete: The question processing is complete.
+      // - processing: Processing.
+      // - complete: Complete.
       shared_ptr<string> status_ {};
       // The thinking process. This field is returned only when result_type is single. It is not returned for multiple questions.
       shared_ptr<Items::Thinking> thinking_ {};
@@ -279,19 +279,19 @@ namespace Models
 
 
   protected:
-    // The API data identifier.
+    // The error code.
     shared_ptr<string> code_ {};
-    // Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.
+    // Specifies whether the response is the final full snapshot. This value is always true in the complete event.
     shared_ptr<bool> finished_ {};
-    // The current list of complete question results.
+    // The current list of complete problem results.
     shared_ptr<vector<CreateEduProblemSolveResponseBody::Items>> items_ {};
-    // The actual message returned by the request.
+    // The error description. This field is used only for display and troubleshooting purposes.
     shared_ptr<string> message_ {};
     // Echo request ID echoed from echo request.
     shared_ptr<string> requestId_ {};
-    // The type of the question resolution result. Valid values:
-    // - single: A single question.
-    // - multiple: Multiple questions.
+    // The type of the problem-solving result. Valid values:
+    // - single: Single problem.
+    // - multiple: Multiple problems.
     shared_ptr<string> resultType_ {};
     // Specifies whether the error is retryable. Default value: true.
     shared_ptr<bool> retryable_ {};
