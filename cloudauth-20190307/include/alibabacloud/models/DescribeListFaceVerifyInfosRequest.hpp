@@ -94,22 +94,21 @@ namespace Models
 
 
   protected:
-    // The authentication ID.
+    // The verification ID.
     shared_ptr<string> certifyId_ {};
-    // The end time of the authentication query.
+    // The end time for the verification query.
     shared_ptr<int64_t> gmtEnd_ {};
-    // The start time of the authentication query.
+    // The start time for the verification query.
     shared_ptr<int64_t> gmtStart_ {};
-    // The current page number for pagination.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query. Maximum value: 100. Default value: 10.
+    // The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The scene ID.
     shared_ptr<int64_t> sceneId_ {};
-    // The authentication status. Valid values:
-    // 
-    // - **1**: Authentication passed.
-    // - **2**: Authentication failed.
+    // The verification status. Valid values:
+    // - **1**: Passed.
+    // - **2**: Failed.
     shared_ptr<int32_t> status_ {};
   };
 

@@ -139,7 +139,7 @@ namespace Models
 
 
     protected:
-      // The download time. The value is a UNIX timestamp in milliseconds (ms), for example, 1758250979000.
+      // The download time. The value is a UNIX timestamp in milliseconds. Example: 1758250979000.
       shared_ptr<string> downloadDate_ {};
       // The ID of the download task.
       shared_ptr<string> downloadTaskId_ {};
@@ -149,28 +149,28 @@ namespace Models
       shared_ptr<string> fileName_ {};
       // The file type.
       shared_ptr<string> fileType_ {};
-      // The product type name. Valid values:
-      // - **ID_CARD_2_META**: ID card two-element verification.
-      // - **ID_PERIOD**: ID card validity period verification.
-      // - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-      // - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-      // - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-      // - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
-      // - **MOBILE_2_META**: Mobile number two-element verification.
-      // - **BANK_CARD_N_META**: Bank card verification (detailed edition).
-      // - **MOBILE_DETECT**: Number detection.
-      // - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
-      // - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
-      // - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
-      // - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
-      // - **VEHICLE_CHECK**: Vehicle element verification.
+      // The product type. Valid values:
+      // - **ID_CARD_2_META**: ID card two-element verification
+      // - **ID_PERIOD**: ID card validity period verification
+      // - **MOBILE_ONLINE_LENGTH**: Mobile number active duration
+      // - **MOBILE_ONLINE_STATUS**: Mobile number active status
+      // - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition)
+      // - **MOBILE_3_META**: Mobile number three-element verification (detailed edition)
+      // - **MOBILE_2_META**: Mobile number two-element verification
+      // - **BANK_CARD_N_META**: Bank card verification (detailed edition)
+      // - **MOBILE_DETECT**: Mobile number detection
+      // - **VEHICLE_N_META**: Vehicle element verification (enhanced edition)
+      // - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition
+      // - **VEHICLE_LICENSE_INFO**: Vehicle information recognition
+      // - **VEHICLE_INSURE_DATE**: Vehicle insurance date query
+      // - **VEHICLE_CHECK**: Vehicle element verification
       shared_ptr<string> productType_ {};
       // The task status. Valid values:
-      // - **1**: File is being generated.
-      // - **2**: File generation is complete.
-      // - **3**: File generation failed.
+      // - **1**: File generation in progress
+      // - **2**: File generation completed
+      // - **3**: File generation failed
       shared_ptr<int32_t> status_ {};
-      // The task URL.
+      // The URL of the task.
       shared_ptr<string> url_ {};
     };
 
@@ -243,11 +243,11 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates success. Other values indicate failure.
+    // The return code. A value of 200 indicates success, and other values indicate failure.
     shared_ptr<string> code_ {};
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
-    // The result list.
+    // The list of results.
     shared_ptr<vector<DescribeInfoCheckExportRecordResponseBody::Items>> items_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -255,7 +255,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the response is successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

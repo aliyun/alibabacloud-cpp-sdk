@@ -276,7 +276,7 @@ namespace Models
       shared_ptr<string> sceneName_ {};
       // Indicates whether the scenario is enabled. The value is 1.
       shared_ptr<int32_t> status_ {};
-      // Specifies whether to deliver files generated during authentication to the customer\\"s OSS. Valid values:
+      // Specifies whether to deliver files generated during authentication to the customer\"s OSS. Valid values:
       // - **Y**: Enabled.
       // - **N**: Disabled.
       shared_ptr<string> storeImage_ {};

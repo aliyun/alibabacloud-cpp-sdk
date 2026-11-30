@@ -260,35 +260,35 @@ namespace Models
       protected:
         // The masked name.
         shared_ptr<string> certName_ {};
-        // The face guard label.
+        // The FaceGuard tag.
         shared_ptr<string> deviceRisk_ {};
-        // Indicates whether a face attack is detected. Valid values:
+        // Specifies whether a face attack is detected. Valid values:
         // - **T**: Yes.
         // - **F**: No.
         shared_ptr<string> faceAttack_ {};
-        // The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher likelihood of an attack.
+        // The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher probability of a face attack.
         shared_ptr<float> faceAttackScore_ {};
-        // Indicates whether the face is occluded. T indicates occluded. F indicates not occluded.
+        // Specifies whether the face is occluded. A value of T indicates yes, and a value of F indicates no.
         shared_ptr<string> faceOcclusion_ {};
-        // The face-to-ID-card comparison score.
+        // The face-to-ID card comparison score.
         shared_ptr<float> idCardVerifyScore_ {};
-        // The OSS bucket for photos.
+        // The OSS bucket name for the photo.
         shared_ptr<string> ossBucketName_ {};
-        // The OSS file name of the OCR ID card face image.
+        // The OSS file name for the face side of the ID card.
         shared_ptr<string> ossIdFaceObjectName_ {};
-        // The OSS file name of the OCR ID card national emblem image.
+        // The OSS file name for the national emblem side of the ID card.
         shared_ptr<string> ossIdNationalEmblemObjectName_ {};
-        // The storage object name.
+        // The name of the storage object.
         shared_ptr<string> ossObjectName_ {};
-        // The face quality score from liveness detection.
+        // The face quality score for liveness detection.
         shared_ptr<float> qualityScore_ {};
         // The face comparison score.
         shared_ptr<float> verifyScore_ {};
-        // The list of ASR texts.
+        // The list of automatic speech recognition (ASR) texts.
         shared_ptr<vector<string>> asrTexts_ {};
-        // The list of screen recording file OSS object names.
+        // The list of OSS file names for screen recording files.
         shared_ptr<vector<string>> screenVideoObjectNames_ {};
-        // The list of audio file OSS object names.
+        // The list of OSS file names for audio files.
         shared_ptr<vector<string>> voiceObjectNames_ {};
       };
 
@@ -439,49 +439,49 @@ namespace Models
       shared_ptr<string> certifyId_ {};
       // The extended information.
       shared_ptr<Items::ExtInfo> extInfo_ {};
-      // The verification time of the authentication record.
+      // The verification time of the authentication.
       shared_ptr<string> gmtVerify_ {};
-      // The liveness detection scheme.
+      // The liveness detection model.
       shared_ptr<string> model_ {};
       // The unique identifier of the customer request.
       shared_ptr<string> outerOrderNo_ {};
-      // Indicates whether the authentication is passed. Valid values:
+      // Specifies whether the authentication is passed. Valid values:
       // - **T**: Passed.
-      // - **F**: Not passed.
+      // - **F**: Failed.
       shared_ptr<string> passed_ {};
       // The product code.
       shared_ptr<string> productCode_ {};
       // The business scenario risk. Valid values:
       // - **0**: No risk.
-      // - **1**: Risk exists.
+      // - **1**: Risk detected.
       shared_ptr<int32_t> riskBizScenario_ {};
       // The device risk. Valid values:
       // - **0**: No risk.
-      // - **1**: Risk exists.
+      // - **1**: Risk detected.
       shared_ptr<int32_t> riskDevice_ {};
       // The DeviceToken risk. Valid values:
       // - **0**: No risk.
-      // - **1**: Risk exists.
+      // - **1**: Risk detected.
       shared_ptr<int32_t> riskDeviceToken_ {};
-      // The generic risk. Valid values:
+      // The general risk. Valid values:
       // - **0**: No risk.
-      // - **1**: Risk exists.
+      // - **1**: Risk detected.
       shared_ptr<int32_t> riskGeneric_ {};
-      // The large model mining risk. Valid values:
+      // The risk mined by large models. Valid values:
       // - **0**: No risk.
-      // - **1**: Risk exists.
+      // - **1**: Risk detected.
       shared_ptr<int32_t> riskModelMining_ {};
-      // Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+      // Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
       shared_ptr<int32_t> root_ {};
       // The scene ID.
       shared_ptr<int64_t> sceneId_ {};
-      // Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+      // Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
       shared_ptr<int32_t> simulator_ {};
       // The error code returned by the system.
       shared_ptr<string> subCode_ {};
       // The user ID.
       shared_ptr<string> userId_ {};
-      // Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+      // Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
       shared_ptr<int32_t> virtualVideo_ {};
     };
 
@@ -538,7 +538,7 @@ namespace Models
     shared_ptr<vector<DescribeVerifySearchPageListResponseBody::Items>> items_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalCount_ {};

@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sceneName_ {};
-    // Specifies whether to deliver files generated during authentication to the customer\\"s OSS. Valid values:
+    // Specifies whether to deliver files generated during authentication to the customer\"s OSS. Valid values:
     // - **Y**: Enabled.
     // - **N**: Disabled.
     shared_ptr<string> storeImage_ {};

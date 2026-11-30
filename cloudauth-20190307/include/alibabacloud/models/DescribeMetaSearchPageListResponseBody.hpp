@@ -376,18 +376,18 @@ namespace Models
           shared_ptr<string> approvedLoad_ {};
           // The number of axles.
           shared_ptr<string> axleCount_ {};
-          // The rear wheel track.
+          // The rear track.
           shared_ptr<string> backWheelDistance_ {};
           // The bank card number.
           shared_ptr<string> bankCard_ {};
-          // The authentication status. Valid values:
-          // - **1**: Authentication passed.
-          // - **2**: Authentication failed.
+          // The verification status. Valid values:
+          // - **1**: Verification passed.
+          // - **2**: Verification failed.
           // - **3**: No record found.
           shared_ptr<string> bizCode_ {};
           // The brand name.
           shared_ptr<string> brand_ {};
-          // The vehicle body color.
+          // The body color.
           shared_ptr<string> color_ {};
           // The displacement.
           shared_ptr<string> displacement_ {};
@@ -395,33 +395,33 @@ namespace Models
           shared_ptr<string> engineNum_ {};
           // The engine model.
           shared_ptr<string> engineType_ {};
-          // The front wheel track.
+          // The front track.
           shared_ptr<string> frontWheelDistance_ {};
           // The fuel type.
           shared_ptr<string> fuelType_ {};
-          // The inspection validity expiration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2026-07-31 00:00:00.
+          // The inspection expiration date. Format: YYYY-MM-DD HH:mm:ss, such as 2026-07-31 00:00:00.
           shared_ptr<string> inspectionDate_ {};
-          // The vehicle model number.
+          // The vehicle model.
           shared_ptr<string> modelNum_ {};
           // The power.
           shared_ptr<string> power_ {};
-          // The initial registration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2015-08-24 00:00:00.
+          // The initial registration date. Format: YYYY-MM-DD HH:mm:ss, such as 2015-08-24 00:00:00.
           shared_ptr<string> registrationDate_ {};
-          // The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, for example, 2022-08-13 00:00:00.
+          // The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, such as 2022-08-13 00:00:00.
           shared_ptr<string> releaseDate_ {};
-          // The mandatory retirement date. Format: YYYY-MM-DD HH:mm:ss, for example, 2099-12-31 00:00:00.
+          // The mandatory scrapping date. Format: YYYY-MM-DD HH:mm:ss, such as 2099-12-31 00:00:00.
           shared_ptr<string> retirementDate_ {};
           // The total mass.
           shared_ptr<string> totalMass_ {};
           // The vehicle type.
           shared_ptr<string> type_ {};
-          // The curb weight.
+          // The unladen mass.
           shared_ptr<string> unladenMass_ {};
           // The usage property.
           shared_ptr<string> useProperty_ {};
           // The motor vehicle status.
           shared_ptr<string> vehicleState_ {};
-          // The vehicle identification number (VIN).
+          // The vehicle identification number.
           shared_ptr<string> vin_ {};
           // The wheelbase.
           shared_ptr<string> wheelBase_ {};
@@ -453,7 +453,7 @@ namespace Models
 
 
       protected:
-        // The HTTP return code.
+        // The HTTP status code.
         shared_ptr<string> code_ {};
         // The response data.
         shared_ptr<Response::Data> data_ {};
@@ -511,30 +511,30 @@ namespace Models
         // The vehicle number.
         shared_ptr<string> vehicleNum_ {};
         // The vehicle type. Valid values:
-        // - **01**: large vehicle.  
-        // - **02**: small vehicle.  
-        // - **03**: embassy vehicle.  
-        // - **04**: consulate vehicle.  
-        // - **05**: overseas vehicle.  
-        // - **06**: foreign vehicle.  
-        // - **07**: standard motorcycle.  
-        // - **08**: light motorcycle.  
-        // - **09**: embassy motorcycle.  
-        // - **10**: consulate motorcycle.  
-        // - **11**: overseas motorcycle.  
-        // - **12**: foreign motorcycle.  
-        // - **13**: low-speed vehicle.  
-        // - **14**: tractor.  
-        // - **15**: trailer.  
-        // - **16**: training vehicle.  
-        // - **17**: training motorcycle.  
-        // - **20**: temporary entry vehicle.  
-        // - **21**: temporary entry motorcycle.  
-        // - **22**: temporary driving vehicle.  
-        // - **23**: police vehicle.  
-        // - **24**: police motorcycle.  
-        // - **51**: new energy large vehicle.  
-        // - **52**: new energy small vehicle.
+        // - **01**: large vehicle  
+        // - **02**: small vehicle  
+        // - **03**: embassy vehicle  
+        // - **04**: consulate vehicle  
+        // - **05**: overseas vehicle  
+        // - **06**: foreign vehicle  
+        // - **07**: standard motorcycle  
+        // - **08**: light motorcycle  
+        // - **09**: embassy motorcycle  
+        // - **10**: consulate motorcycle  
+        // - **11**: overseas motorcycle  
+        // - **12**: foreign motorcycle  
+        // - **13**: low-speed vehicle  
+        // - **14**: tractor  
+        // - **15**: trailer  
+        // - **16**: training vehicle  
+        // - **17**: training motorcycle  
+        // - **20**: temporary entry vehicle  
+        // - **21**: temporary entry motorcycle  
+        // - **22**: temporary driving vehicle  
+        // - **23**: police vehicle  
+        // - **24**: police motorcycle  
+        // - **51**: new energy large vehicle  
+        // - **52**: new energy small vehicle
         shared_ptr<string> vehicleType_ {};
         // The vehicle type name.
         shared_ptr<string> vehicleTypeName_ {};
@@ -664,47 +664,47 @@ namespace Models
       // The product API. Valid values:
       // - **ID_CARD_2_META**: ID card two-element verification.
       // - **ID_PERIOD**: ID card validity period verification.
-      // - **MOBILE_ONLINE_LENGTH**: mobile number online duration.
-      // - **MOBILE_ONLINE_STATUS**: mobile number online status.
-      // - **MOBILE_3_META_SIMPLE**: mobile number three-element verification (simple edition).
-      // - **MOBILE_3_META**: mobile number three-element verification (detailed edition).
-      // - **MOBILE_2_META**: mobile number two-element verification.
-      // - **BANK_CARD_N_META**: bank card verification (detailed edition).
-      // - **MOBILE_DETECT**: phone number detection. 
-      // - **VEHICLE_N_META**: vehicle element verification (enhanced edition).
-      // - **VEHICLE_PENTA_INFO**: vehicle five-element information recognition.
-      // - **VEHICLE_LICENSE_INFO**: vehicle information recognition.
-      // - **VEHICLE_INSURE_DATE**: vehicle insurance date query.
-      // - **VEHICLE_CHECK**: vehicle element verification.
-      shared_ptr<string> api_ {};
-      // The name corresponding to the API. Valid values:
-      // - **ID_CARD_2_META**: ID card two-element verification.
-      // - **ID_PERIOD**: ID card validity period verification.
-      // - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-      // - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-      // - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-      // - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
+      // - **MOBILE_ONLINE_LENGTH**: Mobile number in-network duration.
+      // - **MOBILE_ONLINE_STATUS**: Mobile number in-network status.
+      // - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple version).
+      // - **MOBILE_3_META**: Mobile number three-element verification (detailed version).
       // - **MOBILE_2_META**: Mobile number two-element verification.
-      // - **BANK_CARD_N_META**: Bank card verification (detailed edition).
-      // - **MOBILE_DETECT**: Number detection. 
-      // - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
+      // - **BANK_CARD_N_META**: Bank card verification (detailed version).
+      // - **MOBILE_DETECT**: Mobile number detection. 
+      // - **VEHICLE_N_META**: Vehicle element verification (enhanced version).
       // - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
       // - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
       // - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
       // - **VEHICLE_CHECK**: Vehicle element verification.
+      shared_ptr<string> api_ {};
+      // The name of the API. Valid values:
+      // - **ID_CARD_2_META**: ID card two-element verification
+      // - **ID_PERIOD**: ID card validity period verification
+      // - **MOBILE_ONLINE_LENGTH**: mobile phone online duration
+      // - **MOBILE_ONLINE_STATUS**: mobile phone online status
+      // - **MOBILE_3_META_SIMPLE**: mobile phone three-element verification (simple version)
+      // - **MOBILE_3_META**: mobile phone three-element verification (detailed version)
+      // - **MOBILE_2_META**: mobile phone two-element verification
+      // - **BANK_CARD_N_META**: bank card verification (detailed version)
+      // - **MOBILE_DETECT**: phone number detection 
+      // - **VEHICLE_N_META**: vehicle element verification (enhanced version)
+      // - **VEHICLE_PENTA_INFO**: vehicle five-item information recognition
+      // - **VEHICLE_LICENSE_INFO**: vehicle information recognition
+      // - **VEHICLE_INSURE_DATE**: vehicle insurance date query
+      // - **VEHICLE_CHECK**: vehicle element verification
       shared_ptr<string> apiName_ {};
       // The bank card ID.
       shared_ptr<string> bankCard_ {};
-      // The authentication status. Valid values:
-      // - **1**: Authentication passed.
-      // - **2**: Authentication failed.
+      // The verification status. Valid values:
+      // - **1**: Verification passed.
+      // - **2**: Verification failed.
       // - **3**: No record found.
       shared_ptr<string> bizCode_ {};
-      // The authentication date. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-17 10:00:11.
+      // The authentication date. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-17 10:00:11.
       shared_ptr<string> date_ {};
       // The ID card number.
       shared_ptr<string> identifyNum_ {};
-      // The telecommunications service provider name. Valid values:
+      // The name of the Internet service provider (ISP). Valid values:
       // - **CMCC**: China Mobile.
       // - **CUCC**: China Unicom.
       // - **CTCC**: China Telecom.
@@ -721,7 +721,7 @@ namespace Models
       shared_ptr<Items::Response> response_ {};
       // The response content.
       shared_ptr<string> responseJson_ {};
-      // The result code. For more information, refer to the [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
+      // The result code. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
       shared_ptr<string> subCode_ {};
       // The name.
       shared_ptr<string> userName_ {};
@@ -780,9 +780,9 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The paginated list data.
     shared_ptr<vector<DescribeMetaSearchPageListResponseBody::Items>> items_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of this request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalCount_ {};

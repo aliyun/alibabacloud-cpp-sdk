@@ -74,8 +74,9 @@ namespace Models
 
     protected:
       // The verification result code. Valid values:
+      // 
       // > 
-      // > - 1: Found (billable).
+      // > - 1: Record found (billable).
       // > - 3: No record found (not billable).
       shared_ptr<string> bizCode_ {};
       // The insurance date information.

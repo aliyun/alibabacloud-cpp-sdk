@@ -137,29 +137,31 @@ namespace Models
 
 
     protected:
-      // The result of degraded verification.
+      // The result of degraded authentication.
       shared_ptr<string> degradeInfo_ {};
-      // The device risk label.
+      // The device risk tag.
       shared_ptr<string> deviceRisk_ {};
       // The device token.
       shared_ptr<string> deviceToken_ {};
-      // The identity information of the verification subject. This field is empty for common verification scenarios.
+      // The subject information of the authentication. This parameter is empty in common authentication scenarios.
       shared_ptr<string> identityInfo_ {};
-      // The supplementary material information of the verification subject, primarily image-based materials. The value is in JSON format. See the example below.
+      // The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format. For more information, see the following example.
       shared_ptr<string> materialInfo_ {};
-      // Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.
+      // Specifies whether the authentication is passed. Valid values:
+      // - T: Passed.
+      // - F: Not passed.
       shared_ptr<string> passed_ {};
-      // The verification result description. For more information, see the SubCode description below.
+      // The description of the authentication result. For more information, see the SubCode description below.
       shared_ptr<string> subCode_ {};
       // Indicates whether the response is successful.
       shared_ptr<string> success_ {};
-      // Records the identity information and corresponding encoding entered by the user in rare character mode. The return data is a JSON-formatted string. An empty string is returned if the name does not contain rare characters.
+      // The identity information entered by the user and the corresponding encoding recorded in the rare character mode. The returned data is a JSON-formatted string. If the name does not contain rare characters, an empty string is returned.
       // 
-      // - name: the name entered by the user.
+      // - name: The name entered by the user.
       // 
-      // - verifyName: the final name encoding that passed verification. For example, if a rare character is verified through transcoding: "Wang Xiansheng", the actual verified name is "Wang Xiansheng" (with a different character).
+      // - verifyName: The final name encoding that passes the verification. For example, if a rare character is verified through transcoding, the user enters "Wang Xiansheng" but the actual verified name is "Wang Xiansheng".
       // 
-      // - number: the ID card number entered by the user.
+      // - number: The ID card number entered by the user.
       shared_ptr<string> userInfo_ {};
     };
 
@@ -196,13 +198,13 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates success. Other values indicate failure.
+    // The return code. A value of 200 indicates success, and other values indicate failure.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result information.
+    // The returned result information.
     shared_ptr<DescribeFaceVerifyResponseBody::ResultObject> resultObject_ {};
   };
 

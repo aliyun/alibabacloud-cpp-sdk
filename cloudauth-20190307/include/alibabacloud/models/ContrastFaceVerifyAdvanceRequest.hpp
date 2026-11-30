@@ -250,7 +250,7 @@ namespace Models
     shared_ptr<string> productCode_ {};
     // The ID of the authentication scenario.
     shared_ptr<int64_t> sceneId_ {};
-    // The custom user ID in the customer\\"s business system.
+    // The custom user ID in the customer\"s business system.
     shared_ptr<string> userId_ {};
   };
 

@@ -2,6 +2,7 @@
 #include <alibabacloud/Cloudauth20190307.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/policy/Retry.hpp>
@@ -16,6 +17,7 @@ using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
 using namespace Darabonba::Http;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Exceptions;
 using namespace AlibabaCloud::Credentials::Models;
@@ -28,6 +30,9 @@ namespace Cloudauth20190307
 {
 
 AlibabaCloud::Cloudauth20190307::Client::Client(AlibabaCloud::OpenApi::Utils::Models::Config &config): OpenApiClient(config){
+  this->_productId = "Cloudauth";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
   this->_endpointMap = json({
     {"cn-beijing" , "cloudauth.cn-beijing.aliyuncs.com"}
@@ -199,14 +204,14 @@ AIGCFaceVerifyResponse Client::aIGCFaceVerify(const AIGCFaceVerifyRequest &reque
 }
 
 /**
- * @summary The bank card element verification API, including two-element, three-element, and four-element verification.
+ * @summary Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.
  *
- * @description Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).
+ * @description Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.
  * - Service endpoints:
- *   - China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
- *   - China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
+ *   - Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
+ *   - Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
  * - Request methods: POST and GET.
- * - Transport protocol: HTTPS.
+ * - Transmission protocol: HTTPS.
  *
  * @param request BankMetaVerifyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -265,14 +270,14 @@ BankMetaVerifyResponse Client::bankMetaVerifyWithOptions(const BankMetaVerifyReq
 }
 
 /**
- * @summary The bank card element verification API, including two-element, three-element, and four-element verification.
+ * @summary Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.
  *
- * @description Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).
+ * @description Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.
  * - Service endpoints:
- *   - China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
- *   - China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
+ *   - Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
+ *   - Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
  * - Request methods: POST and GET.
- * - Transport protocol: HTTPS.
+ * - Transmission protocol: HTTPS.
  *
  * @param request BankMetaVerifyRequest
  * @return BankMetaVerifyResponse
@@ -2443,10 +2448,10 @@ DescribeFaceGuardRiskResponse Client::describeFaceGuardRisk(const DescribeFaceGu
 }
 
 /**
- * @summary Retrieves the verification status and verification materials after the China-based mobile client receives a callback.
+ * @summary Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.
  *
- * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeFaceVerifyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2485,10 +2490,10 @@ DescribeFaceVerifyResponse Client::describeFaceVerifyWithOptions(const DescribeF
 }
 
 /**
- * @summary Retrieves the verification status and verification materials after the China-based mobile client receives a callback.
+ * @summary Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.
  *
- * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeFaceVerifyRequest
  * @return DescribeFaceVerifyResponse
@@ -2499,9 +2504,9 @@ DescribeFaceVerifyResponse Client::describeFaceVerify(const DescribeFaceVerifyRe
 }
 
 /**
- * @summary Queries export tasks for information verification in a paged manner.
+ * @summary Queries information verification export tasks by page.
  *
- * @description Request method: Supports sending requests by using HTTPS POST and GET methods.
+ * @description Request method: Supports HTTPS POST and GET methods.
  *
  * @param request DescribeInfoCheckExportRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2548,9 +2553,9 @@ DescribeInfoCheckExportRecordResponse Client::describeInfoCheckExportRecordWithO
 }
 
 /**
- * @summary Queries export tasks for information verification in a paged manner.
+ * @summary Queries information verification export tasks by page.
  *
- * @description Request method: Supports sending requests by using HTTPS POST and GET methods.
+ * @description Request method: Supports HTTPS POST and GET methods.
  *
  * @param request DescribeInfoCheckExportRecordRequest
  * @return DescribeInfoCheckExportRecordResponse
@@ -2669,10 +2674,10 @@ DescribeListFaceVerifyDataResponse Client::describeListFaceVerifyData(const Desc
 }
 
 /**
- * @summary Retrieves facial recognition authentication records (legacy).
+ * @summary Retrieves face verification records (legacy).
  *
- * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeListFaceVerifyInfosRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2727,10 +2732,10 @@ DescribeListFaceVerifyInfosResponse Client::describeListFaceVerifyInfosWithOptio
 }
 
 /**
- * @summary Retrieves facial recognition authentication records (legacy).
+ * @summary Retrieves face verification records (legacy).
  *
- * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeListFaceVerifyInfosRequest
  * @return DescribeListFaceVerifyInfosResponse
@@ -2741,10 +2746,10 @@ DescribeListFaceVerifyInfosResponse Client::describeListFaceVerifyInfos(const De
 }
 
 /**
- * @summary Queries information verification details by paging.
+ * @summary Queries information verification details by using paging.
  *
- * @description - Service address: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Service endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeMetaSearchPageListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2827,10 +2832,10 @@ DescribeMetaSearchPageListResponse Client::describeMetaSearchPageListWithOptions
 }
 
 /**
- * @summary Queries information verification details by paging.
+ * @summary Queries information verification details by using paging.
  *
- * @description - Service address: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * @description - Service endpoint: cloudauth.aliyuncs.com.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeMetaSearchPageListRequest
  * @return DescribeMetaSearchPageListResponse
@@ -2897,10 +2902,10 @@ DescribeMetaStatisticsListResponse Client::describeMetaStatisticsList(const Desc
 }
 
 /**
- * @summary Queries information verification data by paging.
+ * @summary Queries information verification and authentication data by paging.
  *
- * @description - Request method: HTTPS POST and GET methods are supported.
- * - Service address: cloudauth.aliyuncs.com.
+ * @description - Request method: Supports HTTPS POST and GET methods.
+ * - Service endpoint: cloudauth.aliyuncs.com.
  *
  * @param request DescribeMetaStatisticsPageListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2947,10 +2952,10 @@ DescribeMetaStatisticsPageListResponse Client::describeMetaStatisticsPageListWit
 }
 
 /**
- * @summary Queries information verification data by paging.
+ * @summary Queries information verification and authentication data by paging.
  *
- * @description - Request method: HTTPS POST and GET methods are supported.
- * - Service address: cloudauth.aliyuncs.com.
+ * @description - Request method: Supports HTTPS POST and GET methods.
+ * - Service endpoint: cloudauth.aliyuncs.com.
  *
  * @param request DescribeMetaStatisticsPageListRequest
  * @return DescribeMetaStatisticsPageListResponse
@@ -3771,10 +3776,10 @@ DescribeVerifySDKResponse Client::describeVerifySDK(const DescribeVerifySDKReque
 }
 
 /**
- * @summary Queries the details of authentication records with paging and conditional query.
+ * @summary Queries the details of authentications by using paging and conditional query.
  *
  * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeVerifySearchPageListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3889,10 +3894,10 @@ DescribeVerifySearchPageListResponse Client::describeVerifySearchPageListWithOpt
 }
 
 /**
- * @summary Queries the details of authentication records with paging and conditional query.
+ * @summary Queries the details of authentications by using paging and conditional query.
  *
  * @description - Service endpoint: cloudauth.aliyuncs.com.
- * - Request method: HTTPS POST and GET.
+ * - Request methods: HTTPS POST and GET.
  *
  * @param request DescribeVerifySearchPageListRequest
  * @return DescribeVerifySearchPageListResponse
@@ -5283,18 +5288,18 @@ InitCardVerifyResponse Client::initCardVerify(const InitCardVerifyRequest &reque
 }
 
 /**
- * @summary Retrieves a CertifyId before each authentication to link the API operations in an authentication request.
+ * @summary Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.
  *
  * @description - Endpoint: cloudauth.aliyuncs.com
  * - Request method: HTTPS POST and GET.
- * - This API operation uses different parameters for different product solutions. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
+ * - This API operation uses different parameters for different product solutions. For more information, see the [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
  * #### Image format requirements
  * When you perform ID Verification, make sure that the uploaded image meets all the following conditions:
- * - The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.
- * - The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.
- * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.
+ * - The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.
+ * - The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.
+ * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.
  * - Image size: less than 1 MB.
- * - Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.
+ * - Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.
  *
  * @param request InitFaceVerifyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5423,12 +5428,24 @@ InitFaceVerifyResponse Client::initFaceVerifyWithOptions(const InitFaceVerifyReq
     query["ReadImg"] = request.getReadImg();
   }
 
+  if (!!request.hasRetryCount()) {
+    query["RetryCount"] = request.getRetryCount();
+  }
+
+  if (!!request.hasRetryMode()) {
+    query["RetryMode"] = request.getRetryMode();
+  }
+
   if (!!request.hasReturnUrl()) {
     query["ReturnUrl"] = request.getReturnUrl();
   }
 
   if (!!request.hasSceneId()) {
     query["SceneId"] = request.getSceneId();
+  }
+
+  if (!!request.hasStrictAnswerMatch()) {
+    query["StrictAnswerMatch"] = request.getStrictAnswerMatch();
   }
 
   if (!!request.hasSuitableType()) {
@@ -5449,6 +5466,10 @@ InitFaceVerifyResponse Client::initFaceVerifyWithOptions(const InitFaceVerifyReq
 
   if (!!request.hasVideoEvidence()) {
     query["VideoEvidence"] = request.getVideoEvidence();
+  }
+
+  if (!!request.hasVoluntaryCustomizedAnswers()) {
+    query["VoluntaryCustomizedAnswers"] = request.getVoluntaryCustomizedAnswers();
   }
 
   if (!!request.hasVoluntaryCustomizedContent()) {
@@ -5491,18 +5512,18 @@ InitFaceVerifyResponse Client::initFaceVerifyWithOptions(const InitFaceVerifyReq
 }
 
 /**
- * @summary Retrieves a CertifyId before each authentication to link the API operations in an authentication request.
+ * @summary Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.
  *
  * @description - Endpoint: cloudauth.aliyuncs.com
  * - Request method: HTTPS POST and GET.
- * - This API operation uses different parameters for different product solutions. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
+ * - This API operation uses different parameters for different product solutions. For more information, see the [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
  * #### Image format requirements
  * When you perform ID Verification, make sure that the uploaded image meets all the following conditions:
- * - The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.
- * - The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.
- * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.
+ * - The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.
+ * - The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.
+ * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.
  * - Image size: less than 1 MB.
- * - Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.
+ * - Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.
  *
  * @param request InitFaceVerifyRequest
  * @return InitFaceVerifyResponse
@@ -5787,10 +5808,10 @@ Mobile3MetaDetailStandardVerifyResponse Client::mobile3MetaDetailStandardVerify(
 }
 
 /**
- * @summary Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.
+ * @summary Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.
  *
- * @description - Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
- * - HTTP method: POST and GET.
+ * @description - Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
+ * - Request methods: POST and GET.
  * - Transport protocol: HTTPS.
  *
  * @param request Mobile3MetaDetailVerifyRequest
@@ -5834,10 +5855,10 @@ Mobile3MetaDetailVerifyResponse Client::mobile3MetaDetailVerifyWithOptions(const
 }
 
 /**
- * @summary Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.
+ * @summary Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.
  *
- * @description - Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
- * - HTTP method: POST and GET.
+ * @description - Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
+ * - Request methods: POST and GET.
  * - Transport protocol: HTTPS.
  *
  * @param request Mobile3MetaDetailVerifyRequest
@@ -6109,7 +6130,7 @@ MobileOnlineTimeResponse Client::mobileOnlineTime(const MobileOnlineTimeRequest 
 /**
  * @summary Verifies whether a mobile phone number has been reassigned.
  *
- * @description Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.
+ * @description Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.
  *
  * @param request MobileRecycledMetaVerifyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6150,7 +6171,7 @@ MobileRecycledMetaVerifyResponse Client::mobileRecycledMetaVerifyWithOptions(con
 /**
  * @summary Verifies whether a mobile phone number has been reassigned.
  *
- * @description Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.
+ * @description Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.
  *
  * @param request MobileRecycledMetaVerifyRequest
  * @return MobileRecycledMetaVerifyResponse
@@ -7081,9 +7102,9 @@ UpdateSceneConfigResponse Client::updateSceneConfig(const UpdateSceneConfigReque
 }
 
 /**
- * @summary Retrieves the five key vehicle information items.
+ * @summary Identifies the five key items of vehicle information.
  *
- * @description Queries the basic vehicle information based on the license plate number and vehicle type.
+ * @description Queries the basic information of a vehicle based on the license plate number and vehicle type.
  *
  * @param request Vehicle5ItemQueryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7122,9 +7143,9 @@ Vehicle5ItemQueryResponse Client::vehicle5ItemQueryWithOptions(const Vehicle5Ite
 }
 
 /**
- * @summary Retrieves the five key vehicle information items.
+ * @summary Identifies the five key items of vehicle information.
  *
- * @description Queries the basic vehicle information based on the license plate number and vehicle type.
+ * @description Queries the basic information of a vehicle based on the license plate number and vehicle type.
  *
  * @param request Vehicle5ItemQueryRequest
  * @return Vehicle5ItemQueryResponse
@@ -7193,7 +7214,7 @@ VehicleInsureQueryResponse Client::vehicleInsureQuery(const VehicleInsureQueryRe
 }
 
 /**
- * @summary Verifies vehicle identity elements.
+ * @summary Verifies vehicle elements.
  *
  * @description Verifies the consistency of the name, ID card number, license plate number, and vehicle type.
  *
@@ -7246,7 +7267,7 @@ VehicleMetaVerifyResponse Client::vehicleMetaVerifyWithOptions(const VehicleMeta
 }
 
 /**
- * @summary Verifies vehicle identity elements.
+ * @summary Verifies vehicle elements.
  *
  * @description Verifies the consistency of the name, ID card number, license plate number, and vehicle type.
  *
@@ -7325,9 +7346,9 @@ VehicleMetaVerifyV2Response Client::vehicleMetaVerifyV2(const VehicleMetaVerifyV
 }
 
 /**
- * @summary Retrieves vehicle information.
+ * @summary Queries vehicle information.
  *
- * @description Queries the detailed information of a vehicle by license plate number and vehicle type.
+ * @description Queries the detailed information of a vehicle based on the license plate number and vehicle type.
  *
  * @param request VehicleQueryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7366,9 +7387,9 @@ VehicleQueryResponse Client::vehicleQueryWithOptions(const VehicleQueryRequest &
 }
 
 /**
- * @summary Retrieves vehicle information.
+ * @summary Queries vehicle information.
  *
- * @description Queries the detailed information of a vehicle by license plate number and vehicle type.
+ * @description Queries the detailed information of a vehicle based on the license plate number and vehicle type.
  *
  * @param request VehicleQueryRequest
  * @return VehicleQueryResponse

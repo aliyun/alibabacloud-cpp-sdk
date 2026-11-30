@@ -128,7 +128,7 @@ namespace Models
       shared_ptr<string> sceneId_ {};
       // The scenario name.
       shared_ptr<string> sceneName_ {};
-      // Specifies whether to deliver the files generated during verification to the customer\\"s OSS. Valid values:
+      // Specifies whether to deliver the files generated during verification to the customer\"s OSS. Valid values:
       // - **Y**: Enabled.
       // - **N**: Disabled.
       shared_ptr<string> storeImage_ {};

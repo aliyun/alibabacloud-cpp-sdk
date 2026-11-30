@@ -107,7 +107,7 @@ namespace Models
     // The name of the object in the authorized OSS bucket.
     // > You can pass the image by using one of the following methods: FaceContrastPicture, FaceContrastPictureUrl, or OSS.
     shared_ptr<string> ossObjectName_ {};
-    // The custom unique business identifier on the customer\\"s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
+    // The custom unique business identifier on the customer\"s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
     shared_ptr<string> outerOrderNo_ {};
     // The product solution.
     shared_ptr<string> productCode_ {};

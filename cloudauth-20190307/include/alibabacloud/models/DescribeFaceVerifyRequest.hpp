@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the ID Verification request.
+    // The unique identifier for ID Verification.
     shared_ptr<string> certifyId_ {};
     // The image return type.
     shared_ptr<string> pictureReturnType_ {};
-    // The verification scenario ID.
+    // The ID of the authentication scenario.
     shared_ptr<int64_t> sceneId_ {};
   };
 

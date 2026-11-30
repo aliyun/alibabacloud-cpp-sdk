@@ -240,9 +240,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> currentPage_ {};
-    // The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.
+    // The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.
     shared_ptr<string> endDate_ {};
-    // Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.
+    // Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.
     shared_ptr<bool> hasDeviceRisk_ {};
     // The liveness detection model.
     shared_ptr<string> model_ {};
@@ -252,45 +252,45 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
-    // Indicates whether the authentication is passed. Valid values:
+    // Specifies whether the authentication is passed. Valid values:
     // - **T**: Passed.
-    // - **F**: Not passed.
+    // - **F**: Failed.
     shared_ptr<string> passed_ {};
     // The product code.
     shared_ptr<string> productCode_ {};
     // The business scenario risk. Valid values:
     // - **0**: No risk.
-    // - **1**: Risk exists.
+    // - **1**: Risk detected.
     shared_ptr<int32_t> riskBizScenario_ {};
     // The device risk. Valid values:
     // - **0**: No risk.
-    // - **1**: Risk exists.
+    // - **1**: Risk detected.
     shared_ptr<int32_t> riskDevice_ {};
     // The DeviceToken risk. Valid values:
     // - **0**: No risk.
-    // - **1**: Risk exists.
+    // - **1**: Risk detected.
     shared_ptr<int32_t> riskDeviceToken_ {};
-    // The generic risk. Valid values:
+    // The general risk. Valid values:
     // - **0**: No risk.
-    // - **1**: Risk exists.
+    // - **1**: Risk detected.
     shared_ptr<int32_t> riskGeneric_ {};
-    // The large model mining risk. Valid values:
+    // The risk mined by large models. Valid values:
     // - **0**: No risk.
-    // - **1**: Risk exists.
+    // - **1**: Risk detected.
     shared_ptr<int32_t> riskModelMining_ {};
-    // Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+    // Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
     shared_ptr<int32_t> root_ {};
     // The scene ID.
     shared_ptr<string> sceneId_ {};
-    // Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+    // Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
     shared_ptr<int32_t> simulator_ {};
-    // The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.
+    // The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.
     shared_ptr<string> startDate_ {};
-    // The result code. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+    // The result code. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
     shared_ptr<string> subCode_ {};
-    // Comma-separated result codes. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+    // The comma-separated result codes. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
     shared_ptr<string> subCodes_ {};
-    // Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+    // Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
     shared_ptr<int32_t> virtualVideo_ {};
   };
 

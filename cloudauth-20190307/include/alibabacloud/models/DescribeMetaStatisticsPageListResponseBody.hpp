@@ -188,40 +188,40 @@ namespace Models
 
 
     protected:
-      // Api。
+      // The API.
       shared_ptr<string> api_ {};
-      // The name corresponding to the API. Valid values:
-      // - **ID_CARD_2_META**: ID card two-element verification
-      // - **ID_PERIOD**: ID card validity period verification
-      // - **MOBILE_ONLINE_LENGTH**: mobile number online duration
-      // - **MOBILE_ONLINE_STATUS**: mobile number online status
-      // - **MOBILE_3_META_SIMPLE**: mobile number three-element verification (simple edition)
-      // - **MOBILE_3_META**: mobile number three-element verification (detailed edition)
-      // - **MOBILE_2_META**: mobile number two-element verification
-      // - **BANK_CARD_N_META**: bank card verification (detailed edition)
-      // - **MOBILE_DETECT**: phone number detection
-      // - **VEHICLE_N_META**: vehicle element verification (enhanced edition)
-      // - **VEHICLE_PENTA_INFO**: vehicle five-element information recognition
-      // - **VEHICLE_LICENSE_INFO**: vehicle information recognition
-      // - **VEHICLE_INSURE_DATE**: vehicle insurance date query
-      // - **VEHICLE_CHECK**: vehicle element verification
+      // The name of the API. Valid values:
+      // - **ID_CARD_2_META**: Two-element verification for ID cards.
+      // - **ID_PERIOD**: Validity period verification for ID cards.
+      // - **MOBILE_ONLINE_LENGTH**: Mobile number in-network duration.
+      // - **MOBILE_ONLINE_STATUS**: Mobile number in-network status.
+      // - **MOBILE_3_META_SIMPLE**: Simplified three-element verification for mobile numbers.
+      // - **MOBILE_3_META**: Detailed three-element verification for mobile numbers.
+      // - **MOBILE_2_META**: Two-element verification for mobile numbers.
+      // - **BANK_CARD_N_META**: Detailed verification for bank cards.
+      // - **MOBILE_DETECT**: Mobile number detection.
+      // - **VEHICLE_N_META**: Enhanced element verification for vehicles.
+      // - **VEHICLE_PENTA_INFO**: Five-element information recognition for vehicles.
+      // - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
+      // - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
+      // - **VEHICLE_CHECK**: Element verification for vehicles.
       shared_ptr<string> apiName_ {};
-      // The number of successful queries (billable).
+      // The number of hits (billable).
       shared_ptr<int64_t> billCount_ {};
-      // The query hit rate (%).
+      // The hit rate (%).
       shared_ptr<string> billRate_ {};
-      // The number of successful phone number queries (exclusive to phone number detection).
+      // The number of successful mobile number queries (specific to mobile number detection).
       shared_ptr<int64_t> chargeCount_ {};
       // The date. Format: M/d (month/day). For example, 11/8 indicates November 8.
       shared_ptr<string> date_ {};
-      // The carrier name. Valid values:
-      // - **CMCC**: China Mobile
-      // - **CUCC**: China Unicom
-      // - **CTCC**: China Telecom
+      // The name of the Internet service provider (ISP). Valid values:
+      // - **CMCC**: China Mobile.
+      // - **CUCC**: China Unicom.
+      // - **CTCC**: China Telecom.
       shared_ptr<string> ispName_ {};
-      // The number of calls with no education information found.
+      // The number of calls that return no educational background information.
       shared_ptr<int64_t> noRecordCount_ {};
-      // The number of authentication-passed transactions.
+      // The number of successful authentications.
       shared_ptr<int64_t> passedCount_ {};
       // The authentication pass rate (%).
       shared_ptr<string> passedRate_ {};
@@ -231,7 +231,7 @@ namespace Models
       shared_ptr<string> successRate_ {};
       // The total number of entries.
       shared_ptr<int64_t> totalCount_ {};
-      // The number of authentication-failed calls.
+      // The number of failed calls.
       shared_ptr<int64_t> unpassedCount_ {};
     };
 

@@ -128,18 +128,17 @@ namespace Models
       shared_ptr<string> bizCode_ {};
       // The name.
       shared_ptr<string> certName_ {};
-      // The certificate number.
+      // The ID number.
       shared_ptr<string> certNo_ {};
-      // The certificate ID.
+      // The verification ID.
       shared_ptr<string> certifyId_ {};
-      // The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.
+      // The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.
       shared_ptr<string> createTime_ {};
       // The scene ID.
       shared_ptr<int64_t> sceneId_ {};
-      // The authentication status. Valid values:
-      // 
-      // - **1**: Authentication passed.
-      // - **2**: Authentication failed.
+      // The verification status. Valid values:
+      // - **1**: Passed.
+      // - **2**: Failed.
       shared_ptr<int32_t> status_ {};
     };
 
@@ -190,15 +189,15 @@ namespace Models
 
 
   protected:
-    // The list of facial recognition authentication records.
+    // The list of face verification records.
     shared_ptr<vector<DescribeListFaceVerifyInfosResponseBody::FaceVerifyInfos>> faceVerifyInfos_ {};
-    // The specified page number returned.
+    // The number of entries returned per page.
     shared_ptr<int32_t> itemsPerPage_ {};
-    // The current page number for pagination.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of authentication records.
+    // The total number of verification records.
     shared_ptr<int32_t> totalCount_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

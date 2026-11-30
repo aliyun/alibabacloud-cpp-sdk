@@ -182,7 +182,7 @@ namespace Models
     shared_ptr<string> ossBucketName_ {};
     // The name of the object in the authorized OSS bucket.
     shared_ptr<string> ossObjectName_ {};
-    // The custom unique business identifier on the customer\\"s server, which is used for subsequent troubleshooting.
+    // The custom unique business identifier on the customer\"s server, which is used for subsequent troubleshooting.
     // The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
     shared_ptr<string> outerOrderNo_ {};
     // The fixed value: LR_FR_MIN.

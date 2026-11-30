@@ -74,9 +74,8 @@ namespace Models
 
     protected:
       // The verification result code. Valid values:
-      // 
-      // - **1**: found (billed)
-      // - **3**: no record found (not billed)
+      // - **1**: Found (billable).
+      // - **3**: No record found (not billable).
       shared_ptr<string> bizCode_ {};
       // The vehicle information.
       shared_ptr<string> vehicleInfo_ {};
