@@ -1,0 +1,62 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_GETVIDEOAUTOFLIPJOBREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_GETVIDEOAUTOFLIPJOBREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace Aiad20261022
+{
+namespace Models
+{
+  class GetVideoAutoFlipJobRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const GetVideoAutoFlipJobRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(JobId, jobId_);
+      DARABONBA_PTR_TO_JSON(YikeLang, yikeLang_);
+    };
+    friend void from_json(const Darabonba::Json& j, GetVideoAutoFlipJobRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(JobId, jobId_);
+      DARABONBA_PTR_FROM_JSON(YikeLang, yikeLang_);
+    };
+    GetVideoAutoFlipJobRequest() = default ;
+    GetVideoAutoFlipJobRequest(const GetVideoAutoFlipJobRequest &) = default ;
+    GetVideoAutoFlipJobRequest(GetVideoAutoFlipJobRequest &&) = default ;
+    GetVideoAutoFlipJobRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~GetVideoAutoFlipJobRequest() = default ;
+    GetVideoAutoFlipJobRequest& operator=(const GetVideoAutoFlipJobRequest &) = default ;
+    GetVideoAutoFlipJobRequest& operator=(GetVideoAutoFlipJobRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->jobId_ == nullptr
+        && this->yikeLang_ == nullptr; };
+    // jobId Field Functions 
+    bool hasJobId() const { return this->jobId_ != nullptr;};
+    void deleteJobId() { this->jobId_ = nullptr;};
+    inline string getJobId() const { DARABONBA_PTR_GET_DEFAULT(jobId_, "") };
+    inline GetVideoAutoFlipJobRequest& setJobId(string jobId) { DARABONBA_PTR_SET_VALUE(jobId_, jobId) };
+
+
+    // yikeLang Field Functions 
+    bool hasYikeLang() const { return this->yikeLang_ != nullptr;};
+    void deleteYikeLang() { this->yikeLang_ = nullptr;};
+    inline string getYikeLang() const { DARABONBA_PTR_GET_DEFAULT(yikeLang_, "") };
+    inline GetVideoAutoFlipJobRequest& setYikeLang(string yikeLang) { DARABONBA_PTR_SET_VALUE(yikeLang_, yikeLang) };
+
+
+  protected:
+    // Submit 返回的任务 ID，不能为空白或含控制字符。
+    // 
+    // This parameter is required.
+    shared_ptr<string> jobId_ {};
+    // 可选的展示错误语言，例如 zh-CN、en-US；只影响展示文案，不改变错误码或任务状态。
+    shared_ptr<string> yikeLang_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace Aiad20261022
+#endif
