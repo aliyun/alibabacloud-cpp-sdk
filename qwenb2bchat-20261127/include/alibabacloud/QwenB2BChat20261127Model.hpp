@@ -6,6 +6,10 @@
 #include <alibabacloud/models/ChatRequest.hpp>
 #include <alibabacloud/models/ChatResponseBody.hpp>
 #include <alibabacloud/models/ChatResponse.hpp>
+#include <alibabacloud/models/ManageAgentEntitlementsHeaders.hpp>
+#include <alibabacloud/models/ManageAgentEntitlementsRequest.hpp>
+#include <alibabacloud/models/ManageAgentEntitlementsResponseBody.hpp>
+#include <alibabacloud/models/ManageAgentEntitlementsResponse.hpp>
 #include <alibabacloud/models/OpenServiceHeaders.hpp>
 #include <alibabacloud/models/OpenServiceRequest.hpp>
 #include <alibabacloud/models/OpenServiceResponseBody.hpp>
