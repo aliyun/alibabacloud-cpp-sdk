@@ -76,17 +76,17 @@ namespace Models
 
 
     protected:
-      // Phone number.
+      // The phone number.
       shared_ptr<string> phoneNumber_ {};
-      // Phone number status.
+      // The phone number status. Valid values:
       // 
-      // - 1: "Activation in progress".
+      // - 1: Activation in progress.
       // 
-      // - 2: "Normal".
+      // - 2: Normal.
       // 
-      // - 3: "Deactivation in progress".
+      // - 3: Unregistering.
       // 
-      // - 4: "Deactivated".
+      // - 4: Unregistered.
       shared_ptr<int32_t> status_ {};
     };
 
@@ -130,15 +130,15 @@ namespace Models
 
 
   protected:
-    // Array of returned Data.
+    // The returned data array.
     shared_ptr<vector<ListAIAgentPhoneNumberResponseBody::Data>> data_ {};
-    // Page number.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // Number of records returned per page.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total number of phone numbers found in the query.
+    // The total number of phone numbers returned.
     shared_ptr<int32_t> totalNumber_ {};
   };
 

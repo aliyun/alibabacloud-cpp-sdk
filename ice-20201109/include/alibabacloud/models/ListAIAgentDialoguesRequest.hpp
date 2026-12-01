@@ -94,23 +94,23 @@ namespace Models
 
 
   protected:
-    // The end Unix timestamp (inclusive), in milliseconds.
+    // The end UNIX timestamp in milliseconds. The value is inclusive.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The sort order. Valid values: `ASC` (ascending) and `DESC` (descending). Default value: `DESC`.
+    // The sort order. Valid values: ASC for ascending order and DESC for descending order. Default value: DESC.
     shared_ptr<string> order_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of items per page. Maximum value: 100. Default value: 20.
+    // The page size. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The number of most recent dialogue rounds to return. This value must be a positive integer. This parameter is mutually exclusive with pagination parameters; if specified, it overrides them.
+    // The limit on dialogue rounds. Specifies the number of most recent dialogue rounds to return. The value must be a positive integer. This parameter is mutually exclusive with pagination parameters. If this parameter is specified, pagination parameters are ignored.
     shared_ptr<string> roundLimit_ {};
     // The session ID.
     // 
     // This parameter is required.
     shared_ptr<string> sessionId_ {};
-    // The start Unix timestamp (inclusive), in milliseconds.
+    // The start UNIX timestamp in milliseconds. The value is inclusive.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the storyboard job.
+    // The job ID of the storyboard generation task.
     shared_ptr<string> jobId_ {};
   };
 

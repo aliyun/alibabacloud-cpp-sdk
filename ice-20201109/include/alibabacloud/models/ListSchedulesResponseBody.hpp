@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 20. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The program schedule.
+    // The program schedules.
     shared_ptr<vector<ChannelAssemblyScheduleData>> programs_ {};
-    // **Request ID**
+    // **The request ID.**
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

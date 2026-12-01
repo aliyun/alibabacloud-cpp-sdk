@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The usage duration, in minutes.
+      // The duration. Unit: minutes.
       shared_ptr<int64_t> duration_ {};
-      // The video profile.
+      // The specification.
       shared_ptr<string> profile_ {};
-      // The beginning time of usage. The value is a 10-digit timestamp.
+      // The start timestamp of the time period. The value is a 10-digit UNIX timestamp.
       shared_ptr<int64_t> time_ {};
     };
 
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The usage statistics of IMS on VOD editing.
+    // The usage data of IMS VOD video editing.
     shared_ptr<vector<DescribeMeterImsEditUsageResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

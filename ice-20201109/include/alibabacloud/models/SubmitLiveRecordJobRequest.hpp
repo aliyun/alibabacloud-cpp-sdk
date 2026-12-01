@@ -75,11 +75,11 @@ namespace Models
 
 
     protected:
-      // The type of the live stream address. Currently, only rtmp is supported.
+      // The type of the live stream URL. Valid value: rtmp.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
-      // The live stream address.
+      // The live stream URL.
       shared_ptr<string> url_ {};
     };
 
@@ -132,9 +132,9 @@ namespace Models
     protected:
       // The name of the storage space.
       shared_ptr<string> bucket_ {};
-      // The storage service endpoint.
+      // The endpoint of the storage service.
       shared_ptr<string> endpoint_ {};
-      // The type of the storage address.
+      // The type of the storage URL.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -188,15 +188,15 @@ namespace Models
     shared_ptr<string> name_ {};
     // The callback URL.
     shared_ptr<string> notifyUrl_ {};
-    // The recording storage address.
+    // The storage URL for the recording.
     // 
     // This parameter is required.
     shared_ptr<SubmitLiveRecordJobRequest::RecordOutput> recordOutput_ {};
-    // The live stream address.
+    // The live stream URL.
     // 
     // This parameter is required.
     shared_ptr<SubmitLiveRecordJobRequest::StreamInput> streamInput_ {};
-    // The recording template ID.
+    // The ID of the recording template.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};

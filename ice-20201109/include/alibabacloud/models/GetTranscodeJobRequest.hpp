@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Job ID
+    // The job ID.
     shared_ptr<string> parentJobId_ {};
   };
 

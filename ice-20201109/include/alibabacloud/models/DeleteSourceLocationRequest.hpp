@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to use delete markers.
+    // The soft delete flag.
     shared_ptr<bool> softDelete_ {};
     // The name of the source location.
     // 

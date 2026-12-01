@@ -112,18 +112,18 @@ namespace Models
 
 
   protected:
-    // The name of the algorithm function to use. Valid values:
+    // The name of the algorithm feature to be used. Valid values:
     // 
     // - **Cover**: intelligent cover
     // - **VideoClip**: video synopsis
-    // - **VideoDelogo**: video logo removal
+    // - **VideoDelogo**: video icon removal
     // - **VideoDetext**: video subtitle removal
-    // - **CaptionExtraction**: caption extraction
+    // - **CaptionExtraction**: subtitle fetch
     // - **VideoGreenScreenMatting**: image matting
     // - **FaceBeauty**: video face beautification
-    // - **VideoH2V**: intelligent landscape-to-portrait
+    // - **VideoH2V**: video horizontal-to-vertical conversion
     // - **MusicSegmentDetect**: chorus detection
-    // - **AudioBeatDetection**: beat detection
+    // - **AudioBeatDetection**: audio beat detection
     // - **AudioQualityAssessment**: audio quality assessment
     // - **SpeechDenoise**: speech denoising
     // - **AudioMixing**: audio mixing
@@ -131,25 +131,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> functionName_ {};
-    // The input media. Object Storage Service (OSS) paths and media asset IDs are supported.
+    // The input media. OSS paths and media asset IDs are supported.
     // 
-    // Different algorithm functions have different input file requirements. For more information, see the supplementary description below.
+    // The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The algorithm job parameters. This is a JSON object. The parameters vary depending on the algorithm. For more information, see the supplementary description.
+    // The algorithm job parameters. The value is a JSON object. The parameters vary based on the algorithm. For more information, see the supplementary instructions.
     shared_ptr<string> jobParams_ {};
-    // The algorithm model ID. If this parameter is left empty, the default model for the corresponding function is used. In most cases, leave this parameter empty to use the default model.
+    // The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.
     // 
-    // The following algorithm functions have non-default models available:
+    // Currently, the following algorithm features support non-default models:
     // * VideoDetext
-    //   * ModelId = algo-video-detext-new: a subtitle removal algorithm with better results but slower speed and higher cost than the default algorithm.
+    //   * ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.
     shared_ptr<string> modelId_ {};
-    // The job name. The name can be up to 100 characters in length.
+    // The name of the job. The name can be up to 100 characters in length.
     shared_ptr<string> name_ {};
     // The output media. OSS paths and media asset IDs are supported.
     // 
-    // Different algorithm functions produce different output files. For more information, see the supplementary description below.
+    // The output files for the Output parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
     // 
     // This parameter is required.
     shared_ptr<string> outputShrink_ {};
@@ -157,7 +157,7 @@ namespace Models
     shared_ptr<string> scheduleConfigShrink_ {};
     // The template ID.
     shared_ptr<string> templateId_ {};
-    // The custom user data, which is returned as-is when you retrieve the result. The value can be up to 256 characters in length.
+    // The custom user data. The data is returned as is when the result is obtained. The value can be up to 256 characters in length.
     shared_ptr<string> userData_ {};
   };
 

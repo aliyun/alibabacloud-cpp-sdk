@@ -142,21 +142,21 @@ namespace Models
 
 
     protected:
-      // The time when the template was created.
+      // The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // Indicates whether the template is a default template.
+      // Indicates whether the template is the default template.
       shared_ptr<bool> isDefault_ {};
-      // The time when the template was last modified.
+      // The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The template status.
+      // The status of the template.
       shared_ptr<string> status_ {};
-      // The template subtype name.
+      // The name of the template subtype.
       shared_ptr<string> subtype_ {};
       // The template configuration.
       shared_ptr<string> templateConfig_ {};
-      // The template ID.
+      // The ID of the template.
       shared_ptr<string> templateId_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> templateName_ {};
       // The templatetype ID.
       shared_ptr<int32_t> type_ {};
@@ -185,7 +185,7 @@ namespace Models
   protected:
     // The template information.
     shared_ptr<CreateCustomTemplateResponseBody::CustomTemplate> customTemplate_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

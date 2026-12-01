@@ -133,9 +133,9 @@ namespace Models
 
 
     protected:
-      // See the Timeline template Config documentation.
+      // The Timeline template Config documentation.
       shared_ptr<string> config_ {};
-      // The template cover URL.
+      // The template cover.
       shared_ptr<string> coverUrl_ {};
       // The template creation source.
       shared_ptr<string> createSource_ {};
@@ -143,7 +143,7 @@ namespace Models
       shared_ptr<string> modifiedSource_ {};
       // The template name.
       shared_ptr<string> name_ {};
-      // The media asset ID of the preview video.
+      // The media ID of the preview video.
       shared_ptr<string> previewMedia_ {};
       // The template status.
       shared_ptr<string> status_ {};

@@ -92,25 +92,19 @@ namespace Models
 
 
     protected:
-      // The end time of the indexing job.
+      // The completion time.
       shared_ptr<string> gmtFinish_ {};
-      // The time when the index job was submitted.
+      // The submission time.
       shared_ptr<string> gmtSubmit_ {};
-      // The index type. Valid values:
-      // 
-      // - mm: large visual model.
-      // 
-      // - face: face recognition.
-      // 
-      // - aiLabel: smart tagging.
+      // The index category. Valid values:
+      // - mm: Large model.
+      // - face: Face.
+      // - aiLabel: Intelligent tag.
       shared_ptr<string> indexType_ {};
-      // The job status. Valid values:
-      // 
-      // - Running
-      // 
-      // - Success
-      // 
-      // - Fail
+      // The task status. Valid values: 
+      // - Running: Running.
+      // - Success: Successful.
+      // - Fail: Failed.
       shared_ptr<string> status_ {};
     };
 
@@ -147,17 +141,15 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The indexing jobs enabled for the media asset.
+    // The list of index task information.
     shared_ptr<vector<QueryMediaIndexJobResponseBody::IndexJobInfoList>> indexJobInfoList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the call was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<string> success_ {};
   };
 

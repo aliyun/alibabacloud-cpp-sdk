@@ -77,9 +77,12 @@ namespace Models
 
 
     protected:
-      // The streaming domain name of ApsaraVideo Live.
+      // The streaming domain name for ApsaraVideo Live.
       shared_ptr<string> domainName_ {};
-      // The type of the output stream. A value of LiveCenter indicates that the URL of the output stream is generated based on the domain name of ApsaraVideo Live. The value can only be LiveCenter.
+      // The type of the output stream.
+      // LiveCenter: the URL generated based on the ApsaraVideo Live domain name.
+      // 
+      // > Currently, only LiveCenter is supported.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -123,9 +126,11 @@ namespace Models
 
 
     protected:
-      // The stop time of the transcoding job. Note: The time span between the stop time and the current time cannot exceed seven days.
+      // The stop time of the transcoding task.
+      // >Notice: The interval between the stop time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
       shared_ptr<string> endTime_ {};
-      // The start time of the transcoding job. Note: The time span between the start time and the current time cannot exceed seven days.
+      // The start time of the transcoding task.
+      // >Notice: The interval between the start time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
       shared_ptr<string> startTime_ {};
     };
 
@@ -171,7 +176,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> inputUrl_ {};
-      // The type of the input stream. The value can only be rtmp.
+      // The type of the input stream. Only RTMP is supported.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -228,29 +233,29 @@ namespace Models
 
 
   protected:
-    // The name of the transcoding job.
+    // The name of the task.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The start mode of the transcoding job.
+    // The start mode. Valid values:
     // 
-    // - 0: The transcoding job immediately starts.
-    // 
-    // - 1: The transcoding job starts at the scheduled time.
+    // - 0: Starts the task immediately.
+    // - 1: Starts the task at a scheduled time.
     // 
     // This parameter is required.
     shared_ptr<int32_t> startMode_ {};
-    // The information about the input stream.
+    // The stream input information.
     // 
     // This parameter is required.
     shared_ptr<SubmitLiveTranscodeJobRequest::StreamInput> streamInput_ {};
-    // The template ID.
+    // The ID of the template.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};
-    // The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+    // The configuration of the scheduled task.
+    // This parameter is required when StartMode is set to 1.
     shared_ptr<SubmitLiveTranscodeJobRequest::TimedConfig> timedConfig_ {};
-    // The information about the transcoding output.
+    // The transcoding output information.
     // 
     // This parameter is required.
     shared_ptr<SubmitLiveTranscodeJobRequest::TranscodeOutput> transcodeOutput_ {};

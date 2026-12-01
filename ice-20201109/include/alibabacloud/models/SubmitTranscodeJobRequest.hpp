@@ -367,41 +367,51 @@ namespace Models
 
 
             protected:
-              // The ABR maximum bitrate. This parameter is effective only for Narrowband HD 1.0. Valid values: 10 to 50000. Unit: Kbit/s.
+              // The maximum adaptive bitrate (ABR). This parameter is valid only when Narrowband HD 1.0 is enabled. Valid values: 10 to 50000. Unit: Kbit/s.
               shared_ptr<string> abrMax_ {};
               // The average video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.
               shared_ptr<string> bitrate_ {};
-              // The buffer size. Valid values: 1000 to 128000. Default value: 6000. Unit: Kbit/s.
+              // The buffer size. Valid values: 1000 to 128000. Default value: 6000. Unit: Kbit.
               shared_ptr<string> bufsize_ {};
-              // The encoding format.
+              // The codec.
               shared_ptr<string> codec_ {};
-              // The bitrate-quality control factor. Valid values: 0 to 51. Default value: 23 if the encoding format is H.264, or 26 if the encoding format is H.265.
+              // The constant rate factor (CRF). Valid values: 0 to 51. Default value: 23 for H.264 and 26 for H.265.
+              // > If CRF is specified, the Bitrate setting becomes invalid.
               shared_ptr<string> crf_ {};
-              // The video cropping parameter. Two methods are supported.
+              // The video cropping settings. Two methods are supported:               
+              // - Automatically detect and crop black borders. Set this parameter to border.
+              // - Custom cropping. Parameter format: width:height:left:top. Example: 1280:800:0:140.
               shared_ptr<string> crop_ {};
-              // The frame rate. Valid values: (0, 60]. Default value: the frame rate of the input file.
+              // The frame rate. Valid values: (0,60]. Default value: the frame rate of the input file.
+              // > If the frame rate of the input file exceeds 60, the value 60 is used.
               shared_ptr<string> fps_ {};
               // The maximum number of frames between keyframes. Valid values: 1 to 1080000. Default value: 250.
               shared_ptr<string> gop_ {};
-              // The height. Valid values: 128 to 4096. Unit: px. Default value: the original height of the video.
+              // The height. Valid values: 128 to 4096. Unit: pixels. Default value: the original height of the video.
               shared_ptr<string> height_ {};
-              // Specifies whether to enable landscape and portrait auto-adaptation (long-short side mode).
+              // Specifies whether to enable the adaptive landscape and portrait mode, which adjusts the output based on the long and short edges of the video.
               shared_ptr<string> longShortMode_ {};
-              // The peak video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.
+              // The maximum video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.
               shared_ptr<string> maxrate_ {};
-              // The video padding parameter. Format: width:height:left:top. Example: 1280:800:0:140.
+              // The video padding settings. Parameter format: width:height:left:top. Example: 1280:800:0:140.
               shared_ptr<string> pad_ {};
-              // The video pixel format.
+              // The video pixel format. Valid values: standard color formats such as yuv420p and yuvj420p.
               shared_ptr<string> pixFmt_ {};
-              // The video encoder preset. Only H.264 supports this parameter.
+              // The video algorithm preset. This parameter is supported only for H.264. Valid values: veryfast, fast, medium, slow, and slower. Default value: medium.
               shared_ptr<string> preset_ {};
               // The encoding profile.
+              // Valid values:
+              // - baseline: For mobile devices.
+              // - main: For standard-resolution devices.
+              // - high: For high-resolution devices.
+              //          
+              // Default value: high.
               shared_ptr<string> profile_ {};
               // Specifies whether to remove the video stream.
               shared_ptr<string> remove_ {};
-              // The scan mode.
+              // The scan mode. Valid values: interlaced and progressive.
               shared_ptr<string> scanMode_ {};
-              // The width. Valid values: 128 to 4096. Unit: px. Default value: the original width of the video.
+              // The width. Valid values: 128 to 4096. Unit: pixels. Default value: the original width of the video.
               shared_ptr<string> width_ {};
             };
 
@@ -498,21 +508,46 @@ namespace Models
 
 
             protected:
-              // The resolution rewriting method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.
+              // The resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode. Valid values: rescale, crop, pad, and none.
+              // Default value: none.
               shared_ptr<string> adjDarMethod_ {};
-              // Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. IsCheckAudioBitrateFail takes higher priority.
+              // Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. IsCheckAudioBitrateFail has a higher priority. Valid values:
+              // - true: Checks the bitrate. If the input audio bitrate is lower than the output setting, the input audio bitrate is used for transcoding.
+              // - false: Does not check the bitrate.
+              // Default value:
+              // - false if the parameter is empty and the codec is different from the input source.
+              // - true if the parameter is empty and the codec is the same as the input source.
               shared_ptr<string> isCheckAudioBitrate_ {};
-              // Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. This parameter takes higher priority.
+              // Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. This parameter has a higher priority. Valid values:
+              // - true: Checks the bitrate. If the input audio bitrate is lower than the output setting, a transcoding failure is returned.
+              // - false: Does not check the bitrate.
+              // Default value: false.
               shared_ptr<string> isCheckAudioBitrateFail_ {};
-              // Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. IsCheckResoFail takes higher priority.
+              // Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. IsCheckResoFail has a higher priority. Valid values:
+              // - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output setting, the input video resolution is used for transcoding.
+              // - false: Does not check the resolution.
+              // Default value: false.
               shared_ptr<string> isCheckReso_ {};
-              // Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. This parameter takes higher priority.
+              // Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. This parameter has a higher priority. Valid values:
+              // - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output setting, a transcoding failure is returned.
+              // - false: Does not check the resolution.
+              // Default value: false.
               shared_ptr<string> isCheckResoFail_ {};
-              // Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. IsCheckVideoBitrateFail takes higher priority.
+              // Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. IsCheckVideoBitrateFail has a higher priority. Valid values:
+              // - true: Checks the bitrate. If the input video bitrate is lower than the output setting, the input video bitrate is used for transcoding.
+              // - false: Does not check the bitrate.
+              // Default value: false.
               shared_ptr<string> isCheckVideoBitrate_ {};
-              // Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. This parameter takes higher priority.
+              // Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. This parameter has a higher priority. Valid values:
+              // - true: Checks the bitrate. If the input video bitrate is lower than the output setting, a transcoding failure is returned.
+              // - false: Does not check the bitrate.
+              // Default value: false.
               shared_ptr<string> isCheckVideoBitrateFail_ {};
               // The video transcoding mode. Valid values:
+              // - onepass: Typically used for ABR. The encoding speed is faster than twopass.
+              // - twopass: Typically used for VBR. The encoding speed is slower than onepass.
+              // - CBR: Constant bitrate mode.
+              // Default value: onepass.
               shared_ptr<string> transMode_ {};
             };
 
@@ -575,7 +610,7 @@ namespace Models
               protected:
                 // The segment duration.
                 shared_ptr<string> duration_ {};
-                // The forced segment time point.
+                // The forced segmentation time points.
                 shared_ptr<string> forceSegTime_ {};
               };
 
@@ -713,13 +748,13 @@ namespace Models
 
 
               protected:
-                // The target loudness.
+                // The target volume.
                 shared_ptr<string> integratedLoudnessTarget_ {};
                 // The loudness range.
                 shared_ptr<string> loudnessRangeTarget_ {};
                 // The volume adjustment method.
                 shared_ptr<string> method_ {};
-                // The Peak Volume.
+                // The peak volume.
                 shared_ptr<string> truePeak_ {};
               };
 
@@ -780,11 +815,11 @@ namespace Models
             protected:
               // The audio bitrate of the output file. Valid values: 8 to 1000. Unit: Kbit/s. Default value: 128.
               shared_ptr<string> bitrate_ {};
-              // The number of audio channels.
+              // The number of audio channels. Default value: 2.
               shared_ptr<string> channels_ {};
-              // The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC.
+              // The audio codec. Valid values: AAC, MP3, VORBIS, and FLAC. Default value: AAC.
               shared_ptr<string> codec_ {};
-              // The audio encoding preset.
+              // The audio encoding profile. When Codec is set to AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.
               shared_ptr<string> profile_ {};
               // Specifies whether to remove the audio stream.
               shared_ptr<string> remove_ {};
@@ -846,7 +881,7 @@ namespace Models
             shared_ptr<OverwriteParams::Audio> audio_ {};
             // The container format settings.
             shared_ptr<OverwriteParams::Container> container_ {};
-            // The muxing settings.
+            // The multiplexing settings.
             shared_ptr<OverwriteParams::MuxConfig> muxConfig_ {};
             // The conditional transcoding parameters.
             shared_ptr<OverwriteParams::TransConfig> transConfig_ {};
@@ -873,7 +908,7 @@ namespace Models
 
 
         protected:
-          // The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+          // The override parameters. If specified, these parameters override the corresponding parameters in the template.
           shared_ptr<Transcode::OverwriteParams> overwriteParams_ {};
           // The template ID.
           // 
@@ -1013,25 +1048,35 @@ namespace Models
 
 
           protected:
-            // Specifies whether to adjust the font size based on the output video size. true / false, default: false.
+            // Specifies whether to adjust the font size based on the output video size. Valid values: true and false. Default value: false.
             shared_ptr<string> adaptive_ {};
-            // The border color.
+            // The stroke color. Default value: Black. For more valid values, see BorderColor.
             shared_ptr<string> borderColor_ {};
             // The border width.
+            // - Default value: 0.
+            // - Valid values: 1 to 4096.
             shared_ptr<int32_t> borderWidth_ {};
             // The watermark text. Base64 encoding is not required. The string must be UTF-8 encoded.
             shared_ptr<string> content_ {};
             // The font transparency.
+            // - Valid values: (0, 1].
+            // - Default value: 1.0.
             shared_ptr<string> fontAlpha_ {};
-            // The font color.
+            // The color.
             shared_ptr<string> fontColor_ {};
             // The font. Default value: SimSun.
             shared_ptr<string> fontName_ {};
             // The font size.
+            // - Default value: 16.
+            // - Valid values: 5 to 119.
             shared_ptr<int32_t> fontSize_ {};
             // The left margin of the text.
+            // - Default value: 0.
+            // - Valid values: 0 to 4096.
             shared_ptr<string> left_ {};
             // The top margin of the text.
+            // - Default value: 0.
+            // - Valid values: 0 to 4096.
             shared_ptr<string> top_ {};
           };
 
@@ -1054,7 +1099,7 @@ namespace Models
 
 
         protected:
-          // The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+          // The override parameters. If specified, these parameters override the corresponding parameters in the template.
           shared_ptr<TextWatermarks::OverwriteParams> overwriteParams_ {};
           // The template ID.
           // 
@@ -1145,8 +1190,12 @@ namespace Models
 
             protected:
               // The media value.
+              // - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+              // - If Type is set to Media, the value is a media asset ID.
               shared_ptr<string> media_ {};
-              // The media object type.
+              // The media object type. Valid values:
+              // - OSS: OSS file
+              // - Media: media asset ID
               shared_ptr<string> type_ {};
             };
 
@@ -1203,7 +1252,7 @@ namespace Models
 
 
         protected:
-          // The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+          // The override parameters. If specified, these parameters override the corresponding parameters in the template.
           shared_ptr<Subtitles::OverwriteParams> overwriteParams_ {};
           // The template ID.
           // 
@@ -1301,9 +1350,14 @@ namespace Models
 
 
             protected:
-              // The duration for which the watermark is displayed.
+              // The duration of the watermark.
+              // - Valid values: [numeric value, ToEND].
+              // - Default value: ToEND.
               shared_ptr<string> duration_ {};
               // The time when the watermark starts to appear.
+              // - Unit: seconds.
+              // - Valid values: numeric values.
+              // - Default value: 0.
               shared_ptr<string> start_ {};
             };
 
@@ -1346,8 +1400,12 @@ namespace Models
 
             protected:
               // The media value.
+              // - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+              // - If Type is set to Media, the value is a media asset ID.
               shared_ptr<string> media_ {};
-              // The media object type.
+              // The media object type. Valid values:
+              // - OSS: OSS file
+              // - Media: media asset ID
               shared_ptr<string> type_ {};
             };
 
@@ -1408,19 +1466,45 @@ namespace Models
 
 
           protected:
-            // The horizontal offset of the watermark image relative to the output video.
+            // The horizontal offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+            // - Integer: The offset in pixels.
+            //   - Valid values: [8, 4096].
+            //   - Unit: px.
+            // - Decimal: The ratio of the horizontal offset to the width of the output resolution.
+            //   - Valid values: (0, 1).
+            //   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
             shared_ptr<string> dx_ {};
-            // The vertical offset of the watermark image relative to the output video.
+            // The vertical offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+            // - Integer: The offset in pixels.
+            //   - Valid values: [8, 4096].
+            //   - Unit: px.
+            // - Decimal: The ratio of the vertical offset to the height of the output resolution.
+            //   - Valid values: (0, 1).
+            //   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
             shared_ptr<string> dy_ {};
             // The watermark image file.
             shared_ptr<OverwriteParams::File> file_ {};
-            // The height of the watermark image on the output video.
+            // The height of the watermark image on the output video. The value can be in one of the following formats:
+            // - Integer: The pixel value of the watermark image height.
+            //   - Valid values: [8, 4096].
+            //   - Unit: px.
+            // - Decimal: The ratio of the watermark image height to the height of the output video resolution.
+            //   - Valid values: (0, 1).
+            //   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
             shared_ptr<string> height_ {};
             // The position of the watermark.
+            // - Valid values: TopRight (top right), TopLeft (top left), BottomRight (bottom right), and BottomLeft (bottom left).
+            // - Default value: TopRight.
             shared_ptr<string> referPos_ {};
-            // The dynamic watermark display time settings.
+            // The display time settings for dynamic watermarks.
             shared_ptr<OverwriteParams::Timeline> timeline_ {};
-            // The width of the watermark image on the output video.
+            // The width of the watermark image on the output video. The value can be in one of the following formats:
+            // - Integer: The pixel value of the watermark image width.
+            //   - Valid values: [8, 4096].
+            //   - Unit: px.
+            // - Decimal: The ratio of the watermark image width to the width of the output video resolution.
+            //   - Valid values: (0, 1).
+            //   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
             shared_ptr<string> width_ {};
           };
 
@@ -1443,7 +1527,7 @@ namespace Models
 
 
         protected:
-          // The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+          // The override parameters. If specified, these parameters override the corresponding parameters in the template.
           shared_ptr<ImageWatermarks::OverwriteParams> overwriteParams_ {};
           // The template ID.
           // 
@@ -1507,13 +1591,17 @@ namespace Models
 
 
         protected:
-          // The key ciphertext for standard encryption.
+          // The ciphertext of the standard encryption key.
           shared_ptr<string> cipherText_ {};
           // The decryption service URL for standard encryption.
           shared_ptr<string> decryptKeyUri_ {};
           // The encryption type. Valid values:
+          // - PrivateEncryption: Alibaba Cloud proprietary encryption.
+          // - HLSEncryption: HLS standard encryption.
           shared_ptr<string> encryptType_ {};
           // The key service type for standard encryption. Valid values:
+          // - KMS
+          // - Base64
           shared_ptr<string> keyServiceType_ {};
         };
 
@@ -1644,15 +1732,15 @@ namespace Models
 
 
       protected:
-        // The multi-input stream merging configuration.
+        // The multi-input stream mixing configuration.
         shared_ptr<vector<ProcessConfig::CombineConfigs>> combineConfigs_ {};
         // The encryption configuration.
         shared_ptr<ProcessConfig::Encryption> encryption_ {};
-        // The image watermark configuration.
+        // The image watermark settings.
         shared_ptr<vector<ProcessConfig::ImageWatermarks>> imageWatermarks_ {};
         // The subtitle burn-in configuration.
         shared_ptr<vector<ProcessConfig::Subtitles>> subtitles_ {};
-        // The text watermark configuration.
+        // The text watermark settings.
         shared_ptr<vector<ProcessConfig::TextWatermarks>> textWatermarks_ {};
         // The transcoding configuration.
         // 
@@ -1708,12 +1796,25 @@ namespace Models
 
       protected:
         // The media value.
+        // - If Type is set to OSS, this parameter specifies a URL. Both the OSS and HTTP protocols are supported.
+        // > The OSS bucket in the URL must be added to the [Storage Management](https://help.aliyun.com/document_detail/609918.html) module of IMS before use.
+        // 
+        // - If Type is set to Media, this parameter specifies a media asset ID.
         // 
         // This parameter is required.
         shared_ptr<string> media_ {};
-        // The output stream path.
+        // The output stream path. This parameter takes effect only when Type is set to Media, allowing you to select a specific file under the media asset as the output. Supported placeholders:
+        // - {MediaId}: the media asset ID.
+        // - {JobId}: the transcoding subtask ID.
+        // - {MediaBucket}: the bucket where the media asset ID is located.
+        // - {ExtName}: the file name extension, which is the output format of the transcoding template.
+        // - {DestMd5}: the MD5 hash value of the transcoded output file.
+        // > 1. This parameter must contain the {MediaId} and {JobId} placeholders.
+        // > 2. The output bucket must be the same as the bucket where the media asset ID is located.
         shared_ptr<string> outputUrl_ {};
-        // The media object type.
+        // The media object type. Valid values:
+        // - OSS: OSS file
+        // - Media: media asset ID
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -1797,13 +1898,21 @@ namespace Models
 
 
     protected:
-      // The input stream path. This parameter takes effect only when Type is set to Media, which allows you to specify a specific file under the media asset as the input. The system checks whether the specified inputUrl exists under the media asset.
+      // The input stream path.
+      // - This parameter takes effect only when Type is set to Media. It allows you to select a specific file under the media asset as the input. 
+      // - The system checks whether the InputUrl exists under the media asset.
       shared_ptr<string> inputUrl_ {};
       // The media value.
+      // - If Type is set to OSS, this parameter specifies a URL. Both the OSS and HTTP protocols are supported.
+      // > The OSS bucket in the URL must be added to the [Storage Management](https://help.aliyun.com/document_detail/609918.html) module of IMS before use.
+      // 
+      // - If Type is set to Media, this parameter specifies a media asset ID.
       // 
       // This parameter is required.
       shared_ptr<string> media_ {};
-      // The media object type.
+      // The media object type. Valid values:
+      // - OSS: OSS file
+      // - Media: media asset ID
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -1860,9 +1969,9 @@ namespace Models
 
 
   protected:
-    // The idempotency key that is used to ensure the idempotence of the request.
+    // The client token that is used to ensure request idempotency.
     shared_ptr<string> clientToken_ {};
-    // The job input group. A single input creates a transcoding job. Multiple inputs create an audio and video stream merging job.
+    // The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.
     // 
     // This parameter is required.
     shared_ptr<vector<SubmitTranscodeJobRequest::InputGroup>> inputGroup_ {};
@@ -1874,7 +1983,7 @@ namespace Models
     shared_ptr<vector<SubmitTranscodeJobRequest::OutputGroup>> outputGroup_ {};
     // The task scheduling information.
     shared_ptr<SubmitTranscodeJobRequest::ScheduleConfig> scheduleConfig_ {};
-    // Custom settings in JSON format. The value can be up to 512 bytes in length. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
+    // The custom settings in JSON format. The maximum length is 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
     shared_ptr<string> userData_ {};
   };
 

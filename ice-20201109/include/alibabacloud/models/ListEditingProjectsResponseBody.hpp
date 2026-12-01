@@ -193,59 +193,47 @@ namespace Models
 
 
     protected:
-      // The business configuration of the project. This parameter can be ignored for general editing projects.
+      // The business configuration of the project. You can ignore this parameter for regular editing projects.
       shared_ptr<string> businessConfig_ {};
-      // The business status of the project. This parameter can be ignored for general editing projects.
+      // The business status of the project. You can ignore this parameter for regular editing projects.
       shared_ptr<string> businessStatus_ {};
-      // The thumbnail URL of the online editing project.
+      // The URL of the cover image for the cloud editing project.
       shared_ptr<string> coverURL_ {};
-      // The method for editing the online editing project. Valid values:
-      // 
-      // \\- OpenAPI
-      // 
-      // \\- AliyunConsole
-      // 
-      // \\- WebSDK
+      // The creation source of the cloud editing project. Valid values:
+      // - OpenAPI
+      // - AliyunConsole
+      // - WebSDK
       shared_ptr<string> createSource_ {};
-      // The time when the online editing project was created.
+      // The creation time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
       shared_ptr<string> createTime_ {};
-      // The description of the online editing project.
+      // The description of the cloud editing project.
       shared_ptr<string> description_ {};
-      // The error code returned if the production of the online editing project failed.
+      // The error code returned when the production of the cloud editing project fails.
       shared_ptr<string> errorCode_ {};
-      // The error message returned if the production of the online editing project failed.
+      // The error message returned when the production of the cloud editing project fails.
       shared_ptr<string> errorMessage_ {};
-      // The method for modifying the online editing project last time.
+      // The source of the last modification.
       shared_ptr<string> modifiedSource_ {};
-      // The time when the online editing project was last modified.
+      // The last modification time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
       shared_ptr<string> modifiedTime_ {};
-      // The ID of the online editing project.
+      // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
       // The type of the editing project. Valid values:
-      // 
-      // - EditingProject: a regular editing project.
-      // 
-      // - LiveEditingProject: a live stream editing project.
+      // - EditingProject: regular editing project.
+      // - LiveEditingProject: live editing project.
       shared_ptr<string> projectType_ {};
-      // The status of the online editing project. Valid values:
-      // 
-      // \\- Draft
-      // 
-      // \\- Editing
-      // 
-      // \\- Producing
-      // 
-      // \\- Produced
-      // 
-      // \\- ProduceFailed
+      // The status of the cloud editing project. Valid values:
+      // - Draft
+      // - Editing
+      // - Producing
+      // - Produced
+      // - ProduceFailed
       shared_ptr<string> status_ {};
-      // The template type. Valid values:
-      // 
-      // - Timeline: a regular template.
-      // 
-      // - VETemplate: an advanced template.
+      // The templatetype. Valid values:
+      // - Timeline: regular template.
+      // - VETemplate: advanced template.
       shared_ptr<string> templateType_ {};
-      // The title of the online editing project.
+      // The title of the cloud editing project.
       shared_ptr<string> title_ {};
     };
 
@@ -282,15 +270,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned.
+    // The maximum number of records returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+    // The token for the next query. An empty value indicates that all data has been read.
     // 
     // This parameter is required.
     shared_ptr<string> nextToken_ {};
-    // The queried online editing projects.
+    // The list of cloud editing projects.
     shared_ptr<vector<ListEditingProjectsResponseBody::ProjectList>> projectList_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

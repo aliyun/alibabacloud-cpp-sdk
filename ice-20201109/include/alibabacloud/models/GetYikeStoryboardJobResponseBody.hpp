@@ -265,9 +265,9 @@ namespace Models
       shared_ptr<string> styleId_ {};
       // The job title.
       // 
-      // \\- Maximum length: 128 bytes.
+      // \- Maximum length: 128 bytes.
       // 
-      // \\- UTF-8 encoded.
+      // \- UTF-8 encoded.
       shared_ptr<string> title_ {};
       // The video model.
       shared_ptr<string> videoModel_ {};

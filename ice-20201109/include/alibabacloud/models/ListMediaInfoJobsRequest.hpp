@@ -94,21 +94,24 @@ namespace Models
 
 
   protected:
-    // The end time for filtering by task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The end time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> endOfCreateTime_ {};
-    // Filters by jobId.
+    // The job ID used to filter results.
     shared_ptr<string> jobId_ {};
-    // The token for the next page in consecutive paging query requests. This parameter is not required for the first page.
+    // The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
     shared_ptr<string> nextPageToken_ {};
     // The sort order. Valid values:
-    // - CreateTimeDesc: sorts by creation time in descending order.
-    // - CreateTimeAsc: sorts by creation time in ascending order.
+    // - CreateTimeDesc: Sorts by creation time in descending order.
+    // - CreateTimeAsc: Sorts by creation time in ascending order.
     shared_ptr<string> orderBy_ {};
-    // The page size. Default value: 10.
+    // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The start time for filtering by task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The start time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> startOfCreateTime_ {};
-    // The task status.
+    // The job status. Valid values:
+    // - Init: Submitted.
+    // - Success: Succeeded.
+    // - Fail: Failed.
     shared_ptr<string> status_ {};
   };
 

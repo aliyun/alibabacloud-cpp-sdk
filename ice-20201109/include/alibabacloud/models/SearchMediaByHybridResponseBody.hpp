@@ -106,11 +106,11 @@ namespace Models
 
 
       protected:
-        // The start time of the relevant clip.
+        // The start time of the clip.
         shared_ptr<double> from_ {};
-        // The relevance score of the clip for the query.
+        // The score.
         shared_ptr<double> score_ {};
-        // The end time of the relevant clip.
+        // The end time of the clip.
         shared_ptr<double> to_ {};
       };
 
@@ -133,9 +133,9 @@ namespace Models
 
 
     protected:
-      // The information about the relevant clips.
+      // The clip information.
       shared_ptr<vector<MediaList::ClipInfo>> clipInfo_ {};
-      // The ID of the media asset.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -179,15 +179,17 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The media assets that match the search query.
+    // The collection of media assets that meet the requirements.
     shared_ptr<vector<SearchMediaByHybridResponseBody::MediaList>> mediaList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true and false.
+    // Indicates whether the operation is successful. Valid values:
+    // - true: The operation is successful.
+    // - false: The operation fails.
     shared_ptr<string> success_ {};
-    // The total number of media assets that match the search criteria.
+    // The total number of media assets that meet the search conditions.
     shared_ptr<int64_t> total_ {};
   };
 

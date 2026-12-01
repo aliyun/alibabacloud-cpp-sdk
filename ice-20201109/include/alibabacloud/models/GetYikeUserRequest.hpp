@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The user name of the sub-account.
+    // The username of the RAM user.
     shared_ptr<string> userName_ {};
   };
 

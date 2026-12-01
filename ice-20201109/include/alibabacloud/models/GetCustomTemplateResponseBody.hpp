@@ -134,7 +134,7 @@ namespace Models
 
 
       protected:
-        // Hint for transcoding templates.
+        // The hint information for the transcoding template.
         shared_ptr<FrontendHint::TranscodeTemplateHint> transcodeTemplateHint_ {};
       };
 
@@ -229,29 +229,29 @@ namespace Models
 
 
     protected:
-      // The time when the template was created.
+      // The time when the template was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // Reserved for frontend display.
+      // The reserved information for frontend display.
       shared_ptr<CustomTemplate::FrontendHint> frontendHint_ {};
-      // Indicates whether the template is a default template.
+      // Indicates whether the template is the default template.
       shared_ptr<bool> isDefault_ {};
-      // The time when the template was last modified.
+      // The time when the template was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The status of the template.
+      // The template status.
       shared_ptr<string> status_ {};
-      // The ID of the template subtype.
+      // The template subtype ID.
       shared_ptr<int32_t> subtype_ {};
-      // The name of the template subtype.
+      // The template subtype name.
       shared_ptr<string> subtypeName_ {};
-      // The template configuration, in a JSON string.
+      // The template configurations.
       shared_ptr<string> templateConfig_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
       // The template name.
       shared_ptr<string> templateName_ {};
-      // The ID of the template type.
+      // The templatetype ID.
       shared_ptr<int32_t> type_ {};
-      // The name of the template type.
+      // The templatetype name.
       shared_ptr<string> typeName_ {};
     };
 
@@ -274,7 +274,7 @@ namespace Models
 
 
   protected:
-    // The template details.
+    // The template information.
     shared_ptr<GetCustomTemplateResponseBody::CustomTemplate> customTemplate_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

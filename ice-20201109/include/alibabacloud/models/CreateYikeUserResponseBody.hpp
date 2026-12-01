@@ -87,7 +87,7 @@ namespace Models
 
 
     protected:
-      // The user\\"s nickname.
+      // The user\"s nickname.
       shared_ptr<string> nickname_ {};
       // The user ID.
       shared_ptr<string> userId_ {};

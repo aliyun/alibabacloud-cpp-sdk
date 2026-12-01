@@ -121,53 +121,34 @@ namespace Models
 
 
   protected:
-    // The method for creating the online editing project. Valid values:
-    // 
-    // \\- OpenAPI
-    // 
-    // \\- AliyunConsole
-    // 
-    // \\- WebSDK
+    // The creation source. Valid values:
+    // - OpenAPI
+    // - AliyunConsole
+    // - WebSDK
     shared_ptr<string> createSource_ {};
-    // The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The end time of the creation time range. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> endTime_ {};
-    // The search keyword. You can search by job ID.
+    // The search keyword. You can search for projects by task ID.
     shared_ptr<string> keyword_ {};
-    // The number of entries per page. A maximum of 100 entries can be returned on each page.
+    // The number of entries per page. Maximum value: 100.
     // 
     // Default value: 10.
     shared_ptr<string> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The pagination token for the next query.
     shared_ptr<string> nextToken_ {};
     // The type of the editing project. Valid values:
-    // 
-    // - EditingProject: a regular editing project.
-    // 
-    // - LiveEditingProject: a live stream editing project.
+    // - EditingProject: regular editing project.
+    // - LiveEditingProject: live editing project.
     shared_ptr<string> projectType_ {};
-    // The order of sorting of the results. Valid values:
-    // 
-    // - CreationTime:Desc (default): sorts the results in reverse chronological order.
-    // 
-    // - CreationTime:Asc: sorts the results in chronological order.
+    // The sorting method of the query results. Valid values:
+    // - CreationTime:Desc: sorts the results in descending order of creation time. This is the default value.
+    // - CreationTime:Asc: sorts the results in ascending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start time of the creation time range. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
-    // The status of the online editing project. By default, online editing projects in all states are queried.
+    // The status of the cloud editing project. By default, all cloud editing projects are queried.
     shared_ptr<string> status_ {};
-    // The template type. This parameter is required if you create a template-based online editing project. Default value: Timeline.
-    // 
-    // -
-    // 
-    // -
-    // 
-    // Valid values:
-    // 
-    // - Timeline: a regular template.
-    // 
-    // - VETemplate: an advanced template.
-    // 
-    // - None: general editing.
+    // The templatetype. This parameter is required when you create a template-based cloud editing project. Default value: Timeline.
     shared_ptr<string> templateType_ {};
   };
 

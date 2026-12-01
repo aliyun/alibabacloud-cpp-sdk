@@ -216,20 +216,25 @@ namespace Models
 
 
     protected:
-      // The business configuration of the project. This parameter can be ignored for standard editing projects.
+      // The business configuration of the project. You can ignore this parameter for standard editing projects.
       shared_ptr<string> businessConfig_ {};
-      // The business status of the project. This parameter can be ignored for standard editing projects.
-      // - Reserving: The live stream is being reserved.
-      // - ReservationCanceled: The reservation is canceled. 
-      // - BroadCasting: The live stream is broadcasting.
-      // - LoadingFailed: Loading failed.
-      // - LiveFinished: The live stream has ended.
+      // The business status of the project. You can ignore this parameter for standard editing projects.
+      // 
+      // - Reserving
+      // 
+      // - ReservationCanceled 
+      // 
+      // - BroadCasting
+      // 
+      // - LoadingFailed
+      // 
+      // - LiveFinished
       shared_ptr<string> businessStatus_ {};
-      // The template material parameters.
+      // The material parameters for the template.
       shared_ptr<string> clipsParam_ {};
-      // The cover URL of the cloud editing project.
+      // The cover of the cloud editing project.
       shared_ptr<string> coverURL_ {};
-      // The creation source of the cloud editing project.
+      // The method used to create the cloud editing project.
       // 
       // - OpenAPI
       // 
@@ -241,13 +246,13 @@ namespace Models
       // 
       // - LiveEditingConsole
       shared_ptr<string> createSource_ {};
-      // The creation time of the cloud editing project.
+      // The time when the cloud editing project was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The description of the project.
       shared_ptr<string> description_ {};
       // The duration of the cloud editing project.
       shared_ptr<float> duration_ {};
-      // The modification source of the cloud editing project.
+      // The method used to modify the cloud editing project.
       // 
       // - OpenAPI
       // - AliyunConsole
@@ -255,7 +260,7 @@ namespace Models
       // - LiveEditingOpenAPI 
       // - LiveEditingConsole
       shared_ptr<string> modifiedSource_ {};
-      // The modification time of the cloud editing project.
+      // The time when the cloud editing project was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
       // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
@@ -263,11 +268,11 @@ namespace Models
       // 
       // - EditingProject: standard editing project.
       // 
-      // - LiveEditingProject: live editing project.
+      // - LiveEditingProject: live streaming editing project.
       shared_ptr<string> projectType_ {};
       // The status of the cloud editing project.
       // 
-      // Valid values:
+      // All cloud editing project statuses:
       // 
       // - 1: Draft.
       // 
@@ -281,7 +286,7 @@ namespace Models
       // 
       // - 7: Deleted.
       shared_ptr<int64_t> status_ {};
-      // The status name of the cloud editing project, corresponding to the status name in the status list.
+      // The name of the cloud editing status, which corresponds to the status name in the status list.
       shared_ptr<string> statusName_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};

@@ -115,7 +115,7 @@ namespace Models
       protected:
         // The pipeline ID.
         shared_ptr<string> pipelineId_ {};
-        // The job priority. Higher values indicate higher priority. Valid values range from 1 to 10.
+        // The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -375,55 +375,52 @@ namespace Models
         protected:
           // The average frame rate.
           shared_ptr<string> avgFps_ {};
-          // The bitrate of the stream, in Kbit/s.
+          // The bitrate.
           shared_ptr<string> bitRate_ {};
-          // The full name of the codec.
+          // The codec long name.
           shared_ptr<string> codecLongName_ {};
-          // The stream\\"s codec.
+          // The codec name.
           shared_ptr<string> codecName_ {};
-          // The codec tag.
+          // The codec format tag.
           shared_ptr<string> codecTag_ {};
-          // The codec tag string.
+          // The codec format tag string.
           shared_ptr<string> codecTagString_ {};
-          // The time base of the codec.
+          // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The display aspect ratio (DAR).
+          // The display aspect ratio.
           shared_ptr<string> dar_ {};
-          // The duration of the stream, in seconds.
+          // The duration.
           shared_ptr<string> duration_ {};
           // The frame rate.
           shared_ptr<string> fps_ {};
-          // Indicates whether the stream contains B-frames. Valid values:
-          // 
-          // - `0`: The stream does not contain B-frames.
-          // 
-          // - `1`: The stream contains one B-frame.
-          // 
-          // - `2`: The stream contains two or more consecutive B-frames.
+          // Specifies whether the video stream contains B-frames. Valid values:
+          // - 0: No B-frames.
+          // - 1: One B-frame.
+          // - 2: Multiple consecutive B-frames.
           shared_ptr<string> hasBFrames_ {};
-          // The height of the video, in pixels.
+          // The height.
           shared_ptr<string> height_ {};
           // The stream index.
           shared_ptr<string> index_ {};
-          // The stream\\"s language.
+          // The language.
           shared_ptr<string> lang_ {};
-          // The codec level.
+          // The encoding level.
           shared_ptr<string> level_ {};
           // The total number of frames.
           shared_ptr<string> numFrames_ {};
           // The pixel format.
           shared_ptr<string> pixFmt_ {};
-          // The codec profile.
+          // The encoder preset.
           shared_ptr<string> profile_ {};
-          // The rotation angle of the video, in degrees.
+          // The video rotation angle.
           shared_ptr<string> rotate_ {};
-          // The sample aspect ratio (SAR).
+          // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time of the stream, in seconds.
+          // The start time, in seconds.
           shared_ptr<string> startTime_ {};
-          // The stream\\"s time base.
+          // The time base.
           shared_ptr<string> timeBase_ {};
-          // The width of the video, in pixels.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -557,29 +554,29 @@ namespace Models
 
 
         protected:
-          // The video bitrate, in Kbit/s.
+          // The video bitrate.
           shared_ptr<string> bitrate_ {};
-          // The duration of the video, in seconds.
+          // The video duration.
           shared_ptr<string> duration_ {};
           // The file name.
           shared_ptr<string> fileName_ {};
-          // The file size, in bytes.
+          // The file size.
           shared_ptr<string> fileSize_ {};
           // The file status.
           shared_ptr<string> fileStatus_ {};
           // The file type.
           shared_ptr<string> fileType_ {};
-          // The URL of the file.
+          // The file URL.
           shared_ptr<string> fileUrl_ {};
-          // The name of the video format.
+          // The video format name.
           shared_ptr<string> formatName_ {};
-          // The height of the video, in pixels.
+          // The height.
           shared_ptr<string> height_ {};
-          // The media ID.
+          // The media asset ID.
           shared_ptr<string> mediaId_ {};
-          // The region where the file is stored.
+          // The region where the file is located.
           shared_ptr<string> region_ {};
-          // The width of the video, in pixels.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -740,35 +737,35 @@ namespace Models
 
 
         protected:
-          // The bitrate of the stream.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
           // The channel layout.
           shared_ptr<string> channelLayout_ {};
-          // The number of audio channels.
+          // The number of channels.
           shared_ptr<string> channels_ {};
-          // The full name of the codec.
+          // The codec long name.
           shared_ptr<string> codecLongName_ {};
-          // The stream\\"s codec.
+          // The codec name.
           shared_ptr<string> codecName_ {};
           // The codec tag.
           shared_ptr<string> codecTag_ {};
           // The codec tag string.
           shared_ptr<string> codecTagString_ {};
-          // The time base of the codec.
+          // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration of the stream, in seconds.
+          // The duration, in seconds.
           shared_ptr<string> duration_ {};
           // The stream index.
           shared_ptr<string> index_ {};
-          // The stream\\"s language.
+          // The language.
           shared_ptr<string> lang_ {};
           // The sample format.
           shared_ptr<string> sampleFmt_ {};
-          // The sample rate, in Hz.
+          // The sample rate. Unit: Hz.
           shared_ptr<string> sampleRate_ {};
-          // The start time of the stream, in seconds.
+          // The start time, in seconds.
           shared_ptr<string> startTime_ {};
-          // The stream\\"s time base.
+          // The time base.
           shared_ptr<string> timebase_ {};
         };
 
@@ -802,11 +799,11 @@ namespace Models
 
 
       protected:
-        // A list of audio stream details.
+        // The audio stream information.
         shared_ptr<vector<MediaInfoProperty::AudioStreamInfoList>> audioStreamInfoList_ {};
-        // Basic information about the file.
+        // The basic file information.
         shared_ptr<MediaInfoProperty::FileBasicInfo> fileBasicInfo_ {};
-        // A list of video stream details.
+        // The video stream information.
         shared_ptr<vector<MediaInfoProperty::VideoStreamInfoList>> videoStreamInfoList_ {};
       };
 
@@ -848,17 +845,13 @@ namespace Models
 
 
       protected:
-        // The value of the media object. This value depends on the `Type` parameter.
-        // 
-        // - If `Type` is `OSS`, this parameter is the URL of the media file. Both the `oss://` and HTTPS protocols are supported.
-        // 
-        // - If `Type` is `Media`, this parameter is the media ID.
+        // The media value.
+        // - If the type is OSS, the value is a URL. The OSS and HTTP protocols are supported.
+        // - If the type is Media, the value is a media asset ID.
         shared_ptr<string> media_ {};
-        // The type of input media. Valid values:
-        // 
-        // - `OSS`: An Object Storage Service (OSS) file.
-        // 
-        // - `Media`: A media ID.
+        // The media object type. Valid values:
+        // - OSS: OSS file.
+        // - Media: Media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -966,41 +959,35 @@ namespace Models
 
 
     protected:
-      // Indicates whether to process the job asynchronously.
+      // Specifies whether the job is processed asynchronously.
       shared_ptr<bool> async_ {};
-      // The time when the job was completed.
+      // The task completion time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
-      // The job input.
+      // The task input.
       shared_ptr<MediaInfoJob::Input> input_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // Details of the media information.
+      // The media information details.
       shared_ptr<MediaInfoJob::MediaInfoProperty> mediaInfoProperty_ {};
-      // The job name.
+      // The task name.
       shared_ptr<string> name_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
-      // The scheduling configuration.
+      // The scheduling information.
       shared_ptr<MediaInfoJob::ScheduleConfig> scheduleConfig_ {};
       // The job status. Valid values:
-      // 
-      // - `Init`: Submitted.
-      // 
-      // - `Success`: Successful.
-      // 
-      // - `Fail`: Failed.
+      // - Init: Submitted.
+      // - Success: Succeeded.
+      // - Fail: Failed.
       shared_ptr<string> status_ {};
-      // The job submission details.
+      // The job submission information.
       Darabonba::Json submitResultJson_ {};
-      // The time when the job was submitted.
+      // The task submission time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> submitTime_ {};
-      // The source of the job. Valid values:
-      // 
-      // - `API`: The job was submitted by calling an API operation.
-      // 
-      // - `WorkFlow`: The job was triggered by a workflow.
-      // 
-      // - `Console`: The job was submitted in the console.
+      // The job source. Valid values:
+      // - API: API.
+      // - WorkFlow: Workflow.
+      // - Console: Console.
       shared_ptr<string> triggerSource_ {};
       // The user data.
       shared_ptr<string> userData_ {};
@@ -1025,7 +1012,7 @@ namespace Models
 
 
   protected:
-    // The media information job.
+    // MediaInfoJobDTO
     shared_ptr<SubmitMediaInfoJobResponseBody::MediaInfoJob> mediaInfoJob_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

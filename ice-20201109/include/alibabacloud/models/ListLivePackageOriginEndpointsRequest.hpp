@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The channel name.
+    // The name of the channel.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The channel group name.
+    // The name of the channel group.
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};
@@ -98,7 +98,10 @@ namespace Models
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The sort order by creation time. Valid values: asc and desc (default).
+    // The sorting order by creation time. Valid values:
+    // - asc: Ascending order.
+    // - desc: Descending order.
+    // Default value: desc.
     shared_ptr<string> sortBy_ {};
   };
 

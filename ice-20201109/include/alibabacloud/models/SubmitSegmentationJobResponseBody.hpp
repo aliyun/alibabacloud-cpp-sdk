@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the segmentation job.
+    // The ID of the video splitting task.
     shared_ptr<string> jobId_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

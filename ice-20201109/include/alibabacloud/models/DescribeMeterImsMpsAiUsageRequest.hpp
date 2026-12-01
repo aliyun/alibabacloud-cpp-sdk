@@ -66,17 +66,19 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query. The value is a 10-digit timestamp. The maximum query range is 31 days. The duration between StartTs and EndTs cannot exceed 31 days.
+    // The end timestamp, which is a 10-digit UNIX timestamp. The maximum query interval is 31 days, which means the interval between this parameter and StartTs cannot exceed 31 days.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTs_ {};
-    // The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).
+    // The time granularity. Valid values:
+    // - 3600: hourly granularity.
+    // - 86400: daily granularity.
     // 
     // This parameter is required.
     shared_ptr<int64_t> interval_ {};
-    // This parameter does not take effect. By default, the usage data of all regions is returned.
+    // The region. This parameter does not take effect. By default, the usage across all regions is returned.
     shared_ptr<string> region_ {};
-    // The beginning of the time range to query. The value is a 10-digit timestamp. You can query data within the last 90 days.
+    // The start timestamp, which is a 10-digit UNIX timestamp. Data from up to 90 days ago can be queried.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTs_ {};

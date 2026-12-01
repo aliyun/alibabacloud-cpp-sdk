@@ -94,37 +94,21 @@ namespace Models
 
 
   protected:
-    // The end of the time range during which the jobs to be queried were created.
+    // The end time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
     shared_ptr<string> endOfCreateTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The mark for the next page during continuous paging in a paged query.
     shared_ptr<string> nextPageToken_ {};
-    // The order that you use to sort the query results.
-    // 
-    // 1. CreateTimeDesc
-    // 
-    // 2. CreateTimeAsc
-    // 
-    // Valid values:
-    // 
-    // - CreateTimeDesc: sorts the jobs by creation time in descending order
-    // 
-    // - CreateTimeAsc: sorts the jobs by creation time in ascending order.
+    // The sort order. Valid values:
+    // 1. CreateTimeAsc
+    // 2. CreateTimeDesc
     shared_ptr<string> orderBy_ {};
-    // The number of entries per page. Default value: 20. Maximum value: 100.
+    // The number of entries to return on each page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The beginning of the time range during which the jobs to be queried were created.
+    // The start time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
     shared_ptr<string> startOfCreateTime_ {};
-    // The state of the job.
-    // 
-    // Valid values:
-    // 
-    // - Init: The job is submitted.
-    // 
-    // - Success: The job is successful.
-    // 
-    // - Fail: The job failed.
+    // The job status.
     shared_ptr<string> status_ {};
   };
 

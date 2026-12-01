@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The input for the job.
+    // The task input.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The job name.
+    // The task name.
     shared_ptr<string> name_ {};
-    // The scheduling settings.
+    // The scheduling parameters.
     shared_ptr<string> scheduleConfigShrink_ {};
-    // The custom user data.
+    // The user data.
     shared_ptr<string> userData_ {};
   };
 

@@ -112,67 +112,53 @@ namespace Models
 
 
   protected:
-    // The source of the project.
+    // The creation source. Valid values:
     // 
-    // -OpenAPI
+    // - OpenAPI: OpenAPI.
     // 
-    // -AliyunConsole
+    // - AliyunConsole: Alibaba Cloud console.
     // 
-    // -WebSDK
-    // 
-    // Valid values:
-    // 
-    // - AliyunConsole: The project is created in the Alibaba Cloud console.
-    // 
-    // - WebSDK: The project is created by using the SDK for Web.
-    // 
-    // - OpenAPI: The project is created by calling API operations.
+    // - WebSDK: WebSDK.
     shared_ptr<string> createSource_ {};
-    // The end of the time range to query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // The end time of the creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
     shared_ptr<string> endTime_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The type of the editing project. Default value: EditingProject. Valid values:
+    // The type of the editing project. Default value: EditingProject.
     // 
-    // - EditingProject: a regular editing project.
+    // Valid values:
     // 
-    // - LiveEditingProject: a live stream editing project.
+    // - EditingProject: Standard editing project. This is the default value.
+    // 
+    // - LiveEditingProject: Live editing project.
     shared_ptr<string> projectType_ {};
-    // The sorting rule of results. Valid values:
+    // The sorting method for the results. Valid values:
     // 
-    // \\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
+    // - CreationTime:Desc: Sort by creation time in descending order. This is the default value.
     // 
-    // \\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
+    // - CreationTime:Asc: Sort by creation time in ascending order.
     shared_ptr<string> sortBy_ {};
-    // The beginning of the time range to query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // The start time of the creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
     shared_ptr<string> startTime_ {};
-    // The status of the online editing project. Separate multiple values with commas (,). By default, all online editing projects are queried.
+    // The status of the cloud editing project. Separate multiple values with commas (,). By default, all cloud editing projects are retrieved.
     // 
     // Valid values:
     // 
-    // -Draft
+    // - Draft: draft.
     // 
-    // -Producing
+    // - Producing: producing.
     // 
-    // -Produced
+    // - Produced: produced.
     // 
-    // -ProduceFailed
+    // - ProduceFailed: production failed.
     shared_ptr<string> status_ {};
-    // The template type. Valid values:
+    // The templatetype. Valid values:
     // 
-    // -Timeline
-    // 
-    // -VETemplate
-    // 
-    // Valid values:
-    // 
-    // - Timeline: regular template.
+    // - Timeline: timeline.
     // 
     // - VETemplate: advanced template.
-    // 
-    // - None: No template is used.
     shared_ptr<string> templateType_ {};
   };
 

@@ -112,13 +112,13 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The list of media assets that match the search criteria.
+    // The collection of media assets that meet the search conditions.
     shared_ptr<vector<SearchMediaByFaceResponseBody::MediaInfoList>> mediaInfoList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.
+    // Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
     shared_ptr<string> success_ {};
-    // The total number of media assets that match the search criteria.
+    // The total number of media assets that meet the search conditions.
     shared_ptr<int64_t> total_ {};
   };
 

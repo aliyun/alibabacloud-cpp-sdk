@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // A client-generated token to ensure request idempotency.
+    // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The input configuration. For more information, see [input configuration parameters](~~2843158#5cbc796a9cuu8~~).
+    // The input configuration. For more information, see [InputConfig parameter description](~~2843158#5cbc796a9cuu8~~).
     shared_ptr<string> inputConfig_ {};
-    // The output configuration. For more information, see [output configuration parameters](~~2843158#b7dad99fe5q0r~~).
+    // The output configuration. For more information, see [OutputConfig parameter description](~~2843158#b7dad99fe5q0r~~).
     shared_ptr<string> outputConfig_ {};
-    // The user data, containing business and callback configurations. For more information about the structure, see [user data configuration](https://help.aliyun.com/document_detail/357745.html).
+    // The user business configuration and callback configuration. For more information about the structure, see [UserData configuration](https://help.aliyun.com/document_detail/357745.html).
     shared_ptr<string> userData_ {};
   };
 

@@ -128,9 +128,9 @@ namespace Models
 
 
         protected:
-          // The ID of the media asset.
+          // The media asset ID.
           shared_ptr<string> mediaId_ {};
-          // The output URL.
+          // The output file URL.
           shared_ptr<string> outputUrl_ {};
         };
 
@@ -172,9 +172,9 @@ namespace Models
 
 
         protected:
-          // The ID of the media asset.
+          // The media asset ID.
           shared_ptr<string> mediaId_ {};
-          // The output URL.
+          // The output file URL.
           shared_ptr<string> outputUrl_ {};
         };
 
@@ -216,9 +216,9 @@ namespace Models
 
 
         protected:
-          // The ID of the media asset.
+          // The media asset ID.
           shared_ptr<string> mediaId_ {};
-          // The output URL.
+          // The output file URL.
           shared_ptr<string> outputUrl_ {};
         };
 
@@ -252,11 +252,11 @@ namespace Models
 
 
       protected:
-        // The audio result.
+        // The audio task result.
         shared_ptr<vector<Result::AudioResult>> audioResult_ {};
-        // The image result.
+        // The image task result.
         shared_ptr<vector<Result::ImageResult>> imageResult_ {};
-        // The video result.
+        // The video task result.
         shared_ptr<vector<Result::VideoResult>> videoResult_ {};
       };
 
@@ -329,33 +329,28 @@ namespace Models
 
 
     protected:
-      // The ID of the application.
+      // The application ID.
       shared_ptr<string> appId_ {};
-      // The AI application\\"s input parameters, formatted as a JSON-serialized string.
+      // The input parameters for running the AI application, formatted as a string after you serialize the parameters in JSON.
       shared_ptr<string> appInputConfig_ {};
-      // The time the job execution finished. The time is in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+      // The task start time, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time).
       shared_ptr<string> executionFinishTime_ {};
-      // The time the job execution started. The time is in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+      // The task end time, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time).
       shared_ptr<string> executionStartTime_ {};
-      // The ID of the folder.
+      // The folder ID.
       shared_ptr<string> folderId_ {};
-      // The ID of the job.
+      // The task ID.
       shared_ptr<string> jobId_ {};
-      // The ID of the project.
+      // The project ID.
       shared_ptr<string> productionId_ {};
-      // The execution result of the job.
+      // The task execution result.
       shared_ptr<JobList::Result> result_ {};
-      // The status of the job. Valid values are:
-      // 
-      // - `Created`: The job has been created.
-      // 
-      // - `Queuing`: The job is in the queue.
-      // 
-      // - `Executing`: The job is executing.
-      // 
-      // - `Finished`: The job completed successfully.
-      // 
-      // - `Failed`: The job failed to complete.
+      // The task status. Valid values:
+      // - Created: The task was just created.
+      // - Queuing: The task is in the queue.
+      // - Executing: The task is being executed.
+      // - Finished: The task execution is complete.
+      // - Failed: The task execution failed.
       shared_ptr<string> status_ {};
     };
 
@@ -378,9 +373,9 @@ namespace Models
 
 
   protected:
-    // The list of jobs. Each object mirrors the details returned by the `GetYikeAIAppJob` operation.
+    // The list of tasks. Each element in the list matches the result of GetYikeAIAppJob.
     shared_ptr<vector<BatchGetYikeAIAppJobResponseBody::JobList>> jobList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

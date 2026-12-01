@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The approximate number of packaged assets in the packaging group. This value cannot be used as a strict real-time count.
     shared_ptr<int64_t> approximateAssetCount_ {};
+    // The number of packaging configurations in the packaging group.
     shared_ptr<int64_t> configurationCount_ {};
+    // The creation time of the packaging group. This value is returned by the service.
     shared_ptr<string> createTime_ {};
+    // The description of the packaging group.
     shared_ptr<string> description_ {};
+    // The playback domain name of the packaging group. All VOD packaged assets in the same packaging group share the same domain name.
     shared_ptr<string> domainName_ {};
+    // The name of the packaging group. It is unique per user, up to 128 characters in length, and matches the format [A-Za-z0-9_-]+.
     shared_ptr<string> groupName_ {};
   };
 

@@ -115,23 +115,23 @@ namespace Models
 
 
     protected:
-      // The content ID in the DRM system. Format: [A-Za-z0-9_-]+. Maximum length: 256 characters. Ensure that the content ID is unique. Otherwise, DRM playback may fail.
+      // The content ID in the DRM system. Format: [A-Za-z0-9_-]+. Maximum length: 256 characters. You must ensure the uniqueness of the content ID. Otherwise, DRM playback may fail.
       shared_ptr<string> contentId_ {};
       // The encryption algorithm. Valid values:
       // - SAMPLE_AES
       // 
       // Default value: empty, which indicates no encryption.
       shared_ptr<string> encryptionMethod_ {};
-      // An optional 128-bit (16-byte) hexadecimal value represented by a 32-character string. This value is used together with the key to encrypt data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
+      // The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
       shared_ptr<string> IV_ {};
-      // The DRM key rotation interval. Unit: seconds. Default value: 0, which indicates that key rotation is disabled.
+      // The DRM key rotation interval in seconds. Default value: 0, which indicates that keys are not rotated.
       shared_ptr<int32_t> rotatePeriod_ {};
-      // The DRM system IDs, determined by the protocol type.
-      // - DASH: supports Google Widevine and Microsoft PlayReady.
-      // - HLS: not supported.
-      // - HLS_CMAF: supports Apple FairPlay, Google Widevine, and Microsoft PlayReady.
+      // The DRM system IDs, which are determined by the protocol type used.
+      // - DASH: supports Google Widevine and Microsoft PlayReady
+      // - HLS: not supported
+      // - HLS_CMAF: supports Apple FairPlay, Google Widevine, and Microsoft PlayReady
       // 
-      // Three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+      // The following three DRM systems are supported, with their corresponding system IDs:
       // - Apple FairPlay:
       // 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
       // - Google Widevine:
@@ -185,14 +185,15 @@ namespace Models
 
 
   protected:
-    // The DRM encryption provider configuration. If encryption is not required, leave all fields empty.
+    // The DRM encryption provider configuration. If encryption is not used, leave all fields empty.
     shared_ptr<LivePackagingConfig::DrmConfig> drmConfig_ {};
-    // The live manifest configurations. A maximum of one configuration is supported.
+    // The live streaming manifest configuration. Up to one configuration is supported.
     shared_ptr<vector<LiveManifestConfig>> liveManifestConfigs_ {};
+    // The duration of an LL-HLS part or an LL-DASH chunk in milliseconds. The value must be no less than 200 and no greater than the segment duration in milliseconds.
     shared_ptr<int32_t> partDurationMs_ {};
-    // The duration of each segment, in seconds. Default value: the channel segment duration. The actual segment duration is the nearest multiple of the source segment duration that is greater than or equal to the configured value. Valid values: 1 to 30.
+    // The duration of each segment in seconds. Default value: the segment duration of the channel. The actual segment duration is the nearest multiple of the source segment duration that is greater than or equal to the configured value. Valid values: 1 to 30.
     shared_ptr<int32_t> segmentDuration_ {};
-    // Specifies whether to separate audio tracks in TS segments.
+    // Specifies whether to separate audio tracks for TS segments.
     shared_ptr<bool> useAudioRenditionGroups_ {};
   };
 

@@ -170,17 +170,17 @@ namespace Models
         protected:
           // The video bitrate.
           shared_ptr<string> bitrate_ {};
-          // The encoding format.
+          // The video codec.
           shared_ptr<string> codec_ {};
           // The video frame rate.
           shared_ptr<string> fps_ {};
-          // The group of pictures (GOP) of the output video. Unit: frame.
+          // The video GOP. Unit: frames.
           shared_ptr<string> gop_ {};
-          // The vertical resolution of the video.
+          // The video height.
           shared_ptr<string> height_ {};
-          // The encoding profile.
+          // The codec profile.
           shared_ptr<string> profile_ {};
-          // The horizontal resolution of the video.
+          // The video width.
           shared_ptr<string> width_ {};
         };
 
@@ -251,13 +251,13 @@ namespace Models
         protected:
           // The audio bitrate.
           shared_ptr<string> bitrate_ {};
-          // The number of sound channels.
+          // The number of audio channels.
           shared_ptr<string> channels_ {};
           // The audio codec.
           shared_ptr<string> codec_ {};
-          // The encoding profile.
+          // The codec profile.
           shared_ptr<string> profile_ {};
-          // The audio sampling rate.
+          // The audio sample rate.
           shared_ptr<string> samplerate_ {};
         };
 
@@ -335,17 +335,17 @@ namespace Models
 
 
     protected:
-      // The category of the template. Valid values:
+      // The category of the template.
       shared_ptr<string> category_ {};
-      // The time when the job was created.
+      // The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> name_ {};
-      // The configuration of the template.
+      // The template configuration.
       shared_ptr<TemplateContentList::TemplateConfig> templateConfig_ {};
-      // The template ID.
+      // The ID of the template.
       shared_ptr<string> templateId_ {};
-      // The type of the template.
+      // The templatetype.
       shared_ptr<string> type_ {};
     };
 
@@ -379,7 +379,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of transcoding templates.
     shared_ptr<vector<ListLiveTranscodeTemplatesResponseBody::TemplateContentList>> templateContentList_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

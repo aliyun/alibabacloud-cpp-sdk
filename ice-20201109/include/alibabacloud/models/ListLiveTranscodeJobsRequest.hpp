@@ -94,36 +94,30 @@ namespace Models
 
 
   protected:
-    // The search keyword. You can search by task ID or name. Name supports fuzzy match.
+    // The search keyword. You can search by job ID or name. Fuzzy match is supported for job names.
     shared_ptr<string> keyWord_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The sort order. Sorts by CreateTime. Default value: desc.
-    // 
-    // - asc: ascending order
-    // - desc: descending order
+    // The sort order based on CreateTime. Default value: desc. Valid values:
+    // - asc: Ascending order.
+    // - desc: Descending order.
     shared_ptr<string> sortBy_ {};
-    // The start mode.
-    // 
-    // - 0: start immediately
-    // - 1: scheduled start
+    // The start mode. Valid values:
+    // - 0: Starts immediately.
+    // - 1: Starts at a scheduled time.
     shared_ptr<int32_t> startMode_ {};
-    // The task status.
-    // 
-    // - 0: not started
-    // 
-    // - 1: running
-    // 
-    // - 2: stopped
+    // The job status. Valid values:
+    // - 0: Not started.
+    // - 1: Running.
+    // - 2: Stopped.
     shared_ptr<int32_t> status_ {};
-    // The template type corresponding to the transcoding task.
-    // 
-    // - normal: standard
-    // - narrow-band: narrow bandwidth high definition
-    // - audio-only: audio only
-    // - origin: original quality
+    // The template type corresponding to the transcoding job. Valid values:
+    // - normal: Standard template.
+    // - narrow-band: Narrowband HD template.
+    // - audio-only: Audio-only template.
+    // - origin: Original quality template.
     shared_ptr<string> type_ {};
   };
 

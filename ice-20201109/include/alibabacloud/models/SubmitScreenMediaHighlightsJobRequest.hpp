@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Specifies the editing configuration. For more information, see [EditingConfig Parameter Description](~~2863940#9b05519d46e0x~~).
+    // The editing configuration. For more information, see [EditingConfig parameter description](~~2863940#9b05519d46e0x~~).
     shared_ptr<string> editingConfig_ {};
-    // Specifies the input configuration. For more information, see [InputConfig Parameter Description](~~2863940#dda38bf6ec2pk~~).
+    // The input configuration. For more information, see [InputConfig parameter description](~~2863940#dda38bf6ec2pk~~).
     shared_ptr<string> inputConfig_ {};
-    // Specifies the output configuration. For more information, see [OutputConfig Parameter Description](~~2863940#4111a373d0xbz~~).
+    // The output configuration. For more information, see [OutputConfig parameter description](~~2863940#4111a373d0xbz~~).
     shared_ptr<string> outputConfig_ {};
-    // Specifies the user data and callback configuration. For details about the structure, see [UserData Configuration](https://help.aliyun.com/document_detail/357745.html).
+    // The user business configuration and callback configuration. For the specific structure definition, see [UserData configuration](https://help.aliyun.com/document_detail/357745.html).
     shared_ptr<string> userData_ {};
   };
 

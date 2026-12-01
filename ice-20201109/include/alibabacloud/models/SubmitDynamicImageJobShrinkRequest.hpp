@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The job input.
+    // The task input.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The job name.
+    // The task name.
     shared_ptr<string> name_ {};
-    // The job output.
+    // The task output.
     // 
     // This parameter is required.
     shared_ptr<string> outputShrink_ {};
@@ -100,7 +100,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> templateConfigShrink_ {};
-    // The user-defined data.
+    // The custom user data.
     shared_ptr<string> userData_ {};
   };
 

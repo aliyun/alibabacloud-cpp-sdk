@@ -48,16 +48,14 @@ namespace Models
 
 
   protected:
-    // The identifier for the media file.
-    // 
-    // *   If Type is set to OSS, the value is the URL of the media file. The following formats are supported: oss://... and https://...
-    // *   If Type is set to Media, the value is the ID of the media asset.
+    // The file media asset.
+    // - If Type is OSS, Media is a URL and supports the OSS and HTTP protocols.     
+    // - If Type is Media, Media is a media asset ID.
     shared_ptr<string> media_ {};
-    // The type of media source. Valid values:
-    // 
-    // *   OSS: an OSS object.
-    // *   Media: a media asset.
-    // *   ExternalURL: a publicly accessible external URL. This is not available for public use.
+    // The input type. Valid values:
+    // - OSS: Alibaba Cloud OSS file 
+    // - Media: Media asset
+    // - ExternalURL: External URL, not currently publicly supported
     shared_ptr<string> type_ {};
   };
 

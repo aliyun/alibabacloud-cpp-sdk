@@ -184,17 +184,17 @@ namespace Models
     protected:
       // The authorization code.
       shared_ptr<string> authorizationCode_ {};
-      // The channel name.
+      // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The creation time.
+      // The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The endpoint description.
+      // The description of the endpoint.
       shared_ptr<string> description_ {};
-      // The endpoint name.
+      // The name of the endpoint.
       shared_ptr<string> endpointName_ {};
-      // The endpoint URL.
+      // The URL of the endpoint.
       shared_ptr<string> endpointUrl_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
       // The IP blacklist.
       shared_ptr<string> ipBlacklist_ {};
@@ -204,7 +204,7 @@ namespace Models
       shared_ptr<string> lastModified_ {};
       // The live packaging configuration.
       shared_ptr<LivePackagingConfig> livePackagingConfig_ {};
-      // The manifest name.
+      // The name of the manifest.
       shared_ptr<string> manifestName_ {};
       // The distribution protocol.
       shared_ptr<string> protocol_ {};
@@ -231,7 +231,7 @@ namespace Models
 
 
   protected:
-    // The origin endpoint type.
+    // The type of the origin endpoint.
     shared_ptr<GetLivePackageOriginEndpointResponseBody::LivePackageOriginEndpoint> livePackageOriginEndpoint_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

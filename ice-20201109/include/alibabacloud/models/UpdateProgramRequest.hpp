@@ -103,25 +103,25 @@ namespace Models
 
 
   protected:
-    // The information about ad breaks.
+    // The ad break information.
     shared_ptr<string> adBreaks_ {};
-    // The name of the channel.
+    // The channel name.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // Extracts a clip from the source.
+    // The clip range information.
     shared_ptr<string> clipRange_ {};
-    // The name of the program.
+    // The program name.
     // 
     // This parameter is required.
     shared_ptr<string> programName_ {};
-    // The name of the source location.
+    // The source location name.
     shared_ptr<string> sourceLocationName_ {};
-    // The name of the source.
+    // The source name.
     shared_ptr<string> sourceName_ {};
-    // The source type of the program. Valid values: vodSource and liveSource.
+    // The source type of the program.
     shared_ptr<string> sourceType_ {};
-    // The program transition method.
+    // The program transition information.
     shared_ptr<string> transition_ {};
   };
 

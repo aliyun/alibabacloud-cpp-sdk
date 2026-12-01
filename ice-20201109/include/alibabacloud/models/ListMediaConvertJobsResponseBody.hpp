@@ -61,13 +61,13 @@ namespace Models
 
 
   protected:
-    // A list of media convert jobs.
+    // The list of jobs.
     shared_ptr<vector<MediaConvertJobWithoutDetail>> jobs_ {};
-    // The token to retrieve the next page of results. This value is empty when there are no more results to return.
+    // The read position returned by the current call. An empty value indicates that all data has been read.
     // 
     // This parameter is required.
     shared_ptr<string> nextPageToken_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The list of creation timestamps. A maximum of 200 entries can be deleted at a time.
+    // The list of creation timestamps. You can delete up to 200 files at a time.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> createTimestampList_ {};
-    // Specifies whether to delete the original files. Default value: false.
+    // Specifies whether to delete the original file. Default value: false.
     shared_ptr<bool> deleteOriginalFile_ {};
     // The ID of the snapshot job.
     // 

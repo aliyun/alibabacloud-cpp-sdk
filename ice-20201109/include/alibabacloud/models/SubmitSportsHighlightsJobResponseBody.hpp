@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The sports highlight job ID.
+    // The sports highlights job ID.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

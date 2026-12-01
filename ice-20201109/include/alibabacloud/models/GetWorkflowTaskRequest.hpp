@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the workflow task.
+    // The workflow task ID.
     shared_ptr<string> taskId_ {};
   };
 

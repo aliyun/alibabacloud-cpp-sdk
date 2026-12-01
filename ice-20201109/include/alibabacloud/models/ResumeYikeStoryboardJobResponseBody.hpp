@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the storyboard job. This ID is returned in the response when you submit the job.
+    // The task ID. You can obtain it from the response parameters returned when you submit a storyboard generation task.
     shared_ptr<string> jobId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

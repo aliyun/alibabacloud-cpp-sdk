@@ -78,13 +78,15 @@ namespace Models
 
 
     protected:
-      // The OSS URL of the input file. Format:
+      // The information about the input file. OSS URLs are supported. The URL format is as follows:
       // 
       // http(s)://{BucketName}.{Endpoint}/{ObjectName}
-      shared_ptr<string> media_ {};
-      // The type of the input file. Valid values:
       // 
-      // - OSS: an OSS object.
+      // Only OSS buckets in the same region as the service are supported. For example, the API service in the China (Shanghai) region supports only OSS buckets in the China (Shanghai) region.
+      shared_ptr<string> media_ {};
+      // The input type. Valid values:
+      // 
+      // - OSS: the URL of an OSS file.
       shared_ptr<string> type_ {};
     };
 
@@ -144,13 +146,13 @@ namespace Models
 
 
     protected:
-      // The duration over which to capture the specified number of frames. Unit: seconds.
+      // The duration of a single frame capture, in seconds.
       shared_ptr<int32_t> duration_ {};
       // The number of frames to capture.
       shared_ptr<int32_t> frameCount_ {};
-      // The text prompt to send to the MLLM along with the captured frames.
+      // The text parameter used when you call the multimodal large model.
       shared_ptr<string> prompt_ {};
-      // The timestamp in the video at which to start capturing frames. Unit: seconds.
+      // The time when frame capture is triggered, in seconds.
       shared_ptr<int32_t> startTime_ {};
     };
 
@@ -192,9 +194,9 @@ namespace Models
 
 
     protected:
-      // The authentication token for callback.
+      // The authentication token for the callback.
       shared_ptr<string> token_ {};
-      // The URL for receiving callback notifications.
+      // The URL where you want to receive callback notifications.
       shared_ptr<string> url_ {};
     };
 
@@ -253,19 +255,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};
-    // The interval, in milliseconds, at which to submit captured frames to the AI agent. Valid values: 0 to 5000. Default value: 3000. If it is set to 0, all captured frames are sent to the model in a single batch request. Otherwise, frames are sent sequentially with the specified interval between each request.
+    // The moderation interval, in milliseconds. Valid values: 0 to 5000. Default value: 3000. If you set this parameter to 0, all captured frame data specified in CapturePolicies is sent to the large model in the corresponding agent at a time. If you set this parameter to a non-zero value, such as 3000, all captured frame data is sent to the large model in sequence at an interval of 3,000 milliseconds.
     shared_ptr<int32_t> auditInterval_ {};
-    // Callback configurations.
+    // The callback configuration.
     shared_ptr<SubmitAIAgentVideoAuditTaskRequest::CallbackConfig> callbackConfig_ {};
-    // An array of frame-capturing policies. Each policy defines a set of frames to be analyzed and will generate a separate result from the model.
+    // The array of moderation policies. Each policy generates a model result.
     // 
     // This parameter is required.
     shared_ptr<vector<SubmitAIAgentVideoAuditTaskRequest::CapturePolicies>> capturePolicies_ {};
-    // The details of the input file.
+    // The input file.
     // 
     // This parameter is required.
     shared_ptr<SubmitAIAgentVideoAuditTaskRequest::Input> input_ {};
-    // The user-defined data.
+    // The custom user data.
     shared_ptr<string> userData_ {};
   };
 

@@ -94,25 +94,25 @@ namespace Models
 
 
   protected:
-    // The AI agent ID configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
+    // The ID of the AI agent configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};
-    // The called number.
+    // The callee number.
     // 
     // This parameter is required.
     shared_ptr<string> calledNumber_ {};
-    // The caller number. Only numbers from mainland China are supported.
+    // The caller number. Only phone numbers in the Chinese mainland are supported.
     // 
     // This parameter is required.
     shared_ptr<string> callerNumber_ {};
-    // The AI agent outbound call configuration.
+    // The outbound call configuration of the AI agent.
     shared_ptr<string> configShrink_ {};
-    // A reserved parameter.
+    // The reserved parameter.
     shared_ptr<string> imsAIAgentFreeObCall_ {};
-    // A unique identifier for the session. You can use this ID to store, query, and synchronize chat history across multiple calls. This parameter is optional.
+    // The unique identifier of the conversation, which can be used to store, query, and synchronize chat records across multiple calls. Default value: none.
     shared_ptr<string> sessionId_ {};
-    // The user-defined data.
+    // The user-defined message.
     shared_ptr<string> userData_ {};
   };
 

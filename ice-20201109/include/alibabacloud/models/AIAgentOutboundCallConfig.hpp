@@ -114,24 +114,30 @@ namespace Models
 
 
     protected:
+      // The eagerness level. This parameter takes effect only in Semantic mode. It controls the speed at which the AI initiates a response after detecting a pause. Valid values:
+      // - Low: Waits patiently with a maximum waiting time of 6 seconds to reduce the risk of being interrupted.
+      // - Medium: Balances the waiting time with a maximum waiting time of 4 seconds, which is suitable for most scenarios.
+      // - High: Responds quickly with a maximum waiting time of 2 seconds, which improves speed but may increase the risk of false cuts.
+      // 
+      // Default value: empty.
       shared_ptr<string> eagerness_ {};
-      // The mode for conversational turn detection. Valid values:
+      // The turn detection mode. Valid values:
       // 
-      // - `Normal`: a basic mode that does not use AI for semantic analysis.
+      // - Normal: The normal mode, which does not use AI to determine semantics.
       // 
-      // - `Semantic`: an AI-powered mode that determines whether the user has finished speaking based on the conversational context.
+      // - Semantic: Uses AI to determine whether the user has finished speaking based on the context semantics.
       // 
-      // Default value: `Normal`.
+      // Default value: Normal.
       shared_ptr<string> mode_ {};
-      // The pause duration in AI mode that is used to determine whether a conversational turn has ended. Unit: ms. Default value: -1.
+      // The pause determination time in AI mode. Unit: milliseconds. Default value: -1.
       // 
-      // - `-1`: The AI automatically determines an appropriate wait time.
+      // - -1: AI automatically determines the appropriate waiting time.
       // 
-      // - `0-10000`: A custom wait time. We recommend that you set this parameter to a value from 0 to 1500.
+      // - 0 to 10000: Custom waiting time. We recommend that you set this value to 0 to 1500.
       // 
       // Note: This parameter is invalid in Normal mode.
       shared_ptr<int32_t> semanticWaitDuration_ {};
-      // The list of keywords that are used to determine the end of a user\\"s conversational turn.
+      // The list of keywords used to determine the end of a user turn.
       shared_ptr<vector<string>> turnEndWords_ {};
     };
 
@@ -213,13 +219,13 @@ namespace Models
 
 
       protected:
-        // The target pronunciation. The pronunciation must be a Chinese character string of up to 10 characters in length and cannot contain spaces.
+        // The target pronunciation. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
         shared_ptr<string> pronunciation_ {};
-        // The type of the pronunciation rule. Valid value:
+        // The specific pronunciation rule type. Valid values:
         // 
-        // - `replacement`: replaces the word with the specified pronunciation.
+        // - replacement: The rule that directly replaces the word with the pronunciation.
         shared_ptr<string> type_ {};
-        // The word to be replaced. The word must be a Chinese character string of up to 10 characters in length and cannot contain spaces.
+        // The word to be replaced. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
         shared_ptr<string> word_ {};
       };
 
@@ -280,91 +286,54 @@ namespace Models
 
 
     protected:
-      // Only MiniMax is supported. The following seven emotions are supported:
+      // The emotion. Currently, only MiniMax is supported. MiniMax supports the following seven emotions:
       // 
-      // - `happy`
-      // 
-      // - `sad`
-      // 
-      // - `angry`
-      // 
-      // - `fearful`
-      // 
-      // - `disgusted`
-      // 
-      // - `surprised`
-      // 
-      // - `calm`
+      // - happy: Happy
+      // - sad: Sad
+      // - angry: Angry
+      // - fearful: Fearful
+      // - disgusted: Disgusted
+      // - surprised: Surprised
+      // - calm: Neutral
       shared_ptr<string> emotion_ {};
-      // Only MiniMax is supported. The default value is empty. This parameter enhances the recognition of specific minority languages and dialects. After you set this parameter, the speech performance in the specified minority language or dialect scenarios is improved. If the minority language type is unknown, you can set this parameter to `auto` to enable the model to automatically determine the minority language type. Valid values:
-      // 
+      // The language ID. Currently, only MiniMax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, and improves the speech performance in these scenarios. If the minority language type is not specified, you can set this parameter to auto, and the model automatically determines the language type. Valid values:
       // <details>
+      // <summary>Supported languages</summary>
       // 
-      // <summary>
-      // 
-      // Supported languages
-      // 
-      // </summary>
-      // 
-      // - `Chinese`: Chinese
-      // 
-      // - `Chinese,Yue`: Cantonese
-      // 
-      // - `English`: English
-      // 
-      // - `Arabic`: Arabic
-      // 
-      // - `Russian`: Russian
-      // 
-      // - `Spanish`: Spanish
-      // 
-      // - `French`: French
-      // 
-      // - `Portuguese`: Portuguese
-      // 
-      // - `German`: German
-      // 
-      // - `Turkish`: Turkish
-      // 
-      // - `Dutch`: Dutch
-      // 
-      // - `Ukrainian`: Ukrainian
-      // 
-      // - `Vietnamese`: Vietnamese
-      // 
-      // - `Indonesian`: Indonesian
-      // 
-      // - `Japanese`: Japanese
-      // 
-      // - `Italian`: Italian
-      // 
-      // - `Korean`: Korean
-      // 
-      // - `Thai`: Thai
-      // 
-      // - `Polish`: Polish
-      // 
-      // - `Romanian`: Romanian
-      // 
-      // - `Greek`: Greek
-      // 
-      // - `Czech`: Czech
-      // 
-      // - `Finnish`: Finnish
-      // 
-      // - `Hindi`: Hindi
-      // 
-      // - `auto`: Automatic detection
-      // 
+      // - Chinese: Chinese
+      // - Chinese,Yue: Cantonese
+      // - English: English
+      // - Arabic: Arabic
+      // - Russian: Russian
+      // - Spanish: Spanish
+      // - French: French
+      // - Portuguese: Portuguese
+      // - German: German
+      // - Turkish: Turkish
+      // - Dutch: Dutch
+      // - Ukrainian: Ukrainian
+      // - Vietnamese: Vietnamese
+      // - Indonesian: Indonesian
+      // - Japanese: Japanese
+      // - Italian: Italian
+      // - Korean: Korean
+      // - Thai: Thai
+      // - Polish: Polish
+      // - Romanian: Romanian
+      // - Greek: Greek
+      // - Czech: Czech
+      // - Finnish: Finnish
+      // - Hindi: Hindi
+      // - auto: Automatic detection
       // </details>
       shared_ptr<string> languageId_ {};
-      // Only MiniMax is supported. Valid values: `speech-01-turbo` and `speech-02-turbo`.
+      // The model ID. Currently, only MiniMax is supported. Valid values: speech-01-turbo and speech-02-turbo.
       shared_ptr<string> modelId_ {};
-      // The TTS pronunciation rules. You can specify a maximum of 20 rules in the array. The rules are executed in sequence.
+      // The TTS pronunciation rules. The array length cannot exceed 20. The rules are executed in sequence.
       shared_ptr<vector<TtsConfig::PronunciationRules>> pronunciationRules_ {};
-      // This parameter is supported on all platforms. For CosyVoice, the default value is 1.0 and the valid values are 0.5 to 2.0. For MiniMax, the default value is 1.0 and the valid values are 0.5 to 2.0.
+      // The speech rate. This parameter is supported on all platforms. For CosyVoice, the default value is 1.0, and the valid values are 0.5 to 2.0. For MiniMax, the default value is 1.0, and the valid values are 0.5 to 2.0.
       shared_ptr<double> speechRate_ {};
-      // The voice ID. The change takes effect on the next sentence. If you do not specify this parameter, the voice ID configured in the AI agent template is used. This parameter is valid only for preset TTS voices. The value can be up to 64 characters in length. For more information about the valid values, see [Intelligent speech effect samples](https://help.aliyun.com/document_detail/449563.html).
+      // The voice ID. Changes take effect in the next sentence. If this parameter is not specified, the voice ID configured in the agent template is used. This parameter takes effect only for preset TTS. The input length cannot exceed 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
       shared_ptr<string> voiceId_ {};
       // The list of available voices.
       shared_ptr<vector<string>> voiceIdList_ {};
@@ -445,21 +414,21 @@ namespace Models
 
 
       protected:
-        // The text of the conversation content that records the specific expressions or responses of the role in the conversation.
+        // The actual text content of the conversation, which records the specific expressions or responses of the role in the conversation.
         shared_ptr<string> content_ {};
-        // The role of the participant in the conversation. Valid values:
+        // The role of the conversation participant. Valid values:
         // 
-        // - `user`: the user
+        // - user: User
         // 
-        // - `assistant`: the AI assistant
+        // - assistant: Assistant
         // 
-        // - `system`: the system
+        // - system: System
         // 
-        // - `function`: a function
+        // - function: Function
         // 
-        // - `plugin`: a plug-in
+        // - plugin: Plugin
         // 
-        // - `tool`: a tool
+        // - tool: Tool
         shared_ptr<string> role_ {};
       };
 
@@ -501,9 +470,9 @@ namespace Models
 
 
       protected:
-        // The name of the built-in function provided by the AI agent in Alibaba Cloud. The value hangup is supported.
+        // The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup is supported.
         shared_ptr<string> function_ {};
-        // The name of the LLM function that corresponds to this function. This parameter is customized and used to call the corresponding function in the LLM. For more information about the protocol for custom LLMs, see [Standard LLM API](https://help.aliyun.com/document_detail/2839094.html).
+        // The name of the LLM function that corresponds to this feature. This name is customized by the user and is used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [Standard LLM API](https://help.aliyun.com/document_detail/2839094.html).
         shared_ptr<string> matchFunction_ {};
       };
 
@@ -585,25 +554,25 @@ namespace Models
 
 
     protected:
-      // The parameters for Alibaba Cloud Model Studio. For more information about the parameter format, see [Alibaba Cloud Model Studio parameters](https://help.aliyun.com/document_detail/2858132.html).
+      // The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
       shared_ptr<string> bailianAppParams_ {};
-      // The list of function mappings, which is used to map AI agent capabilities to LLM functions. This feature is supported only when function calls are used in custom LLMs that are compatible with the OpenAI protocol.
+      // The list of function mappings, which is used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.
       shared_ptr<vector<LlmConfig::FunctionMap>> functionMap_ {};
-      // Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. If you enable this feature, the saved LLM messages are consistent with the TTS playback content.
+      // Specifies whether the LLM message history is consistent with the text-to-speech (TTS) playback content. Default value: false. After this feature is enabled, the saved LLM messages are consistent with the TTS playback content.
       shared_ptr<bool> historySyncWithTTS_ {};
-      // If you enable this feature, the system sends the complete LLM-generated result to the client after the generation is complete.
+      // Specifies whether to send the complete LLM result to the client after the LLM generates the result.
       shared_ptr<bool> llmCompleteReply_ {};
-      // The conversation history of the LLM or MLLM.
+      // The conversation history context of the LLM or MLLM.
       shared_ptr<vector<LlmConfig::LlmHistory>> llmHistory_ {};
-      // The maximum number of conversational turns to retain in the history of the LLM or multimodal large language model (MLLM). Default value: 10.
+      // The maximum number of retained turns for the LLM or MLLM conversation history context. Default value: 10.
       shared_ptr<int32_t> llmHistoryLimit_ {};
       // The system prompt for the LLM after the call is initiated.
       shared_ptr<string> llmSystemPrompt_ {};
-      // The additional query parameters for an LLM that is compatible with the OpenAI protocol. The parameters must be in the key=value format. If you specify multiple parameters, separate them with ampersands (`&`). All values must be of the string type.
+      // The additional query parameters for the OpenAI-compatible LLM. Parameters must be in the key=value format. Multiple parameters are connected by an ampersand (&). All values must be of the string type.
       shared_ptr<string> openAIExtraQuery_ {};
-      // The maximum delay for text output. If this threshold is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. Unit: ms. A value of 0 or empty indicates that this parameter is not in effect. Default value: empty.
+      // The maximum delay time for text output, in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.
       shared_ptr<string> outputMaxDelay_ {};
-      // The minimum length of text output. The unit is characters. Text shorter than this length is cached and waits for concatenation. Valid values: 0 to 100. A value of 0 or empty indicates that this parameter is not in effect. Default value: empty.
+      // The minimum length of text output, in characters. Text shorter than this length is cached and concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
       shared_ptr<int32_t> outputMinLength_ {};
     };
 
@@ -677,14 +646,17 @@ namespace Models
       shared_ptr<string> eagerness_ {};
       // Specifies whether to support speech interruption. Default value: true.
       shared_ptr<bool> enableVoiceInterrupt_ {};
-      // The specific words or phrases that trigger a conversation interruption.
+      // The specific words or phrases that trigger conversation interruption.
       shared_ptr<vector<string>> interruptWords_ {};
+      // Specifies whether to retain the interrupt words and send them to the LLM. Default value: false.
+      // 
+      // > Example: If the interrupt word is "wait", the phrase "wait how is the weather today" is changed to "how is the weather today" after the interrupt word is discarded and sent to the LLM.
       shared_ptr<bool> keepInterruptWordsForLLM_ {};
-      // The ASR processing policy in `NoInterruptMode`.
+      // The ASR processing policy in No Interrupting mode. Valid values:
       // 
-      // - `cache`: caches the ASR text. The cached ASR text is processed in the next conversational turn.
+      // - cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.
       // 
-      // - `discard`: discards the ASR text.
+      // - discard: Directly discards the ASR text.
       // 
       // Default value: cache.
       shared_ptr<string> noInterruptMode_ {};
@@ -753,9 +725,9 @@ namespace Models
 
 
       protected:
-        // The selection probability of this phrase. This parameter is required. Valid values: 0.0 to 1.0.
+        // The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.
         shared_ptr<double> probability_ {};
-        // The text of the phrase. This parameter is required. The text can be up to 20 characters in length and supports multiple languages.
+        // The text of the phrase. The text can be up to 20 characters in length and supports multiple languages. This parameter is required.
         shared_ptr<string> text_ {};
       };
 
@@ -792,15 +764,15 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable the back-channeling feature. This parameter is required. Valid values: true and false.
+      // Specifies whether to enable the backchanneling feature. This parameter is required. Valid values: true and false.
       shared_ptr<bool> enabled_ {};
-      // The trigger probability. This parameter is required. Valid values: 0.0 to 1.0.
+      // The trigger probability of the feature. Valid values: 0.0 to 1.0. This parameter is required.
       shared_ptr<double> probability_ {};
-      // The trigger point for back-channeling. Valid value:
+      // The trigger time for backchanneling. Valid values:
       // 
-      // - `pause_detected`: triggered when a short pause in speech is detected
+      // - pause_detected: A short pause in speech is detected.
       shared_ptr<string> triggerStage_ {};
-      // The collection of back-channeling phrases. You can specify a maximum of 10 phrases. Each phrase can be up to 20 characters in length. The sum of the probabilities of all phrases must be 1.0.
+      // The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length, and the sum of probabilities must be 1.0.
       shared_ptr<vector<BackChannelingConfigs::Words>> words_ {};
     };
 
@@ -994,9 +966,9 @@ namespace Models
 
 
         protected:
-          // The selection probability of the prompt. Valid values: 0 to 1, which corresponds to 0% to 100%.
+          // The selection probability of the prompt. Valid values: 0 to 1, which correspond to 0% to 100%.
           shared_ptr<double> probability_ {};
-          // The text of the inquiry prompt. The text can be up to 100 characters in length.
+          // The text of the inquiry prompt. The maximum length is 100 characters.
           shared_ptr<string> text_ {};
         };
 
@@ -1033,12 +1005,13 @@ namespace Models
 
 
       protected:
+        // The hang-up closing word. It is broadcast before the call is hung up after the user does not respond for a long time. The maximum length is 200 characters.
         shared_ptr<string> hangupEndWord_ {};
-        // The maximum number of inquiries. This parameter is required. Valid values: 0 to 10. After the maximum number of inquiries is reached, no more inquiries are triggered, and the call is disconnected.
+        // The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this number is exceeded, no more inquiries are triggered and the call is directly closed.
         shared_ptr<int32_t> maxRepeats_ {};
-        // The collection of inquiry prompts. You can specify a maximum of 10 prompts. Each prompt can be up to 100 characters in length. The sum of the probabilities of all prompts must be 100%.
+        // The collection of inquiry prompts. A maximum of 10 prompts are supported. The length of each prompt cannot exceed 100 characters. The sum of probabilities must be 100%.
         shared_ptr<vector<UserIdle::Messages>> messages_ {};
-        // The silence duration threshold. This parameter is required. An inquiry is triggered if this threshold is exceeded. Unit: ms. Valid values: 5000 to 600000.
+        // The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence duration exceeds this threshold. Valid values: 5000 to 600000.
         shared_ptr<int32_t> waitTime_ {};
       };
 
@@ -1103,9 +1076,9 @@ namespace Models
 
 
         protected:
-          // The selection probability of the prompt. Valid values: 0 to 1, which corresponds to 0% to 100%.
+          // The selection probability of the prompt. Valid values: 0 to 1, which correspond to 0% to 100%.
           shared_ptr<double> probability_ {};
-          // The text of the inquiry prompt. The text can be up to 100 characters in length.
+          // The text of the inquiry prompt. The maximum length is 100 characters.
           shared_ptr<string> text_ {};
         };
 
@@ -1135,10 +1108,11 @@ namespace Models
 
 
       protected:
-        // The collection of inquiry prompts. You can specify a maximum of 10 prompts. Each prompt can be up to 100 characters in length. The sum of the probabilities of all prompts must be 100%.
+        // The collection of inquiry prompts. A maximum of 10 prompts are supported. The length of each prompt cannot exceed 100 characters. The sum of probabilities must be 100%.
         shared_ptr<vector<LlmPending::Messages>> messages_ {};
+        // The selection mode for the LLM waiting prompt. Valid values: probability and ai_select. probability indicates that a prompt is randomly selected based on the probability of each prompt in Messages. ai_select indicates that the AI selects an appropriate waiting prompt based on the conversation context. If this parameter is not specified, the default value in the management DTO is ai_select. The effect of AI selection depends on the support of the deployed engine.
         shared_ptr<string> mode_ {};
-        // The wait time threshold for LLM responses. This parameter is required. A broadcast prompt is triggered if this threshold is exceeded. Unit: ms. Valid values: 500 to 10000. You need to configure this parameter based on the actual usage of the LLM.
+        // The waiting time threshold for the LLM response. If this time is exceeded, a broadcast prompt is triggered. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this parameter based on the actual usage of the LLM.
         shared_ptr<int32_t> waitTime_ {};
       };
 
@@ -1163,9 +1137,9 @@ namespace Models
 
 
     protected:
-      // The configurations for broadcasts during LLM response delays.
+      // The broadcast configuration when the LLM response is delayed.
       shared_ptr<AutoSpeechConfig::LlmPending> llmPending_ {};
-      // The configurations for inquiry broadcasts during prolonged user silence.
+      // The inquiry broadcast configuration when the user is silent for a long time.
       shared_ptr<AutoSpeechConfig::UserIdle> userIdle_ {};
     };
 
@@ -1245,33 +1219,31 @@ namespace Models
 
 
     protected:
-      // The list of hotwords for ASR. You can specify a maximum of 128 hotwords in the list.
+      // The list of ASR hotwords. The list supports a maximum of 128 hotwords.
       shared_ptr<vector<string>> asrHotWords_ {};
       // The language ID for ASR. Valid values:
       // 
-      // - `zh_mandarin`: Chinese
+      // - zh_mandarin: Chinese
       // 
-      // - `en`: English
+      // - en: English
       // 
-      // - `zh_en`: Chinese and English
+      // - zh_en: Mixed Chinese and English
       // 
-      // - `es`: Spanish
+      // - es: Spanish
       // 
-      // - `jp`: Japanese
+      // - jp: Japanese
       shared_ptr<string> asrLanguageId_ {};
-      // The sentence segmentation threshold. If the duration of a silence exceeds this threshold, the system determines that the sentence is complete. Valid values: 200 to 1200. Unit: ms. Default value: 400.
+      // The silence duration threshold for speech segmentation. Silence longer than this threshold is treated as a pause. Valid values: 200 to 1200, in milliseconds. Default value: 400.
       shared_ptr<int32_t> asrMaxSilence_ {};
-      // The passthrough parameters for proprietary ASR.
+      // The pass-through parameters for custom ASR integration.
       shared_ptr<string> customParams_ {};
-      // The minimum duration threshold for VAD. This parameter controls the interruption sensitivity. A value of 0 indicates that this feature is disabled. Valid values: 200 to 2000. Unit: ms. A value from 200 to 500 corresponds to 1 to 4 words. The default value is empty, which indicates that this parameter is not in effect.
+      // The minimum duration threshold for voice activity detection, which is used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000, in milliseconds. Common values are 200 to 500, which correspond to 1 to 4 words. Default value: empty, which indicates that this feature does not take effect.
       shared_ptr<int32_t> vadDuration_ {};
-      // The interruption threshold for voice activity detection (VAD). Valid values: 0 to 11. Default value: 11.
+      // The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
       // 
-      // - A value of 0 disables the VAD feature.
-      // 
-      // - A value from 1 to 10 indicates that the higher the value, the less sensitive the interruption.
-      // 
-      // - A value of 11 provides a significantly different experience from the previous values. It lowers audio distortion during conversations and enhances resistance to interference.
+      // - 0: Disables the voice activity detection (VAD) feature.
+      // - 1 to 10: A higher value indicates that it is more difficult to interrupt the speech.
+      // - 11: Significantly different from previous values, with lower voice damage during pre-processing and stronger anti-interference capability.
       shared_ptr<int32_t> vadLevel_ {};
     };
 
@@ -1313,9 +1285,9 @@ namespace Models
 
 
     protected:
-      // The ID of the ambient sound. You can obtain the ID from the advanced configurations of the AI agent on the console.
+      // The ID of the ambient sound for calls. You can obtain this ID in the advanced configurations of the agent configuration in the console.
       shared_ptr<string> resourceId_ {};
-      // The volume of the ambient sound. Valid values: 0 to 100. A value of 0 disables the sound.
+      // The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.
       shared_ptr<int32_t> volume_ {};
     };
 
@@ -1440,35 +1412,33 @@ namespace Models
 
 
   protected:
-    // The configurations for ambient sound.
+    // The ambient sound configuration for calls.
     shared_ptr<AIAgentOutboundCallConfig::AmbientSoundConfig> ambientSoundConfig_ {};
-    // The automatic speech recognition (ASR) configurations.
+    // The speech recognition configuration.
     shared_ptr<AIAgentOutboundCallConfig::AsrConfig> asrConfig_ {};
-    // The configurations for the automatic speech module of the AI agent, which includes prompts during LLM delays and inquiries during prolonged user silence.
+    // The automatic speech configuration module for the agent, which includes LLM waiting prompts and user long-time silence inquiries.
     shared_ptr<AIAgentOutboundCallConfig::AutoSpeechConfig> autoSpeechConfig_ {};
-    // >Notice: 
-    // 
-    // This parameter is deprecated. Use `BackChannelingConfigs` instead.
+    // >Notice: **[Deprecated]** Use BackChannelingConfigs instead.</notice>
     shared_ptr<AIAgentOutboundCallConfig::BackChannelingConfig> backChannelingConfig_ {};
-    // The configurations for the back-channeling feature module. If you enable this feature, the system randomly plays short and affirmative phrases at specific trigger points.
+    // The backchanneling feature configuration module. After this feature is enabled, the system randomly broadcasts short backchanneling words at specific trigger times.
     shared_ptr<vector<AIAgentOutboundCallConfig::BackChannelingConfigs>> backChannelingConfigs_ {};
-    // Specifies whether to enable intelligent segmentation. If you enable this feature, short and consecutive speech segments from the user are merged into a complete sentence. Default value: `true`.
+    // Specifies whether to enable intelligent segmentation. After this feature is enabled, fragmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.
     shared_ptr<bool> enableIntelligentSegment_ {};
-    // The parameters for experimental features. If you have any requirements, contact technical support.
+    // The parameters for experimental features. Contact technical support if you have any requirements.
     shared_ptr<string> experimentalConfig_ {};
-    // The welcome message. This change takes effect in the next call session. If this parameter is not set, no welcome message is played.
+    // The greeting message. Changes take effect in the next session. Default value: none.
     shared_ptr<string> greeting_ {};
-    // The delay before the welcome message is played. Unit: ms. Default value: 0. Valid values: 0 to 5000.
+    // The delay time for the greeting message. Unit: milliseconds. Default value: 0. Valid values: 0 to 5000.
     shared_ptr<int32_t> greetingDelay_ {};
-    // The speech interruption policy configurations.
+    // The speech interruption policy configuration.
     shared_ptr<AIAgentOutboundCallConfig::InterruptConfig> interruptConfig_ {};
-    // The configurations of the large language model (LLM).
+    // The large language model (LLM) configuration.
     shared_ptr<AIAgentOutboundCallConfig::LlmConfig> llmConfig_ {};
-    // The maximum wait time for interaction with the AI agent. If the wait time is exceeded, the AI agent goes offline. Unit: seconds. Default value: 600.
+    // The maximum waiting time without interaction with the agent. If this time is exceeded, the agent goes offline. Unit: seconds. Default value: 600.
     shared_ptr<int32_t> maxIdleTime_ {};
-    // The text-to-speech (TTS) configurations.
+    // The speech synthesis configuration.
     shared_ptr<AIAgentOutboundCallConfig::TtsConfig> ttsConfig_ {};
-    // The configurations for conversational turn detection.
+    // The conversation turn detection configuration.
     shared_ptr<AIAgentOutboundCallConfig::TurnDetectionConfig> turnDetectionConfig_ {};
   };
 

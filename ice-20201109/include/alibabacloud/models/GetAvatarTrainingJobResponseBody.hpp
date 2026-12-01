@@ -199,29 +199,28 @@ namespace Models
         shared_ptr<string> avatarName_ {};
         // The type of the digital human.
         shared_ptr<string> avatarType_ {};
-        // - The time when the first training was initiated.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the training was first initiated. The time is in UTC.
         shared_ptr<string> firstTrainingTime_ {};
-        // The ID of the digital human training job.
+        // The ID of the digital human task.
         shared_ptr<string> jobId_ {};
-        // - The time when the last training was initiated.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time of the most recent training. The time is in UTC.
         shared_ptr<string> lastTrainingTime_ {};
         // The status description.
         shared_ptr<string> message_ {};
-        // The media asset ID of the portrait image.
+        // The media asset ID of the profile picture.
         shared_ptr<string> portrait_ {};
-        // - The state of the digital human training job.
-        // 
-        // - Valid values: Init, Queuing, Training, Success, and Fail.
+        // The status of the digital human training task. Valid values:
+        // - Init: initialized or draft
+        // - Queuing: queuing
+        // - Training: training
+        // - Success: succeeded
+        // - Fail: failed
         shared_ptr<string> status_ {};
-        // The thumbnail URL.
+        // The URL of the thumbnail.
         shared_ptr<string> thumbnail_ {};
-        // Indicates whether the input video supports alpha channels.
+        // Indicates whether the input video supports a transparent channel.
         shared_ptr<bool> transparent_ {};
-        // The ID of the video used for training.
+        // The media asset ID of the training video.
         shared_ptr<string> video_ {};
       };
 
@@ -236,7 +235,7 @@ namespace Models
 
 
     protected:
-      // The information about the digital human training job.
+      // The digital human training task.
       shared_ptr<Data::AvatarTrainingJob> avatarTrainingJob_ {};
     };
 
@@ -266,7 +265,7 @@ namespace Models
 
 
   protected:
-    // The data returned if the request was successful.
+    // The data returned upon a successful call.
     shared_ptr<GetAvatarTrainingJobResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

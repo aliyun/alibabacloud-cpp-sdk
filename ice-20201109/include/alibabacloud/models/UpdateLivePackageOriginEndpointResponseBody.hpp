@@ -186,7 +186,7 @@ namespace Models
       shared_ptr<string> authorizationCode_ {};
       // The channel name.
       shared_ptr<string> channelName_ {};
-      // The time when the endpoint was created.
+      // The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The description of the endpoint.
       shared_ptr<string> description_ {};
@@ -196,19 +196,19 @@ namespace Models
       shared_ptr<string> endpointUrl_ {};
       // The channel group name.
       shared_ptr<string> groupName_ {};
-      // The IP blacklist. Subnet masks are supported. Separate multiple IP addresses with commas (,).
+      // The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
       shared_ptr<string> ipBlacklist_ {};
-      // The IP whitelist. Subnet masks are supported. Multiple IP addresses are separated with commas (,).
+      // The IP whitelist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
       shared_ptr<string> ipWhitelist_ {};
-      // The time when the endpoint was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
       // The live packaging configuration.
       shared_ptr<LivePackagingConfig> livePackagingConfig_ {};
-      // The playlist name. Default value: manifest.
+      // The name of the playlist. Default value: manifest.
       shared_ptr<string> manifestName_ {};
-      // The protocol. Currently, only HLS is supported.
+      // The protocol. Only HTTP Live Streaming (HLS) is supported.
       shared_ptr<string> protocol_ {};
-      // The number of time-shifting days. Maximum value: 30.
+      // The number of time-shift days. Maximum value: 30.
       shared_ptr<int32_t> timeshiftVision_ {};
     };
 
@@ -231,7 +231,7 @@ namespace Models
 
 
   protected:
-    // The origin endpoint information.
+    // The origin endpoint type.
     shared_ptr<UpdateLivePackageOriginEndpointResponseBody::LivePackageOriginEndpoint> livePackageOriginEndpoint_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

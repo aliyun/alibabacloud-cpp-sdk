@@ -96,15 +96,15 @@ namespace Models
 
 
     protected:
-      // The time when the channel group was created. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+      // The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> createTime_ {};
-      // The channel group description.
+      // The description.
       shared_ptr<string> description_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
-      // The time when the channel group was last modified. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+      // The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> lastModified_ {};
-      // The origin domain.
+      // The origin domain name.
       shared_ptr<string> originDomain_ {};
     };
 
@@ -127,7 +127,7 @@ namespace Models
 
 
   protected:
-    // Details of the channel group.
+    // The live packaging channel group.
     shared_ptr<GetLivePackageChannelGroupResponseBody::LivePackageChannelGroup> livePackageChannelGroup_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

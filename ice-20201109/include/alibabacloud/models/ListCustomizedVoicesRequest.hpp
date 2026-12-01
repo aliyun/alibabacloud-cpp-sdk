@@ -59,15 +59,12 @@ namespace Models
   protected:
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // - The voice type. Valid values:
-    // 
-    //   - Basic
-    // 
-    //   - Standard
-    // 
-    // - If you do not specify this parameter, the default value Basic is used.
+    // The voice type. Valid values:
+    // - Basic: Basic edition.
+    // - Standard: Standard edition.
+    // If you do not specify this parameter, the default value Basic is used.
     shared_ptr<string> type_ {};
   };
 

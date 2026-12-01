@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the ad insertion configuration that you want to query.
+    // The name of the configuration for exact match.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

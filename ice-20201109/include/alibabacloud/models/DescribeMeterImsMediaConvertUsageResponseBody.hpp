@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The usage duration, in minutes.
+      // The duration, in minutes.
       shared_ptr<int64_t> duration_ {};
-      // The transcoding specifications.
+      // The transcoding specification.
       shared_ptr<string> specification_ {};
-      // The beginning time of usage. The value is a 10-digit timestamp.
+      // The start timestamp of the time period, which is a 10-digit UNIX timestamp.
       shared_ptr<int64_t> time_ {};
     };
 
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The usage statistics of IMS on VOD transcoding.
+    // The metering data for VOD transcoding in IMS.
     shared_ptr<vector<DescribeMeterImsMediaConvertUsageResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

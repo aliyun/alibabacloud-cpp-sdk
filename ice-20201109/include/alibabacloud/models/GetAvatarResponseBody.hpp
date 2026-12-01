@@ -156,21 +156,21 @@ namespace Models
       protected:
         // The description of the digital human.
         shared_ptr<string> avatarDescription_ {};
-        // The ID of the digital human.
+        // The digital human ID.
         shared_ptr<string> avatarId_ {};
         // The name of the digital human.
         shared_ptr<string> avatarName_ {};
         // The type of the digital human.
         shared_ptr<string> avatarType_ {};
-        // The height of the digital human image in pixels.
+        // The height of the digital human image, in pixels.
         shared_ptr<int32_t> height_ {};
         // The media asset ID of the portrait image.
         shared_ptr<string> portrait_ {};
         // The thumbnail URL.
         shared_ptr<string> thumbnail_ {};
-        // Indicates whether the digital human supports alpha channels.
+        // Indicates whether the digital human supports the alpha channel.
         shared_ptr<bool> transparent_ {};
-        // The width of the digital human image in pixels.
+        // The width of the digital human image, in pixels.
         shared_ptr<int32_t> width_ {};
       };
 
@@ -185,7 +185,7 @@ namespace Models
 
 
     protected:
-      // The information about the digital human.
+      // The digital human.
       shared_ptr<Data::Avatar> avatar_ {};
     };
 
@@ -215,15 +215,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetAvatarResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - **true**
-    // 
-    // - **false**
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

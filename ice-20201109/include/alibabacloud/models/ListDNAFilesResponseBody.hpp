@@ -102,11 +102,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket in which the input file is stored.
+        // The OSS bucket of the input file.
         shared_ptr<string> bucket_ {};
-        // The OSS region in which the input file resides.
+        // The OSS location of the input file.
         shared_ptr<string> location_ {};
-        // The name of the OSS object that is used as the input file.
+        // The OSS object of the input file.
         shared_ptr<string> object_ {};
       };
 
@@ -129,9 +129,9 @@ namespace Models
 
 
     protected:
-      // The Object Storage Service (OSS) information about the input file.
+      // The OSS information of the input file.
       shared_ptr<FileList::InputFile> inputFile_ {};
-      // The primary key of the file.
+      // The user primary key of the DNA file.
       shared_ptr<string> primaryKey_ {};
     };
 
@@ -161,9 +161,9 @@ namespace Models
 
 
   protected:
-    // The queried files.
+    // The file list.
     shared_ptr<vector<ListDNAFilesResponseBody::FileList>> fileList_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The token for the next page.
     shared_ptr<string> nextPageToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -94,21 +94,24 @@ namespace Models
 
 
   protected:
-    // The alert type.
+    // The alert type. Valid values:
+    // - Scheduling Error: An error occurred while building the schedule.
+    // - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+    // - info: Information.
     shared_ptr<string> category_ {};
-    // The end of the time range to query.
+    // The end time.
     shared_ptr<string> gmtEnd_ {};
-    // The beginning of the time range to query.
+    // The start time.
     shared_ptr<string> gmtStart_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
     // The ARN of the channel.
     // 
     // This parameter is required.
     shared_ptr<string> resourceArn_ {};
-    // The sorting order by modification time. Valid values: asc and desc.
+    // Sorts the results by modification time.
     shared_ptr<string> sortByModifiedTime_ {};
   };
 

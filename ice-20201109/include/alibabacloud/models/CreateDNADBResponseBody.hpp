@@ -96,15 +96,15 @@ namespace Models
 
 
     protected:
-      // The DNA database ID. Save this ID for use in subsequent API calls.
+      // The ID of the DNA library. Save this ID for subsequent calls to related operations.
       shared_ptr<string> DBId_ {};
-      // The description of the DNA database.
+      // The description of the DNA library.
       shared_ptr<string> description_ {};
-      // The DNA database model.
+      // The model of the DNA library.
       shared_ptr<string> model_ {};
-      // The name of the DNA database.
+      // The name of the DNA library.
       shared_ptr<string> name_ {};
-      // After you create the database, its status is `offline` by default. The status automatically changes to `active` after the backend completes processing.
+      // The status of the DNA library. After the library is created, the default status is offline. The status automatically transforms to active after spooling is complete.
       shared_ptr<string> status_ {};
     };
 
@@ -127,7 +127,7 @@ namespace Models
 
 
   protected:
-    // The details of the DNA database.
+    // The details of the DNA library.
     shared_ptr<CreateDNADBResponseBody::DBInfo> DBInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

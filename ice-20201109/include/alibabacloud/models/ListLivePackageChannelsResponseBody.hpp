@@ -131,11 +131,11 @@ namespace Models
 
 
       protected:
-        // The ingest endpoint ID.
+        // The ID of the ingest endpoint.
         shared_ptr<string> id_ {};
         // The password.
         shared_ptr<string> password_ {};
-        // The ingest endpoint URL.
+        // The URL of the ingest endpoint.
         shared_ptr<string> url_ {};
         // The username.
         shared_ptr<string> username_ {};
@@ -210,23 +210,23 @@ namespace Models
 
 
     protected:
-      // The channel name.
+      // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The time when the channel was created.
+      // The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The channel description.
+      // The description of the channel.
       shared_ptr<string> description_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
-      // The ingest endpoints.
+      // The array of ingest endpoints.
       shared_ptr<vector<LivePackageChannels::IngestEndpoints>> ingestEndpoints_ {};
-      // The time when the channel was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
-      // The ingest protocol. Only HLS is supported.
+      // The input protocol, such as HLS.
       shared_ptr<string> protocol_ {};
-      // The number of M3U8 segments.
+      // The number of m3u8 segments in the input stream.
       shared_ptr<int32_t> segmentCount_ {};
-      // The segment duration.
+      // The duration of segments in the input stream.
       shared_ptr<int32_t> segmentDuration_ {};
     };
 
@@ -277,17 +277,17 @@ namespace Models
 
 
   protected:
-    // The live package channels.
+    // The list of real-time packaging channels.
     shared_ptr<vector<ListLivePackageChannelsResponseBody::LivePackageChannels>> livePackageChannels_ {};
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
-    // The sort order. Valid values: asc and desc (default).
+    // The sorting order. Valid values: asc (ascending) and desc (descending, default).
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
   };
 

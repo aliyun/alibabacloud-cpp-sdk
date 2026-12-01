@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the hotword library.
     shared_ptr<string> hotwordLibraryId_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

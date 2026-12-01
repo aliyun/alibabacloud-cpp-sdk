@@ -66,7 +66,7 @@ namespace Models
 
 
     protected:
-      // The list of media asset IDs that do not exist.
+      // The list of non-existent media asset IDs.
       shared_ptr<vector<string>> mediaIdsNoExist_ {};
     };
 
@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<SearchIndexJobRerunResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // - true: Successful.
     // - false: Failed.
     shared_ptr<string> success_ {};

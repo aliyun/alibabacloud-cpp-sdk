@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The material IDs. Separate multiple material IDs with commas (,). Each type supports up to 10 material IDs.
+    // The material IDs. Separate multiple IDs with commas (,). A maximum of 10 material IDs are supported for each type. Valid values:
     // - "video": video
     // - "audio": audio
     // - "image": image
@@ -57,7 +57,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> materialMaps_ {};
-    // The ID of the online editing project.
+    // The ID of the cloud editing project.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};

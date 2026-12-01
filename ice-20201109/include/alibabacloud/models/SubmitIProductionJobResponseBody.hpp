@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The intelligent production job ID.
+    // The intelligent job ID.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -94,38 +94,28 @@ namespace Models
 
 
   protected:
-    // The category of the template. Valid values:
-    // 
-    // - system
-    // 
-    // - customized
+    // The template category. Valid values:
+    // - system: System.
+    // - customized: Custom.
     shared_ptr<string> category_ {};
-    // The search keyword. You can use the template ID or name as the keyword to search for templates. If you search for templates by name, fuzzy match is supported.
+    // The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
     shared_ptr<string> keyWord_ {};
-    // The page number of the page to return. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The sorting order. By default, the query results are sorted by creation time in descending order. Valid values:
-    // 
-    // - asc
-    // 
-    // - desc
+    // The sort order. The results are sorted by creation time. Default value: desc. Valid values:
+    // - asc: Ascending.
+    // - desc: Descending.
     shared_ptr<string> sortBy_ {};
-    // The type of the template. Valid values:
-    // 
-    // - normal
-    // 
-    // - narrow-band
-    // 
-    // - audio-only
-    // 
-    // - origin
+    // The template type. Valid values:
+    // - normal: Standard.
+    // - narrow-band: Narrowband HD.
+    // - audio-only: Audio-only.
+    // - origin: Original quality.
     shared_ptr<string> type_ {};
     // The video codec. Valid values:
-    // 
     // - H.264
-    // 
     // - H.265
     shared_ptr<string> videoCodec_ {};
   };

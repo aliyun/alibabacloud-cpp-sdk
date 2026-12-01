@@ -38,15 +38,7 @@ namespace Models
 
 
   protected:
-    // The type of the MPS queue.
-    // 
-    // Valid values:
-    // 
-    // - Boost: MPS queue with transcoding speed boosted.
-    // 
-    // - Standard: standard MPS queue.
-    // 
-    // - NarrowBandHDV2: MPS queue that supports Narrowband HD 2.0.
+    // The pipeline type.
     shared_ptr<string> speed_ {};
   };
 

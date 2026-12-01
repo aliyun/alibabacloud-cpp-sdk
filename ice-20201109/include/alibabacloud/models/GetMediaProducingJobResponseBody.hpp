@@ -216,56 +216,57 @@ namespace Models
 
 
     protected:
-      // The template parameters of the media producing job.
+      // The template parameters corresponding to the video editing and producing job.
       shared_ptr<string> clipsParam_ {};
-      // The error code of the media producing job.
+      // The error code of the video editing and producing job.
       // >Notice: Check this field when the job fails.
       shared_ptr<string> code_ {};
-      // The time when the media producing job was completed, in UTC.
+      // The time when the video editing and producing job was completed. The time is displayed in UTC.
       // 
-      // Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+      // Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
       shared_ptr<string> completeTime_ {};
-      // The time when the media producing job was created, in UTC.
+      // The time when the video editing and producing job was created. The time is displayed in UTC.
       // 
-      // Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+      // Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
       shared_ptr<string> createTime_ {};
-      // The duration of the output media asset.
-      // >Notice: This field has a value only when the producing job succeeds and the output media asset type is audio or video.
+      // The duration of the produced media asset.
+      // >Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.
       shared_ptr<float> duration_ {};
-      // The ID of the media producing job.
+      // The ID of the video editing and producing job.
       shared_ptr<string> jobId_ {};
-      // The resource ID of the output media asset.
+      // The resource ID of the produced media asset.
       shared_ptr<string> mediaId_ {};
-      // The resource file URL of the output media asset.
+      // The URL of the resource file for the produced media asset.
       shared_ptr<string> mediaURL_ {};
-      // The error message of the media producing job.
+      // The error message of the video editing and producing job.
       // 
       // >Notice: Check this field when the job fails.
       shared_ptr<string> message_ {};
-      // The time when the media producing job was last modified, in UTC.
+      // The time when the video editing and producing job was modified. The time is displayed in UTC.
       // 
-      // Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+      // Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
       shared_ptr<string> modifiedTime_ {};
+      // The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.
       shared_ptr<int32_t> progress_ {};
       // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
-      // The status of the media producing job. Valid values:
+      // The status of the video editing and producing job. Valid values:
       // 
-      // - Init: init state.
-      // - Queuing: queuing.
-      // - Processing: processing.
-      // - Success: succeeded.
-      // - Failed: failed.
+      // - Init: Initial state.
+      // - Queuing: Queuing.
+      // - Processing: Processing.
+      // - Success: Succeeded.
+      // - Failed: Failed.
       shared_ptr<string> status_ {};
-      // If this media producing job is a subtask of a batch intelligent one-click video production job, this field returns the material information used by the subtask, such as the narration text and title.
+      // The material information used by the subtask, such as the voiceover script and title. This field is returned when the editing task is a subtask of a batch intelligent one-click video producing task.
       shared_ptr<string> subJobMaterials_ {};
-      // The template ID of the media producing job.
+      // The ID of the template corresponding to the video editing and producing job.
       shared_ptr<string> templateId_ {};
-      // The timeline of the media producing job.
+      // The timeline corresponding to the video editing and producing job.
       shared_ptr<string> timeline_ {};
-      // The custom settings in JSON format.
+      // The custom user settings in JSON format.
       shared_ptr<string> userData_ {};
-      // If the output of the media producing job is delivered to ApsaraVideo VOD, the output is registered as a VOD media asset. The vodMediaId is the media asset ID in VOD.
+      // The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.
       shared_ptr<string> vodMediaId_ {};
     };
 
@@ -288,7 +289,7 @@ namespace Models
 
 
   protected:
-    // The media producing job information.
+    // The cloud editing project information.
     shared_ptr<GetMediaProducingJobResponseBody::MediaProducingJob> mediaProducingJob_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

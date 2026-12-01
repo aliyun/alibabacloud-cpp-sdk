@@ -84,11 +84,11 @@ namespace Models
 
 
     protected:
-      // The information about the ingested asset.
+      // The information about the successfully created asset.
       shared_ptr<VodPackagingAsset> asset_ {};
-      // The error code for failed ingestion.
+      // The error code for the creation failure.
       shared_ptr<string> code_ {};
-      // The error message for failed ingestion.
+      // The detailed information about the creation failure.
       shared_ptr<string> message_ {};
     };
 
@@ -118,11 +118,11 @@ namespace Models
 
 
   protected:
-    // The name of the packaging group.
+    // The name of the VOD packaging group.
     shared_ptr<string> groupName_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The results of asset ingestion.
+    // The list of creation results.
     shared_ptr<vector<BatchCreateVodPackagingAssetResponseBody::ResultList>> resultList_ {};
   };
 

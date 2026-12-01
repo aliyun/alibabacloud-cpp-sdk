@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the submitted job.
+    // The job ID.
     shared_ptr<string> jobId_ {};
-    // A unique identifier for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The input of the job.
+    // The inputs for the job.
     // 
     // This parameter is required.
     shared_ptr<string> inputsShrink_ {};
@@ -85,9 +85,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> outputShrink_ {};
-    // The scheduling settings.
+    // The scheduling configuration.
     shared_ptr<string> scheduleConfigShrink_ {};
-    // The user-defined data.
+    // The custom user data.
     shared_ptr<string> userData_ {};
   };
 

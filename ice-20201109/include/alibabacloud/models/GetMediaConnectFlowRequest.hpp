@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the MediaConnect Flow instance.
+    // The flow instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};

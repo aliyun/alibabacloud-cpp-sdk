@@ -57,19 +57,16 @@ namespace Models
 
 
   protected:
-    // The pipeline name.
+    // The name of the pipeline.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The priority, ranging from 1 to 10. Default value: 6. A larger value indicates a higher priority.
+    // The priority of the pipeline. Valid values: 1 to 10. Default value: 6. A larger value indicates a higher priority.
     shared_ptr<int32_t> priority_ {};
-    // The pipeline type. Valid values:
-    // 
-    // - Standard: standard pipeline.
-    // 
-    // - Boost: double-speed transcoding pipeline.
-    // 
-    // - NarrowBandHDV2: Narrowband HD 2.0 pipeline.
+    // The type of the pipeline. Valid values:
+    // - Standard: standard pipeline
+    // - Boost: accelerated transcoding pipeline
+    // - NarrowBandHDV2: Narrowband HD 2.0 pipeline
     // 
     // This parameter is required.
     shared_ptr<string> speed_ {};

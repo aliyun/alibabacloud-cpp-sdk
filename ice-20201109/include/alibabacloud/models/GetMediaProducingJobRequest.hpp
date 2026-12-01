@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the media producing job.
+    // The ID of the video editing and producing job.
     shared_ptr<string> jobId_ {};
   };
 

@@ -104,11 +104,11 @@ namespace Models
 
 
       protected:
-        // The option name in Chinese.
+        // The Chinese name of the filter option.
         shared_ptr<string> optionChineseName_ {};
-        // The option name in English.
+        // The English name of the filter option.
         shared_ptr<string> optionEnglishName_ {};
-        // The option ID.
+        // The ID of the filter option.
         shared_ptr<string> optionId_ {};
       };
 
@@ -147,11 +147,11 @@ namespace Models
     protected:
       // The ID of the media tag.
       shared_ptr<string> mediaTagId_ {};
-      // The name of the media tag in Chinese.
+      // The Chinese name of the media tag.
       shared_ptr<string> mediaTagNameChinese_ {};
-      // The name of the material tag in English.
+      // The English name of the media tag.
       shared_ptr<string> mediaTagNameEnglish_ {};
-      // The options.
+      // The list of options.
       shared_ptr<vector<MediaTagList::Options>> options_ {};
     };
 
@@ -174,7 +174,7 @@ namespace Models
 
 
   protected:
-    // The tags of media assets in the public media library.
+    // The list of tags in the public material library.
     shared_ptr<vector<ListAllPublicMediaTagsResponseBody::MediaTagList>> mediaTagList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

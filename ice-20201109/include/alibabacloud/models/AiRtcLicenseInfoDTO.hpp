@@ -161,7 +161,7 @@ namespace Models
     // The status of the batch. Valid values:
     // 
     // *   1: Active
-    // *   2\\. Expired
+    // *   2\. Expired
     shared_ptr<int32_t> status_ {};
     // The license type. Valid values:
     // 

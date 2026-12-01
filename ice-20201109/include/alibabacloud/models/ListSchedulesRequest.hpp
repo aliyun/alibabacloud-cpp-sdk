@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The name of the channel.
+    // The channel name.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The time window of the program schedule.
+    // The duration of the schedule window.
     // 
     // This parameter is required.
     shared_ptr<int64_t> windowDurationSeconds_ {};

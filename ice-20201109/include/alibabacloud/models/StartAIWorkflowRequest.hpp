@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The tag for the task.
+    // The task tag. This parameter is optional.
     shared_ptr<string> dispatchTag_ {};
-    // A JSON string containing the specific input parameters, such as information about the media assets, standard live streams, or RTC streams.
+    // The startup parameters for the intelligent workflow. The value is a JSON string, such as media asset information or live streaming/RTC stream information.
     shared_ptr<string> inputs_ {};
-    // A user-defined parameter for passing custom metadata.
+    // The custom user data. This parameter is optional.
     shared_ptr<string> userData_ {};
-    // The ID of the workflow template.
+    // The ID of the intelligent workflow template.
     shared_ptr<string> workflowId_ {};
   };
 

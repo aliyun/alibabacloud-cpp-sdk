@@ -196,9 +196,9 @@ namespace Models
 
 
         protected:
-          // The face coordinate information.
+          // The coordinate information of the face.
           shared_ptr<TrackData::BoxPosition> boxPosition_ {};
-          // The timestamp when the face appears in the media asset, in seconds. The value is of the Float type.
+          // The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.
           shared_ptr<float> timestamp_ {};
         };
 
@@ -235,13 +235,13 @@ namespace Models
 
 
       protected:
-        // The end time of the matched clip, in seconds. The value is of the Float type.
+        // The end time of the matched clip, in seconds. The value is a floating-point number.
         shared_ptr<float> endTime_ {};
         // The facial expression.
         shared_ptr<string> expression_ {};
-        // The start time of the matched clip, in seconds. The value is of the Float type.
+        // The start time of the matched clip, in seconds. The value is a floating-point number.
         shared_ptr<float> startTime_ {};
-        // The detailed information of the face in the clip.
+        // The specific information of the face in the clip.
         shared_ptr<vector<OccurrencesInfos::TrackData>> trackData_ {};
       };
 
@@ -286,20 +286,19 @@ namespace Models
 
     protected:
       // The person type. Valid values:
-      // 
-      // - celebrity: celebrity.
-      // - sensitive: sensitive person.
-      // - politician: political figure.
-      // - custom: custom person.
-      // - unknown: unknown person.
+      // - celebrity: Celebrity.
+      // - sensitive: Sensitive person.
+      // - politician: Politician.
+      // - custom: Custom person.
+      // - unknown: Unknown person.
       shared_ptr<string> category_ {};
-      // The entity ID, which corresponds to the entity ID in the label analysis results.
+      // The entity ID, which corresponds to the entity ID in the tag analysis result.
       shared_ptr<string> entityId_ {};
       // The entity name.
       shared_ptr<string> labelName_ {};
-      // The clustering information of person clips.
+      // The clustering information of the person clips.
       shared_ptr<vector<MediaClipList::OccurrencesInfos>> occurrencesInfos_ {};
-      // The score of the matched clip. The value is of the Float type and ranges from 0 to 1.
+      // The score of the matched clip. The value is a floating-point number in the range of [0, 1].
       shared_ptr<float> score_ {};
     };
 
@@ -345,13 +344,15 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The collection of media asset clips that meet the requirements.
+    // The collection of matched media asset clips.
     shared_ptr<vector<SearchMediaClipByFaceResponseBody::MediaClipList>> mediaClipList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
+    // Indicates whether the operation is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<string> success_ {};
-    // The total number of media asset clips that meet the conditions.
+    // The total number of matched media asset clips.
     shared_ptr<int64_t> total_ {};
   };
 

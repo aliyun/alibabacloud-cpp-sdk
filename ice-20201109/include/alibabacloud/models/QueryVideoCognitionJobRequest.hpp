@@ -80,11 +80,11 @@ namespace Models
 
 
     protected:
-      // Specifies whether to return the ASR results.
+      // Specifies whether to display the automatic speech recognition (ASR) results.
       shared_ptr<bool> needAsr_ {};
-      // Specifies whether to return the OCR results.
+      // Specifies whether to display the optical character recognition (OCR) results.
       shared_ptr<bool> needOcr_ {};
-      // Specifies whether to return a link to the raw operator results.
+      // Specifies whether to display the links to the original results of the operators.
       shared_ptr<bool> needProcess_ {};
     };
 
@@ -114,13 +114,13 @@ namespace Models
 
 
   protected:
-    // A container for parameters that determine which algorithm results to include in the response.
+    // Specifies whether to include the complete algorithm results in the query results.
     shared_ptr<QueryVideoCognitionJobRequest::IncludeResults> includeResults_ {};
-    // The ID of the intelligent tagging job. You can obtain this ID from the response of the [SubmitIntelligentTaggingJob](https://help.aliyun.com/document_detail/478786.html) operation.
+    // The ID of the intelligent tagging job to query. You can obtain the ID from the response parameters of the [Submit a smart tagging job](https://help.aliyun.com/document_detail/478786.html) operation.
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};
-    // Additional request parameters, specified as a JSON string.
+    // The additional request parameters, represented as a JSON string.
     shared_ptr<string> params_ {};
   };
 

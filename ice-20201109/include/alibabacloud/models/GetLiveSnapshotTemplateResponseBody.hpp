@@ -112,29 +112,23 @@ namespace Models
 
 
   protected:
-    // The time when the configuration was modified.
+    // The modification time. The time is in ISO 8601 format in UTC (ending with Z).
     shared_ptr<string> createTime_ {};
-    // The time when the template was created.
+    // The creation time.
     shared_ptr<string> lastModified_ {};
-    // The naming format of the snapshot captured in overwrite mode.
+    // The snapshot file overwrite format.
     shared_ptr<string> overwriteFormat_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The naming format of the snapshot captured in time series mode.
+    // The snapshot file sequence format.
     shared_ptr<string> sequenceFormat_ {};
     // The template ID.
     shared_ptr<string> templateId_ {};
     // The template name.
     shared_ptr<string> templateName_ {};
-    // The interval between two adjacent snapshots.
+    // The snapshot time interval, in seconds.
     shared_ptr<int32_t> timeInterval_ {};
-    // The type of the template.
-    // 
-    // Valid values:
-    // 
-    // - system
-    // 
-    // - custom
+    // The templatetype.
     shared_ptr<string> type_ {};
   };
 

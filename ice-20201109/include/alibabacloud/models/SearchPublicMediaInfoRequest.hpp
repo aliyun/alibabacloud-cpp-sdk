@@ -103,30 +103,30 @@ namespace Models
 
 
   protected:
-    // Specifies whether the user has purchased a resource plan that includes this media asset.
+    // Specifies whether the user has purchased a resource plan that includes the media asset.
     shared_ptr<bool> authorized_ {};
-    // The dynamic metadata search matching conditions.
+    // The matching conditions for dynamic metadata search.
     shared_ptr<string> dynamicMetaDataMatchFields_ {};
-    // The entity ID that identifies different types of public copyright media assets. Valid values:
-    // - Copyright_Music: public copyright music
+    // The entity ID, which is used to identify different types of public copyright media assets. Valid values:
+    // - Copyright_Music: public copyright music.
     shared_ptr<string> entityId_ {};
-    // Specifies whether the user has added the media asset to favorites.
+    // Specifies whether the user has added the media asset to their favorites.
     shared_ptr<bool> favorite_ {};
-    // The IMS media asset IDs. Separate multiple IDs with commas (,).
+    // The IDs of the IMS media assets. Separate multiple IDs with commas.
     shared_ptr<string> mediaIds_ {};
     // The page number.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The sorting method for results in the format of <field>:<order>. Valid values:
+    // The sorting method for the results. Format: <field>:<order>. Valid values:
     // 
     // field:
-    // - "UsageCount": usage count
-    // - "UnitPrice": unit price
+    // - UsageCount: usage count.
+    // - UnitPrice: unit price.
     // 
     // order:
-    // - "Desc": descending order
-    // - "Asc": ascending order
+    // - Desc: descending order.
+    // - Asc: ascending order.
     shared_ptr<string> sortBy_ {};
   };
 

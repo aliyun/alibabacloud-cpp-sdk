@@ -138,29 +138,15 @@ namespace Models
 
 
       protected:
-        // The time when the workflow was created.
+        // The workflow creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
         shared_ptr<string> createTime_ {};
-        // The time when the workflow was last modified.
+        // The time when the workflow was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         shared_ptr<string> modifiedTime_ {};
         // The workflow name.
         shared_ptr<string> name_ {};
-        // The workflow state.
-        // 
-        // Valid values:
-        // 
-        // - Active
-        // 
-        // - Inactive
+        // The workflow status.
         shared_ptr<string> status_ {};
         // The workflow type.
-        // 
-        // Valid values:
-        // 
-        // - Customize: custom workflow.
-        // 
-        // - System: system workflow.
-        // 
-        // - Common: user-created workflow.
         shared_ptr<string> type_ {};
         // The workflow ID.
         shared_ptr<string> workflowId_ {};
@@ -228,33 +214,21 @@ namespace Models
 
 
     protected:
-      // The results for all nodes of the workflow task.
+      // The results of each node in the workflow task, in JSON format. The content varies based on the workflow configuration.
       shared_ptr<string> activityResults_ {};
-      // The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> createTime_ {};
-      // The time when the task was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The task completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> finishTime_ {};
-      // The task state.
-      // 
-      // Valid values:
-      // 
-      // - Init: The task is being initialized.
-      // 
-      // - Failed: The task failed.
-      // 
-      // - Canceled: The task is canceled.
-      // 
-      // - Processing: The task is in progress.
-      // 
-      // - Succeed: The task is successful.
+      // The task status.
       shared_ptr<string> status_ {};
-      // The ID of the workflow task.
+      // The workflow task ID.
       shared_ptr<string> taskId_ {};
-      // The input of the workflow task.
+      // The workflow task input.
       shared_ptr<string> taskInput_ {};
-      // The user-defined field that was specified when the workflow task was submitted.
+      // The custom fields specified when the workflow task was submitted.
       shared_ptr<string> userData_ {};
-      // The workflow Information.
+      // The workflow information.
       shared_ptr<WorkflowTask::Workflow> workflow_ {};
     };
 
@@ -277,9 +251,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The information about the workflow task.
+    // The workflow task information.
     shared_ptr<GetWorkflowTaskResponseBody::WorkflowTask> workflowTask_ {};
   };
 

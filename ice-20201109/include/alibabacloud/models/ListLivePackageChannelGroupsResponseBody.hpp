@@ -105,15 +105,15 @@ namespace Models
 
 
     protected:
-      // The time when the channel group was created. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+      // The time when the channel group was created. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
       shared_ptr<string> createTime_ {};
-      // The channel group description.
+      // The description of the channel group.
       shared_ptr<string> description_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
-      // The time when the channel group was last modified. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+      // The time when the channel group was last modified. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
       shared_ptr<string> lastModified_ {};
-      // The origin domain.
+      // The origin domain name.
       shared_ptr<string> originDomain_ {};
     };
 
@@ -164,7 +164,7 @@ namespace Models
 
 
   protected:
-    // The channel groups returned.
+    // The channel groups.
     shared_ptr<vector<ListLivePackageChannelGroupsResponseBody::LivePackageChannelGroups>> livePackageChannelGroups_ {};
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
@@ -174,7 +174,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The sort order.
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
   };
 

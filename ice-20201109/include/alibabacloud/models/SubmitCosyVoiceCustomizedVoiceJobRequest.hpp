@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The media asset ID of the training audio material. Currently, only one audio material can be used for training.
+    // The media asset ID of the audio material for training. Currently, only one audio material is supported for training.
     shared_ptr<string> audios_ {};
-    // The sample audio output address.  
-    // - If you specify this parameter, a sample audio file is generated at the specified OSS address after training succeeds.  
-    // >Notice: The address must be a valid public OSS address under your account.
+    // The sample audio output URL.  
+    // - If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  
+    // >Notice: The URL must be a valid public OSS URL under your account.</notice>
     shared_ptr<string> demoAudioMediaURL_ {};
     // The gender. Valid values:
-    // - female
-    // - male
+    // - female: Female.
+    // - male: Male.
     shared_ptr<string> gender_ {};
     // The voice cloning model. Valid values:
     // - **cosyvoice-v3-plus**
@@ -91,7 +91,7 @@ namespace Models
     // - **cosyvoice-v3.5-plus**
     // - **cosyvoice-v3.5-flash**
     shared_ptr<string> model_ {};
-    // The voice name. The name can be up to 32 characters in length.
+    // The name of the voice. The name cannot exceed 32 characters in length.
     shared_ptr<string> voiceName_ {};
   };
 

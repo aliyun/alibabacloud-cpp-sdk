@@ -84,23 +84,23 @@ namespace Models
 
 
   protected:
-    // The authentication token required to join the RTC call. You must generate this token using your RTC AppKey.
+    // The RTC join token. You must generate this token by using the RTC AppKey.
     // 
     // This parameter is required.
     shared_ptr<string> authToken_ {};
-    // The RTC channel\\"s unique identifier.
+    // The RTC channel ID.
     // 
     // This parameter is required.
     shared_ptr<string> channelId_ {};
-    // Specifies advanced call configurations that override the agent\\"s default configurations. If you omit this parameter, the agent uses its default configurations.
+    // The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.
     shared_ptr<string> configShrink_ {};
-    // The AI agent\\"s unique identifier.
+    // The AI agent ID.
     // 
     // This parameter is required.
     shared_ptr<string> robotId_ {};
-    // User-defined information.
+    // The custom user information.
     shared_ptr<string> userData_ {};
-    // The AI agent\\"s unique identifier within the channel.
+    // The ID of the AI agent in the channel.
     // 
     // This parameter is required.
     shared_ptr<string> userId_ {};

@@ -105,21 +105,21 @@ namespace Models
   protected:
     // The IP address whitelist.
     shared_ptr<string> cidrs_ {};
-    // The flow ID.
+    // The instance ID of the flow.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // The source URL. You can modify this parameter only when the source type is RTMP-PULL or SRT-Listener.
+    // The input URL. You can modify this parameter when the input type is RTMP-PULL or SRT-Listener.
     shared_ptr<string> inputFromUrl_ {};
-    // Input name. This parameter is required only when primary/standby input is enabled for the instance.
+    // The input name. This parameter is required only when primary and secondary inputs are enabled for the instance.
     shared_ptr<string> inputName_ {};
-    // The maximum bitrate. Unit: bit/s.
+    // The input bitrate.
     shared_ptr<int32_t> maxBitrate_ {};
-    // The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+    // The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<int32_t> srtLatency_ {};
-    // The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+    // The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<string> srtPassphrase_ {};
-    // The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+    // The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<int32_t> srtPbkeyLen_ {};
   };
 

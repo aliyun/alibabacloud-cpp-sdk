@@ -123,11 +123,11 @@ namespace Models
 
 
       protected:
-        // The ingest endpoint ID.
+        // The ID of the ingest endpoint.
         shared_ptr<string> id_ {};
         // The password.
         shared_ptr<string> password_ {};
-        // The ingest endpoint URL.
+        // The URL of the ingest endpoint.
         shared_ptr<string> url_ {};
         // The username.
         shared_ptr<string> username_ {};
@@ -202,23 +202,23 @@ namespace Models
 
 
     protected:
-      // The channel name.
+      // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The creation time.
+      // The time when the channel was created. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The description. Maximum length: 1000 characters.
+      // The description of the channel. The description can be up to 1,000 characters in length.
       shared_ptr<string> description_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
       // The array of ingest endpoints.
       shared_ptr<vector<LivePackageChannel::IngestEndpoints>> ingestEndpoints_ {};
-      // The last modified time.
+      // The time when the channel was last modified.
       shared_ptr<string> lastModified_ {};
-      // The input stream protocol. HLS is supported.
+      // The input stream protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
       shared_ptr<string> protocol_ {};
       // The number of segments in the input stream.
       shared_ptr<int32_t> segmentCount_ {};
-      // The segment duration of the input stream.
+      // The duration of each segment in the input stream.
       shared_ptr<int32_t> segmentDuration_ {};
     };
 
@@ -241,7 +241,7 @@ namespace Models
 
 
   protected:
-    // The details of the live packaging channel.
+    // The detailed information about the live packaging channel.
     shared_ptr<UpdateLivePackageChannelResponseBody::LivePackageChannel> livePackageChannel_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

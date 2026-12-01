@@ -97,7 +97,7 @@ namespace Models
   protected:
     // The list of deletion results.
     shared_ptr<vector<DeleteLiveSnapshotFilesResponseBody::DeleteFileResultList>> deleteFileResultList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

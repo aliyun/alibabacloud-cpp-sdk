@@ -87,11 +87,11 @@ namespace Models
 
 
     protected:
-      // The user\\"s nickname.
+      // The nickname.
       shared_ptr<string> nickname_ {};
-      // The user name.
+      // The username.
       shared_ptr<string> userName_ {};
-      // The ID of the workspace.
+      // The workspace ID.
       shared_ptr<string> workspaceId_ {};
       // The user ID.
       shared_ptr<string> yikeUserId_ {};

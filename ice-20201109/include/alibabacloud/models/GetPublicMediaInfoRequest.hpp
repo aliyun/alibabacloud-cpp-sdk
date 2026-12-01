@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // IMS media asset ID
+    // The IMS media asset ID.
     shared_ptr<string> mediaId_ {};
   };
 

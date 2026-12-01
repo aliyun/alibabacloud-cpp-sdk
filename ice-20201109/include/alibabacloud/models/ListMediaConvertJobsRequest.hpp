@@ -94,27 +94,25 @@ namespace Models
 
 
   protected:
-    // The end of the time range to filter jobs by creation time. The time must be in the `yyyy-MM-ddTHH:mm:ssZ` ISO 8601 format.
+    // The end time of the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> endOfCreateTime_ {};
     // Filters the results by job ID.
     shared_ptr<string> jobId_ {};
-    // The token for the next page of results. Leave this empty for the first request. To retrieve the next page, pass the `NextPageToken` value from the previous response.
+    // The paging token for the next page in a continuous paged query (not present for the first page).
     shared_ptr<string> nextPageToken_ {};
-    // The sort order for the results. Valid values: `CreateTimeDesc` (descending by creation time) and `CreateTimeAsc` (ascending by creation time).
+    // The sort order. Valid values:
+    // - CreateTimeDesc: Descending order by creation time.
+    // - CreateTimeAsc: Ascending order by creation time.
     shared_ptr<string> orderBy_ {};
-    // The page size. Valid values: 1 to 100. Default value: 20.
+    // The number of entries per page. Valid values: 0 to 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The start of the time range to filter jobs by creation time. The time must be in the `yyyy-MM-ddTHH:mm:ssZ` ISO 8601 format.
+    // The start time of the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> startOfCreateTime_ {};
-    // The status of the job. Valid values:
-    // 
-    // - `Inited`: The job has been submitted.
-    // 
-    // - `Running`: The job is running.
-    // 
-    // - `Complete`: The job is complete.
-    // 
-    // - `Error`: The job failed due to an error.
+    // The job status. Valid values: 
+    // - Inited: Submitted. 
+    // - Running: Running.
+    // - Complete: Completed. 
+    // - Error: Error.
     shared_ptr<string> status_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The configuration for the AI Agent instance.
+    // The configuration.
     shared_ptr<string> configShrink_ {};
-    // The ID of the AI Agent instance to update.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

@@ -84,29 +84,29 @@ namespace Models
 
 
   protected:
-    // The name of the transcoding job.
+    // The name of the task.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The start mode of the transcoding job.
+    // The start mode. Valid values:
     // 
-    // - 0: The transcoding job immediately starts.
-    // 
-    // - 1: The transcoding job starts at the scheduled time.
+    // - 0: Starts the task immediately.
+    // - 1: Starts the task at a scheduled time.
     // 
     // This parameter is required.
     shared_ptr<int32_t> startMode_ {};
-    // The information about the input stream.
+    // The stream input information.
     // 
     // This parameter is required.
     shared_ptr<string> streamInputShrink_ {};
-    // The template ID.
+    // The ID of the template.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};
-    // The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+    // The configuration of the scheduled task.
+    // This parameter is required when StartMode is set to 1.
     shared_ptr<string> timedConfigShrink_ {};
-    // The information about the transcoding output.
+    // The transcoding output information.
     // 
     // This parameter is required.
     shared_ptr<string> transcodeOutputShrink_ {};

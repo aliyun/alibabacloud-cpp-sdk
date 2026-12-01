@@ -149,37 +149,37 @@ namespace Models
 
 
   protected:
-    // The axis style settings. If `XAxisFontInterval` is not specified or is set to 0, the system automatically calculates the interval.
+    // The axis style. If XAxisFontInterval is not specified or is set to 0, the algorithm automatically calculates the interval.
     shared_ptr<string> axisParams_ {};
-    // The settings for the chart background. You can specify a Background Color or a Background Image.
+    // The chart background.
     shared_ptr<string> background_ {};
-    // The overall configuration for the chart\\"s appearance and timing.
+    // The chart configuration.
     shared_ptr<string> chartConfig_ {};
-    // The chart title settings.
+    // The main title.
     shared_ptr<string> chartTitle_ {};
-    // The chart type to generate.
+    // The chart type.
     // 
     // This parameter is required.
     shared_ptr<string> chartType_ {};
-    // The data source label settings.
+    // The data source.
     shared_ptr<string> dataSource_ {};
-    // The job description.
+    // The task description.
     shared_ptr<string> description_ {};
-    // The input data configuration, which specifies the Excel file location.
+    // The input data for the chart.
     // 
     // This parameter is required.
     shared_ptr<string> input_ {};
-    // The output video configuration.
+    // The output settings.
     // 
     // This parameter is required.
     shared_ptr<string> outputConfig_ {};
-    // The subtitle settings.
+    // The subtitle.
     shared_ptr<string> subtitle_ {};
-    // The job title.
+    // The task title.
     shared_ptr<string> title_ {};
-    // The data unit label settings.
+    // The unit.
     shared_ptr<string> unit_ {};
-    // The custom user data in JSON format.
+    // The custom data in JSON format.
     shared_ptr<string> userData_ {};
   };
 

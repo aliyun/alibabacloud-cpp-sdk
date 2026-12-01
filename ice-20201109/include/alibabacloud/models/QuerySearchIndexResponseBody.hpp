@@ -94,33 +94,26 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The state of the index. Valid values:
-    // 
-    // - active: the index is enabled.
-    // 
-    // - Deactive: the index is not enabled.
+    // The index status. Valid values:
+    // - Active: Active.
+    // - Deactive: Inactive.
     shared_ptr<string> indexStatus_ {};
-    // The category of the index. Valid values:
-    // 
-    // - mm: large visual model.
-    // 
-    // - face: face recognition.
-    // 
-    // - aiLabel: smart tagging.
+    // The index type. Valid values:
+    // - mm: Large model.
+    // - face: Face.
+    // - aiLabel: Smart tag.
     shared_ptr<string> indexType_ {};
     // The total number of media assets.
     shared_ptr<string> mediaTotal_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The name of the search library.
     shared_ptr<string> searchLibName_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the call was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<string> success_ {};
   };
 

@@ -49,14 +49,11 @@ namespace Models
 
   protected:
     // The user role. Valid values:
-    // 
-    // - SuperAdmin: Super Admin.
-    // 
-    // - Admin: Admin.
-    // 
-    // - RegularUser: Regular User.
+    // - SuperAdmin: Primary administrator.
+    // - Admin: Administrator.
+    // - RegularUser: Regular member.
     shared_ptr<string> roleName_ {};
-    // The sub-account user ID.
+    // The ID of the RAM user.
     shared_ptr<string> yikeUserId_ {};
   };
 

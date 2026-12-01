@@ -107,9 +107,9 @@ namespace Models
 
 
       protected:
-        // The URL of the input stream.
+        // The input stream URL.
         shared_ptr<string> inputUrl_ {};
-        // The type of the input stream.
+        // The input stream type.
         shared_ptr<string> type_ {};
       };
 
@@ -170,9 +170,9 @@ namespace Models
 
 
         protected:
-          // The URL of the output stream.
+          // The output stream URL.
           shared_ptr<string> outputUrl_ {};
-          // The type of the output stream protocol. Only the RTMP protocol is supported.
+          // The output stream protocol type. Currently, only the RTMP protocol is supported.
           shared_ptr<string> type_ {};
         };
 
@@ -187,7 +187,7 @@ namespace Models
 
 
       protected:
-        // The information about the output stream.
+        // The output stream information.
         shared_ptr<vector<OutputStream::StreamInfos>> streamInfos_ {};
       };
 
@@ -269,31 +269,28 @@ namespace Models
 
 
     protected:
-      // The time when the job was created.
+      // The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The ID of the transcoding job.
       shared_ptr<string> jobId_ {};
       // The name of the transcoding job.
       shared_ptr<string> name_ {};
-      // The information about the output stream.
+      // The output stream information.
       shared_ptr<Job::OutputStream> outputStream_ {};
-      // The start mode of the job.
+      // The start mode.
       shared_ptr<int32_t> startMode_ {};
-      // The state of the job.
-      // 
-      // - 0: The job is not started.
-      // 
-      // - 1: The job is in progress.
-      // 
-      // - 2: The job is stopped.
+      // The job status. Valid values:
+      // - 0: Not started.
+      // - 1: Running.
+      // - 2: Stopped.
       shared_ptr<int32_t> status_ {};
-      // The information about the input stream.
+      // The input stream information.
       shared_ptr<Job::StreamInput> streamInput_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> templateName_ {};
-      // The type of the template.
+      // The templatetype.
       shared_ptr<string> templateType_ {};
     };
 
@@ -316,7 +313,7 @@ namespace Models
 
 
   protected:
-    // The information about the transcoding job.
+    // The transcoding job information.
     shared_ptr<GetLiveTranscodeJobResponseBody::Job> job_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

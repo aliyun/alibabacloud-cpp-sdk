@@ -108,17 +108,17 @@ namespace Models
 
 
     protected:
-      // The time when the template was created.
+      // The creation time. The time is in UTC and follows the ISO 8601 standard, ending with Z.
       shared_ptr<string> createTime_ {};
-      // The creation timestamp that is used as an input parameter for a delete API operation.
+      // The creation timestamp, which is used as a parameter in the delete operation.
       shared_ptr<int64_t> createTimestamp_ {};
-      // Specifies whether to overlay snapshots.
+      // Indicates whether the snapshot is overwritten.
       shared_ptr<bool> isOverlay_ {};
       // The OSS bucket.
       shared_ptr<string> ossBucket_ {};
-      // The Object Storage Service (OSS) domain name.
+      // The OSS endpoint.
       shared_ptr<string> ossEndpoint_ {};
-      // The location in which the OSS object is stored.
+      // The path of the OSS object.
       shared_ptr<string> ossObject_ {};
     };
 
@@ -150,9 +150,9 @@ namespace Models
   protected:
     // The list of files.
     shared_ptr<vector<ListLiveSnapshotFilesResponseBody::FileList>> fileList_ {};
-    // The start time of the next page. If no value is returned, the pagination ends.
+    // The start time of the next page. If this parameter is not returned, all pages have been returned. The time is in UTC and follows the ISO 8601 standard, ending with Z.
     shared_ptr<string> nextStartTime_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

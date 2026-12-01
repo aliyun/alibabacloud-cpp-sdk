@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The IDs of the jobs to delete. Separate multiple IDs with commas (,).
+    // The job ID. Separate multiple job IDs with commas.
     shared_ptr<string> jobId_ {};
   };
 

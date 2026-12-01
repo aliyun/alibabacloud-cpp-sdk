@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The usage duration, in minutes.
+      // The duration. Unit: minutes.
       shared_ptr<int64_t> duration_ {};
-      // The transcoding specifications.
+      // The transcoding specification.
       shared_ptr<string> specification_ {};
-      // The beginning time of usage. The value is a 10-digit timestamp.
+      // The start timestamp of the time period, which is a 10-digit UNIX timestamp.
       shared_ptr<int64_t> time_ {};
     };
 
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The usage statistics of IMS on UHD transcoding of MPS.
+    // The metering data for MPS UHD transcoding in IMS.
     shared_ptr<vector<DescribeMeterImsMediaConvertUHDUsageResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

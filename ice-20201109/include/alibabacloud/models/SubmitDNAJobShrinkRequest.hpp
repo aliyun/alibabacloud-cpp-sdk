@@ -130,9 +130,10 @@ namespace Models
 
 
   protected:
-    // The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.
+    // The DNA configuration, which is a JSON object.
+    // If you specify this parameter, it overwrites the template parameters.
     shared_ptr<string> config_ {};
-    // The DNA library ID. To create a DNA library, see [CreateDNADB](https://help.aliyun.com/document_detail/479275.html).
+    // The ID of the DNA library. To create a DNA library, see [CreateDNADB - Create a DNA library](https://help.aliyun.com/document_detail/479275.html).
     // 
     // This parameter is required.
     shared_ptr<string> DBId_ {};
@@ -142,17 +143,17 @@ namespace Models
     shared_ptr<string> inputShrink_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pipeline ID.
+    // The ID of the pipeline.
     shared_ptr<string> pipelineId_ {};
-    // The unique primary key for the video. You are responsible for ensuring its uniqueness.
+    // The unique primary key of the video. You must ensure its uniqueness.
     // 
     // This parameter is required.
     shared_ptr<string> primaryKey_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The template ID.
+    // The ID of the template.
     shared_ptr<string> templateId_ {};
-    // The user-defined data. The maximum length is 128 bytes.
+    // The custom user data. The maximum length is 128 bytes.
     shared_ptr<string> userData_ {};
   };
 

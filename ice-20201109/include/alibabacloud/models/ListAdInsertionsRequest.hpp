@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The configuration name. Fuzzy match is supported.
+    // The keyword used to query ad insertion configurations by name. Fuzzy match is supported.
     shared_ptr<string> keyword_ {};
-    // The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid. Default value: 10.
+    // The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.
+    // The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.
     shared_ptr<string> nextToken_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The sorting order of the configurations by creation time. asc: ascending. desc: descending.
+    // The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).
     shared_ptr<string> sortBy_ {};
   };
 

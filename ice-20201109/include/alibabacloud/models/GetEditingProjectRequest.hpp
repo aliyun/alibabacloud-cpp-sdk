@@ -48,15 +48,13 @@ namespace Models
 
 
   protected:
-    // The ID of the online editing project.
+    // The ID of the cloud editing project.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The ID of the request source. Valid values:
-    // 
-    // \\- OpenAPI (default): Timeline conversion is not performed.
-    // 
-    // \\- WebSDK: If you specify this value, the project timeline is automatically converted into the frontend style, and the materials in the timeline are associated with the project to enable preview by using frontend web SDKs.
+    // The identifier of the request source. Valid values:
+    // - OpenAPI: Default. No timeline conversion is performed.
+    // - WebSDK: If this field is passed, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.
     shared_ptr<string> requestSource_ {};
   };
 

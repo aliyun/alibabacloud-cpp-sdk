@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The ID of the media asset.
+    // The media asset ID.
     shared_ptr<string> mediaId_ {};
-    // The message body.
+    // The message body for media asset information.
     shared_ptr<string> msgBody_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};

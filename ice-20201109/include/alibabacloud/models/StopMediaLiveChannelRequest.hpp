@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the channel.
+    // The channel ID.
     // 
     // This parameter is required.
     shared_ptr<string> channelId_ {};

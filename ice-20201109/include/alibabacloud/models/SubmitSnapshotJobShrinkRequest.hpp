@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The input for the snapshot job.
+    // The snapshot input.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The name of the snapshot job.
+    // The name of the job.
     shared_ptr<string> name_ {};
-    // The output destination for the snapshot job.
+    // The snapshot output.
     // 
     // This parameter is required.
     shared_ptr<string> outputShrink_ {};
@@ -100,7 +100,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> templateConfigShrink_ {};
-    // Custom user data, passed as a JSON-formatted string.
+    // The custom user data.
     shared_ptr<string> userData_ {};
   };
 

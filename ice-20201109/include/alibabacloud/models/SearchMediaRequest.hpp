@@ -103,21 +103,24 @@ namespace Models
 
 
   protected:
-    // The custom filter. This is a JSON string. Supported fields include integer field intField1 and string fields strField1 and strField2. Each field supports only one matching type. Filters on different fields are combined with an AND relationship.
+    // The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields use the logical AND operator.
+    // - Exact match, such as {"intField1":12,"strField1":"abc"}
+    // - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}
+    // - Range match, such as {"intField1":{"gte":12,"lte":13}}
     shared_ptr<string> customFilters_ {};
     // The entity ID.
     shared_ptr<string> entityId_ {};
-    // The filter condition. <props="china">For syntax rules, see [Media asset search protocol](https://help.aliyun.com/document_detail/2584256.html).
+    // The filter conditions. <props="china">For syntax rules, see [Media asset search protocol](https://help.aliyun.com/document_detail/2584256.html).
     shared_ptr<string> match_ {};
-    // The current page number. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 50.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
-    // The pagination token. This is a 32-character field. You do not need to set this parameter for the first search request. When the search request matches data, the server returns this parameter value to record the current position of the search data. Record the returned parameter value and set this parameter in the next search request according to the following requirements or suggestions: This parameter must be set when you need to traverse all data that matches the search conditions. When the PageNo parameter value exceeds 200, set this parameter to optimize search performance. You can only page forward, and the maximum paging distance is 1000 media assets.
+    // The pagination token, which is a 32-character string. You do not need to specify this parameter when you initiate a search request for the first time. If the search request returns data, the server returns this parameter value to record the position of the current search data. Record the returned parameter value and specify this parameter in the next search based on the following requirements or suggestions: This parameter is required when you need to traverse all data that matches the search conditions. When the value of the PageNo parameter exceeds 200, specify this parameter to optimize search performance. You can only page backward, and the maximum pagination distance is 1,000 media assets.
     shared_ptr<string> scrollToken_ {};
     // The search library.
     shared_ptr<string> searchLibName_ {};
-    // The sort fields and sort orders, separated by commas (,).
+    // The sort fields and sort order. Separate multiple values with commas (,).
     shared_ptr<string> sortBy_ {};
   };
 

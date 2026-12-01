@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The URL of the live stream to be ingested and analyzed.
+    // The URL of the live stream.
     shared_ptr<string> input_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};

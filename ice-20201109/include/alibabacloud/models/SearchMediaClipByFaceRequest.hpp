@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The entity ID.
     shared_ptr<string> entityId_ {};
-    // The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine paginated results under the same search condition.
+    // The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine whether the paginated results are returned under the same search conditions.
     // 
     // This parameter is required.
     shared_ptr<string> faceSearchToken_ {};
@@ -94,9 +94,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> mediaId_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 50.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the search library.
     shared_ptr<string> searchLibName_ {};

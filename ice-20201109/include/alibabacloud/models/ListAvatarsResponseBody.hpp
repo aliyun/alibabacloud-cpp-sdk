@@ -147,11 +147,11 @@ namespace Models
         shared_ptr<string> avatarName_ {};
         // The type of the digital human.
         shared_ptr<string> avatarType_ {};
-        // The media asset ID of the portrait image.
+        // The media asset ID of the profile picture.
         shared_ptr<string> portrait_ {};
-        // The thumbnail URL.
+        // The URL of the thumbnail.
         shared_ptr<string> thumbnail_ {};
-        // Indicates whether the digital human image supports the alpha channels.
+        // Indicates whether the current digital human image supports an alpha channel.
         shared_ptr<bool> transparent_ {};
       };
 
@@ -174,9 +174,9 @@ namespace Models
 
 
     protected:
-      // The queried digital humans.
+      // The list of digital humans.
       shared_ptr<vector<Data::AvatarList>> avatarList_ {};
-      // The total number of entries returned.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -206,15 +206,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<ListAvatarsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

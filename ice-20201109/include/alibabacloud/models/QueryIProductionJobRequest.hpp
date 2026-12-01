@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // A token that ensures request idempotence.
+    // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
-    // The intelligent job ID.
+    // The ID of the intelligent job.
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};

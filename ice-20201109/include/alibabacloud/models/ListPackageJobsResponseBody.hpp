@@ -138,17 +138,14 @@ namespace Models
 
 
         protected:
-          // The media object.
+          // The media value:
           // 
-          // - If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported.
-          // 
-          // - If Type is set to Media, set this parameter to the ID of a media asset.
+          // - If type is set to OSS, this parameter specifies a URL that supports the OSS protocol and HTTP protocol.
+          // - If type is set to Media, this parameter specifies a media asset ID.
           shared_ptr<string> media_ {};
-          // The type of the media object. Valid values:
-          // 
-          // - OSS: an OSS object.
-          // 
-          // - Media: a media asset.
+          // The media object type. Valid values:
+          // - OSS: an OSS file.
+          // - Media: a media asset ID.
           shared_ptr<string> type_ {};
         };
 
@@ -209,17 +206,15 @@ namespace Models
 
 
           protected:
-            // The media object.
+            // The media value:
             // 
-            // - If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported.
+            // - If type is set to OSS, this parameter specifies a URL that supports the OSS protocol and HTTP protocol.
             // 
-            // - If Type is set to Media, set this parameter to the ID of a media asset.
+            // - If type is set to Media, this parameter specifies a media asset ID.
             shared_ptr<string> media_ {};
-            // The type of the media object. Valid values:
-            // 
-            // - OSS: an Object Storage Service (OSS) object.
-            // 
-            // - Media: a media asset.
+            // The media object type. Valid values:
+            // - OSS: an OSS file.
+            // - Media: a media asset ID.
             shared_ptr<string> type_ {};
           };
 
@@ -234,7 +229,7 @@ namespace Models
 
 
         protected:
-          // The information about the input stream file.
+          // The packaging stream file information.
           shared_ptr<Inputs::Input> input_ {};
         };
 
@@ -352,41 +347,38 @@ namespace Models
 
 
       protected:
-        // The error code returned if the job fails.
+        // The error code.
         shared_ptr<string> code_ {};
-        // The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the job was created. Format: yyyy-MM-ddTHH:mm:ssZ.
         shared_ptr<string> createTime_ {};
-        // The time when the job was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the job was completed. Format: yyyy-MM-ddTHH:mm:ssZ.
         shared_ptr<string> finishTime_ {};
-        // The input of the job.
+        // The job inputs.
         shared_ptr<vector<PackageJobs::Inputs>> inputs_ {};
         // The job ID.
         shared_ptr<string> jobId_ {};
-        // The error message that is returned.
+        // The error message.
         shared_ptr<string> message_ {};
-        // The time when the job was last modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the job was last modified. Format: yyyy-MM-ddTHH:mm:ssZ.
         shared_ptr<string> modifiedTime_ {};
-        // The name of the job.
+        // The job name.
         shared_ptr<string> name_ {};
-        // The output of the job.
+        // The job output.
         shared_ptr<PackageJobs::Output> output_ {};
-        // The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job.
+        // The pipeline ID.
         shared_ptr<string> pipelineId_ {};
-        // The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority. Default value: 6.
+        // The job priority. A larger value indicates a higher priority. Valid values: 1 to 10. Default value: 6.
         shared_ptr<int32_t> priority_ {};
-        // The state of the job.
+        // The job status.
         shared_ptr<string> status_ {};
-        // The time when the job was submitted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the job was submitted. Format: yyyy-MM-ddTHH:mm:ssZ.
         shared_ptr<string> submitTime_ {};
-        // The source of the job. Valid values:
-        // 
-        // - API
-        // 
-        // - WorkFlow
-        // 
-        // - Console
+        // The job source. Valid values: 
+        // - API: API.
+        // - WorkFlow: Workflow.
+        // - Console: Console.
         shared_ptr<string> triggerSource_ {};
-        // The user-defined data.
+        // The custom user data.
         shared_ptr<string> userData_ {};
       };
 
@@ -409,7 +401,7 @@ namespace Models
 
 
     protected:
-      // The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The token of the next page is returned after you call this operation for the first time.
+      // The pagination token for the next page. Leave this parameter empty for the first request. The token is returned after the first query.
       shared_ptr<string> nextPageToken_ {};
       // The list of packaging jobs.
       shared_ptr<vector<PackageJobList::PackageJobs>> packageJobs_ {};

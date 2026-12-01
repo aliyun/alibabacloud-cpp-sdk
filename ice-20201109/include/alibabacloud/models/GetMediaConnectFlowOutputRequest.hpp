@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The flow ID.
+    // The Flow instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // The name of the output that you want to query.
+    // The name of the output.
     // 
     // This parameter is required.
     shared_ptr<string> outputName_ {};

@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the configuration succeeded. Valid values:
-    // 
-    // - true: Success
-    // 
-    // - false: Failed
+    // Indicates whether the configuration is set successfully. Valid values:
+    // - true: Succeeded.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

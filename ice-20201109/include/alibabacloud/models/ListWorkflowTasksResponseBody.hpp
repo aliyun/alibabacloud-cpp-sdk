@@ -153,23 +153,21 @@ namespace Models
 
 
       protected:
-        // The creation time of the workflow template.
+        // The time when the workflow template was created. The time is in ISO 8601 format and in UTC (ending with Z).
         shared_ptr<string> createTime_ {};
-        // The source of the media file. Valid values:
-        // 
-        // - OSS: an OSS object.
-        // 
-        // - Media: a media asset.
+        // The media source. Valid values:
+        // - OSS: OSS file.
+        // - Media: Media asset.
         shared_ptr<string> mediaType_ {};
-        // The last modification time of the workflow template.
+        // The time when the workflow template was last modified. The time is in YYYY-MM-DD HH:mm:ss Z format and includes the time zone offset.
         shared_ptr<string> modifiedTime_ {};
         // The name of the workflow template.
         shared_ptr<string> name_ {};
         // The status of the workflow template.
         shared_ptr<string> status_ {};
-        // The type of the workflow template.
+        // The templatetype of the workflow.
         shared_ptr<string> type_ {};
-        // The workflow ID.
+        // The ID of the workflow.
         shared_ptr<string> workflowId_ {};
       };
 
@@ -228,29 +226,22 @@ namespace Models
 
 
     protected:
-      // The time the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> createTime_ {};
-      // The time the task was completed. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> finishTime_ {};
-      // The task state.
-      // 
-      // **Valid values**:
-      // 
-      // - Init: Initializing
-      // 
-      // - Failed
-      // 
-      // - Canceled
-      // 
-      // - Processing
-      // 
-      // - Succeed
+      // The status of the task. Valid values:
+      // - Init: The task is initialized.
+      // - Failed: The task failed.
+      // - Canceled: The task is canceled.
+      // - Processing: The task is being executed.
+      // - Succeed: The task succeeded.
       shared_ptr<string> status_ {};
       // The ID of the workflow task.
       shared_ptr<string> taskId_ {};
-      // The input data for the workflow task.
+      // The input of the workflow task.
       shared_ptr<string> taskInput_ {};
-      // The custom data that was passed when the task was submitted.
+      // The custom fields specified when the workflow task is submitted.
       shared_ptr<string> userData_ {};
       // The information about the workflow template.
       shared_ptr<TaskList::Workflow> workflow_ {};
@@ -296,17 +287,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned in this response.
+    // The maximum number of tasks returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The pagination token for the next page.
     // 
     // This parameter is required.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The media workflow tasks.
+    // The list of media workflow tasks.
     shared_ptr<vector<ListWorkflowTasksResponseBody::TaskList>> taskList_ {};
-    // The total number of entries returned. By default, this parameter is not returned.
+    // The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -89,27 +89,19 @@ namespace Models
 
 
     protected:
-      // The readiness status of the index. Valid values:
-      // 
-      // - Initializing: The index is being initialized.
-      // 
-      // - Normal: The index is ready.
-      // 
-      // - Fail: The index failed to be created.
+      // The index readiness status. Valid values:
+      // - Initializing: Initializing.
+      // - Normal: Normal.
+      // - Fail: Failed.
       shared_ptr<string> indexReadiness_ {};
-      // The status of the index. Valid values:
-      // 
-      // - Active: The index is active.
-      // 
-      // - Deactive: The index is inactive.
+      // The index status. Valid values:
+      // - Active: Active.
+      // - Deactive: Inactive.
       shared_ptr<string> indexStatus_ {};
       // The index type. Valid values:
-      // 
-      // - mm: Large language model (LLM).
-      // 
-      // - face: Face recognition.
-      // 
-      // - aiLabel: Smart tagging.
+      // - mm: Large model.
+      // - face: Face.
+      // - aiLabel: Intelligent tag.
       shared_ptr<string> indexType_ {};
     };
 
@@ -168,7 +160,7 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The return code.
     shared_ptr<string> code_ {};
     // The index information.
     shared_ptr<vector<QuerySearchLibResponseBody::IndexInfo>> indexInfo_ {};
@@ -178,13 +170,14 @@ namespace Models
     shared_ptr<string> searchLibConfig_ {};
     // The name of the search library.
     shared_ptr<string> searchLibName_ {};
-    // The status of the search library.
+    // The status. Valid values:
+    // - Normal
+    // - Deleting
+    // - Deletion failed
     shared_ptr<string> status_ {};
-    // Indicates whether the call was successful.
-    // 
-    // - **true**: The call was successful.
-    // 
-    // - **false**: The call failed.
+    // Indicates whether the call is successful. Valid values:
+    // - true: The call is successful.
+    // - false: The call fails.
     shared_ptr<string> success_ {};
   };
 

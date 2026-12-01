@@ -48,11 +48,7 @@ namespace Models
 
 
   protected:
-    // The operation instruction. Valid values:
-    // 
-    // - start: starts the task.
-    // - stop: stops the task.
-    // - restart: restarts the task.
+    // The operation command.
     // 
     // This parameter is required.
     shared_ptr<string> command_ {};

@@ -166,17 +166,11 @@ namespace Models
 
 
       protected:
-        // The bucket name.
+        // The name of the bucket.
         shared_ptr<string> bucket_ {};
         // The endpoint of the storage service.
         shared_ptr<string> endpoint_ {};
         // The type of the storage address.
-        // 
-        // Valid values:
-        // 
-        // - vod
-        // 
-        // - oss
         shared_ptr<string> type_ {};
       };
 
@@ -251,7 +245,7 @@ namespace Models
 
 
     protected:
-      // The time when the job was created.
+      // The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
@@ -261,9 +255,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The callback URL.
       shared_ptr<string> notifyUrl_ {};
-      // The storage address of the recording.
+      // The storage address for the recording.
       shared_ptr<LiveRecordJobs::RecordOutput> recordOutput_ {};
-      // The state of the recording job.
+      // The status of the recording job.
       shared_ptr<string> status_ {};
       // The URL of the live stream.
       shared_ptr<LiveRecordJobs::StreamInput> streamInput_ {};
@@ -320,7 +314,7 @@ namespace Models
 
 
   protected:
-    // The list of live stream recording jobs.
+    // The list of real-time recording jobs.
     shared_ptr<vector<ListLiveRecordJobsResponseBody::LiveRecordJobs>> liveRecordJobs_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
@@ -328,9 +322,9 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The sorting order. By default, the query results are sorted by creation time in descending order.
+    // The sorting parameter. By default, jobs are sorted in descending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
   };
 

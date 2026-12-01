@@ -133,7 +133,7 @@ namespace Models
       shared_ptr<string> auth_ {};
       // The cover URL.
       shared_ptr<string> coverUrl_ {};
-      // The creation time.
+      // The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The username of the creator.
       shared_ptr<string> createUserName_ {};
@@ -180,11 +180,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of results to return.
+    // The maximum number of results.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page.
+    // The next token.
     shared_ptr<string> nextToken_ {};
-    // The project list.
+    // The list of projects.
     shared_ptr<vector<ListYikeProductionsResponseBody::ProductionList>> productionList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

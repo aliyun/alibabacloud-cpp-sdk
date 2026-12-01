@@ -79,11 +79,13 @@ namespace Models
 
 
     protected:
-      // The usage duration, in minutes.
+      // The duration, in minutes.
       shared_ptr<int64_t> duration_ {};
-      // The beginning time of usage. The value is a 10-digit timestamp.
+      // The start timestamp of the time period, which is a 10-digit UNIX timestamp.
       shared_ptr<int64_t> time_ {};
       // The AI type. Valid values:
+      // - Censor: moderation.
+      // - Product: production.
       shared_ptr<string> type_ {};
     };
 
@@ -106,7 +108,7 @@ namespace Models
 
 
   protected:
-    // The usage statistics of IMS on AI processing of MPS.
+    // The MPS-AI metering data in IMS.
     shared_ptr<vector<DescribeMeterImsMpsAiUsageResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

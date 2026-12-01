@@ -108,9 +108,9 @@ namespace Models
 
 
       protected:
-        // DASH manifest playback endpoint prefix
+        // The DASH manifest endpoint prefix.
         shared_ptr<string> dashPrefix_ {};
-        // The playback endpoint prefix for accessing HLS manifests.
+        // The HLS manifest endpoint prefix.
         shared_ptr<string> hlsPrefix_ {};
       };
 
@@ -152,9 +152,9 @@ namespace Models
 
 
       protected:
-        // The CDN prefix for accessing ad segments.
+        // The CDN prefix for ad segments.
         shared_ptr<string> adSegmentUrlPrefix_ {};
-        // The CDN prefix for accessing content segments.
+        // The CDN prefix for video content segments.
         shared_ptr<string> contentSegmentUrlPrefix_ {};
       };
 
@@ -243,27 +243,27 @@ namespace Models
 
 
     protected:
-      // Indicates whether ad marker passthrough is enabled.
+      // The ad marker passthrough.
       shared_ptr<string> adMarkerPassthrough_ {};
-      // The URL of the ad decision server (ADS).
+      // The URL of the ad policy server.
       shared_ptr<string> adsUrl_ {};
-      // The CDN configurations.
+      // The CDN configuration.
       shared_ptr<Config::CdnConfig> cdnConfig_ {};
-      // The aliases for dynamic variable replacement.
+      // The dynamic configuration aliases.
       shared_ptr<string> configAliases_ {};
-      // The prefix of the source URL.
+      // The content URL prefix.
       shared_ptr<string> contentUrlPrefix_ {};
-      // The time when the configuration was created.
+      // The creation time in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the configuration was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
-      // The playback endpoint prefix for accessing manifests.
+      // The manifest endpoint configuration.
       shared_ptr<Config::ManifestEndpointConfig> manifestEndpointConfig_ {};
-      // The name of the configuration.
+      // The name of the ad insertion configuration.
       shared_ptr<string> name_ {};
-      // The personalization threshold.
+      // The personalization configuration threshold.
       shared_ptr<int32_t> personalizationThreshold_ {};
-      // The URL of the slate ad.
+      // The slate ad URL.
       shared_ptr<string> slateAdUrl_ {};
     };
 
@@ -288,7 +288,7 @@ namespace Models
   protected:
     // The ad insertion configuration.
     shared_ptr<GetAdInsertionResponseBody::Config> config_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

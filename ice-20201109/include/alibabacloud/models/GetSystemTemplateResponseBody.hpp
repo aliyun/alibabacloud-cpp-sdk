@@ -124,11 +124,11 @@ namespace Models
 
 
     protected:
-      // The template state.
+      // The template status.
       shared_ptr<string> status_ {};
-      // The subtype ID of the template.
+      // The template subtype ID.
       shared_ptr<int32_t> subtype_ {};
-      // The subtype name of the template.
+      // The template subtype name.
       shared_ptr<string> subtypeName_ {};
       // The template parameters.
       shared_ptr<string> templateConfig_ {};
@@ -136,9 +136,9 @@ namespace Models
       shared_ptr<string> templateId_ {};
       // The template name.
       shared_ptr<string> templateName_ {};
-      // The type ID of the template.
+      // The templatetype ID.
       shared_ptr<int32_t> type_ {};
-      // The type name of the template.
+      // The templatetype name.
       shared_ptr<string> typeName_ {};
     };
 

@@ -67,25 +67,25 @@ namespace Models
 
   protected:
     // The index configuration.
-    // >Notice:  You must specify either IndexStatus or IndexConfig.
+    // >Notice:  You must specify either the IndexStatus or IndexConfig parameter.
     shared_ptr<string> indexConfig_ {};
     // The index status. Default value: Active. Valid values:
-    // - Active: activated.
-    // - Deactive: deactivated.
+    // - Active: Active.
+    // - Deactive: Inactive.
     // 
-    // >Notice:  You must specify either IndexStatus or IndexConfig.
+    // >Notice:  You must specify either the IndexStatus or IndexConfig parameter.
     shared_ptr<string> indexStatus_ {};
     // The index type. Valid values:
-    // - mm: large model.
-    // - face: face.
-    // - aiLabel: intelligent tag.
+    // - mm: Foundation model.
+    // - face: Face.
+    // - aiLabel: Intelligent tag.
     // 
     // This parameter is required.
     shared_ptr<string> indexType_ {};
-    // The search library name.
+    // The name of the search library.
     // 
-    // - If no search library name is specified, the search index is created in the default IMS search library. Default value: ims-default-search-lib.
-    // - You can call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query existing search library information.
+    // - If you do not specify the search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.
+    // - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query information about existing search libraries.
     shared_ptr<string> searchLibName_ {};
   };
 

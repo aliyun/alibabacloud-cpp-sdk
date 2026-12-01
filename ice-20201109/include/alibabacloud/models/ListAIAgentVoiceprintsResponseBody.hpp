@@ -81,11 +81,11 @@ namespace Models
 
 
     protected:
-      // The time the voiceprint was created. The time is in UTC and formatted according to the ISO 8601 standard.
+      // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The time the voiceprint was last modified. The time is in UTC and formatted according to the ISO 8601 standard.
+      // The modification time.
       shared_ptr<string> gmtModified_ {};
-      // The unique voiceprint ID.
+      // The unique ID for voiceprint recognition.
       shared_ptr<string> voiceprintId_ {};
     };
 
@@ -117,9 +117,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of matching voiceprints.
+    // The total number of voiceprints.
     shared_ptr<int32_t> totalCount_ {};
-    // A list of voiceprint objects.
+    // The list of voiceprint information.
     shared_ptr<vector<ListAIAgentVoiceprintsResponseBody::Voiceprints>> voiceprints_ {};
   };
 

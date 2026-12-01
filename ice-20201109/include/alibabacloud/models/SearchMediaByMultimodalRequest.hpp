@@ -103,35 +103,27 @@ namespace Models
 
 
   protected:
-    // Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.
-    // 
-    // - Exact match example: {"intField1":12,"strField1":"abc"}
-    // 
-    // - Multi-value match example: {"intField1":[12,13],"strField1":["abc","cd"]}
-    // 
-    // - Range match example: {"intField1":{"gte":12,"lte":13}}
+    // The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator. Examples:
+    // - Exact match, such as {"intField1":12,"strField1":"abc"}
+    // - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}
+    // - Range match, such as {"intField1":{"gte":12,"lte":13}}
     shared_ptr<string> customFilters_ {};
-    // The type of the media assets.
-    // 
-    // Valid values:
-    // 
-    // - image
-    // 
-    // - video (default)
+    // The media asset type. Default value: video. Valid values:
+    // - image: Images.
+    // - video: Videos.
     shared_ptr<string> mediaType_ {};
-    // Namespace.
+    // The namespace.
     shared_ptr<string> namespace_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 50.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
     // The search library.
     shared_ptr<string> searchLibName_ {};
-    // The content that you want to query. You can describe the content in natural language.
+    // The search content. It can be a natural language description.
     shared_ptr<string> text_ {};
-    // Creation time, in milliseconds UNIX timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.
-    // 
-    // - Range example: {"gte":1761205662998,"lte":1771205662998}
+    // The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+    // - Range match, such as {"gte":1761205662998,"lte":1771205662998}
     shared_ptr<string> utcCreate_ {};
   };
 

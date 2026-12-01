@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The flow ID.
+      // The flow instance ID.
       shared_ptr<string> flowId_ {};
     };
 
@@ -102,11 +102,11 @@ namespace Models
   protected:
     // The response body.
     shared_ptr<CreateMediaConnectFlowResponseBody::Content> content_ {};
-    // The returned message.
+    // The description returned in the response.
     shared_ptr<string> description_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned error code. A value of 0 indicates the call is successful.
+    // The error code returned. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

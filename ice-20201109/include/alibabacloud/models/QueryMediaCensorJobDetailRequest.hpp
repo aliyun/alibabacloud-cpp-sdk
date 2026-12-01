@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The ID of the content moderation job. You can obtain the job ID from the response parameters of the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/444848.html) operation.
+    // The ID of the content moderation job. You can obtain the ID from the response parameters of [Submit a content moderation job](https://help.aliyun.com/document_detail/444848.html).
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};
-    // The number of entries per page.
+    // The maximum number of entries to return per page.
     // 
     // - Default value: **30**.
     // 
-    // - Valid values: **1 to 300**.
+    // - Valid values: **1** to **300**.
     shared_ptr<int64_t> maximumPageSize_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+    // The token for the next page. Leave this parameter empty for the first request. The token is returned after the first query.
     shared_ptr<string> nextPageToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

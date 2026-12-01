@@ -149,65 +149,48 @@ namespace Models
 
 
   protected:
-    // Custom filters. A JSON string. The following backing fields are supported: intField1 (integer type), strField1 and strField2 (string type). For the same field, only one matching method can be specified. Filters on different fields are combined with a logical AND relationship.
-    // 
-    // - Exact match, for example: {"intField1":12,"strField1":"abc"}
-    // 
-    // - Multi-value match, for example: {"intField1":[12,13],"strField1":["abc","cd"]}
-    // 
-    // - Range match, for example: {"intField1":{"gte":12,"lte":13}}
+    // The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one matching method for the same field. Filters for different fields use the AND logical operator.
+    // - Exact match, such as {"intField1":12,"strField1":"abc"}.
+    // - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}.
+    // - Range match, such as {"intField1":{"gte":12,"lte":13}}.
     shared_ptr<string> customFilters_ {};
-    // Matching pattern. The default value is fuzzy for Fuzzy Matching. Valid values:
-    // 
-    // - fuzzy: Fuzzy Matching
-    // 
-    // - precise: Precise matching. This pattern applies only to newly added media assets.
+    // The matching mode. Default value: fuzzy. Valid values:
+    // - fuzzy: Fuzzy match.
+    // - precise: Exact match. This mode takes effect only for newly added media assets.
     shared_ptr<string> matchingMode_ {};
-    // The ID of the media asset. This parameter is required if you want to query media asset clips.
+    // The media asset ID. This parameter is required for fine search.
     shared_ptr<string> mediaId_ {};
-    // The type of the media assets. Valid values:
-    // 
-    // - image
-    // 
-    // - video
-    // 
-    // - audio
+    // The media asset type. Valid values:
+    // - image: Image.
+    // - video: Video.
+    // - audio: Audio.
     shared_ptr<string> mediaType_ {};
-    // The type of query. Valid values:
-    // 
-    // - PersonName: queries media assets based on character names.
-    // 
-    // - Ocr: queries media assets based on subtitles.
-    // 
-    // - AiCategory: queries media assets based on AI categories.
-    // 
-    // - FullSearch (default): queries all media assets.
+    // The multimodal search type. Default value: FullSearch. Valid values:
+    // - PersonName: Search by person name.
+    // - Ocr: Search by subtitle.
+    // - AiCategory: Search by AI categorization.
+    // - FullSearch: full text search.
     shared_ptr<string> multimodalSearchType_ {};
-    // Namespace.
+    // The namespace.
     shared_ptr<string> namespace_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 50.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the search library.
     shared_ptr<string> searchLibName_ {};
-    // The sorting method of the results. Valid values:
-    // 
-    // - CreationTime:Desc (default): sorts results in reverse chronological order.
-    // 
-    // - CreationTime:Asc: sorts results in chronological order.
+    // The sorting method for query results. Valid values:
+    // - CreationTime:Desc: Sorts by creation time in descending order. This is the default value.
+    // - CreationTime:Asc: Sorts by creation time in ascending order.
     shared_ptr<string> sortBy_ {};
-    // Specifies whether to query media asset clips. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Specifies whether to perform a fine search. Valid values:
+    // - true: Performs a fine search.
+    // - false: Performs a coarse search.
     shared_ptr<bool> specificSearch_ {};
-    // The content that you want to query.
+    // The search content.
     shared_ptr<string> text_ {};
-    // Creation time, in milliseconds UNIX timestamp. Use gte for greater than or equal to, and lte for less than or equal to.
-    // 
-    // - Example range: {"gte":1761205662998,"lte":1771205662998}
+    // The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+    // - Range match, such as {"gte":1761205662998,"lte":1771205662998}.
     shared_ptr<string> utcCreate_ {};
   };
 

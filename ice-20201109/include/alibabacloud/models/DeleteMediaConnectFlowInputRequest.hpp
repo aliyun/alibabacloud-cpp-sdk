@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The flow ID.
+    // The flow instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // Input name. Required when primary/standby input is enabled for the instance.
+    // The name of the input. This parameter is required when active/standby inputs are enabled for the instance.
     shared_ptr<string> inputName_ {};
   };
 

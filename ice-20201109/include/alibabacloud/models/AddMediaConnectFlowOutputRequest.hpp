@@ -132,43 +132,31 @@ namespace Models
   protected:
     // The IP address whitelist in CIDR format. Separate multiple CIDR blocks with commas (,).
     shared_ptr<string> cidrs_ {};
-    // The flow ID.
+    // The flow instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // The output name.
+    // The name of the output.
     // 
     // This parameter is required.
     shared_ptr<string> outputName_ {};
-    // The output type.
-    // 
-    // Valid values:
-    // 
-    // - RTMP-PUSH
-    // 
-    // - SRT-Caller
-    // 
-    // - RTMP-PULL
-    // 
-    // - SRT-Listener
-    // 
-    // - Flow
+    // The output protocol.
     // 
     // This parameter is required.
     shared_ptr<string> outputProtocol_ {};
-    // The output URL. This parameter is required when OutputProtocol is set to RTMP-PUSH or SRT-Caller.
+    // The output URL. This parameter is required when the output type is RTMP-PUSH or SRT-Caller.
     shared_ptr<string> outputToUrl_ {};
-    // The ID of the destination flow. This parameter is required when OutputProtocol is set to Flow.
+    // The peer flow instance ID. This parameter is required when the output type is Flow.
     shared_ptr<string> pairFlowId_ {};
-    // The source name of the destination flow. This parameter is required when OutputProtocol is set to Flow.
+    // The input name of the peer flow. This parameter is required when the output type is Flow.
     shared_ptr<string> pairInputName_ {};
-    // The maximum number of viewers.
+    // The maximum number of concurrent players.
     shared_ptr<int32_t> playerLimit_ {};
-    // The latency for the SRT stream. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+    // The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<int32_t> srtLatency_ {};
-    // The SRT key. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+    // The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<string> srtPassphrase_ {};
-    // The encryption key length. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+    // The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<string> srtPbkeyLen_ {};
   };
 

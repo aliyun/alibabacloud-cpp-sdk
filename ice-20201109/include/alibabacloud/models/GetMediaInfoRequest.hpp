@@ -75,22 +75,30 @@ namespace Models
 
 
   protected:
+    // The expiration time of the returned file signature, in seconds.
     shared_ptr<int64_t> authTimeout_ {};
-    // The address of the media asset in the corresponding system. Before use, the media asset must be registered in the IMS content library and bound to an IMS mediaId.
+    // The URL of the media asset to be queried in the corresponding system. The media asset must be registered in the IMS content library and attached to an IMS media ID before use.
     // 
-    // - OSS address. Two formats are supported:
+    // - OSS URLs: Two formats are supported:
     // 
-    // http(s)://example-bucket.oss-ap-southeast-1.aliyuncs.com/example.mp4 or
+    // http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or
     // 
-    // oss://example-bucket/example.mp4. This format assumes the OSS region is the same as the service access region by default.
+    // oss://example-bucket/example.mp4. In this format, the default OSS region is the same as the service registration area.
     shared_ptr<string> inputURL_ {};
-    // The IMS media asset ID. If this parameter is empty, InputURL is required.
+    // The IMS media asset ID. If this parameter is empty, InputURL must be specified.
     shared_ptr<string> mediaId_ {};
-    // The type of the media file address in the response:
+    // The type of the media asset file URL returned in the response. Valid values:
+    // 
+    // - oss: Returns an OSS URL. This is the default value.
+    // 
+    // - cdn: Returns a CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.
     shared_ptr<string> outputType_ {};
-    // Specifies whether to return detailed information for the corresponding media asset fields. The following fields are supported:
+    // Specifies whether to return detailed information for the corresponding media asset fields. Supported fields:
+    // 
     // AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis.
+    // 
     // - Default value: false. The task result is returned as a URL.
+    // 
     // - true: The task result is returned as text.
     shared_ptr<string> returnDetailedInfo_ {};
   };

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The channel group name.
+    // The name of the channel group.
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};

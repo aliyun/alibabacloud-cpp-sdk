@@ -86,19 +86,19 @@ namespace Models
   protected:
     // The audio settings.
     shared_ptr<string> audioSettingsShrink_ {};
-    // The ID of the channel.
+    // The channel ID.
     // 
     // This parameter is required.
     shared_ptr<string> channelId_ {};
-    // The inputs associated with the channel.
+    // The input attachment settings.
     // 
     // This parameter is required.
     shared_ptr<string> inputAttachmentsShrink_ {};
-    // The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+    // The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The output groups.
+    // The output group configuration.
     // 
     // This parameter is required.
     shared_ptr<string> outputGroupsShrink_ {};

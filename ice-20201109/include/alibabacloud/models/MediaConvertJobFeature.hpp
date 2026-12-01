@@ -183,113 +183,19 @@ namespace Models
 
 
     protected:
-      // Specifies whether the font size of the text watermark adapts to the output video resolution.
-      // 
-      // - `true`: The font size is adaptive.
-      // 
-      // - `false`: The font size is fixed.
-      // 
-      // - Default value: `false`.
       shared_ptr<string> adaptive_ {};
-      // The border color of the text watermark.
-      // 
-      // - Default value: `black`.
       shared_ptr<string> borderColor_ {};
-      // The border width of the text watermark.
-      // 
-      // - Unit: pixels.
-      // 
-      // - Value range: [0, 4096].
-      // 
-      // - Default value: `0`.
       shared_ptr<string> borderWidth_ {};
-      // The content of the text watermark.
       shared_ptr<string> content_ {};
-      // The opacity of the font.
-      // 
-      // - Value range: (0, 1].
-      // 
-      // - Default value: `1.0`.
       shared_ptr<string> fontAlpha_ {};
-      // The font color of the text watermark.
-      // 
-      // - Default value: `black`.
       shared_ptr<string> fontColor_ {};
-      // The font name for the text watermark.
-      // 
-      // - Default value: `SimSun`.
       shared_ptr<string> fontName_ {};
-      // The font size of the text watermark.
-      // 
-      // - Value range: (4, 120).
-      // 
-      // - Default value: `16`.
       shared_ptr<string> fontSize_ {};
-      // The height of the watermark. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-      // 
-      // - As an integer, representing the height in pixels.
-      // 
-      //   - Unit: pixels.
-      // 
-      //   - Value range: [8, 4096].
-      // 
-      // - As a decimal, representing the ratio of the height to the height of the output video.
-      // 
-      //   - Value range: (0, 1).
-      // 
-      //   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
       shared_ptr<string> height_ {};
-      // The ID of the watermark template.
       shared_ptr<string> templateId_ {};
-      // The type of the watermark.
-      // 
-      // - `Text`: A text watermark. You must also set the text watermark parameters.
-      // 
-      // - `Image`: An image watermark. You must also set the image watermark parameters.
-      // 
-      // Default value: The system automatically determines the type based on the watermark template.
       shared_ptr<string> type_ {};
-      // The width of the watermark. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-      // 
-      // - As an integer, representing the width in pixels.
-      // 
-      //   - Unit: pixels.
-      // 
-      //   - Value range: [8, 4096].
-      // 
-      // - As a decimal, representing the ratio of the width to the width of the output video.
-      // 
-      //   - Value range: (0, 1).
-      // 
-      //   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
       shared_ptr<string> width_ {};
-      // The horizontal offset of the watermark relative to the output video. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-      // 
-      // - As an integer, representing the offset in pixels.
-      // 
-      //   - Unit: pixels.
-      // 
-      //   - Value range: [8, 4096].
-      // 
-      // - As a decimal, representing the ratio of the offset to the width of the output video.
-      // 
-      //   - Value range: (0, 1).
-      // 
-      //   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
       shared_ptr<string> x_ {};
-      // The vertical offset of the watermark relative to the output video. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-      // 
-      // - As an integer, representing the offset in pixels.
-      // 
-      //   - Unit: pixels.
-      // 
-      //   - Value range: [8, 4096].
-      // 
-      // - As a decimal, representing the ratio of the offset to the height of the output video.
-      // 
-      //   - Value range: (0, 1).
-      // 
-      //   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
       shared_ptr<string> y_ {};
     };
 
@@ -361,29 +267,8 @@ namespace Models
 
 
       protected:
-        // Specifies the duration of the clip, relative to the `Seek` time. By default, the clip extends to the end of the video. You can specify either `Duration` or `End`, but not both. If `End` is specified, `Duration` is ignored.
-        // 
-        // - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        // 
-        // - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        // 
-        // - Example: `00:01:59.999` or `180.30`.
         shared_ptr<string> duration_ {};
-        // Specifies the end time of the clip. You can specify either `End` or `Duration`, but not both. If `End` is specified, `Duration` is ignored.
-        // 
-        // - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        // 
-        // - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        // 
-        // - Example: `00:01:59.999` or `180.30`.
         shared_ptr<string> end_ {};
-        // Specifies the start time of the clip. If this parameter is not set, the clip starts from the beginning of the video.
-        // 
-        // - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        // 
-        // - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        // 
-        // - Example: `00:01:59.999` or `180.30`.
         shared_ptr<string> seek_ {};
       };
 
@@ -406,15 +291,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to clip the first segment before concatenation.
-      // 
-      // - `true`: The system clips the first segment before concatenation and transcoding.
-      // 
-      // - `false`: The system first concatenates and transcodes the segments, and then clips the resulting video.
-      // 
-      // - Default value: `false`.
       shared_ptr<string> configToClipFirstPart_ {};
-      // The time span for the clip.
       shared_ptr<Clip::TimeSpan> timeSpan_ {};
     };
 
@@ -448,19 +325,8 @@ namespace Models
 
 
   protected:
-    // Clip settings.
     shared_ptr<MediaConvertJobFeature::Clip> clip_ {};
-    // Specifies the metadata for the output video container format, provided as JSON key-value pairs. Example: `{"key1":"value1","key2":"value2"}`.
-    // 
-    // - Maximum key length: 64 characters.
-    // 
-    // - Maximum value length: 512 characters.
-    // 
-    // You can add a maximum of four metadata key-value pairs.
     shared_ptr<map<string, string>> metadata_ {};
-    // A list of watermark settings to overlay on the video. If specified, these settings override the corresponding parameters in the specified watermark template.
-    // 
-    // - You can add a maximum of four watermarks per transcoding job.
     shared_ptr<vector<MediaConvertJobFeature::Watermarks>> watermarks_ {};
   };
 

@@ -140,32 +140,29 @@ namespace Models
 
 
   protected:
-    // A client-generated token that ensures the idempotence of the request.
+    // Ensures the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The job description.
+    // The task description.
     shared_ptr<string> description_ {};
-    // Configuration parameters for the video translation job, specified as a JSON string.
+    // The configuration parameters for the video translation task. Must be in JSON format.
     shared_ptr<string> editingConfig_ {};
-    // The input parameters for the video translation job.
-    // 
-    // - The input can be a video or a subtitle file.
-    // 
-    // - The value must be a JSON string.
+    // The input parameters for the video translation task.
+    // - Supports videos and subtitle files as input.
+    // - Must be in JSON format.
     shared_ptr<string> inputConfig_ {};
-    // Output parameters for the video translation job. The output can be a video or a subtitle file.
+    // The output parameters for the video translation task. Supports video and subtitle file types as output.
     shared_ptr<string> outputConfig_ {};
     shared_ptr<string> signature_ {};
-    // The system automatically populates this parameter. You do not need to set it.
+    // Automatically populated. You do not need to specify this parameter.
     shared_ptr<string> signatureMehtod_ {};
     shared_ptr<string> signatureNonce_ {};
-    // The system automatically populates this parameter. You do not need to set it.
+    // Automatically populated. You do not need to specify this parameter.
     shared_ptr<string> signatureType_ {};
     shared_ptr<string> signatureVersion_ {};
-    // The job title.
+    // The task title.
     shared_ptr<string> title_ {};
-    // User data for the job, provided as a JSON string. The string can be up to 512 bytes long.
-    // 
-    // - Use this parameter to [configure a custom callback URL](https://help.aliyun.com/document_detail/451631.html).
+    // The custom information in JSON format. The maximum length is 512 bytes.
+    // - [Supports custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html)
     shared_ptr<string> userData_ {};
   };
 

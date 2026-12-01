@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // The type of recognition algorithm. Valid values:
+    // The recognition type. Valid values:
     // 
-    // - landmark
+    // - landmark: custom landmark
     // 
-    // - object
+    // - object: custom object
     // 
-    // - logo
+    // - logo: custom logo
     // 
-    // - face
+    // - face: custom face
     // 
-    // - label
+    // - label: custom label
     // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
-    // Library ID. If provided, the query returns only this specific library. A list of IDs separated by commas (",") is also supported.
+    // The ID of the library. If you specify this parameter, the system queries the specified library. You can specify multiple IDs separated by commas (,).
     shared_ptr<string> libId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -125,7 +125,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 50.
+    // The number of entries per page. The maximum number of entries per page is 50.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

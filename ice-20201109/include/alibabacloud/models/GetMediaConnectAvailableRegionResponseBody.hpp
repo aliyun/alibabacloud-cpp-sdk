@@ -76,9 +76,9 @@ namespace Models
 
 
     protected:
-      // The default region. You can ignore the parameter.
+      // The default region information, which can be ignored.
       shared_ptr<string> defaultRegion_ {};
-      // The supported regions.
+      // The region list information.
       shared_ptr<vector<string>> regionList_ {};
     };
 
@@ -115,13 +115,13 @@ namespace Models
 
 
   protected:
-    // The rsponse body.
+    // The response body.
     shared_ptr<GetMediaConnectAvailableRegionResponseBody::Content> content_ {};
-    // The call description.
+    // The description of the API call.
     shared_ptr<string> description_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned error code. A value of 0 indicates the call is successful.
+    // The returned error code. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

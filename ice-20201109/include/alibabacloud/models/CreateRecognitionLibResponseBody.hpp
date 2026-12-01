@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the recognition library created.
+    // The ID of the created recognition library.
     shared_ptr<string> libId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

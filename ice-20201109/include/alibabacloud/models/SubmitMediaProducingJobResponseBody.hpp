@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The producing job ID.
+    // The ID of the producing job.
     shared_ptr<string> jobId_ {};
     // The ID of the produced media asset.
     shared_ptr<string> mediaId_ {};
-    // The editing project ID.
+    // The ID of the editing project.
     shared_ptr<string> projectId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The VOD media asset ID. This parameter is returned when the video output location is VOD.
+    // The ID of the VOD media asset. This parameter is returned if the video output location is VOD.
     shared_ptr<string> vodMediaId_ {};
   };
 

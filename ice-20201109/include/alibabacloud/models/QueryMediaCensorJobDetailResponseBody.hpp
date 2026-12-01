@@ -151,13 +151,13 @@ namespace Models
 
 
         protected:
-          // The OSS bucket in which the output snapshot is stored.
+          // The OSS bucket where the snapshot output file is stored.
           shared_ptr<string> bucket_ {};
-          // The OSS region in which the output snapshot resides.
+          // The OSS location of the OSS bucket where the snapshot output file is stored.
           shared_ptr<string> location_ {};
-          // The OSS object that is generated as the output snapshot.
+          // The OSS object of the snapshot output file.
           // 
-          // > In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
+          // > In the example, {Count} is a placeholder. The image objects are sequentially named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
           shared_ptr<string> object_ {};
         };
 
@@ -189,13 +189,13 @@ namespace Models
       protected:
         // The custom business type. Default value: common.
         shared_ptr<string> bizType_ {};
-        // The information about output snapshots.
+        // The storage address of the video snapshot results.
         shared_ptr<VideoCensorConfig::OutputFile> outputFile_ {};
-        // Indicates whether the video content needs to be moderated. Default value: **true**. Valid values:
+        // Specifies whether to moderate the video content. Default value: **true**. Valid values:
         // 
-        // - **true**: The video content needs to be moderated.
+        // - **true**: Moderate the video content.
         // 
-        // - **false**: The video content does not need to be moderated.
+        // - **false**: Do not moderate the video content.
         shared_ptr<string> videoCensor_ {};
       };
 
@@ -528,7 +528,7 @@ namespace Models
 
       protected:
         shared_ptr<VensorCensorResult::CensorResults> censorResults_ {};
-        // A pagination token. It can be used in the next request to retrieve a new page of results.
+        // The token for the next page.
         shared_ptr<string> nextPageToken_ {};
         shared_ptr<VensorCensorResult::VideoTimelines> videoTimelines_ {};
       };
@@ -591,31 +591,31 @@ namespace Models
       protected:
         // The label of the moderation result. Valid values:
         // 
-        // - **normal**: normal content.
+        // - **normal**: normal
         // 
-        // - **spam**: spam.
+        // - **spam**: spam
         // 
-        // - **ad**: ads.
+        // - **ad**: advertisement
         // 
-        // - **abuse**: abuse content.
+        // - **abuse**: abuse
         // 
-        // - **flood**: excessive junk content.
+        // - **flood**: flooding
         // 
-        // - **contraband**: prohibited content.
+        // - **contraband**: contraband
         // 
-        // - **meaningless**: meaningless content.
+        // - **meaningless**: meaningless
         shared_ptr<string> label_ {};
         // The score.
         shared_ptr<string> rate_ {};
-        // The moderation scenario. The value is **antispam**.
+        // The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         shared_ptr<string> scene_ {};
-        // The recommended subsequent operation. Valid values:
+        // The moderation suggestion. Valid values:
         // 
         // - **pass**: The content passes the moderation.
         // 
-        // - **review**: The content needs to be manually reviewed.
+        // - **review**: The content requires manual review.
         // 
-        // - **block**: The content needs to be blocked.
+        // - **block**: The content is blocked.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -666,11 +666,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket in which the input file is stored.
+        // The OSS bucket of the input file.
         shared_ptr<string> bucket_ {};
-        // The OSS region in which the input file resides.
+        // The OSS location of the input file.
         shared_ptr<string> location_ {};
-        // The name of the OSS object that is used as the input file.
+        // The OSS object of the input file.
         shared_ptr<string> object_ {};
       };
 
@@ -732,31 +732,31 @@ namespace Models
       protected:
         // The label of the moderation result. Valid values:
         // 
-        // - **normal**: normal content.
+        // - **normal**: normal
         // 
-        // - **spam**: spam.
+        // - **spam**: spam
         // 
-        // - **ad**: ads.
+        // - **ad**: advertisement
         // 
-        // - **abuse**: abuse content.
+        // - **abuse**: abuse
         // 
-        // - **flood**: excessive junk content.
+        // - **flood**: flooding
         // 
-        // - **contraband**: prohibited content.
+        // - **contraband**: contraband
         // 
-        // - **meaningless**: meaningless content.
+        // - **meaningless**: meaningless
         shared_ptr<string> label_ {};
         // The score.
         shared_ptr<string> rate_ {};
-        // The moderation scenario. The value is **antispam**.
+        // The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         shared_ptr<string> scene_ {};
-        // The recommended subsequent operation. Valid values:
+        // The moderation suggestion. Valid values:
         // 
         // - **pass**: The content passes the moderation.
         // 
-        // - **review**: The content needs to be manually reviewed.
+        // - **review**: The content requires manual review.
         // 
-        // - **block**: The content needs to be blocked.
+        // - **block**: The content is blocked.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -1010,31 +1010,31 @@ namespace Models
       protected:
         // The label of the moderation result. Valid values:
         // 
-        // - **normal**: normal content.
+        // - **normal**: normal
         // 
-        // - **spam**: spam.
+        // - **spam**: spam
         // 
-        // - **ad**: ads.
+        // - **ad**: advertisement
         // 
-        // - **abuse**: abuse content.
+        // - **abuse**: abuse
         // 
-        // - **flood**: excessive junk content.
+        // - **flood**: flooding
         // 
-        // - **contraband**: prohibited content.
+        // - **contraband**: contraband
         // 
-        // - **meaningless**: meaningless content.
+        // - **meaningless**: meaningless
         shared_ptr<string> label_ {};
         // The score.
         shared_ptr<string> rate_ {};
-        // The moderation scenario. The value is **antispam**.
+        // The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         shared_ptr<string> scene_ {};
-        // The recommended subsequent operation. Valid values:
+        // The moderation suggestion. Valid values:
         // 
         // - **pass**: The content passes the moderation.
         // 
-        // - **review**: The content needs to be manually reviewed.
+        // - **review**: The content requires manual review.
         // 
-        // - **block**: The content needs to be blocked.
+        // - **block**: The content is blocked.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -1169,44 +1169,44 @@ namespace Models
 
 
     protected:
-      // The moderation results of live comments.
+      // The barrage moderation result.
       shared_ptr<MediaCensorJobDetail::BarrageCensorResult> barrageCensorResult_ {};
-      // The error code returned if the job failed. This parameter is not returned if the job is successful.
+      // The error code returned when the job fails. This parameter is not returned when the job is successful.
       shared_ptr<string> code_ {};
       shared_ptr<MediaCensorJobDetail::CoverImageCensorResults> coverImageCensorResults_ {};
-      // The time when the content moderation job was created.
+      // The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // The moderation results of descriptions.
+      // The description moderation result.
       shared_ptr<MediaCensorJobDetail::DescCensorResult> descCensorResult_ {};
-      // The time when the content moderation job was complete.
+      // The completion time. The time is in the ISO 8601 format and in UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
-      // The information about the job input.
+      // The job input.
       shared_ptr<MediaCensorJobDetail::Input> input_ {};
       // The ID of the content moderation job.
       shared_ptr<string> jobId_ {};
-      // The error message returned if the job failed. This parameter is not returned if the job is successful.
+      // The error message returned when the job fails. This parameter is not returned when the job is successful.
       shared_ptr<string> message_ {};
-      // The ID of the ApsaraVideo Media Processing (MPS) queue to which the job was submitted.
+      // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The job state.
+      // The job status.
       shared_ptr<string> state_ {};
-      // The overall result of the content moderation job. Valid values:
+      // The overall moderation result of the job. Valid values:
       // 
       // - **pass**: The content passes the moderation.
       // 
-      // - **review**: The content needs to be manually reviewed.
+      // - **review**: The content requires manual review.
       // 
-      // - **block**: The content needs to be blocked.
+      // - **block**: The content is blocked.
       // 
-      // > If the moderation result of any type of content is review, the overall result is review. If the moderation result of any type of content is block, the overall result is block.
+      // > If the moderation result of any type is review, the overall result is review. If the moderation result of any type is block, the overall result is block.
       shared_ptr<string> suggestion_ {};
-      // The moderation results of titles.
+      // The title moderation result.
       shared_ptr<MediaCensorJobDetail::TitleCensorResult> titleCensorResult_ {};
-      // The user-defined data.
+      // The custom user data.
       shared_ptr<string> userData_ {};
-      // The moderation results of videos.
+      // The video moderation results.
       shared_ptr<MediaCensorJobDetail::VensorCensorResult> vensorCensorResult_ {};
-      // The video moderation configurations.
+      // The video moderation configuration.
       shared_ptr<MediaCensorJobDetail::VideoCensorConfig> videoCensorConfig_ {};
     };
 
@@ -1229,9 +1229,9 @@ namespace Models
 
 
   protected:
-    // The results of the content moderation job.
+    // The list of content moderation job results.
     shared_ptr<QueryMediaCensorJobDetailResponseBody::MediaCensorJobDetail> mediaCensorJobDetail_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

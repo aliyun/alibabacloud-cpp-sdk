@@ -61,7 +61,7 @@ namespace Models
 
 
     protected:
-      // The video translation job ID.
+      // The ID of the video translation task.
       shared_ptr<string> jobId_ {};
     };
 
@@ -91,17 +91,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<SubmitVideoTranslationJobResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
-    // 
-    // Valid values:
-    // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // Indicates whether the call was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -51,6 +51,7 @@ namespace Models
 
 
   protected:
+    // The list of media asset IDs that were not successfully added to the favorites.
     shared_ptr<vector<string>> ignoredList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

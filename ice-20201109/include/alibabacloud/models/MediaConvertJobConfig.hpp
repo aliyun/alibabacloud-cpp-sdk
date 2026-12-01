@@ -190,37 +190,30 @@ namespace Models
 
 
         protected:
-          // The audio group this video stream references. Effective when Type is video.
-          // 
+          // The audio group referenced by this video stream. This parameter takes effect when Type is set to video.
           // Default value: audio.
           shared_ptr<string> audioGroup_ {};
-          // Whether this stream should be automatically selected by the player. Effective when Type is audio or subtitle.
+          // Specifies whether to automatically select the stream. This parameter takes effect when Type is set to audio or subtitle.
           shared_ptr<string> autoSelect_ {};
-          // Whether this stream must be played. Effective when Type is audio or subtitle.
+          // Specifies whether to force the display of the stream. This parameter takes effect when Type is set to audio or subtitle.
           shared_ptr<string> forced_ {};
-          // The GROUP-ID attribute for this stream in the HLS manifest. Effective when Type is audio or subtitle.
-          // 
-          // Default value: Same as the Type value.
+          // The GROUP_ID attribute of this output stream in the HLS manifest. This attribute takes effect when Type is set to audio or subtitle.
+          // Default value: the same as the value of Type.
           shared_ptr<string> group_ {};
-          // Whether this is the default stream within its group. Effective when Type is audio or subtitle. Only one stream per group can be the default.
+          // Specifies whether to set the stream as the default stream. This parameter takes effect when Type is set to audio or subtitle. Only one default stream is allowed in the same group.
           shared_ptr<string> isDefault_ {};
-          // The LANGUAGE attribute for this stream in the HLS manifest (must conform to RFC 5646). Effective when Type is audio or subtitle.
+          // The LANGUAGE attribute of this output stream in the HLS manifest. This attribute takes effect when Type is set to audio or subtitle and must follow the RFC 5646 standard.
           shared_ptr<string> language_ {};
-          // The NAME attribute for this stream in the HLS manifest. **Required** when Type is audio or subtitle.
+          // The NAME attribute of this output stream in the HLS manifest. This parameter is **required** when Type is set to audio or subtitle.
           shared_ptr<string> name_ {};
-          // The subtitle group this video or hybrid stream references. Effective when Type is video or hybrid.
-          // 
+          // The subtitle group referenced by this video stream. This parameter takes effect when Type is set to video or hybrid.
           // Default value: subtitle.
           shared_ptr<string> subtitleGroup_ {};
-          // Specifies the stream type.
-          // 
-          // Valid values:
-          // 
-          // *   video: Video stream.
-          // *   audio: Audio stream.
-          // *   subtitle: Subtitle stream.
-          // *   hybrid: A stream containing both audio and video.
-          // 
+          // Specifies the output stream type. Valid values:
+          // - video: Video stream. Only video-related settings are retained during processing.
+          // - audio: Audio stream. Only audio-related settings are retained during processing.
+          // - subtitle: Subtitle stream. Only subtitle-related settings are retained during processing.
+          // - hybrid: Hybrid stream. Both audio- and video-related settings are retained during processing.
           // Default value: hybrid.
           shared_ptr<string> type_ {};
         };
@@ -280,17 +273,17 @@ namespace Models
 
 
       protected:
-        // Additional feature parameters. See [MediaConvertJobFeature](https://help.aliyun.com/document_detail/2979993.html) for details.
+        // The feature parameters. For more information, see [MediaConvertJobFeature](https://help.aliyun.com/document_detail/2979993.html).
         shared_ptr<string> features_ {};
-        // HLS-specific settings for this stream\\"s behavior in the manifest. Effective only when the group Type is Hls.
+        // The HLS group configuration. This parameter configures the behavior of the current stream in the manifest. This parameter takes effect only when the group type is Hls.
         shared_ptr<Outputs::HlsGroupConfig> hlsGroupConfig_ {};
-        // A name to label this output. This is for identification purposes only and does not affect the filename.
+        // The name of the transcoding output. This name is used only to label the output.
         shared_ptr<string> name_ {};
-        // The filename for this output. It is used in conjunction with OutputFileBase from the GroupConfig.
+        // The file name of the transcoding output. This parameter is used together with OutputFileBase in GroupConfig.
         shared_ptr<string> outputFileName_ {};
-        // A JSON string of parameters to override the settings in the specified template.
+        // The override parameters in JSON string format. This parameter allows you to override the parameters associated with the transcoding template.
         shared_ptr<string> overrideParams_ {};
-        // The priority of the task, from 1 to 10. A higher value indicates a higher priority. Default: 6.
+        // The priority. A larger value indicates a higher priority. Valid values: 1 to 10. Default value: 6.
         shared_ptr<int32_t> priority_ {};
         // The ID of the transcoding template.
         shared_ptr<string> templateId_ {};
@@ -359,15 +352,13 @@ namespace Models
 
 
         protected:
-          // The media asset location.
-          // 
-          // *   If Type is OSS, this is the destination URL (OSS or HTTP).
-          // *   If Type is Media, this is the destination media asset ID.
+          // The media asset of the file.
+          // - When Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+          // - When Type is set to Media, the value is a media asset ID. By default, the source stream is used as the input.
           shared_ptr<string> media_ {};
-          // The type of the output file. Valid values:
-          // 
-          // *   OSS: an OSS object.
-          // *   Media: a media asset.
+          // The media object type. Valid values:
+          // - OSS: Alibaba Cloud OSS file.
+          // - Media: Media asset.
           shared_ptr<string> type_ {};
         };
 
@@ -439,16 +430,13 @@ namespace Models
 
 
           protected:
-            // Excludes streams based on their Language field. It must conform to RFC 5646.
+            // Filters items based on the Language field of the stream. This field follows the RFC 5646 standard.
             shared_ptr<string> language_ {};
-            // Excludes streams based on their Name field.
+            // Filters items based on the Name field of the stream.
             shared_ptr<string> name_ {};
-            // Excludes streams based on their Type field.
-            // 
-            // Valid values:
-            // 
-            // *   Audio
-            // *   Subtitle
+            // Filters items based on the Type field of the stream. Valid values:
+            // - Audio.
+            // - Subtitle.
             shared_ptr<string> type_ {};
           };
 
@@ -471,9 +459,9 @@ namespace Models
 
 
         protected:
-          // Specifies streams to exclude from the referenced manifest. Multiple conditions within a single exclusion object are combined using AND logic. Multiple exclusion objects in the array are combined using OR logic.
+          // The conditions used to exclude streams from the referenced manifest file. The AND logic is used within a condition, and the OR logic is used between conditions for filtering.
           shared_ptr<vector<ManifestExtend::Excludes>> excludes_ {};
-          // References the Name of an input that contains the manifest to be extended.
+          // The referenced manifest file. The value is the Name of the Input.
           shared_ptr<string> inputRef_ {};
         };
 
@@ -512,16 +500,15 @@ namespace Models
 
 
       protected:
-        // Configures an extension to an existing manifest file. This allows you to reference an existing manifest and combine it with the results of the current output group to generate a new manifest.
+        // The extended configuration of the manifest file. This feature allows you to reference an existing manifest file and generate a new manifest file by combining it with the current output group results.
         shared_ptr<GroupConfig::ManifestExtend> manifestExtend_ {};
-        // The name of the manifest file. This parameter is only applicable when Type is set to Hls or Dash.
+        // The name of the manifest file. When Type is set to Hls or Dash, this parameter specifies the file name of the generated manifest file.
         shared_ptr<string> manifestName_ {};
-        // The base output directory. All files generated by this OutputGroup are placed in this directory.
+        // The output directory of the group. All files generated by this OutputGroup are stored in this directory.
         shared_ptr<GroupConfig::OutputFileBase> outputFileBase_ {};
-        // The type of the output group. Valid values:
-        // 
-        // *   File: An individual file.
-        // *   Hls: HLS files for adaptive bitrate streaming.
+        // The output group type. Valid values:
+        // - File: Independent file.
+        // - Hls: HTTP Live Streaming (HLS) protocol file that generates an adaptive streaming playlist.
         shared_ptr<string> type_ {};
       };
 
@@ -553,11 +540,11 @@ namespace Models
 
 
     protected:
-      // The configuration for this output group.
+      // The group information configuration.
       shared_ptr<OutputGroups::GroupConfig> groupConfig_ {};
       // The name of the output group.
       shared_ptr<string> name_ {};
-      // A list of individual output stream configurations. Each object in this array defines a specific rendition.
+      // The list of single-output transcoding configurations. Each configuration in the array represents an output stream file.
       shared_ptr<vector<OutputGroups::Outputs>> outputs_ {};
     };
 
@@ -620,15 +607,13 @@ namespace Models
 
 
       protected:
-        // The URL or ID of the media file.
-        // 
-        // *   If Type is OSS, this is the file URL (OSS or HTTP). Do not use a signed URL, as it may cause authentication failure.
-        // *   If Type is Media, this is the media asset ID. The source stream is used by default.
+        // The URL or ID of the media asset file.
+        // - When Type is set to OSS, the value is a URL that supports the OSS or HTTP protocol. Do not include signature parameters. Otherwise, permission verification may fail. 
+        // - When Type is set to Media, the value is a media asset ID. By default, the source stream is used as the input.
         shared_ptr<string> media_ {};
-        // The type of the media file. Valid values:
-        // 
-        // *   OSS: an OSS object.
-        // *   Media: a media asset.
+        // The media file type. Valid values:
+        // - OSS: OSS file.
+        // - Media: Media asset file.
         shared_ptr<string> type_ {};
       };
 
@@ -653,7 +638,7 @@ namespace Models
     protected:
       // The input file.
       shared_ptr<Inputs::InputFile> inputFile_ {};
-      // The name of the input file. InputRef can reference it in the output configuration.
+      // The name of the input file. This name can be referenced when InputRef is used in Output.
       shared_ptr<string> name_ {};
     };
 
@@ -685,13 +670,12 @@ namespace Models
 
 
   protected:
-    // Inputs.
+    // The list of inputs for the transcoding job.
     shared_ptr<vector<MediaConvertJobConfig::Inputs>> inputs_ {};
-    // The task name.
-    // 
-    // *   Maximum length: 64 bytes.
+    // The job name.
+    // - The maximum length is 64 bytes.
     shared_ptr<string> jobName_ {};
-    // An array of output group configurations.
+    // The list of output group configurations for the transcoding job.
     shared_ptr<vector<MediaConvertJobConfig::OutputGroups>> outputGroups_ {};
   };
 

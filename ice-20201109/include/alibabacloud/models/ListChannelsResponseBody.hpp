@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The channels.
+    // The channel list.
     shared_ptr<vector<ChannelAssemblyChannel>> channelList_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // **Request ID**
+    // **The request ID.**
     shared_ptr<string> requestId_ {};
-    // The total number of channels returned.
+    // The total number of channels.
     shared_ptr<int32_t> totalCount_ {};
   };
 

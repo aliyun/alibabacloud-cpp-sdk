@@ -75,7 +75,7 @@ namespace Models
     protected:
       // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The job priority. A higher value means a higher priority. Valid values range from 1 to 10.
+      // The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
       shared_ptr<int32_t> priority_ {};
     };
 
@@ -117,21 +117,17 @@ namespace Models
 
 
     protected:
-      // The source of the input media:
+      // The media value.
+      // - If Type is set to OSS, this parameter specifies the URL, which supports the OSS and HTTP protocols.
+      // > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
       // 
-      // - If `Type` is `OSS`, set this parameter to the URL of the input file. You can use OSS (`oss://`), HTTP, or HTTPS URLs.
-      // 
-      // > You must first add the OSS bucket specified in the URL to Intelligent Media Management Service (IMS) by using [Storage Management](https://help.aliyun.com/document_detail/609918.html).
-      // 
-      // - If `Type` is `Media`, set this parameter to the media asset ID.
+      // - If Type is set to Media, this parameter specifies the media asset ID.
       // 
       // This parameter is required.
       shared_ptr<string> media_ {};
-      // The type of the input media.
-      // 
-      // - `OSS`: The input is an OSS file.
-      // 
-      // - `Media`: The input is a media asset ID.
+      // The media object type. Valid values:
+      // - OSS: OSS file.
+      // - Media: media asset ID.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -172,15 +168,15 @@ namespace Models
 
 
   protected:
-    // The input for the job.
+    // The task input.
     // 
     // This parameter is required.
     shared_ptr<SubmitMediaInfoJobRequest::Input> input_ {};
-    // The job name.
+    // The task name.
     shared_ptr<string> name_ {};
-    // The scheduling settings.
+    // The scheduling parameters.
     shared_ptr<SubmitMediaInfoJobRequest::ScheduleConfig> scheduleConfig_ {};
-    // The custom user data.
+    // The user data.
     shared_ptr<string> userData_ {};
   };
 

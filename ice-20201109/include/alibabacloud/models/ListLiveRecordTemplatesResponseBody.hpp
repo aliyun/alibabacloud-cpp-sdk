@@ -134,15 +134,15 @@ namespace Models
 
 
       protected:
-        // The duration of the recording cycle, in seconds.
+        // The cycle recording duration. Unit: seconds.
         shared_ptr<int32_t> cycleDuration_ {};
-        // The recording file format.
+        // The format.
         shared_ptr<string> format_ {};
-        // The object prefix for the recording file stored in Object Storage Service (OSS).
+        // The name of the recording file stored in OSS.
         shared_ptr<string> ossObjectPrefix_ {};
-        // The duration of each slice, in seconds.
+        // The duration of a single slice. Unit: seconds.
         shared_ptr<int32_t> sliceDuration_ {};
-        // The object prefix for the Transport Stream (TS) slice.
+        // The name of the TS slice.
         shared_ptr<string> sliceOssObjectPrefix_ {};
       };
 
@@ -193,11 +193,11 @@ namespace Models
 
 
     protected:
-      // The time the template was created.
+      // The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
-      // The time the template was last modified.
+      // The last modified time.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> lastModified_ {};
@@ -207,7 +207,7 @@ namespace Models
       shared_ptr<vector<RecordTemplateList::RecordFormatList>> recordFormatList_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The template type.
+      // The templatetype.
       shared_ptr<string> type_ {};
     };
 
@@ -260,15 +260,15 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of templates per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
     // The list of recording templates.
     shared_ptr<vector<ListLiveRecordTemplatesResponseBody::RecordTemplateList>> recordTemplateList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The sort order. By default, templates are sorted by creation time in descending order.
+    // The sorting parameter. By default, templates are sorted in descending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The total number of templates.
+    // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The ID of the sample.
+    // The ID of the created sample.
     shared_ptr<string> sampleId_ {};
   };
 

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The template name.
+    // The name of the template.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

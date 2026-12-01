@@ -140,17 +140,17 @@ namespace Models
 
 
   protected:
-    // The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. Maximum length: 200 characters. Format: [A-Za-z0-9-_.]+
+    // The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. The code can be up to 200 characters in length. Format: [A-Za-z0-9-_.]+.
     shared_ptr<string> authorizationCode_ {};
     // The name of the channel.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The idempotency token.
+    // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
     // The description of the endpoint.
     shared_ptr<string> description_ {};
-    // The name of the origin endpoint. The name must contain only letters, digits, hyphens (-), and underscores (_). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+    // The name of the origin endpoint. The name must be 1 to 200 characters in length and can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (_). Format: [A-Za-z0-9_-]+.
     // 
     // This parameter is required.
     shared_ptr<string> endpointName_ {};
@@ -158,19 +158,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};
-    // The IP blacklist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). Maximum length: 1000 characters.
+    // The IP blacklist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). The blacklist can be up to 1,000 characters in length.
     shared_ptr<string> ipBlacklist_ {};
-    // The IP whitelist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. Maximum length: 1000 characters.
+    // The IP address whitelist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. The whitelist can be up to 1,000 characters in length.
     shared_ptr<string> ipWhitelist_ {};
     // The live packaging configuration.
     shared_ptr<string> livePackagingConfigShrink_ {};
-    // The manifest name. Default value: manifest.
+    // The name of the manifest. Default value: manifest.
     shared_ptr<string> manifestName_ {};
     // The distribution protocol.
     // 
     // This parameter is required.
     shared_ptr<string> protocol_ {};
-    // The number of days for time-shifting. Maximum value: 30. Default value: 0, which indicates that time-shifting is not supported.
+    // The time-shift duration in days. Maximum value: 30. Default value: 0, which indicates that time-shift is not supported.
     shared_ptr<int32_t> timeshiftVision_ {};
   };
 

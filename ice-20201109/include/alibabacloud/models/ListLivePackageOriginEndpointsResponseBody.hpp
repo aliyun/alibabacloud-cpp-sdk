@@ -181,29 +181,29 @@ namespace Models
     protected:
       // The authorization code.
       shared_ptr<string> authorizationCode_ {};
-      // The channel name.
+      // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The time when the endpoint was created.
+      // The creation time. The time is displayed in the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The endpoint description.
+      // The description of the endpoint.
       shared_ptr<string> description_ {};
-      // The endpoint name.
+      // The name of the endpoint.
       shared_ptr<string> endpointName_ {};
-      // The endpoint URL.
+      // The URL of the endpoint.
       shared_ptr<string> endpointUrl_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
-      // The IP address blacklist.
+      // The IP blacklist.
       shared_ptr<string> ipBlacklist_ {};
-      // The IP address whitelist.
+      // The IP whitelist.
       shared_ptr<string> ipWhitelist_ {};
       // The time when the endpoint was last modified.
       shared_ptr<string> lastModified_ {};
-      // The playlist name.
+      // The name of the manifest.
       shared_ptr<string> manifestName_ {};
       // The distribution protocol.
       shared_ptr<string> protocol_ {};
-      // The number of days that time-shifted content is available.
+      // The time-shift duration in days.
       shared_ptr<int32_t> timeshiftVision_ {};
     };
 
@@ -254,17 +254,20 @@ namespace Models
 
 
   protected:
-    // The origin endpoints returned.
+    // The live packaging origin endpoints.
     shared_ptr<vector<ListLivePackageOriginEndpointsResponseBody::LivePackageOriginEndpoints>> livePackageOriginEndpoints_ {};
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // The sort order. Valid values: `asc` and `desc` (default).
+    // The sorting order. Valid values:
+    // - `asc`: Ascending order.
+    // - `desc`: Descending order.
+    // Default value: `desc`.
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

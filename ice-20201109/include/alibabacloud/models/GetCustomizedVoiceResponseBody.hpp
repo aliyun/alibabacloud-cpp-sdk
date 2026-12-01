@@ -126,23 +126,19 @@ namespace Models
 
 
       protected:
-        // The media asset ID of the sample audio file.
+        // The ID of the sample audio media asset.
         shared_ptr<string> demoAudioMediaId_ {};
         // The gender. Valid values:
         // 
-        // - female
+        // - female: Female.
         // 
-        // - male
+        // - male: Male.
         shared_ptr<string> gender_ {};
-        // The demonstration scenario.
+        // The demonstration scenario. Valid values:
         // 
-        // Valid values:
-        // 
-        // - **story**
-        // 
-        // - **interaction**
-        // 
-        // - **navigation**
+        // - **story**: Story.
+        // - **interaction**: Interaction.
+        // - **navigation**: Navigation.
         shared_ptr<string> scenario_ {};
         // The voice description.
         shared_ptr<string> voiceDesc_ {};
@@ -163,7 +159,7 @@ namespace Models
 
 
     protected:
-      // The personalized human voice.
+      // The customized voice.
       shared_ptr<Data::CustomizedVoice> customizedVoice_ {};
     };
 
@@ -193,15 +189,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetCustomizedVoiceResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The smart job ID.
+    // The ID of the intelligent task.
     shared_ptr<string> jobId_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

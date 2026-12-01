@@ -81,17 +81,14 @@ namespace Models
 
 
     protected:
-      // Capability. Valid values:
-      // 
-      // - understand: understanding
-      // 
-      // - understand-reid: understanding with reid
-      // 
-      // - search: search
+      // The capability. Valid values:
+      // - understand: Understanding.
+      // - understand-reid: Understanding with ReID.
+      // - search: Search.
       shared_ptr<string> capability_ {};
-      // Device ID.
+      // The device ID.
       shared_ptr<string> deviceId_ {};
-      // Expiration Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ.
+      // The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> expireTime_ {};
     };
 
@@ -121,11 +118,11 @@ namespace Models
 
 
   protected:
-    // List of device identity information.
+    // The list of device identification information.
     shared_ptr<vector<GetIpcDeviceInfoResponseBody::DeviceInfos>> deviceInfos_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> total_ {};
   };
 

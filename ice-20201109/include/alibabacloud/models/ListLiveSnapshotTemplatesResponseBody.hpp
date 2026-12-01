@@ -105,15 +105,15 @@ namespace Models
 
 
     protected:
-      // The time when the template was created. The time format is UTC.
+      // The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The ID of the template.
       shared_ptr<string> templateId_ {};
       // The name of the template.
       shared_ptr<string> templateName_ {};
-      // The snapshot interval in seconds.
+      // The snapshot interval, in seconds.
       shared_ptr<int32_t> timeInterval_ {};
-      // The type of the template.
+      // The templatetype.
       shared_ptr<string> type_ {};
     };
 
@@ -166,7 +166,7 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

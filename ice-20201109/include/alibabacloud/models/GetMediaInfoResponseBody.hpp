@@ -291,13 +291,13 @@ namespace Models
         shared_ptr<string> category_ {};
         // The cover URL.
         shared_ptr<string> coverURL_ {};
-        // The creation time of the media asset.
+        // The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
         shared_ptr<string> createTime_ {};
-        // The deletion time of the media asset.
+        // The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
         shared_ptr<string> deletedTime_ {};
-        // The content description.
+        // The description.
         shared_ptr<string> description_ {};
-        // The address of the queried media asset in the corresponding system.
+        // The URL of the queried media asset in the corresponding system.
         shared_ptr<string> inputURL_ {};
         // MediaId
         shared_ptr<string> mediaId_ {};
@@ -305,9 +305,9 @@ namespace Models
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The modification time of the media asset.
+        // The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
         shared_ptr<string> modifiedTime_ {};
-        // The custom ID. Only lowercase letters, uppercase letters, digits, hyphens, and underscores are supported. The ID must be 6 to 64 characters in length and is unique at the user level.
+        // The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique within the user dimension.
         shared_ptr<string> referenceId_ {};
         // The snapshots.
         shared_ptr<string> snapshots_ {};
@@ -602,9 +602,9 @@ namespace Models
           shared_ptr<string> codecTag_ {};
           // The codec tag string.
           shared_ptr<string> codecTagString_ {};
-          // The codec time base.
+          // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
-          // The display aspect ratio (DAR).
+          // The display aspect ratio.
           shared_ptr<string> dar_ {};
           // The duration.
           shared_ptr<string> duration_ {};
@@ -614,7 +614,7 @@ namespace Models
           shared_ptr<string> hasBFrames_ {};
           // The height.
           shared_ptr<string> height_ {};
-          // The video stream index.
+          // The index of the video stream.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
@@ -628,13 +628,13 @@ namespace Models
           shared_ptr<string> pixFmt_ {};
           // The codec profile.
           shared_ptr<string> profile_ {};
-          // The rotation angle.
+          // The rotation.
           shared_ptr<string> rotate_ {};
-          // The sample aspect ratio (SAR).
+          // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time.
+          // The start time in seconds.
           shared_ptr<string> startTime_ {};
-          // The time base.
+          // The timebase.
           shared_ptr<string> timebase_ {};
           // The width.
           shared_ptr<string> width_ {};
@@ -759,17 +759,17 @@ namespace Models
           shared_ptr<string> codecTag_ {};
           // The codec tag string.
           shared_ptr<string> codecTagString_ {};
-          // The codec time base.
+          // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
           // The duration.
           shared_ptr<string> duration_ {};
-          // The subtitle stream index.
+          // The index of the subtitle stream.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
-          // The start time.
+          // The start time in seconds.
           shared_ptr<string> startTime_ {};
-          // The time base.
+          // The timebase.
           shared_ptr<string> timebase_ {};
         };
 
@@ -914,13 +914,13 @@ namespace Models
         protected:
           // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // The creation time of the file.
+          // The creation time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
           shared_ptr<string> createTime_ {};
           // The duration.
           shared_ptr<string> duration_ {};
           // The file name.
           shared_ptr<string> fileName_ {};
-          // The file size, in bytes.
+          // The file size in bytes.
           shared_ptr<string> fileSize_ {};
           // The file status.
           shared_ptr<string> fileStatus_ {};
@@ -932,7 +932,7 @@ namespace Models
           shared_ptr<string> formatName_ {};
           // The height.
           shared_ptr<string> height_ {};
-          // The modification time of the file.
+          // The modification time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
           shared_ptr<string> modifiedTime_ {};
           // The storage region of the file.
           shared_ptr<string> region_ {};
@@ -1129,7 +1129,7 @@ namespace Models
           shared_ptr<string> bitrate_ {};
           // The channel layout.
           shared_ptr<string> channelLayout_ {};
-          // The number of audio channels.
+          // The number of channels.
           shared_ptr<string> channels_ {};
           // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
@@ -1139,7 +1139,7 @@ namespace Models
           shared_ptr<string> codecTag_ {};
           // The codec tag string.
           shared_ptr<string> codecTagString_ {};
-          // The codec time base.
+          // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
           // The duration.
           shared_ptr<string> duration_ {};
@@ -1157,9 +1157,9 @@ namespace Models
           shared_ptr<string> sampleFmt_ {};
           // The sample rate.
           shared_ptr<string> sampleRate_ {};
-          // The start time.
+          // The start time in seconds.
           shared_ptr<string> startTime_ {};
-          // The time base.
+          // The timebase.
           shared_ptr<string> timebase_ {};
         };
 
@@ -1202,9 +1202,9 @@ namespace Models
 
 
       protected:
-        // The audio stream information. A media asset may have multiple audio streams.
+        // The audio stream information. A media asset may contain multiple audio streams.
         shared_ptr<vector<FileInfoList::AudioStreamInfoList>> audioStreamInfoList_ {};
-        // The basic file information, including duration and size.
+        // The basic file information, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
         // The subtitle stream information. A media asset may contain multiple subtitle streams.
         shared_ptr<vector<FileInfoList::SubtitleStreamInfoList>> subtitleStreamInfoList_ {};
@@ -1304,9 +1304,14 @@ namespace Models
 
 
           protected:
-            // The specific data of the analysis result, represented as a JSON character string. The data structures for different Type values are described in [Result parameter description](~~478787#api-detail-40~~).
+            // The specific data of the analysis result, represented as a JSON string. For more information about the data structures of different types, see [Result parameter description](~~478787#api-detail-40~~).
             shared_ptr<string> data_ {};
             // The tag recognition type. Valid values:
+            // - NLP: NLP processing result.
+            // - TextLabel: text tag.
+            // - VideoLabel: video tag.
+            // - ASR: raw speech recognition result.
+            // - OCR: raw text recognition result.
             shared_ptr<string> type_ {};
           };
 
@@ -1343,13 +1348,16 @@ namespace Models
 
 
         protected:
-          // The AI job ID.
+          // The ID of the AI task.
           shared_ptr<string> aiJobId_ {};
           // The URL of the tagging result.
           shared_ptr<string> resultUrl_ {};
           // The list of tag recognition results.
           shared_ptr<vector<StandardSmartTagJob::Results>> results_ {};
           // The AI analysis status. Valid values:
+          // - Analyzing: The analysis is in progress.
+          // - AnalyzeSuccess: The analysis succeeded.
+          // - AnalyzeFailed: The analysis failed.
           shared_ptr<string> status_ {};
         };
 
@@ -1401,16 +1409,33 @@ namespace Models
 
       protected:
         // The AI category. Valid values:
+        // - Daily life
+        // - Appearance
+        // - Cute pets
+        // - News
+        // - Advertisement
+        // - Environment and resources
+        // - Automobiles
         shared_ptr<string> aiCategory_ {};
-        // The AI job ID.
+        // The ID of the AI task.
         shared_ptr<string> aiJobId_ {};
         // The raw result of AI analysis.
         shared_ptr<string> result_ {};
-        // The storage type. Specifies whether to store the results in the search library after intelligent analysis is complete. Valid values:
+        // The storage type. Specifies whether to store the data in the search library after intelligent analysis is complete. Valid values:
+        // - TEXT: text library.
         shared_ptr<string> saveType_ {};
-        // The smart tagging job.
+        // The tagging task.
         shared_ptr<AiRoughData::StandardSmartTagJob> standardSmartTagJob_ {};
         // The AI analysis status. Valid values:
+        // - Analyzing: The analysis is in progress.
+        // - AnalyzeSuccess: The analysis succeeded.
+        // - AnalyzeFailed: The analysis failed.
+        // - Saving: The data is being stored. 
+        // - SaveSuccess: The data is stored.
+        // - SaveFailed: The data failed to be stored. 
+        // - Deleting: The data is being deleted.
+        // - DeleteSuccess: The data is deleted.
+        // - DeleteFailed: The data failed to be deleted.
         shared_ptr<string> status_ {};
       };
 
@@ -1451,9 +1476,9 @@ namespace Models
 
 
     protected:
-      // The AI analysis raw data.
+      // The raw data of AI analysis.
       shared_ptr<MediaInfo::AiRoughData> aiRoughData_ {};
-      // The list of FileInfo objects.
+      // The file information list.
       shared_ptr<vector<MediaInfo::FileInfoList>> fileInfoList_ {};
       // BasicInfo
       shared_ptr<MediaInfo::MediaBasicInfo> mediaBasicInfo_ {};

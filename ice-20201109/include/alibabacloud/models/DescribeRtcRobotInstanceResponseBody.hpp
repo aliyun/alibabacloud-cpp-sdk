@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // Specifies whether to allow voice interruption.
+      // Specifies whether voice interruption is allowed.
       shared_ptr<bool> enableVoiceInterrupt_ {};
-      // The welcome message.
+      // The greeting message.
       shared_ptr<string> greeting_ {};
       // The voice ID.
       shared_ptr<string> voiceId_ {};
@@ -151,21 +151,21 @@ namespace Models
 
 
   protected:
-    // The authentication token for the RTC Channel.
+    // The authentication token for joining the RTC channel.
     shared_ptr<string> authToken_ {};
     // The channel ID.
     shared_ptr<string> channelId_ {};
-    // The advanced configurations of the AI agent.
+    // The advanced configuration of the AI agent.
     shared_ptr<DescribeRtcRobotInstanceResponseBody::Config> config_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The status of the instance. Valid values:
+    // The instance status. Valid values:
     // 
-    // - `Executing`: The instance is running.
+    // - Executing: Running.
     // 
-    // - `Finished`: The instance has stopped.
+    // - Finished: Finished.
     shared_ptr<string> status_ {};
-    // The custom user data.
+    // The custom user information.
     shared_ptr<string> userData_ {};
     // The ID of the AI agent in the channel.
     shared_ptr<string> userId_ {};

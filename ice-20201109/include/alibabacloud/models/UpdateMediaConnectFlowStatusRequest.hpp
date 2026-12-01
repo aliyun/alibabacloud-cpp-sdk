@@ -48,15 +48,13 @@ namespace Models
 
 
   protected:
-    // The flow ID.
+    // The instance ID of the flow.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // The flow state. Valid values:
-    // 
-    // - online: starts the flow.
-    // 
-    // - offline: stops the flow.
+    // The status of the flow. Valid values:
+    // - online: Starts the flow.
+    // - offline: Stops the flow.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

@@ -175,59 +175,42 @@ namespace Models
 
 
       protected:
-        // - The time when the job was created.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the task was created. The time is in UTC.
         shared_ptr<string> createTime_ {};
         // The gender. Valid values:
-        // 
-        // - female
-        // 
-        // - male
+        // - female: Female.
+        // - male: Male.
         shared_ptr<string> gender_ {};
-        // The time when the job was created.
+        // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // The ID of the human voice cloning job.
+        // The ID of the voice cloning task.
         shared_ptr<string> jobId_ {};
-        // The returned message.
+        // The additional description of the status.
         shared_ptr<string> message_ {};
         // The scenario. Valid values:
-        // 
-        // - story
-        // 
-        // - interaction
-        // 
-        // - navigation
+        // - story: Story.
+        // - interaction: Interaction.
+        // - navigation: Navigation.
         shared_ptr<string> scenario_ {};
-        // The job state. Valid values:
-        // 
-        // - Initialization
-        // 
-        // - AudioDetecting
-        // 
-        // - PreTraining
-        // 
-        // - Training
-        // 
-        // - Success
-        // 
-        // - Fail
+        // The status of the task. Valid values:
+        // - Initialization: Initialized.
+        // - AudioDetecting: Audio detection in progress.
+        // - PreTraining: Submitted and pending training.
+        // - Training: Training in progress.
+        // - Success: Training succeeded.
+        // - Fail: Training failed.
         shared_ptr<string> status_ {};
-        // - The voice type. Valid values:
-        // 
-        //   - Basic
-        // 
-        //   - Standard
+        // The voice type. Valid values:
+        // - Basic: Basic edition.
+        // - Standard: Standard edition.
         shared_ptr<string> type_ {};
-        // The voice description.
-        // 
-        // - The description can be up to 256 characters in length.
+        // The description of the voice.
+        // - The description cannot exceed 256 characters in length.
         shared_ptr<string> voiceDesc_ {};
-        // The voice ID.
+        // The ID of the voice.
         shared_ptr<string> voiceId_ {};
-        // The voice name.
-        // 
-        // - The name can be up to 32 characters in length.
+        // The name of the voice, which is typically in Chinese.
+        // - The name cannot exceed 32 characters in length.
         shared_ptr<string> voiceName_ {};
       };
 
@@ -250,9 +233,9 @@ namespace Models
 
 
     protected:
-      // The queried human voice cloning jobs.
+      // The list of voice cloning tasks.
       shared_ptr<vector<Data::CustomizedVoiceJobList>> customizedVoiceJobList_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -282,11 +265,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<ListCustomizedVoiceJobsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true false
+    // Indicates whether the operation was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

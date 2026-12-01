@@ -121,9 +121,9 @@ namespace Models
 
 
       protected:
-        // DASH manifest playback endpoint prefix
+        // The prefix of the DASH manifest endpoint.
         shared_ptr<string> dashPrefix_ {};
-        // The prefix of the playback endpoint for HLS manifests.
+        // The prefix of the HLS manifest endpoint.
         shared_ptr<string> hlsPrefix_ {};
       };
 
@@ -167,7 +167,7 @@ namespace Models
       protected:
         // The CDN prefix for ad segments.
         shared_ptr<string> adSegmentUrlPrefix_ {};
-        // The CDN prefix for content segments.
+        // The CDN prefix for video content segments.
         shared_ptr<string> contentSegmentUrlPrefix_ {};
       };
 
@@ -256,25 +256,25 @@ namespace Models
 
 
     protected:
-      // Indicates whether ad marker passthrough is enabled.
+      // The ad marker passthrough settings.
       shared_ptr<string> adMarkerPassthrough_ {};
-      // The request URL of the ad decision server (ADS).
+      // The URL of the ad decision server.
       shared_ptr<string> adsUrl_ {};
-      // The CDN configurations.
+      // The CDN configuration.
       shared_ptr<Configs::CdnConfig> cdnConfig_ {};
-      // The player parameter variables and aliases.
+      // The aliases of the dynamic configuration.
       shared_ptr<string> configAliases_ {};
-      // The URL prefix for the source content.
+      // The prefix of the content URL.
       shared_ptr<string> contentUrlPrefix_ {};
-      // The time when the configuration was created.
+      // The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the configuration was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
-      // The playback endpoint configuration.
+      // The manifest endpoint configuration.
       shared_ptr<Configs::ManifestEndpointConfig> manifestEndpointConfig_ {};
       // The name of the ad insertion configuration.
       shared_ptr<string> name_ {};
-      // The personalization threshold that defines the maximum duration of underfilled time allowed in an ad break.
+      // The threshold for personalization configuration.
       shared_ptr<int32_t> personalizationThreshold_ {};
       // The URL of the slate ad.
       shared_ptr<string> slateAdUrl_ {};
@@ -342,21 +342,21 @@ namespace Models
 
 
   protected:
-    // Array
+    // The list of ad insertion configurations.
     shared_ptr<vector<ListAdInsertionsResponseBody::Configs>> configs_ {};
-    // The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid.
+    // The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.
+    // The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The sorting order of the configurations by creation time. asc: ascending. desc: descending.
+    // The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The name of the agent in the Alibaba Real-time Communication (ARTC) channel.
+    // The name of the agent in the ARTC channel.
     shared_ptr<string> AIAgentUserId_ {};
-    // The user ID of the avatar in the channel.
+    // The user ID of the digital human joining the channel.
     shared_ptr<string> avatarUserId_ {};
-    // The ID of the ARTC channel.
+    // The ARTC channel ID.
     shared_ptr<string> channelId_ {};
-    // The ID of the generated agent instance.
+    // The instance ID of the generated agent.
     shared_ptr<string> instanceId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The client-side ARTC token.
+    // The ARTC token on the client side.
     shared_ptr<string> token_ {};
     // The username in the ARTC channel.
     shared_ptr<string> userId_ {};

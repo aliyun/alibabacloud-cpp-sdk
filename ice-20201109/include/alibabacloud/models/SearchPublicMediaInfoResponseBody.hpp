@@ -241,33 +241,33 @@ namespace Models
         protected:
           // The business type of the media asset.
           shared_ptr<string> businessType_ {};
-          // The category of the media asset.
+          // The category.
           shared_ptr<string> category_ {};
-          // The cover URL of the media asset.
+          // The cover URL.
           shared_ptr<string> coverURL_ {};
-          // The time when the media asset was created.
+          // The creation time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
           shared_ptr<string> createTime_ {};
-          // The time when the media asset was deleted.
+          // The deletion time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
           shared_ptr<string> deletedTime_ {};
-          // The content description of the media asset.
+          // The content description.
           shared_ptr<string> description_ {};
           // MediaId
           shared_ptr<string> mediaId_ {};
-          // The tags of the media asset.
+          // The tags.
           shared_ptr<string> mediaTags_ {};
           // The media type of the media asset.
           shared_ptr<string> mediaType_ {};
-          // The time when the media asset was last modified.
+          // The modification time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
           shared_ptr<string> modifiedTime_ {};
-          // The source of the media asset.
+          // The source.
           shared_ptr<string> source_ {};
-          // The sprite images of the media asset.
+          // The sprite images.
           shared_ptr<string> spriteImages_ {};
-          // The status of the resource.
+          // The resource status.
           shared_ptr<string> status_ {};
-          // The title of the media asset.
+          // The title.
           shared_ptr<string> title_ {};
-          // The user data of the media asset.
+          // The user data.
           shared_ptr<string> userData_ {};
         };
 
@@ -313,9 +313,9 @@ namespace Models
           shared_ptr<string> data_ {};
           // The type. Valid values:
           // 
-          // - "ai": AI data that is generated after unified processing of AI raw results.
-          // - "user-defined": user-defined metadata.
-          // - "system": system built-in metadata.
+          // - ai: AI data processed from original AI results.
+          // - user-defined: user-defined metadata.
+          // - system: system-provided metadata.
           shared_ptr<string> type_ {};
         };
 
@@ -388,7 +388,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether a resource plan that includes this media asset has been purchased.
+      // Indicates whether the user has purchased a resource plan that includes the media asset.
       shared_ptr<bool> authorized_ {};
       // Indicates whether the media asset has been added to favorites.
       shared_ptr<bool> favorite_ {};

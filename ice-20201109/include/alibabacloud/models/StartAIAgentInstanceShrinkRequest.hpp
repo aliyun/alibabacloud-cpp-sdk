@@ -94,27 +94,27 @@ namespace Models
 
 
   protected:
-    // The agent ID configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
+    // The ID of the agent configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};
-    // The agent template configuration. Values you provide merge with the template configuration set in the console. If you omit this parameter, the agent uses its default configuration from the console.
+    // The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
     // 
-    // > This field is compatible with TemplateConfig. Fields in AgentConfig take precedence. If TemplateConfig contains fields not defined in AgentConfig, those fields are used. Use AgentConfig instead of TemplateConfig.
+    // > Compatible with TemplateConfig rules: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. Use AgentConfig instead of TemplateConfig.
     shared_ptr<string> agentConfigShrink_ {};
-    // The chat history synchronization configuration.
+    // The configuration for synchronizing chat records.
     shared_ptr<string> chatSyncConfigShrink_ {};
-    // The configuration required for the agent at runtime.
+    // The runtime configuration required for the agent.
     // 
     // This parameter is required.
     shared_ptr<string> runtimeConfigShrink_ {};
-    // A unique identifier for the chat session. This parameter is optional.
+    // The unique identifier of the conversation. No default value.
     shared_ptr<string> sessionId_ {};
-    // The agent template configuration. Values you provide merge with the template configuration set in the console. If you omit this parameter, the agent uses its default configuration from the console.
+    // The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
     // 
-    // > The agent template configuration. This field is deprecated. See the AgentConfig field.
+    // > **[Deprecated]** The agent template configuration. For more information, see the AgentConfig parameter.
     shared_ptr<string> templateConfigShrink_ {};
-    // User-defined data.
+    // The user-defined information.
     shared_ptr<string> userData_ {};
   };
 

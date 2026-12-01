@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The additional information about the media asset to return in the batch query. By default, only BasicInfo is returned. The additional information includes:
+    // The additional information about the media assets to query. By default, only BasicInfo is returned. Additional file information includes:
     // 
-    // \\-FileInfo
+    // - FileInfo
     // 
-    // \\-DynamicMetaData
+    // - DynamicMetaData
     shared_ptr<string> additionType_ {};
-    // The authentication expiration time. Unit: seconds.
+    // The authentication expiration time, in seconds.
     // - Minimum value: **1**.
     // - Maximum value: 86400.
     // - Default value: 3600.

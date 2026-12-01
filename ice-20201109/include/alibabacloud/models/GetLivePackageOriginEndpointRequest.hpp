@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The channel name.
+    // The name of the channel.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The endpoint name.
+    // The name of the endpoint.
     // 
     // This parameter is required.
     shared_ptr<string> endpointName_ {};
-    // The channel group name.
+    // The name of the channel group.
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};

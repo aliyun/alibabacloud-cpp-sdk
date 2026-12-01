@@ -159,18 +159,19 @@ namespace Models
         shared_ptr<string> desc_ {};
         // The name of the voice.
         shared_ptr<string> name_ {};
-        // Notes for the voice.
+        // The remarks for the voice.
         shared_ptr<string> remark_ {};
-        // The sample rates supported by the voice.
+        // The sample rates supported by the current voice.
         shared_ptr<string> supportSampleRate_ {};
-        // The tag for the voice category.
+        // The voice type tag.
         shared_ptr<string> tag_ {};
-        // The voice ID.
+        // The ID of the voice.
         shared_ptr<string> voice_ {};
+        // The speech service source of the voice.
         shared_ptr<string> voiceSource_ {};
         // The voice type.
         shared_ptr<string> voiceType_ {};
-        // The URL of the sample audio.
+        // The URL of the sample audio for the voice.
         shared_ptr<string> voiceUrl_ {};
       };
 
@@ -195,7 +196,7 @@ namespace Models
     protected:
       // The name of the voice group.
       shared_ptr<string> type_ {};
-      // The voice list.
+      // The list of voices.
       shared_ptr<vector<VoiceGroups::VoiceList>> voiceList_ {};
     };
 
@@ -218,9 +219,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // An array of voice groups.
+    // The result set of voice groups.
     shared_ptr<vector<ListSmartVoiceGroupsResponseBody::VoiceGroups>> voiceGroups_ {};
   };
 

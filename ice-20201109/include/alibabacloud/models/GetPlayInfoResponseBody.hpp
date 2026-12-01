@@ -269,40 +269,40 @@ namespace Models
       shared_ptr<int32_t> bitDepth_ {};
       // The bitrate of the media stream. Unit: Kbps.
       shared_ptr<string> bitrate_ {};
-      // The creation time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
       shared_ptr<string> creationTime_ {};
       // The definition of the video stream. Valid values:
       // 
-      // - **FD**: low definition.
-      // - **LD**: standard definition.
-      // - **SD**: high definition.
-      // - **HD**: ultra-high definition.
-      // - **OD**: original quality.
+      // - **FD**: Smooth.
+      // - **LD**: Standard definition.
+      // - **SD**: High definition.
+      // - **HD**: Ultra high definition.
+      // - **OD**: Original definition.
       // - **2K**: 2K.
       // - **4K**: 4K.
-      // - **SQ**: standard sound quality.
-      // - **HQ**: high sound quality.
-      // - **AUTO**: adaptive bitrate.
+      // - **SQ**: Standard audio quality.
+      // - **HQ**: High audio quality.
+      // - **AUTO**: Adaptive bitrate.
       shared_ptr<string> definition_ {};
       // The duration of the media stream. Unit: seconds.
       shared_ptr<string> duration_ {};
-      // Indicates whether the media stream is encrypted. Valid values:
+      // Specifies whether the media stream is encrypted. Valid values:
       // 
-      // - **0**: not encrypted.
-      // - **1**: encrypted.
+      // - **0**: No.
+      // - **1**: Yes.
       shared_ptr<int64_t> encrypt_ {};
       // The encryption type of the media stream. Valid values:
       // 
       // - **AliyunVoDEncryption**: Alibaba Cloud video encryption.
       // - **HLSEncryption**: HLS standard encryption.
       // 
-      // > If the encryption type is **AliyunVoDEncryption**, only the Alibaba Cloud Player SDK can be used for playback.
+      // > If the encryption type is **AliyunVoDEncryption**, the media stream can be played only by using the ApsaraVideo Player SDK.
       shared_ptr<string> encryptType_ {};
       // The OSS URL of the file.
       shared_ptr<string> fileURL_ {};
       // The format of the media stream.
       // - If the media file is a video, valid values are **mp4** and **m3u8**.
-      // - If the media file is audio only, the value is **mp3**.
+      // - If the media file is an audio file, the value is **mp3**.
       shared_ptr<string> format_ {};
       // The frame rate of the media stream. Unit: frames per second.
       shared_ptr<string> fps_ {};
@@ -318,38 +318,38 @@ namespace Models
       shared_ptr<int64_t> height_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // The modification time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The update time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
       shared_ptr<string> modificationTime_ {};
       // The Narrowband HD type. Valid values:
       // 
-      // - **0**: normal.
+      // - **0**: Standard.
       // - **1.0**: Narrowband HD 1.0.
       // - **2.0**: Narrowband HD 2.0.
       // 
-      // This parameter takes effect only when the definition of a Narrowband HD 1.0 built-in transcoding template is configured. For more information, see [Transcoding template configuration - Definition](https://help.aliyun.com/document_detail/52839.html).
+      // This parameter takes effect only when the definition of the built-in transcoding template for Narrowband HD 1.0 is configured. For more information, see [Transcoding template configuration - Definition](https://help.aliyun.com/document_detail/52839.html).
       shared_ptr<string> narrowBandType_ {};
       // The playback URL of the video stream.
       shared_ptr<string> playURL_ {};
       // The size of the media stream. Unit: bytes.
       shared_ptr<int64_t> size_ {};
-      // The media stream status. Valid values:
+      // The status of the media stream. Valid values:
       // 
-      // - **Normal**: normal.
-      // - **Invisible**: invisible.
+      // - **Normal**: Normal.
+      // - **Invisible**: Invisible.
       shared_ptr<string> status_ {};
-      // The stream tag that identifies the transcoding processing type.
+      // The stream tag, which is used to identify the transcoding processing type.
       shared_ptr<string> streamTags_ {};
-      // The media stream type. If the media stream is a video, the value is **video**. If the media stream is audio only, the value is **audio**.
+      // The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is an audio file, the value is **audio**.
       shared_ptr<string> streamType_ {};
       // The transcoding templatetype. Valid values:
-      // - Normal: normal template.
-      // - AudioTranscode: audio transcoding.
-      // - Remux: encapsulation conversion.
+      // - Normal: Standard template.
+      // - AudioTranscode: Audio transcoding.
+      // - Remux: Re-encapsulation.
       // - NarrowBandV1: Narrowband HD 1.0.
       // - NarrowBandV2: Narrowband HD 2.0.
-      // - UHD: audio and video enhancement (ultra-high definition).
+      // - UHD: Audio and video enhancement (Ultra HD).
       shared_ptr<string> transTemplateType_ {};
-      // The watermark ID associated with the current media stream.
+      // The ID of the watermark associated with the current media stream.
       shared_ptr<string> watermarkId_ {};
       // The width of the media stream. Unit: px.
       shared_ptr<int64_t> width_ {};
@@ -457,43 +457,43 @@ namespace Models
 
 
     protected:
-      // The category ID. You can obtain the category ID by using the following methods:
-      // - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media Asset Management** > **Category Management** to view the category ID.
-      // - When you create a category by calling the create category operation, the category ID is the value of CateId in the response.
-      // - When you query a category by calling the get category operation, the category ID is the value of CateId in the response.
+      // The category ID. You can obtain the category ID by using one of the following methods:
+      // - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media Assets** > **Categories** to view the category ID.
+      // - Call the API operation for creating a category. The category ID is the value of the CateId response parameter.
+      // - Call the API operation for querying a category. The category ID is the value of the CateId response parameter.
       shared_ptr<int64_t> cateId_ {};
-      // The cover URL.
+      // The URL of the cover image.
       shared_ptr<string> coverURL_ {};
-      // The creation time.
+      // The creation time. The time is in the ISO 8601 format and includes the time zone offset.
       shared_ptr<string> creationTime_ {};
       // The content description.
       shared_ptr<string> description_ {};
-      // The media asset ID.
+      // The media ID.
       shared_ptr<string> mediaId_ {};
       // The tags.
       // 
       // - A maximum of 16 tags are supported.
       // 
-      // - Separate multiple tags with commas (,).
+      // - Separate multiple tags with commas.
       // 
-      // - Each tag can be up to 32 bytes in length.
+      // - Each tag cannot exceed 32 bytes in size.
       // 
-      // - UTF-8 encoding is used.
+      // - The tags are encoded in UTF-8.
       shared_ptr<string> mediaTags_ {};
       // The media file type. Valid values:
       // 
-      // video: video.
-      // audio: audio only.
+      // video: Video.
+      // audio: Audio only.
       shared_ptr<string> mediaType_ {};
       // The resource status. Valid values:
       // 
-      // - Init: The source file is not ready.
+      // - Init: The initial state. The source file is not ready.
       // 
-      // - Preparing: The source file is being prepared, for example, being uploaded or composed.
+      // - Preparing: The source file is being prepared, such as being uploaded or edited and produced.
       // 
-      // - PrepareFail: The source file failed to be prepared, for example, failed to obtain source file information.
+      // - PrepareFail: The preparation of the source file failed, such as a failure to obtain the source file information.
       // 
-      // - Normal: The source file is ready.
+      // - Normal: The normal state. The source file is ready.
       shared_ptr<string> status_ {};
       // The title.
       shared_ptr<string> title_ {};
@@ -529,7 +529,7 @@ namespace Models
   protected:
     // The media asset information.
     shared_ptr<GetPlayInfoResponseBody::MediaBase> mediaBase_ {};
-    // The audio or video playback information (stream information).
+    // The playback information (stream information) of the audio or video.
     shared_ptr<vector<GetPlayInfoResponseBody::PlayInfoList>> playInfoList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

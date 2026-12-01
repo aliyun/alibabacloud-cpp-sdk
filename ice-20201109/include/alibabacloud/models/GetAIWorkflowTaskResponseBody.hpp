@@ -163,7 +163,7 @@ namespace Models
       protected:
         // The time when the template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         shared_ptr<string> createTime_ {};
-        // The workflow\\"s topological structure.
+        // The workflow\"s topological structure.
         shared_ptr<string> graph_ {};
         // The time when the template was last modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         shared_ptr<string> modifiedTime_ {};
@@ -267,7 +267,7 @@ namespace Models
       shared_ptr<string> finishTime_ {};
       // The input parameters of the workflow task.
       shared_ptr<string> inputs_ {};
-      // The results of the workflow nodes. The structure of this JSON varies based on the workflow\\"s configuration.
+      // The results of the workflow nodes. The structure of this JSON varies based on the workflow\"s configuration.
       shared_ptr<string> nodeResults_ {};
       // The node output.
       shared_ptr<string> outputs_ {};

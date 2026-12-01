@@ -246,41 +246,41 @@ namespace Models
 
 
       protected:
-        // Business type of the media asset.
+        // The business type.
         shared_ptr<string> businessType_ {};
-        // Category of the media asset.
+        // The category.
         shared_ptr<string> category_ {};
-        // URL of the thumbnail image.
+        // The URL of the cover image.
         shared_ptr<string> coverURL_ {};
-        // Time when the media asset was created.
+        // The time when the media asset was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         shared_ptr<string> createTime_ {};
-        // Time when the media asset was deleted.
+        // The time when the media asset was deleted. The time follows the ISO 8601 standard in UTC (ending with Z).
         shared_ptr<string> deletedTime_ {};
-        // Description of the media asset.
+        // The description.
         shared_ptr<string> description_ {};
-        // URL of the media asset in the source system.
+        // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
-        // ID of the media asset.
+        // The media ID.
         shared_ptr<string> mediaId_ {};
-        // Tags associated with the media asset.
+        // The tags.
         shared_ptr<string> mediaTags_ {};
-        // Media type of the asset.
+        // The media type.
         shared_ptr<string> mediaType_ {};
-        // Time when the media asset was last modified.
+        // The time when the media asset was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         shared_ptr<string> modifiedTime_ {};
-        // Thumbnail images.
+        // The snapshots.
         shared_ptr<string> snapshots_ {};
-        // Source of the media asset.
+        // The source.
         shared_ptr<string> source_ {};
-        // Sprite image.
+        // The image sprites.
         shared_ptr<string> spriteImages_ {};
-        // Status of the resource.
+        // The resource status.
         shared_ptr<string> status_ {};
-        // Title of the media asset.
+        // The title.
         shared_ptr<string> title_ {};
-        // Status of the transcoding task.
+        // The transcoding status.
         shared_ptr<string> transcodeStatus_ {};
-        // User-defined data.
+        // The user data.
         shared_ptr<string> userData_ {};
       };
 
@@ -423,27 +423,27 @@ namespace Models
 
 
         protected:
-          // Bitrate of the file.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // Duration of the file.
+          // The duration.
           shared_ptr<string> duration_ {};
-          // Name of the file.
+          // The file name.
           shared_ptr<string> fileName_ {};
-          // Size of the file, in bytes.
+          // The file size in bytes.
           shared_ptr<string> fileSize_ {};
-          // Status of the file.
+          // The file status.
           shared_ptr<string> fileStatus_ {};
-          // Type of the file.
+          // The file type.
           shared_ptr<string> fileType_ {};
-          // OSS URL of the file.
+          // The OSS URL of the file.
           shared_ptr<string> fileUrl_ {};
-          // Container format.
+          // The container format.
           shared_ptr<string> formatName_ {};
-          // Height of the video.
+          // The height.
           shared_ptr<string> height_ {};
-          // Region where the file is stored.
+          // The storage region of the file.
           shared_ptr<string> region_ {};
-          // Width of the video.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -458,7 +458,7 @@ namespace Models
 
 
       protected:
-        // Basic file information, such as duration and size.
+        // The basic information of the file, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
       };
 
@@ -490,11 +490,11 @@ namespace Models
 
 
     protected:
-      // File information.
+      // The file information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // Basic information about the media asset.
+      // The basic information of the media asset.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
-      // ID of the media asset.
+      // The media ID.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -554,13 +554,13 @@ namespace Models
 
 
     protected:
-      // Name of the live streaming application.
+      // The application name of the live stream.
       shared_ptr<string> appName_ {};
-      // Streaming domain name for live streaming.
+      // The domain name of the live stream.
       shared_ptr<string> domainName_ {};
-      // Streaming URL for the live stream.
+      // The URL of the live stream.
       shared_ptr<string> liveUrl_ {};
-      // Name of the live stream.
+      // The stream name of the live stream.
       shared_ptr<string> streamName_ {};
     };
 
@@ -608,15 +608,15 @@ namespace Models
 
 
   protected:
-    // Media assets associated with live streams.
+    // The materials associated with the live stream.
     shared_ptr<vector<GetEditingProjectMaterialsResponseBody::LiveMaterials>> liveMaterials_ {};
-    // Collection of matching media assets.
+    // The media assets that meet the requirements.
     shared_ptr<vector<GetEditingProjectMaterialsResponseBody::MediaInfos>> mediaInfos_ {};
-    // ID of the project.
+    // The project ID.
     shared_ptr<string> projectId_ {};
-    // Media assets associated with the editing project. After a live stream ends, it is linked to a standard editing project.
+    // The materials associated with the editing project. A live editing project is associated with a regular editing project after the live stream ends.
     shared_ptr<vector<string>> projectMaterials_ {};
-    // ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

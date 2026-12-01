@@ -103,43 +103,30 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The end time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> endTime_ {};
-    // The ID of the quick video production job.
+    // The ID of the one-click video production job.
     shared_ptr<string> jobId_ {};
-    // The job type.
-    // 
-    // Valid values:
-    // 
-    // - Script: script-based editing job that mixes media assets.
-    // 
-    // - Smart_Mix: intelligent editing job that mixes media assets.
+    // The job type. Valid values:
+    // - Script: script-based material editing
+    // - Smart_Mix: intelligent material editing
     shared_ptr<string> jobType_ {};
-    // The maximum number of entries to return.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The token that indicates the position from which the current call starts to read data. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
-    // The sorting parameter. Valid values:
+    // The sorting order of the query results. Valid values:
     // 
-    // - desc (default): sorted by creation time in descending order.
-    // 
-    // - asc: sorted by creation time in ascending order.
-    // 
-    // <!---->
+    // - desc: sorts the results in descending order of creation time. This is the default value.
+    // - asc: sorts the results in ascending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> startTime_ {};
-    // The job state.
-    // 
-    // Valid values:
-    // 
-    // - Finished
-    // 
-    // - Init
-    // 
-    // - Failed
-    // 
-    // - Processing
+    // The job status. Valid values:
+    // - Finished: The job is completed.
+    // - Init: The job is initialized.
+    // - Failed: The job failed.
+    // - Processing: The job is being processed.
     shared_ptr<string> status_ {};
   };
 

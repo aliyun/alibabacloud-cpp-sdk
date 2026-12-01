@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The name of the search library.
     shared_ptr<string> searchLibName_ {};

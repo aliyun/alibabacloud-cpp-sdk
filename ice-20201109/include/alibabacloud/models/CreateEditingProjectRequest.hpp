@@ -121,35 +121,34 @@ namespace Models
 
 
   protected:
-    // The business configuration of the project. This parameter can be ignored for standard editing projects.
+    // The business configuration of the project. You can ignore this parameter for standard editing projects.
     // 
-    // - For live editing projects, OutputMediaConfig.StorageLocation is required.
+    // - If the project is a live streaming editing project, OutputMediaConfig.StorageLocation is required.
     // 
-    // - If OutputMediaConfig.Path is not specified, the produced live clips are stored in the root path by default. 
+    // - If OutputMediaConfig.Path is not specified, the produced live streaming clips are stored in the root directory by default. 
     // 
-    // - OutputMediaTarget can be set to vod-media or oss-object. Default value: oss-object.
+    // - OutputMediaTarget can be set to vod-media or oss-object. If not specified, the default value is oss-object.
     // 
-    // - When OutputMediaTarget is set to vod-media, Path does not take effect.
+    // - If OutputMediaTarget is set to vod-media, the Path parameter does not take effect.
     shared_ptr<string> businessConfig_ {};
-    // The material parameters corresponding to the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see [Create and use a standard template](https://help.aliyun.com/document_detail/445399.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/445389.html).
+    // The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
     shared_ptr<string> clipsParam_ {};
-    // The cover URL of the cloud editing project.
+    // The cover of the cloud editing project.
     shared_ptr<string> coverURL_ {};
     // The description of the cloud editing project.
     shared_ptr<string> description_ {};
-    // The materials associated with the project. Separate multiple materials with commas (,). A maximum of 10 material IDs are supported for each type.
+    // The materials associated with the project. Separate multiple material IDs with commas (,). You can associate up to 10 material IDs of each type.
     shared_ptr<string> materialMaps_ {};
     // The type of the editing project.
     // 
     // - EditingProject: standard editing project.
     // 
-    // - LiveEditingProject: live editing project.
+    // - LiveEditingProject: live streaming editing project.
     shared_ptr<string> projectType_ {};
-    // The template ID, which is used to quickly build a timeline with minimal effort.
-    // >Notice: Either Timeline or TemplateId must be specified, but not both. If TemplateId is specified, ClipsParam must also be specified.
+    // The template ID. You can use a template to quickly build a timeline.
+    // >Notice: You must specify either Timeline or TemplateId, but not both. If TemplateId is specified, ClipsParam must also be specified.
     shared_ptr<string> templateId_ {};
-    // The templatetype. Specify this parameter when you create a template-based cloud editing project. Default value: Timeline.
-    // 
+    // The templatetype. This parameter is required when you create a cloud editing project based on a template. Default value: Timeline.
     // Valid values:
     // - Timeline: standard template.
     // - VETemplate: advanced template.

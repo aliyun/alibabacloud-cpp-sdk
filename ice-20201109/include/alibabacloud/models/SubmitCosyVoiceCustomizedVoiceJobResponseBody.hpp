@@ -71,9 +71,9 @@ namespace Models
 
 
     protected:
-      // The ID of the voice cloning task.
+      // The ID of the voice cloning job.
       shared_ptr<string> jobId_ {};
-      // The voice ID.
+      // The ID of the voice.
       shared_ptr<string> voiceId_ {};
     };
 
@@ -107,9 +107,9 @@ namespace Models
     shared_ptr<SubmitCosyVoiceCustomizedVoiceJobResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - true: The request was successful.
-    // - false: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

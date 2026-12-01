@@ -140,34 +140,35 @@ namespace Models
 
 
   protected:
-    // IP address whitelist in CIDR notation. Separate multiple CIDR blocks with commas.
+    // The IP address whitelist in CIDR format. Separate multiple CIDR blocks with commas (,).
     shared_ptr<string> cidrs_ {};
-    // Flow instance ID
+    // The flow instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // Input URL. Required only when the input type is RTMP-PULL or SRT-Listener.
+    // The input URL. This parameter is required only when the input type is RTMP-PULL or SRT-Listener.
     shared_ptr<string> inputFromUrl_ {};
-    // Input name
+    // The input name.
     // 
     // This parameter is required.
     shared_ptr<string> inputName_ {};
-    // Input type
+    // The input type.
     // 
     // This parameter is required.
     shared_ptr<string> inputProtocol_ {};
-    // Maximum bitrate in bits per second (bps)
+    // The input bitrate, in bit/s.
     shared_ptr<int32_t> maxBitrate_ {};
-    // Upstream Flow ID. Required only when the input type is Flow.
+    // The peer flow ID. This parameter is required only when the input type is Flow.
     shared_ptr<string> pairFlowId_ {};
-    // Upstream Flow output name. Required only when the input type is Flow.
+    // The output name of the peer flow. This parameter is required only when the input type is Flow.
     shared_ptr<string> pairOutputName_ {};
-    // SRT latency in milliseconds. Required only when the input type is SRT-Listener or SRT-Caller.
+    // The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<int32_t> srtLatency_ {};
-    // SRT encryption key. Required only when the input type is SRT-Listener or SRT-Caller.
+    // The SRT passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<string> srtPassphrase_ {};
-    // SRT encryption key length in bytes. Required only when the input type is SRT-Listener or SRT-Caller.
+    // The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
     shared_ptr<string> srtPbkeyLen_ {};
+    // Specifies whether to return the internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
     shared_ptr<string> withInternalVip_ {};
   };
 

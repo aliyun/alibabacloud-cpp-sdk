@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The ID of the media fingerprint library from which you want to delete files.
+    // The ID of the DNA library from which you want to delete files.
     // 
     // This parameter is required.
     shared_ptr<string> DBId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The primary key values of the files that you want to delete. Separate multiple values with commas (,). You can delete up to 50 files at a time.
+    // The primary keys of the files that you want to delete. Separate multiple primary keys with commas (,). You can delete up to 50 files at a time.
     // 
     // This parameter is required.
     shared_ptr<string> primaryKeys_ {};

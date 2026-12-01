@@ -112,27 +112,27 @@ namespace Models
 
 
   protected:
-    // The type of recognition this sample is for.
+    // The recognition type. Valid values:
     // 
-    // - landmark
+    // - landmark: custom landmark
     // 
-    // - object
+    // - object: custom object
     // 
-    // - logo
+    // - logo: custom logo
     // 
-    // - face
+    // - face: custom face
     // 
-    // - label
+    // - label: custom label
     // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
-    // The ID of the specific entity within the library.
+    // The ID of the entity.
     // 
     // This parameter is required.
     shared_ptr<string> entityId_ {};
     // The URL of the sample image.
     shared_ptr<string> imageUrl_ {};
-    // The custom text label.
+    // The text prompt for the custom label.
     shared_ptr<string> labelPrompt_ {};
     // The ID of the recognition library.
     // 

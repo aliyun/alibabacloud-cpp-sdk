@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The template subtype.
     shared_ptr<int32_t> subtype_ {};
-    // The ID of the custom template.
+    // The template ID.
     shared_ptr<string> templateId_ {};
-    // The ID of the template type. This parameter is required if you omit `TemplateId` to get a default template.
+    // The templatetype ID used when querying the default template. This parameter is required when TemplateId is empty.
     shared_ptr<int32_t> type_ {};
   };
 

@@ -73,8 +73,9 @@ namespace Models
 
 
     protected:
+      // The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
       shared_ptr<string> innerInputUrl_ {};
-      // Input URL
+      // The input URL.
       shared_ptr<string> inputUrl_ {};
     };
 
@@ -111,13 +112,13 @@ namespace Models
 
 
   protected:
-    // Response body
+    // The response body.
     shared_ptr<AddMediaConnectFlowInputResponseBody::Content> content_ {};
-    // API call description
+    // The API call description.
     shared_ptr<string> description_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Error code. A value of 0 indicates success.
+    // The returned error code. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

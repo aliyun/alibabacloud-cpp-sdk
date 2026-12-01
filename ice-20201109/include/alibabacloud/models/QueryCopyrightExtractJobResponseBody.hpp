@@ -100,11 +100,11 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<QueryCopyrightExtractJobResponseBody::Data> data_ {};
-    // The message returned.
+    // The response message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
     // The status code.
     shared_ptr<int64_t> statusCode_ {};

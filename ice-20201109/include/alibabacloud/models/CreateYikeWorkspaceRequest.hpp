@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The workspace title.
+    // The project title.
     // 
     // This parameter is required.
     shared_ptr<string> title_ {};
-    // The maximum number of users in the workspace.
+    // The maximum number of users in the workspace team.
     // 
     // This parameter is required.
     shared_ptr<int64_t> userCountLimit_ {};

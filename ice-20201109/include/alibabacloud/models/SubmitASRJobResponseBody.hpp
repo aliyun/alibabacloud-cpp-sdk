@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The intelligent task ID.
+    // The smart job ID.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The task status. Valid values:
+    // The job status. Valid values:
     // - Created
     // - Executing
     // - Finished

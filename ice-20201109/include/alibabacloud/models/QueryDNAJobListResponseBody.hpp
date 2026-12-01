@@ -111,19 +111,18 @@ namespace Models
 
 
       protected:
-        // The input file. The file can be an OSS object or a media asset. The path of an OSS object can be in one of the following formats:
+        // The information about the input file. Both OSS URLs and media asset IDs are supported.
+        // An OSS URL must be in one of the following formats:
         // 
-        // 1\\. oss\\://bucket/object
+        // - oss://bucket/object
+        // - http(s)://bucket.oss-[regionId].aliyuncs.com/object
         // 
-        // 2\\. http(s)://bucket.oss-[regionId].aliyuncs.com/object
-        // 
-        // In the preceding paths, bucket indicates an OSS bucket that resides in the same region as the current project, and object indicates the path of the object in the bucket.
+        // In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         shared_ptr<string> media_ {};
         // The type of the input file. Valid values:
         // 
-        // 1. OSS: Object Storage Service (OSS) object.
-        // 
-        // 2. Media: media asset.
+        // - OSS: the URL of an OSS object.
+        // - Media: the ID of a media asset.
         shared_ptr<string> type_ {};
       };
 
@@ -218,37 +217,34 @@ namespace Models
 
 
     protected:
-      // The response code.
+      // The error code returned for the job execution.
       shared_ptr<string> code_ {};
-      // The configurations of the media fingerprint analysis job.
+      // The DNA configuration.
       shared_ptr<string> config_ {};
-      // The time when the job was created.
+      // The time when the job was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // The ID of the media fingerprint library.
+      // The ID of the DNA library.
       shared_ptr<string> DBId_ {};
-      // The URL of the media fingerprint analysis result.
+      // The URL of the DNA result.
       shared_ptr<string> DNAResult_ {};
-      // The time when the job was complete.
+      // The time when the job was completed. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
       // The job ID.
       shared_ptr<string> id_ {};
-      // The details of the input file.
+      // The input file.
       shared_ptr<JobList::Input> input_ {};
-      // The returned message.
+      // The error message returned for the job execution.
       shared_ptr<string> message_ {};
-      // The primary key of the video. You must make sure that each primary key is unique.
+      // The unique primary key of the video. You must ensure the uniqueness of the primary key.
       shared_ptr<string> primaryKey_ {};
-      // The job state. Valid values:
+      // The status of the job. Valid values:
       // 
-      // - **Queuing**: The job is waiting in the queue.
-      // 
-      // - **Analysing**: The job is in progress.
-      // 
-      // - **Success**: The job is successful.
-      // 
+      // - **Queuing**: The job is queued.
+      // - **Analysing**: The job is being analyzed.
+      // - **Success**: The job succeeded.
       // - **Fail**: The job failed.
       shared_ptr<string> status_ {};
-      // The user-defined data.
+      // The custom user data.
       shared_ptr<string> userData_ {};
     };
 
@@ -271,7 +267,7 @@ namespace Models
 
 
   protected:
-    // The queried media fingerprint analysis jobs.
+    // The DNA job information.
     shared_ptr<vector<QueryDNAJobListResponseBody::JobList>> jobList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

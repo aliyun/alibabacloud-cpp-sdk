@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the hotword library.
+    // The hotword library ID.
     // 
     // This parameter is required.
     shared_ptr<string> hotwordLibraryId_ {};

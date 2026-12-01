@@ -89,9 +89,9 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The sorting rule of results. Valid values:
     // 
-    // \\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
+    // \- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
     // 
-    // \\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
+    // \- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
     shared_ptr<string> sortBy_ {};
     // The type of the category. Valid values: default and material. A value of default indicates audio, video, and image files. This is the default value. A value of material indicates short video materials.
     shared_ptr<string> type_ {};

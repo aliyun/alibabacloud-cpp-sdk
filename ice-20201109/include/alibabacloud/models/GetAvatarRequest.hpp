@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // - The ID of the digital human.
+    // The digital human ID.
     // 
     // This parameter is required.
     shared_ptr<string> avatarId_ {};

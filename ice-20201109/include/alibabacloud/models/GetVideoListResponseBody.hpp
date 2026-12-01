@@ -197,59 +197,35 @@ namespace Models
 
 
     protected:
-      // The ID of the application. Default value: app-1000000.
+      // The application ID. Default value: app-1000000.
       shared_ptr<string> appId_ {};
-      // The ID of the category.
+      // The category ID.
       shared_ptr<int64_t> cateId_ {};
-      // The name of the category.
+      // The category name.
       shared_ptr<string> cateName_ {};
-      // The URL of the thumbnail.
+      // The URL of the cover image.
       shared_ptr<string> coverUrl_ {};
-      // The time when the audio or video file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
       shared_ptr<string> creationTime_ {};
-      // The description of the audio or video file.
+      // The description.
       shared_ptr<string> description_ {};
       // The duration. Unit: seconds.
       shared_ptr<float> duration_ {};
-      // The ID of the audio or video file.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
-      // The time when the audio or video file was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
       shared_ptr<string> modificationTime_ {};
       // The size of the source file. Unit: bytes.
       shared_ptr<int64_t> size_ {};
       // The array of video snapshot URLs.
       shared_ptr<vector<string>> snapshots_ {};
-      // The status of the video.
-      // 
-      // Valid values:
-      // 
-      // - PrepareFail: The file is abnormal.
-      // 
-      // - UploadFail: The video failed to be uploaded.
-      // 
-      // - UploadSucc: The video is uploaded.
-      // 
-      // - Transcoding: The video is being transcoded.
-      // 
-      // - TranscodeFail: The video failed to be transcoded.
-      // 
-      // - ProduceFail: The video failed to be produced.
-      // 
-      // - Normal: The video is normal.
-      // 
-      // - Uploading: The video is being uploaded.
-      // 
-      // - Preparing: The file is being generated.
-      // 
-      // - Blocked: The video is blocked.
-      // 
-      // - checking: The video is being reviewed.
+      // The video status.
       shared_ptr<string> status_ {};
-      // The storage address.
+      // The storage location.
       shared_ptr<string> storageLocation_ {};
-      // The tags of the audio or video file.
+      // The list of tags.
       shared_ptr<string> tags_ {};
-      // The title of the audio or video file.
+      // The title.
       shared_ptr<string> title_ {};
     };
 
@@ -293,19 +269,17 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The information about the audio and video files.
+    // The list of media asset information.
     shared_ptr<vector<GetVideoListResponseBody::MediaList>> mediaList_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<string> success_ {};
-    // The total number of audio and video files that meet the conditions.
+    // The total number of media assets that meet the filter conditions.
     shared_ptr<int64_t> total_ {};
   };
 

@@ -87,21 +87,20 @@ namespace Models
 
 
     protected:
-      // The media ID or OSS file url of the input file.
+      // The information about the input file. OSS URLs and media asset IDs are supported.
+      // OSS URL formats:
       // 
-      // 1\\. `oss://bucket/object`
+      // - oss://bucket/object
       // 
-      // 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
+      // - http(s)://bucket.oss-[regionId].aliyuncs.com/object
       // 
-      // In these formats, `bucket` is the name of an OSS bucket in the same region as your project, and `object` is the file path.
+      // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
       // 
       // This parameter is required.
       shared_ptr<string> media_ {};
       // The type of the input file. Valid values:
-      // 
-      // 1. `OSS`: The input is an OSS file url.
-      // 
-      // 2. `Media`: The input is a media ID.
+      // - OSS: the URL of an OSS file.
+      // - Media: the ID of a media asset.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -190,9 +189,10 @@ namespace Models
 
 
   protected:
-    // The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.
+    // The DNA configuration, which is a JSON object.
+    // If you specify this parameter, it overwrites the template parameters.
     shared_ptr<string> config_ {};
-    // The DNA library ID. To create a DNA library, see [CreateDNADB](https://help.aliyun.com/document_detail/479275.html).
+    // The ID of the DNA library. To create a DNA library, see [CreateDNADB - Create a DNA library](https://help.aliyun.com/document_detail/479275.html).
     // 
     // This parameter is required.
     shared_ptr<string> DBId_ {};
@@ -202,17 +202,17 @@ namespace Models
     shared_ptr<SubmitDNAJobRequest::Input> input_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pipeline ID.
+    // The ID of the pipeline.
     shared_ptr<string> pipelineId_ {};
-    // The unique primary key for the video. You are responsible for ensuring its uniqueness.
+    // The unique primary key of the video. You must ensure its uniqueness.
     // 
     // This parameter is required.
     shared_ptr<string> primaryKey_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The template ID.
+    // The ID of the template.
     shared_ptr<string> templateId_ {};
-    // The user-defined data. The maximum length is 128 bytes.
+    // The custom user data. The maximum length is 128 bytes.
     shared_ptr<string> userData_ {};
   };
 

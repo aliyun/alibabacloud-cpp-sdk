@@ -156,43 +156,27 @@ namespace Models
 
 
     protected:
-      // The time when the job was complete. The time follows the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time is displayed in UTC.
+      // The completion time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
       shared_ptr<string> completeTime_ {};
-      // The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The creation time. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
-      // The editing configurations. For more information, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
+      // The editing configurations. For more information about the structure, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
       shared_ptr<string> editingConfig_ {};
       // The extended information of the job.
       shared_ptr<string> extend_ {};
-      // The input configurations.
+      // The input configuration for user synthesis.
       shared_ptr<string> inputConfig_ {};
-      // The ID of the quick video production job.
+      // The ID of the one-click video production job.
       shared_ptr<string> jobId_ {};
       // The job type.
-      // 
-      // Valid values:
-      // 
-      // - Script: script-based editing job that mixes media assets.
-      // 
-      // - Smart_Mix: intelligent editing job that mixes media assets.
       shared_ptr<string> jobType_ {};
-      // The time when the job was last modified.
+      // The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The output configurations. For more information, see [OutputConfig](~~2692547#447b928fcbuoa~~).
+      // The output configurations. For more information about the structure, see [OutputConfig](~~2692547#447b928fcbuoa~~).
       shared_ptr<string> outputConfig_ {};
-      // The job state.
-      // 
-      // Valid values:
-      // 
-      // - Finished
-      // 
-      // - Init
-      // 
-      // - Failed
-      // 
-      // - Processing
+      // The job status.
       shared_ptr<string> status_ {};
-      // The user-defined data in the JSON format, which can be up to 512 bytes in length. You can specify a custom callback URL. For more information, see [Configure a callback upon editing completion](https://help.aliyun.com/document_detail/451631.html).
+      // The custom settings in JSON format. The maximum length is 512 bytes. You can configure a [custom callback URL](~~451631#section-fbd-xz2-xum~~).
       shared_ptr<string> userData_ {};
     };
 
@@ -229,15 +213,15 @@ namespace Models
 
 
   protected:
-    // The queried quick video production jobs.
+    // The list of one-click video production jobs.
     shared_ptr<vector<ListBatchMediaProducingJobsResponseBody::EditingBatchJobList>> editingBatchJobList_ {};
-    // The number of entries per page. Valid values: 1 to 100.
+    // The number of entries per page. Maximum value: 100.
     // 
     // Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The pagination token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

@@ -156,11 +156,11 @@ namespace Models
 
 
         protected:
-          // The OSS bucket.
+          // OSS Bucket
           shared_ptr<string> bucket_ {};
-          // The OSS location.
+          // OSS Location
           shared_ptr<string> location_ {};
-          // The OSS object.
+          // OSS Object
           shared_ptr<string> object_ {};
         };
 
@@ -190,21 +190,24 @@ namespace Models
 
 
       protected:
-        // The output file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
+        // The output media. If Type is set to OSS, enter the OSS object URL. If Type is set to Media, enter the media asset ID.
+        // The OSS object URL must be in one of the following formats:
+        // - oss://bucket/object
+        // - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
         // 
-        // 1. oss\\://bucket/object
+        // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         // 
-        // 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        // - When capturing multiple static snapshots, the object must contain the "{Count}" placeholder.
         // 
-        // In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS. If multiple static snapshots were captured, the object must contain the "{Count}" placeholder. In the case of a sprite, the object must contain the "{TileCount}" placeholder. The suffix of the WebVTT snapshot objects must be ".vtt".
+        // - When capturing sprite snapshots, the object must contain the "{TileCount}" placeholder.
+        // 
+        // - For WebVTT snapshots, the object extension must be ".vtt".
         shared_ptr<string> media_ {};
-        // The three key elements of OSS.
+        // The OSS triplet.
         shared_ptr<Output::OssFile> ossFile_ {};
-        // The type of the output file. Valid values:
-        // 
-        // 1. OSS: an OSS object.
-        // 
-        // 2. Media: a media asset.
+        // The output type. Valid values:
+        // - OSS: the URL of an OSS object.
+        // - Media: the media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -278,11 +281,11 @@ namespace Models
 
 
         protected:
-          // The OSS bucket.
+          // OSS Bucket
           shared_ptr<string> bucket_ {};
-          // The OSS location.
+          // OSS Location
           shared_ptr<string> location_ {};
-          // The OSS object.
+          // OSS Object
           shared_ptr<string> object_ {};
         };
 
@@ -312,19 +315,17 @@ namespace Models
 
 
       protected:
-        // The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
-        // 
-        // 1. oss\\://bucket/object
-        // 
-        // 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+        // The input media. If Type is set to OSS, enter the OSS object URL. If Type is set to Media, enter the media asset ID.
+        // The OSS object URL must be in one of the following formats:
+        // - oss://bucket/object
+        // - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         shared_ptr<string> media_ {};
-        // The three key elements of OSS.
+        // The OSS triplet.
         shared_ptr<Input::OssFile> ossFile_ {};
-        // The type of the input file. Valid values:
-        // 
-        // 1. OSS: an Object Storage Service (OSS) object.
-        // 
-        // 2. Media: a media asset.
+        // The input type. Valid values:
+        // - OSS: the URL of an OSS object.
+        // - Media: the media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -471,67 +472,43 @@ namespace Models
 
 
     protected:
-      // Indicates whether the snapshots were captured in asynchronous mode. Default value: true.
+      // Specifies whether to capture snapshots asynchronously. Default value: true.
       shared_ptr<bool> async_ {};
-      // Error codes
+      // The error code.
       shared_ptr<string> code_ {};
       // The number of snapshots.
       shared_ptr<int32_t> count_ {};
-      // The time when the job was created.
+      // The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the job was complete.
+      // The time when the job was completed. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
-      // The input of the job.
+      // The job input.
       shared_ptr<SnapshotJob::Input> input_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // The error message that is returned.
+      // The error message.
       shared_ptr<string> message_ {};
-      // The time when the job was last modified.
+      // The last modification time. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The name of the job.
+      // The job name.
       shared_ptr<string> name_ {};
-      // The output of the job.
+      // The job output.
       shared_ptr<SnapshotJob::Output> output_ {};
-      // The ID of the MPS queue to which the job was submitted.
+      // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The state of the job.
-      // 
-      // Valid values:
-      // 
-      // - Init: The job is submitted.
-      // 
-      // - Success: The job is successful.
-      // 
-      // - Fail: The job failed.
+      // The job status.
       shared_ptr<string> status_ {};
-      // The time when the job was submitted.
+      // The time when the job was submitted. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> submitTime_ {};
       // The snapshot template configuration.
       shared_ptr<string> templateConfig_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The request trigger source.
-      // 
-      // Valid values:
-      // 
-      // - Console
-      // 
-      // - Workflow
-      // 
-      // - API
+      // The trigger source of the request.
       shared_ptr<string> triggerSource_ {};
-      // Snapshot types
-      // 
-      // Valid values:
-      // 
-      // - WebVtt
-      // 
-      // - Sprite
-      // 
-      // - Normal
+      // The snapshot type.
       shared_ptr<string> type_ {};
-      // The user-defined parameters.
+      // The custom user data.
       shared_ptr<string> userData_ {};
     };
 
@@ -556,7 +533,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the snapshot job.
+    // The snapshot job information.
     shared_ptr<GetSnapshotJobResponseBody::SnapshotJob> snapshotJob_ {};
   };
 

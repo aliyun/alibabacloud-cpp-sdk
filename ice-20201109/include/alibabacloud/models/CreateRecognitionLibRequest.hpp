@@ -94,23 +94,23 @@ namespace Models
 
 
   protected:
-    // The type of recognition algorithm. Valid values:
+    // The recognition type. Valid values:
     // 
-    // - landmark
+    // - landmark: custom landmark
     // 
-    // - object
+    // - object: custom object
     // 
-    // - logo
+    // - logo: custom logo
     // 
-    // - face
+    // - face: custom face
     // 
-    // - label
+    // - label: custom label
     // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
-    // The description of the recognition library. Max length: 128 bytes.
+    // The description of the recognition library. The description can be up to 128 bytes in length.
     shared_ptr<string> libDescription_ {};
-    // The name of the recognition library. Max length: 64 bytes.
+    // The name of the recognition library. The name can be up to 64 bytes in length.
     // 
     // This parameter is required.
     shared_ptr<string> libName_ {};

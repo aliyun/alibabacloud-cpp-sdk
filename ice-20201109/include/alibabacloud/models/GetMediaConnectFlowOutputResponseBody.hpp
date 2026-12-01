@@ -165,51 +165,29 @@ namespace Models
 
 
     protected:
-      // The IP address whitelist in CIDR format. CIDR blocks are separated with commas (,).
+      // The IP address whitelist in CIDR format. Multiple CIDR blocks are separated by commas (,).
       shared_ptr<string> cidrs_ {};
-      // The time when the flow was created.
+      // The time when the flow was created. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // Indicates whether the output is disabled. Valid values: yes or no.
+      // Indicates whether the output is disabled. Valid values: yes and no.
       shared_ptr<string> forbid_ {};
-      // The output name.
+      // The name of the output.
       shared_ptr<string> outputName_ {};
-      // The output type.
-      // 
-      // Valid values:
-      // 
-      // - RTMP-PUSH
-      // 
-      // - SRT-Caller
-      // 
-      // - RTMP-PULL
-      // 
-      // - SRT-Listener
-      // 
-      // - Flow
+      // The output protocol.
       shared_ptr<string> outputProtocol_ {};
       // The output URL.
       shared_ptr<string> outputUrl_ {};
-      // The ID of the destination flow. This parameter is returned when the output type is Flow.
+      // The peer Flow instance ID. This parameter is required when the output type is Flow.
       shared_ptr<string> pairFlowId_ {};
-      // The source name of the destination flow. This parameter is returned when the output type is Flow.
+      // The input name of the peer flow. This parameter is required when the output type is Flow.
       shared_ptr<string> pairInputName_ {};
-      // The maximum number of viewers.
+      // The maximum number of players.
       shared_ptr<int32_t> playerLimit_ {};
-      // The latency for the SRT stream. Unit: milliseconds. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
+      // The SRT latency in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<int32_t> srtLatency_ {};
-      // The SRT key. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
+      // The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<string> srtPassphrase_ {};
-      // The encryption key length. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
-      // 
-      // Valid values:
-      // 
-      // - 0
-      // 
-      // - 16
-      // 
-      // - 24
-      // 
-      // - 32
+      // The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<int32_t> srtPbkeyLen_ {};
     };
 
@@ -248,11 +226,11 @@ namespace Models
   protected:
     // The response body.
     shared_ptr<GetMediaConnectFlowOutputResponseBody::Content> content_ {};
-    // The call description.
+    // The description of the API call.
     shared_ptr<string> description_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned error code. A value of 0 indicates the call is successful.
+    // The returned error code. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

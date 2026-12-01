@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The channel group name or description. Fuzzy match is supported.
+    // The name or description of the channel group. Fuzzy matching is supported.
     shared_ptr<string> keyword_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Valid values: integers greater than or equal to 1. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The sort order by creation time. Default value: desc.
+    // The sort order by creation time. Default value: desc, which indicates descending order.
     shared_ptr<string> sortBy_ {};
   };
 

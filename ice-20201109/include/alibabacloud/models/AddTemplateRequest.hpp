@@ -103,35 +103,35 @@ namespace Models
 
 
   protected:
-    // - The standard template Config is an encapsulation based on the cloud editing Timeline. Custom template Config provides more flexibility. If you have special requirements, familiarize yourself with the Config structure and customize the template. For details, see [Standard template Config details](https://help.aliyun.com/document_detail/456193.html).
-    // - For more template Config examples, see [Common standard template Config examples](https://help.aliyun.com/document_detail/451634.html).
-    // - For one-click video production template Config configurations, see [One-click video production template configuration parameter description](https://help.aliyun.com/document_detail/2878274.html).
+    // - The Config of a common template is an encapsulation based on the cloud editing timeline. A custom template Config provides more flexibility. If you have specific requirements, familiarize yourself with the Config structure and customize the template. For more information, see [Config details for common templates](https://help.aliyun.com/document_detail/456193.html).
+    // - For more template Config examples, see [Common Config examples for common templates](https://help.aliyun.com/document_detail/451634.html).
+    // - For the Config configuration of a one-click video generation template, see [Metric description of configuration parameters for one-click video generation templates](https://help.aliyun.com/document_detail/2878274.html).
     shared_ptr<string> config_ {};
-    // The template cover URL.
+    // The template cover.
     shared_ptr<string> coverUrl_ {};
     // The custom template name.
     shared_ptr<string> name_ {};
-    // The media asset ID of the template preview video.
+    // The media ID of the template preview video.
     shared_ptr<string> previewMedia_ {};
-    // The media assets associated with the template, used by the standard template editor.
+    // The materials associated with the template, used by the common template editor.
     shared_ptr<string> relatedMediaids_ {};
     // The template creation source. Valid values:
-    // - OpenAPI: created by using OpenAPI.
-    // - AliyunConsole: created by using the Alibaba Cloud Management Console.
-    // - WebSDK: created by using WebSDK.
+    // - OpenAPI: Created through OpenAPI.
+    // - AliyunConsole: Created in the Alibaba Cloud Management Console.
+    // - WebSDK: Created through WebSDK.
     shared_ptr<string> source_ {};
     // The template status. Valid values:
-    // - Available: normal.
-    // - Created: created but not yet available.
-    // - Uploading: uploading.
-    // - Processing: advanced template is being analyzed.
-    // - UploadFailed: upload failed.
-    // - ProcessFailed: advanced template analysis failed.
+    // - Available: Normal.
+    // - Created: Created but unavailable.
+    // - Uploading: Uploading.
+    // - Processing: The advanced template is being analyzed.
+    // - UploadFailed: Upload failed.
+    // - ProcessFailed: Advanced template analysis failed.
     shared_ptr<string> status_ {};
     // The templatetype. Valid values:  
-    // - Timeline (standard template): a template created based on the Timeline of a video clip node (multiple materials on multiple tracks are concatenated in sequence). This templatetype can be used to implement effects such as image-to-video conversion, photo albums, intros and outros, and default watermarks.
-    // - VETemplate (advanced template): a template created based on Adobe After Effects (AE) effects. This templatetype can be used to implement advanced media effects with complex animations.
-    // - BatchEditing (one-click video production template): supports configurations for sticker watermarks, background music, background images, narration subtitle styles, title subtitle styles, and output resolution parameters. These configurations are automatically applied when you commit a one-click video production node.
+    // - Timeline: common template. Created based on the timeline of a video clip project, where multiple materials are spliced across multiple layers. It supports effects such as text-and-image-to-video conversion, photo albums, opening and ending credits, and default watermarks.
+    // - VETemplate: advanced template. Created based on Adobe After Effects (AE) effects to achieve advanced media effects with complex animation styles.
+    // - BatchEditing: one-click video generation template. Supports configuring parameters such as sticker watermarks, background music, background images, voiceover subtitle styles, title subtitle styles, and output resolution. These parameters are automatically applied when a one-click video generation node is committed.
     shared_ptr<string> type_ {};
   };
 

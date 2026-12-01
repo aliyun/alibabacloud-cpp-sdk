@@ -94,37 +94,37 @@ namespace Models
 
 
   protected:
-    // The ID of the AI agent.
+    // The agent ID.
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};
-    // The mode of message sending. Valid values:
+    // The sending mode. Valid values:
     // 
-    // - online
+    // - online: online message
     // 
-    // - offline
+    // - offline: offline message
     // 
     // Default value: offline.
     shared_ptr<string> mode_ {};
-    // Specifies whether to archive chat records. Default value: true.
+    // Specifies whether to archive the chat history. Default value: true.
     shared_ptr<bool> needArchiving_ {};
-    // The ID of the user who receives the message. The ID can be up to 64 bytes in length and can contain letters and digits.
+    // The ID of the user who receives the message. The ID can contain uppercase and lowercase letters and digits and must not exceed 64 bytes in length.
     // 
     // This parameter is required.
     shared_ptr<string> receiverId_ {};
-    // The ID of the session.
+    // The session ID.
     // 
     // This parameter is required.
     shared_ptr<string> sessionId_ {};
-    // The content of the message.
+    // The text content to send.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};
-    // The type of the message. Valid values:
+    // The type of the message to send. Valid values:
     // 
-    // - announcement: notification.
+    // - announcement: proactive notification text
     // 
-    // - custom: custom message.
+    // - custom: custom message
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

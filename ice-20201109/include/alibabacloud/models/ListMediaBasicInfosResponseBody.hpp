@@ -283,43 +283,43 @@ namespace Models
 
 
       protected:
-        // The associated business.
+        // The business to which the media asset belongs.
         shared_ptr<string> biz_ {};
-        // The business type.
+        // The business type of the media asset.
         shared_ptr<string> businessType_ {};
         // The category ID.
         shared_ptr<int64_t> cateId_ {};
-        // The category of the media asset.
+        // The category.
         shared_ptr<string> category_ {};
         // The cover URL.
         shared_ptr<string> coverURL_ {};
-        // The time the media asset was created.
+        // The time when the media asset was created. The time follows the ISO 8601 standard and is in UTC.
         shared_ptr<string> createTime_ {};
-        // The time the media asset was deleted.
+        // The time when the media asset was deleted. The time follows the ISO 8601 standard and is in UTC.
         shared_ptr<string> deletedTime_ {};
-        // The description of the media asset.
+        // The content description.
         shared_ptr<string> description_ {};
-        // The source URL of the media asset.
+        // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
-        // The media asset ID.
+        // The ID of the media asset. A single media asset ID supports prefix matching.
         shared_ptr<string> mediaId_ {};
-        // Tags associated with the media asset.
+        // The tags.
         shared_ptr<string> mediaTags_ {};
-        // The media type.
+        // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time the media asset was last modified.
+        // The time when the media asset was modified. The time follows the ISO 8601 standard and is in UTC.
         shared_ptr<string> modifiedTime_ {};
-        // A user-defined ID that must be unique within your account. The ID must be 6 to 64 characters in length and can contain only letters, digits, hyphens (-), and underscores (_).
+        // The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. It must be unique per user.
         shared_ptr<string> referenceId_ {};
-        // Information about the snapshots.
+        // The snapshots.
         shared_ptr<string> snapshots_ {};
-        // The source of the media asset.
+        // The source.
         shared_ptr<string> source_ {};
-        // Information about the image sprites.
+        // The sprite images.
         shared_ptr<string> spriteImages_ {};
-        // The status of the media asset.
+        // The resource status.
         shared_ptr<string> status_ {};
-        // The title of the media asset.
+        // The title.
         shared_ptr<string> title_ {};
         // The transcoding status.
         shared_ptr<string> transcodeStatus_ {};
@@ -487,31 +487,31 @@ namespace Models
 
 
         protected:
-          // The bitrate of the file, in Kbit/s.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // The time the file was created.
+          // The time when the file was created. The time follows the ISO 8601 standard and is in UTC.
           shared_ptr<string> createTime_ {};
-          // The duration of the file, in seconds.
+          // The duration.
           shared_ptr<string> duration_ {};
-          // The name of the file.
+          // The file name.
           shared_ptr<string> fileName_ {};
-          // The size of the file, in bytes.
+          // The file size in bytes.
           shared_ptr<string> fileSize_ {};
-          // The status of the file.
+          // The file status.
           shared_ptr<string> fileStatus_ {};
-          // The type of the file.
+          // The file type.
           shared_ptr<string> fileType_ {};
-          // The Object Storage Service (OSS) URL of the file.
+          // The OSS URL of the file.
           shared_ptr<string> fileUrl_ {};
           // The container format.
           shared_ptr<string> formatName_ {};
-          // The height of the video, in pixels.
+          // The height.
           shared_ptr<string> height_ {};
-          // The time the file was last modified.
+          // The time when the file was modified. The time follows the ISO 8601 standard and is in UTC.
           shared_ptr<string> modifiedTime_ {};
-          // The region where the file is stored.
+          // The storage region of the file.
           shared_ptr<string> region_ {};
-          // The width of the video, in pixels.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -526,7 +526,7 @@ namespace Models
 
 
       protected:
-        // Basic information about the file, such as its duration and size.
+        // The basic information of the file, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
       };
 
@@ -558,11 +558,11 @@ namespace Models
 
 
     protected:
-      // A list of file information objects.
+      // The list of file information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // The basic information about the media asset.
+      // The basic information of the media asset.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
-      // The media asset ID.
+      // The ID of the media asset. A single media asset ID supports prefix matching.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -606,15 +606,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned per page.
+    // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The list of matching media assets.
+    // The collection of media assets that meet the request conditions.
     shared_ptr<vector<ListMediaBasicInfosResponseBody::MediaInfos>> mediaInfos_ {};
-    // The token for retrieving the next page of results. If this parameter is not returned, all results have been retrieved.
+    // The token that indicates the position from which the current call starts to read. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of matching entries.
+    // The total number of items that meet the request conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

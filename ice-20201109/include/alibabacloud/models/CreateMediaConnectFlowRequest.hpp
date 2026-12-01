@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The flow name.
+    // The name of the flow instance.
     // 
     // This parameter is required.
     shared_ptr<string> flowName_ {};
-    // The region in which the flow resides.
+    // The region where the flow instance resides.
     // 
     // This parameter is required.
     shared_ptr<string> flowRegion_ {};

@@ -102,24 +102,17 @@ namespace Models
       // The description of the media fingerprint library.
       shared_ptr<string> description_ {};
       // The model of the media fingerprint library. Valid values:
-      // 
-      // - **Video**
-      // 
-      // - **Audio**
-      // 
-      // - **Image**
-      // 
-      // - **Text** (supported only in the China (Shanghai) region)
+      // - **Video**: Video.
+      // - **Audio**: Audio.
+      // - **Image**: Image.
+      // - **Text**: Text. Only supported in the China (Shanghai) region.
       shared_ptr<string> model_ {};
       // The name of the media fingerprint library.
       shared_ptr<string> name_ {};
-      // The state of the media fingerprint library. Default value: **offline**. \\*\\*\\*\\*Valid values:
-      // 
-      // - **offline**: The media fingerprint library is offline.
-      // 
-      // - **active**: The media fingerprint library is online.
-      // 
-      // - **deleted**: The media fingerprint library is deleted.
+      // The status of the media fingerprint library. Default value: **offline**. **active** indicates that the library is available. Valid values:
+      // - **offline**: Offline.
+      // - **active**: Online.
+      // - **deleted**: Deleted.
       shared_ptr<string> status_ {};
     };
 
@@ -142,7 +135,7 @@ namespace Models
 
 
   protected:
-    // The queried media fingerprint libraries.
+    // The list of media fingerprint libraries.
     shared_ptr<vector<ListDNADBResponseBody::DBList>> DBList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

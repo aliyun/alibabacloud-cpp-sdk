@@ -48,10 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the Flow instance.
+    // The instance ID of the flow.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
+    // Specifies whether to return the internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
     shared_ptr<string> withInternalVip_ {};
   };
 

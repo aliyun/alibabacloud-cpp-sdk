@@ -179,77 +179,58 @@ namespace Models
 
 
     protected:
-      // The clip parameters for submitting a video production job. You can replace mediaId and text with real values to submit a job. References:
+      // The ClipsParam parameter template for submitting a synthesis task. You can replace mediaId and text with actual parameters to submit the synthesis task. For usage methods, refer to:
       // 
-      // - [Create and use a regular template](https://help.aliyun.com/document_detail/445399.html)
-      // 
+      // - [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html)
       // - [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html)
       shared_ptr<string> clipsParam_ {};
-      // The template configurations.
-      // 
-      // - For more information about the configurations of a regular template, see [Config object of a regular template](https://help.aliyun.com/document_detail/456193.html).
-      // 
-      // - For more information about the configurations of an advanced template, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+      // The template configuration.
+      // - For standard template configuration, refer to [Timeline template configuration details](https://help.aliyun.com/document_detail/456193.html).
+      // - For advanced template configuration, refer to [Create advanced templates](https://help.aliyun.com/document_detail/445389.html).
+      // - For one-click video production template configuration, refer to [One-click video production template configuration parameter description](https://help.aliyun.com/document_detail/2878274.html).
       shared_ptr<string> config_ {};
-      // The thumbnail URL.
+      // The cover URL.
       shared_ptr<string> coverURL_ {};
-      // The source from which the template was created. Valid values:
-      // 
-      // - AliyunConsole
-      // 
+      // The creation source. Valid values:
+      // - AliyunConsole    
       // - OpenAPI
-      // 
       // - WebSDK
       shared_ptr<string> createSource_ {};
-      // The time when the template was created.
+      // The creation time. The time is in the ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // The source from which the template was modified. Valid values:
-      // 
-      // - AliyunConsole
-      // 
+      // The modification source. Valid values:
+      // - AliyunConsole    
       // - OpenAPI
-      // 
       // - WebSDK
       shared_ptr<string> modifiedSource_ {};
-      // The time when the template was last modified.
+      // The modification time. The time is in the ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
       // The template name.
       shared_ptr<string> name_ {};
       // The preview media asset.
       shared_ptr<string> previewMedia_ {};
-      // The state of the preview media asset. Valid values:
-      // 
-      // - Init: the initial state, which indicates that the source file is not ready.
-      // 
-      // - Preparing: The source file is being prepared. For example, the file is being uploaded or edited.
-      // 
-      // - PrepareFail: The source file failed to be prepared. For example, the information about the source file failed to be obtained.
-      // 
-      // - Normal: The source file is ready.
+      // The preview media asset status. Valid values:
+      // - Init (initial status: the source file is not ready)
+      // - Preparing (the source file is being prepared, such as being uploaded or undergoing editing and synthesis)
+      // - PrepareFail (the source file preparation failed, such as a failure to obtain the source file information)
+      // - Normal (normal: the source file is ready)
       shared_ptr<string> previewMediaStatus_ {};
-      // The IDs of the materials associated with the template for use by the regular template editor.
+      // The media assets associated with the template. Used by the standard template editor.
       shared_ptr<string> relatedMediaids_ {};
-      // The template state. Valid values:
-      // 
+      // The template status. Valid values:
       // - Available
-      // 
       // - Created
-      // 
       // - Uploading
-      // 
       // - Processing
-      // 
       // - UploadFailed
-      // 
       // - ProcessFailed
       shared_ptr<string> status_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The template type. Valid values:
-      // 
-      // - Timeline
-      // 
-      // - VETemplate
+      // The templatetype. Valid values:
+      // - Timeline: standard template
+      // - VETemplate: advanced template
+      // - BatchEditing: one-click video production template
       shared_ptr<string> type_ {};
     };
 

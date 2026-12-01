@@ -59,15 +59,13 @@ namespace Models
   protected:
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The type of the human voice cloning job. Valid values:
+    // The type (edition) of the voice cloning task. Valid values:
+    // - Basic: Basic Edition.
+    // - Standard: Standard Edition.
     // 
-    // - Basic
-    // 
-    // - Standard
-    // 
-    // > : If you do not specify this parameter, the default value Basic is used.
+    // >Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.
     shared_ptr<string> type_ {};
   };
 

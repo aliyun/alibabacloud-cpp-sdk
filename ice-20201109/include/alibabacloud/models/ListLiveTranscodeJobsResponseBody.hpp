@@ -271,25 +271,25 @@ namespace Models
 
 
     protected:
-      // The creation time.
+      // The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The task ID.
+      // The job ID.
       shared_ptr<string> jobId_ {};
-      // The name of the transcoding task.
+      // The name of the transcoding job.
       shared_ptr<string> name_ {};
       // The output stream information.
       shared_ptr<JobList::OutputStream> outputStream_ {};
       // The start mode.
       shared_ptr<int32_t> startMode_ {};
-      // The task status.
+      // The job status.
       shared_ptr<int32_t> status_ {};
       // The input stream information.
       shared_ptr<JobList::StreamInput> streamInput_ {};
-      // The template ID corresponding to the transcoding task.
+      // The ID of the template corresponding to the transcoding job.
       shared_ptr<string> templateId_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> templateName_ {};
-      // The type of the transcoding template corresponding to the transcoding task.
+      // The type of the transcoding template corresponding to the transcoding job.
       shared_ptr<string> templateType_ {};
     };
 
@@ -319,7 +319,7 @@ namespace Models
 
 
   protected:
-    // The list of transcoding tasks.
+    // The list of transcoding jobs.
     shared_ptr<vector<ListLiveTranscodeJobsResponseBody::JobList>> jobList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -57,14 +57,15 @@ namespace Models
 
 
   protected:
+    // The expiration time of the file signature. Unit: seconds.
     shared_ptr<int64_t> authTimeout_ {};
-    // The InputURL specified when the media asset was registered. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
+    // The input URL specified when the media asset is registered. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
     // > 
-    // > At least one of MediaId and InputURL must be specified.
+    // > At least one of the MediaId and InputURL parameters must be specified.
     shared_ptr<string> inputURL_ {};
-    // The media asset ID.
+    // The media ID.
     // > 
-    // > At least one of MediaId and InputURL must be specified.
+    // > At least one of the MediaId and InputURL parameters must be specified.
     shared_ptr<string> mediaId_ {};
   };
 

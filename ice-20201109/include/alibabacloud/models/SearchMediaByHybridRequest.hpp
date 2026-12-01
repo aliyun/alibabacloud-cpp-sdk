@@ -112,35 +112,31 @@ namespace Models
 
 
   protected:
-    // Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.
-    // 
-    // - Exact match example: {"intField1":12,"strField1":"abc"}
-    // 
-    // - Multi-value example: {"intField1":[12,13],"strField1":["abc","cd"]}
-    // 
-    // - Range example: {"intField1":{"gte":12,"lte":13}}
+    // The custom filter. The value is a JSON string. The supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator.
+    // - Exact match. Example: {"intField1":12,"strField1":"abc"}.
+    // - Multi-value match. Example: {"intField1":[12,13],"strField1":["abc","cd"]}.
+    // - Range match. Example: {"intField1":{"gte":12,"lte":13}}.
     shared_ptr<string> customFilters_ {};
-    // The ID of the media asset. If provided, the details of the media asset are returned.
+    // The media asset ID. If specified, the detailed hit information of the media asset is returned.
     shared_ptr<string> mediaId_ {};
-    // The type of media assets. Valid values:
-    // 
-    // - image
-    // 
-    // - video
+    // The media asset type.
     shared_ptr<string> mediaType_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The page number. Default value: 1.
-    shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Valid values: 1 to 50. Default value: 10.
-    shared_ptr<int32_t> pageSize_ {};
-    // The name of the search library
-    shared_ptr<string> searchLibName_ {};
-    // The natural language search query.
-    shared_ptr<string> text_ {};
-    // Creation time, in milliseconds UNIX timestamp. gte means greater than or equal to, and lte means less than or equal to.
+    // The current page number. Default value: 1.
     // 
-    // - Range example: {"gte":1761205662998,"lte":1771205662998}
+    // Valid values:
+    // - image: Images.
+    // - video: Videos.
+    shared_ptr<int32_t> pageNo_ {};
+    // The number of entries returned per page. Default value: 10. Maximum value: 50.
+    shared_ptr<int32_t> pageSize_ {};
+    // The search library.
+    shared_ptr<string> searchLibName_ {};
+    // The search content.
+    shared_ptr<string> text_ {};
+    // The creation time. The value is a millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.
+    // - Range match. Example: {"gte":1761205662998,"lte":1771205662998}.
     shared_ptr<string> utcCreate_ {};
   };
 

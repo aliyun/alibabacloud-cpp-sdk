@@ -70,13 +70,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> mediaId_ {};
-    // The message body.
+    // The message body of the media asset information.
     // 
     // This parameter is required.
     shared_ptr<string> msgBody_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The name of the search library. Default value: ims-default-search-lib.
+    // The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
     shared_ptr<string> searchLibName_ {};
   };
 

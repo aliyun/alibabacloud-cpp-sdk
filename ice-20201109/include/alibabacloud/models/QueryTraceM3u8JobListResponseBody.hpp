@@ -109,13 +109,11 @@ namespace Models
 
 
       protected:
-        // The specific output information.
+        // The output file information.
         shared_ptr<string> media_ {};
-        // The type of the output file. Valid values:
-        // 
-        // - OSS: an OSS object.
-        // 
-        // - Media: a media asset.
+        // The media object type. Valid values: 
+        // - OSS: OSS file.
+        // - Media: media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -188,23 +186,23 @@ namespace Models
 
 
     protected:
-      // The creation time of the job.
+      // The creation time.
       shared_ptr<int64_t> gmtCreate_ {};
-      // The last modification time of the job.
+      // The modification time.
       shared_ptr<int64_t> gmtModified_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // The output video.
+      // The output of the watermarked video.
       shared_ptr<Data::Output> output_ {};
-      // The current status of the job.
+      // The status.
       shared_ptr<string> status_ {};
       // The watermark information.
       shared_ptr<string> trace_ {};
-      // The media ID for the trace watermark.
+      // The tracing media ID.
       shared_ptr<string> traceMediaId_ {};
-      // The user-defined data.
+      // The user data.
       shared_ptr<string> userData_ {};
-      // The ID of the user who initiated the job.
+      // The user ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -241,11 +239,11 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<vector<QueryTraceM3u8JobListResponseBody::Data>> data_ {};
-    // The message returned.
+    // The returned message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
     // The status code.
     shared_ptr<int64_t> statusCode_ {};

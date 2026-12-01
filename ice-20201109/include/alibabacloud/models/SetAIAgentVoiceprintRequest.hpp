@@ -78,25 +78,23 @@ namespace Models
 
 
     protected:
-      // The media access link.
+      // The access URL.
       shared_ptr<string> data_ {};
-      // The audio file format. Only WAV is supported.
+      // The audio file type. Only wav is supported.
       shared_ptr<string> format_ {};
-      // Specifies the access type for the audio file. The system will verify file accessibility via HEAD or GET requests. Valid values:
+      // The access type of the audio media. The system verifies file accessibility through HEAD/GET requests. Valid values:
       // 
-      // - url: An HTTP(S) link to the audio file.
+      // - url: an HTTP URL of the audio file.
+      // - oss: Alibaba Cloud OSS object storage. The following formats are supported:
+      //   1. OSS URI format: oss://bucket-name/object-key
       // 
-      // - oss: An OSS object. Supports the following formats:
+      //      Example: oss://my-bucket/audio/sample.wav
+      //   
+      //   2. OSS public endpoint: http(s)://${bucket}.oss-${region}.aliyuncs.com/${object}
       // 
-      //   1. OSS URI: oss\\://bucket-name/object-key
+      //      Example: https://my-bucket.oss-cn-hangzhou.aliyuncs.com/audio/sample.wav
       // 
-      //      Example: oss\\://my-bucket/audio/sample.wav
-      // 
-      //   2. OSS public URL: http(s)://${bucket}.oss-${region}.aliyuncs.com/${object}
-      // 
-      //      Example: https\\://my-bucket.oss-cn-hangzhou.aliyuncs.com/audio/sample.wav
-      // 
-      // > The OSS bucket must be in the same region as the service. Otherwise, the access fails.
+      // > The OSS bucket must be in the same region as the service. Otherwise, access fails.
       shared_ptr<string> type_ {};
     };
 
@@ -119,9 +117,9 @@ namespace Models
 
 
   protected:
-    // The input file.
+    // The input media.
     shared_ptr<SetAIAgentVoiceprintRequest::Input> input_ {};
-    // A unique identifier for the voiceprint. Generate this ID based on your own business rules. Requirement: 1 to 127 characters in length.
+    // The unique identifier of a voiceprint. Generate this ID based on your business rules. Character length: 1-127.
     shared_ptr<string> voiceprintId_ {};
   };
 

@@ -95,7 +95,7 @@ namespace Models
     shared_ptr<SubmitTraceM3u8JobResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

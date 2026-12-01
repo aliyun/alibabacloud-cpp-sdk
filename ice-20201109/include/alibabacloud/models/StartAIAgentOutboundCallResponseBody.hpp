@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The call instance ID.
+    // The instance ID of the call.
     shared_ptr<string> instanceId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

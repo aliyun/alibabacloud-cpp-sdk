@@ -136,19 +136,19 @@ namespace Models
     protected:
       // The application ID.
       shared_ptr<string> appId_ {};
-      // The time when the configuration was created.
+      // The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // Indicates whether it is the default storage location.
+      // Indicates whether the storage is the default storage.
       shared_ptr<bool> defaultStorage_ {};
-      // Indicates whether temporary files created during editing processes are stored in this location.
+      // Indicates whether the storage is the default storage for editing.
       shared_ptr<bool> editingTempFileStorage_ {};
-      // The time when the configuration was last modified.
+      // The last modification time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The file path.
+      // The OSS path.
       shared_ptr<string> path_ {};
       // The OSS storage status.
       shared_ptr<string> status_ {};
-      // The bucket.
+      // The OSS storage.
       shared_ptr<string> storageLocation_ {};
       // The storage type.
       shared_ptr<string> storageType_ {};
@@ -173,9 +173,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The storage configurations.
+    // The list of storage configurations.
     shared_ptr<vector<GetStorageListResponseBody::StorageInfoList>> storageInfoList_ {};
   };
 

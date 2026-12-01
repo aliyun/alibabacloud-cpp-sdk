@@ -183,19 +183,19 @@ namespace Models
 
 
         protected:
-          // The height of each tile. Default: the height of the output snapshot.
+          // The height of a single image. Default value: the height of the snapshot output resolution.
           shared_ptr<int32_t> cellHeight_ {};
-          // The width of each tile. Default: the width of the output snapshot.
+          // The width of a single image. Default value: the width of the snapshot output resolution.
           shared_ptr<int32_t> cellWidth_ {};
           // The background color.
           shared_ptr<string> color_ {};
-          // The number of columns in the sprite grid.
+          // The number of columns for image stitching.
           shared_ptr<int32_t> columns_ {};
-          // The number of rows in the sprite grid.
+          // The number of rows for image stitching.
           shared_ptr<int32_t> lines_ {};
-          // The margin around the sprite, in pixels. Default value: 0.
+          // The margin width. Default value: 0. Unit: pixels.
           shared_ptr<int32_t> margin_ {};
-          // The padding between tiles, in pixels. Default value: 0.
+          // The spacing between images. Default value: 0. Unit: pixels.
           shared_ptr<int32_t> padding_ {};
         };
 
@@ -282,27 +282,27 @@ namespace Models
 
 
       protected:
-        // The threshold for detecting and filtering black content in the first frame. This applies only to multi-frame snapshots.
+        // The threshold for filtering black screen images in the first frame of multi-frame snapshots.
         shared_ptr<int32_t> blackLevel_ {};
-        // The number of snapshots to capture.
+        // The number of snapshots.
         shared_ptr<int64_t> count_ {};
         // The frame type.
         shared_ptr<string> frameType_ {};
-        // The output image height.
+        // The height of the output image.
         shared_ptr<int32_t> height_ {};
-        // The interval between snapshots.
+        // The snapshot interval. Unit: seconds.
         shared_ptr<int64_t> interval_ {};
-        // Specifies whether to stitch snapshots into a single sprite. This applies only to WebVTT snapshots.
+        // The WebVTT snapshot configuration. Specifies whether to stitch the output.
         shared_ptr<bool> isSptFrag_ {};
-        // The threshold for determining whether a pixel is black.
+        // The threshold for determining whether a pixel is a black pixel.
         shared_ptr<int32_t> pixelBlackThreshold_ {};
-        // The sprite configuration.
+        // The sprite snapshot configuration.
         shared_ptr<OverwriteParams::SpriteSnapshotConfig> spriteSnapshotConfig_ {};
-        // The start time for capturing snapshots.
+        // The start time of the snapshot. Unit: milliseconds.
         shared_ptr<int64_t> time_ {};
         // The snapshot type.
         shared_ptr<string> type_ {};
-        // The output image width.
+        // The width of the output image.
         shared_ptr<int32_t> width_ {};
       };
 
@@ -325,9 +325,9 @@ namespace Models
 
 
     protected:
-      // Parameters used to override settings in the specified template.
+      // The override parameters.
       shared_ptr<TemplateConfig::OverwriteParams> overwriteParams_ {};
-      // The snapshot template ID.
+      // The ID of the template.
       // 
       // This parameter is required.
       shared_ptr<string> templateId_ {};
@@ -361,7 +361,7 @@ namespace Models
 
 
     protected:
-      // The pipeline ID.
+      // The ID of the pipeline.
       shared_ptr<string> pipelineId_ {};
     };
 
@@ -403,35 +403,35 @@ namespace Models
 
 
     protected:
-      // The output media asset.
+      // The output media.
       // 
-      // - If `Type` is `OSS`, specify the OSS URL for the output file.
+      // - If Type is set to OSS, enter the OSS URL.
       // 
-      // - If `Type` is `Media`, specify the ID of the output media asset.
+      // - If Type is set to Media, enter the media asset ID.
       // 
-      // The OSS URL must be in one of the following formats:
+      // The OSS URL must follow these rules:
       // 
-      // 1. `oss://bucket/object`
+      // 1. oss://bucket/object
       // 
-      // 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
+      // 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
       // 
-      // In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.
+      // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
       // 
-      // - When capturing multiple static snapshots, the `object` must contain the `{Count}` placeholder.
+      // - When capturing multiple static snapshots, the object must contain the "{Count}" placeholder.
       // 
-      // - When capturing a sprite, the `object` must contain the `{TileCount}` placeholder.
+      // - When capturing a sprite snapshot, the object must contain the "{TileCount}" placeholder.
       // 
-      // - For WebVTT snapshots, the filename in the `object` path must end with `.vtt`.
+      // - For WebVTT snapshots, the object suffix must be ".vtt".
       // 
-      // > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+      // > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
       // 
       // This parameter is required.
       shared_ptr<string> media_ {};
-      // The type of the output. Valid values:
+      // The input type. Valid values:
       // 
-      // - `OSS`: an OSS file URL.
+      // - OSS: the URL of an OSS object.
       // 
-      // - `Media`: a media asset ID.
+      // - Media: the ID of a media asset.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -475,28 +475,28 @@ namespace Models
 
 
     protected:
-      // The input media asset.
+      // The input media.
       // 
-      // - If `Type` is `OSS`, specify the OSS URL of the input file.
+      // - If Type is set to OSS, enter the OSS URL.
       // 
-      // - If `Type` is `Media`, specify the ID of the media asset.
+      // - If Type is set to Media, enter the media asset ID.
       // 
-      // The OSS URL must be in one of the following formats:
+      // The OSS URL must follow these rules:
       // 
-      // 1. `oss://bucket/object`
+      // 1. oss://bucket/object
       // 
-      // 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
-      //    <br>In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.<br>
+      // 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+      // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
       // 
-      // > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+      // > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
       // 
       // This parameter is required.
       shared_ptr<string> media_ {};
-      // The type of the input. Valid values:
+      // The input type. Valid values:
       // 
-      // - `OSS`: an OSS file URL.
+      // - OSS: the URL of an OSS object.
       // 
-      // - `Media`: a media asset ID.
+      // - Media: the ID of a media asset.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -555,13 +555,13 @@ namespace Models
 
 
   protected:
-    // The input for the snapshot job.
+    // The snapshot input.
     // 
     // This parameter is required.
     shared_ptr<SubmitSnapshotJobRequest::Input> input_ {};
-    // The name of the snapshot job.
+    // The name of the job.
     shared_ptr<string> name_ {};
-    // The output destination for the snapshot job.
+    // The snapshot output.
     // 
     // This parameter is required.
     shared_ptr<SubmitSnapshotJobRequest::Output> output_ {};
@@ -571,7 +571,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<SubmitSnapshotJobRequest::TemplateConfig> templateConfig_ {};
-    // Custom user data, passed as a JSON-formatted string.
+    // The custom user data.
     shared_ptr<string> userData_ {};
   };
 

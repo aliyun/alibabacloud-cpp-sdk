@@ -112,27 +112,26 @@ namespace Models
 
 
   protected:
-    // The end of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The end time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
     shared_ptr<string> endTime_ {};
-    // The ID of the media asset.
+    // The media asset ID.
     shared_ptr<string> mediaId_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The page number. Default value: 1.
+    // The current page number for paging in the paged query. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Valid values: 1 to 100. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 50. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the search library.
+    // The search library.
     shared_ptr<string> searchLibName_ {};
-    // The sorting order for the results. Valid values:
-    // 
-    // - StartTime:Desc (default): Sort by creation time in descending order.
-    // 
-    // - StartTime:Asc: Sort by creation time in ascending order.
+    // The sorting method for query results. Valid values:
+    // - StartTime:Desc: Sorts the results by creation time in descending order.
+    // - StartTime:Asc: Sorts the results by creation time in ascending order.
+    // Default value: StartTime:Desc.
     shared_ptr<string> sortBy_ {};
-    // The start of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
     shared_ptr<string> startTime_ {};
   };
 

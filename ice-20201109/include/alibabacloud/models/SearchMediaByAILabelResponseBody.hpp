@@ -171,9 +171,9 @@ namespace Models
 
 
         protected:
-          // The ID of the clip.
+          // The clip ID.
           shared_ptr<string> clipId_ {};
-          // The content of the text.
+          // The text content.
           shared_ptr<string> content_ {};
           // The start time of the clip.
           shared_ptr<double> from_ {};
@@ -248,9 +248,9 @@ namespace Models
 
 
         protected:
-          // The ID of the clip.
+          // The clip ID.
           shared_ptr<string> clipId_ {};
-          // The content of the audio.
+          // The text content.
           shared_ptr<string> content_ {};
           // The start time of the clip.
           shared_ptr<double> from_ {};
@@ -375,9 +375,9 @@ namespace Models
 
 
             protected:
-              // The coordinates of the bounding box.
+              // The position coordinates of the bounding box.
               shared_ptr<string> position_ {};
-              // The size of the bounding box.
+              // The area of the face bounding box.
               shared_ptr<double> size_ {};
               // The timestamp of the track.
               shared_ptr<double> timestamp_ {};
@@ -459,9 +459,9 @@ namespace Models
 
 
           protected:
-            // The ID of the clip.
+            // The clip ID.
             shared_ptr<string> clipId_ {};
-            // The content of the text.
+            // The text content.
             shared_ptr<string> content_ {};
             // The fine-grained ID of the entity.
             shared_ptr<string> finegrainId_ {};
@@ -469,15 +469,15 @@ namespace Models
             shared_ptr<string> finegrainName_ {};
             // The start time of the clip.
             shared_ptr<double> from_ {};
-            // The image that contains the most face information.
+            // The optimal face image.
             shared_ptr<string> image_ {};
             // The score.
             shared_ptr<double> score_ {};
-            // The sequence ID of the vector table.
+            // The vector table sequence ID.
             shared_ptr<string> tableBatchSeqId_ {};
             // The end time of the clip.
             shared_ptr<double> to_ {};
-            // The tracks.
+            // The track sequence.
             shared_ptr<vector<Occurrences::Tracks>> tracks_ {};
           };
 
@@ -538,15 +538,15 @@ namespace Models
         protected:
           // The category.
           shared_ptr<string> category_ {};
-          // The ID of the face.
+          // The face ID.
           shared_ptr<string> faceId_ {};
-          // The ID of the entity.
+          // The entity ID.
           shared_ptr<string> labelId_ {};
-          // The name of the entity.
+          // The entity name.
           shared_ptr<string> labelName_ {};
-          // The type of the tag.
+          // The label type.
           shared_ptr<string> labelType_ {};
-          // The information about the clips.
+          // The clip information.
           shared_ptr<vector<AiLabelInfo::Occurrences>> occurrences_ {};
           // The source.
           shared_ptr<string> source_ {};
@@ -582,11 +582,11 @@ namespace Models
 
 
       protected:
-        // The tags of the AI job.
+        // The list of AI label information.
         shared_ptr<vector<AiData::AiLabelInfo>> aiLabelInfo_ {};
-        // The information about audio files.
+        // The list of speech information.
         shared_ptr<vector<AiData::AsrInfo>> asrInfo_ {};
-        // The information about subtitle files.
+        // The list of subtitle information.
         shared_ptr<vector<AiData::OcrInfo>> ocrInfo_ {};
       };
 
@@ -697,59 +697,33 @@ namespace Models
 
 
     protected:
-      // The details of the AI job.
+      // The detailed AI information.
       shared_ptr<MediaList::AiData> aiData_ {};
-      // The ID of the application. Default value: app-1000000.
+      // The application ID. Default value: app-1000000.
       shared_ptr<string> appId_ {};
-      // The URL of the thumbnail.
+      // The cover URL.
       shared_ptr<string> coverUrl_ {};
-      // The time when the media asset was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The creation time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
       shared_ptr<string> creationTime_ {};
-      // The description of the media asset.
+      // The description.
       shared_ptr<string> description_ {};
       // The duration. Unit: seconds.
       shared_ptr<float> duration_ {};
-      // The ID of the media asset.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
-      // The time when the media asset was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The modification time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
       shared_ptr<string> modificationTime_ {};
       // The size of the source file. Unit: bytes.
       shared_ptr<int64_t> size_ {};
       // The array of video snapshot URLs.
       shared_ptr<vector<string>> snapshots_ {};
-      // The status of the video.
-      // 
-      // Valid values:
-      // 
-      // - PrepareFail
-      // 
-      // - UploadFail
-      // 
-      // - Init
-      // 
-      // - UploadSucc
-      // 
-      // - Transcoding
-      // 
-      // - TranscodeFail
-      // 
-      // - Deleted
-      // 
-      // - Normal
-      // 
-      // - Uploading
-      // 
-      // - Preparing
-      // 
-      // - Blocked
-      // 
-      // - Checking
+      // The video status.
       shared_ptr<string> status_ {};
-      // The storage address.
+      // The storage location.
       shared_ptr<string> storageLocation_ {};
-      // The tags of the media asset.
+      // The list of tags.
       shared_ptr<string> tags_ {};
-      // The title of the media asset.
+      // The title.
       shared_ptr<string> title_ {};
     };
 
@@ -793,15 +767,15 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The media assets that contain the specified content.
+    // The matched media assets.
     shared_ptr<vector<SearchMediaByAILabelResponseBody::MediaList>> mediaList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
-    // The total number of audio and video files that meet the conditions.
+    // The total number of matched media assets.
     shared_ptr<int64_t> total_ {};
   };
 

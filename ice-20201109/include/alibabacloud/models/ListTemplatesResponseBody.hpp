@@ -173,77 +173,31 @@ namespace Models
 
 
     protected:
-      // The clip parameters.
+      // The editing parameters.
       shared_ptr<string> clipsParam_ {};
-      // The template configurations.
+      // The template configuration.
       shared_ptr<string> config_ {};
-      // The thumbnail URL.
+      // The cover URL.
       shared_ptr<string> coverURL_ {};
-      // The source from which the template was created.
-      // 
-      // Valid values:
-      // 
-      // - AliyunConsole
-      // 
-      // - WebSDK
-      // 
-      // - OpenAPI
+      // The creation source.
       shared_ptr<string> createSource_ {};
-      // The time when the template was created.
+      // The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // The source from which the template was modified.
-      // 
-      // Valid values:
-      // 
-      // - AliyunConsole
-      // 
-      // - WebSDK
-      // 
-      // - OpenAPI
+      // The modification source.
       shared_ptr<string> modifiedSource_ {};
-      // The time when the template was last modified.
+      // The modification time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
       // The template name.
       shared_ptr<string> name_ {};
-      // The preview media asset.
+      // The preview media.
       shared_ptr<string> previewMedia_ {};
-      // The state of the preview media asset.
-      // 
-      // Valid values:
-      // 
-      // - PrepareFail
-      // 
-      // - Init
-      // 
-      // - Normal
-      // 
-      // - Preparing
+      // The preview media status.
       shared_ptr<string> previewMediaStatus_ {};
-      // The template state.
-      // 
-      // Valid values:
-      // 
-      // - UploadFailed: Failed to upload the video.
-      // 
-      // - ProcessFailed: Failed to process the advanced template.
-      // 
-      // - Available: The template is available.
-      // 
-      // - Uploading: The video is being uploaded.
-      // 
-      // - Created: The template is created but not ready for use.
-      // 
-      // - Processing: The advanced template is being processed.
+      // The template status.
       shared_ptr<string> status_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The template type.
-      // 
-      // Valid values:
-      // 
-      // - Timeline: regular template.
-      // 
-      // - VETemplate: advanced template.
+      // The templatetype.
       shared_ptr<string> type_ {};
     };
 
@@ -275,9 +229,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried templates.
+    // The list of templates.
     shared_ptr<vector<ListTemplatesResponseBody::Templates>> templates_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

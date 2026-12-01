@@ -99,9 +99,9 @@ namespace Models
 
 
       protected:
-        // The URL of the media file. Only M3U8 files stored in OSS are supported.
+        // The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
         shared_ptr<string> media_ {};
-        // The input type. Only Object Storage Service (OSS) is supported.
+        // The input type. Currently, only Object Storage Service (OSS) is supported.
         shared_ptr<string> type_ {};
       };
 
@@ -154,15 +154,12 @@ namespace Models
       protected:
         // The name of the packaging configuration.
         shared_ptr<string> configurationName_ {};
-        // The asset status. Valid values:
-        // 
-        // - Queuing: The asset is waiting for packaging.
-        // 
-        // - Playable: The asset is packaged and playable.
-        // 
-        // - Failed: The asset fails to be packaged.
+        // The status. Valid values:
+        // - Queuing: Queued for processing.
+        // - Playable: Playable.
+        // - Failed: Packaging failed and playback is unavailable.
         shared_ptr<string> status_ {};
-        // The playback URL. If the asset fails to be packaged, no playback URL is returned.
+        // The playback URL. If asset packaging fails, the corresponding playback URL is not returned.
         shared_ptr<string> url_ {};
       };
 
@@ -215,17 +212,17 @@ namespace Models
 
 
     protected:
-      // The name of the asset.
+      // The name of the packaging asset.
       shared_ptr<string> assetName_ {};
-      // The content ID in the DRM system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.
+      // The content ID in the Digital Rights Management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
       shared_ptr<string> contentId_ {};
-      // The time when the asset was created. It follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the asset was created. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
       shared_ptr<string> createTime_ {};
-      // The egress endpoints, each corresponding to a packaging configuration.
+      // The list of output endpoints for asset packaging and playback. Each packaging configuration corresponds to one packaging playback endpoint.
       shared_ptr<vector<Asset::EgressEndpoints>> egressEndpoints_ {};
       // The name of the packaging group.
       shared_ptr<string> groupName_ {};
-      // The asset input configurations.
+      // The input of the packaging asset.
       shared_ptr<Asset::Input> input_ {};
     };
 
@@ -248,9 +245,9 @@ namespace Models
 
 
   protected:
-    // The information about the asset.
+    // The details of the VOD packaging asset.
     shared_ptr<GetVodPackagingAssetResponseBody::Asset> asset_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -230,21 +230,21 @@ namespace Models
 
 
   protected:
-    // The job status. Valid values:
+    // The status of the job. Valid values:
     // 
-    // - **Success**: The job was successful.
+    // - **Success**: The job is processed.
     // 
-    // - **Fail**: The job failed.
+    // - **Fail**: The job fails to be processed.
     // 
-    // - **Processing**: The job is in progress.
+    // - **Processing**: The job is being processed.
     // 
-    // - **Submitted**: The job is queued for processing.
+    // - **Submitted**: The job is submitted and waiting to be processed.
     shared_ptr<string> jobStatus_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<QuerySmarttagJobResponseBody::Results> results_ {};
     shared_ptr<QuerySmarttagJobResponseBody::Usages> usages_ {};
-    // The custom data passed through the MNS callback. For details on the message format, see the callback message format definitions below.
+    // The information passed through during an MNS callback. For the message format, see the callback message format definition below.
     shared_ptr<string> userData_ {};
   };
 

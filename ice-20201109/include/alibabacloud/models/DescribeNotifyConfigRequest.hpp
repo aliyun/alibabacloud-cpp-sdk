@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AIAgent.
+    // The ID of the agent.
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};

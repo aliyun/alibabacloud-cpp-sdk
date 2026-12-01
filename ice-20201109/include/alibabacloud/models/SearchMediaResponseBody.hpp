@@ -341,13 +341,13 @@ namespace Models
         shared_ptr<string> category_ {};
         // The cover URL.
         shared_ptr<string> coverURL_ {};
-        // The time when the media asset was created.
+        // The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         shared_ptr<string> createTime_ {};
-        // The time when the media asset was deleted.
+        // The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         shared_ptr<string> deletedTime_ {};
         // The content description.
         shared_ptr<string> description_ {};
-        // The address of the media asset to be registered in the corresponding system.
+        // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
         // The media asset ID.
         shared_ptr<string> mediaId_ {};
@@ -355,11 +355,11 @@ namespace Models
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was last modified.
+        // The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         shared_ptr<string> modifiedTime_ {};
         // The namespace.
         shared_ptr<string> namespace_ {};
-        // The custom ID. Only lowercase letters, uppercase letters, digits, hyphens, and underscores are supported. The length must be 6 to 64 characters. The ID is unique at the user level.
+        // The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.
         shared_ptr<string> referenceId_ {};
         // The snapshots.
         shared_ptr<string> snapshots_ {};
@@ -422,8 +422,14 @@ namespace Models
 
       protected:
         // The index status. Valid values:
+        // - Running: Running.
+        // - Fail: Failed.
+        // - Success: Successful.
         shared_ptr<string> indexStatus_ {};
         // The index type. Valid values:
+        // - mm: Large model.
+        // - face: Face.
+        // - aiLabel: Smart label.
         shared_ptr<string> indexType_ {};
       };
 
@@ -596,7 +602,7 @@ namespace Models
         protected:
           // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // The creation time.
+          // The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
           shared_ptr<string> createTime_ {};
           // The duration.
           shared_ptr<string> duration_ {};
@@ -616,7 +622,7 @@ namespace Models
           shared_ptr<string> height_ {};
           // The image set information.
           shared_ptr<string> imagesInput_ {};
-          // The last modified time.
+          // The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
           shared_ptr<string> modifiedTime_ {};
           // The storage region of the file.
           shared_ptr<string> region_ {};
@@ -635,7 +641,7 @@ namespace Models
 
 
       protected:
-        // The basic file information, including duration and size.
+        // The basic information of the file, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
       };
 
@@ -704,13 +710,13 @@ namespace Models
 
 
       protected:
-        // The AI category.
+        // The TV series.
         shared_ptr<string> aiCategory_ {};
         // The AI job ID.
         shared_ptr<string> aiJobId_ {};
         // The AI result.
         shared_ptr<string> result_ {};
-        // The save type.
+        // The storage type.
         shared_ptr<string> saveType_ {};
         // The data status.
         shared_ptr<string> status_ {};
@@ -804,15 +810,15 @@ namespace Models
 
 
         protected:
-          // The segment ID.
+          // The clip ID.
           shared_ptr<string> clipId_ {};
           // The text content.
           shared_ptr<string> content_ {};
-          // The start time of the segment.
+          // The start time of the clip.
           shared_ptr<double> from_ {};
-          // The timestamp of the segment.
+          // The timestamp of the clip.
           shared_ptr<double> timestamp_ {};
-          // The end time of the segment.
+          // The end time of the clip.
           shared_ptr<double> to_ {};
         };
 
@@ -881,15 +887,15 @@ namespace Models
 
 
         protected:
-          // The segment ID.
+          // The clip ID.
           shared_ptr<string> clipId_ {};
           // The text content.
           shared_ptr<string> content_ {};
-          // The start time of the segment.
+          // The start time of the clip.
           shared_ptr<double> from_ {};
-          // The timestamp of the segment.
+          // The timestamp of the clip.
           shared_ptr<double> timestamp_ {};
-          // The end time of the segment.
+          // The end time of the clip.
           shared_ptr<double> to_ {};
         };
 
@@ -1098,19 +1104,19 @@ namespace Models
             shared_ptr<string> finegrainId_ {};
             // The fine-grained name of the entity.
             shared_ptr<string> finegrainName_ {};
-            // The start time of the segment.
+            // The start time of the clip.
             shared_ptr<double> from_ {};
             // The Base64 encoding of the optimal face image.
             shared_ptr<string> image_ {};
             // The score.
             shared_ptr<double> score_ {};
-            // The vector table sequence ID.
+            // The sequence ID of the vector table.
             shared_ptr<string> tableBatchSeqId_ {};
-            // The end time of the segment.
+            // The end time of the clip.
             shared_ptr<double> to_ {};
-            // The track sequence.
+            // The list of tracks.
             shared_ptr<vector<Occurrences::Tracks>> tracks_ {};
-            // The segment ID.
+            // The clip ID.
             shared_ptr<string> clipId_ {};
           };
 
@@ -1179,7 +1185,7 @@ namespace Models
           shared_ptr<string> labelName_ {};
           // The label type.
           shared_ptr<string> labelType_ {};
-          // The list of segments.
+          // The list of occurrences.
           shared_ptr<vector<AiLabelInfo::Occurrences>> occurrences_ {};
           // The source.
           shared_ptr<string> source_ {};
@@ -1217,7 +1223,7 @@ namespace Models
       protected:
         // The list of AI label information.
         shared_ptr<vector<AiData::AiLabelInfo>> aiLabelInfo_ {};
-        // The list of speech recognition information.
+        // The list of ASR information.
         shared_ptr<vector<AiData::AsrInfo>> asrInfo_ {};
         // The list of subtitle information.
         shared_ptr<vector<AiData::OcrInfo>> ocrInfo_ {};
@@ -1286,13 +1292,13 @@ namespace Models
 
 
     protected:
-      // The AI details.
+      // The detailed AI information.
       shared_ptr<MediaInfoList::AiData> aiData_ {};
       // The AI summary data.
       shared_ptr<MediaInfoList::AiRoughData> aiRoughData_ {};
       // The custom filter parameters.
       shared_ptr<string> customFields_ {};
-      // FileInfos。
+      // The file information.
       shared_ptr<vector<MediaInfoList::FileInfoList>> fileInfoList_ {};
       // The list of index statuses.
       shared_ptr<vector<MediaInfoList::IndexStatusList>> indexStatusList_ {};
@@ -1349,9 +1355,9 @@ namespace Models
 
 
   protected:
-    // The return code.
+    // The response code.
     shared_ptr<string> code_ {};
-    // The collection of media assets that meet the specified criteria.
+    // The matching media assets.
     shared_ptr<vector<SearchMediaResponseBody::MediaInfoList>> mediaInfoList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -1359,7 +1365,7 @@ namespace Models
     shared_ptr<string> scrollToken_ {};
     // Indicates whether the request was successful.
     shared_ptr<string> success_ {};
-    // The total number of media assets that meet the specified conditions.
+    // The total number of media assets that meet the conditions.
     shared_ptr<int64_t> total_ {};
   };
 

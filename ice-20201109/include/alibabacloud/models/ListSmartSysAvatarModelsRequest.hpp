@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The page number. The default value is 1.
+    // The page number. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of items to return on each page. The default value is 10. The maximum value is 100.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
     // The SDK version.
     shared_ptr<string> sdkVersion_ {};

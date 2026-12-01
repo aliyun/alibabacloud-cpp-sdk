@@ -38,15 +38,11 @@ namespace Models
 
 
   protected:
-    // The demonstration scenario.
+    // The demonstration scenario. Valid values:
     // 
-    // Valid values:
-    // 
-    // - **story**
-    // 
-    // - **interaction**
-    // 
-    // - **navigation**
+    // - **story**: Story.
+    // - **interaction**: Interaction.
+    // - **navigation**: Navigation.
     // 
     // This parameter is required.
     shared_ptr<string> scenario_ {};

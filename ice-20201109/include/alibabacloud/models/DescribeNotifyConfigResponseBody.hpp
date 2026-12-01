@@ -94,23 +94,25 @@ namespace Models
 
 
   protected:
+    // The OSS output directory prefix for sentence-level audio recording, in the format of `oss://<bucket>/<prefix>/`. This field is required when custom OSS recording is enabled. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.
     shared_ptr<string> audioOssPath_ {};
-    // The URL where event callbacks are sent.
+    // The URL used to receive callback notifications.
     shared_ptr<string> callbackUrl_ {};
+    // Indicates whether to enable the user OSS output for sentence-level audio recording. Valid values:
+    // - true: Enabled.
+    // - false: Disabled.
+    // When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.
     shared_ptr<bool> enableAudioRecording_ {};
     // Indicates whether notifications are enabled.
     shared_ptr<bool> enableNotify_ {};
-    // The event types. If you do not specify this parameter, all event types are selected by default.
-    // 
-    // - `agent_start`: The agent is ready.
-    // 
-    // - `agent_stop`: The agent is stopped.
-    // 
-    // - `error`: The task encountered an error.
+    // The event types. If not specified, all event types are selected. Valid values:
+    // - agent_start: The agent is ready.
+    // - agent_stop: The agent is stopped.
+    // - error: A task error occurred.
     shared_ptr<string> eventTypes_ {};
-    // The unique identifier for the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The authentication token used to verify the callback. This token is included in the `Authorization` field of the request header for each event callback.
+    // The authentication token for callbacks. This token is included in the Authorization header of the callback request.
     shared_ptr<string> token_ {};
   };
 

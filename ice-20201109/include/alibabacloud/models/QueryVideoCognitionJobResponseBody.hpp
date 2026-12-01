@@ -157,7 +157,7 @@ namespace Models
     protected:
       // The URL of the input file.
       shared_ptr<string> media_ {};
-      // The type of the input file. Valid value: OSS.
+      // The type of the input file. Valid values: OSS.
       shared_ptr<string> type_ {};
     };
 
@@ -218,26 +218,26 @@ namespace Models
 
 
   protected:
-    // The input file.
+    // The input media asset information of the task.
     shared_ptr<QueryVideoCognitionJobResponseBody::Input> input_ {};
-    // The job status. Valid values:
+    // The status of the task. Valid values:
     // 
-    // - **Success**: The job succeeded.
+    // - **Success**: The task is processed successfully.
     // 
-    // - **Fail**: The job failed.
+    // - **Fail**: The task fails to be processed.
     // 
-    // - **Processing**: The job is in progress.
+    // - **Processing**: The task is being processed.
     // 
-    // - **Submitted**: The job has been submitted and is awaiting processing.
+    // - **Submitted**: The task is submitted and waiting to be processed.
     shared_ptr<string> jobStatus_ {};
-    // The request parameters.
+    // The extended parameters.
     shared_ptr<string> params_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     shared_ptr<QueryVideoCognitionJobResponseBody::Results> results_ {};
-    // The template ID.
+    // The ID of the smart tagging template.
     shared_ptr<string> templateId_ {};
-    // The user data.
+    // The custom user information.
     shared_ptr<string> userData_ {};
   };
 

@@ -112,23 +112,21 @@ namespace Models
 
 
     protected:
-      // The time when the hotword library was created.
+      // The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
       shared_ptr<string> creationTime_ {};
-      // The description of the hotword library. It can be up to 200 characters in length.
+      // The description. The maximum length is 200 characters.
       shared_ptr<string> description_ {};
       // The ID of the hotword library.
       shared_ptr<string> hotwordLibraryId_ {};
-      // The time when the hotword library was last modified.
+      // The modification time. The time is in ISO 8601 format and uses UTC time (ending with Z).
       shared_ptr<string> modifiedTime_ {};
       // The name of the hotword library.
       shared_ptr<string> name_ {};
-      // The usage scenario of the hotword library. Valid values:
-      // 
-      // - ASR: Automatic Speech Recognition
-      // 
-      // - StructuredMediaAssets: structured media analysis
-      // 
-      // - VideoTranslation: Video translation This field cannot be modified after the hotword library is created.
+      // The scenarios of the hotword library. Valid values:
+      // - ASR: ASR intelligent text recognition.
+      // - StructuredMediaAssets: Structured media assets.
+      // - VideoTranslation: Video translation.
+      // Once a hotword library is created, this field cannot be modified.
       shared_ptr<string> usageScenario_ {};
     };
 
@@ -172,13 +170,13 @@ namespace Models
 
 
   protected:
-    // The hotword libraries.
+    // The list of hotword libraries.
     shared_ptr<vector<ListHotwordLibrariesResponseBody::HotwordLibraryList>> hotwordLibraryList_ {};
-    // The maximum number of hotword libraries that can be returned.
+    // The maximum number of hotword library information records returned.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token that can be used in the next request to retrieve a new page of results. If it is empty, all results are returned.
+    // The position to which the current call has read. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of hotword libraries.
     shared_ptr<int32_t> totalCount_ {};

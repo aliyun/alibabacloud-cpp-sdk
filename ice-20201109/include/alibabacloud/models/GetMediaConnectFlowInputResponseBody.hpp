@@ -266,47 +266,49 @@ namespace Models
 
 
     protected:
-      // The IP address whitelist for the backup input.
+      // The IP address whitelist of the backup input.
       shared_ptr<string> backupCidrs_ {};
       // The time when the backup input was created.
       shared_ptr<string> backupCreateTime_ {};
+      // The internal IP address for pushing the backup stream. This parameter is valid only when cloud access is established through an Express Connect circuit.
       shared_ptr<string> backupInnerInputUrl_ {};
       // The name of the backup input.
       shared_ptr<string> backupInputName_ {};
-      // The status of the backup input. It indicates whether the backup stream is being pushed.
+      // The status of the backup input, which indicates whether the backup stream is being pushed.
       shared_ptr<string> backupInputStatus_ {};
       // The URL of the backup input.
       shared_ptr<string> backupInputUrl_ {};
-      // The bitrate of the backup input.
+      // The maximum bitrate of the backup input.
       shared_ptr<int32_t> backupMaxBitrate_ {};
-      // The SRT latency for the backup input.
+      // The SRT latency of the backup input.
       shared_ptr<int32_t> backupSrtLatency_ {};
-      // The SRT encryption key for the backup input.
+      // The SRT encryption passphrase of the backup input.
       shared_ptr<string> backupSrtPassphrase_ {};
-      // The SRT encryption key length for the backup input.
+      // The SRT encryption key length of the backup input.
       shared_ptr<int32_t> backupSrtPbkeyLen_ {};
-      // The IP address whitelist in CIDR format. Separate multiple IP address segments with commas.
+      // The IP address whitelist in CIDR format. Multiple CIDR blocks are separated by commas (,).
       shared_ptr<string> cidrs_ {};
-      // The time when the input was created.
+      // The time when the input was created. The time is displayed in UTC and formatted in accordance with ISO 8601, ending with Z.
       shared_ptr<string> createTime_ {};
+      // The internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
       shared_ptr<string> innerInputUrl_ {};
-      // The input name.
+      // The name of the input.
       shared_ptr<string> inputName_ {};
       // The input type.
       shared_ptr<string> inputProtocol_ {};
-      // The input status. It indicates whether the primary stream is being pushed.
+      // The input status, which indicates whether the primary stream is being pushed.
       shared_ptr<string> inputStatus_ {};
-      // The input URL.
+      // The URL of the input.
       shared_ptr<string> inputUrl_ {};
-      // The input bitrate, in bps.
+      // The maximum bitrate of the input, in bps.
       shared_ptr<int32_t> maxBitrate_ {};
-      // The ID of the peer Flow instance. This parameter is required only if the output type is Flow.
+      // The instance ID of the peer flow. This parameter is required when the output type is Flow.
       shared_ptr<string> pairFlowId_ {};
-      // The output name of the peer Flow. This parameter is required only when the input type is Flow.
+      // The output name of the peer flow. This parameter is required only when the input type is Flow.
       shared_ptr<string> pairOutputName_ {};
-      // The SRT latency in milliseconds (ms). This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+      // The SRT latency, in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<int32_t> srtLatency_ {};
-      // The SRT encryption key. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+      // The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<string> srtPassphrase_ {};
       // The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
       shared_ptr<int32_t> srtPbkeyLen_ {};
@@ -349,9 +351,9 @@ namespace Models
     shared_ptr<GetMediaConnectFlowInputResponseBody::Content> content_ {};
     // The description of the API call.
     shared_ptr<string> description_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The error code returned. A value of 0 indicates success.
+    // The returned error code. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

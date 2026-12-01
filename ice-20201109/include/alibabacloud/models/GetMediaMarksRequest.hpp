@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the media asset.
+    // The media asset ID.
     shared_ptr<string> mediaId_ {};
-    // The mark ID. You can specify multiple mark IDs separated with commas (,).
+    // The mark IDs. Separate multiple values with commas.
     shared_ptr<string> mediaMarkIds_ {};
   };
 

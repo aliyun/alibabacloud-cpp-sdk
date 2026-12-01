@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the DNA job. Save this ID for subsequent API calls.
+    // The ID of the video DNA job. Save this ID for subsequent calls to other related operations.
     shared_ptr<string> jobId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

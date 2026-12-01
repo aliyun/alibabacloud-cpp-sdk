@@ -94,23 +94,23 @@ namespace Models
 
 
   protected:
-    // The task description. The description can be up to 128 bytes in length.
+    // The job description. The maximum length is 128 bytes.
     shared_ptr<string> description_ {};
     // The duration.
     shared_ptr<string> duration_ {};
-    // The audio-to-text recognition configuration:
+    // The audio speech-to-text configuration:
     // 
-    // - HotwordLibraryIdList: the list of hotword library IDs. Currently, only one hotword library ID is supported. Support for multiple hotword library IDs is planned for the future.
-    // - SentenceMaxLength: the maximum length of each sentence in the output. Type: int.
-    // - EnableSemanticSentenceDetection: specifies whether to segment sentences based on semantics in the output. Type: bool. Default value: false.
+    // - HotwordLibraryIdList: the list of hotword library IDs. Currently, only one hotword library ID can be passed. Support for multiple hotword library IDs is planned for the future.
+    // - SentenceMaxLength: the maximum length of each sentence in the output result. Type: int.
+    // - EnableSemanticSentenceDetection: specifies whether to segment sentences in the output result based on semantics. Type: bool. Default value: false.
     shared_ptr<string> editingConfig_ {};
-    // The input configuration. OSS addresses and content library material IDs are supported.
+    // The input configuration. OSS URLs and content library material IDs are supported.
     shared_ptr<string> inputFile_ {};
     // The start time.
     shared_ptr<string> startTime_ {};
-    // The task title. The title can be up to 128 bytes in length.
+    // The job title. The maximum length is 128 bytes.
     shared_ptr<string> title_ {};
-    // The custom settings. You can pass in business information such as the business environment and task information. The value is a JSON string.
+    // The custom settings. You can pass in customer business information, such as the business environment and job information, in JSON string format.
     shared_ptr<string> userData_ {};
   };
 

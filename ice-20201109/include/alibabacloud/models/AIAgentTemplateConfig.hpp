@@ -143,21 +143,21 @@ namespace Models
 
 
       protected:
-        // The text content of the message.
+        // The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         shared_ptr<string> content_ {};
         // The role of the conversation participant. Valid values:
         // 
-        // - `user`: The user.
+        // - user: The user.
         // 
-        // - `assistant`: The AI assistant.
+        // - assistant: The assistant.
         // 
-        // - `system`: The system.
+        // - system: The system.
         // 
-        // - `function`: A function call.
+        // - function: The function.
         // 
-        // - `plugin`: A plugin.
+        // - plugin: The plug-in.
         // 
-        // - `tool`: A tool.
+        // - tool: The tool.
         shared_ptr<string> role_ {};
       };
 
@@ -366,87 +366,81 @@ namespace Models
 
 
     protected:
-      // A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+      // The ASR hot word list. The hot word list supports a maximum of 128 words.
       shared_ptr<vector<string>> asrHotWords_ {};
-      // The language ID for Automatic Speech Recognition (ASR).
-      // Possible values:
-      // 
-      // - `zh_mandarin`: Chinese
-      // 
-      // - `en`: English
-      // 
-      // - `zh_en`: Chinese-English
-      // 
-      // - `es`: Spanish
-      // 
-      // - `jp`: Japanese
+      // The ASR language ID.
+      // Valid values:
+      // - zh_mandarin: Chinese.
+      // - en: English.
+      // - zh_en: Mixed Chinese and English.
+      // - es: Spanish.
+      // - jp: Japanese.
       shared_ptr<string> asrLanguageId_ {};
-      // The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+      // The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
       shared_ptr<int32_t> asrMaxSilence_ {};
-      // The URL of the agent\\"s avatar for voice chat. Default: none.
+      // The avatar URL of the agent for voice calls. Default value: none.
       shared_ptr<string> avatarUrl_ {};
-      // The type of the agent\\"s avatar URL. Default: none.
+      // The type of the avatar URL for the agent. Default value: none.
       shared_ptr<string> avatarUrlType_ {};
-      // Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+      // The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
       shared_ptr<string> bailianAppParams_ {};
+      // Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
       shared_ptr<bool> charBreak_ {};
-      // Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+      // Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
       shared_ptr<bool> enableIntelligentSegment_ {};
-      // Specifies whether to enable Push-to-Talk mode. Default: `false`.
+      // Specifies whether to enable the push-to-talk mode. Default value: false.
       shared_ptr<bool> enablePushToTalk_ {};
-      // Specifies whether to enable voice interruption. Default: `true`.
+      // Specifies whether to support voice interruption. Default value: true.
       shared_ptr<bool> enableVoiceInterrupt_ {};
-      // Specifies whether to enable graceful shutdown. Default: `false`.
+      // Specifies whether to enable graceful shutdown. Default value: false.
       // 
-      // - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+      // - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
       shared_ptr<bool> gracefulShutdown_ {};
-      // The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+      // The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
       shared_ptr<string> greeting_ {};
-      // A list of specific words or phrases that trigger a conversation interruption.
+      // The list of specific words or phrases that trigger conversation interruption.
       shared_ptr<vector<string>> interruptWords_ {};
-      // The LLM/MLLM conversation history.
+      // The historical conversation context of the LLM or MLLM.
       shared_ptr<vector<VoiceChat::LlmHistory>> llmHistory_ {};
-      // The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+      // The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
       shared_ptr<int32_t> llmHistoryLimit_ {};
-      // The system prompt for the LLM, applied when the call starts.
+      // The system prompt for the LLM after the call starts.
       shared_ptr<string> llmSystemPrompt_ {};
-      // The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+      // The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
       shared_ptr<int32_t> maxIdleTime_ {};
-      // Specifies whether to use voiceprint recognition. Default: `false`.
+      // Specifies whether to enable voiceprint recognition. Default value: false.
       shared_ptr<bool> useVoiceprint_ {};
-      // The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+      // The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
       shared_ptr<int32_t> userOfflineTimeout_ {};
-      // The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+      // The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
       shared_ptr<int32_t> userOnlineTimeout_ {};
-      // The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+      // The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
       // 
-      // - `0`: Disables Voice Activity Detection (VAD).
-      // 
-      // - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-      // 
-      // - `11`: Offers lower audio distortion and stronger resistance to interference.
+      // - 0: Disables the VAD feature.
+      // - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+      // - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
       shared_ptr<int32_t> vadLevel_ {};
-      // The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+      // The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
       shared_ptr<string> voiceId_ {};
-      // A list of available voices.
+      // The list of available voices.
       shared_ptr<vector<string>> voiceIdList_ {};
-      // The unique ID for voiceprint recognition. Default: not specified.
+      // The unique identity ID for voiceprint recognition. Default value: none.
       shared_ptr<string> voiceprintId_ {};
-      // The speaking volume of the agent.
+      // The volume of the agent\"s speech.
       // 
-      // - If omitted, the system uses adaptive volume mode.
+      // - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
       // 
-      // - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+      // - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
       // 
-      // 1. If `volume` is `0`, the output is silent.
+      // 1. If volume is set to 0, the output volume is 0.
+      //  
+      // 2. If volume is set to 100, the output volume is the original volume.
       // 
-      // 2. If `volume` is `100`, the output volume is the original volume.
-      // 
-      // 3. If `volume` is `200`, the output volume is twice the original volume.
+      // 3. If volume is set to 200, the output volume is twice the original volume.
       shared_ptr<int64_t> volume_ {};
-      // An initial user query that the agent addresses immediately when the call starts.
+      // The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
       shared_ptr<string> wakeUpQuery_ {};
-      // Workflow override parameters. Default: empty.
+      // The workflow override parameters. Default value: none.
       shared_ptr<string> workflowOverrideParams_ {};
     };
 
@@ -555,21 +549,21 @@ namespace Models
 
 
       protected:
-        // The text content of the message.
+        // The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         shared_ptr<string> content_ {};
         // The role of the conversation participant. Valid values:
         // 
-        // - `user`: The user.
+        // - user: User.
         // 
-        // - `assistant`: The AI assistant.
+        // - assistant: Assistant.
         // 
-        // - `system`: The system.
+        // - system: System.
         // 
-        // - `function`: A function call.
+        // - function: Function.
         // 
-        // - `plugin`: A plugin.
+        // - plugin: Plug-in.
         // 
-        // - `tool`: A tool.
+        // - tool: Tool.
         shared_ptr<string> role_ {};
       };
 
@@ -763,82 +757,77 @@ namespace Models
 
 
     protected:
-      // A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+      // The ASR hot word list. The hot word list supports a maximum of 128 words.
       shared_ptr<vector<string>> asrHotWords_ {};
-      // The language ID for Automatic Speech Recognition (ASR). Possible values:
-      // 
-      // - `zh_mandarin`: Chinese
-      // 
-      // - `en`: English
-      // 
-      // - `zh_en`: Chinese-English
-      // 
-      // - `es`: Spanish
-      // 
-      // - `jp`: Japanese
+      // The ASR language ID.
+      // Valid values:
+      // - zh_mandarin: Chinese.
+      // - en: English.
+      // - zh_en: Mixed Chinese and English.
+      // - es: Spanish.
+      // - jp: Japanese.
       shared_ptr<string> asrLanguageId_ {};
-      // The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+      // The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
       shared_ptr<int32_t> asrMaxSilence_ {};
-      // Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+      // The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
       shared_ptr<string> bailianAppParams_ {};
+      // Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
       shared_ptr<bool> charBreak_ {};
-      // Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+      // Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
       shared_ptr<bool> enableIntelligentSegment_ {};
-      // Specifies whether to enable Push-to-Talk mode. Default: `false`.
+      // Specifies whether to enable the push-to-talk mode. Default value: false.
       shared_ptr<bool> enablePushToTalk_ {};
-      // Specifies whether to enable voice interruption. Default: `true`.
+      // Specifies whether to support voice interruption. Default value: true.
       shared_ptr<bool> enableVoiceInterrupt_ {};
-      // Specifies whether to enable graceful shutdown. Default: `false`.
+      // Specifies whether to enable graceful shutdown. Default value: false.
       // 
-      // - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+      // Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
       shared_ptr<bool> gracefulShutdown_ {};
-      // The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+      // The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
       shared_ptr<string> greeting_ {};
-      // A list of specific words or phrases that trigger a conversation interruption.
+      // The list of specific words or phrases that trigger conversation interruption.
       shared_ptr<vector<string>> interruptWords_ {};
-      // The LLM/MLLM conversation history.
+      // The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
       shared_ptr<vector<VisionChat::LlmHistory>> llmHistory_ {};
-      // The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+      // The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
       shared_ptr<int32_t> llmHistoryLimit_ {};
-      // The system prompt for the LLM, applied when the call starts.
+      // The system prompt for the LLM after the call starts.
       shared_ptr<string> llmSystemPrompt_ {};
-      // The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+      // The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
       shared_ptr<int32_t> maxIdleTime_ {};
-      // Specifies whether to use voiceprint recognition. Default: `false`.
+      // Specifies whether to enable voiceprint recognition. Default value: false.
       shared_ptr<bool> useVoiceprint_ {};
-      // The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+      // The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
       shared_ptr<int32_t> userOfflineTimeout_ {};
-      // The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+      // The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
       shared_ptr<int32_t> userOnlineTimeout_ {};
-      // The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+      // The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
       // 
-      // - `0`: Disables VAD.
-      // 
-      // - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-      // 
-      // - `11`: Offers lower audio distortion and stronger resistance to interference.
+      // - 0: Disables the VAD feature.
+      // - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+      // - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
       shared_ptr<int32_t> vadLevel_ {};
-      // The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+      // The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
       shared_ptr<string> voiceId_ {};
-      // A list of available voices.
+      // The list of available voices.
       shared_ptr<vector<string>> voiceIdList_ {};
-      // The unique ID for voiceprint recognition. Default: not specified.
+      // The unique identity ID for voiceprint recognition. Default value: none.
       shared_ptr<string> voiceprintId_ {};
-      // The speaking volume of the agent.
+      // The volume of the agent\"s speech.
       // 
-      // - If omitted, the system uses adaptive volume mode.
+      // If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
       // 
-      // - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+      // If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
       // 
-      // 1. If `volume` is `0`, the output is silent.
+      // If volume is set to 0, the output volume is 0.
       // 
-      // 2. If `volume` is `100`, the output volume is the original volume.
+      // If volume is set to 100, the output volume is the original volume.
       // 
-      // 3. If `volume` is `200`, the output volume is twice the original volume.
+      // If volume is set to 200, the output volume is twice the original volume.
       shared_ptr<int64_t> volume_ {};
-      // An initial user query that the agent addresses immediately when the call starts.
+      // The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
       shared_ptr<string> wakeUpQuery_ {};
-      // Workflow override parameters. Default: empty.
+      // The workflow override parameters. Default value: none.
       shared_ptr<string> workflowOverrideParams_ {};
     };
 
@@ -949,21 +938,21 @@ namespace Models
 
 
       protected:
-        // The text content of the message.
+        // The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         shared_ptr<string> content_ {};
         // The role of the conversation participant. Valid values:
         // 
-        // - `user`: The user.
+        // - user: User.
         // 
-        // - `assistant`: The AI assistant.
+        // - assistant: Assistant.
         // 
-        // - `system`: The system.
+        // - system: System.
         // 
-        // - `function`: A function call.
+        // - function: Function.
         // 
-        // - `plugin`: A plugin.
+        // - plugin: Plug-in.
         // 
-        // - `tool`: A tool.
+        // - tool: Tool.
         shared_ptr<string> role_ {};
       };
 
@@ -1164,84 +1153,79 @@ namespace Models
 
 
     protected:
-      // A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+      // The ASR hot word list. The hot word list supports a maximum of 128 words.
       shared_ptr<vector<string>> asrHotWords_ {};
-      // The language ID for Automatic Speech Recognition (ASR). Possible values:
-      // 
-      // - `zh_mandarin`: Chinese
-      // 
-      // - `en`: English
-      // 
-      // - `zh_en`: Chinese-English
-      // 
-      // - `es`: Spanish
-      // 
-      // - `jp`: Japanese
+      // The ASR language ID.
+      // Valid values:
+      // - zh_mandarin: Chinese.
+      // - en: English.
+      // - zh_en: Mixed Chinese and English.
+      // - es: Spanish.
+      // - jp: Japanese.
       shared_ptr<string> asrLanguageId_ {};
-      // The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+      // The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
       shared_ptr<int32_t> asrMaxSilence_ {};
-      // The ID of the avatar model.
+      // The ID of the digital human model.
       shared_ptr<string> avatarId_ {};
-      // Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+      // The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
       shared_ptr<string> bailianAppParams_ {};
+      // Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
       shared_ptr<bool> charBreak_ {};
-      // Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+      // Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
       shared_ptr<bool> enableIntelligentSegment_ {};
-      // Specifies whether to enable Push-to-Talk mode. Default: `false`.
+      // Specifies whether to enable the push-to-talk mode. Default value: false.
       shared_ptr<bool> enablePushToTalk_ {};
-      // Specifies whether to enable voice interruption. Default: `true`.
+      // Specifies whether to support voice interruption. Default value: true.
       shared_ptr<bool> enableVoiceInterrupt_ {};
-      // Specifies whether to enable graceful shutdown. Default: `false`.
+      // Specifies whether to enable graceful shutdown. Default value: false.
       // 
-      // - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+      // - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
       shared_ptr<bool> gracefulShutdown_ {};
-      // The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+      // The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
       shared_ptr<string> greeting_ {};
-      // A list of specific words or phrases that trigger a conversation interruption.
+      // The list of specific words or phrases that trigger conversation interruption.
       shared_ptr<vector<string>> interruptWords_ {};
-      // The LLM/MLLM conversation history.
+      // The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
       shared_ptr<vector<AvatarChat3D::LlmHistory>> llmHistory_ {};
-      // The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+      // The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
       shared_ptr<int32_t> llmHistoryLimit_ {};
-      // The system prompt for the LLM, applied when the call starts.
+      // The system prompt for the LLM after the call starts.
       shared_ptr<string> llmSystemPrompt_ {};
-      // The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+      // The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
       shared_ptr<int32_t> maxIdleTime_ {};
-      // Specifies whether to use voiceprint recognition. Default: `false`.
+      // Specifies whether to enable voiceprint recognition. Default value: false.
       shared_ptr<bool> useVoiceprint_ {};
-      // The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+      // The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
       shared_ptr<int32_t> userOfflineTimeout_ {};
-      // The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+      // The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
       shared_ptr<int32_t> userOnlineTimeout_ {};
-      // The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+      // The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
       // 
-      // - `0`: Disables VAD.
-      // 
-      // - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-      // 
-      // - `11`: Offers lower audio distortion and stronger resistance to interference.
+      // - 0: Disables the VAD feature.
+      // - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+      // - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
       shared_ptr<int32_t> vadLevel_ {};
-      // The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+      // The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
       shared_ptr<string> voiceId_ {};
-      // A list of available voices.
+      // The list of available voices.
       shared_ptr<vector<string>> voiceIdList_ {};
-      // The unique ID for voiceprint recognition. Default: not specified.
+      // The unique identity ID for voiceprint recognition. Default value: none.
       shared_ptr<string> voiceprintId_ {};
-      // The speaking volume of the agent.
+      // The volume of the agent\"s speech.
       // 
-      // - If omitted, the system uses adaptive volume mode.
+      // - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
       // 
-      // - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+      // - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
       // 
-      // 1. If `volume` is `0`, the output is silent.
+      // 1. If volume is set to 0, the output volume is 0.
+      //  
+      // 2. If volume is set to 100, the output volume is the original volume.
       // 
-      // 2. If `volume` is `100`, the output volume is the original volume.
-      // 
-      // 3. If `volume` is `200`, the output volume is twice the original volume.
+      // 3. If volume is set to 200, the output volume is twice the original volume.
       shared_ptr<int64_t> volume_ {};
-      // An initial user query that the agent addresses immediately when the call starts.
+      // The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
       shared_ptr<string> wakeUpQuery_ {};
-      // Workflow override parameters. Default: empty.
+      // The workflow override parameters. Default value: none.
       shared_ptr<string> workflowOverrideParams_ {};
     };
 
@@ -1275,11 +1259,11 @@ namespace Models
 
 
   protected:
-    // 3D avatar parameters.
+    // The 3D digital human parameters.
     shared_ptr<AIAgentTemplateConfig::AvatarChat3D> avatarChat3D_ {};
-    // Vision agent parameters.
+    // The visual agent parameters.
     shared_ptr<AIAgentTemplateConfig::VisionChat> visionChat_ {};
-    // Voice chat parameters.
+    // The voice call parameters.
     shared_ptr<AIAgentTemplateConfig::VoiceChat> voiceChat_ {};
   };
 

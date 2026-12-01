@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The user\\"s nickname.
+    // The user\"s nickname.
     // 
     // This parameter is required.
     shared_ptr<string> nickname_ {};
-    // The user\\"s password.
+    // The user\"s password.
     // 
     // This parameter is required.
     shared_ptr<string> password_ {};

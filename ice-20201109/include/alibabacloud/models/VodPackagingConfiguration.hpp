@@ -87,11 +87,19 @@ namespace Models
 
 
   protected:
+    // The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
     shared_ptr<string> configurationName_ {};
+    // The creation time.
     shared_ptr<string> createTime_ {};
+    // The description of the packaging configuration.
     shared_ptr<string> description_ {};
+    // The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
     shared_ptr<string> groupName_ {};
     shared_ptr<VodPackagingConfig> packageConfig_ {};
+    // The packaging type. Valid values:
+    // - HLS: HLS protocol playback format.
+    // - HLS_CMAF: CMAF playback format for the HLS protocol.
+    // - DASH: DASH protocol playback format.
     shared_ptr<string> protocol_ {};
   };
 

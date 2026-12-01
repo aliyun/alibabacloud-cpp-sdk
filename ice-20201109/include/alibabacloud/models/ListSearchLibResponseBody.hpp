@@ -110,29 +110,19 @@ namespace Models
 
 
       protected:
-        // The readiness status of the index. Valid values:
-        // 
-        // - Initializing: The index is being initialized.
-        // 
-        // - Normal: The index is ready.
-        // 
-        // - Fail: The index failed to be created.
+        // The index readiness status. Valid values:
+        // - Initializing: Active.
+        // - Normal: Inactive.
+        // - Fail: Failed.
         shared_ptr<string> indexReadiness_ {};
-        // The index status.
-        // 
-        // Default value: Active. Valid values:
-        // 
-        // - Active: The index is active.
-        // 
-        // - Deactive: The index is inactive.
+        // The index status. Default value: Active. Valid values:
+        // - Active: Active.
+        // - Deactive: Inactive.
         shared_ptr<string> indexStatus_ {};
         // The index type. Valid values:
-        // 
-        // - mm: Large language model (LLM).
-        // 
-        // - face: Face recognition.
-        // 
-        // - aiLabel: Smart tagging.
+        // - mm: Large model.
+        // - face: Face.
+        // - aiLabel: Intelligent tag.
         shared_ptr<string> indexType_ {};
       };
 
@@ -173,9 +163,12 @@ namespace Models
       shared_ptr<vector<SearchLibInfoList::IndexInfo>> indexInfo_ {};
       // The search library configuration.
       shared_ptr<string> searchLibConfig_ {};
-      // The search library.
+      // The search library name.
       shared_ptr<string> searchLibName_ {};
-      // The status of the search library.
+      // The status. Valid values:
+      // - normal: Normal.
+      // - deleting: Deleting.
+      // - deleteFail: Deletion failed.
       shared_ptr<string> status_ {};
     };
 
@@ -219,15 +212,15 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The return code.
     shared_ptr<string> code_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Search library information.
+    // The list of search library information.
     shared_ptr<vector<ListSearchLibResponseBody::SearchLibInfoList>> searchLibInfoList_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int64_t> total_ {};
   };
 

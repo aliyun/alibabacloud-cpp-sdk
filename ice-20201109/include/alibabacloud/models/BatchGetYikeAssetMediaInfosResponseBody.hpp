@@ -265,9 +265,9 @@ namespace Models
         shared_ptr<string> createTime_ {};
         // The time when the media asset was deleted.
         shared_ptr<string> deletedTime_ {};
-        // The content description.
+        // The description.
         shared_ptr<string> description_ {};
-        // The address of the media asset to be registered in the corresponding system.
+        // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
         // The media asset ID.
         shared_ptr<string> mediaId_ {};
@@ -275,7 +275,7 @@ namespace Models
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was last modified.
+        // The time when the media asset was modified.
         shared_ptr<string> modifiedTime_ {};
         // The snapshots.
         shared_ptr<string> snapshots_ {};
@@ -467,7 +467,7 @@ namespace Models
 
 
       protected:
-        // The basic file information, including duration and size.
+        // The basic file information, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
       };
 
@@ -601,17 +601,17 @@ namespace Models
 
 
       protected:
-        // The audit label.
+        // The moderation label.
         shared_ptr<string> auditBlockedLabel_ {};
-        // The audit status.
+        // The moderation status.
         shared_ptr<string> auditStatus_ {};
-        // The ID of the creation task.
+        // The ID of the creation job.
         shared_ptr<string> creationJobId_ {};
         // The folder ID.
         shared_ptr<string> folderId_ {};
-        // Indicates whether the media asset is marked as a favorite.
+        // Specifies whether the media asset is favorited.
         shared_ptr<string> isFavorite_ {};
-        // Indicates whether the media asset is logically deleted.
+        // Indicates whether the item is logically deleted.
         shared_ptr<string> isLogicalDeleted_ {};
         // The media asset subtype.
         shared_ptr<string> mediaAssetSubType_ {};
@@ -668,7 +668,7 @@ namespace Models
       shared_ptr<MediaInfos::BizData> bizData_ {};
       // The file list information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // The basic information about the media asset.
+      // The basic information of the media asset.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
       // The media asset ID.
       shared_ptr<string> mediaId_ {};
@@ -704,7 +704,7 @@ namespace Models
   protected:
     // The list of IDs that failed to be retrieved.
     shared_ptr<vector<string>> ignoredList_ {};
-    // The collection of media assets that meet the requirements.
+    // The collection of media assets that meet the specified criteria.
     shared_ptr<vector<BatchGetYikeAssetMediaInfosResponseBody::MediaInfos>> mediaInfos_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

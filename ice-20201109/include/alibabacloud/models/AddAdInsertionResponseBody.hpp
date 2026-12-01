@@ -108,9 +108,9 @@ namespace Models
 
 
       protected:
-        // DASH manifest playback endpoint prefix
+        // The DASH manifest endpoint prefix.
         shared_ptr<string> dashPrefix_ {};
-        // The prefix of the playback endpoint for HLS manifests.
+        // The HLS manifest endpoint prefix.
         shared_ptr<string> hlsPrefix_ {};
       };
 
@@ -154,7 +154,7 @@ namespace Models
       protected:
         // The CDN prefix for ad segments.
         shared_ptr<string> adSegmentUrlPrefix_ {};
-        // The CDN prefix for content segments.
+        // The CDN prefix for video content segments.
         shared_ptr<string> contentSegmentUrlPrefix_ {};
       };
 
@@ -243,21 +243,21 @@ namespace Models
 
 
     protected:
-      // Indicates whether ad marker passthrough is enabled.
+      // Indicates whether ad markers are passed through.
       shared_ptr<string> adMarkerPassthrough_ {};
-      // The request URL of ADS.
+      // The URL of the ad decision server.
       shared_ptr<string> adsUrl_ {};
-      // The CDN configurations.
+      // The CDN configuration.
       shared_ptr<Config::CdnConfig> cdnConfig_ {};
-      // The player parameter variables and aliases.
+      // The dynamic configuration aliases.
       shared_ptr<string> configAliases_ {};
-      // The URL prefix for the source content.
+      // The prefix of the content URL.
       shared_ptr<string> contentUrlPrefix_ {};
-      // The time when the configuration was created.
+      // The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The time when the configuration was last modified.
       shared_ptr<string> lastModified_ {};
-      // The playback endpoint configuration.
+      // The manifest endpoint configuration.
       shared_ptr<Config::ManifestEndpointConfig> manifestEndpointConfig_ {};
       // The name of the ad insertion configuration.
       shared_ptr<string> name_ {};
@@ -288,7 +288,7 @@ namespace Models
   protected:
     // The ad insertion configuration.
     shared_ptr<AddAdInsertionResponseBody::Config> config_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

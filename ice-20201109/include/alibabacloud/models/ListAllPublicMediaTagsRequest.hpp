@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The business type of the media asset.
+    // The media asset business type.
     shared_ptr<string> businessType_ {};
-    // The entity ID, which is used to distinguish between media assets of different types in the public domain.
+    // The entity ID, used to distinguish different types of public copyright media assets. Valid values:
     // 
-    // Set this parameter to Copyright_Music, which indicates music in the public domain.
+    // - Copyright_Music: public copyright music.
     shared_ptr<string> entityId_ {};
   };
 

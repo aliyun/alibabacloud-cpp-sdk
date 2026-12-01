@@ -104,9 +104,9 @@ namespace Models
 
 
       protected:
-        // The type of the live stream. The value can only be rtmp.
+        // The live stream type. Currently, only RTMP is supported.
         shared_ptr<string> type_ {};
-        // The URL of the live stream.
+        // The live stream URL.
         shared_ptr<string> url_ {};
       };
 
@@ -159,15 +159,9 @@ namespace Models
       protected:
         // The bucket name.
         shared_ptr<string> bucket_ {};
-        // The endpoint of the storage service.
+        // The storage service endpoint.
         shared_ptr<string> endpoint_ {};
-        // The type of the storage address.
-        // 
-        // Valid values:
-        // 
-        // - vod
-        // 
-        // - oss
+        // The storage URL type.
         shared_ptr<string> type_ {};
       };
 
@@ -242,7 +236,7 @@ namespace Models
 
 
     protected:
-      // The time when the job was created.
+      // The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
@@ -252,19 +246,11 @@ namespace Models
       shared_ptr<string> name_ {};
       // The callback URL.
       shared_ptr<string> notifyUrl_ {};
-      // The storage address of the recording.
+      // The recording storage URL.
       shared_ptr<RecordJob::RecordOutput> recordOutput_ {};
-      // The state of the recording job.
-      // 
-      // Valid values:
-      // 
-      // - paused: The job is paused.
-      // 
-      // - initial: The job is not started.
-      // 
-      // - started: The job is in progress.
+      // The status of the recording job.
       shared_ptr<string> status_ {};
-      // The URL of the live stream.
+      // The live stream URL.
       shared_ptr<RecordJob::StreamInput> streamInput_ {};
       // The ID of the recording template.
       shared_ptr<string> templateId_ {};
@@ -291,9 +277,9 @@ namespace Models
 
 
   protected:
-    // The details of the recording job.
+    // The recording job.
     shared_ptr<GetLiveRecordJobResponseBody::RecordJob> recordJob_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

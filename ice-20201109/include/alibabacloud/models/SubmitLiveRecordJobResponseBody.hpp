@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The recording task ID.
+    // The ID of the recording task.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

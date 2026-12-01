@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the highlight compilation job.
+    // The ID of the high-energy video compilation task.
     shared_ptr<string> jobId_ {};
-    // A unique ID for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

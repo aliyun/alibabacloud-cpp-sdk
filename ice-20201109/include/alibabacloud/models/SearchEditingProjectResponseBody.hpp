@@ -214,93 +214,47 @@ namespace Models
 
 
     protected:
-      // The business configuration of the project. This parameter can be ignored for general editing projects.
+      // The business configuration of the project. You can ignore this parameter for general editing projects.
       shared_ptr<string> businessConfig_ {};
-      // The business status of the project. This parameter can be ignored for general editing projects. Valid values:
-      // 
-      // Valid values:
-      // 
-      // - BroadCasting:
-      // 
-      // - ReservationCanceled
-      // 
-      // - LiveFinished
-      // 
-      // - LoadingFailed
-      // 
-      // - Reserving
+      // The business status of the project. You can ignore this parameter for general editing projects.
       shared_ptr<string> businessStatus_ {};
-      // The thumbnail URL of the online editing project.
+      // The cover of the cloud editing project.
       shared_ptr<string> coverURL_ {};
-      // The method for editing the online editing project.
-      // 
-      // -OpenAPI
-      // 
-      // -AliyunConsole
-      // 
-      // -WebSDK
-      // 
-      // Valid values:
-      // 
-      // - AliyunConsole: The project is created in the Alibaba Cloud console.
-      // 
-      // - WebSDK: The project is created by using the SDK for Web.
-      // 
-      // - OpenAPI: The project is created by calling API operations.
+      // The editing method of the cloud editing project. Valid values:
+      // - OpenAPI
+      // - AliyunConsole
+      // - WebSDK
       shared_ptr<string> createSource_ {};
-      // The time when the online editing project was created.
+      // The creation time of the cloud editing project. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The description of the online editing project.
+      // The description of the cloud editing project.
       shared_ptr<string> description_ {};
-      // The total length of the online editing project. Unit: seconds.
+      // The total duration of the cloud editing project. Unit: seconds.
       shared_ptr<int64_t> duration_ {};
-      // The error code returned if the production of the online editing project failed.
+      // The error code returned when the production of the cloud editing project fails.
       shared_ptr<string> errorCode_ {};
-      // The error message returned if the production of the online editing project failed.
+      // The error message returned when the production of the cloud editing project fails.
       shared_ptr<string> errorMessage_ {};
-      // The method used when the online editing project was last modified.
+      // The source of the last modification.
       shared_ptr<string> modifiedSource_ {};
-      // The time when the online editing project was last modified.
+      // The last modification time of the cloud editing project. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The ID of the online editing project.
+      // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
       // The type of the editing project.
-      // 
-      // Valid values:
-      // 
-      // - LiveEditingProject: a live stream editing project.
-      // 
-      // - EditingProject: a regular editing project.
       shared_ptr<string> projectType_ {};
-      // The status of the online editing project. Valid values:
-      // 
-      // -Draft
-      // 
-      // -Editing
-      // 
-      // -Producing
-      // 
-      // -Produced
-      // 
-      // -ProduceFailed
-      // 
-      // Valid values:
-      // 
+      // The list of all cloud editing project statuses. Valid values:
       // - Draft
-      // 
-      // - Produced
-      // 
       // - Editing
-      // 
       // - Producing
-      // 
+      // - Produced
       // - ProduceFailed
       shared_ptr<string> status_ {};
-      // The type of the template.
+      // The templatetype.
       shared_ptr<string> templateType_ {};
-      // The timeline of the online editing project.
+      // The timeline of the cloud editing project.
       shared_ptr<string> timeline_ {};
-      // The title of the online editing project.
+      // The title of the cloud editing project.
       shared_ptr<string> title_ {};
     };
 
@@ -344,19 +298,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned on a single page. The value is set to the maximum number of entries returned on each page except for the last page.
-    // 
-    // Examples:
-    // 
-    // Valid example: 10,10,5. Invalid example: 10,5,10.
+    // The maximum number of records returned by the current request. The number of records on each page before the last page is the value of MaxResults. Examples: Valid example: 10, 10, 5. Invalid example: 10, 5, 10.
     shared_ptr<int64_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+    // The token that indicates the position where the current call stops reading. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
-    // The queried online editing projects.
+    // The cloud editing project list.
     shared_ptr<vector<SearchEditingProjectResponseBody::ProjectList>> projectList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Optional. The total number of entries returned. By default, this parameter is not returned.
+    // The total number of data entries that meet the request conditions. This parameter is optional and is not returned by default.
     shared_ptr<int64_t> totalCount_ {};
   };
 

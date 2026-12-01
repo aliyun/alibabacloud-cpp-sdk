@@ -93,9 +93,9 @@ namespace Models
 
 
     protected:
-      // The type of the input stream. The value can only be rtmp.
+      // The input type. Currently, only RTMP is supported.
       shared_ptr<string> type_ {};
-      // The URL of the input stream.
+      // The input URL.
       shared_ptr<string> url_ {};
     };
 
@@ -146,11 +146,11 @@ namespace Models
 
 
     protected:
-      // The bucket of the output endpoint. If the storage type is set to oss, the OSS bucket is returned.
+      // The bucket of the output endpoint. The OSS bucket is returned when the type is oss.
       shared_ptr<string> bucket_ {};
-      // The output endpoint. If the storage type is set to oss, the Object Storage Service (OSS) domain name is returned.
+      // The output endpoint. The OSS domain name is returned when the type is oss.
       shared_ptr<string> endpoint_ {};
-      // The storage type. The value can only be oss.
+      // The storage type. Currently, only OSS is supported.
       shared_ptr<string> storageType_ {};
     };
 
@@ -263,39 +263,31 @@ namespace Models
   protected:
     // The snapshot callback URL.
     shared_ptr<string> callbackUrl_ {};
-    // The time when the file was created.
+    // The creation time. The time is in ISO 8601 format and in UTC (ending with Z).
     shared_ptr<string> createTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The name of the job.
+    // The job name.
     shared_ptr<string> jobName_ {};
-    // The time when the file was last modified.
+    // The last modified time.
     shared_ptr<string> lastModified_ {};
-    // The naming format of the snapshot captured in overwrite mode.
+    // The overwrite snapshot format.
     shared_ptr<string> overwriteFormat_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The naming format of the snapshot captured in time series mode.
+    // The sequence snapshot format.
     shared_ptr<string> sequenceFormat_ {};
     // The output information.
     shared_ptr<GetLiveSnapshotJobResponseBody::SnapshotOutput> snapshotOutput_ {};
-    // The state of the job.
-    // 
-    // Valid values:
-    // 
-    // - init: The job is not started.
-    // 
-    // - paused: The job is paused.
-    // 
-    // - started: The job is in progress.
+    // The job status.
     shared_ptr<string> status_ {};
     // The input information.
     shared_ptr<GetLiveSnapshotJobResponseBody::StreamInput> streamInput_ {};
     // The template ID.
     shared_ptr<string> templateId_ {};
-    // The name of the template.
+    // The template name.
     shared_ptr<string> templateName_ {};
-    // The interval between two adjacent snapshots.
+    // The snapshot interval. Unit: seconds.
     shared_ptr<int32_t> timeInterval_ {};
   };
 

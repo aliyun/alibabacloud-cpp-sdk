@@ -269,51 +269,50 @@ namespace Models
       shared_ptr<string> avgFps_ {};
       // The bitrate.
       shared_ptr<string> bitRate_ {};
-      // The full name of the codec.
+      // The codec long name.
       shared_ptr<string> codecLongName_ {};
-      // The short name of the codec.
+      // The codec name.
       shared_ptr<string> codecName_ {};
-      // The tag of the codec.
+      // The codec tag.
       shared_ptr<string> codecTag_ {};
-      // The tag of the codec.
+      // The codec tag string.
       shared_ptr<string> codecTagString_ {};
-      // The time base used by the codec.
+      // The codec time base.
       shared_ptr<string> codecTimeBase_ {};
       // The display aspect ratio.
       shared_ptr<string> dar_ {};
-      // The duration of the stream. Unit: seconds.
+      // The duration in seconds.
       shared_ptr<string> duration_ {};
       // The frame rate.
       shared_ptr<string> fps_ {};
-      // Indicates whether the video stream contains B-frames. Valid value:
-      // 
-      // *   0: None.
-      // *   1: One B-frame.
-      // *   2: Multiple consecutive B-frames.
+      // Specifies whether B-frames are included. Valid values:
+      // - 0: No B-frames. 
+      // - 1: One B-frame. 
+      // - 2: Multiple consecutive B-frames.
       shared_ptr<string> hasBFrames_ {};
-      // The height of the video stream, in pixels.
+      // The height.
       shared_ptr<string> height_ {};
-      // The index of this stream within the file.
+      // The stream index.
       shared_ptr<string> index_ {};
-      // The language code for the stream.
+      // The language.
       shared_ptr<string> lang_ {};
-      // The codec level.
+      // The encoding level.
       shared_ptr<string> level_ {};
       // The total number of frames.
       shared_ptr<string> numFrames_ {};
       // The pixel format.
       shared_ptr<string> pixFmt_ {};
-      // The codec profile.
+      // The encoder profile.
       shared_ptr<string> profile_ {};
-      // The rotation angle applied to the video. Valid values: 0, 90, 180, and 270. Default value: 0.
+      // The video rotation angle. Valid values: 0, 90, 180, and 270. Default value: 0.
       shared_ptr<string> rotate_ {};
       // The sample aspect ratio.
       shared_ptr<string> sar_ {};
-      // The start time of the stream.
+      // The start time.
       shared_ptr<string> startTime_ {};
-      // The time base of the stream\\"s presentation timestamps.
+      // The time base.
       shared_ptr<string> timeBase_ {};
-      // The width of the video stream, in pixels.
+      // The width.
       shared_ptr<string> width_ {};
     };
 
@@ -449,27 +448,27 @@ namespace Models
     protected:
       // The video bitrate.
       shared_ptr<string> bitrate_ {};
-      // The total duration of the media file. Unit: seconds.
+      // The video duration in seconds.
       shared_ptr<string> duration_ {};
-      // The name of the file.
+      // The file name.
       shared_ptr<string> fileName_ {};
-      // The file size. Unit: bytes.
+      // The file size in bytes.
       shared_ptr<string> fileSize_ {};
-      // The status of the file.
+      // The file status.
       shared_ptr<string> fileStatus_ {};
-      // Indicates if this is the source or a transcoded output. Valid values: source_file and transcode_file.
+      // The file type. Valid values: source_file, transcode_file.
       shared_ptr<string> fileType_ {};
-      // The URL of the file.
+      // The file URL.
       shared_ptr<string> fileUrl_ {};
-      // The container format name.
+      // The video format name.
       shared_ptr<string> formatName_ {};
-      // The height of the video, in pixels.
+      // The height.
       shared_ptr<string> height_ {};
-      // The ID of the media asset.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
-      // The storage region of the file.
+      // The region where the file is located.
       shared_ptr<string> region_ {};
-      // The width of the video, in pixels.
+      // The width.
       shared_ptr<string> width_ {};
     };
 
@@ -632,33 +631,33 @@ namespace Models
     protected:
       // The bitrate.
       shared_ptr<string> bitrate_ {};
-      // The layout of the audio channels.
+      // The channel layout.
       shared_ptr<string> channelLayout_ {};
-      // The number of audio channels.
+      // The number of channels.
       shared_ptr<string> channels_ {};
-      // The full name of the codec.
+      // The codec long name.
       shared_ptr<string> codecLongName_ {};
-      // The short name of the codec.
+      // The codec name.
       shared_ptr<string> codecName_ {};
-      // The tag of the codec.
+      // The codec tag.
       shared_ptr<string> codecTag_ {};
-      // The tag of the codec.
+      // The codec tag string.
       shared_ptr<string> codecTagString_ {};
-      // The time base used by the codec.
+      // The codec time base.
       shared_ptr<string> codecTimeBase_ {};
-      // The duration of the stream. Unit: seconds.
+      // The duration in seconds.
       shared_ptr<string> duration_ {};
-      // The index of this stream within the file.
+      // The stream index.
       shared_ptr<string> index_ {};
-      // The language code for the stream.
+      // The language.
       shared_ptr<string> lang_ {};
-      // The audio sample format.
+      // The sample format.
       shared_ptr<string> sampleFmt_ {};
-      // The sample rate. Unit: Hz.
+      // The sample rate in Hz.
       shared_ptr<string> sampleRate_ {};
-      // The start time of the stream. Unit: seconds.
+      // The start time.
       shared_ptr<string> startTime_ {};
-      // The time base of the stream\\"s presentation timestamps.
+      // The time base.
       shared_ptr<string> timebase_ {};
     };
 
@@ -694,7 +693,7 @@ namespace Models
   protected:
     // The audio stream information.
     shared_ptr<vector<MediaConvertOutputDetailFileMeta::AudioStreamInfoList>> audioStreamInfoList_ {};
-    // The basic information of the media file.
+    // The basic file information.
     shared_ptr<MediaConvertOutputDetailFileMeta::FileBasicInfo> fileBasicInfo_ {};
     // The video stream information.
     shared_ptr<vector<MediaConvertOutputDetailFileMeta::VideoStreamInfoList>> videoStreamInfoList_ {};

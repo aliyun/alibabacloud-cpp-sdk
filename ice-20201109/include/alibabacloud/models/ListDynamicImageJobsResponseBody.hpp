@@ -113,21 +113,14 @@ namespace Models
 
 
       protected:
-        // The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
-        // 
-        // 1. OSS://bucket/object
-        // 
-        // 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+        // The output media. If Type is set to OSS, enter an OSS URL. If Type is set to Media, enter a media asset ID. OSS URL formats:
+        // - OSS://bucket/object
+        // - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         shared_ptr<string> media_ {};
-        // The type of the output file. Valid values:
-        // 
-        // 1. OSS: an OSS object.
-        // 
-        // 2. Media: a media asset.
-        // 
-        // -
-        // 
-        // -
+        // The output type. Valid values:
+        // - OSS: the OSS file URL.
+        // - Media: the media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -169,21 +162,14 @@ namespace Models
 
 
       protected:
-        // The input file. The file can be an OSS object or a media asset. The URL of an OSS object can be in one of the following formats:
-        // 
-        // 1. OSS://bucket/object
-        // 
-        // 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+        // The input media. OSS URLs and media asset IDs are supported. OSS URL formats:
+        // - OSS://bucket/object
+        // - http(s)://bucket.oss-[regionId].aliyuncs.com/object
+        // In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         shared_ptr<string> media_ {};
-        // The type of the input file. Valid values:
-        // 
-        // 1. OSS: an Object Storage Service (OSS) object.
-        // 
-        // 2. Media: a media asset.
-        // 
-        // -
-        // 
-        // -
+        // The input type. Valid values:
+        // - OSS: the OSS file URL.
+        // - Media: the media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -280,43 +266,35 @@ namespace Models
 
 
     protected:
-      // The time when the job was created.
+      // The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the job was complete.
+      // The task completion time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
-      // The input of the job.
+      // The task input.
       shared_ptr<Jobs::Input> input_ {};
-      // The job ID.
+      // The animated image task ID.
       shared_ptr<string> jobId_ {};
-      // The time when the job was last modified.
+      // The last modification time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The name of the job.
+      // The task name.
       shared_ptr<string> name_ {};
-      // The output of the job.
+      // The task output.
       shared_ptr<Jobs::Output> output_ {};
-      // The ID of the MPS queue to which the job was submitted.
+      // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The state of the job.
+      // The task status.
       // 
-      // - **Success**: The job is successful.
+      // - **Success**: Succeeded.
       // 
-      // - **Fail**: The job failed.
+      // - **Fail**: Failed.
       // 
-      // - **Init**: The job is submitted.
+      // - **Init**: Submitted.
       shared_ptr<string> status_ {};
-      // The time when the job was submitted.
+      // The task submission time. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> submitTime_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
       // The request trigger source.
-      // 
-      // Valid values:
-      // 
-      // - Console
-      // 
-      // - Workflow
-      // 
-      // - API
       shared_ptr<string> triggerSource_ {};
     };
 
@@ -346,9 +324,9 @@ namespace Models
 
 
   protected:
-    // The list of jobs.
+    // The list of tasks.
     shared_ptr<vector<ListDynamicImageJobsResponseBody::Jobs>> jobs_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The pagination token for the next page.
     shared_ptr<string> nextPageToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

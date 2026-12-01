@@ -84,23 +84,23 @@ namespace Models
 
 
   protected:
-    // The channel name. The name can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+    // The name of the channel. The name must be 1 to 200 characters in length and can contain only letters, digits, hyphens (-), and underscores (_). Format: [A-Za-z0-9_-]+.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The description. Maximum length: 1000 characters.
+    // The description of the channel. The description can be up to 1,000 characters in length.
     shared_ptr<string> description_ {};
-    // The channel group name. The name can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+    // The name of the channel group. The name must be 1 to 200 characters in length and can contain only letters, digits, hyphens (-), and underscores (_). Format: [A-Za-z0-9_-]+.
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};
-    // The input protocol. Currently, only HLS is supported.
+    // The input protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP. If you select SRT_RTMP, you must output the stream to this MediaPackage channel through MediaLive.
     // 
     // This parameter is required.
     shared_ptr<string> protocol_ {};
-    // The number of segments in the input stream m3u8 file. Valid values: 2 to 100.
+    // The number of m3u8 segments in the input stream. Valid values: 2 to 100. This parameter is required when the input protocol is HLS or HLS_CMAF.
     shared_ptr<int32_t> segmentCount_ {};
-    // The segment duration of the input stream. Valid values: 1 to 30.
+    // The duration of each segment in the input stream. Valid values: 1 to 30. This parameter is required when the input protocol is HLS or HLS_CMAF.
     shared_ptr<int32_t> segmentDuration_ {};
   };
 

@@ -123,11 +123,11 @@ namespace Models
 
 
       protected:
-        // The ingest endpoint ID.
+        // The ID of the ingest endpoint.
         shared_ptr<string> id_ {};
         // The password.
         shared_ptr<string> password_ {};
-        // The ingest endpoint URL.
+        // The URL of the ingest endpoint.
         shared_ptr<string> url_ {};
         // The username.
         shared_ptr<string> username_ {};
@@ -202,23 +202,23 @@ namespace Models
 
 
     protected:
-      // The channel name.
+      // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The time when the channel was created.
+      // The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The channel description.
+      // The description of the channel.
       shared_ptr<string> description_ {};
-      // The channel group name.
+      // The name of the channel group.
       shared_ptr<string> groupName_ {};
-      // The ingest endpoints.
+      // The array of ingest endpoints.
       shared_ptr<vector<LivePackageChannel::IngestEndpoints>> ingestEndpoints_ {};
-      // The time when the endpoint was last modified.
+      // The last modification time.
       shared_ptr<string> lastModified_ {};
-      // The ingest protocol. Only HLS is supported.
+      // The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
       shared_ptr<string> protocol_ {};
-      // The number of M3U8 segments.
+      // The number of m3u8 segments in the ingest stream.
       shared_ptr<int32_t> segmentCount_ {};
-      // The segment duration.
+      // The segment duration of the ingest stream.
       shared_ptr<int32_t> segmentDuration_ {};
     };
 
@@ -241,9 +241,9 @@ namespace Models
 
 
   protected:
-    // Details of the live package channel.
+    // The detailed information about the real-time packaging channel.
     shared_ptr<GetLivePackageChannelResponseBody::LivePackageChannel> livePackageChannel_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

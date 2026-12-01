@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The description of the hotword library. It can be up to 200 characters in length.
+    // The description of the hotword library. Maximum length: 200 characters.
     shared_ptr<string> description_ {};
     // The ID of the hotword library.
     // 
     // This parameter is required.
     shared_ptr<string> hotwordLibraryId_ {};
-    // The hotword list. You can add up to 300 hotword entries to a single library.
+    // The list of hotwords. Maximum length: 300 items.
     shared_ptr<string> hotwordsShrink_ {};
-    // The name of the hotword library. It can be up to 100 characters in length.
+    // The name of the hotword library. Maximum length: 100 characters.
     shared_ptr<string> name_ {};
   };
 

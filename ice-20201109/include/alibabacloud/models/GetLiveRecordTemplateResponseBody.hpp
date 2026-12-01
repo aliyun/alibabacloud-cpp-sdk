@@ -126,15 +126,15 @@ namespace Models
 
 
       protected:
-        // The duration of the recording cycle. Unit: seconds. If you do not specify this parameter, the default value 6 hours is used.
+        // The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.
         shared_ptr<int32_t> cycleDuration_ {};
-        // The output file format.
+        // The format.
         shared_ptr<string> format_ {};
-        // The name of the recording file that is stored in Object Storage Service (OSS).
+        // The name of the recording file stored in OSS.
         shared_ptr<string> ossObjectPrefix_ {};
-        // The duration of a single segment. Unit: seconds.
+        // The duration of a single slice. Unit: seconds.
         shared_ptr<int32_t> sliceDuration_ {};
-        // The name of the TS segment.
+        // The name of the TS slice.
         shared_ptr<string> sliceOssObjectPrefix_ {};
       };
 
@@ -185,11 +185,11 @@ namespace Models
 
 
     protected:
-      // The time when the job was created.
+      // The creation time. The time follows the ISO 8601 standard in UTC and ends with Z.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
-      // The time when the template was last modified.
+      // The last modified time.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> lastModified_ {};
@@ -199,13 +199,7 @@ namespace Models
       shared_ptr<vector<RecordTemplate::RecordFormatList>> recordFormatList_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
-      // The type of the template.
-      // 
-      // Valid values:
-      // 
-      // - system
-      // 
-      // - custom
+      // The templatetype.
       shared_ptr<string> type_ {};
     };
 

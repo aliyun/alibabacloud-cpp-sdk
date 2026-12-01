@@ -94,19 +94,15 @@ namespace Models
 
 
   protected:
-    // The description of the DNA database.
+    // The description of the DNA library.
     shared_ptr<string> description_ {};
-    // The DNA database model. Valid values:
-    // 
-    // - **Video**: For video content.
-    // 
-    // - **Audio**: For audio content.
-    // 
-    // - **Image**: For image content. (Deprecated)
-    // 
-    // - **Text**: For text content. Supported only in the China (Shanghai) region. (Deprecated)
+    // The model of the DNA library. Valid values:
+    // - **Video**: Video.
+    // - **Audio**: Audio.
+    // - **Image**: **[Deprecated]** Image.
+    // - **Text**: **[Deprecated]** Text. Supported only in the China (Shanghai) region.
     shared_ptr<string> model_ {};
-    // The name of the DNA database.
+    // The name of the DNA library.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

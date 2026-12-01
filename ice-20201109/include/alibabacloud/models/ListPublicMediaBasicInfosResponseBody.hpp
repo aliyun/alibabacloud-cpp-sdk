@@ -239,35 +239,35 @@ namespace Models
       protected:
         // The business type of the media asset.
         shared_ptr<string> businessType_ {};
-        // The category of the media asset.
+        // The category.
         shared_ptr<string> category_ {};
-        // The thumbnail URL of the media asset.
+        // The URL of the cover image.
         shared_ptr<string> coverURL_ {};
-        // The time when the media asset was created.
+        // The time when the media asset was created. The time follows the ISO 8601 standard and is displayed in UTC.
         shared_ptr<string> createTime_ {};
-        // The time when the media asset was deleted.
+        // The time when the media asset was deleted. The time follows the ISO 8601 standard and is displayed in UTC.
         shared_ptr<string> deletedTime_ {};
-        // The description of the media asset.
+        // The description.
         shared_ptr<string> description_ {};
-        // The URL of the media asset in another service.
+        // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
-        // The ID of the media asset.
+        // The media asset ID.
         shared_ptr<string> mediaId_ {};
-        // The tags of the media asset.
+        // The tags.
         shared_ptr<string> mediaTags_ {};
-        // The type of the media asset.
+        // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was last modified.
+        // The time when the media asset was modified. The time follows the ISO 8601 standard and is displayed in UTC.
         shared_ptr<string> modifiedTime_ {};
-        // The snapshots of the media asset.
+        // The snapshots.
         shared_ptr<string> snapshots_ {};
-        // The source of the media asset.
+        // The source.
         shared_ptr<string> source_ {};
-        // The status of the media asset.
+        // The status of the resource.
         shared_ptr<string> status_ {};
-        // The title of the media asset.
+        // The title.
         shared_ptr<string> title_ {};
-        // The transcoding status of the media asset.
+        // The transcoding status.
         shared_ptr<string> transcodeStatus_ {};
         // The user data.
         shared_ptr<string> userData_ {};
@@ -418,19 +418,19 @@ namespace Models
           shared_ptr<string> duration_ {};
           // The file name.
           shared_ptr<string> fileName_ {};
-          // The file size. Unit: bytes.
+          // The file size in bytes.
           shared_ptr<string> fileSize_ {};
           // The file status.
           shared_ptr<string> fileStatus_ {};
           // The file type.
           shared_ptr<string> fileType_ {};
-          // The Object Storage Service (OSS) URL of the file.
+          // The OSS URL of the file.
           shared_ptr<string> fileUrl_ {};
           // The container format.
           shared_ptr<string> formatName_ {};
           // The height.
           shared_ptr<string> height_ {};
-          // The region in which the file resides.
+          // The storage region of the file.
           shared_ptr<string> region_ {};
           // The width.
           shared_ptr<string> width_ {};
@@ -447,7 +447,7 @@ namespace Models
 
 
       protected:
-        // The basic information of the file, such as the duration and size.
+        // The basic file information, including duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
       };
 
@@ -479,11 +479,11 @@ namespace Models
 
 
     protected:
-      // The file information of the media asset.
+      // The file information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // The basic information of the media asset.
+      // The basic media asset information.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
-      // The ID of the media asset.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -527,15 +527,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned.
+    // The maximum number of records returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The media assets that meet the specified conditions.
+    // The collection of matching media assets.
     shared_ptr<vector<ListPublicMediaBasicInfosResponseBody::MediaInfos>> mediaInfos_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+    // The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of media assets that meet the specified conditions.
+    // The total number of matching media assets.
     shared_ptr<int64_t> totalCount_ {};
   };
 

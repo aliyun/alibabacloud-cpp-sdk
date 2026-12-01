@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The information about the program.
+    // The program information.
     shared_ptr<ChannelAssemblyProgram> program_ {};
-    // **Request ID**
+    // **The request ID.**
     shared_ptr<string> requestId_ {};
   };
 

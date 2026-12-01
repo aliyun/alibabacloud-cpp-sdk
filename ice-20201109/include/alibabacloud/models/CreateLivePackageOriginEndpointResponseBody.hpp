@@ -186,7 +186,7 @@ namespace Models
       shared_ptr<string> authorizationCode_ {};
       // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The time when the endpoint was created.
+      // The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
       // The description of the endpoint.
       shared_ptr<string> description_ {};
@@ -198,17 +198,17 @@ namespace Models
       shared_ptr<string> groupName_ {};
       // The IP blacklist.
       shared_ptr<string> ipBlacklist_ {};
-      // The IP whitelist.
+      // The IP address whitelist.
       shared_ptr<string> ipWhitelist_ {};
-      // The time when the endpoint was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
       // The live packaging configuration.
       shared_ptr<LivePackagingConfig> livePackagingConfig_ {};
-      // The manifest name.
+      // The name of the manifest.
       shared_ptr<string> manifestName_ {};
       // The protocol. Currently, only HLS is supported.
       shared_ptr<string> protocol_ {};
-      // The number of days for time-shifting. Maximum value: 30.
+      // The time-shift duration in days. Maximum value: 30.
       shared_ptr<int32_t> timeshiftVision_ {};
     };
 
@@ -231,7 +231,7 @@ namespace Models
 
 
   protected:
-    // The LivePackageOriginEndpoint object.
+    // The LivePackageOriginEndpoint type.
     shared_ptr<CreateLivePackageOriginEndpointResponseBody::LivePackageOriginEndpoint> livePackageOriginEndpoint_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

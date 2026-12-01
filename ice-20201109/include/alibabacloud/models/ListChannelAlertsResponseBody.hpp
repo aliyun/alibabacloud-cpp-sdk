@@ -105,11 +105,14 @@ namespace Models
     protected:
       // The ARN of the program.
       shared_ptr<string> arn_ {};
-      // The alert type.
+      // The category. Valid values:
+      // - Scheduling Error: An error occurred while building the schedule.
+      // - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+      // - info: Information.
       shared_ptr<string> category_ {};
-      // The number of alerts.
+      // The total number.
       shared_ptr<int32_t> count_ {};
-      // The time when the alert was last modified in UTC.
+      // The modification time.
       shared_ptr<string> gmtModified_ {};
       // The name of the program.
       shared_ptr<string> programName_ {};
@@ -155,15 +158,15 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The alerts.
+    // The list of program alerts.
     shared_ptr<vector<ListChannelAlertsResponseBody::ProgramAlerts>> programAlerts_ {};
-    // **Request ID**
+    // **The request ID.**
     shared_ptr<string> requestId_ {};
-    // The total number of alerts returned.
+    // The number of alerts.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -122,6 +122,7 @@ namespace Models
 
 
         protected:
+          // The bitrate control type.
           shared_ptr<string> bitrateControlType_ {};
         };
 
@@ -136,6 +137,7 @@ namespace Models
 
 
       protected:
+        // The hint information for the transcode template.
         shared_ptr<FrontendHint::TranscodeTemplateHint> transcodeTemplateHint_ {};
       };
 
@@ -230,12 +232,13 @@ namespace Models
 
 
     protected:
-      // The time when the template was created, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.
+      // The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
+      // The reserved information for frontend display.
       shared_ptr<CustomTemplateList::FrontendHint> frontendHint_ {};
-      // Whether the template is a default template.
+      // Indicates whether the template is the default template.
       shared_ptr<bool> isDefault_ {};
-      // The time when the template was last modified, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.
+      // The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
       // The template status.
       shared_ptr<string> status_ {};
@@ -243,15 +246,15 @@ namespace Models
       shared_ptr<int32_t> subtype_ {};
       // The template subtype name.
       shared_ptr<string> subtypeName_ {};
-      // The template configuration, as a JSON string.
+      // The template parameters.
       shared_ptr<string> templateConfig_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
       // The template name.
       shared_ptr<string> templateName_ {};
-      // The template type ID.
+      // The templatetype ID.
       shared_ptr<int32_t> type_ {};
-      // The template type name.
+      // The templatetype name.
       shared_ptr<string> typeName_ {};
     };
 
@@ -281,9 +284,9 @@ namespace Models
 
 
   protected:
-    // An array of custom template objects.
+    // The list of templates.
     shared_ptr<vector<ListCustomTemplatesResponseBody::CustomTemplateList>> customTemplateList_ {};
-    // The unique identifier for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of templates.
     shared_ptr<int32_t> total_ {};

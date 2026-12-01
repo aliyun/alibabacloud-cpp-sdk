@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The assets that you want to ingest.
+    // The list of VOD packaging asset configurations.
     shared_ptr<string> assetsShrink_ {};
-    // The name of the packaging group.
+    // The name of the VOD packaging group.
     shared_ptr<string> groupName_ {};
   };
 

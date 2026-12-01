@@ -183,25 +183,19 @@ namespace Models
         shared_ptr<string> avatarName_ {};
         // The type of the digital human.
         shared_ptr<string> avatarType_ {};
-        // - The time when the job was created.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the task was created, in UTC.
         shared_ptr<string> createTime_ {};
-        // - The time when the first training was initiated.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time when the training was first initiated, in UTC.
         shared_ptr<string> firstTrainingTime_ {};
-        // The ID of the digital human training job.
+        // The ID of the digital human training task.
         shared_ptr<string> jobId_ {};
-        // - The time when the last training was initiated.
-        // 
-        // - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The time of the most recent training, in UTC.
         shared_ptr<string> lastTrainingTime_ {};
         // The status description.
         shared_ptr<string> message_ {};
-        // The media asset ID of the portrait image.
+        // The media asset ID of the profile picture.
         shared_ptr<string> portrait_ {};
-        // The state of the digital human training job.
+        // The status of the digital human training task.
         shared_ptr<string> status_ {};
       };
 
@@ -224,9 +218,9 @@ namespace Models
 
 
     protected:
-      // The list of digital human training jobs.
+      // The list of digital human training tasks.
       shared_ptr<vector<Data::AvatarTrainingJobList>> avatarTrainingJobList_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -256,15 +250,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<ListAvatarTrainingJobsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the request is successful. Valid values:
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

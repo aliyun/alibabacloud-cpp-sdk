@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the packaging configuration.
+    // The name of the VOD packaging configuration.
     shared_ptr<string> configurationName_ {};
   };
 

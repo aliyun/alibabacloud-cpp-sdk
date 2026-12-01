@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The flow ID.
+    // The instance ID of the flow.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};

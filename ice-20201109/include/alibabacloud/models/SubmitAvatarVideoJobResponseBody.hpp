@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The [smart job]() ID.
+    // The ID of the smart job.
     shared_ptr<string> jobId_ {};
-    // The ID of the output video\\"s [media asset]().
+    // The media asset ID of the final video.
     shared_ptr<string> mediaId_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

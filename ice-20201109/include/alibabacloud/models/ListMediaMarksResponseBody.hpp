@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The ID of the media asset.
+    // The media asset ID.
     shared_ptr<string> mediaId_ {};
-    // The marks of the media asset, in the JSONArray format.
+    // The list of mark information. The string content is in JSONArray format.
     shared_ptr<string> mediaMarks_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

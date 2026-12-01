@@ -84,17 +84,18 @@ namespace Models
 
 
   protected:
-    // The description of the job. The description can be up to 128 bytes in length.
+    // The description of the task. The description can be up to 128 bytes in length.
     shared_ptr<string> description_ {};
-    // The configurations for the avatar job, such as the avatar ID, voice, and speech rate.
+    // The configuration information for the digital human task. You can configure information such as the digital human ID, voice, and speech rate.
     shared_ptr<string> editingConfig_ {};
-    // Input can be text, an audio file from Object Storage Service (OSS), or a [media asset](). Only MP3 and WAV audio formats are supported.>Notice:  The value of the `Text` parameter must contain at least five characters.
+    // The input parameters for the digital human task. Text, audio files stored in OSS, and media assets are supported as input. Audio files support only the MP3 or WAV format.
+    // >Notice: The length of the input text cannot be less than 5 characters.
     shared_ptr<string> inputConfig_ {};
-    // Specifies the output configuration, including the destination URL for the rendered video.
+    // The output information of the task. You can configure the output address.
     shared_ptr<string> outputConfig_ {};
-    // The title of the job. The title can be up to 128 bytes in length.
+    // The title of the task. The title can be up to 128 bytes in length.
     shared_ptr<string> title_ {};
-    // A user-defined JSON string for passing custom business information, such as environment details or job metadata.
+    // The custom settings of the user. You can pass in customer business information, such as the business environment and task information, in JSON string format.
     shared_ptr<string> userData_ {};
   };
 

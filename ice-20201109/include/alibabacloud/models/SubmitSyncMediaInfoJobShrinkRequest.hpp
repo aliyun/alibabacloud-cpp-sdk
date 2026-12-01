@@ -70,7 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The job name.
+    // The name of the job.
     shared_ptr<string> name_ {};
     // The scheduling parameters. This parameter is optional.
     shared_ptr<string> scheduleConfigShrink_ {};

@@ -116,25 +116,19 @@ namespace Models
 
 
     protected:
-      // The time when the template was created.
+      // The pipeline creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the template was last modified.
+      // The pipeline modification time. The time is displayed in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The name of the MPS queue.
+      // The pipeline name.
       shared_ptr<string> name_ {};
-      // The ID of the MPS queue.
+      // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The priority of the MPS queue.
+      // The pipeline priority.
       shared_ptr<int32_t> priority_ {};
-      // The type of the MPS queue.
+      // The pipeline type.
       shared_ptr<string> speed_ {};
-      // The state of the MPS queue.
-      // 
-      // Valid values:
-      // 
-      // - Active
-      // 
-      // - Paused
+      // The pipeline status.
       shared_ptr<string> status_ {};
     };
 
@@ -157,7 +151,7 @@ namespace Models
 
 
   protected:
-    // The queried MPS queues.
+    // The list of pipelines.
     shared_ptr<vector<ListPipelinesResponseBody::PipelineList>> pipelineList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

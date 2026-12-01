@@ -66,21 +66,21 @@ namespace Models
 
 
   protected:
-    // Phone number. Specify Number to directly query the corresponding phone number.
+    // The phone number. Specify this parameter to directly query the corresponding number.
     shared_ptr<string> number_ {};
-    // Page number. Default Value is 1.
+    // The page number. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // Page size, indicating the number of records displayed per page. Default Value is 50, with a maximum value of 100.
+    // The number of entries per page. Default value: 50. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
-    // Status of the target phone number to query.
+    // The status of the target phone number. Valid values:
     // 
-    // - 1: "Activation in progress".
+    // - 1: Activation in progress.
     // 
-    // - 2: "Normal".
+    // - 2: Normal.
+    //  
+    // - 3: Unregistering.
     // 
-    // - 3: "Deactivation in progress".
-    // 
-    // - 4: "Deactivated".
+    // - 4: Unregistered.
     shared_ptr<int32_t> status_ {};
   };
 

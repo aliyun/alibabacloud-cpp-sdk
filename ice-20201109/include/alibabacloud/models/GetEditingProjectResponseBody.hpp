@@ -225,101 +225,72 @@ namespace Models
 
 
     protected:
-      // The business configuration of the project. This parameter can be ignored for general editing projects.
+      // The business configuration of the project. This can be ignored for standard editing projects.
       shared_ptr<string> businessConfig_ {};
-      // The business status of the project. This parameter can be ignored for general editing projects. Valid values:
-      // 
-      // Reserving
-      // 
-      // ReservationCanceled
-      // 
-      // BroadCasting
-      // 
-      // LoadingFailed
-      // 
-      // LiveFinished
+      // The business status of the project. This can be ignored for standard editing projects. Valid values:
+      // - Reserving: Reserving.
+      // - ReservationCanceled: Reservation canceled.
+      // - BroadCasting: Broadcasting.
+      // - LoadingFailed: Loading failed.
+      // - LiveFinished: Live streaming finished.
       shared_ptr<string> businessStatus_ {};
-      // The material parameter corresponding to the template, in the JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information<props="china">, see [Create and use a regular template](https://help.aliyun.com/document_detail/328557.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/291418.html).
+      // The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
       shared_ptr<string> clipsParam_ {};
-      // The thumbnail URL of the online editing project.
+      // The cover of the cloud editing project.
       shared_ptr<string> coverURL_ {};
-      // The method for creating the online editing project. Valid values:
-      // 
-      // \\- OpenAPI
-      // 
-      // \\- AliyunConsole
-      // 
-      // \\- WebSDK
-      // 
-      // \\- LiveEditingOpenAPI
-      // 
-      // \\- LiveEditingConsole
+      // The creation method of the cloud editing project. Valid values:
+      // - OpenAPI
+      // - AliyunConsole
+      // - WebSDK
+      // - LiveEditingOpenAPI
+      // - LiveEditingConsole
       shared_ptr<string> createSource_ {};
-      // The time when the online editing project was created.
+      // The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The description of the online editing project.
+      // The description of the cloud editing project.
       shared_ptr<string> description_ {};
-      // The total duration of the online editing project.
+      // The total duration of the cloud editing project.
       shared_ptr<int64_t> duration_ {};
-      // The method for editing the online editing project. Valid values:
-      // 
-      // \\- OpenAPI
-      // 
-      // \\- AliyunConsole
-      // 
-      // \\- WebSDK
-      // 
-      // \\- LiveEditingOpenAPI
-      // 
-      // \\- LiveEditingConsole
+      // The editing method of the cloud editing project. Valid values:
+      // - OpenAPI
+      // - AliyunConsole
+      // - WebSDK
+      // - LiveEditingOpenAPI
+      // - LiveEditingConsole
       shared_ptr<string> modifiedSource_ {};
-      // The time when the online editing project was last modified.
+      // The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The ID of the online editing project.
+      // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
       // The type of the editing project. Default value: EditingProject. Valid values:
-      // 
-      // \\- EditingProject: a regular editing project.
-      // 
-      // \\- LiveEditingProject: a live stream editing project.
+      // - EditingProject: Standard editing project.
+      // - LiveEditingProject: Live editing project.
       shared_ptr<string> projectType_ {};
-      // The status of the online editing project. Valid values:
-      // 
-      // \\- Draft
-      // 
-      // \\- Editing
-      // 
-      // \\- Producing
-      // 
-      // \\- Produced
-      // 
-      // \\- ProduceFailed
-      // 
-      // \\- Deleted
+      // The status of the cloud editing project. Valid values:
+      // - Draft
+      // - Editing
+      // - Producing
+      // - Produced
+      // - ProduceFailed
+      // - Deleted
       shared_ptr<string> status_ {};
-      // The template ID.
+      // The ID of the template.
       shared_ptr<string> templateId_ {};
-      // The template type of the online editing project. Valid values:
-      // 
-      // \\- Timeline
-      // 
-      // \\- VETemplate
+      // The template type of the cloud editing project. Valid values:
+      // - Timeline
+      // - VETemplate
       shared_ptr<string> templateType_ {};
-      // The timeline of the online editing project.
+      // The timeline of the cloud editing project.
       shared_ptr<string> timeline_ {};
-      // The error message returned if the project conversion failed. The error message displays the detailed information about the failure, and is returned only if the value of TimelineConvertStatus is ConvertFailed.
+      // The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.
       shared_ptr<string> timelineConvertErrorMessage_ {};
-      // The project conversion status. Conversion of an API-style timeline into a frontend-style timeline is an asynchronous process and takes effect only if RequestSource:WebSDK is specified.
-      // 
-      // \\- Unconverted
-      // 
-      // \\- Converting
-      // 
-      // \\- Converted
-      // 
-      // \\- ConvertFailed
+      // The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:
+      // - Unconverted: The timeline is not converted.
+      // - Converting: The project is being converted.
+      // - Converted: The project conversion is completed.
+      // - ConvertFailed: The project conversion failed.
       shared_ptr<string> timelineConvertStatus_ {};
-      // The title of the online editing project.
+      // The title of the cloud editing project.
       shared_ptr<string> title_ {};
     };
 
@@ -342,9 +313,9 @@ namespace Models
 
 
   protected:
-    // The information about the online editing project.
+    // The cloud editing project.
     shared_ptr<GetEditingProjectResponseBody::Project> project_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

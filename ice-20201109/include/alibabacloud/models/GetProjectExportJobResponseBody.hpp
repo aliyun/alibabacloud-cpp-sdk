@@ -128,7 +128,9 @@ namespace Models
 
 
         protected:
+          // The URL of the subtitle file.
           shared_ptr<string> srtUrl_ {};
+          // The language tag of the subtitle.
           shared_ptr<string> tag_ {};
         };
 
@@ -165,11 +167,13 @@ namespace Models
 
 
       protected:
+        // The URL of the exported audio file.
         shared_ptr<string> audioUrl_ {};
-        // The file URL of the exported project, which is typically an authenticated OSS URL. This field is returned when the export type is AdobePremierePro.
+        // The file URL of the exported project, which is typically an OSS URL with authentication. This field is returned when the export type is AdobePremierePro.
         shared_ptr<string> projectUrl_ {};
+        // The list of exported subtitle files.
         shared_ptr<vector<ExportResult::SrtList>> srtList_ {};
-        // The online editing timeline. This field is returned when the export type is BaseTimeline. For more information about the structure, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
+        // The cloud editing timeline. This field is returned when the export type is BaseTimeline. For the specific structure definition, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
         shared_ptr<string> timeline_ {};
       };
 
@@ -236,11 +240,11 @@ namespace Models
 
     protected:
       // The error code of the project export task.
-      // >Notice: Check this field when the task fails.
+      // >Notice: Check this field if the task fails.</notice>
       shared_ptr<string> code_ {};
       // The export result.
       shared_ptr<ProjectExportJob::ExportResult> exportResult_ {};
-      // The type of the project export. Valid values:
+      // The export type of the project. Valid values:
       // - **BaseTimeline**: timeline.
       // - **AdobePremierePro**: Adobe Premiere Pro project.
       shared_ptr<string> exportType_ {};
@@ -248,17 +252,17 @@ namespace Models
       shared_ptr<string> jobId_ {};
       // The error message of the project export task.
       // 
-      // >Notice: Check this field when the task fails.
+      // >Notice: Check this field if the task fails.</notice>
       shared_ptr<string> message_ {};
-      // The ID of the online editing project.
+      // The ID of the cloud editing project.
       shared_ptr<string> projectId_ {};
       // The status of the project export task. Valid values:
       // - **Init**: initial state.
       // - **Processing**: processing.
-      // - **Success**: succeeded.
+      // - **Success**: successful.
       // - **Failed**: failed.
       shared_ptr<string> status_ {};
-      // The custom settings in JSON format.
+      // The custom user data in JSON format.
       shared_ptr<string> userData_ {};
     };
 
@@ -283,7 +287,7 @@ namespace Models
   protected:
     // The project export task.
     shared_ptr<GetProjectExportJobResponseBody::ProjectExportJob> projectExportJob_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

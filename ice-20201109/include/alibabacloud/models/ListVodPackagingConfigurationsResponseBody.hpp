@@ -88,21 +88,19 @@ namespace Models
 
 
   protected:
-    // The packaging configurations.
+    // The list of packaging configurations.
     shared_ptr<vector<VodPackagingConfiguration>> packagingConfigurations_ {};
-    // The page number. Default value: 1.
+    // The page number for paging. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of entries per page. Default value: 10.
+    // The number of entries to return on each page for paging. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The sorting order of the packaging configurations based on the time when they were created. Valid values:
-    // 
-    // - desc: descending order.
-    // 
-    // - asc: ascending order.
+    // The sort order. Default value: desc. Valid values:
+    // - desc: Sorts the list in descending order of creation time.
+    // - asc: Sorts the list in ascending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

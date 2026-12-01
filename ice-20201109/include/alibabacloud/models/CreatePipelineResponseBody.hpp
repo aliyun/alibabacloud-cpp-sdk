@@ -115,19 +115,19 @@ namespace Models
 
 
     protected:
-      // The time when the pipeline was created.
+      // The time when the pipeline was created. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the pipeline was last modified.
+      // The time when the pipeline was last modified. The time is in ISO 8601 format and uses UTC (ending with Z).
       shared_ptr<string> modifiedTime_ {};
-      // The pipeline name.
+      // The name of the pipeline.
       shared_ptr<string> name_ {};
-      // The pipeline ID.
+      // The ID of the pipeline.
       shared_ptr<string> pipelineId_ {};
-      // The pipeline priority.
+      // The priority of the pipeline.
       shared_ptr<int32_t> priority_ {};
-      // The pipeline type.
+      // The type of the pipeline.
       shared_ptr<string> speed_ {};
-      // The pipeline status.
+      // The status of the pipeline.
       shared_ptr<string> status_ {};
     };
 

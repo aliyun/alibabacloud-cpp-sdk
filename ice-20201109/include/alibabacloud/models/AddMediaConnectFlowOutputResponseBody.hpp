@@ -102,11 +102,11 @@ namespace Models
   protected:
     // The response body.
     shared_ptr<AddMediaConnectFlowOutputResponseBody::Content> content_ {};
-    // The call description.
+    // The description of the API call.
     shared_ptr<string> description_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned error code. A value of 0 indicates that the call is successful.
+    // The returned error code. A value of 0 indicates success.
     shared_ptr<int32_t> retCode_ {};
   };
 

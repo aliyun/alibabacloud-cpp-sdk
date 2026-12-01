@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // The name of the channel.
+    // The channel name.
     shared_ptr<string> channelName_ {};
-    // The tier of the channel. Valid values: basic and standard.
+    // The channel tier.
     shared_ptr<string> channelTier_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Valid values: 1 to 100. Default value: 10.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The playback mode. Valid values: loop and linear.
+    // The playback mode.
     shared_ptr<string> playbackMode_ {};
-    // The sorting order by creation time. Valid values: asc and desc.
+    // Sorts the results by creation time.
     shared_ptr<string> sortBy_ {};
-    // The sorting order by modification time. Valid values: asc and desc.
+    // Sorts the results by modification time.
     shared_ptr<string> sortByModifiedTime_ {};
-    // The channel status. A value of 0 specifies stopped. A value of 1 specifies started.
+    // The channel state. Valid values: 0: Stopped. 1: Started.
     shared_ptr<int32_t> state_ {};
   };
 

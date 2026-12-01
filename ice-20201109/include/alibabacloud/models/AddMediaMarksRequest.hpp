@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the media asset.
+    // The media asset ID.
     // 
     // This parameter is required.
     shared_ptr<string> mediaId_ {};
-    // The mark information. The value must be a JSONArray.
+    // The mark information. The string content must conform to the JSONArray format.
     // 
     // This parameter is required.
     shared_ptr<string> mediaMarks_ {};

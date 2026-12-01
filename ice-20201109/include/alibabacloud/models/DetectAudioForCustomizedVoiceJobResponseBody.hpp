@@ -71,13 +71,12 @@ namespace Models
 
 
     protected:
-      // Indicates whether the audio file passes the check. Valid values:
+      // Indicates whether the audio passed the check. Valid values:
       // 
-      // - true
-      // 
-      // - false
+      // - true: The audio passed the check.
+      // - false: The audio failed the check.
       shared_ptr<bool> pass_ {};
-      // The reason returned if the audio file failed to pass the check.
+      // The specific reason why the audio failed the check.
       shared_ptr<string> reason_ {};
     };
 
@@ -107,11 +106,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<DetectAudioForCustomizedVoiceJobResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true false
+    // Indicates whether the operation was successful. Valid values:
+    // - true: The operation was successful.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

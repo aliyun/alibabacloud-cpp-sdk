@@ -319,15 +319,15 @@ namespace Models
   protected:
     // The AI application ID.
     shared_ptr<string> appId_ {};
-    // The input parameters for running the AI application. The value is a string obtained after JSON serialize.
+    // The input parameters for running the AI application, serialized as a JSON string.
     shared_ptr<string> appParams_ {};
-    // The time when the task ended. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).
+    // The end time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
     shared_ptr<string> executionFinishTime_ {};
-    // The time when the task started. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).
+    // The start time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
     shared_ptr<string> executionStartTime_ {};
     // The folder ID.
     shared_ptr<string> folderId_ {};
-    // The task ID.
+    // The job ID.
     shared_ptr<string> jobId_ {};
     // The project ID.
     shared_ptr<string> productionId_ {};
@@ -336,11 +336,11 @@ namespace Models
     // The task execution result.
     shared_ptr<GetYikeAIAppJobResponseBody::Result> result_ {};
     // The task status. Valid values:
-    // - Created: The task is created.
-    // - Queuing: The task is queuing.
+    // - Created: The task is newly created.
+    // - Queuing: The task is in the queue.
     // - Executing: The task is being executed.
-    // - Finished: The task is completed.
-    // - Failed: The task failed.
+    // - Finished: The task execution is complete.
+    // - Failed: The task execution failed.
     shared_ptr<string> status_ {};
   };
 

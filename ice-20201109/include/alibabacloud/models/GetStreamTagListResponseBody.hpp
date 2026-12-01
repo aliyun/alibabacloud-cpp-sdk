@@ -87,9 +87,9 @@ namespace Models
 
 
     protected:
-      // The end time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The end time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> endTime_ {};
-      // The start time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> startTime_ {};
       // The user-defined data.
       shared_ptr<string> userData_ {};
@@ -144,19 +144,17 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The tag information.
+    // The list of tagging records.
     shared_ptr<vector<GetStreamTagListResponseBody::StreamTagList>> streamTagList_ {};
-    // Indicates whether the request is successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the call is successful. Valid values:
+    // - true: The call is successful.
+    // - false: The call failed.
     shared_ptr<string> success_ {};
-    // The total number of entries that are returned.
+    // The total number of records.
     shared_ptr<int64_t> total_ {};
   };
 

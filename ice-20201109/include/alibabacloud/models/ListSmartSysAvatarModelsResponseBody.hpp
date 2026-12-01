@@ -127,21 +127,21 @@ namespace Models
 
 
     protected:
-      // The digital avatar ID. Use this ID when you submit a rendering job or use the digital avatar in an intelligent timeline.
+      // The ID of the digital human. This ID is used to submit a standalone digital human rendering task or use the digital human avatar in an intelligent timeline.
       shared_ptr<string> avatarId_ {};
-      // The digital avatar name.
+      // The name of the digital human.
       shared_ptr<string> avatarName_ {};
       // The video bitrate.
       shared_ptr<int32_t> bitrate_ {};
-      // The URL of the sample cover for the digital avatar.
+      // The URL of the sample cover image for the digital human.
       shared_ptr<string> coverUrl_ {};
-      // The video height.
+      // The height of the video resolution.
       shared_ptr<int32_t> height_ {};
-      // Indicates whether portrait mask rendering is supported.
+      // Specifies whether portrait mask rendering is supported.
       shared_ptr<bool> outputMask_ {};
-      // The URL of the sample video for the digital avatar.
+      // The URL of the sample video for the digital human.
       shared_ptr<string> videoUrl_ {};
-      // The video width.
+      // The width of the video resolution.
       shared_ptr<int32_t> width_ {};
     };
 
@@ -173,9 +173,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // A list of system digital avatars.
+    // The list of digital humans.
     shared_ptr<vector<ListSmartSysAvatarModelsResponseBody::SmartSysAvatarModelList>> smartSysAvatarModelList_ {};
-    // The total number of system digital avatars.
+    // The total number of system digital human avatars.
     shared_ptr<int32_t> totalCount_ {};
   };
 

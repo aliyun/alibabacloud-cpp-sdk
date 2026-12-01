@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The information about the packaging configuration.
+    // The details of the VOD packaging configuration.
     shared_ptr<VodPackagingConfiguration> packagingConfiguration_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

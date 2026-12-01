@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The registration mode. The default is `Explicit`.
+    // The voiceprint registration mode. Default value: Explicit.
     shared_ptr<string> registrationMode_ {};
-    // The unique identifier of the voiceprint to clear.
+    // The identity identifier used to uniquely identify a voiceprint.
     shared_ptr<string> voiceprintId_ {};
   };
 

@@ -120,11 +120,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS Bucket.
+        // The output bucket. If the storage type is OSS, the OSS bucket name is returned.
         shared_ptr<string> bucket_ {};
-        // The domain name of the OSS endpoint.
+        // The output endpoint. If the storage type is OSS, the OSS domain name is returned.
         shared_ptr<string> endpoint_ {};
-        // The storage type. Only Object Storage Service (OSS) is supported.
+        // The storage type. Only OSS is supported.
         shared_ptr<string> storageType_ {};
       };
 
@@ -190,13 +190,13 @@ namespace Models
 
 
     protected:
-      // The creation time of the job.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
       shared_ptr<string> createTime_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
       // The job name.
       shared_ptr<string> jobName_ {};
-      // Details of the snapshot output.
+      // The output information.
       shared_ptr<JobList::SnapshotOutput> snapshotOutput_ {};
       // The job status.
       shared_ptr<string> status_ {};
@@ -204,7 +204,7 @@ namespace Models
       shared_ptr<string> templateId_ {};
       // The template name.
       shared_ptr<string> templateName_ {};
-      // The interval between snapshots, in seconds.
+      // The snapshot interval. Unit: seconds.
       shared_ptr<int32_t> timeInterval_ {};
     };
 
@@ -259,13 +259,13 @@ namespace Models
     shared_ptr<vector<ListLiveSnapshotJobsResponseBody::JobList>> jobList_ {};
     // The page number.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of jobs to return per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The sort order for the job list. For example, "desc" indicates descending order.
+    // The sort order.
     shared_ptr<string> sortBy_ {};
-    // The total number of jobs found.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

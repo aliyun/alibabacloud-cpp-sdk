@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the quick video production job.
+    // The ID of the batch intelligent one-click video production job.
     shared_ptr<string> jobId_ {};
   };
 

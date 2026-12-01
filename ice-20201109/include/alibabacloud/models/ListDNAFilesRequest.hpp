@@ -94,15 +94,15 @@ namespace Models
 
 
   protected:
-    // The ID of the media fingerprint library.
+    // The ID of the DNA library.
     // 
     // This parameter is required.
     shared_ptr<string> DBId_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+    // The paging token. Leave this parameter empty when you request the first page. To request subsequent files, set this parameter to the NextPageToken value returned in the previous paging result.
     shared_ptr<string> nextPageToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The number of entries per page. Default value: 20. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

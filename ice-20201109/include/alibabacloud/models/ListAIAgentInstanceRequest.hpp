@@ -79,13 +79,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> AIAgentId_ {};
-    // The end time of the query in ISO 8601 format. No default value.
+    // The end time of the query in ISO 8601 format. Default value: none.
     shared_ptr<string> endTime_ {};
     // The page number. Default value: 1. Valid values: 1 to 100.
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries per page. Default value: 10. Valid values: 0 to 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The start time of the query in ISO 8601 format. No default value.
+    // The start time of the query in ISO 8601 format. Default value: none.
     shared_ptr<string> startTime_ {};
   };
 

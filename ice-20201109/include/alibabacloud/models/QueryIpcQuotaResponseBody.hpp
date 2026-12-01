@@ -90,19 +90,16 @@ namespace Models
 
 
     protected:
-      // Capability. Valid values:
-      // 
-      // - understand: understanding
-      // 
-      // - understand-reid: understanding with reid
-      // 
-      // - search: search
+      // The capability. Valid values:
+      // - understand: Understanding.
+      // - understand-reid: Understanding with ReID.
+      // - search: Search.
       shared_ptr<string> capability_ {};
-      // Consumed quota.
+      // The consumed quota.
       shared_ptr<int64_t> consumedQuota_ {};
-      // Corresponding time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.
+      // The corresponding time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> dateTime_ {};
-      // Maximum available quota.
+      // The maximum available quota.
       shared_ptr<int64_t> maxQuota_ {};
     };
 
@@ -132,11 +129,11 @@ namespace Models
 
 
   protected:
-    // List of IPC usage information.
+    // The list of IPC usage information.
     shared_ptr<vector<QueryIpcQuotaResponseBody::IpcQuotaInfos>> ipcQuotaInfos_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total number of records.
+    // The total number of records.
     shared_ptr<string> total_ {};
   };
 

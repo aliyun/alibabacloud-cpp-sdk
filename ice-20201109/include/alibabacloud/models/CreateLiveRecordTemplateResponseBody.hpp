@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The template ID.
+    // The ID of the template.
     shared_ptr<string> templateId_ {};
   };
 

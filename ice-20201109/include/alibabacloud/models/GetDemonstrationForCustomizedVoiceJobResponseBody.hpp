@@ -100,17 +100,13 @@ namespace Models
 
 
       protected:
-        // The sequence number of the text, which corresponds to the AduioRecordId parameter to be passed during audio check.
+        // The sequence number of the text, which corresponds to the AudioRecordId field that must be passed during audio detection.
         shared_ptr<int32_t> audioId_ {};
         // The URL of the sample audio.
-        // 
-        // - The value is an Object Storage Service (OSS) URL.
-        // 
-        //   \\*\\*
-        // 
-        //   **Note**: The URL expires in 12 hours.
+        // - OSS URL.
+        // >Notice: The audio file expires in 12 hours.</notice>
         shared_ptr<string> demoAudio_ {};
-        // The text content to be read.
+        // The text content to be read aloud.
         shared_ptr<string> text_ {};
       };
 
@@ -125,7 +121,7 @@ namespace Models
 
 
     protected:
-      // A list of 20 text entries to be read and the corresponding sample audio.
+      // The demonstration list, which returns 20 text passages to be read aloud and their corresponding audio samples.
       shared_ptr<vector<Data::DemonstrationList>> demonstrationList_ {};
     };
 
@@ -155,15 +151,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetDemonstrationForCustomizedVoiceJobResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the operation is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // The keyword to search for templates by ID or name. Fuzzy matching is supported for template names.
+    // The search keyword. You can search by template ID or name. Fuzzy match is supported for names.
     shared_ptr<string> keyword_ {};
     // The page number. Minimum value: 1. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of entries to return on each page. Value range: 1–100. Default value: 10.
+    // The page size. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The sort order. The default sort is descending by creation time.
+    // The sorting parameter. By default, templates are sorted in descending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // The template IDs to retrieve.
+    // The list of recording template IDs.
     shared_ptr<vector<string>> templateIds_ {};
-    // The template type.
+    // The templatetype.
     shared_ptr<string> type_ {};
   };
 

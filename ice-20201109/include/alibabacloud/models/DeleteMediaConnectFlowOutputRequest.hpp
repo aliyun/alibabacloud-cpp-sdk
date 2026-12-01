@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The flow ID.
+    // The instance ID of the flow.
     // 
     // This parameter is required.
     shared_ptr<string> flowId_ {};
-    // The name of the output that you want to delete.
+    // The name of the output.
     // 
     // This parameter is required.
     shared_ptr<string> outputName_ {};

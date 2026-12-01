@@ -379,7 +379,7 @@ namespace Models
           shared_ptr<string> avgFps_ {};
           // The bitrate.
           shared_ptr<string> bitRate_ {};
-          // The codec format name.
+          // The full codec name.
           shared_ptr<string> codecLongName_ {};
           // The codec format.
           shared_ptr<string> codecName_ {};
@@ -389,16 +389,16 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The display aspect ratio (DAR).
+          // The display aspect ratio.
           shared_ptr<string> dar_ {};
-          // The duration. Unit: seconds.
+          // The duration, in seconds.
           shared_ptr<string> duration_ {};
           // The frame rate.
           shared_ptr<string> fps_ {};
-          // Indicates whether B-frames exist. Valid values:
-          // - 0: no B-frames.
-          // - 1: one B-frame.
-          // - 2: multiple consecutive B-frames.
+          // Indicates whether B-frames are present. Valid values:
+          // - 0: No B-frames.
+          // - 1: One B-frame.
+          // - 2: Multiple consecutive B-frames.
           shared_ptr<string> hasBFrames_ {};
           // The height.
           shared_ptr<string> height_ {};
@@ -415,10 +415,13 @@ namespace Models
           // The encoder profile.
           shared_ptr<string> profile_ {};
           // The video rotation angle.
+          // 
+          // - Valid values: 0, 90, 180, and 270.
+          // - Default value: 0.
           shared_ptr<string> rotate_ {};
-          // The sample aspect ratio (SAR).
+          // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time.
+          // The start time, in seconds.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timeBase_ {};
@@ -567,6 +570,8 @@ namespace Models
           // The file status.
           shared_ptr<string> fileStatus_ {};
           // The file type. Valid values:
+          // - source_file: source file.
+          // - transcode_file: transcoded file.
           shared_ptr<string> fileType_ {};
           // The file URL.
           shared_ptr<string> fileUrl_ {};
@@ -576,7 +581,7 @@ namespace Models
           shared_ptr<string> height_ {};
           // The media asset ID.
           shared_ptr<string> mediaId_ {};
-          // The region where the file is stored.
+          // The region where the file is located.
           shared_ptr<string> region_ {};
           // The width.
           shared_ptr<string> width_ {};
@@ -743,9 +748,9 @@ namespace Models
           shared_ptr<string> bitrate_ {};
           // The channel layout.
           shared_ptr<string> channelLayout_ {};
-          // The number of audio channels.
+          // The number of channels.
           shared_ptr<string> channels_ {};
-          // The codec format name.
+          // The full codec name.
           shared_ptr<string> codecLongName_ {};
           // The codec format.
           shared_ptr<string> codecName_ {};
@@ -755,7 +760,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration. Unit: seconds.
+          // The duration, in seconds.
           shared_ptr<string> duration_ {};
           // The stream index.
           shared_ptr<string> index_ {};
@@ -765,7 +770,7 @@ namespace Models
           shared_ptr<string> sampleFmt_ {};
           // The sample rate. Unit: Hz.
           shared_ptr<string> sampleRate_ {};
-          // The start time.
+          // The start time, in seconds.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timebase_ {};
@@ -847,12 +852,13 @@ namespace Models
 
 
       protected:
-        // The media value:
-        // 
-        // - If type is set to OSS, the value is a URL that supports the OSS protocol and HTTP protocol.
-        // - If type is set to Media, the value is a media asset ID.
+        // The media value.
+        // - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
+        // - If the type is Media, the value is a media asset ID.
         shared_ptr<string> media_ {};
-        // The media object type.
+        // The media object type. Valid values:
+        // - OSS: OSS file.
+        // - Media: media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -960,9 +966,9 @@ namespace Models
 
 
     protected:
-      // Indicates whether the job is processed asynchronously.
+      // Specifies whether the job is processed asynchronously.
       shared_ptr<bool> async_ {};
-      // The job completion time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The job completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> finishTime_ {};
       // The job input.
       shared_ptr<Jobs::Input> input_ {};
@@ -976,13 +982,19 @@ namespace Models
       shared_ptr<string> requestId_ {};
       // The scheduling information.
       shared_ptr<Jobs::ScheduleConfig> scheduleConfig_ {};
-      // The task status.
+      // The job status. Valid values:
+      // - Init: Submitted.
+      // - Success: Succeeded.
+      // - Fail: Failed.
       shared_ptr<string> status_ {};
       // The job submission information.
       Darabonba::Json submitResultJson_ {};
-      // The job submission time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> submitTime_ {};
-      // The job source.
+      // The job source. Valid values:
+      // - API: API.
+      // - WorkFlow: workflow.
+      // - Console: console.
       shared_ptr<string> triggerSource_ {};
       // The user data.
       shared_ptr<string> userData_ {};
@@ -1016,7 +1028,7 @@ namespace Models
   protected:
     // The list of media information jobs.
     shared_ptr<vector<ListMediaInfoJobsResponseBody::Jobs>> jobs_ {};
-    // The token used to retrieve the next page. Leave this parameter empty for the first request. The token for the next page is returned after the first query.
+    // The next page token. Leave this parameter empty for the first request. The next page token is returned after the first query.
     shared_ptr<string> nextPageToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

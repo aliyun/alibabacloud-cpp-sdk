@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The media asset IDs. Separate multiple IDs with commas (,).
+    // The media asset IDs. Separate multiple IDs with commas.
     // 
     // This parameter is required.
     shared_ptr<string> mediaIds_ {};
@@ -74,10 +74,10 @@ namespace Models
     shared_ptr<string> namespace_ {};
     // The search library.
     shared_ptr<string> searchLibName_ {};
-    // The task type. Separate multiple types with commas (,). Valid values:
-    // - aiLabel: intelligent tagging.
-    // - face: face recognition.
-    // - mm: foundation model.
+    // The task types. Separate multiple types with commas. Valid values:
+    // - aiLabel: Intelligent tagging.
+    // - face: Face.
+    // - mm: Large model.
     shared_ptr<string> task_ {};
   };
 

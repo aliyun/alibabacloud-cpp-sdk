@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // A client token to ensure request idempotence.
+    // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
     // The input configuration. For more information, see [InputConfig](~~2874121#cc59ad3082jbx~~).
     shared_ptr<string> inputConfig_ {};
-    // The job parameters. For more information, see [JobParams](~~2874121#a60357f2d5iix~~).
+    // The task parameters. For more information, see [JobParams](~~2874121#a60357f2d5iix~~).
     shared_ptr<string> jobParams_ {};
     // The output configuration. For more information, see [OutputConfig](~~2874121#cef23186a8d6w~~).
     shared_ptr<string> outputConfig_ {};
-    // Custom user data in JSON format, with a maximum length of 512 bytes.
+    // The user data. Custom settings in JSON format. The maximum length is 512 bytes.
     shared_ptr<string> userData_ {};
   };
 

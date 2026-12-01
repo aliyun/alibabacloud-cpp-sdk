@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The instance\\"s unique identifier.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

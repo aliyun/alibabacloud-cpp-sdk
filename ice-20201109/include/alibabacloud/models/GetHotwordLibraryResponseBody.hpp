@@ -98,19 +98,19 @@ namespace Models
 
 
   protected:
-    // The time when the hotword library was created.
+    // The creation time of the hotword library. The time is in ISO 8601 format and uses UTC (ending with Z).
     shared_ptr<string> creationTime_ {};
     // The description of the hotword library.
     shared_ptr<string> description_ {};
-    // The ID of the hotword library.
+    // The hotword library ID.
     shared_ptr<string> hotwordLibraryId_ {};
-    // The hotword list.
+    // The list of hotwords.
     shared_ptr<vector<Hotword>> hotwords_ {};
     // The name of the hotword library.
     shared_ptr<string> name_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The usage scenario of the hotword library.
+    // The scenarios of the hotword library.
     shared_ptr<string> usageScenario_ {};
   };
 

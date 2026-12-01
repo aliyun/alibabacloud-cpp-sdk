@@ -139,33 +139,26 @@ namespace Models
 
 
       protected:
-        // The media asset ID of the sample audio file.
+        // The media asset ID of the demo audio.
         shared_ptr<string> demoAudioMediaId_ {};
         // The gender. Valid values:
-        // 
-        // - female
-        // 
-        // - male
+        // - female: Female.
+        // - male: Male.
         shared_ptr<string> gender_ {};
         // The scenario. Valid values:
-        // 
-        // - story
-        // 
-        // - interaction
-        // 
-        // - navigation
+        // - story: Story.
+        // - interaction: Interaction.
+        // - navigation: Navigation.
         shared_ptr<string> scenario_ {};
-        // - The voice type. Valid values:
-        // 
-        //   - Basic
-        // 
-        //   - Standard
+        // The voice type. Valid values:
+        // - Basic: Basic edition.
+        // - Standard: Standard edition.
         shared_ptr<string> type_ {};
         // The voice description.
         shared_ptr<string> voiceDesc_ {};
         // The voice ID.
         shared_ptr<string> voiceId_ {};
-        // The voice name.
+        // The voice name, which is typically in Chinese.
         shared_ptr<string> voiceName_ {};
       };
 
@@ -188,9 +181,9 @@ namespace Models
 
 
     protected:
-      // The queried personalized human voices.
+      // The list of personalized voices.
       shared_ptr<vector<Data::CustomizedVoiceList>> customizedVoiceList_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -220,15 +213,13 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<ListCustomizedVoicesResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

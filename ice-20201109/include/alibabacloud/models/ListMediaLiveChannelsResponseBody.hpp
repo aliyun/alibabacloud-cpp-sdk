@@ -185,13 +185,13 @@ namespace Models
 
 
           protected:
-            // The video bitrate. Unit: bit/s.
+            // The video bitrate.
             shared_ptr<int32_t> bitrate_ {};
-            // The video buffer size. Unit: bit/s.
+            // The video codec buffer size.
             shared_ptr<int32_t> bufferSize_ {};
-            // The maximum bitrate. Unit: bit/s.
+            // The maximum video bitrate.
             shared_ptr<int32_t> maxBitrate_ {};
-            // The bitrate control mode.
+            // The video codec rate control mode.
             shared_ptr<string> rateControlMode_ {};
           };
 
@@ -242,11 +242,11 @@ namespace Models
 
 
           protected:
-            // The number of B frames.
+            // The number of B-frames.
             shared_ptr<int32_t> bframesNum_ {};
-            // The GOP size.
+            // The video GOP size.
             shared_ptr<int32_t> gopSize_ {};
-            // The GOP size unit.
+            // The unit of the video GOP size.
             shared_ptr<string> gopSizeUnits_ {};
           };
 
@@ -297,11 +297,11 @@ namespace Models
 
 
           protected:
-            // The frame rate mode.
+            // The video frame rate control mode.
             shared_ptr<string> framerateControl_ {};
-            // The denominator of the fixed frame rate.
+            // The video frame rate denominator.
             shared_ptr<int32_t> framerateDenominator_ {};
-            // The numerator of the fixed frame rate.
+            // The video frame rate numerator.
             shared_ptr<int32_t> framerateNumerator_ {};
           };
 
@@ -343,9 +343,9 @@ namespace Models
 
 
           protected:
-            // The video encoding level. It is not supported yet.
+            // The video codec level. This parameter is not supported.
             shared_ptr<string> level_ {};
-            // The H.264 profile.
+            // The video codec profile.
             shared_ptr<string> profile_ {};
           };
 
@@ -388,13 +388,13 @@ namespace Models
 
 
         protected:
-          // The video encoding settings.
+          // The video codec detail settings.
           shared_ptr<VideoCodecSetting::CodecDetail> codecDetail_ {};
-          // The frame rate.
+          // The video frame rate settings.
           shared_ptr<VideoCodecSetting::Framerate> framerate_ {};
-          // The GOP setting.
+          // The video GOP settings.
           shared_ptr<VideoCodecSetting::Gop> gop_ {};
-          // The video encoding rate.
+          // The video codec rate settings.
           shared_ptr<VideoCodecSetting::Rate> rate_ {};
         };
 
@@ -445,17 +445,17 @@ namespace Models
 
 
       protected:
-        // The height of the video in pixels.
+        // The height of the video resolution.
         shared_ptr<int32_t> height_ {};
-        // The name of the video settings.
+        // The name of the video setting.
         shared_ptr<string> name_ {};
-        // The video codec.
+        // The video codec type.
         shared_ptr<string> videoCodec_ {};
-        // The video encoding settings.
+        // The video codec settings.
         shared_ptr<VideoSettings::VideoCodecSetting> videoCodecSetting_ {};
-        // The video transcoding method. Valid values: NORMAL (regular transcoding) and NBHD (Narrowband HD™ transcoding).
+        // The video transcoding method, such as standard transcoding and Narrowband HD transcoding.
         shared_ptr<string> videoCodecType_ {};
-        // The width of the video in pixels.
+        // The width of the video resolution.
         shared_ptr<int32_t> width_ {};
       };
 
@@ -551,9 +551,9 @@ namespace Models
 
 
           protected:
-            // The manifest audio group ID.
+            // The audio group ID in the manifest.
             shared_ptr<string> audioGroupId_ {};
-            // The manifest name modifier. The child manifests include this modifier in their M3U8 file names.
+            // The manifest suffix.
             shared_ptr<string> nameModifier_ {};
           };
 
@@ -599,15 +599,15 @@ namespace Models
 
 
         protected:
-          // The referenced AudioSettings.
+          // The list of referenced audio setting names.
           shared_ptr<vector<string>> audioSettingNames_ {};
-          // The settings of the output delivered to MediaPackage.
+          // The output settings when the output group type is MediaPackage.
           shared_ptr<Outputs::MediaPackageOutputSetting> mediaPackageOutputSetting_ {};
           // The media type of the output.
           shared_ptr<int32_t> mediaType_ {};
-          // The name of the output.
+          // The output name.
           shared_ptr<string> name_ {};
-          // The name of the referenced VideoSettings.
+          // The name of the referenced video setting.
           shared_ptr<string> videoSettingName_ {};
         };
 
@@ -649,9 +649,9 @@ namespace Models
 
 
         protected:
-          // ChannelName in MediaPackage.
+          // The channel name of the referenced MediaPackage.
           shared_ptr<string> channelName_ {};
-          // GroupName in MediaPackage.
+          // The group name of the referenced MediaPackage.
           shared_ptr<string> groupName_ {};
         };
 
@@ -697,13 +697,13 @@ namespace Models
 
 
       protected:
-        // The MediaPackage destination.
+        // The output group settings when the output group type is MediaPackage.
         shared_ptr<OutputGroups::MediaPackageGroupSetting> mediaPackageGroupSetting_ {};
-        // The URL for monitoring the output group. The parameter is returned only when the output gourp type is MediaPackage.
+        // The output group monitoring URL for monitoring. This URL is returned only when the output group type is MediaPackage and you query the channel details.
         shared_ptr<string> monitorUrl_ {};
-        // The name of the output group.
+        // The output group name.
         shared_ptr<string> name_ {};
-        // The outputs in the output group.
+        // The output settings.
         shared_ptr<vector<OutputGroups::Outputs>> outputs_ {};
         // The output group type.
         shared_ptr<string> type_ {};
@@ -787,7 +787,7 @@ namespace Models
 
 
           protected:
-            // The track ID from within a source.
+            // The track ID of the input source stream.
             // 
             // This parameter is required.
             shared_ptr<int64_t> trackId_ {};
@@ -821,7 +821,7 @@ namespace Models
 
 
           protected:
-            // A PID from within a source.
+            // The PID of the input source stream.
             // 
             // This parameter is required.
             shared_ptr<int64_t> pid_ {};
@@ -855,7 +855,7 @@ namespace Models
 
 
           protected:
-            // A three-letter ISO 639-2 language code from within an audio source.
+            // The ISO 639-2 language code. The code consists of three characters.
             // 
             // This parameter is required.
             shared_ptr<string> languageCode_ {};
@@ -898,13 +898,13 @@ namespace Models
 
 
         protected:
-          // The audio language selection.
+          // The language selector.
           shared_ptr<AudioSelectors::AudioLanguageSelection> audioLanguageSelection_ {};
-          // The audio PID selection.
+          // The PID selector.
           shared_ptr<AudioSelectors::AudioPidSelection> audioPidSelection_ {};
-          // The audio track selection.
+          // The audio track selector.
           shared_ptr<vector<AudioSelectors::AudioTrackSelection>> audioTrackSelection_ {};
-          // The name of the audio selector.
+          // The audio selector name.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
@@ -945,13 +945,13 @@ namespace Models
       protected:
         // The audio selectors.
         shared_ptr<vector<InputAttachments::AudioSelectors>> audioSelectors_ {};
-        // The ID of the input.
+        // The ID of the attached input.
         // 
         // This parameter is required.
         shared_ptr<string> inputId_ {};
-        // The name of the input.
+        // The input name.
         shared_ptr<string> inputName_ {};
-        // The name of the language.
+        // The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
         shared_ptr<string> languageName_ {};
       };
 
@@ -1031,11 +1031,11 @@ namespace Models
 
 
         protected:
-          // The audio bitrate. Unit: bit/s.
+          // The audio bitrate.
           shared_ptr<int32_t> bitrate_ {};
           // The audio codec profile.
           shared_ptr<string> profile_ {};
-          // The audio sample rate. Unit: Hz.
+          // The audio sample rate.
           shared_ptr<int32_t> sampleRate_ {};
         };
 
@@ -1088,15 +1088,15 @@ namespace Models
       protected:
         // The audio codec.
         shared_ptr<string> audioCodec_ {};
-        // The audio encoding settings.
+        // The audio codec settings.
         shared_ptr<AudioSettings::AudioCodecSetting> audioCodecSetting_ {};
-        // The name of the audio selector.
+        // The audio selector name.
         shared_ptr<string> audioSelectorName_ {};
-        // A three-letter ISO 639-2 language code.
+        // The ISO 639-2 language code. The code consists of three characters.
         shared_ptr<string> languageCode_ {};
-        // The name of the language.
+        // The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
         shared_ptr<string> languageName_ {};
-        // The name of the audio settings.
+        // The audio setting name.
         shared_ptr<string> name_ {};
       };
 
@@ -1184,21 +1184,21 @@ namespace Models
     protected:
       // The audio settings.
       shared_ptr<vector<Channels::AudioSettings>> audioSettings_ {};
-      // The ID of the channel.
+      // The channel ID.
       shared_ptr<string> channelId_ {};
-      // The time when the channel was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the channel was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0.
       shared_ptr<string> createTime_ {};
-      // The inputs associated with the channel.
+      // The input attachment settings.
       shared_ptr<vector<Channels::InputAttachments>> inputAttachments_ {};
-      // The time when the channel was last started. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never been started since it was created, an empty string is returned.
+      // The last time when the channel was started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been started since it was created, an empty string is returned.
       shared_ptr<string> lastStartTime_ {};
-      // The time when the channel was last stopped. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never stopped since it was created, an empty string is returned.
+      // The last time when the channel was stopped. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been stopped since it was created, an empty string is returned.
       shared_ptr<string> lastStopTime_ {};
-      // The name of the channel.
+      // The channel name.
       shared_ptr<string> name_ {};
-      // The output groups.
+      // The output group configurations.
       shared_ptr<vector<Channels::OutputGroups>> outputGroups_ {};
-      // The state of the channel. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
+      // The channel status. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
       shared_ptr<string> state_ {};
       // The video settings.
       shared_ptr<vector<Channels::VideoSettings>> videoSettings_ {};
@@ -1244,15 +1244,15 @@ namespace Models
 
 
   protected:
-    // The channels.
+    // The channel configurations.
     shared_ptr<vector<ListMediaLiveChannelsResponseBody::Channels>> channels_ {};
-    // The number of entries returned per page.
+    // The number of entries returned per page during paging in a paged query.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the conditions of a conditional query with paging.
     shared_ptr<int32_t> totalCount_ {};
   };
 

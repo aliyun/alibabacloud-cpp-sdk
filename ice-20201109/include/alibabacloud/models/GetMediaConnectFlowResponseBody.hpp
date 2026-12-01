@@ -119,18 +119,19 @@ namespace Models
 
 
     protected:
-      // The creation time of the MediaConnect Flow instance.
+      // The creation time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // Indicates whether Input Failover is enabled for the flow. Valid values: `yes` and `no`.
+      // Indicates whether dual-stream disaster recovery is enabled for the flow input. Valid values: yes and no.
       shared_ptr<string> flowFailover_ {};
-      // The ID of the MediaConnect Flow instance.
+      // The flow instance ID.
       shared_ptr<string> flowId_ {};
-      // The name of the MediaConnect Flow instance.
+      // The name of the flow instance.
       shared_ptr<string> flowName_ {};
+      // The region to which the flow instance belongs.
       shared_ptr<string> flowRegion_ {};
-      // The status of the MediaConnect Flow instance.
+      // The status of the flow.
       shared_ptr<string> flowStatus_ {};
-      // The start time of the MediaConnect Flow instance.
+      // The start time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
       shared_ptr<string> startTime_ {};
     };
 
@@ -171,9 +172,9 @@ namespace Models
     shared_ptr<GetMediaConnectFlowResponseBody::Content> content_ {};
     // The description of the API call.
     shared_ptr<string> description_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The return code. A value of 0 indicates success.
+    // The returned status code. A value of 0 indicates success.
     shared_ptr<int32_t> retcode_ {};
   };
 

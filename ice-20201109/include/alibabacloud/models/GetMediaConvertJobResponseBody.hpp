@@ -144,13 +144,13 @@ namespace Models
 
 
       protected:
-        // The job inputs.
+        // The list of inputs for the media transcoding job.
         shared_ptr<vector<MediaConvertInput>> inputs_ {};
-        // The job name.
+        // The name of the job.
         shared_ptr<string> jobName_ {};
-        // The job output group configurations.
+        // The list of output group configurations for the media transcoding job.
         shared_ptr<vector<MediaConvertOutputGroup>> outputGroups_ {};
-        // The job output configurations.
+        // The list of output configurations for the media transcoding job.
         shared_ptr<vector<MediaConvertOutput>> outputs_ {};
       };
 
@@ -263,41 +263,36 @@ namespace Models
 
 
     protected:
-      // The idempotency parameter for the job creation request.
+      // The idempotency parameter for the media transcoding job creation request.
       shared_ptr<string> clientToken_ {};
-      // The error code if the job fails.
+      // The media transcoding failure code.
       shared_ptr<string> code_ {};
-      // The job configuration.
+      // The configuration of the media transcoding job.
       shared_ptr<Job::Config> config_ {};
-      // The time when the job was created, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+      // The creation time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
       shared_ptr<string> createTime_ {};
-      // The time when the job finished, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+      // The completion time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
       shared_ptr<string> finishTime_ {};
-      // The job ID. This is a 32-character string.
+      // The ID of the media transcoding job, which is a 32-character string.
       shared_ptr<string> jobId_ {};
-      // The error message detailing the failure.
+      // The detailed information about the media transcoding failure.
       shared_ptr<string> message_ {};
-      // The execution results of the outputs specified in the job configuration.
+      // The list of media transcoding output result details, which correspond to the execution results of the transcoding output list in the transcoding configuration.
       shared_ptr<vector<MediaConvertOutputDetail>> outputDetails_ {};
-      // The execution results of the output groups specified in the job configuration.
+      // The list of media transcoding output group results, which correspond to the execution results of the transcoding output group list in the transcoding configuration.
       shared_ptr<vector<MediaConvertOutputGroupDetail>> outputGroupDetails_ {};
-      // The completion percentage.
+      // The completion percentage of the job.
       shared_ptr<int32_t> percent_ {};
       // The pipeline ID.
       shared_ptr<string> pipelineId_ {};
-      // The ID of the job creation request.
+      // The request ID for creating the media transcoding job.
       shared_ptr<string> requestId_ {};
-      // The job state. Valid values:
-      // 
-      // - Inited: The job is initialized.
-      // 
-      // - Running: The job is in progress.
-      // 
-      // - Complete: The job finished successfully.
-      // 
-      // - Error: The job failed.
-      // 
-      // - Cancelled: The job was cancelled.
+      // The status of the media transcoding job. Valid values:
+      // - Inited: Initialized.
+      // - Running: Running.
+      // - Complete: Transcoding completed.
+      // - Error: Transcoding error.
+      // - Cancelled: Canceled.
       shared_ptr<string> state_ {};
       // The user data.
       shared_ptr<string> userData_ {};

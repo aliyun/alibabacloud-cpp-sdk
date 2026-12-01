@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // ID of the online editing project.
+    // The ID of the cloud editing project.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};

@@ -57,19 +57,23 @@ namespace Models
 
 
   protected:
-    // - The page number.
-    // 
-    // - Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // - The number of entries per page.
-    // 
-    // - Default value: 10.
-    // 
-    // - Valid values: 1 to 100.
+    // The number of entries per page.
+    // - Default value: 10
+    // - Maximum value: 100
     shared_ptr<int32_t> pageSize_ {};
-    // - The job state.
+    // The task status. Valid values:
     // 
-    // - Valid values: Init, Queuing, Training, Success, and Fail.
+    // - Init: initialized or draft
+    // 
+    // - Queuing: queuing
+    // 
+    // - Training: training
+    // 
+    // - Success: training succeeded
+    // 
+    // - Fail: training failed
     shared_ptr<string> status_ {};
   };
 

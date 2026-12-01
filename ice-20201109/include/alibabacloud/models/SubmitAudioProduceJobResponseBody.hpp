@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The job ID.
+    // The task ID.
     shared_ptr<string> jobId_ {};
     // The media asset ID.
     shared_ptr<string> mediaId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The job status. Valid values:
+    // The task status. Valid values:
     // - Created
     // - Executing
     // - Finished

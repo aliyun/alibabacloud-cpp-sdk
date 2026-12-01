@@ -133,9 +133,9 @@ namespace Models
 
 
     protected:
-      // The information about the clip.
+      // The clip information.
       shared_ptr<vector<MediaList::ClipInfo>> clipInfo_ {};
-      // The ID of the media asset.
+      // The media asset ID.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -179,15 +179,17 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The return code.
     shared_ptr<string> code_ {};
-    // The media assets that contain the specified content.
+    // The collection of media assets that meet the search criteria.
     shared_ptr<vector<SearchMediaByMultimodalResponseBody::MediaList>> mediaList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true false
+    // Indicates whether the operation is successful. Valid values:
+    // - true: The operation is successful.
+    // - false: The operation fails.
     shared_ptr<string> success_ {};
-    // The total number of data records that meet the specified filter condition.
+    // The total number of media assets that meet the search criteria.
     shared_ptr<int64_t> total_ {};
   };
 

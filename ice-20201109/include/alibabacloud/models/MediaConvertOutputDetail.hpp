@@ -112,17 +112,16 @@ namespace Models
 
 
       protected:
-        // The value depends on the Type field:
+        // The media value.
         // 
-        // *   If Type is set to OSS, the value is the URL of the output file. The following formats are supported: oss://... and https://...
-        // *   If Type is set to Media, the value is the ID of the media asset.
+        // - When Type is set to OSS, the URL supports the OSS and HTTP protocols.
+        // - When Type is set to Media, the value is the media asset ID.
         shared_ptr<string> media_ {};
-        // The type of the output file. Valid values:
-        // 
-        // *   OSS: an Object Storage Service (OSS) object.
-        // *   Media: a media asset.
+        // The media object type. Valid values:
+        // - OSS: OSS file.
+        // - Media: Media asset ID.
         shared_ptr<string> type_ {};
-        // If Type is set to Media, this field provides the actual storage URL of the media asset.
+        // The actual file URL when Type is set to Media.
         shared_ptr<string> url_ {};
       };
 
@@ -149,7 +148,7 @@ namespace Models
     protected:
       // The metadata of the audio and video streams.
       shared_ptr<MediaConvertOutputDetailFileMeta> outFileMeta_ {};
-      // Details about the generated output file.
+      // The details of the output file.
       shared_ptr<Result::OutputFile> outputFile_ {};
     };
 
@@ -215,27 +214,26 @@ namespace Models
 
 
   protected:
-    // The error code for a failed task.
+    // The error code for a transcoding failure.
     shared_ptr<string> code_ {};
-    // The time the output task was created, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+    // The time when the output was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
     shared_ptr<string> createTime_ {};
-    // The time the output task finished, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+    // The time when the output was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
     shared_ptr<string> finishTime_ {};
-    // The reason for a task failure.
+    // The detailed cause of the transcoding failure.
     shared_ptr<string> message_ {};
-    // The name of the output.
+    // The name of the transcoding output.
     shared_ptr<string> name_ {};
-    // The detailed output results.
+    // The details of the output result.
     shared_ptr<MediaConvertOutputDetail::Result> result_ {};
     // The task status. Valid values:
-    // 
-    // *   Init: Initializing the task.
-    // *   Scheduled: The task is scheduled for processing.
-    // *   Success: The task is completed.
-    // *   Failed: The task failed.
-    // *   Skipped: The task was skipped.
+    // - Init: Initialized.
+    // - Scheduled: Scheduled.
+    // - Success: Succeeded.
+    // - Failed: Failed.
+    // - Skipped: Skipped.
     shared_ptr<string> status_ {};
-    // The task ID.
+    // The ID of the transcoding output task.
     shared_ptr<string> taskId_ {};
   };
 
