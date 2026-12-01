@@ -26,6 +26,10 @@
 #include <alibabacloud/models/ConvertPrepayInstanceRequest.hpp>
 #include <alibabacloud/models/ConvertPrepayInstanceResponseBody.hpp>
 #include <alibabacloud/models/ConvertPrepayInstanceResponse.hpp>
+#include <alibabacloud/models/CreateFlussInstanceRequest.hpp>
+#include <alibabacloud/models/CreateFlussInstanceShrinkRequest.hpp>
+#include <alibabacloud/models/CreateFlussInstanceResponseBody.hpp>
+#include <alibabacloud/models/CreateFlussInstanceResponse.hpp>
 #include <alibabacloud/models/CreateInstanceRequest.hpp>
 #include <alibabacloud/models/CreateInstanceShrinkRequest.hpp>
 #include <alibabacloud/models/CreateInstanceResponseBody.hpp>
@@ -40,6 +44,9 @@
 #include <alibabacloud/models/DeleteNamespaceRequest.hpp>
 #include <alibabacloud/models/DeleteNamespaceResponseBody.hpp>
 #include <alibabacloud/models/DeleteNamespaceResponse.hpp>
+#include <alibabacloud/models/DescribeFlussInstancesRequest.hpp>
+#include <alibabacloud/models/DescribeFlussInstancesResponseBody.hpp>
+#include <alibabacloud/models/DescribeFlussInstancesResponse.hpp>
 #include <alibabacloud/models/DescribeInstancesRequest.hpp>
 #include <alibabacloud/models/DescribeInstancesShrinkRequest.hpp>
 #include <alibabacloud/models/DescribeInstancesResponseBody.hpp>
@@ -69,6 +76,10 @@
 #include <alibabacloud/models/ModifyElasticResourceSpecShrinkRequest.hpp>
 #include <alibabacloud/models/ModifyElasticResourceSpecResponseBody.hpp>
 #include <alibabacloud/models/ModifyElasticResourceSpecResponse.hpp>
+#include <alibabacloud/models/ModifyFlussInstanceSpecRequest.hpp>
+#include <alibabacloud/models/ModifyFlussInstanceSpecShrinkRequest.hpp>
+#include <alibabacloud/models/ModifyFlussInstanceSpecResponseBody.hpp>
+#include <alibabacloud/models/ModifyFlussInstanceSpecResponse.hpp>
 #include <alibabacloud/models/ModifyInstanceSpecRequest.hpp>
 #include <alibabacloud/models/ModifyInstanceSpecShrinkRequest.hpp>
 #include <alibabacloud/models/ModifyInstanceSpecResponseBody.hpp>
@@ -116,6 +127,9 @@
 #include <alibabacloud/models/TagResourcesRequest.hpp>
 #include <alibabacloud/models/TagResourcesResponseBody.hpp>
 #include <alibabacloud/models/TagResourcesResponse.hpp>
+#include <alibabacloud/models/TerminateHybridInstanceRequest.hpp>
+#include <alibabacloud/models/TerminateHybridInstanceResponseBody.hpp>
+#include <alibabacloud/models/TerminateHybridInstanceResponse.hpp>
 #include <alibabacloud/models/UntagResourcesRequest.hpp>
 #include <alibabacloud/models/UntagResourcesResponseBody.hpp>
 #include <alibabacloud/models/UntagResourcesResponse.hpp>

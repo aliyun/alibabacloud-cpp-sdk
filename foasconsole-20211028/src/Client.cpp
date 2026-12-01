@@ -349,6 +349,98 @@ ConvertPrepayInstanceResponse Client::convertPrepayInstance(const ConvertPrepayI
 }
 
 /**
+ * @summary Creates a Fluss instance.
+ *
+ * @param tmpReq CreateFlussInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateFlussInstanceResponse
+ */
+CreateFlussInstanceResponse Client::createFlussInstanceWithOptions(const CreateFlussInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateFlussInstanceShrinkRequest request = CreateFlussInstanceShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFlussResourceSpec()) {
+    request.setFlussResourceSpecShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFlussResourceSpec(), "FlussResourceSpec", "json"));
+  }
+
+  if (!!tmpReq.hasVSwitchIds()) {
+    request.setVSwitchIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getVSwitchIds(), "VSwitchIds", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasAutoRenew()) {
+    body["AutoRenew"] = request.getAutoRenew();
+  }
+
+  if (!!request.hasDuration()) {
+    body["Duration"] = request.getDuration();
+  }
+
+  if (!!request.hasFlussResourceSpecShrink()) {
+    body["FlussResourceSpec"] = request.getFlussResourceSpecShrink();
+  }
+
+  if (!!request.hasHa()) {
+    body["Ha"] = request.getHa();
+  }
+
+  if (!!request.hasInstanceName()) {
+    body["InstanceName"] = request.getInstanceName();
+  }
+
+  if (!!request.hasPricingCycle()) {
+    body["PricingCycle"] = request.getPricingCycle();
+  }
+
+  if (!!request.hasPromotionCode()) {
+    body["PromotionCode"] = request.getPromotionCode();
+  }
+
+  if (!!request.hasRegion()) {
+    body["Region"] = request.getRegion();
+  }
+
+  if (!!request.hasUsePromotionCode()) {
+    body["UsePromotionCode"] = request.getUsePromotionCode();
+  }
+
+  if (!!request.hasVSwitchIdsShrink()) {
+    body["VSwitchIds"] = request.getVSwitchIdsShrink();
+  }
+
+  if (!!request.hasVpcId()) {
+    body["VpcId"] = request.getVpcId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateFlussInstance"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateFlussInstanceResponse>();
+}
+
+/**
+ * @summary Creates a Fluss instance.
+ *
+ * @param request CreateFlussInstanceRequest
+ * @return CreateFlussInstanceResponse
+ */
+CreateFlussInstanceResponse Client::createFlussInstance(const CreateFlussInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createFlussInstanceWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a subscription or pay-as-you-go fully managed Flink workspace.
  *
  * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/flink/product-overview/billing-overview) of fully managed Flink.**
@@ -682,6 +774,68 @@ DeleteNamespaceResponse Client::deleteNamespaceWithOptions(const DeleteNamespace
 DeleteNamespaceResponse Client::deleteNamespace(const DeleteNamespaceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteNamespaceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+ *
+ * @param request DescribeFlussInstancesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeFlussInstancesResponse
+ */
+DescribeFlussInstancesResponse Client::describeFlussInstancesWithOptions(const DescribeFlussInstancesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageIndex()) {
+    query["PageIndex"] = request.getPageIndex();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeFlussInstances"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeFlussInstancesResponse>();
+}
+
+/**
+ * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+ *
+ * @param request DescribeFlussInstancesRequest
+ * @return DescribeFlussInstancesResponse
+ */
+DescribeFlussInstancesResponse Client::describeFlussInstances(const DescribeFlussInstancesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeFlussInstancesWithOptions(request, runtime);
 }
 
 /**
@@ -1136,6 +1290,70 @@ ModifyElasticResourceSpecResponse Client::modifyElasticResourceSpecWithOptions(c
 ModifyElasticResourceSpecResponse Client::modifyElasticResourceSpec(const ModifyElasticResourceSpecRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyElasticResourceSpecWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+ *
+ * @param tmpReq ModifyFlussInstanceSpecRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyFlussInstanceSpecResponse
+ */
+ModifyFlussInstanceSpecResponse Client::modifyFlussInstanceSpecWithOptions(const ModifyFlussInstanceSpecRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ModifyFlussInstanceSpecShrinkRequest request = ModifyFlussInstanceSpecShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFlussResourceSpec()) {
+    request.setFlussResourceSpecShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFlussResourceSpec(), "FlussResourceSpec", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasFlussResourceSpecShrink()) {
+    body["FlussResourceSpec"] = request.getFlussResourceSpecShrink();
+  }
+
+  if (!!request.hasInstanceId()) {
+    body["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasPromotionCode()) {
+    body["PromotionCode"] = request.getPromotionCode();
+  }
+
+  if (!!request.hasRegion()) {
+    body["Region"] = request.getRegion();
+  }
+
+  if (!!request.hasUsePromotionCode()) {
+    body["UsePromotionCode"] = request.getUsePromotionCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifyFlussInstanceSpec"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyFlussInstanceSpecResponse>();
+}
+
+/**
+ * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+ *
+ * @param request ModifyFlussInstanceSpecRequest
+ * @return ModifyFlussInstanceSpecResponse
+ */
+ModifyFlussInstanceSpecResponse Client::modifyFlussInstanceSpec(const ModifyFlussInstanceSpecRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyFlussInstanceSpecWithOptions(request, runtime);
 }
 
 /**
@@ -2078,6 +2296,52 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return tagResourcesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+ *
+ * @param request TerminateHybridInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TerminateHybridInstanceResponse
+ */
+TerminateHybridInstanceResponse Client::terminateHybridInstanceWithOptions(const TerminateHybridInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "TerminateHybridInstance"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TerminateHybridInstanceResponse>();
+}
+
+/**
+ * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+ *
+ * @param request TerminateHybridInstanceRequest
+ * @return TerminateHybridInstanceResponse
+ */
+TerminateHybridInstanceResponse Client::terminateHybridInstance(const TerminateHybridInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return terminateHybridInstanceWithOptions(request, runtime);
 }
 
 /**

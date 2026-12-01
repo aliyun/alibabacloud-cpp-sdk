@@ -124,6 +124,23 @@ namespace Foasconsole20211028
       Models::ConvertPrepayInstanceResponse convertPrepayInstance(const Models::ConvertPrepayInstanceRequest &request);
 
       /**
+       * @summary Creates a Fluss instance.
+       *
+       * @param tmpReq CreateFlussInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateFlussInstanceResponse
+       */
+      Models::CreateFlussInstanceResponse createFlussInstanceWithOptions(const Models::CreateFlussInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a Fluss instance.
+       *
+       * @param request CreateFlussInstanceRequest
+       * @return CreateFlussInstanceResponse
+       */
+      Models::CreateFlussInstanceResponse createFlussInstance(const Models::CreateFlussInstanceRequest &request);
+
+      /**
        * @summary Creates a subscription or pay-as-you-go fully managed Flink workspace.
        *
        * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/flink/product-overview/billing-overview) of fully managed Flink.**
@@ -206,6 +223,23 @@ namespace Foasconsole20211028
        * @return DeleteNamespaceResponse
        */
       Models::DeleteNamespaceResponse deleteNamespace(const Models::DeleteNamespaceRequest &request);
+
+      /**
+       * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+       *
+       * @param request DescribeFlussInstancesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeFlussInstancesResponse
+       */
+      Models::DescribeFlussInstancesResponse describeFlussInstancesWithOptions(const Models::DescribeFlussInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+       *
+       * @param request DescribeFlussInstancesRequest
+       * @return DescribeFlussInstancesResponse
+       */
+      Models::DescribeFlussInstancesResponse describeFlussInstances(const Models::DescribeFlussInstancesRequest &request);
 
       /**
        * @summary Queries the details of one or more fully managed Flink workspaces.
@@ -409,6 +443,23 @@ namespace Foasconsole20211028
        * @return ModifyElasticResourceSpecResponse
        */
       Models::ModifyElasticResourceSpecResponse modifyElasticResourceSpec(const Models::ModifyElasticResourceSpecRequest &request);
+
+      /**
+       * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+       *
+       * @param tmpReq ModifyFlussInstanceSpecRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyFlussInstanceSpecResponse
+       */
+      Models::ModifyFlussInstanceSpecResponse modifyFlussInstanceSpecWithOptions(const Models::ModifyFlussInstanceSpecRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+       *
+       * @param request ModifyFlussInstanceSpecRequest
+       * @return ModifyFlussInstanceSpecResponse
+       */
+      Models::ModifyFlussInstanceSpecResponse modifyFlussInstanceSpec(const Models::ModifyFlussInstanceSpecRequest &request);
 
       /**
        * @summary Scales the resources of a workspace.
@@ -668,6 +719,23 @@ namespace Foasconsole20211028
        * @return TagResourcesResponse
        */
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
+
+      /**
+       * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+       *
+       * @param request TerminateHybridInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TerminateHybridInstanceResponse
+       */
+      Models::TerminateHybridInstanceResponse terminateHybridInstanceWithOptions(const Models::TerminateHybridInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+       *
+       * @param request TerminateHybridInstanceRequest
+       * @return TerminateHybridInstanceResponse
+       */
+      Models::TerminateHybridInstanceResponse terminateHybridInstance(const Models::TerminateHybridInstanceRequest &request);
 
       /**
        * @summary Deletes resource tags.
