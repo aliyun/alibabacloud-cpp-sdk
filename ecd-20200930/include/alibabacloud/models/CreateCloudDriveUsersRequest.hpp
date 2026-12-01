@@ -81,7 +81,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The maximum storage capacity of the user\\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
+    // The maximum storage capacity of the user\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
     // 
     // This parameter is required.
     shared_ptr<int64_t> userMaxSize_ {};

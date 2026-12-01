@@ -1206,7 +1206,7 @@ namespace Models
     protected:
       // The name of the bucket.
       shared_ptr<string> bucketName_ {};
-      // The region where the user\\"s OSS bucket is located. The value must match the actual region of the bucket.
+      // The region where the user\"s OSS bucket is located. The value must match the actual region of the bucket.
       shared_ptr<string> bucketRegionId_ {};
     };
 

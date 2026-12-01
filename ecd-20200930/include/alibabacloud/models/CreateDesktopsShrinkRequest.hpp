@@ -165,11 +165,11 @@ namespace Models
 
 
     protected:
-      // The content of the command.
+      // The command content.
       shared_ptr<string> content_ {};
-      // The encoding method of the command content. Valid values:
+      // The encoding method of the command content.
       shared_ptr<string> contentEncoding_ {};
-      // The language type of the command. Valid values:
+      // The language type of the command.
       shared_ptr<string> contentType_ {};
     };
 
@@ -268,7 +268,7 @@ namespace Models
       shared_ptr<int64_t> buyerId_ {};
       // > This field is currently not available for public use.
       shared_ptr<string> desktopId_ {};
-      // The plan selected when purchasing a monthly hourly package. Valid values: 120, 250, and 360.
+      // The package option selected when purchasing the monthly package. Valid values: 120, 250, and 360.
       shared_ptr<int32_t> useDuration_ {};
     };
 
@@ -358,9 +358,8 @@ namespace Models
     protected:
       // Specifies whether to allow end users to configure scheduled tasks.
       shared_ptr<bool> allowClientSetting_ {};
-      // The cron expression of the scheduled task.
-      // 
-      // >Notice: You must specify the time in UTC. For example, to specify 00:00:00 every day in UTC+8 (Beijing time), pass 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
+      // The cron expression of the scheduled node.
+      // >Notice: You must specify the time in UTC. For example, to schedule a node at 00:00:00 UTC+8 every day, specify 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
       shared_ptr<string> cronExpression_ {};
       // Specifies whether to forcibly execute the task.
       shared_ptr<bool> enforce_ {};
@@ -464,30 +463,30 @@ namespace Models
       shared_ptr<int32_t> amount_ {};
       // The ID of the cloud desktop template.
       shared_ptr<string> bundleId_ {};
-      // The name of the cloud desktop. The name must meet the following rules:
+      // The name of the cloud desktop. The name must meet the following requirements:
       // 
-      // - The name can be up to 64 characters in length.
-      // - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+      // - The name cannot exceed 64 characters in length.
+      // - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
       // - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
       shared_ptr<string> desktopName_ {};
       // The list of users to whom the cloud desktop is assigned.
       shared_ptr<vector<string>> endUserIds_ {};
-      // The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+      // Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
       // 
-      // The hostname must meet the following rules:
+      // The hostname must meet the following requirements:
       // 
       // - The hostname must be 2 to 15 characters in length.
       // - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
       // 
-      // When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+      // When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
       // 
-      // - name_prefix: the prefix of the hostname.
-      // - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-      // - name_suffix: the suffix of the hostname.
+      // - ` name_prefix`: the prefix of the hostname.
+      // - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+      // -  `name_suffix`: the suffix of the hostname.
       shared_ptr<string> hostname_ {};
-      // Specifies whether to enable cloud disk encryption. Valid values:
+      // Specifies whether to enable cloud disk encryption.
       shared_ptr<bool> volumeEncryptionEnabled_ {};
-      // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+      // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
       shared_ptr<string> volumeEncryptionKey_ {};
     };
 
@@ -833,37 +832,37 @@ namespace Models
     shared_ptr<int32_t> amount_ {};
     // The ID of the application control policy.
     shared_ptr<string> appRuleId_ {};
-    // Specifies whether to enable automatic payment. Valid values:
+    // Specifies whether to enable automatic payment.
     shared_ptr<bool> autoPay_ {};
-    // Specifies whether to enable auto-renewal. This parameter takes effect only when ChargeType is set to PrePaid. Valid values:
+    // Specifies whether to enable auto-renewal. This parameter takes effect only when `ChargeType` is set to `PrePaid`.
     shared_ptr<bool> autoRenew_ {};
-    // The ID of the cloud desktop template. If you do not specify a template ID, you can complete the creation by specifying the required fields.
+    // The ID of the cloud desktop template. If no template ID is selected, you can complete the creation by populating the required fields.
     shared_ptr<string> bundleId_ {};
     // The list of cloud desktop templates.
     shared_ptr<vector<CreateDesktopsShrinkRequest::BundleModels>> bundleModels_ {};
     // > This field is currently not available for public use.
     shared_ptr<string> channelCookie_ {};
-    // The billing method of the cloud desktop. Valid values:
+    // The billing method of the cloud desktop.
     shared_ptr<string> chargeType_ {};
     // The parameters for creating a cloud desktop without a template. This parameter is invalid if the BundleId parameter is specified.
     shared_ptr<string> desktopAttachmentShrink_ {};
     // The private IP address of the cloud desktop.
     shared_ptr<string> desktopMemberIp_ {};
-    // The name of the cloud desktop. The name must meet the following rules:
+    // The name of the cloud desktop. The name must meet the following requirements:
     // 
-    // - The name can be up to 64 characters in length.
-    // - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+    // - The name cannot exceed 64 characters in length.
+    // - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
     // - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
     shared_ptr<string> desktopName_ {};
     // The format of the cloud desktop name.
     shared_ptr<string> desktopNameModelShrink_ {};
-    // Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Valid values:
+    // Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops.
     shared_ptr<bool> desktopNameSuffix_ {};
-    // The details of the scheduled tasks for the cloud desktop. This parameter is being deprecated. Use the TImerGroupId parameter instead.
+    // The details of the scheduled tasks for the cloud desktop. **[Deprecated]** This parameter is being deprecated. Use the TimerGroupId parameter instead.
     shared_ptr<vector<CreateDesktopsShrinkRequest::DesktopTimers>> desktopTimers_ {};
     // > This parameter is not available for use.
     shared_ptr<string> directoryId_ {};
-    // The list of IDs of authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
+    // The IDs of the authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
     shared_ptr<vector<string>> endUserId_ {};
     // The extended information in JSON string format. This parameter is available only for internal customers.
     shared_ptr<string> extendInfo_ {};
@@ -871,35 +870,35 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The GPU driver version of the host.
     shared_ptr<string> hostGpuDriverVersion_ {};
-    // The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+    // Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
     // 
-    // The hostname must meet the following rules:
+    // The hostname must meet the following requirements:
     // 
     // - The hostname must be 2 to 15 characters in length.
     // - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
     // 
-    // When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+    // When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
     // 
-    // - name_prefix: the prefix of the hostname.
-    // - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-    // - name_suffix: the suffix of the hostname.
+    // - ` name_prefix`: the prefix of the hostname.
+    // - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+    // -  `name_suffix`: the suffix of the hostname.
     shared_ptr<string> hostname_ {};
-    // The purchase parameters for the monthly hourly package.
+    // The purchase parameters for the monthly package.
     shared_ptr<CreateDesktopsShrinkRequest::MonthDesktopSetting> monthDesktopSetting_ {};
     // The ID of the office network.
     shared_ptr<string> officeSiteId_ {};
     // The OU path. After this parameter is specified, the cloud desktop joins the corresponding organizational unit (OU) in Active Directory (AD).
     shared_ptr<string> ouPath_ {};
-    // The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+    // The subscription period of the resource. The unit is specified by `PeriodUnit`. This parameter takes effect and is required only when `ChargeType` is set to `PrePaid`.
     // 
-    // - If PeriodUnit is set to Month, valid values of this parameter are:
+    // - If `PeriodUnit` is set to `Month`, valid values of this parameter are:
     // 
     //      - 1
     //     -  2
     //     - 3
     //     - 6
     // 
-    // - If PeriodUnit is set to Year, valid values of this parameter are:
+    // - If `PeriodUnit` is set to `Year`, valid values of this parameter are:
     // 
     //     - 1
     //     - 2
@@ -907,7 +906,7 @@ namespace Models
     //     - 4
     //     - 5
     shared_ptr<int32_t> period_ {};
-    // The time unit for the subscription billing method. Valid values:
+    // The time unit of the subscription billing method.
     shared_ptr<string> periodUnit_ {};
     // The ID of the policy.
     shared_ptr<string> policyGroupId_ {};
@@ -915,28 +914,27 @@ namespace Models
     shared_ptr<string> promotionId_ {};
     // The additional parameters for specific purchase types.
     shared_ptr<string> purchaseOptionsShrink_ {};
-    // The ID of the Internet bandwidth throttling rule.
+    // The ID of the public network throttling rule.
     shared_ptr<string> qosRuleId_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by WUYING Workspace.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The user ID for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
+    // The ID of the user for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
     shared_ptr<int64_t> resellerOwnerUid_ {};
-    // The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, computing resources are provided by compute resource pool, and no computing fee order is generated. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
+    // The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, and computing resources are provided by compute resource pool without generating computing fee orders. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
     shared_ptr<string> reservePoolId_ {};
-    // The ID of the Wuying resource group.
+    // The ID of the WUYING Workspace resource group.
     shared_ptr<string> resourceGroupId_ {};
     // > This field is currently not available for public use.
     shared_ptr<string> savingPlanId_ {};
-    // The ID of the Wuying automatic snapshot policy.
+    // The ID of the automatic snapshot policy for WUYING Workspace.
     shared_ptr<string> snapshotPolicyId_ {};
     // The billing method of the cloud desktop. Valid values:
-    // 
-    // - prePaid: monthly subscription without a duration limit.
+    // - prePaid: subscription.
     // - postPaid: pay-as-you-go.
-    // - monthPackage: monthly duration package.
-    // - jvsAgentPackage: JVS agent duration package.
+    // - monthPackage: monthly package.
+    // - jvsAgentPackage: JVS agent package.
     shared_ptr<string> subPayType_ {};
     // The subnet ID.
     shared_ptr<string> subnetId_ {};
@@ -944,17 +942,17 @@ namespace Models
     shared_ptr<vector<CreateDesktopsShrinkRequest::Tag>> tag_ {};
     // The ID of the scheduled task group.
     shared_ptr<string> timerGroupId_ {};
-    // The assignment mode of the cloud desktop. Valid values:
+    // The assignment mode of the cloud desktop.
     // 
-    // > If EndUserId is not specified, the created cloud desktop is not assigned to any user.
+    // > If `EndUserId` is not specified, the created cloud desktop is not assigned to any user.
     shared_ptr<string> userAssignMode_ {};
     // The custom command script data.
     shared_ptr<vector<CreateDesktopsShrinkRequest::UserCommands>> userCommands_ {};
     // > This parameter is not available for use.
     shared_ptr<string> userName_ {};
-    // Specifies whether to enable cloud disk encryption. Valid values:
+    // Specifies whether to enable cloud disk encryption.
     shared_ptr<bool> volumeEncryptionEnabled_ {};
-    // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+    // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
     shared_ptr<string> volumeEncryptionKey_ {};
     // > This parameter is not available for use.
     shared_ptr<string> vpcId_ {};

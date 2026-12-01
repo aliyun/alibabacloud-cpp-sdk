@@ -80,13 +80,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to unbind all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
+    // Specifies whether to remove all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
     shared_ptr<bool> all_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by cloud computers.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by Wuying Cloud Computer.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The list of resource IDs, which are the cloud computer IDs. You can specify 1 to 50 IDs.
+    // The list of resource IDs, which are cloud computer IDs. You can specify 1 to 50 IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};

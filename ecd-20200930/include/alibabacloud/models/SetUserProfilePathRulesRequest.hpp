@@ -95,7 +95,9 @@ namespace Models
 
 
       protected:
+        // The whitelist path.
         shared_ptr<string> path_ {};
+        // The path type.
         shared_ptr<string> type_ {};
       };
 
@@ -137,7 +139,9 @@ namespace Models
 
 
       protected:
+        // The blacklist path.
         shared_ptr<string> path_ {};
+        // The path type.
         shared_ptr<string> type_ {};
       };
 
@@ -162,7 +166,9 @@ namespace Models
 
 
     protected:
+      // The blacklist configuration.
       shared_ptr<UserProfilePathRule::BlackPath> blackPath_ {};
+      // The list of whitelist configurations.
       shared_ptr<vector<UserProfilePathRule::WhitePaths>> whitePaths_ {};
     };
 
@@ -199,10 +205,15 @@ namespace Models
 
 
   protected:
+    // The desktop group ID.
     shared_ptr<string> desktopGroupId_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The list of folder blacklists and whitelists configurations.
     shared_ptr<vector<SetUserProfilePathRulesRequest::UserProfilePathRule>> userProfilePathRule_ {};
+    // The directory type to be configured.
     shared_ptr<string> userProfileRuleType_ {};
   };
 

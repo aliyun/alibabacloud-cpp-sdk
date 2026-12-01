@@ -124,7 +124,7 @@ namespace Models
       shared_ptr<bool> allowClientSetting_ {};
       // The cron expression of the schedule.
       // 
-      // > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \\* 1,2,3,4,5,6,7
+      // > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \* 1,2,3,4,5,6,7
       shared_ptr<string> cronExpression_ {};
       // Specifies whether to forcibly execute the scheduled task.
       // 
@@ -319,7 +319,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Specifies whether to use the `DesktopTimers`\\*\\* parameter. Set the value to `true`\\*\\*.
+    // Specifies whether to use the `DesktopTimers`\*\* parameter. Set the value to `true`\*\*.
     shared_ptr<bool> useDesktopTimers_ {};
   };
 

@@ -126,7 +126,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\\Users` except the `Administrator` and `Public` directories.
+    // Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\Users` except the `Administrator` and `Public` directories.
     shared_ptr<bool> autoCleanUserdata_ {};
     // The list of data cloud disk snapshot IDs. To include data cloud disks when creating an image, specify the corresponding data cloud disk snapshot IDs. A maximum of 100 IDs are supported.
     shared_ptr<vector<string>> dataSnapshotIds_ {};

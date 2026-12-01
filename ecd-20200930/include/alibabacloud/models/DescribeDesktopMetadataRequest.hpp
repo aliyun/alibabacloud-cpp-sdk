@@ -171,7 +171,7 @@ namespace Models
 
   protected:
     // The time when the cloud desktop was created. Specify the time in the UTC format:
-    // `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+    // `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
     shared_ptr<string> creationTimeStart_ {};
     // The list of cloud desktop IDs.
     shared_ptr<vector<string>> desktopIds_ {};
@@ -196,7 +196,7 @@ namespace Models
     // The workspace ID.
     shared_ptr<string> officeSiteId_ {};
     // The start time of the operation on the cloud desktop. Time format:
-    // `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+    // `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
     shared_ptr<string> operationTimeStart_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

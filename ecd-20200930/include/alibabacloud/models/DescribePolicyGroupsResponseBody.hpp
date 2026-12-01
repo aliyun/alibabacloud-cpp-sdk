@@ -999,7 +999,7 @@ namespace Models
       protected:
         // The bucket name.
         shared_ptr<string> bucketName_ {};
-        // The region where the user\\"s OSS bucket is located. It must match the actual region of the bucket.
+        // The region where the user\"s OSS bucket is located. It must match the actual region of the bucket.
         shared_ptr<string> bucketRegionId_ {};
       };
 
@@ -2258,7 +2258,7 @@ namespace Models
       shared_ptr<string> diskOverload_ {};
       // The display mode.
       shared_ptr<string> displayMode_ {};
-      // The access control for domain names. Domain names support wildcards (\\*). Separate multiple domain names with commas (,).
+      // The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).
       shared_ptr<string> domainList_ {};
       // The list of domain name resolution policies.
       shared_ptr<vector<DescribePolicyGroups::DomainResolveRule>> domainResolveRule_ {};

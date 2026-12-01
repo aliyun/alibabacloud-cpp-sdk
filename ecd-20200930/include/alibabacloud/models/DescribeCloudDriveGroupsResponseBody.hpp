@@ -272,7 +272,7 @@ namespace Models
     protected:
       // The list of team administrators.
       shared_ptr<string> adminUserIds_ {};
-      // The information about the administrators of the team storage management.
+      // The information about the administrators of the team workspace storage management.
       shared_ptr<vector<CloudDriveGroups::AdminUserInfos>> adminUserInfos_ {};
       // The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
@@ -340,9 +340,9 @@ namespace Models
     shared_ptr<vector<DescribeCloudDriveGroupsResponseBody::CloudDriveGroups>> cloudDriveGroups_ {};
     // The total number of entries.
     shared_ptr<int64_t> count_ {};
-    // The token for the next query. If `NextToken` is empty, no more results are available.
+    // The pagination token for the next query. If `NextToken` is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};

@@ -57,9 +57,13 @@ namespace Models
 
 
   protected:
+    // The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.
     shared_ptr<string> desktopGroupId_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The rule type for directory settings.
     shared_ptr<string> ruleType_ {};
   };
 

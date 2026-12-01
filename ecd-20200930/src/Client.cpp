@@ -3723,14 +3723,14 @@ CreateDesktopOversoldGroupResponse Client::createDesktopOversoldGroup(const Crea
 /**
  * @summary Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
  *
- * @description Before you create a cloud desktop, complete the following preparations:
- * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
- *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
- *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
- * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+ * @description Before creating a cloud desktop, complete the following preparations:
+ * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+ *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+ *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+ * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
  * **Call examples:**
  * <details>
- * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+ * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -3744,7 +3744,7 @@ CreateDesktopOversoldGroupResponse Client::createDesktopOversoldGroup(const Crea
  * ```
  * </details>
  * <details>
- * <summary>Example of creating a cloud desktop without a template</summary>
+ * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -3764,7 +3764,7 @@ CreateDesktopOversoldGroupResponse Client::createDesktopOversoldGroup(const Crea
  * ```
  * </details>
  * <details>
- * <summary>Example of request parameters for creating a monthly hourly package</summary>
+ * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -3789,7 +3789,7 @@ CreateDesktopOversoldGroupResponse Client::createDesktopOversoldGroup(const Crea
  * ```
  * </details>
  * <details>
- * <summary>Example of request parameters for creating an agent resource</summary>
+ * <summary>Sample request parameters for creating agent resources</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -3809,7 +3809,7 @@ CreateDesktopOversoldGroupResponse Client::createDesktopOversoldGroup(const Crea
  * }
  * ```
  * </details>
- * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+ * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
  *
  * @param tmpReq CreateDesktopsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4032,14 +4032,14 @@ CreateDesktopsResponse Client::createDesktopsWithOptions(const CreateDesktopsReq
 /**
  * @summary Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
  *
- * @description Before you create a cloud desktop, complete the following preparations:
- * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
- *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
- *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
- * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+ * @description Before creating a cloud desktop, complete the following preparations:
+ * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+ *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+ *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+ * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
  * **Call examples:**
  * <details>
- * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+ * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -4053,7 +4053,7 @@ CreateDesktopsResponse Client::createDesktopsWithOptions(const CreateDesktopsReq
  * ```
  * </details>
  * <details>
- * <summary>Example of creating a cloud desktop without a template</summary>
+ * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -4073,7 +4073,7 @@ CreateDesktopsResponse Client::createDesktopsWithOptions(const CreateDesktopsReq
  * ```
  * </details>
  * <details>
- * <summary>Example of request parameters for creating a monthly hourly package</summary>
+ * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -4098,7 +4098,7 @@ CreateDesktopsResponse Client::createDesktopsWithOptions(const CreateDesktopsReq
  * ```
  * </details>
  * <details>
- * <summary>Example of request parameters for creating an agent resource</summary>
+ * <summary>Sample request parameters for creating agent resources</summary>
  * ```
  * {
  *   "RegionId": "cn-hangzhou",
@@ -4118,7 +4118,7 @@ CreateDesktopsResponse Client::createDesktopsWithOptions(const CreateDesktopsReq
  * }
  * ```
  * </details>
- * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+ * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
  *
  * @param request CreateDesktopsRequest
  * @return CreateDesktopsResponse
@@ -6315,9 +6315,7 @@ DeleteDesktopsResponse Client::deleteDesktops(const DeleteDesktopsRequest &reque
 }
 
 /**
- * @summary Deletes trusted devices.
- *
- * @description You can call the operation to manage client devices.
+ * @summary Deletes a trusted device.
  *
  * @param request DeleteDevicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6360,9 +6358,7 @@ DeleteDevicesResponse Client::deleteDevicesWithOptions(const DeleteDevicesReques
 }
 
 /**
- * @summary Deletes trusted devices.
- *
- * @description You can call the operation to manage client devices.
+ * @summary Deletes a trusted device.
  *
  * @param request DeleteDevicesRequest
  * @return DeleteDevicesResponse
@@ -12377,9 +12373,9 @@ DescribeResourceByCenterPolicyIdResponse Client::describeResourceByCenterPolicyI
 }
 
 /**
- * @summary Retrieves the statistics on the number of different resources by region.
+ * @summary Queries the statistics on the number of different resources by region.
  *
- * @description - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+ * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
  *
  * @param request DescribeResourceStatisticByRegionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12418,9 +12414,9 @@ DescribeResourceStatisticByRegionResponse Client::describeResourceStatisticByReg
 }
 
 /**
- * @summary Retrieves the statistics on the number of different resources by region.
+ * @summary Queries the statistics on the number of different resources by region.
  *
- * @description - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+ * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
  *
  * @param request DescribeResourceStatisticByRegionRequest
  * @return DescribeResourceStatisticByRegionResponse
@@ -13167,6 +13163,8 @@ DescribeUserConnectionRecordsResponse Client::describeUserConnectionRecords(cons
 }
 
 /**
+ * @summary Queries the blacklists and whitelists settings for UPM folders.
+ *
  * @param request DescribeUserProfilePathRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return DescribeUserProfilePathRulesResponse
@@ -13204,6 +13202,8 @@ DescribeUserProfilePathRulesResponse Client::describeUserProfilePathRulesWithOpt
 }
 
 /**
+ * @summary Queries the blacklists and whitelists settings for UPM folders.
+ *
  * @param request DescribeUserProfilePathRulesRequest
  * @return DescribeUserProfilePathRulesResponse
  */
@@ -13512,6 +13512,64 @@ DescribeVulDesktopsResponse Client::describeVulDesktopsWithOptions(const Describ
 DescribeVulDesktopsResponse Client::describeVulDesktops(const DescribeVulDesktopsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeVulDesktopsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a vulnerability.
+ *
+ * @param request DescribeVulDetailsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeVulDetailsResponse
+ */
+DescribeVulDetailsResponse Client::describeVulDetailsWithOptions(const DescribeVulDetailsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAliasName()) {
+    query["AliasName"] = request.getAliasName();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeVulDetails"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeVulDetailsResponse>();
+}
+
+/**
+ * @summary Queries the details of a vulnerability.
+ *
+ * @param request DescribeVulDetailsRequest
+ * @return DescribeVulDetailsResponse
+ */
+DescribeVulDetailsResponse Client::describeVulDetails(const DescribeVulDetailsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeVulDetailsWithOptions(request, runtime);
 }
 
 /**
@@ -16987,6 +17045,72 @@ ModifyCloudDrivePermissionResponse Client::modifyCloudDrivePermission(const Modi
 }
 
 /**
+ * @summary Modifies the editable properties of a Wuying cloud disk.
+ *
+ * @param request ModifyCloudDriveServiceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyCloudDriveServiceResponse
+ */
+ModifyCloudDriveServiceResponse Client::modifyCloudDriveServiceWithOptions(const ModifyCloudDriveServiceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAllowClientDisplay()) {
+    query["AllowClientDisplay"] = request.getAllowClientDisplay();
+  }
+
+  if (!!request.hasAutoCreateUserEnable()) {
+    query["AutoCreateUserEnable"] = request.getAutoCreateUserEnable();
+  }
+
+  if (!!request.hasAutoCreateUserMaxSize()) {
+    query["AutoCreateUserMaxSize"] = request.getAutoCreateUserMaxSize();
+  }
+
+  if (!!request.hasCdsId()) {
+    query["CdsId"] = request.getCdsId();
+  }
+
+  if (!!request.hasCdsName()) {
+    query["CdsName"] = request.getCdsName();
+  }
+
+  if (!!request.hasMaxSize()) {
+    query["MaxSize"] = request.getMaxSize();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyCloudDriveService"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyCloudDriveServiceResponse>();
+}
+
+/**
+ * @summary Modifies the editable properties of a Wuying cloud disk.
+ *
+ * @param request ModifyCloudDriveServiceRequest
+ * @return ModifyCloudDriveServiceResponse
+ */
+ModifyCloudDriveServiceResponse Client::modifyCloudDriveService(const ModifyCloudDriveServiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyCloudDriveServiceWithOptions(request, runtime);
+}
+
+/**
  * @summary Modify basic properties of a user\\"s personal disk, such as the status and storage capacity limit.
  *
  * @param request ModifyCloudDriveUsersRequest
@@ -18229,6 +18353,56 @@ ModifyNASDefaultMountTargetResponse Client::modifyNASDefaultMountTarget(const Mo
 }
 
 /**
+ * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+ *
+ * @param request ModifyNetworkPackageRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyNetworkPackageResponse
+ */
+ModifyNetworkPackageResponse Client::modifyNetworkPackageWithOptions(const ModifyNetworkPackageRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBandwidth()) {
+    query["Bandwidth"] = request.getBandwidth();
+  }
+
+  if (!!request.hasNetworkPackageId()) {
+    query["NetworkPackageId"] = request.getNetworkPackageId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyNetworkPackage"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyNetworkPackageResponse>();
+}
+
+/**
+ * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+ *
+ * @param request ModifyNetworkPackageRequest
+ * @return ModifyNetworkPackageResponse
+ */
+ModifyNetworkPackageResponse Client::modifyNetworkPackage(const ModifyNetworkPackageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyNetworkPackageWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the bandwidth of a premium Internet bandwidth plan.
  *
  * @param request ModifyNetworkPackageBandwidthRequest
@@ -18706,6 +18880,52 @@ ModifyOfficeSiteMfaEnabledResponse Client::modifyOfficeSiteMfaEnabledWithOptions
 ModifyOfficeSiteMfaEnabledResponse Client::modifyOfficeSiteMfaEnabled(const ModifyOfficeSiteMfaEnabledRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyOfficeSiteMfaEnabledWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the Network Security Protection Settings for an office network.
+ *
+ * @param request ModifyOfficeSiteSecurityProtectionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyOfficeSiteSecurityProtectionResponse
+ */
+ModifyOfficeSiteSecurityProtectionResponse Client::modifyOfficeSiteSecurityProtectionWithOptions(const ModifyOfficeSiteSecurityProtectionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasOfficeSiteIds()) {
+    query["OfficeSiteIds"] = request.getOfficeSiteIds();
+  }
+
+  if (!!request.hasSecurityProtection()) {
+    query["SecurityProtection"] = request.getSecurityProtection();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyOfficeSiteSecurityProtection"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyOfficeSiteSecurityProtectionResponse>();
+}
+
+/**
+ * @summary Modifies the Network Security Protection Settings for an office network.
+ *
+ * @param request ModifyOfficeSiteSecurityProtectionRequest
+ * @return ModifyOfficeSiteSecurityProtectionResponse
+ */
+ModifyOfficeSiteSecurityProtectionResponse Client::modifyOfficeSiteSecurityProtection(const ModifyOfficeSiteSecurityProtectionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyOfficeSiteSecurityProtectionWithOptions(request, runtime);
 }
 
 /**
@@ -21849,7 +22069,7 @@ SetOfficeSiteSsoStatusResponse Client::setOfficeSiteSsoStatus(const SetOfficeSit
 }
 
 /**
- * @summary 设置UPM用户目录黑白名单规则
+ * @summary Configures the directory blacklists and whitelists for the UPM feature.
  *
  * @param tmpReq SetUserProfilePathRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21898,7 +22118,7 @@ SetUserProfilePathRulesResponse Client::setUserProfilePathRulesWithOptions(const
 }
 
 /**
- * @summary 设置UPM用户目录黑白名单规则
+ * @summary Configures the directory blacklists and whitelists for the UPM feature.
  *
  * @param request SetUserProfilePathRulesRequest
  * @return SetUserProfilePathRulesResponse
@@ -22349,7 +22569,7 @@ UnlockVirtualMFADeviceResponse Client::unlockVirtualMFADevice(const UnlockVirtua
 }
 
 /**
- * @summary Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+ * @summary Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
  *
  * @param request UntagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22396,7 +22616,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+ * @summary Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse

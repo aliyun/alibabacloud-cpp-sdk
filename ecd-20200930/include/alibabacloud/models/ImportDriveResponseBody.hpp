@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // The modification result. A value of `success` indicates success. Otherwise, an error message is returned.
+    // The result code. A value of `success` indicates that the operation is successful. Otherwise, an error message is returned.
     shared_ptr<string> code_ {};
-    // The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.
+    // The newly created or reused target drive ID. A success response only indicates that the import task is accepted.
     shared_ptr<string> driveId_ {};
     // The response message.
     shared_ptr<string> message_ {};

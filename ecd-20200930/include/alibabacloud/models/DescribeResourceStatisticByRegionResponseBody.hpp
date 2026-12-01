@@ -139,15 +139,15 @@ namespace Models
         shared_ptr<int64_t> assignedEndUserCount_ {};
         // The number of connected users in the current region.
         shared_ptr<int64_t> connectedEndUserCount_ {};
-        // The number of cloud desktops in the current region.
+        // The number of cloud computers in the current region.
         shared_ptr<int64_t> desktopCount_ {};
-        // The number of shared cloud desktops in the current region.
+        // The number of shared desktops in the current region.
         shared_ptr<int64_t> desktopGroupCount_ {};
         // The number of network packages in the current region.
         shared_ptr<int64_t> networkPackageCount_ {};
-        // The number of policy groups in the current region.
+        // The number of policies in the current region.
         shared_ptr<int64_t> policyGroupCount_ {};
-        // The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the regions supported by WUYING Workspace.
+        // The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
         shared_ptr<string> regionId_ {};
       };
 
@@ -162,7 +162,7 @@ namespace Models
 
 
     protected:
-      // The statistics by region.
+      // The region-specific results.
       shared_ptr<vector<Statistic::RegionStatistics>> regionStatistics_ {};
     };
 
@@ -185,7 +185,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The statistics information.
     shared_ptr<DescribeResourceStatisticByRegionResponseBody::Statistic> statistic_ {};

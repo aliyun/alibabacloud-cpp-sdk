@@ -70,9 +70,9 @@ namespace Models
 
 
     protected:
-      // The cloud desktop ID.
+      // The ID of the cloud desktop.
       shared_ptr<string> desktopId_ {};
-      // The cloud desktop name.
+      // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
     };
 

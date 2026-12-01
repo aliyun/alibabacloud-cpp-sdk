@@ -61,10 +61,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> desktopId_ {};
-    // The page number.\\
+    // The page number.\
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.\\
+    // The number of entries per page.\
     // Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };

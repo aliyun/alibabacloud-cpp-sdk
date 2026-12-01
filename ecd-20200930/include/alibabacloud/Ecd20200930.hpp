@@ -849,14 +849,14 @@ namespace Ecd20200930
       /**
        * @summary Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
        *
-       * @description Before you create a cloud desktop, complete the following preparations:
-       * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
-       *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
-       *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
-       * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+       * @description Before creating a cloud desktop, complete the following preparations:
+       * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+       *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+       *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+       * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
        * **Call examples:**
        * <details>
-       * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+       * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -870,7 +870,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of creating a cloud desktop without a template</summary>
+       * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -890,7 +890,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of request parameters for creating a monthly hourly package</summary>
+       * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -915,7 +915,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of request parameters for creating an agent resource</summary>
+       * <summary>Sample request parameters for creating agent resources</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -935,7 +935,7 @@ namespace Ecd20200930
        * }
        * ```
        * </details>
-       * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+       * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
        *
        * @param tmpReq CreateDesktopsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -946,14 +946,14 @@ namespace Ecd20200930
       /**
        * @summary Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
        *
-       * @description Before you create a cloud desktop, complete the following preparations:
-       * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
-       *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
-       *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
-       * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+       * @description Before creating a cloud desktop, complete the following preparations:
+       * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+       *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+       *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+       * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
        * **Call examples:**
        * <details>
-       * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+       * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -967,7 +967,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of creating a cloud desktop without a template</summary>
+       * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -987,7 +987,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of request parameters for creating a monthly hourly package</summary>
+       * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -1012,7 +1012,7 @@ namespace Ecd20200930
        * ```
        * </details>
        * <details>
-       * <summary>Example of request parameters for creating an agent resource</summary>
+       * <summary>Sample request parameters for creating agent resources</summary>
        * ```
        * {
        *   "RegionId": "cn-hangzhou",
@@ -1032,7 +1032,7 @@ namespace Ecd20200930
        * }
        * ```
        * </details>
-       * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+       * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
        *
        * @param request CreateDesktopsRequest
        * @return CreateDesktopsResponse
@@ -1604,9 +1604,7 @@ namespace Ecd20200930
       Models::DeleteDesktopsResponse deleteDesktops(const Models::DeleteDesktopsRequest &request);
 
       /**
-       * @summary Deletes trusted devices.
-       *
-       * @description You can call the operation to manage client devices.
+       * @summary Deletes a trusted device.
        *
        * @param request DeleteDevicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1615,9 +1613,7 @@ namespace Ecd20200930
       Models::DeleteDevicesResponse deleteDevicesWithOptions(const Models::DeleteDevicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes trusted devices.
-       *
-       * @description You can call the operation to manage client devices.
+       * @summary Deletes a trusted device.
        *
        * @param request DeleteDevicesRequest
        * @return DeleteDevicesResponse
@@ -3339,9 +3335,9 @@ namespace Ecd20200930
       Models::DescribeResourceByCenterPolicyIdResponse describeResourceByCenterPolicyId(const Models::DescribeResourceByCenterPolicyIdRequest &request);
 
       /**
-       * @summary Retrieves the statistics on the number of different resources by region.
+       * @summary Queries the statistics on the number of different resources by region.
        *
-       * @description - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+       * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
        *
        * @param request DescribeResourceStatisticByRegionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3350,9 +3346,9 @@ namespace Ecd20200930
       Models::DescribeResourceStatisticByRegionResponse describeResourceStatisticByRegionWithOptions(const Models::DescribeResourceStatisticByRegionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the statistics on the number of different resources by region.
+       * @summary Queries the statistics on the number of different resources by region.
        *
-       * @description - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+       * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
        *
        * @param request DescribeResourceStatisticByRegionRequest
        * @return DescribeResourceStatisticByRegionResponse
@@ -3553,6 +3549,8 @@ namespace Ecd20200930
       Models::DescribeUserConnectionRecordsResponse describeUserConnectionRecords(const Models::DescribeUserConnectionRecordsRequest &request);
 
       /**
+       * @summary Queries the blacklists and whitelists settings for UPM folders.
+       *
        * @param request DescribeUserProfilePathRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DescribeUserProfilePathRulesResponse
@@ -3560,6 +3558,8 @@ namespace Ecd20200930
       Models::DescribeUserProfilePathRulesResponse describeUserProfilePathRulesWithOptions(const Models::DescribeUserProfilePathRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Queries the blacklists and whitelists settings for UPM folders.
+       *
        * @param request DescribeUserProfilePathRulesRequest
        * @return DescribeUserProfilePathRulesResponse
        */
@@ -3638,6 +3638,23 @@ namespace Ecd20200930
        * @return DescribeVulDesktopsResponse
        */
       Models::DescribeVulDesktopsResponse describeVulDesktops(const Models::DescribeVulDesktopsRequest &request);
+
+      /**
+       * @summary Queries the details of a vulnerability.
+       *
+       * @param request DescribeVulDetailsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeVulDetailsResponse
+       */
+      Models::DescribeVulDetailsResponse describeVulDetailsWithOptions(const Models::DescribeVulDetailsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a vulnerability.
+       *
+       * @param request DescribeVulDetailsRequest
+       * @return DescribeVulDetailsResponse
+       */
+      Models::DescribeVulDetailsResponse describeVulDetails(const Models::DescribeVulDetailsRequest &request);
 
       /**
        * @summary Retrieves vulnerability information.
@@ -4496,6 +4513,23 @@ namespace Ecd20200930
       Models::ModifyCloudDrivePermissionResponse modifyCloudDrivePermission(const Models::ModifyCloudDrivePermissionRequest &request);
 
       /**
+       * @summary Modifies the editable properties of a Wuying cloud disk.
+       *
+       * @param request ModifyCloudDriveServiceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyCloudDriveServiceResponse
+       */
+      Models::ModifyCloudDriveServiceResponse modifyCloudDriveServiceWithOptions(const Models::ModifyCloudDriveServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the editable properties of a Wuying cloud disk.
+       *
+       * @param request ModifyCloudDriveServiceRequest
+       * @return ModifyCloudDriveServiceResponse
+       */
+      Models::ModifyCloudDriveServiceResponse modifyCloudDriveService(const Models::ModifyCloudDriveServiceRequest &request);
+
+      /**
        * @summary Modify basic properties of a user\\"s personal disk, such as the status and storage capacity limit.
        *
        * @param request ModifyCloudDriveUsersRequest
@@ -4896,6 +4930,23 @@ namespace Ecd20200930
       Models::ModifyNASDefaultMountTargetResponse modifyNASDefaultMountTarget(const Models::ModifyNASDefaultMountTargetRequest &request);
 
       /**
+       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+       *
+       * @param request ModifyNetworkPackageRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyNetworkPackageResponse
+       */
+      Models::ModifyNetworkPackageResponse modifyNetworkPackageWithOptions(const Models::ModifyNetworkPackageRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+       *
+       * @param request ModifyNetworkPackageRequest
+       * @return ModifyNetworkPackageResponse
+       */
+      Models::ModifyNetworkPackageResponse modifyNetworkPackage(const Models::ModifyNetworkPackageRequest &request);
+
+      /**
        * @summary Modifies the bandwidth of a premium Internet bandwidth plan.
        *
        * @param request ModifyNetworkPackageBandwidthRequest
@@ -5038,6 +5089,23 @@ namespace Ecd20200930
        * @return ModifyOfficeSiteMfaEnabledResponse
        */
       Models::ModifyOfficeSiteMfaEnabledResponse modifyOfficeSiteMfaEnabled(const Models::ModifyOfficeSiteMfaEnabledRequest &request);
+
+      /**
+       * @summary Modifies the Network Security Protection Settings for an office network.
+       *
+       * @param request ModifyOfficeSiteSecurityProtectionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyOfficeSiteSecurityProtectionResponse
+       */
+      Models::ModifyOfficeSiteSecurityProtectionResponse modifyOfficeSiteSecurityProtectionWithOptions(const Models::ModifyOfficeSiteSecurityProtectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the Network Security Protection Settings for an office network.
+       *
+       * @param request ModifyOfficeSiteSecurityProtectionRequest
+       * @return ModifyOfficeSiteSecurityProtectionResponse
+       */
+      Models::ModifyOfficeSiteSecurityProtectionResponse modifyOfficeSiteSecurityProtection(const Models::ModifyOfficeSiteSecurityProtectionRequest &request);
 
       /**
        * @summary Modifies a cloud computer policy.
@@ -5966,7 +6034,7 @@ namespace Ecd20200930
       Models::SetOfficeSiteSsoStatusResponse setOfficeSiteSsoStatus(const Models::SetOfficeSiteSsoStatusRequest &request);
 
       /**
-       * @summary 设置UPM用户目录黑白名单规则
+       * @summary Configures the directory blacklists and whitelists for the UPM feature.
        *
        * @param tmpReq SetUserProfilePathRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5975,7 +6043,7 @@ namespace Ecd20200930
       Models::SetUserProfilePathRulesResponse setUserProfilePathRulesWithOptions(const Models::SetUserProfilePathRulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 设置UPM用户目录黑白名单规则
+       * @summary Configures the directory blacklists and whitelists for the UPM feature.
        *
        * @param request SetUserProfilePathRulesRequest
        * @return SetUserProfilePathRulesResponse
@@ -6135,7 +6203,7 @@ namespace Ecd20200930
       Models::UnlockVirtualMFADeviceResponse unlockVirtualMFADevice(const Models::UnlockVirtualMFADeviceRequest &request);
 
       /**
-       * @summary Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+       * @summary Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
        *
        * @param request UntagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6144,7 +6212,7 @@ namespace Ecd20200930
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+       * @summary Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse

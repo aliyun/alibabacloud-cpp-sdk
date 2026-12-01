@@ -304,7 +304,7 @@ namespace Models
       protected:
         // The ID of the user connected to the cloud desktop.
         shared_ptr<string> endUserId_ {};
-        // The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.
+        // The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.
         shared_ptr<string> establishmentTime_ {};
         // The name of the external user.
         shared_ptr<string> externalUserName_ {};
@@ -460,9 +460,9 @@ namespace Models
       protected:
         // The ID of the health check task.
         shared_ptr<string> checkId_ {};
-        // The number of patch packages to be updated.
+        // The number of patches to be updated.
         shared_ptr<int32_t> packageCount_ {};
-        // The list of system patch packages.
+        // The list of system patches.
         shared_ptr<vector<OsUpdate::Packages>> packages_ {};
       };
 
@@ -542,7 +542,7 @@ namespace Models
       protected:
         // The version number of the current image of the cloud desktop.
         shared_ptr<string> currentAppVersion_ {};
-        // The version number of the image to which the cloud desktop can be upgraded.
+        // The image version number to which the cloud desktop can be upgraded.
         shared_ptr<string> newAppVersion_ {};
         // The release notes of the upgradable image.
         shared_ptr<string> releaseNote_ {};
@@ -619,9 +619,9 @@ namespace Models
 
 
       protected:
-        // The disk category. Valid values:
-        // - cloud_efficiency (ultra cloud disk)
-        // - cloud_auto (auto cloud disk)
+        // The disk category.
+        // - cloud_efficiency (high-performance cloud disk)
+        // - cloud_auto (extreme-performance cloud disk)
         // - cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)
         shared_ptr<string> diskCategory_ {};
         // The disk ID.
@@ -630,9 +630,9 @@ namespace Models
         shared_ptr<int32_t> diskSize_ {};
         // The disk type.
         shared_ptr<string> diskType_ {};
-        // The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.
+        // The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.
         // 
-        // For more information about the differences between performance levels, see [Enhanced standard SSD cloud disks](https://help.aliyun.com/document_detail/122389.html).
+        // For more information about the differences between disks at different performance levels, see [Standard SSDs](https://help.aliyun.com/document_detail/122389.html).
         shared_ptr<string> performanceLevel_ {};
       };
 
@@ -1373,9 +1373,9 @@ namespace Models
     protected:
       // The account type.
       shared_ptr<string> accountType_ {};
-      // The list of agents supported by the cloud desktop.
+      // The list of agents supported by the current cloud desktop.
       shared_ptr<vector<string>> agentProviderList_ {};
-      // The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
+      // The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
       shared_ptr<int32_t> bindAmount_ {};
       // The ID of the cloud desktop template used by the cloud desktop.
       shared_ptr<string> bundleId_ {};
@@ -1387,7 +1387,7 @@ namespace Models
       shared_ptr<string> connectionStatus_ {};
       // The number of vCPUs.
       shared_ptr<int32_t> cpu_ {};
-      // The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).
+      // The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.
       shared_ptr<string> creationTime_ {};
       // > This parameter is in invitational preview and is not available.
       shared_ptr<string> dataDiskCategory_ {};
@@ -1396,15 +1396,15 @@ namespace Models
       shared_ptr<vector<Desktops::DesktopDurationList>> desktopDurationList_ {};
       // The ID of the cloud desktop pool to which the cloud desktop belongs. Default value: `null`.
       shared_ptr<string> desktopGroupId_ {};
-      // The cloud desktop ID.
+      // The ID of the cloud desktop.
       shared_ptr<string> desktopId_ {};
-      // The cloud desktop name.
+      // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
-      // The cloud desktop status.
+      // The status of the cloud desktop.
       shared_ptr<string> desktopStatus_ {};
       // The specifications of the cloud desktop.
       shared_ptr<string> desktopType_ {};
-      // The directory ID. This is the same as the office network ID (OfficeSiteId).
+      // The directory ID. This ID is the same as the office network ID (OfficeSiteId).
       shared_ptr<string> directoryId_ {};
       // > This parameter is in invitational preview and is not available.
       shared_ptr<string> directoryType_ {};
@@ -1412,9 +1412,9 @@ namespace Models
       shared_ptr<vector<Desktops::Disks>> disks_ {};
       // The domain type of the directory to which the cloud desktop belongs.
       shared_ptr<string> domainType_ {};
-      // The number of times the specifications can be downgraded.
+      // The number of allowed specification downgrades.
       shared_ptr<int64_t> downgradeQuota_ {};
-      // The number of times the specifications have been downgraded.
+      // The number of specification downgrades that have been performed.
       shared_ptr<int64_t> downgradedTimes_ {};
       // The IDs of the authorized users of the cloud desktop.
       shared_ptr<vector<string>> endUserIds_ {};
@@ -1424,7 +1424,7 @@ namespace Models
       shared_ptr<string> envId_ {};
       // The environment type. This parameter is for internal use only.
       shared_ptr<string> envType_ {};
-      // The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).
+      // The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.
       shared_ptr<string> expiredTime_ {};
       // The image version information of the cloud desktop.
       shared_ptr<Desktops::FotaUpdate> fotaUpdate_ {};
@@ -1454,13 +1454,13 @@ namespace Models
       shared_ptr<vector<string>> managementFlags_ {};
       // The memory size. Unit: MiB.
       shared_ptr<int64_t> memory_ {};
-      // The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
+      // The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
       shared_ptr<string> networkInterfaceId_ {};
       // The IP address of the secondary ENI created by the cloud desktop service for a RAM or AD user.
       shared_ptr<string> networkInterfaceIp_ {};
-      // The office network ID.
+      // The ID of the office network.
       shared_ptr<string> officeSiteId_ {};
-      // The office network name.
+      // The name of the office network.
       shared_ptr<string> officeSiteName_ {};
       // The account system type of the office network.
       shared_ptr<string> officeSiteType_ {};
@@ -1472,9 +1472,9 @@ namespace Models
       shared_ptr<Desktops::OsUpdate> osUpdate_ {};
       // The operating system platform information.
       shared_ptr<string> platform_ {};
-      // The cloud desktop policy ID.
+      // The ID of the cloud desktop policy.
       shared_ptr<string> policyGroupId_ {};
-      // The collection of cloud desktop policy IDs.
+      // The list of cloud desktop policy IDs.
       shared_ptr<vector<string>> policyGroupIdList_ {};
       // The policy name.
       shared_ptr<string> policyGroupName_ {};
@@ -1484,7 +1484,7 @@ namespace Models
       shared_ptr<string> progress_ {};
       // The protocol type.
       shared_ptr<string> protocolType_ {};
-      // The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.
+      // The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.
       shared_ptr<string> reservePoolId_ {};
       // The name of the resource reservation pool associated with the cloud desktop. This parameter is empty if no pool is associated.
       shared_ptr<string> reservePoolName_ {};
@@ -1496,13 +1496,13 @@ namespace Models
       shared_ptr<string> sessionType_ {};
       // The user session information of the cloud desktop.
       shared_ptr<vector<Desktops::Sessions>> sessions_ {};
-      // The snapshot policy ID.
+      // The ID of the snapshot policy.
       shared_ptr<string> snapshotPolicyId_ {};
       // The snapshot policy name.
       shared_ptr<string> snapshotPolicyName_ {};
-      // The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the `yyyy-mm-ddthh:mm:ssz` format.
+      // The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: `yyyy-mm-ddthh:mm:ssz`.
       shared_ptr<string> standardStartTime_ {};
-      // The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.
+      // The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.
       shared_ptr<string> startTime_ {};
       // The subnet ID.
       shared_ptr<string> subnetId_ {};
@@ -1516,13 +1516,13 @@ namespace Models
       shared_ptr<int32_t> systemDiskSize_ {};
       // The tag information.
       shared_ptr<vector<Desktops::Tags>> tags_ {};
-      // Indicates whether volume encryption is enabled.
+      // Specifies whether disk encryption is enabled.
       shared_ptr<bool> volumeEncryptionEnabled_ {};
-      // The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+      // The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
       shared_ptr<string> volumeEncryptionKey_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
-      // The type of the zone. Default value: `AvailabilityZone`, which indicates a regular availability zone.
+      // The type of the zone to query. Default value: `AvailabilityZone`, which indicates a regular availability zone.
       shared_ptr<string> zoneType_ {};
     };
 
@@ -1573,17 +1573,17 @@ namespace Models
 
 
   protected:
-    // The details of the cloud desktops.
+    // The details of the cloud desktop.
     shared_ptr<vector<DescribeDesktopsResponseBody::Desktops>> desktops_ {};
-    // The token that is used to start the next query. If NextToken is empty, no more results exist.
+    // The token used to start the next query. An empty value indicates that no next token is available.
     shared_ptr<string> nextToken_ {};
-    // The current page number for a paging query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of entries per page for a paging query.
+    // The maximum number of entries per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of cloud computers.
+    // The total number of cloud desktops.
     shared_ptr<int32_t> totalCount_ {};
   };
 

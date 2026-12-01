@@ -189,7 +189,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The DNS address of the existing AD subdomain.\\
+    // The DNS address of the existing AD subdomain.\
     // If you specify the `SubDomainName` parameter but you do not specify this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
     shared_ptr<vector<string>> subDomainDnsAddress_ {};
     // The domain name of the existing AD subdomain.

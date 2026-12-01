@@ -62,10 +62,10 @@ namespace Models
   protected:
     // The IDs of the cloud desktops. If multiple cloud desktops are created in a single call, multiple cloud desktop IDs are returned.
     shared_ptr<vector<string>> desktopId_ {};
-    // The order ID.
-    // > This parameter is returned when the ChargeType request parameter is set to PrePaid.
+    // The ID of the order.
+    // > This parameter is returned only when the ChargeType request parameter is set to PrePaid.
     shared_ptr<string> orderId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

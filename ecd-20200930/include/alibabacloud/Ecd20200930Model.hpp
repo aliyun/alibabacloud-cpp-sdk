@@ -544,6 +544,9 @@
 #include <alibabacloud/models/DescribeVulDesktopsRequest.hpp>
 #include <alibabacloud/models/DescribeVulDesktopsResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulDesktopsResponse.hpp>
+#include <alibabacloud/models/DescribeVulDetailsRequest.hpp>
+#include <alibabacloud/models/DescribeVulDetailsResponseBody.hpp>
+#include <alibabacloud/models/DescribeVulDetailsResponse.hpp>
 #include <alibabacloud/models/DescribeVulnerabilityRequest.hpp>
 #include <alibabacloud/models/DescribeVulnerabilityResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulnerabilityResponse.hpp>
@@ -683,6 +686,9 @@
 #include <alibabacloud/models/ModifyCloudDrivePermissionRequest.hpp>
 #include <alibabacloud/models/ModifyCloudDrivePermissionResponseBody.hpp>
 #include <alibabacloud/models/ModifyCloudDrivePermissionResponse.hpp>
+#include <alibabacloud/models/ModifyCloudDriveServiceRequest.hpp>
+#include <alibabacloud/models/ModifyCloudDriveServiceResponseBody.hpp>
+#include <alibabacloud/models/ModifyCloudDriveServiceResponse.hpp>
 #include <alibabacloud/models/ModifyCloudDriveUsersRequest.hpp>
 #include <alibabacloud/models/ModifyCloudDriveUsersResponseBody.hpp>
 #include <alibabacloud/models/ModifyCloudDriveUsersResponse.hpp>
@@ -737,6 +743,9 @@
 #include <alibabacloud/models/ModifyNASDefaultMountTargetRequest.hpp>
 #include <alibabacloud/models/ModifyNASDefaultMountTargetResponseBody.hpp>
 #include <alibabacloud/models/ModifyNASDefaultMountTargetResponse.hpp>
+#include <alibabacloud/models/ModifyNetworkPackageRequest.hpp>
+#include <alibabacloud/models/ModifyNetworkPackageResponseBody.hpp>
+#include <alibabacloud/models/ModifyNetworkPackageResponse.hpp>
 #include <alibabacloud/models/ModifyNetworkPackageBandwidthRequest.hpp>
 #include <alibabacloud/models/ModifyNetworkPackageBandwidthResponseBody.hpp>
 #include <alibabacloud/models/ModifyNetworkPackageBandwidthResponse.hpp>
@@ -761,6 +770,9 @@
 #include <alibabacloud/models/ModifyOfficeSiteMfaEnabledRequest.hpp>
 #include <alibabacloud/models/ModifyOfficeSiteMfaEnabledResponseBody.hpp>
 #include <alibabacloud/models/ModifyOfficeSiteMfaEnabledResponse.hpp>
+#include <alibabacloud/models/ModifyOfficeSiteSecurityProtectionRequest.hpp>
+#include <alibabacloud/models/ModifyOfficeSiteSecurityProtectionResponseBody.hpp>
+#include <alibabacloud/models/ModifyOfficeSiteSecurityProtectionResponse.hpp>
 #include <alibabacloud/models/ModifyPolicyGroupRequest.hpp>
 #include <alibabacloud/models/ModifyPolicyGroupResponseBody.hpp>
 #include <alibabacloud/models/ModifyPolicyGroupResponse.hpp>
