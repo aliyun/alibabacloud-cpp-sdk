@@ -13,9 +13,11 @@ namespace Models
   class ModifyDBClusterAccessWhitelistRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ModifyDBClusterAccessWhitelistRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DBClusterIPArrayAttribute, DBClusterIPArrayAttribute_);
       DARABONBA_PTR_TO_JSON(DBClusterIPArrayName, DBClusterIPArrayName_);
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(ModifyMode, modifyMode_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
@@ -28,9 +30,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(WhiteListType, whiteListType_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyDBClusterAccessWhitelistRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DBClusterIPArrayAttribute, DBClusterIPArrayAttribute_);
       DARABONBA_PTR_FROM_JSON(DBClusterIPArrayName, DBClusterIPArrayName_);
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(ModifyMode, modifyMode_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -53,10 +57,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->DBClusterIPArrayAttribute_ == nullptr
-        && this->DBClusterIPArrayName_ == nullptr && this->DBClusterId_ == nullptr && this->modifyMode_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
-        && this->pfsInstanceId_ == nullptr && this->projectId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->securityGroupIds_ == nullptr
-        && this->securityIps_ == nullptr && this->whiteListType_ == nullptr; };
+    virtual bool empty() const override { return this->clientToken_ == nullptr
+        && this->DBClusterIPArrayAttribute_ == nullptr && this->DBClusterIPArrayName_ == nullptr && this->DBClusterId_ == nullptr && this->dryRun_ == nullptr && this->modifyMode_ == nullptr
+        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pfsInstanceId_ == nullptr && this->projectId_ == nullptr && this->resourceOwnerAccount_ == nullptr
+        && this->resourceOwnerId_ == nullptr && this->securityGroupIds_ == nullptr && this->securityIps_ == nullptr && this->whiteListType_ == nullptr; };
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline ModifyDBClusterAccessWhitelistRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
     // DBClusterIPArrayAttribute Field Functions 
     bool hasDBClusterIPArrayAttribute() const { return this->DBClusterIPArrayAttribute_ != nullptr;};
     void deleteDBClusterIPArrayAttribute() { this->DBClusterIPArrayAttribute_ = nullptr;};
@@ -76,6 +87,13 @@ namespace Models
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
     inline string getDBClusterId() const { DARABONBA_PTR_GET_DEFAULT(DBClusterId_, "") };
     inline ModifyDBClusterAccessWhitelistRequest& setDBClusterId(string DBClusterId) { DARABONBA_PTR_SET_VALUE(DBClusterId_, DBClusterId) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyDBClusterAccessWhitelistRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // modifyMode Field Functions 
@@ -149,28 +167,32 @@ namespace Models
 
 
   protected:
-    // The attribute of the IP address whitelist group. If this parameter is set to **hidden**, the group is invisible in the console.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+    shared_ptr<string> clientToken_ {};
+    // The attribute of the IP whitelist. If you set this parameter to **hidden**, the whitelist is not visible in the console.
     // 
-    // > - IP address whitelist groups that are already displayed in the console cannot be hidden.
+    // > - You cannot hide an IP whitelist that is already visible in the console.
     // > - This parameter is supported only when **WhiteListType** is set to **IP**.
     shared_ptr<string> DBClusterIPArrayAttribute_ {};
-    // The name of the IP address whitelist group. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.
+    // The name of the IP whitelist. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.
     // 
-    // - If the specified whitelist group name does not exist, the whitelist group is created.
-    // - If the specified whitelist group name already exists, the whitelist group is modified.
-    // - If this parameter is not specified, the default group is modified. 
+    // - If the specified whitelist name does not exist, the whitelist is created.
+    // - If the specified whitelist name already exists, the whitelist is modified.
+    // - If this parameter is not specified, the default whitelist is modified. 
     // 
-    // > - A cluster supports a maximum of 50 IP address whitelist groups.
+    // > - A cluster supports a maximum of 50 IP whitelists.
     // > - This parameter is supported only when **WhiteListType** is set to **IP**.
     shared_ptr<string> DBClusterIPArrayName_ {};
     // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The modification mode of the IP address whitelist. Valid values:
-    // - **Cover**: Overwrites the original IP address whitelist. This is the default value.
-    // - **Append**: Appends IP addresses to the IP address whitelist.
-    // - **Delete**: Deletes IP addresses from the IP address whitelist.
+    // Specifies whether to perform only a dry run. true: performs only a dry run and does not make actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false: performs the actual operation. Default value: false.
+    shared_ptr<bool> dryRun_ {};
+    // The modification mode of the IP whitelist. Valid values:
+    // - **Cover**: overwrites the original IP whitelist. This is the default value.
+    // - **Append**: appends IP addresses to the IP whitelist.
+    // - **Delete**: deletes IP addresses from the IP whitelist.
     // 
     // > This parameter is supported only when **WhiteListType** is set to **IP**.
     shared_ptr<string> modifyMode_ {};
@@ -182,23 +204,23 @@ namespace Models
     shared_ptr<string> projectId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The security group IDs. Separate multiple security group IDs with commas (,).
+    // The IDs of the security groups. Separate multiple security group IDs with commas (,).
     // 
     // > - A cluster supports a maximum of three security groups.
     // > - This parameter is supported only when **WhiteListType** is set to **SecurityGroup**.
     shared_ptr<string> securityGroupIds_ {};
-    // The IP addresses or CIDR blocks in the IP address whitelist group. A maximum of 1,000 IP addresses or CIDR blocks can be added across all IP address whitelist groups. Separate multiple IP addresses or CIDR blocks with commas (,). The following two formats are supported: 
+    // The IP addresses or CIDR blocks in the IP whitelist. A maximum of 1,000 IP addresses or CIDR blocks can be added to all IP whitelists in total. Separate multiple IP addresses or CIDR blocks with commas (,). The following formats are supported: 
     // 
     // - IP address format, such as 10.23.12.24.
-    // - CIDR format, such as 10.23.12.24/24. In Classless Inter-Domain Routing (CIDR), 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.
+    // - CIDR format, such as 10.23.12.24/24. 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.
     // 
     // > This parameter is supported only when **WhiteListType** is set to **IP**.
     shared_ptr<string> securityIps_ {};
-    // The whitelist type. Valid values:
+    // The type of the whitelist. Valid values:
     // 
-    // - **IP**: IP address whitelist group.
-    // - **SecurityGroup**: Security group.
-    // - **ProjectIP**: ProjectIP whitelist group.
+    // - **IP**: IP whitelist.
+    // - **SecurityGroup**: security group.
+    // - **ProjectIP**: ProjectIP whitelist.
     // 
     // Default value: **IP**.
     shared_ptr<string> whiteListType_ {};

@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(LinkId, linkId_);
         DARABONBA_PTR_TO_JSON(LinkName, linkName_);
         DARABONBA_PTR_TO_JSON(SourceDir, sourceDir_);
+        DARABONBA_PTR_TO_JSON(SourceType, sourceType_);
         DARABONBA_PTR_TO_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
         DARABONBA_PTR_TO_JSON(SyncStatus, syncStatus_);
       };
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(LinkId, linkId_);
         DARABONBA_PTR_FROM_JSON(LinkName, linkName_);
         DARABONBA_PTR_FROM_JSON(SourceDir, sourceDir_);
+        DARABONBA_PTR_FROM_JSON(SourceType, sourceType_);
         DARABONBA_PTR_FROM_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
         DARABONBA_PTR_FROM_JSON(SyncStatus, syncStatus_);
       };
@@ -75,7 +77,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->clientId_ == nullptr
         && this->creationTime_ == nullptr && this->description_ == nullptr && this->imPlatform_ == nullptr && this->linkId_ == nullptr && this->linkName_ == nullptr
-        && this->sourceDir_ == nullptr && this->syncIntervalMinutes_ == nullptr && this->syncStatus_ == nullptr; };
+        && this->sourceDir_ == nullptr && this->sourceType_ == nullptr && this->syncIntervalMinutes_ == nullptr && this->syncStatus_ == nullptr; };
       // clientId Field Functions 
       bool hasClientId() const { return this->clientId_ != nullptr;};
       void deleteClientId() { this->clientId_ = nullptr;};
@@ -125,6 +127,13 @@ namespace Models
       inline Items& setSourceDir(string sourceDir) { DARABONBA_PTR_SET_VALUE(sourceDir_, sourceDir) };
 
 
+      // sourceType Field Functions 
+      bool hasSourceType() const { return this->sourceType_ != nullptr;};
+      void deleteSourceType() { this->sourceType_ = nullptr;};
+      inline string getSourceType() const { DARABONBA_PTR_GET_DEFAULT(sourceType_, "") };
+      inline Items& setSourceType(string sourceType) { DARABONBA_PTR_SET_VALUE(sourceType_, sourceType) };
+
+
       // syncIntervalMinutes Field Functions 
       bool hasSyncIntervalMinutes() const { return this->syncIntervalMinutes_ != nullptr;};
       void deleteSyncIntervalMinutes() { this->syncIntervalMinutes_ = nullptr;};
@@ -140,9 +149,11 @@ namespace Models
 
 
     protected:
-      // The client ID.
+      // The client identifier.
       shared_ptr<string> clientId_ {};
-      // The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+      // The creation time.
+      // 
+      // The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
       shared_ptr<string> creationTime_ {};
       // The description of the synchronization link.
       shared_ptr<string> description_ {};
@@ -150,10 +161,12 @@ namespace Models
       shared_ptr<string> imPlatform_ {};
       // The ID of the synchronization link.
       shared_ptr<string> linkId_ {};
-      // The name of the link.
+      // The name of the synchronization link.
       shared_ptr<string> linkName_ {};
-      // The address of the source directory for synchronization.
+      // The address of the synchronization source directory.
       shared_ptr<string> sourceDir_ {};
+      // The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.
+      shared_ptr<string> sourceType_ {};
       // The synchronization interval. Unit: minutes.
       shared_ptr<int32_t> syncIntervalMinutes_ {};
       // The synchronization status. Valid values:
@@ -206,9 +219,9 @@ namespace Models
   protected:
     // The list of synchronization links.
     shared_ptr<vector<DescribeKBSyncLinksResponseBody::Items>> items_ {};
-    // The page number of the returned page.
+    // The current page number of the returned results.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records per page in the returned results.
+    // The number of entries per page in the current returned results.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

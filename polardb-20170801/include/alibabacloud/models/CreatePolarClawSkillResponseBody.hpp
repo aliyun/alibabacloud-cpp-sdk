@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // Used for system scheduled task checks. Modifications are not supported for the current scheduled task.
+    // Used for system scheduled task checks. The current scheduled task does not support modifications.
     shared_ptr<string> isUpdate_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The name of the skill.
+    // The skill name.
     shared_ptr<string> skillName_ {};
   };
 

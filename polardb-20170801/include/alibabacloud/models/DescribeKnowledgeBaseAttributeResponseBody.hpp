@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(SearchMode, searchMode_);
       DARABONBA_PTR_TO_JSON(ShardCount, shardCount_);
+      DARABONBA_PTR_TO_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(TotalDocs, totalDocs_);
       DARABONBA_PTR_TO_JSON(TotalSizeBytes, totalSizeBytes_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(SearchMode, searchMode_);
       DARABONBA_PTR_FROM_JSON(ShardCount, shardCount_);
+      DARABONBA_PTR_FROM_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(TotalDocs, totalDocs_);
       DARABONBA_PTR_FROM_JSON(TotalSizeBytes, totalSizeBytes_);
@@ -55,8 +57,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bindingAppCount_ == nullptr
         && this->creationTime_ == nullptr && this->description_ == nullptr && this->knowledgeBaseId_ == nullptr && this->knowledgeBaseType_ == nullptr && this->knowledgeSpaceId_ == nullptr
-        && this->name_ == nullptr && this->requestId_ == nullptr && this->searchMode_ == nullptr && this->shardCount_ == nullptr && this->status_ == nullptr
-        && this->totalDocs_ == nullptr && this->totalSizeBytes_ == nullptr; };
+        && this->name_ == nullptr && this->requestId_ == nullptr && this->searchMode_ == nullptr && this->shardCount_ == nullptr && this->sourceDeleteSyncEnabled_ == nullptr
+        && this->status_ == nullptr && this->totalDocs_ == nullptr && this->totalSizeBytes_ == nullptr; };
     // bindingAppCount Field Functions 
     bool hasBindingAppCount() const { return this->bindingAppCount_ != nullptr;};
     void deleteBindingAppCount() { this->bindingAppCount_ = nullptr;};
@@ -127,6 +129,13 @@ namespace Models
     inline DescribeKnowledgeBaseAttributeResponseBody& setShardCount(int32_t shardCount) { DARABONBA_PTR_SET_VALUE(shardCount_, shardCount) };
 
 
+    // sourceDeleteSyncEnabled Field Functions 
+    bool hasSourceDeleteSyncEnabled() const { return this->sourceDeleteSyncEnabled_ != nullptr;};
+    void deleteSourceDeleteSyncEnabled() { this->sourceDeleteSyncEnabled_ = nullptr;};
+    inline bool getSourceDeleteSyncEnabled() const { DARABONBA_PTR_GET_DEFAULT(sourceDeleteSyncEnabled_, false) };
+    inline DescribeKnowledgeBaseAttributeResponseBody& setSourceDeleteSyncEnabled(bool sourceDeleteSyncEnabled) { DARABONBA_PTR_SET_VALUE(sourceDeleteSyncEnabled_, sourceDeleteSyncEnabled) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -149,19 +158,15 @@ namespace Models
 
 
   protected:
-    // The number of AI applications associated with the knowledge base.
+    // The number of associated AI applications.
     shared_ptr<int32_t> bindingAppCount_ {};
-    // The time when the knowledge base was created.
-    // 
-    // The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+    // The creation time. The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).
     shared_ptr<string> creationTime_ {};
     // The description of the knowledge base.
     shared_ptr<string> description_ {};
     // The unique identifier of the knowledge base.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The type of the knowledge base. Valid values:
-    // - PUBLIC
-    // - PERSONAL
+    // The type of the knowledge base. Valid values: PUBLIC and PERSONAL.
     shared_ptr<string> knowledgeBaseType_ {};
     // The ID of the knowledge space.
     shared_ptr<string> knowledgeSpaceId_ {};
@@ -178,7 +183,9 @@ namespace Models
     shared_ptr<string> searchMode_ {};
     // The number of shards.
     shared_ptr<int32_t> shardCount_ {};
-    // The status of the knowledge base.
+    // Specifies whether source deletion synchronization is enabled.
+    shared_ptr<bool> sourceDeleteSyncEnabled_ {};
+    // The status.
     shared_ptr<string> status_ {};
     // The total number of documents.
     shared_ptr<int32_t> totalDocs_ {};

@@ -184,7 +184,7 @@ namespace Models
     shared_ptr<DescribeEncryptionDBRolePrivilegeResponseBody::Data> data_ {};
     // The response message.
     // 
-    // > If the request is successful, \\`Successful\\` is returned. If the request fails, an error message, such as an error code, is returned.
+    // > If the request is successful, \`Successful\` is returned. If the request fails, an error message, such as an error code, is returned.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -211,7 +211,7 @@ namespace Models
       protected:
         // The task type.
         shared_ptr<string> action_ {};
-        // The ID of the scheduled O\\&M task.
+        // The ID of the scheduled O\&M task.
         shared_ptr<string> crontabJobId_ {};
         // The cluster ID.
         shared_ptr<string> DBClusterId_ {};

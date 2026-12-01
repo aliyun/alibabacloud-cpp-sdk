@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(SearchMode, searchMode_);
+      DARABONBA_PTR_TO_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
     };
     friend void from_json(const Darabonba::Json& j, CreateKnowledgeBaseRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(SearchMode, searchMode_);
+      DARABONBA_PTR_FROM_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
     };
     CreateKnowledgeBaseRequest() = default ;
     CreateKnowledgeBaseRequest(const CreateKnowledgeBaseRequest &) = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->knowledgeBaseType_ == nullptr && this->knowledgeSpaceId_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->searchMode_ == nullptr; };
+        && this->knowledgeBaseType_ == nullptr && this->knowledgeSpaceId_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->searchMode_ == nullptr
+        && this->sourceDeleteSyncEnabled_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
@@ -83,10 +86,17 @@ namespace Models
     inline CreateKnowledgeBaseRequest& setSearchMode(string searchMode) { DARABONBA_PTR_SET_VALUE(searchMode_, searchMode) };
 
 
+    // sourceDeleteSyncEnabled Field Functions 
+    bool hasSourceDeleteSyncEnabled() const { return this->sourceDeleteSyncEnabled_ != nullptr;};
+    void deleteSourceDeleteSyncEnabled() { this->sourceDeleteSyncEnabled_ = nullptr;};
+    inline bool getSourceDeleteSyncEnabled() const { DARABONBA_PTR_GET_DEFAULT(sourceDeleteSyncEnabled_, false) };
+    inline CreateKnowledgeBaseRequest& setSourceDeleteSyncEnabled(bool sourceDeleteSyncEnabled) { DARABONBA_PTR_SET_VALUE(sourceDeleteSyncEnabled_, sourceDeleteSyncEnabled) };
+
+
   protected:
     // The description of the knowledge base.
     shared_ptr<string> description_ {};
-    // The type of the knowledge base: PERSONAL or PUBLIC.
+    // The type of the knowledge base. Valid values: PERSONAL and PUBLIC.
     shared_ptr<string> knowledgeBaseType_ {};
     // The unique identifier of the knowledge space.
     // 
@@ -101,12 +111,14 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The search mode. Valid values:
-    // * balanced (default): balanced mode
-    // * precise: precise mode
-    // * semantic: semantic mode
-    // * knn: KNN mode
-    // * rrf: reciprocal rank fusion
+    // - balanced: balanced mode (default)
+    // - precise: precise mode
+    // - semantic: semantic mode
+    // - knn: KNN mode
+    // - rrf: RRF fusion
     shared_ptr<string> searchMode_ {};
+    // Specifies whether to synchronize deletions from the source.
+    shared_ptr<bool> sourceDeleteSyncEnabled_ {};
   };
 
   } // namespace Models

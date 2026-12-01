@@ -114,7 +114,7 @@ namespace Models
 
 
     protected:
-      // The key of tag \\`n\\`. You can filter clusters by specifying up to 20 tags. The \\`n\\` must be a unique and consecutive integer that starts from 1. \\`Tag.n.Key\\` corresponds to \\`Tag.n.Value\\`.
+      // The key of tag \`n\`. You can filter clusters by specifying up to 20 tags. The \`n\` must be a unique and consecutive integer that starts from 1. \`Tag.n.Key\` corresponds to \`Tag.n.Value\`.
       shared_ptr<string> key_ {};
       // The value of the tag key.
       shared_ptr<string> value_ {};
@@ -319,7 +319,7 @@ namespace Models
     shared_ptr<string> DBType_ {};
     // The database version.
     shared_ptr<string> DBVersion_ {};
-    // The query mode. Set the value to \\`Simple\\`. In this mode, only the basic metadata of the clusters is returned.
+    // The query mode. Set the value to \`Simple\`. In this mode, only the basic metadata of the clusters is returned.
     shared_ptr<string> describeType_ {};
     // Specifies whether the cluster has expired. Valid values:
     // 
@@ -329,7 +329,7 @@ namespace Models
     shared_ptr<string> expired_ {};
     // The maximum number of entries to return for the current request. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // A token used to retrieve the next page of results. Set this parameter to the \\`NextToken\\` value returned from the previous API call. You do not need to specify this parameter for the first call.
+    // A token used to retrieve the next page of results. Set this parameter to the \`NextToken\` value returned from the previous API call. You do not need to specify this parameter for the first call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

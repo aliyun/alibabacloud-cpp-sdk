@@ -21,7 +21,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LinkId, linkId_);
       DARABONBA_PTR_TO_JSON(LinkName, linkName_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(SelectionMode, selectionMode_);
+      DARABONBA_PTR_TO_JSON(SelectionRules, selectionRules_);
+      DARABONBA_PTR_TO_JSON(SourceConfig, sourceConfig_);
+      DARABONBA_PTR_TO_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
       DARABONBA_PTR_TO_JSON(SourceDir, sourceDir_);
+      DARABONBA_PTR_TO_JSON(SourceType, sourceType_);
       DARABONBA_PTR_TO_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
       DARABONBA_PTR_TO_JSON(SyncStatus, syncStatus_);
     };
@@ -34,7 +39,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LinkId, linkId_);
       DARABONBA_PTR_FROM_JSON(LinkName, linkName_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(SelectionMode, selectionMode_);
+      DARABONBA_PTR_FROM_JSON(SelectionRules, selectionRules_);
+      DARABONBA_PTR_FROM_JSON(SourceConfig, sourceConfig_);
+      DARABONBA_PTR_FROM_JSON(SourceDeleteSyncEnabled, sourceDeleteSyncEnabled_);
       DARABONBA_PTR_FROM_JSON(SourceDir, sourceDir_);
+      DARABONBA_PTR_FROM_JSON(SourceType, sourceType_);
       DARABONBA_PTR_FROM_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
       DARABONBA_PTR_FROM_JSON(SyncStatus, syncStatus_);
     };
@@ -52,10 +62,12 @@ namespace Models
     class Config : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Config& obj) { 
+        DARABONBA_PTR_TO_JSON(ChatMemberStaleTtlSeconds, chatMemberStaleTtlSeconds_);
         DARABONBA_PTR_TO_JSON(FeishuChatMemberStaleTtlSeconds, feishuChatMemberStaleTtlSeconds_);
         DARABONBA_PTR_TO_JSON(UserId, userId_);
       };
       friend void from_json(const Darabonba::Json& j, Config& obj) { 
+        DARABONBA_PTR_FROM_JSON(ChatMemberStaleTtlSeconds, chatMemberStaleTtlSeconds_);
         DARABONBA_PTR_FROM_JSON(FeishuChatMemberStaleTtlSeconds, feishuChatMemberStaleTtlSeconds_);
         DARABONBA_PTR_FROM_JSON(UserId, userId_);
       };
@@ -70,8 +82,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->feishuChatMemberStaleTtlSeconds_ == nullptr
-        && this->userId_ == nullptr; };
+      virtual bool empty() const override { return this->chatMemberStaleTtlSeconds_ == nullptr
+        && this->feishuChatMemberStaleTtlSeconds_ == nullptr && this->userId_ == nullptr; };
+      // chatMemberStaleTtlSeconds Field Functions 
+      bool hasChatMemberStaleTtlSeconds() const { return this->chatMemberStaleTtlSeconds_ != nullptr;};
+      void deleteChatMemberStaleTtlSeconds() { this->chatMemberStaleTtlSeconds_ = nullptr;};
+      inline int32_t getChatMemberStaleTtlSeconds() const { DARABONBA_PTR_GET_DEFAULT(chatMemberStaleTtlSeconds_, 0) };
+      inline Config& setChatMemberStaleTtlSeconds(int32_t chatMemberStaleTtlSeconds) { DARABONBA_PTR_SET_VALUE(chatMemberStaleTtlSeconds_, chatMemberStaleTtlSeconds) };
+
+
       // feishuChatMemberStaleTtlSeconds Field Functions 
       bool hasFeishuChatMemberStaleTtlSeconds() const { return this->feishuChatMemberStaleTtlSeconds_ != nullptr;};
       void deleteFeishuChatMemberStaleTtlSeconds() { this->feishuChatMemberStaleTtlSeconds_ = nullptr;};
@@ -87,15 +106,18 @@ namespace Models
 
 
     protected:
-      // The validity period of the successful snapshot of Lark group members for fallback reuse, in seconds. This parameter is returned only for Lark synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If no value is configured, the default value -1 is returned.
+      // The validity period of the successful group member snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns the valid value.
+      shared_ptr<int32_t> chatMemberStaleTtlSeconds_ {};
+      // The validity period of the successful Lark group member snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.
       shared_ptr<int32_t> feishuChatMemberStaleTtlSeconds_ {};
-      // The ID of the DingTalk user who performs the operation. This parameter is returned only for DingTalk synchronization links.
+      // The ID of the DingTalk operation user. This field is returned only for DINGTALK synchronization links.
       shared_ptr<string> userId_ {};
     };
 
     virtual bool empty() const override { return this->clientId_ == nullptr
         && this->config_ == nullptr && this->creationTime_ == nullptr && this->description_ == nullptr && this->imPlatform_ == nullptr && this->linkId_ == nullptr
-        && this->linkName_ == nullptr && this->requestId_ == nullptr && this->sourceDir_ == nullptr && this->syncIntervalMinutes_ == nullptr && this->syncStatus_ == nullptr; };
+        && this->linkName_ == nullptr && this->requestId_ == nullptr && this->selectionMode_ == nullptr && this->selectionRules_ == nullptr && this->sourceConfig_ == nullptr
+        && this->sourceDeleteSyncEnabled_ == nullptr && this->sourceDir_ == nullptr && this->sourceType_ == nullptr && this->syncIntervalMinutes_ == nullptr && this->syncStatus_ == nullptr; };
     // clientId Field Functions 
     bool hasClientId() const { return this->clientId_ != nullptr;};
     void deleteClientId() { this->clientId_ = nullptr;};
@@ -154,11 +176,46 @@ namespace Models
     inline DescribeKBSyncLinkAttributeResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // selectionMode Field Functions 
+    bool hasSelectionMode() const { return this->selectionMode_ != nullptr;};
+    void deleteSelectionMode() { this->selectionMode_ = nullptr;};
+    inline string getSelectionMode() const { DARABONBA_PTR_GET_DEFAULT(selectionMode_, "") };
+    inline DescribeKBSyncLinkAttributeResponseBody& setSelectionMode(string selectionMode) { DARABONBA_PTR_SET_VALUE(selectionMode_, selectionMode) };
+
+
+    // selectionRules Field Functions 
+    bool hasSelectionRules() const { return this->selectionRules_ != nullptr;};
+    void deleteSelectionRules() { this->selectionRules_ = nullptr;};
+    inline string getSelectionRules() const { DARABONBA_PTR_GET_DEFAULT(selectionRules_, "") };
+    inline DescribeKBSyncLinkAttributeResponseBody& setSelectionRules(string selectionRules) { DARABONBA_PTR_SET_VALUE(selectionRules_, selectionRules) };
+
+
+    // sourceConfig Field Functions 
+    bool hasSourceConfig() const { return this->sourceConfig_ != nullptr;};
+    void deleteSourceConfig() { this->sourceConfig_ = nullptr;};
+    inline string getSourceConfig() const { DARABONBA_PTR_GET_DEFAULT(sourceConfig_, "") };
+    inline DescribeKBSyncLinkAttributeResponseBody& setSourceConfig(string sourceConfig) { DARABONBA_PTR_SET_VALUE(sourceConfig_, sourceConfig) };
+
+
+    // sourceDeleteSyncEnabled Field Functions 
+    bool hasSourceDeleteSyncEnabled() const { return this->sourceDeleteSyncEnabled_ != nullptr;};
+    void deleteSourceDeleteSyncEnabled() { this->sourceDeleteSyncEnabled_ = nullptr;};
+    inline bool getSourceDeleteSyncEnabled() const { DARABONBA_PTR_GET_DEFAULT(sourceDeleteSyncEnabled_, false) };
+    inline DescribeKBSyncLinkAttributeResponseBody& setSourceDeleteSyncEnabled(bool sourceDeleteSyncEnabled) { DARABONBA_PTR_SET_VALUE(sourceDeleteSyncEnabled_, sourceDeleteSyncEnabled) };
+
+
     // sourceDir Field Functions 
     bool hasSourceDir() const { return this->sourceDir_ != nullptr;};
     void deleteSourceDir() { this->sourceDir_ = nullptr;};
     inline string getSourceDir() const { DARABONBA_PTR_GET_DEFAULT(sourceDir_, "") };
     inline DescribeKBSyncLinkAttributeResponseBody& setSourceDir(string sourceDir) { DARABONBA_PTR_SET_VALUE(sourceDir_, sourceDir) };
+
+
+    // sourceType Field Functions 
+    bool hasSourceType() const { return this->sourceType_ != nullptr;};
+    void deleteSourceType() { this->sourceType_ = nullptr;};
+    inline string getSourceType() const { DARABONBA_PTR_GET_DEFAULT(sourceType_, "") };
+    inline DescribeKBSyncLinkAttributeResponseBody& setSourceType(string sourceType) { DARABONBA_PTR_SET_VALUE(sourceType_, sourceType) };
 
 
     // syncIntervalMinutes Field Functions 
@@ -178,9 +235,9 @@ namespace Models
   protected:
     // The client ID of the source application.
     shared_ptr<string> clientId_ {};
-    // The synchronization configuration whitelist returned based on the source type. For DingTalk, UserId is returned. For Lark, FeishuChatMemberStaleTtlSeconds is returned.
+    // The synchronization configuration whitelist returned by source type. DINGTALK can return UserId, and FEISHU can return FeishuChatMemberStaleTtlSeconds.
     shared_ptr<DescribeKBSyncLinkAttributeResponseBody::Config> config_ {};
-    // The time when the synchronization link was created. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
+    // The creation time of the synchronization link. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
     shared_ptr<string> creationTime_ {};
     // The description of the synchronization link.
     shared_ptr<string> description_ {};
@@ -192,8 +249,18 @@ namespace Models
     shared_ptr<string> linkName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The source directory. For OSS sources, the bucket and object prefix in the oss://<bucket>/<prefix> format are returned. For other sources, the directory identifier or path of the corresponding channel is returned.
+    // Returns the current configuration, which does not indicate that synchronization is complete. This field may not be returned if it is not set.
+    shared_ptr<string> selectionMode_ {};
+    // Returns the current configuration, which does not indicate that synchronization is complete. This field may not be returned if it is not set.
+    shared_ptr<string> selectionRules_ {};
+    // Returns a non-sensitive scope JSON only for the AI minutes source, excluding MCP addresses, keys, or other authentication information. The scope can be SPECIFIC, TAG, or ACCESSIBLE, which corresponds to taskUuids, tagIds, or historyStartTime with a time zone. The contentMode can be SUMMARY (default), TRANSCRIPT, or SUMMARY_AND_TRANSCRIPT. The SUMMARY_AND_TRANSCRIPT mode merges the summary and transcript into a single Markdown file.
+    shared_ptr<string> sourceConfig_ {};
+    // The switch for source deletion synchronization.
+    shared_ptr<bool> sourceDeleteSyncEnabled_ {};
+    // The source directory.
     shared_ptr<string> sourceDir_ {};
+    // The type of the data source. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI minutes.
+    shared_ptr<string> sourceType_ {};
     // The automatic synchronization interval, in minutes.
     shared_ptr<int32_t> syncIntervalMinutes_ {};
     // The status of the synchronization link.

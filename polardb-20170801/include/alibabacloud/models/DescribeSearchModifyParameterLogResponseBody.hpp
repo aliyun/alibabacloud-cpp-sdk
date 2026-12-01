@@ -101,7 +101,7 @@ namespace Models
 
 
     protected:
-      // The time when the parameter was modified. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+      // The time when the parameter was modified in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> modifyTime_ {};
       // The parameter value after the modification.
       shared_ptr<string> newParameterValue_ {};
@@ -109,7 +109,7 @@ namespace Models
       shared_ptr<string> oldParameterValue_ {};
       // The name of the parameter.
       shared_ptr<string> parameterName_ {};
-      // The modification status. A value of Syncing indicates that the modification is not in effect. A value of Applied indicates that the modification is in effect.
+      // The modification status. A value of Syncing indicates that the modification has not taken effect. A value of Applied indicates that the modification has taken effect.
       shared_ptr<string> status_ {};
     };
 
@@ -146,13 +146,13 @@ namespace Models
 
 
   protected:
-    // The type of the search engine.
+    // The type of the Search engine.
     shared_ptr<string> engine_ {};
-    // The database engine version of the Search DPI engine, which is not the MySQL version of the primary cluster.
+    // The DPI engine version of Search. This is not the MySQL version of the primary cluster.
     shared_ptr<string> engineVersion_ {};
-    // The parameter modification history, returned in descending order of record ID.
+    // The parameter modification history. The records are returned in descending order of record ID.
     shared_ptr<vector<DescribeSearchModifyParameterLogResponseBody::Items>> items_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

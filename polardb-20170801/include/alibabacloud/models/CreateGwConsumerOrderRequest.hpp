@@ -86,22 +86,22 @@ namespace Models
   protected:
     // The idempotency token.
     shared_ptr<string> clientToken_ {};
-    // The expiration time of the API key in ISO 8601 format. The value must be later than the current time.
+    // The expiration time of the API key. Specify the time in the ISO 8601 standard. The specified time must be later than the current time.
     shared_ptr<string> expireTime_ {};
     // The ID of the AI gateway instance.
     // 
     // This parameter is required.
     shared_ptr<string> gatewayId_ {};
-    // The number of API keys to generate, which is the number of capacity plans to order. Valid values: 1 to 30.
+    // The number of API keys to generate, which indicates the number of capacity plans to order. Valid values: 1 to 30.
     // 
     // This parameter is required.
     shared_ptr<int32_t> keyCount_ {};
-    // The number of credits per API key. The value is a positive integer string.
+    // The number of credits for each API key. The value must be a string representing a positive integer.
     // 
     // This parameter is required.
     shared_ptr<string> packageSpec_ {};
     // The region ID.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query region information.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view region details.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

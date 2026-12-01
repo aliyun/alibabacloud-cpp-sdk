@@ -90,7 +90,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> parameterGroupId_ {};
-    // The new parameter template name.
+    // The new name of the parameter template.
     shared_ptr<string> parameterGroupName_ {};
     // The JSON string of added or modified parameter key-value pairs.
     shared_ptr<string> parameters_ {};

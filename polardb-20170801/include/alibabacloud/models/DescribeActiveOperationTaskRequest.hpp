@@ -156,7 +156,7 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // The task type. You can call the [DescribeActiveOperationTaskType](还未生成ID) operation to query the task types of pending tasks.
+    // The task type. You can call the [DescribeActiveOperationTaskType](ID not generated yet) operation to query the task types of pending tasks.
     // 
     // > * You can also enter **all** to view all pending tasks under your account.
     // * When `TaskType` is set to **all**, `Region` must also be set to **all**.

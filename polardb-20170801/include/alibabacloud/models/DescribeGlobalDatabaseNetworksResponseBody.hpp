@@ -238,7 +238,7 @@ namespace Models
       shared_ptr<string> DBVersion_ {};
       // The GDN description. Requirements:
       // 
-      // - Cannot start with http\\:// or https\\://.
+      // - Cannot start with http\:// or https\://.
       // 
       // - Must start with a letter or a Chinese character.
       // 

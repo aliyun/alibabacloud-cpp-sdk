@@ -459,7 +459,7 @@ namespace Models
 
 
   protected:
-    // The list of O\\&M tasks.
+    // The list of O\&M tasks.
     shared_ptr<vector<DescribeActiveOperationTasksResponseBody::Items>> items_ {};
     // The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};

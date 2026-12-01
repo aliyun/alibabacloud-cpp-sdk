@@ -168,23 +168,23 @@ namespace Models
 
 
       protected:
-        // The value validation rule of the template. The rule can be a numeric range, an enumeration, or a regular expression, and must be interpreted in combination with the data type.
+        // The value validation rule of the template, which can be a numeric range, an enumeration, or a regular expression. This rule must be interpreted in combination with the DataType field.
         shared_ptr<string> checkingCode_ {};
         // The data type of the parameter value. Valid values: INT, DOUBLE, B/BYTE, MEMORY, PERCENT, TIME, BOOLEAN, and STRING. The MEMORY type supports percentages or capacities with units.
         shared_ptr<string> dataType_ {};
-        // The default value of the current active template. This value is independent of the value modified by the user.
+        // The default value of the current active template, which is independent of the value modified by the user.
         shared_ptr<string> defaultParameterValue_ {};
         // The divisibility factor. If the value is not zero, the numeric value parsed based on the template type must be a multiple of this factor.
         shared_ptr<string> factor_ {};
-        // Specifies whether a restart is required for the parameter to take effect. The value is true for static parameters and false for dynamic parameters.
+        // Specifies whether a restart is required for the modification to take effect. The value is true for static parameters and false for dynamic parameters.
         shared_ptr<bool> forceRestart_ {};
-        // Specifies whether the parameter is modifiable.
+        // Specifies whether the user is allowed to modify the parameter.
         shared_ptr<bool> isModifiable_ {};
         // The parameter description.
         shared_ptr<string> parameterDescription_ {};
         // The name of the parameter.
         shared_ptr<string> parameterName_ {};
-        // The modification status of the parameter. A value of Normal indicates that no modifications are pending. A value of Modifying indicates that the modification task is not completed.
+        // The modification status of the parameter. A value of Normal indicates that there are no pending modifications. A value of Modifying indicates that the modification task is not completed.
         shared_ptr<string> parameterStatus_ {};
         // The configuration value on the control plane. If a modification is in progress, the value to be applied is displayed. This value is not read from the kernel in real time.
         shared_ptr<string> parameterValue_ {};
@@ -247,7 +247,7 @@ namespace Models
   protected:
     // The ID of the PolarDB primary cluster.
     shared_ptr<string> DBClusterId_ {};
-    // The Search engine version. This is not the MySQL version of the primary cluster.
+    // The Search engine version, which is not the MySQL version of the primary cluster.
     shared_ptr<string> DBVersion_ {};
     // The type of the Search engine.
     shared_ptr<string> engine_ {};

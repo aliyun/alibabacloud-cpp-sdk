@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AI database cluster. The cluster must have DBType set to polardb_ai. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed (404).
+    // The ID of the AI database cluster. The cluster must have DBType set to polardb_ai. This parameter is required. If this parameter is not provided, the service returns InvalidDBClusterId.Malformed (404).
     shared_ptr<string> DBClusterId_ {};
     // The name of the dataset.
     shared_ptr<string> datasetName_ {};
@@ -138,7 +138,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The training mode for the dataset. Dataset formats vary by mode. Valid values:
+    // The training mode for the dataset. Dataset formats vary based on the mode. Valid values:
     // * **sft**: supervised fine-tuning, dedicated to training datasets
     // * **grpo**: reinforcement learning optimization, dedicated to training datasets
     // * **text**: text generation, dedicated to validation datasets

@@ -191,7 +191,7 @@ namespace Models
         shared_ptr<string> izNo_ {};
         // The ID of the region to which the vSwitch belongs.
         shared_ptr<string> regionNo_ {};
-        // The status of the vSwitch. Valid values: ***Pending***\\*: The vSwitch is being configured.\\* **Available**: The vSwitch is available.
+        // The status of the vSwitch. Valid values: ***Pending***\*: The vSwitch is being configured.\* **Available**: The vSwitch is available.
         shared_ptr<string> status_ {};
         // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};

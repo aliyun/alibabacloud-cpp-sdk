@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> backupJobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the workflow task corresponding to the backup creation.
+    // The ID of the workflow task corresponding to the created backup.
     shared_ptr<string> taskId_ {};
   };
 

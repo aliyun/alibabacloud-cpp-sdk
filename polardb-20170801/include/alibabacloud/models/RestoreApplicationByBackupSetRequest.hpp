@@ -72,9 +72,9 @@ namespace Models
     shared_ptr<string> applicationId_ {};
     // The application type.
     shared_ptr<string> applicationType_ {};
-    // The ID of the backup set used to restore the application. This parameter is required. If it is not provided, the API returns InvalidBackupSetID.NotFound (404).
+    // The ID of the backup set used to restore the application. Usage notes: This parameter is required. If this parameter is not provided, the API returns the InvalidBackupSetID.NotFound (404) error.
     shared_ptr<string> backupSetId_ {};
-    // The region ID of the application.
+    // The ID of the region where the application resides.
     shared_ptr<string> regionId_ {};
   };
 

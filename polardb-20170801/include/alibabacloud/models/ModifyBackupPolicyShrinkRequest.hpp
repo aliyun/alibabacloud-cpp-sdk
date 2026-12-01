@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BackupFrequency, backupFrequency_);
       DARABONBA_PTR_TO_JSON(BackupPolicyLevel, backupPolicyLevel_);
       DARABONBA_PTR_TO_JSON(BackupRetentionPolicyOnClusterDeletion, backupRetentionPolicyOnClusterDeletion_);
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_TO_JSON(DataLevel1BackupFrequency, dataLevel1BackupFrequency_);
       DARABONBA_PTR_TO_JSON(DataLevel1BackupPeriod, dataLevel1BackupPeriod_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DataLevel2BackupAnotherRegionRetentionPeriod, dataLevel2BackupAnotherRegionRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(DataLevel2BackupPeriod, dataLevel2BackupPeriod_);
       DARABONBA_PTR_TO_JSON(DataLevel2BackupRetentionPeriod, dataLevel2BackupRetentionPeriod_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(PreferredBackupPeriod, preferredBackupPeriod_);
@@ -38,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BackupFrequency, backupFrequency_);
       DARABONBA_PTR_FROM_JSON(BackupPolicyLevel, backupPolicyLevel_);
       DARABONBA_PTR_FROM_JSON(BackupRetentionPolicyOnClusterDeletion, backupRetentionPolicyOnClusterDeletion_);
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_FROM_JSON(DataLevel1BackupFrequency, dataLevel1BackupFrequency_);
       DARABONBA_PTR_FROM_JSON(DataLevel1BackupPeriod, dataLevel1BackupPeriod_);
@@ -47,6 +50,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DataLevel2BackupAnotherRegionRetentionPeriod, dataLevel2BackupAnotherRegionRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(DataLevel2BackupPeriod, dataLevel2BackupPeriod_);
       DARABONBA_PTR_FROM_JSON(DataLevel2BackupRetentionPeriod, dataLevel2BackupRetentionPeriod_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(PreferredBackupPeriod, preferredBackupPeriod_);
@@ -66,10 +70,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->advancedDataPoliciesShrink_ == nullptr
-        && this->backupFrequency_ == nullptr && this->backupPolicyLevel_ == nullptr && this->backupRetentionPolicyOnClusterDeletion_ == nullptr && this->DBClusterId_ == nullptr && this->dataLevel1BackupFrequency_ == nullptr
-        && this->dataLevel1BackupPeriod_ == nullptr && this->dataLevel1BackupRetentionPeriod_ == nullptr && this->dataLevel1BackupTime_ == nullptr && this->dataLevel2BackupAnotherRegionRegion_ == nullptr && this->dataLevel2BackupAnotherRegionRetentionPeriod_ == nullptr
-        && this->dataLevel2BackupPeriod_ == nullptr && this->dataLevel2BackupRetentionPeriod_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->preferredBackupPeriod_ == nullptr
-        && this->preferredBackupTime_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->backupFrequency_ == nullptr && this->backupPolicyLevel_ == nullptr && this->backupRetentionPolicyOnClusterDeletion_ == nullptr && this->clientToken_ == nullptr && this->DBClusterId_ == nullptr
+        && this->dataLevel1BackupFrequency_ == nullptr && this->dataLevel1BackupPeriod_ == nullptr && this->dataLevel1BackupRetentionPeriod_ == nullptr && this->dataLevel1BackupTime_ == nullptr && this->dataLevel2BackupAnotherRegionRegion_ == nullptr
+        && this->dataLevel2BackupAnotherRegionRetentionPeriod_ == nullptr && this->dataLevel2BackupPeriod_ == nullptr && this->dataLevel2BackupRetentionPeriod_ == nullptr && this->dryRun_ == nullptr && this->ownerAccount_ == nullptr
+        && this->ownerId_ == nullptr && this->preferredBackupPeriod_ == nullptr && this->preferredBackupTime_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // advancedDataPoliciesShrink Field Functions 
     bool hasAdvancedDataPoliciesShrink() const { return this->advancedDataPoliciesShrink_ != nullptr;};
     void deleteAdvancedDataPoliciesShrink() { this->advancedDataPoliciesShrink_ = nullptr;};
@@ -96,6 +100,13 @@ namespace Models
     void deleteBackupRetentionPolicyOnClusterDeletion() { this->backupRetentionPolicyOnClusterDeletion_ = nullptr;};
     inline string getBackupRetentionPolicyOnClusterDeletion() const { DARABONBA_PTR_GET_DEFAULT(backupRetentionPolicyOnClusterDeletion_, "") };
     inline ModifyBackupPolicyShrinkRequest& setBackupRetentionPolicyOnClusterDeletion(string backupRetentionPolicyOnClusterDeletion) { DARABONBA_PTR_SET_VALUE(backupRetentionPolicyOnClusterDeletion_, backupRetentionPolicyOnClusterDeletion) };
+
+
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline ModifyBackupPolicyShrinkRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
 
 
     // DBClusterId Field Functions 
@@ -161,6 +172,13 @@ namespace Models
     inline ModifyBackupPolicyShrinkRequest& setDataLevel2BackupRetentionPeriod(string dataLevel2BackupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(dataLevel2BackupRetentionPeriod_, dataLevel2BackupRetentionPeriod) };
 
 
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyBackupPolicyShrinkRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
     // ownerAccount Field Functions 
     bool hasOwnerAccount() const { return this->ownerAccount_ != nullptr;};
     void deleteOwnerAccount() { this->ownerAccount_ = nullptr;};
@@ -206,49 +224,51 @@ namespace Models
   protected:
     // The advanced backup policies.
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-    // > * This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.
+    // > * This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.
     shared_ptr<string> advancedDataPoliciesShrink_ {};
     // The backup frequency. Valid values:
     // 
-    // - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-    // - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-    // - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-    // - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+    // - **Normal** (default): Performs standard backup once a day at a specified time.
+    // - **2/24H**: Performs high-frequency backup once every 2 hours.
+    // - **3/24H**: Performs high-frequency backup once every 3 hours.
+    // - **4/24H**: Performs high-frequency backup once every 4 hours.
     // 
-    // > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.
-    // > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is automatically set to all days of the week (Monday to Sunday).
+    // > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.
+    // > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is set to all days of the week (Monday to Sunday) by default.
     // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> backupFrequency_ {};
     // The level of the backup policy. Valid values:
-    // * **Normal**: Standard backup.
-    // * **Advanced**: Advanced backup.
+    // * **Normal**: Performs standard backup.
+    // * **Advanced**: Performs advanced backup.
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-    // > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the relevant documentation for advanced backup settings.
+    // > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.
     // > * After advanced backup is enabled, you **cannot** roll back to standard backup.
     shared_ptr<string> backupPolicyLevel_ {};
     // Specifies whether to retain backups when a cluster is deleted. Valid values:
     // 
     // - **ALL**: Long-term retention (LTR) of all backups.
     // 
-    // - **LATEST**: Long-term retention (LTR) of the last backup.
+    // - **LATEST**: Long-term retention (LTR) of the latest backup.
     // 
-    // - **NONE**: Does not retain any backups.
+    // - **NONE**: Does not retain backups.
     // 
     // > Default value: NONE.
     shared_ptr<string> backupRetentionPolicyOnClusterDeletion_ {};
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+    shared_ptr<string> clientToken_ {};
     // The cluster ID.
     // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in the specified region, including the cluster IDs.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in a specified region, including the cluster IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // The backup frequency. Valid values:
     // 
-    // - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-    // - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-    // - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-    // - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+    // - **Normal** (default): Performs standard backup once a day at a specified time.
+    // - **2/24H**: Performs high-frequency backup once every 2 hours.
+    // - **3/24H**: Performs high-frequency backup once every 3 hours.
+    // - **4/24H**: Performs high-frequency backup once every 4 hours.
     // 
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
     // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
@@ -263,9 +283,9 @@ namespace Models
     // * **Saturday**: Saturday
     // * **Sunday**: Sunday
     // 
-    // > * You must specify at least two days. Separate multiple values with commas (,).
+    // > * You must select at least two days. Separate multiple values with commas (,).
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-    // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+    // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> dataLevel1BackupPeriod_ {};
     // The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
@@ -277,16 +297,16 @@ namespace Models
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
     // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     shared_ptr<string> dataLevel1BackupTime_ {};
-    // The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+    // The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> dataLevel2BackupAnotherRegionRegion_ {};
-    // The retention epoch of cross-region backup for level-2 backups. Valid values:
+    // The retention epoch for cross-region backup of level-2 backups. Valid values:
     // 
-    // - **0**: shutdown the level-2 backup feature.
+    // - **0**: shutdown the cross-region backup feature for level-2 backups.
     // 
-    // - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+    // - **30 to 7300**: Specifies the retention epoch for cross-region backup of level-2 backups, in days.
     // 
-    // - **-1**: Long-term retention (LTR) of level-2 backups.
+    // - **-1**: Long-term retention (LTR) of cross-region backups of level-2 backups.
     // 
     //  > * When a cluster is created, the default value is **0**, which indicates that the cross-region backup feature for level-2 backups is shutdown.
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
@@ -300,22 +320,26 @@ namespace Models
     // * **Saturday**: Saturday
     // * **Sunday**: Sunday
     // 
-    // > * You must specify at least two days. Separate multiple values with commas (,).
+    // > * You must select at least two days. Separate multiple values with commas (,).
     // > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-    // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+    // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> dataLevel2BackupPeriod_ {};
     // The retention epoch of level-2 backups. Valid values:
     // 
     // - **0**: shutdown the level-2 backup feature.
     // 
-    // - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+    // - **30 to 7300**: Specifies the retention epoch of level-2 backups, in days.
     // 
     // - **-1**: Long-term retention (LTR) of level-2 backups.
     // 
     //  > * When a cluster is created, the default value is **0**, which indicates that the level-2 backup feature is shutdown.
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> dataLevel2BackupRetentionPeriod_ {};
+    // Specifies whether to perform only a dry run. Valid values:
+    // - true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+    // - false (default): Performs the actual operation.
+    shared_ptr<bool> dryRun_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The backup cycle. Valid values: 
@@ -327,7 +351,7 @@ namespace Models
     // * **Saturday**: Saturday
     // * **Sunday**: Sunday
     // 
-    // > * You must specify at least two days. Separate multiple values with commas (,).
+    // > * You must select at least two days. Separate multiple values with commas (,).
     // > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
     // > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
     shared_ptr<string> preferredBackupPeriod_ {};

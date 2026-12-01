@@ -102,7 +102,7 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The name of the node. The name must meet the following requirements:
     // 
-    // - It cannot start with http\\:// or https\\://.
+    // - It cannot start with http\:// or https\://.
     // 
     // - It must be 2 to 256 characters in length.
     // 

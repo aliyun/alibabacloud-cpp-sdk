@@ -713,7 +713,7 @@ namespace Polardb20170801
       /**
        * @summary Creates a dataset.
        *
-       * @description Before calling this operation, call CreateAIDBCluster to create a cluster with DBType set to polardb_ai, and then call EnableAIDBClusterDatasetService to enable the dataset service. Finally, call this operation to create a dataset.
+       * @description Before you call this operation, call CreateAIDBCluster to create a cluster with DBType set to polardb_ai, and then call EnableAIDBClusterDatasetService to enable the dataset service. Finally, call this operation to create a dataset.
        *
        * @param request CreateAIDBClusterDatasetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -724,7 +724,7 @@ namespace Polardb20170801
       /**
        * @summary Creates a dataset.
        *
-       * @description Before calling this operation, call CreateAIDBCluster to create a cluster with DBType set to polardb_ai, and then call EnableAIDBClusterDatasetService to enable the dataset service. Finally, call this operation to create a dataset.
+       * @description Before you call this operation, call CreateAIDBCluster to create a cluster with DBType set to polardb_ai, and then call EnableAIDBClusterDatasetService to enable the dataset service. Finally, call this operation to create a dataset.
        *
        * @param request CreateAIDBClusterDatasetRequest
        * @return CreateAIDBClusterDatasetResponse
@@ -1315,9 +1315,9 @@ namespace Polardb20170801
       /**
        * @summary Creates a database for a PolarDB cluster.
        *
-       * @description Before you call this operation, make sure that the following requirements are met:
-       * *   The cluster is in the Running state.
-       * *   The cluster is unlocked.
+       * @description The cluster must meet the following conditions. Otherwise, the creation fails:
+       * - The cluster is in the Running state.
+       * - The lock mode of the cluster is Normal.
        *
        * @param request CreateDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1328,9 +1328,9 @@ namespace Polardb20170801
       /**
        * @summary Creates a database for a PolarDB cluster.
        *
-       * @description Before you call this operation, make sure that the following requirements are met:
-       * *   The cluster is in the Running state.
-       * *   The cluster is unlocked.
+       * @description The cluster must meet the following conditions. Otherwise, the creation fails:
+       * - The cluster is in the Running state.
+       * - The lock mode of the cluster is Normal.
        *
        * @param request CreateDatabaseRequest
        * @return CreateDatabaseResponse
@@ -1460,7 +1460,7 @@ namespace Polardb20170801
       Models::CreateGlobalSecurityIPGroupResponse createGlobalSecurityIPGroup(const Models::CreateGlobalSecurityIPGroupRequest &request);
 
       /**
-       * @summary Places an order to purchase a token resource plan and activates a redemption code.
+       * @summary Purchases a token resource plan and generates a redemption code.
        *
        * @param request CreateGwConsumerOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1469,7 +1469,7 @@ namespace Polardb20170801
       Models::CreateGwConsumerOrderResponse createGwConsumerOrderWithOptions(const Models::CreateGwConsumerOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Places an order to purchase a token resource plan and activates a redemption code.
+       * @summary Purchases a token resource plan and generates a redemption code.
        *
        * @param request CreateGwConsumerOrderRequest
        * @return CreateGwConsumerOrderResponse
@@ -1494,7 +1494,7 @@ namespace Polardb20170801
       Models::CreateInspectionTaskResponse createInspectionTask(const Models::CreateInspectionTaskRequest &request);
 
       /**
-       * @summary Creates a knowledge base synchronization link.
+       * @summary Creates a synchronization link for a knowledge base.
        *
        * @param request CreateKBSyncLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1503,7 +1503,7 @@ namespace Polardb20170801
       Models::CreateKBSyncLinkResponse createKBSyncLinkWithOptions(const Models::CreateKBSyncLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a knowledge base synchronization link.
+       * @summary Creates a synchronization link for a knowledge base.
        *
        * @param request CreateKBSyncLinkRequest
        * @return CreateKBSyncLinkResponse
@@ -1743,10 +1743,10 @@ namespace Polardb20170801
       /**
        * @summary Uploads a skill.
        *
-       * @description ## 前提条件
-       * - 已创建 PolarClaw 应用：技能将上传到该应用。可调用 DescribeApplications 并将 ApplicationTypes 设置为 polardb_polarclaw 查询应用列表，获取应用 ID。
-       * - 技能文件已存放在 OSS Bucket 中：OSSBucket 必须是真实存在、且与应用处于同一地域的 Bucket，Bucket 所在地域可通过 BucketRegionId 指定。
-       * - OSSPrefix 为技能文件在 Bucket 中的对象前缀。
+       * @description ## Before you begin
+       * - A PolarClaw application is created: The skill will be uploaded to this application. You can call the DescribeApplications operation and set ApplicationTypes to polardb_polarclaw to query the application list and obtain the application ID.
+       * - The skill files are stored in an OSS bucket: The OSS bucket must exist and be in the same region as the application. You can specify the region of the bucket by using BucketRegionId.
+       * - OSSPrefix is the object prefix of the skill files in the bucket.
        *
        * @param request CreatePolarClawSkillRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1757,10 +1757,10 @@ namespace Polardb20170801
       /**
        * @summary Uploads a skill.
        *
-       * @description ## 前提条件
-       * - 已创建 PolarClaw 应用：技能将上传到该应用。可调用 DescribeApplications 并将 ApplicationTypes 设置为 polardb_polarclaw 查询应用列表，获取应用 ID。
-       * - 技能文件已存放在 OSS Bucket 中：OSSBucket 必须是真实存在、且与应用处于同一地域的 Bucket，Bucket 所在地域可通过 BucketRegionId 指定。
-       * - OSSPrefix 为技能文件在 Bucket 中的对象前缀。
+       * @description ## Before you begin
+       * - A PolarClaw application is created: The skill will be uploaded to this application. You can call the DescribeApplications operation and set ApplicationTypes to polardb_polarclaw to query the application list and obtain the application ID.
+       * - The skill files are stored in an OSS bucket: The OSS bucket must exist and be in the same region as the application. You can specify the region of the bucket by using BucketRegionId.
+       * - OSSPrefix is the object prefix of the skill files in the bucket.
        *
        * @param request CreatePolarClawSkillRequest
        * @return CreatePolarClawSkillResponse
@@ -1850,12 +1850,11 @@ namespace Polardb20170801
       Models::CreateRateLimitPolicyResponse createRateLimitPolicy(const Models::CreateRateLimitPolicyRequest &request);
 
       /**
-       * @summary Creates a resource control rule for a specified PolarDB for MySQL cluster. You can specify the maximum CPU quota percentage for the rule by using MaxCpu or the maximum number of CPU cores by using CpuCount.
-       * You must specify exactly one of the MaxCpu and CpuCount parameters when you create a rule.
+       * @summary Creates a resource control rule for a specified PolarDB for MySQL cluster. You can use MaxCpu to specify the maximum CPU quota percentage or CpuCount to specify the maximum number of CPU cores available to the rule. You must specify exactly one of the MaxCpu and CpuCount parameters when you create a rule.
        *
-       * @description Resource Control limits the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding rules, but does not support querying CPU utilization for Resource Control.
+       * @description Resource Control limits the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
        * ### Limits
-       * - Applies only to PolarDB for MySQL Cluster Edition that supports Resource Control. PolarDB for MySQL Standard Edition is not supported.
+       * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * - MaxCpu and CpuCount are two mutually exclusive CPU quota modes.
        * - The maximum value of CpuCount is determined by the resource_control_cpu_count_limit kernel parameter of the target cluster.
@@ -1868,12 +1867,11 @@ namespace Polardb20170801
       Models::CreateResourceControlResponse createResourceControlWithOptions(const Models::CreateResourceControlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a resource control rule for a specified PolarDB for MySQL cluster. You can specify the maximum CPU quota percentage for the rule by using MaxCpu or the maximum number of CPU cores by using CpuCount.
-       * You must specify exactly one of the MaxCpu and CpuCount parameters when you create a rule.
+       * @summary Creates a resource control rule for a specified PolarDB for MySQL cluster. You can use MaxCpu to specify the maximum CPU quota percentage or CpuCount to specify the maximum number of CPU cores available to the rule. You must specify exactly one of the MaxCpu and CpuCount parameters when you create a rule.
        *
-       * @description Resource Control limits the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding rules, but does not support querying CPU utilization for Resource Control.
+       * @description Resource Control limits the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
        * ### Limits
-       * - Applies only to PolarDB for MySQL Cluster Edition that supports Resource Control. PolarDB for MySQL Standard Edition is not supported.
+       * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * - MaxCpu and CpuCount are two mutually exclusive CPU quota modes.
        * - The maximum value of CpuCount is determined by the resource_control_cpu_count_limit kernel parameter of the target cluster.
@@ -2469,8 +2467,8 @@ namespace Polardb20170801
       /**
        * @summary Deletes a database from a PolarDB cluster.
        *
-       * @description >- The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.
-       * >- The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.
+       * @description > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
+       * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
        *
        * @param request DeleteDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2481,8 +2479,8 @@ namespace Polardb20170801
       /**
        * @summary Deletes a database from a PolarDB cluster.
        *
-       * @description >- The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.
-       * >- The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.
+       * @description > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
+       * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
        *
        * @param request DeleteDatabaseRequest
        * @return DeleteDatabaseResponse
@@ -3028,10 +3026,10 @@ namespace Polardb20170801
       /**
        * @summary Deletes a resource control rule from a specified PolarDB for MySQL cluster.
        *
-       * @description Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports the create, update, delete, attach, and detach operations for resource control rules. Querying Resource Control CPU usage is not supported.
+       * @description Resource Control limits the CPU resources that specific users, databases, queries, or connections can use in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
        * ### Limits
        * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
-       * - In the cluster kernel parameter Settings, loose_enable_resource_control must be set to ON.
+       * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * >Notice: This is a notice.</notice>
        *
        * @param request DeleteResourceControlRequest
@@ -3043,10 +3041,10 @@ namespace Polardb20170801
       /**
        * @summary Deletes a resource control rule from a specified PolarDB for MySQL cluster.
        *
-       * @description Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports the create, update, delete, attach, and detach operations for resource control rules. Querying Resource Control CPU usage is not supported.
+       * @description Resource Control limits the CPU resources that specific users, databases, queries, or connections can use in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
        * ### Limits
        * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
-       * - In the cluster kernel parameter Settings, loose_enable_resource_control must be set to ON.
+       * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * >Notice: This is a notice.</notice>
        *
        * @param request DeleteResourceControlRequest
@@ -5540,10 +5538,10 @@ namespace Polardb20170801
       Models::DescribeKBSyncLinkAttributeResponse describeKBSyncLinkAttribute(const Models::DescribeKBSyncLinkAttributeRequest &request);
 
       /**
-       * @summary Queries the synchronization links of a knowledge base.
+       * @summary Queries the knowledge base synchronization list.
        *
        * @description ## Prerequisites
-       * This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.
+       * This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.
        *
        * @param request DescribeKBSyncLinksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5552,10 +5550,10 @@ namespace Polardb20170801
       Models::DescribeKBSyncLinksResponse describeKBSyncLinksWithOptions(const Models::DescribeKBSyncLinksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the synchronization links of a knowledge base.
+       * @summary Queries the knowledge base synchronization list.
        *
        * @description ## Prerequisites
-       * This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.
+       * This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.
        *
        * @param request DescribeKBSyncLinksRequest
        * @return DescribeKBSyncLinksResponse
@@ -6718,7 +6716,7 @@ namespace Polardb20170801
       /**
        * @summary Queries the parameter modification history of PolarDB Search.
        *
-       * @description Queries the parameter modification history of PolarDB Search. Before you begin, ensure that the target cluster is a PolarDB for MySQL cluster and PolarSearch is enabled. If PolarSearch is not enabled, log on to the PolarDB console, go to the cluster list, open the basic information page of the target cluster, select Add or Remove Node in the Database Nodes section, and add a search node. For more information, see [Guidelines for using PolarSearch](https://www.alibabacloud.com/help/en/polardb/polardb-for-mysql/user-guide/guidelines-for-using-polarsearch).
+       * @description Queries the parameter modification history of PolarDB Search. Before you begin, ensure that the target cluster is a PolarDB for MySQL cluster and intelligent search (PolarSearch) is enabled. If PolarSearch is not enabled, log on to the PolarDB console, go to the cluster list, open the Basic Information page of the target cluster, click Add or Remove Node in the Database Nodes section, and add a search node. For more information, see [Guidelines for using PolarSearch](https://www.alibabacloud.com/help/en/polardb/polardb-for-mysql/user-guide/guidelines-for-using-polarsearch).
        *
        * @param request DescribeSearchModifyParameterLogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6729,7 +6727,7 @@ namespace Polardb20170801
       /**
        * @summary Queries the parameter modification history of PolarDB Search.
        *
-       * @description Queries the parameter modification history of PolarDB Search. Before you begin, ensure that the target cluster is a PolarDB for MySQL cluster and PolarSearch is enabled. If PolarSearch is not enabled, log on to the PolarDB console, go to the cluster list, open the basic information page of the target cluster, select Add or Remove Node in the Database Nodes section, and add a search node. For more information, see [Guidelines for using PolarSearch](https://www.alibabacloud.com/help/en/polardb/polardb-for-mysql/user-guide/guidelines-for-using-polarsearch).
+       * @description Queries the parameter modification history of PolarDB Search. Before you begin, ensure that the target cluster is a PolarDB for MySQL cluster and intelligent search (PolarSearch) is enabled. If PolarSearch is not enabled, log on to the PolarDB console, go to the cluster list, open the Basic Information page of the target cluster, click Add or Remove Node in the Database Nodes section, and add a search node. For more information, see [Guidelines for using PolarSearch](https://www.alibabacloud.com/help/en/polardb/polardb-for-mysql/user-guide/guidelines-for-using-polarsearch).
        *
        * @param request DescribeSearchModifyParameterLogRequest
        * @return DescribeSearchModifyParameterLogResponse
@@ -6752,6 +6750,35 @@ namespace Polardb20170801
        * @return DescribeSearchParametersResponse
        */
       Models::DescribeSearchParametersResponse describeSearchParameters(const Models::DescribeSearchParametersRequest &request);
+
+      /**
+       * @summary Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.
+       * - Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.
+       * - Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.
+       * - TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+       * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.
+       *
+       * @param request DescribeSearchServerlessConfRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSearchServerlessConfResponse
+       */
+      Models::DescribeSearchServerlessConfResponse describeSearchServerlessConfWithOptions(const Models::DescribeSearchServerlessConfRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.
+       * - Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.
+       * - Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.
+       * - TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+       * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.
+       *
+       * @param request DescribeSearchServerlessConfRequest
+       * @return DescribeSearchServerlessConfResponse
+       */
+      Models::DescribeSearchServerlessConfResponse describeSearchServerlessConf(const Models::DescribeSearchServerlessConfRequest &request);
 
       /**
        * @summary Queries the list of shared backup sets.
@@ -7121,6 +7148,31 @@ namespace Polardb20170801
       Models::DisablePolarClawPluginResponse disablePolarClawPlugin(const Models::DisablePolarClawPluginRequest &request);
 
       /**
+       * @summary Disables the Serverless capability of the associated Search cluster.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+       * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+       *
+       * @param request DisableSearchServerlessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableSearchServerlessResponse
+       */
+      Models::DisableSearchServerlessResponse disableSearchServerlessWithOptions(const Models::DisableSearchServerlessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disables the Serverless capability of the associated Search cluster.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+       * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+       *
+       * @param request DisableSearchServerlessRequest
+       * @return DisableSearchServerlessResponse
+       */
+      Models::DisableSearchServerlessResponse disableSearchServerless(const Models::DisableSearchServerlessRequest &request);
+
+      /**
        * @summary Enables the dataset management service for a cold storage instance.
        *
        * @description Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
@@ -7318,6 +7370,37 @@ namespace Polardb20170801
       Models::EnableSQLRateLimitingRulesResponse enableSQLRateLimitingRules(const Models::EnableSQLRateLimitingRulesRequest &request);
 
       /**
+       * @summary Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+       * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
+       * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
+       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+       * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
+       *
+       * @param request EnableSearchServerlessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableSearchServerlessResponse
+       */
+      Models::EnableSearchServerlessResponse enableSearchServerlessWithOptions(const Models::EnableSearchServerlessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+       * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
+       * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
+       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+       * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
+       *
+       * @param request EnableSearchServerlessRequest
+       * @return EnableSearchServerlessResponse
+       */
+      Models::EnableSearchServerlessResponse enableSearchServerless(const Models::EnableSearchServerlessRequest &request);
+
+      /**
        * @summary Evaluates resource availability.
        *
        * @param request EvaluateRegionResourceRequest
@@ -7504,17 +7587,13 @@ namespace Polardb20170801
       Models::GetPolarClawSkillRegionResponse getPolarClawSkillRegion(const Models::GetPolarClawSkillRegionRequest &request);
 
       /**
-       * @summary Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.
+       * @summary Grants a standard account access to a specified database in a PolarDB cluster.
        *
-       * @description > - An account can be authorized to access one or more databases.
-       * >
-       * > - If the specified account already has the access permissions on the specified databases, the operation returns a successful response.
-       * >
-       * > - Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.
-       * >
-       * > - This operation is supported only for PolarDB for MySQL clusters.
-       * >
-       * > - By default, a privileged account for a cluster has all the permissions on the databases in the cluster.
+       * @description >* An account can be associated with one or more databases.
+       * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
+       * >* The cluster must be in the running state. Otherwise, the operation fails.
+       * >* Only PolarDB for MySQL is supported.
+       * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
        *
        * @param request GrantAccountPrivilegeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7523,17 +7602,13 @@ namespace Polardb20170801
       Models::GrantAccountPrivilegeResponse grantAccountPrivilegeWithOptions(const Models::GrantAccountPrivilegeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.
+       * @summary Grants a standard account access to a specified database in a PolarDB cluster.
        *
-       * @description > - An account can be authorized to access one or more databases.
-       * >
-       * > - If the specified account already has the access permissions on the specified databases, the operation returns a successful response.
-       * >
-       * > - Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.
-       * >
-       * > - This operation is supported only for PolarDB for MySQL clusters.
-       * >
-       * > - By default, a privileged account for a cluster has all the permissions on the databases in the cluster.
+       * @description >* An account can be associated with one or more databases.
+       * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
+       * >* The cluster must be in the running state. Otherwise, the operation fails.
+       * >* Only PolarDB for MySQL is supported.
+       * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
        *
        * @param request GrantAccountPrivilegeRequest
        * @return GrantAccountPrivilegeResponse
@@ -7846,7 +7921,7 @@ namespace Polardb20170801
       Models::ModifyAccountLockStateResponse modifyAccountLockState(const Models::ModifyAccountLockStateRequest &request);
 
       /**
-       * @summary Changes the password of a database account for a specified PolarDB cluster.
+       * @summary Modifies the password of a PolarDB database account.
        *
        * @param request ModifyAccountPasswordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7855,7 +7930,7 @@ namespace Polardb20170801
       Models::ModifyAccountPasswordResponse modifyAccountPasswordWithOptions(const Models::ModifyAccountPasswordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the password of a database account for a specified PolarDB cluster.
+       * @summary Modifies the password of a PolarDB database account.
        *
        * @param request ModifyAccountPasswordRequest
        * @return ModifyAccountPasswordResponse
@@ -8215,7 +8290,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterResponse modifyDBCluster(const Models::ModifyDBClusterRequest &request);
 
       /**
-       * @summary Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
+       * @summary Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
        *
        * @param request ModifyDBClusterAccessWhitelistRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8224,7 +8299,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterAccessWhitelistResponse modifyDBClusterAccessWhitelistWithOptions(const Models::ModifyDBClusterAccessWhitelistRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
+       * @summary Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
        *
        * @param request ModifyDBClusterAccessWhitelistRequest
        * @return ModifyDBClusterAccessWhitelistResponse
@@ -8232,7 +8307,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterAccessWhitelistResponse modifyDBClusterAccessWhitelist(const Models::ModifyDBClusterAccessWhitelistRequest &request);
 
       /**
-       * @summary Modifies the parameters of a cluster and applies them to specified nodes.
+       * @summary Modifies cluster parameters and applies them to specified nodes.
        *
        * @param request ModifyDBClusterAndNodesParametersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8241,7 +8316,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterAndNodesParametersResponse modifyDBClusterAndNodesParametersWithOptions(const Models::ModifyDBClusterAndNodesParametersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the parameters of a cluster and applies them to specified nodes.
+       * @summary Modifies cluster parameters and applies them to specified nodes.
        *
        * @param request ModifyDBClusterAndNodesParametersRequest
        * @return ModifyDBClusterAndNodesParametersResponse
@@ -8327,7 +8402,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterDeletionResponse modifyDBClusterDeletion(const Models::ModifyDBClusterDeletionRequest &request);
 
       /**
-       * @summary Modifies the description of a PolarDB cluster.
+       * @summary Modifies the name of a PolarDB cluster.
        *
        * @param request ModifyDBClusterDescriptionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8336,7 +8411,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterDescriptionResponse modifyDBClusterDescriptionWithOptions(const Models::ModifyDBClusterDescriptionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the description of a PolarDB cluster.
+       * @summary Modifies the name of a PolarDB cluster.
        *
        * @param request ModifyDBClusterDescriptionRequest
        * @return ModifyDBClusterDescriptionResponse
@@ -8361,7 +8436,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterDescriptionZonalResponse modifyDBClusterDescriptionZonal(const Models::ModifyDBClusterDescriptionZonalRequest &request);
 
       /**
-       * @summary Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.
+       * @summary Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.
        *
        * @param request ModifyDBClusterEndpointRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8370,7 +8445,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterEndpointResponse modifyDBClusterEndpointWithOptions(const Models::ModifyDBClusterEndpointRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.
+       * @summary Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.
        *
        * @param request ModifyDBClusterEndpointRequest
        * @return ModifyDBClusterEndpointResponse
@@ -9007,7 +9082,7 @@ namespace Polardb20170801
       Models::ModifyLakebaseMountParameterGroupResponse modifyLakebaseMountParameterGroup(const Models::ModifyLakebaseMountParameterGroupRequest &request);
 
       /**
-       * @summary Modifies the PolarFS S3 account policy.
+       * @summary Modifies the S3 account policy for PolarFS.
        *
        * @param request ModifyLakebaseS3AccountPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9016,7 +9091,7 @@ namespace Polardb20170801
       Models::ModifyLakebaseS3AccountPolicyResponse modifyLakebaseS3AccountPolicyWithOptions(const Models::ModifyLakebaseS3AccountPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the PolarFS S3 account policy.
+       * @summary Modifies the S3 account policy for PolarFS.
        *
        * @param request ModifyLakebaseS3AccountPolicyRequest
        * @return ModifyLakebaseS3AccountPolicyResponse
@@ -9297,6 +9372,39 @@ namespace Polardb20170801
        * @return ModifySearchParametersResponse
        */
       Models::ModifySearchParametersResponse modifySearchParameters(const Models::ModifySearchParametersRequest &request);
+
+      /**
+       * @summary Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+       * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+       * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
+       * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
+       * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+       * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+       * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
+       *
+       * @param request ModifySearchServerlessConfRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifySearchServerlessConfResponse
+       */
+      Models::ModifySearchServerlessConfResponse modifySearchServerlessConfWithOptions(const Models::ModifySearchServerlessConfRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.
+       *
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+       * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+       * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
+       * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
+       * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+       * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+       * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
+       *
+       * @param request ModifySearchServerlessConfRequest
+       * @return ModifySearchServerlessConfResponse
+       */
+      Models::ModifySearchServerlessConfResponse modifySearchServerlessConf(const Models::ModifySearchServerlessConfRequest &request);
 
       /**
        * @summary Modifies the IP address whitelist of a specified PolarDB cluster.
@@ -9669,8 +9777,8 @@ namespace Polardb20170801
       /**
        * @summary Resets the password of an application account.
        *
-       * @description > * Only privileged accounts of PolarDB for MySQL clusters are supported.
-       * > * If an issue occurs with the privileged account itself, such as unexpected permission revocation (REVOKE), you can reset the permissions of the privileged account to restore it to normal. Call instructions: In the "Before you begin" section, list the complete dependency chain: 1) Create a PolarDB for MySQL cluster (CreateDBCluster, DBType=MySQL); 2) Create an associated PolarDB application for the cluster (CreateApplication, ApplicationType=polarclaw); 3) Wait for the application status to change to Activated (query through DescribeApplications); 4) Confirm that the application contains the privileged account whose password needs to be reset.
+       * @description > * You can only reset the password of a privileged account in a PolarDB for MySQL cluster.
+       * > * If the privileged account encounters issues, such as unexpected permission revocation (REVOKE), you can reset the permissions of the privileged account to restore normal access. Usage notes: The "Before you begin" section lists the complete dependency chain: 1) Create a PolarDB for MySQL cluster (CreateDBCluster, DBType=MySQL). 2) Create an associated PolarDB application for the cluster (CreateApplication, ApplicationType=polarclaw). 3) Wait until the application status changes to Activated (query by calling DescribeApplications). 4) Confirm that the application contains a privileged account whose password needs to be reset.
        *
        * @param request ResetApplicationAccountPasswordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9681,8 +9789,8 @@ namespace Polardb20170801
       /**
        * @summary Resets the password of an application account.
        *
-       * @description > * Only privileged accounts of PolarDB for MySQL clusters are supported.
-       * > * If an issue occurs with the privileged account itself, such as unexpected permission revocation (REVOKE), you can reset the permissions of the privileged account to restore it to normal. Call instructions: In the "Before you begin" section, list the complete dependency chain: 1) Create a PolarDB for MySQL cluster (CreateDBCluster, DBType=MySQL); 2) Create an associated PolarDB application for the cluster (CreateApplication, ApplicationType=polarclaw); 3) Wait for the application status to change to Activated (query through DescribeApplications); 4) Confirm that the application contains the privileged account whose password needs to be reset.
+       * @description > * You can only reset the password of a privileged account in a PolarDB for MySQL cluster.
+       * > * If the privileged account encounters issues, such as unexpected permission revocation (REVOKE), you can reset the permissions of the privileged account to restore normal access. Usage notes: The "Before you begin" section lists the complete dependency chain: 1) Create a PolarDB for MySQL cluster (CreateDBCluster, DBType=MySQL). 2) Create an associated PolarDB application for the cluster (CreateApplication, ApplicationType=polarclaw). 3) Wait until the application status changes to Activated (query by calling DescribeApplications). 4) Confirm that the application contains a privileged account whose password needs to be reset.
        *
        * @param request ResetApplicationAccountPasswordRequest
        * @return ResetApplicationAccountPasswordResponse
@@ -10293,7 +10401,7 @@ namespace Polardb20170801
       Models::UpdateExtensionsResponse updateExtensions(const Models::UpdateExtensionsRequest &request);
 
       /**
-       * @summary Updates the synchronization link for a knowledge base.
+       * @summary Updates a knowledge base synchronization link.
        *
        * @param request UpdateKBSyncLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10302,7 +10410,7 @@ namespace Polardb20170801
       Models::UpdateKBSyncLinkResponse updateKBSyncLinkWithOptions(const Models::UpdateKBSyncLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the synchronization link for a knowledge base.
+       * @summary Updates a knowledge base synchronization link.
        *
        * @param request UpdateKBSyncLinkRequest
        * @return UpdateKBSyncLinkResponse

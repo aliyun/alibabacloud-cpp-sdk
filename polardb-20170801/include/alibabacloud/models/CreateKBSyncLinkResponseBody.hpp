@@ -20,9 +20,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LinkId, linkId_);
       DARABONBA_PTR_TO_JSON(LinkName, linkName_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(SelectionMode, selectionMode_);
+      DARABONBA_PTR_TO_JSON(SelectionRules, selectionRules_);
       DARABONBA_PTR_TO_JSON(SourceDir, sourceDir_);
       DARABONBA_PTR_TO_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
       DARABONBA_PTR_TO_JSON(SyncStatus, syncStatus_);
+      DARABONBA_PTR_TO_JSON(TaskId, taskId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateKBSyncLinkResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientId, clientId_);
@@ -32,9 +35,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LinkId, linkId_);
       DARABONBA_PTR_FROM_JSON(LinkName, linkName_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(SelectionMode, selectionMode_);
+      DARABONBA_PTR_FROM_JSON(SelectionRules, selectionRules_);
       DARABONBA_PTR_FROM_JSON(SourceDir, sourceDir_);
       DARABONBA_PTR_FROM_JSON(SyncIntervalMinutes, syncIntervalMinutes_);
       DARABONBA_PTR_FROM_JSON(SyncStatus, syncStatus_);
+      DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
     };
     CreateKBSyncLinkResponseBody() = default ;
     CreateKBSyncLinkResponseBody(const CreateKBSyncLinkResponseBody &) = default ;
@@ -49,7 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clientId_ == nullptr
         && this->creationTime_ == nullptr && this->description_ == nullptr && this->imPlatform_ == nullptr && this->linkId_ == nullptr && this->linkName_ == nullptr
-        && this->requestId_ == nullptr && this->sourceDir_ == nullptr && this->syncIntervalMinutes_ == nullptr && this->syncStatus_ == nullptr; };
+        && this->requestId_ == nullptr && this->selectionMode_ == nullptr && this->selectionRules_ == nullptr && this->sourceDir_ == nullptr && this->syncIntervalMinutes_ == nullptr
+        && this->syncStatus_ == nullptr && this->taskId_ == nullptr; };
     // clientId Field Functions 
     bool hasClientId() const { return this->clientId_ != nullptr;};
     void deleteClientId() { this->clientId_ = nullptr;};
@@ -99,6 +106,20 @@ namespace Models
     inline CreateKBSyncLinkResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // selectionMode Field Functions 
+    bool hasSelectionMode() const { return this->selectionMode_ != nullptr;};
+    void deleteSelectionMode() { this->selectionMode_ = nullptr;};
+    inline string getSelectionMode() const { DARABONBA_PTR_GET_DEFAULT(selectionMode_, "") };
+    inline CreateKBSyncLinkResponseBody& setSelectionMode(string selectionMode) { DARABONBA_PTR_SET_VALUE(selectionMode_, selectionMode) };
+
+
+    // selectionRules Field Functions 
+    bool hasSelectionRules() const { return this->selectionRules_ != nullptr;};
+    void deleteSelectionRules() { this->selectionRules_ = nullptr;};
+    inline string getSelectionRules() const { DARABONBA_PTR_GET_DEFAULT(selectionRules_, "") };
+    inline CreateKBSyncLinkResponseBody& setSelectionRules(string selectionRules) { DARABONBA_PTR_SET_VALUE(selectionRules_, selectionRules) };
+
+
     // sourceDir Field Functions 
     bool hasSourceDir() const { return this->sourceDir_ != nullptr;};
     void deleteSourceDir() { this->sourceDir_ = nullptr;};
@@ -120,10 +141,19 @@ namespace Models
     inline CreateKBSyncLinkResponseBody& setSyncStatus(string syncStatus) { DARABONBA_PTR_SET_VALUE(syncStatus_, syncStatus) };
 
 
+    // taskId Field Functions 
+    bool hasTaskId() const { return this->taskId_ != nullptr;};
+    void deleteTaskId() { this->taskId_ = nullptr;};
+    inline int32_t getTaskId() const { DARABONBA_PTR_GET_DEFAULT(taskId_, 0) };
+    inline CreateKBSyncLinkResponseBody& setTaskId(int32_t taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
+
+
   protected:
     // The client identifier.
     shared_ptr<string> clientId_ {};
-    // The creation time. The time is displayed in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+    // The creation time.
+    // 
+    // The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
     shared_ptr<string> creationTime_ {};
     // The description of the synchronization link.
     shared_ptr<string> description_ {};
@@ -135,6 +165,10 @@ namespace Models
     shared_ptr<string> linkName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
+    // Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+    shared_ptr<string> selectionMode_ {};
+    // Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+    shared_ptr<string> selectionRules_ {};
     // The address of the source directory for synchronization.
     shared_ptr<string> sourceDir_ {};
     // The synchronization interval, in minutes.
@@ -145,6 +179,8 @@ namespace Models
     // - PAUSED
     // - DELETING
     shared_ptr<string> syncStatus_ {};
+    // The ID of the asynchronous configuration task.
+    shared_ptr<int32_t> taskId_ {};
   };
 
   } // namespace Models

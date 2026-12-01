@@ -84,15 +84,13 @@ namespace Models
 
 
   protected:
-    // The instance edition. Valid values:
-    // - basic: Basic Edition.
-    // - high_performance: High-performance Edition.
+    // The instance edition. Valid values: basic (Basic Edition) and high_performance (High-performance Edition).
     // 
     // This parameter is required.
     shared_ptr<string> paramGroupCategory_ {};
-    // The description of the parameter template.
+    // The parameter template description.
     shared_ptr<string> parameterGroupDesc_ {};
-    // The name of the parameter template.
+    // The parameter template name.
     // 
     // This parameter is required.
     shared_ptr<string> parameterGroupName_ {};

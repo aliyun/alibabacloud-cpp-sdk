@@ -79,11 +79,11 @@ namespace Models
     shared_ptr<string> creditToken_ {};
     // The expiration time.
     // 
-    // The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+    // The time follows the ISO 8601 standard and is in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
     shared_ptr<string> expireTime_ {};
     // The ID of the AI gateway instance.
     shared_ptr<string> gatewayId_ {};
-    // The order ID returned after the order is placed.
+    // The ID of the order returned after the purchase.
     shared_ptr<string> orderId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

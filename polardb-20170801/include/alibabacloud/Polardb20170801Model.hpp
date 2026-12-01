@@ -1087,6 +1087,9 @@
 #include <alibabacloud/models/DescribeSearchParametersRequest.hpp>
 #include <alibabacloud/models/DescribeSearchParametersResponseBody.hpp>
 #include <alibabacloud/models/DescribeSearchParametersResponse.hpp>
+#include <alibabacloud/models/DescribeSearchServerlessConfRequest.hpp>
+#include <alibabacloud/models/DescribeSearchServerlessConfResponseBody.hpp>
+#include <alibabacloud/models/DescribeSearchServerlessConfResponse.hpp>
 #include <alibabacloud/models/DescribeSharedBackupsRequest.hpp>
 #include <alibabacloud/models/DescribeSharedBackupsResponseBody.hpp>
 #include <alibabacloud/models/DescribeSharedBackupsResponse.hpp>
@@ -1144,6 +1147,9 @@
 #include <alibabacloud/models/DisablePolarClawPluginRequest.hpp>
 #include <alibabacloud/models/DisablePolarClawPluginResponseBody.hpp>
 #include <alibabacloud/models/DisablePolarClawPluginResponse.hpp>
+#include <alibabacloud/models/DisableSearchServerlessRequest.hpp>
+#include <alibabacloud/models/DisableSearchServerlessResponseBody.hpp>
+#include <alibabacloud/models/DisableSearchServerlessResponse.hpp>
 #include <alibabacloud/models/EnableAIDBClusterDatasetServiceRequest.hpp>
 #include <alibabacloud/models/EnableAIDBClusterDatasetServiceResponseBody.hpp>
 #include <alibabacloud/models/EnableAIDBClusterDatasetServiceResponse.hpp>
@@ -1177,6 +1183,9 @@
 #include <alibabacloud/models/EnableSQLRateLimitingRulesRequest.hpp>
 #include <alibabacloud/models/EnableSQLRateLimitingRulesResponseBody.hpp>
 #include <alibabacloud/models/EnableSQLRateLimitingRulesResponse.hpp>
+#include <alibabacloud/models/EnableSearchServerlessRequest.hpp>
+#include <alibabacloud/models/EnableSearchServerlessResponseBody.hpp>
+#include <alibabacloud/models/EnableSearchServerlessResponse.hpp>
 #include <alibabacloud/models/EvaluateRegionResourceRequest.hpp>
 #include <alibabacloud/models/EvaluateRegionResourceResponseBody.hpp>
 #include <alibabacloud/models/EvaluateRegionResourceResponse.hpp>
@@ -1500,6 +1509,9 @@
 #include <alibabacloud/models/ModifySearchParametersRequest.hpp>
 #include <alibabacloud/models/ModifySearchParametersResponseBody.hpp>
 #include <alibabacloud/models/ModifySearchParametersResponse.hpp>
+#include <alibabacloud/models/ModifySearchServerlessConfRequest.hpp>
+#include <alibabacloud/models/ModifySearchServerlessConfResponseBody.hpp>
+#include <alibabacloud/models/ModifySearchServerlessConfResponse.hpp>
 #include <alibabacloud/models/ModifySecurityIpsRequest.hpp>
 #include <alibabacloud/models/ModifySecurityIpsResponseBody.hpp>
 #include <alibabacloud/models/ModifySecurityIpsResponse.hpp>

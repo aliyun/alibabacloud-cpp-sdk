@@ -429,7 +429,7 @@ namespace Models
       // 
       // - Prepaid: subscription.
       shared_ptr<string> payType_ {};
-      // The Serverless type. \\`**AgileServerless**\\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
+      // The Serverless type. \`**AgileServerless**\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
       shared_ptr<string> serverlessType_ {};
       // The storage capacity of the instance.
       shared_ptr<int64_t> storageSpace_ {};

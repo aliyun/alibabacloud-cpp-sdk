@@ -92,7 +92,7 @@ namespace Models
     shared_ptr<string> datasetId_ {};
     // The name of the dataset.
     shared_ptr<string> datasetName_ {};
-    // The path of the dataset.
+    // The path to which the dataset belongs.
     shared_ptr<string> path_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

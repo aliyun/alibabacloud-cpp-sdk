@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The ID of the application to back up.
+    // The ID of the application to be backed up.
     // 
     // This parameter is required.
     shared_ptr<string> applicationId_ {};
@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> jobMode_ {};
-    // The ID of the region where the application resides. The server uses the actual region of the application.
+    // The region ID of the region where the application resides. The server uses the actual region of the application.
     shared_ptr<string> regionId_ {};
   };
 
