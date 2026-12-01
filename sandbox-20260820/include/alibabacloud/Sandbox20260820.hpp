@@ -57,6 +57,28 @@ namespace Sandbox20260820
       Models::CreateCustomDomainResponse createCustomDomain(const Models::CreateCustomDomainRequest &request);
 
       /**
+       * @summary Creates a snapshot from a running sandbox.
+       *
+       * @description Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+       *
+       * @param request CreateSnapshotRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSnapshotResponse
+       */
+      Models::CreateSnapshotResponse createSnapshotWithOptions(const Models::CreateSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a snapshot from a running sandbox.
+       *
+       * @description Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+       *
+       * @param request CreateSnapshotRequest
+       * @return CreateSnapshotResponse
+       */
+      Models::CreateSnapshotResponse createSnapshot(const Models::CreateSnapshotRequest &request);
+
+      /**
        * @summary Creates a team.
        *
        * @param request CreateTeamRequest
@@ -203,6 +225,28 @@ namespace Sandbox20260820
        * @return DeleteQuotaResponse
        */
       Models::DeleteQuotaResponse deleteQuota(const Models::DeleteQuotaRequest &request);
+
+      /**
+       * @summary Deletes a snapshot in a specified team.
+       *
+       * @description Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+       *
+       * @param request DeleteSnapshotRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSnapshotResponse
+       */
+      Models::DeleteSnapshotResponse deleteSnapshotWithOptions(const string &snapshotID, const Models::DeleteSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a snapshot in a specified team.
+       *
+       * @description Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+       *
+       * @param request DeleteSnapshotRequest
+       * @return DeleteSnapshotResponse
+       */
+      Models::DeleteSnapshotResponse deleteSnapshot(const string &snapshotID, const Models::DeleteSnapshotRequest &request);
 
       /**
        * @summary Deletes a specified team.
@@ -387,7 +431,7 @@ namespace Sandbox20260820
       /**
        * @summary Queries monitoring metrics.
        *
-       * @description Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+       * @description Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
        *
        * @param tmpReq GetMetricDataRequest
        * @param headers map
@@ -399,7 +443,7 @@ namespace Sandbox20260820
       /**
        * @summary Queries monitoring metrics.
        *
-       * @description Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+       * @description Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
        *
        * @param request GetMetricDataRequest
        * @return GetMetricDataResponse
@@ -409,7 +453,7 @@ namespace Sandbox20260820
       /**
        * @summary Queries resource usage.
        *
-       * @description Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+       * @description Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
        *
        * @param tmpReq GetResourceUsageRequest
        * @param headers map
@@ -421,12 +465,34 @@ namespace Sandbox20260820
       /**
        * @summary Queries resource usage.
        *
-       * @description Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+       * @description Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
        *
        * @param request GetResourceUsageRequest
        * @return GetResourceUsageResponse
        */
       Models::GetResourceUsageResponse getResourceUsage(const Models::GetResourceUsageRequest &request);
+
+      /**
+       * @summary Queries the details of a specified snapshot.
+       *
+       * @description Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+       *
+       * @param request GetSnapshotRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSnapshotResponse
+       */
+      Models::GetSnapshotResponse getSnapshotWithOptions(const string &snapshotID, const Models::GetSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a specified snapshot.
+       *
+       * @description Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+       *
+       * @param request GetSnapshotRequest
+       * @return GetSnapshotResponse
+       */
+      Models::GetSnapshotResponse getSnapshot(const string &snapshotID, const Models::GetSnapshotRequest &request);
 
       /**
        * @summary Queries the details of a specified team.
@@ -535,6 +601,28 @@ namespace Sandbox20260820
        * @return ListQuotaResponse
        */
       Models::ListQuotaResponse listQuota(const Models::ListQuotaRequest &request);
+
+      /**
+       * @summary Performs a paged query for snapshots under an account or a specified team by using paging.
+       *
+       * @description Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+       *
+       * @param tmpReq ListSnapshotsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSnapshotsResponse
+       */
+      Models::ListSnapshotsResponse listSnapshotsWithOptions(const Models::ListSnapshotsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query for snapshots under an account or a specified team by using paging.
+       *
+       * @description Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+       *
+       * @param request ListSnapshotsRequest
+       * @return ListSnapshotsResponse
+       */
+      Models::ListSnapshotsResponse listSnapshots(const Models::ListSnapshotsRequest &request);
 
       /**
        * @summary Queries the team list by using paging.

@@ -122,6 +122,50 @@ CreateCustomDomainResponse Client::createCustomDomain(const CreateCustomDomainRe
 }
 
 /**
+ * @summary Creates a snapshot from a running sandbox.
+ *
+ * @description Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+ *
+ * @param request CreateSnapshotRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSnapshotResponse
+ */
+CreateSnapshotResponse Client::createSnapshotWithOptions(const CreateSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(request.getBody())}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateSnapshot"},
+    {"version" , "2026-08-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/pop/2026-08-20/snapshots")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSnapshotResponse>();
+}
+
+/**
+ * @summary Creates a snapshot from a running sandbox.
+ *
+ * @description Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+ *
+ * @param request CreateSnapshotRequest
+ * @return CreateSnapshotResponse
+ */
+CreateSnapshotResponse Client::createSnapshot(const CreateSnapshotRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createSnapshotWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Creates a team.
  *
  * @param request CreateTeamRequest
@@ -446,6 +490,55 @@ DeleteQuotaResponse Client::deleteQuota(const DeleteQuotaRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return deleteQuotaWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Deletes a snapshot in a specified team.
+ *
+ * @description Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+ *
+ * @param request DeleteSnapshotRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSnapshotResponse
+ */
+DeleteSnapshotResponse Client::deleteSnapshotWithOptions(const string &snapshotID, const DeleteSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTeamID()) {
+    query["teamID"] = request.getTeamID();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSnapshot"},
+    {"version" , "2026-08-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/pop/2026-08-20/snapshots/" , Darabonba::Encode::Encoder::percentEncode(snapshotID))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSnapshotResponse>();
+}
+
+/**
+ * @summary Deletes a snapshot in a specified team.
+ *
+ * @description Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+ *
+ * @param request DeleteSnapshotRequest
+ * @return DeleteSnapshotResponse
+ */
+DeleteSnapshotResponse Client::deleteSnapshot(const string &snapshotID, const DeleteSnapshotRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteSnapshotWithOptions(snapshotID, request, headers, runtime);
 }
 
 /**
@@ -871,7 +964,7 @@ GetCustomDomainResponse Client::getCustomDomain(const string &domainName, const 
 /**
  * @summary Queries monitoring metrics.
  *
- * @description Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+ * @description Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
  *
  * @param tmpReq GetMetricDataRequest
  * @param headers map
@@ -952,7 +1045,7 @@ GetMetricDataResponse Client::getMetricDataWithOptions(const GetMetricDataReques
 /**
  * @summary Queries monitoring metrics.
  *
- * @description Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+ * @description Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
  *
  * @param request GetMetricDataRequest
  * @return GetMetricDataResponse
@@ -966,7 +1059,7 @@ GetMetricDataResponse Client::getMetricData(const GetMetricDataRequest &request)
 /**
  * @summary Queries resource usage.
  *
- * @description Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+ * @description Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
  *
  * @param tmpReq GetResourceUsageRequest
  * @param headers map
@@ -1000,6 +1093,10 @@ GetResourceUsageResponse Client::getResourceUsageWithOptions(const GetResourceUs
 
   if (!!request.hasSandboxPlan()) {
     query["sandboxPlan"] = request.getSandboxPlan();
+  }
+
+  if (!!request.hasSnapshotID()) {
+    query["snapshotID"] = request.getSnapshotID();
   }
 
   if (!!request.hasStartTime()) {
@@ -1039,7 +1136,7 @@ GetResourceUsageResponse Client::getResourceUsageWithOptions(const GetResourceUs
 /**
  * @summary Queries resource usage.
  *
- * @description Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+ * @description Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
  *
  * @param request GetResourceUsageRequest
  * @return GetResourceUsageResponse
@@ -1048,6 +1145,55 @@ GetResourceUsageResponse Client::getResourceUsage(const GetResourceUsageRequest 
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getResourceUsageWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the details of a specified snapshot.
+ *
+ * @description Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+ *
+ * @param request GetSnapshotRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSnapshotResponse
+ */
+GetSnapshotResponse Client::getSnapshotWithOptions(const string &snapshotID, const GetSnapshotRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTeamID()) {
+    query["teamID"] = request.getTeamID();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSnapshot"},
+    {"version" , "2026-08-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/pop/2026-08-20/snapshots/" , Darabonba::Encode::Encoder::percentEncode(snapshotID))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSnapshotResponse>();
+}
+
+/**
+ * @summary Queries the details of a specified snapshot.
+ *
+ * @description Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+ *
+ * @param request GetSnapshotRequest
+ * @return GetSnapshotResponse
+ */
+GetSnapshotResponse Client::getSnapshot(const string &snapshotID, const GetSnapshotRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSnapshotWithOptions(snapshotID, request, headers, runtime);
 }
 
 /**
@@ -1344,6 +1490,85 @@ ListQuotaResponse Client::listQuota(const ListQuotaRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listQuotaWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paged query for snapshots under an account or a specified team by using paging.
+ *
+ * @description Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+ *
+ * @param tmpReq ListSnapshotsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSnapshotsResponse
+ */
+ListSnapshotsResponse Client::listSnapshotsWithOptions(const ListSnapshotsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListSnapshotsShrinkRequest request = ListSnapshotsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasResourceTags()) {
+    request.setResourceTagsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getResourceTags(), "resourceTags", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasName()) {
+    query["name"] = request.getName();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasResourceGroupID()) {
+    query["resourceGroupID"] = request.getResourceGroupID();
+  }
+
+  if (!!request.hasResourceTagsShrink()) {
+    query["resourceTags"] = request.getResourceTagsShrink();
+  }
+
+  if (!!request.hasSandboxID()) {
+    query["sandboxID"] = request.getSandboxID();
+  }
+
+  if (!!request.hasTeamID()) {
+    query["teamID"] = request.getTeamID();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSnapshots"},
+    {"version" , "2026-08-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/pop/2026-08-20/snapshots")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSnapshotsResponse>();
+}
+
+/**
+ * @summary Performs a paged query for snapshots under an account or a specified team by using paging.
+ *
+ * @description Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+ *
+ * @param request ListSnapshotsRequest
+ * @return ListSnapshotsResponse
+ */
+ListSnapshotsResponse Client::listSnapshots(const ListSnapshotsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSnapshotsWithOptions(request, headers, runtime);
 }
 
 /**

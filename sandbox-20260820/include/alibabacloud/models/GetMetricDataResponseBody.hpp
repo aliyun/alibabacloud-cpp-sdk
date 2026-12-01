@@ -69,11 +69,11 @@ namespace Models
 
 
   protected:
-    // The response code. A value of 200 indicates success. If the request fails, the corresponding error code is returned.
+    // The response code. 200 indicates success. If the request fails, the corresponding error code is returned.
     shared_ptr<string> code_ {};
     // The description of the request result.
     shared_ptr<string> message_ {};
-    // The query results of each metric, along with the corresponding time and grouping information.
+    // The query results for each metric. Metrics ending with QuotaRatio return a percentage from 0 to 100. For example, 25 indicates 25%.
     shared_ptr<MetricData> metricData_ {};
     // The unique identifier of the request.
     shared_ptr<string> requestId_ {};

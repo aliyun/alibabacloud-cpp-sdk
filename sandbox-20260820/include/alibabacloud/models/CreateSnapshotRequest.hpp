@@ -1,0 +1,51 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_CREATESNAPSHOTREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_CREATESNAPSHOTREQUEST_HPP_
+#include <darabonba/Core.hpp>
+#include <alibabacloud/models/CreateSnapshotInput.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace Sandbox20260820
+{
+namespace Models
+{
+  class CreateSnapshotRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const CreateSnapshotRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(body, body_);
+    };
+    friend void from_json(const Darabonba::Json& j, CreateSnapshotRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(body, body_);
+    };
+    CreateSnapshotRequest() = default ;
+    CreateSnapshotRequest(const CreateSnapshotRequest &) = default ;
+    CreateSnapshotRequest(CreateSnapshotRequest &&) = default ;
+    CreateSnapshotRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~CreateSnapshotRequest() = default ;
+    CreateSnapshotRequest& operator=(const CreateSnapshotRequest &) = default ;
+    CreateSnapshotRequest& operator=(CreateSnapshotRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->body_ == nullptr; };
+    // body Field Functions 
+    bool hasBody() const { return this->body_ != nullptr;};
+    void deleteBody() { this->body_ = nullptr;};
+    inline const CreateSnapshotInput & getBody() const { DARABONBA_PTR_GET_CONST(body_, CreateSnapshotInput) };
+    inline CreateSnapshotInput getBody() { DARABONBA_PTR_GET(body_, CreateSnapshotInput) };
+    inline CreateSnapshotRequest& setBody(const CreateSnapshotInput & body) { DARABONBA_PTR_SET_VALUE(body_, body) };
+    inline CreateSnapshotRequest& setBody(CreateSnapshotInput && body) { DARABONBA_PTR_SET_RVALUE(body_, body) };
+
+
+  protected:
+    // The request parameters for creating a snapshot.
+    shared_ptr<CreateSnapshotInput> body_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace Sandbox20260820
+#endif

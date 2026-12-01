@@ -154,11 +154,11 @@ namespace Models
 
 
       protected:
-        // The team, template, or other grouping values for this series.
+        // The team, template, or other grouping values corresponding to this series.
         // 
         // This parameter is required.
         shared_ptr<map<string, string>> dimensions_ {};
-        // The data points in chronological order. Only times with metric values are listed.
+        // The data points arranged in chronological order, listing only the times when metric values are available.
         // 
         // This parameter is required.
         shared_ptr<vector<Series::Points>> points_ {};
@@ -190,11 +190,11 @@ namespace Models
 
 
     protected:
-      // The name of the metric in the request.
+      // The name of the metric corresponding to the request.
       // 
       // This parameter is required.
       shared_ptr<string> metricName_ {};
-      // The time series for the metric. An empty array is returned if no data points exist.
+      // The time series for the metric. An empty array is returned if there are no data points.
       // 
       // This parameter is required.
       shared_ptr<vector<Results::Series>> series_ {};
@@ -255,7 +255,7 @@ namespace Models
   protected:
     // The end time of the time series query, exclusive.
     shared_ptr<string> endTime_ {};
-    // The grouping keys used for this query. An empty array is returned if no grouping is applied.
+    // The group keys used for this query. An empty array is returned if no grouping is applied.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> groupBy_ {};
@@ -263,7 +263,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> period_ {};
-    // The result for each requested metric.
+    // The result corresponding to each requested metric.
     // 
     // This parameter is required.
     shared_ptr<vector<MetricData::Results>> results_ {};

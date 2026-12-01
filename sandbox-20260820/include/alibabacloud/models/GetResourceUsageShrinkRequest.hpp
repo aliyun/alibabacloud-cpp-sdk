@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(granularity, granularity_);
       DARABONBA_PTR_TO_JSON(groupBy, groupByShrink_);
       DARABONBA_PTR_TO_JSON(sandboxPlan, sandboxPlan_);
+      DARABONBA_PTR_TO_JSON(snapshotID, snapshotID_);
       DARABONBA_PTR_TO_JSON(startTime, startTime_);
       DARABONBA_PTR_TO_JSON(teamID, teamID_);
       DARABONBA_PTR_TO_JSON(templateID, templateID_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(granularity, granularity_);
       DARABONBA_PTR_FROM_JSON(groupBy, groupByShrink_);
       DARABONBA_PTR_FROM_JSON(sandboxPlan, sandboxPlan_);
+      DARABONBA_PTR_FROM_JSON(snapshotID, snapshotID_);
       DARABONBA_PTR_FROM_JSON(startTime, startTime_);
       DARABONBA_PTR_FROM_JSON(teamID, teamID_);
       DARABONBA_PTR_FROM_JSON(templateID, templateID_);
@@ -44,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->endTime_ == nullptr
-        && this->granularity_ == nullptr && this->groupByShrink_ == nullptr && this->sandboxPlan_ == nullptr && this->startTime_ == nullptr && this->teamID_ == nullptr
-        && this->templateID_ == nullptr && this->usageNamesShrink_ == nullptr; };
+        && this->granularity_ == nullptr && this->groupByShrink_ == nullptr && this->sandboxPlan_ == nullptr && this->snapshotID_ == nullptr && this->startTime_ == nullptr
+        && this->teamID_ == nullptr && this->templateID_ == nullptr && this->usageNamesShrink_ == nullptr; };
     // endTime Field Functions 
     bool hasEndTime() const { return this->endTime_ != nullptr;};
     void deleteEndTime() { this->endTime_ = nullptr;};
@@ -72,6 +74,13 @@ namespace Models
     void deleteSandboxPlan() { this->sandboxPlan_ = nullptr;};
     inline string getSandboxPlan() const { DARABONBA_PTR_GET_DEFAULT(sandboxPlan_, "") };
     inline GetResourceUsageShrinkRequest& setSandboxPlan(string sandboxPlan) { DARABONBA_PTR_SET_VALUE(sandboxPlan_, sandboxPlan) };
+
+
+    // snapshotID Field Functions 
+    bool hasSnapshotID() const { return this->snapshotID_ != nullptr;};
+    void deleteSnapshotID() { this->snapshotID_ = nullptr;};
+    inline string getSnapshotID() const { DARABONBA_PTR_GET_DEFAULT(snapshotID_, "") };
+    inline GetResourceUsageShrinkRequest& setSnapshotID(string snapshotID) { DARABONBA_PTR_SET_VALUE(snapshotID_, snapshotID) };
 
 
     // startTime Field Functions 
@@ -103,30 +112,29 @@ namespace Models
 
 
   protected:
-    // The end time of the query. This time is exclusive. Specify the time on the hour in UTC. The latest allowed time is the start of the current hour. You can query data for a maximum of 7 days at a time. The end time must be later than the start time.
+    // The end time of the query. This time is exclusive. Specify a full hour in UTC. The latest allowed time is the start of the current hour. You can query a maximum of 7 days at a time. The end time must be later than the start time.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The granularity at which usage data is aggregated. Valid values:
-    // - All: Aggregates the cumulative usage over the entire query period.
-    // - Hour: Aggregates the usage by hour.
-    // - Day: Aggregates the usage every 24 hours starting from the startTime. The last period may be less than 24 hours.
+    // The granularity for aggregating usage. Set to All to view the cumulative usage for the entire query interval. Set to Hour to view hourly usage. Set to Day to aggregate usage every 24 hours from the start time. The last interval can be less than 24 hours.
     // 
     // This parameter is required.
     shared_ptr<string> granularity_ {};
-    // The keys used to group the results. You can specify any combination of teamID, templateID, and sandboxPlan. Each key can be specified only once. If you do not specify this parameter, the results are aggregated over the entire query scope.
+    // Specifies the keys by which to group the results. You can use any combination of teamID, templateID, snapshotID, and sandboxPlan. Each key can be specified only once. If this parameter is not specified, the results are aggregated for the entire query range. If you group by snapshotID, only the usage associated with snapshots is returned.
     shared_ptr<string> groupByShrink_ {};
-    // The sandbox edition to query. Valid values: eco, std, pro, and ent.
+    // The sandbox plan to query. Valid values: eco, std, pro, and ent.
     shared_ptr<string> sandboxPlan_ {};
-    // The start time of the query. This time is inclusive. Specify the time on the hour in UTC, such as 00:00 UTC.
+    // The ID of the snapshot for which you want to query historical usage.
+    shared_ptr<string> snapshotID_ {};
+    // The start time of the query. This time is inclusive. Specify a full hour in UTC, such as 00:00 UTC.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The ID of the team to query. If you do not specify this parameter, the usage of the current account is queried.
+    // Specifies the team ID. Required when querying by team. If this parameter is omitted, the usage of the current account is queried.
     shared_ptr<string> teamID_ {};
     // The ID of the template to query. You must also specify the teamID to which the template belongs.
     shared_ptr<string> templateID_ {};
-    // The usage items to query. You can specify 1 to 6 different usage items in a single request. CPU usage items include cpuActive and cpuIdle. Memory usage items include memoryActive and memoryIdle. Disk usage items include disk and diskDeepSleep. The disk item includes the usage of deep sleep disks.
+    // Specifies 1 to 8 different usage item names for each request. For available usage items, refer to the resource usage metrics catalog.
     // 
     // This parameter is required.
     shared_ptr<string> usageNamesShrink_ {};

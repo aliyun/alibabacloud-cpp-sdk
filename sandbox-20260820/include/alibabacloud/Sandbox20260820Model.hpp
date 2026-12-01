@@ -101,6 +101,9 @@
 #include <alibabacloud/models/CreateApiKeyResponse.hpp>
 #include <alibabacloud/models/CreateCustomDomainRequest.hpp>
 #include <alibabacloud/models/CreateCustomDomainResponse.hpp>
+#include <alibabacloud/models/CreateSnapshotRequest.hpp>
+#include <alibabacloud/models/CreateSnapshotResponseBody.hpp>
+#include <alibabacloud/models/CreateSnapshotResponse.hpp>
 #include <alibabacloud/models/CreateTeamRequest.hpp>
 #include <alibabacloud/models/CreateTeamResponseBody.hpp>
 #include <alibabacloud/models/CreateTeamResponse.hpp>
@@ -125,6 +128,9 @@
 #include <alibabacloud/models/DeleteQuotaRequest.hpp>
 #include <alibabacloud/models/DeleteQuotaResponseBody.hpp>
 #include <alibabacloud/models/DeleteQuotaResponse.hpp>
+#include <alibabacloud/models/DeleteSnapshotRequest.hpp>
+#include <alibabacloud/models/DeleteSnapshotResponseBody.hpp>
+#include <alibabacloud/models/DeleteSnapshotResponse.hpp>
 #include <alibabacloud/models/DeleteTeamRequest.hpp>
 #include <alibabacloud/models/DeleteTeamResponseBody.hpp>
 #include <alibabacloud/models/DeleteTeamResponse.hpp>
@@ -161,6 +167,9 @@
 #include <alibabacloud/models/GetResourceUsageShrinkRequest.hpp>
 #include <alibabacloud/models/GetResourceUsageResponseBody.hpp>
 #include <alibabacloud/models/GetResourceUsageResponse.hpp>
+#include <alibabacloud/models/GetSnapshotRequest.hpp>
+#include <alibabacloud/models/GetSnapshotResponseBody.hpp>
+#include <alibabacloud/models/GetSnapshotResponse.hpp>
 #include <alibabacloud/models/GetTeamRequest.hpp>
 #include <alibabacloud/models/GetTeamResponseBody.hpp>
 #include <alibabacloud/models/GetTeamResponse.hpp>
@@ -179,6 +188,10 @@
 #include <alibabacloud/models/ListQuotaRequest.hpp>
 #include <alibabacloud/models/ListQuotaResponseBody.hpp>
 #include <alibabacloud/models/ListQuotaResponse.hpp>
+#include <alibabacloud/models/ListSnapshotsRequest.hpp>
+#include <alibabacloud/models/ListSnapshotsShrinkRequest.hpp>
+#include <alibabacloud/models/ListSnapshotsResponseBody.hpp>
+#include <alibabacloud/models/ListSnapshotsResponse.hpp>
 #include <alibabacloud/models/ListTeamsRequest.hpp>
 #include <alibabacloud/models/ListTeamsResponseBody.hpp>
 #include <alibabacloud/models/ListTeamsResponse.hpp>

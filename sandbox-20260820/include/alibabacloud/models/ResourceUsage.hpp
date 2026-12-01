@@ -132,15 +132,15 @@ namespace Models
 
 
         protected:
-          // The end time of this usage statistics period, exclusive.
+          // The end time of the usage statistics for this bucket, exclusive.
           // 
           // This parameter is required.
           shared_ptr<string> endTime_ {};
-          // The cumulative usage within this time period. The unit is specified by unit.
+          // The accumulated usage during this time bucket. The unit is specified in the unit field.
           // 
           // This parameter is required.
           shared_ptr<double> quantity_ {};
-          // The start time of this usage statistics period, inclusive.
+          // The start time of the usage statistics for this bucket, inclusive.
           // 
           // This parameter is required.
           shared_ptr<string> startTime_ {};
@@ -179,11 +179,11 @@ namespace Models
 
 
       protected:
-        // The hourly or daily usage arranged in chronological order. Only time periods with records are returned. This field is omitted when granularity is set to All.
+        // The hourly or daily time buckets with usage data, returned in chronological order. An empty array is returned if no buckets are available. This field is omitted if the granularity is All.
         shared_ptr<vector<Items::Buckets>> buckets_ {};
-        // The cumulative usage of this usage item over the entire query interval. This field is omitted if there are no usage records for the item within the interval.
+        // The accumulated usage for the entire query interval. This field is omitted if no accumulated value is available. A value of 0 indicates that the accumulated usage is zero.
         shared_ptr<double> total_ {};
-        // The unit of usage. The unit is CoreSecond for CPU, and GiBSecond for memory and cloud disks.
+        // The unit of usage. The unit is CoreSecond for CPU, and GiBSecond for memory and disks.
         // 
         // This parameter is required.
         shared_ptr<string> unit_ {};
@@ -214,11 +214,11 @@ namespace Models
 
 
     protected:
-      // The team, template, or sandbox version corresponding to the usage of this group.
+      // The team, template, snapshot, or sandbox version corresponding to the usage in this group.
       // 
       // This parameter is required.
       shared_ptr<map<string, string>> dimensions_ {};
-      // The query result for each requested usage item in this group.
+      // The query results for each requested usage item in this group.
       // 
       // This parameter is required.
       shared_ptr<vector<Groups::Items>> items_ {};
@@ -274,11 +274,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> granularity_ {};
-    // The grouping key used for this query. An empty array is returned when no grouping is applied.
+    // The grouping keys used for this query. This is an empty array if no grouping is applied.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> groupBy_ {};
-    // The usage for each group. If no grouping is applied, the usage for the entire query range is returned. An empty array is returned if there are no usage records within the query range.
+    // The usage for each group. If no grouping is applied, the usage is aggregated across the entire query range. An empty array is returned if no matching groups are found.
     // 
     // This parameter is required.
     shared_ptr<vector<ResourceUsage::Groups>> groups_ {};
