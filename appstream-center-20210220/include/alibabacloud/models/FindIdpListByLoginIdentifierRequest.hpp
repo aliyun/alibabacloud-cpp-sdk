@@ -118,15 +118,25 @@ namespace Models
 
 
   protected:
+    // The features supported by the client.
     shared_ptr<map<string, string>> availableFeatures_ {};
+    // The custom client identifier used to distinguish different applications.
     shared_ptr<string> clientChannel_ {};
+    // The custom unique ID of the client.
     shared_ptr<string> clientId_ {};
+    // The IP address of the client.
     shared_ptr<string> clientIp_ {};
+    // The operating system of the client.
     shared_ptr<string> clientOS_ {};
+    // The client version of the application.
     shared_ptr<string> clientVersion_ {};
+    // The enterprise identifier.
+    // 
     // This parameter is required.
     shared_ptr<string> loginIdentifier_ {};
+    // The supported logon types.
     shared_ptr<vector<string>> supportTypes_ {};
+    // The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.
     shared_ptr<string> uuid_ {};
   };
 

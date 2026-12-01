@@ -125,7 +125,9 @@ namespace Models
 
 
     protected:
+      // The network connectivity type of the client.
       shared_ptr<string> accessType_ {};
+      // The enterprise ID.
       shared_ptr<string> tenantAlias_ {};
     };
 
@@ -185,9 +187,13 @@ namespace Models
 
 
     protected:
+      // The email address used for identity verification.
       shared_ptr<string> email_ {};
+      // The lock duration. Unit: seconds.
       shared_ptr<int64_t> lastLockDuration_ {};
+      // Indicates whether the user is locked.
       shared_ptr<bool> locked_ {};
+      // The mobile phone number used for identity verification.
       shared_ptr<string> phone_ {};
     };
 
@@ -231,7 +237,9 @@ namespace Models
 
 
     protected:
+      // The required password content.
       shared_ptr<vector<string>> tenantAlternativeChars_ {};
+      // The required password length.
       shared_ptr<int32_t> tenantPasswordLength_ {};
     };
 
@@ -273,7 +281,9 @@ namespace Models
 
 
     protected:
+      // The MFA verification type.
       shared_ptr<string> name_ {};
+      // The value of the CurrentStage parameter after the MFA type is selected.
       shared_ptr<string> stage_ {};
     };
 
@@ -500,34 +510,73 @@ namespace Models
 
 
   protected:
+    // The network connectivity type of the client.
     shared_ptr<string> accessType_ {};
+    // The account type, which can be a convenience account or an AD domain account.
     shared_ptr<string> accountType_ {};
+    // The AD office network address.
     shared_ptr<string> adDomain_ {};
+    // The email address of the user. It is returned along with the LoginToken after logon.
+    // 
+    // - If the account is a convenience account, the email address specified when the convenience account was created is returned.
+    // - If the account is an AD domain account, the email address is returned in the following format: username@AD domain name.
     shared_ptr<string> email_ {};
+    // The username of the convenience account or the AD username.
     shared_ptr<string> endUserId_ {};
+    // The configuration ID of the identity source to which the user belongs.
     shared_ptr<string> idpId_ {};
+    // > This parameter is not publicly available.
     shared_ptr<string> industry_ {};
+    // The token used to keep the user logged on. If the logon is successful and the user enables the keep logged on option, the operation returns the `KeepAliveToken`. If the keep logged on option is not enabled, an empty value is returned.
     shared_ptr<string> keepAliveToken_ {};
+    // The properties of the convenience account. If the account is an AD domain account, an empty value is returned.
     shared_ptr<string> label_ {};
+    // The logon token.
     shared_ptr<string> loginToken_ {};
+    // The available MFA verification types when MFA verification is triggered.
     shared_ptr<vector<GetLoginTokenResponseBody::MfaTypeList>> mfaTypeList_ {};
+    // The expected next stage. For example, if the administrator enables MFA authentication in the Wuying Workspace Enterprise Edition console, after the username and password authentication is passed (that is, after the `ADPassword` stage), this parameter returns `MFAVerify`, indicating that MFA authentication is required.
+    // 
+    // > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
     shared_ptr<string> nextStage_ {};
+    // The nickname of the user.
     shared_ptr<string> nickName_ {};
+    // The office network information corresponding to the AD after AD logon.
     shared_ptr<vector<string>> officeSites_ {};
+    // The password policy.
     shared_ptr<GetLoginTokenResponseBody::PasswordStrategy> passwordStrategy_ {};
+    // The mobile phone number of the convenience account. If the account is an AD domain account, an empty value is returned.
     shared_ptr<string> phone_ {};
+    // > This parameter is not publicly available.
     shared_ptr<map<string, string>> props_ {};
+    // The QR code of the secret key used to attach a virtual MFA device. Base64 encoding is used. This parameter can be empty and is used in the `MFABind` stage.
+    // 
+    // > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
     shared_ptr<string> qrCodePng_ {};
+    // The reason for logon failure.
     shared_ptr<string> reason_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The information related to logon risk identification. If a risk is detected, identity verification is required through the returned email address or mobile phone number.
+    // Call the `SendVerifyCode` operation to send a verification code to the returned mobile phone number or email address, and then call the `GetLoginToken` operation with the `CurrentStage` parameter set to `VerifyForRisk` to verify the identity.
     shared_ptr<GetLoginTokenResponseBody::RiskVerifyInfo> riskVerifyInfo_ {};
+    // The secret key used to attach a virtual MFA device. This parameter is used in the `MFABind` stage.
+    // 
+    // > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
     shared_ptr<string> secret_ {};
+    // The session ID. This parameter is returned only when the GetLoginToken operation is called for the first time in the same session. If multiple authentications are required, this parameter must be passed in subsequent stages.
     shared_ptr<string> sessionId_ {};
+    // The name of the enterprise identifier for logon.
     shared_ptr<string> tenantAlias_ {};
+    // The Alibaba Cloud account ID. This parameter is used for hardware terminal identification.
     shared_ptr<int64_t> tenantId_ {};
+    // The enterprise ID information. In the mobile phone number logon scenario, a single mobile phone number may be authorized to log on to multiple enterprise IDs. In this case, you must pass `CurrentState:PhoneVerifyTenantSelect` to select one of the enterprise IDs for logon.
     shared_ptr<vector<GetLoginTokenResponseBody::TenantInfos>> tenantInfos_ {};
+    // The VPC region ID. This parameter is used for private network logon.
     shared_ptr<string> vpcRegionId_ {};
+    // > This parameter is not publicly available.
     shared_ptr<string> windowDisplayMode_ {};
+    // The globally unique ID of the user.
     shared_ptr<string> wyId_ {};
   };
 

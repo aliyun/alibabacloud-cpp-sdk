@@ -2,11 +2,13 @@
 #include <alibabacloud/AppstreamCenter20210220.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,7 +19,10 @@ namespace AppstreamCenter20210220
 {
 
 AlibabaCloud::AppstreamCenter20210220::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "";
+  this->_productId = "appstream-center";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("appstream-center", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -36,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 终端用户登出
+ * @summary Logs out the client and destroys the logon credential.
  *
  * @param request ClientUserLogoutRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -83,7 +88,7 @@ ClientUserLogoutResponse Client::clientUserLogoutWithOptions(const ClientUserLog
 }
 
 /**
- * @summary 终端用户登出
+ * @summary Logs out the client and destroys the logon credential.
  *
  * @param request ClientUserLogoutRequest
  * @return ClientUserLogoutResponse
@@ -94,7 +99,7 @@ ClientUserLogoutResponse Client::clientUserLogout(const ClientUserLogoutRequest 
 }
 
 /**
- * @summary Queries the information about identity providers by logon identifier.
+ * @summary Queries the logon configuration information of an office network or enterprise identifier for a client.
  *
  * @param tmpReq FindIdpListByLoginIdentifierRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -165,7 +170,7 @@ FindIdpListByLoginIdentifierResponse Client::findIdpListByLoginIdentifierWithOpt
 }
 
 /**
- * @summary Queries the information about identity providers by logon identifier.
+ * @summary Queries the logon configuration information of an office network or enterprise identifier for a client.
  *
  * @param request FindIdpListByLoginIdentifierRequest
  * @return FindIdpListByLoginIdentifierResponse
@@ -176,7 +181,7 @@ FindIdpListByLoginIdentifierResponse Client::findIdpListByLoginIdentifier(const 
 }
 
 /**
- * @summary Queries a logon token using an enterprise identifier.
+ * @summary Retrieves logon credentials by using an enterprise identifier.
  *
  * @param tmpReq GetLoginTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -237,6 +242,10 @@ GetLoginTokenResponse Client::getLoginTokenWithOptions(const GetLoginTokenReques
 
   if (!!request.hasCurrentStage()) {
     query["CurrentStage"] = request.getCurrentStage();
+  }
+
+  if (!!request.hasDeviceInvitationCode()) {
+    query["DeviceInvitationCode"] = request.getDeviceInvitationCode();
   }
 
   if (!!request.hasDirectoryId()) {
@@ -369,7 +378,7 @@ GetLoginTokenResponse Client::getLoginTokenWithOptions(const GetLoginTokenReques
 }
 
 /**
- * @summary Queries a logon token using an enterprise identifier.
+ * @summary Retrieves logon credentials by using an enterprise identifier.
  *
  * @param request GetLoginTokenRequest
  * @return GetLoginTokenResponse
@@ -380,7 +389,7 @@ GetLoginTokenResponse Client::getLoginToken(const GetLoginTokenRequest &request)
 }
 
 /**
- * @summary Obtains an STS token.
+ * @summary Retrieves the Wuying STS token (temporary identity credential).
  *
  * @param request GetStsTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -431,7 +440,7 @@ GetStsTokenResponse Client::getStsTokenWithOptions(const GetStsTokenRequest &req
 }
 
 /**
- * @summary Obtains an STS token.
+ * @summary Retrieves the Wuying STS token (temporary identity credential).
  *
  * @param request GetStsTokenRequest
  * @return GetStsTokenResponse
@@ -442,7 +451,9 @@ GetStsTokenResponse Client::getStsToken(const GetStsTokenRequest &request) {
 }
 
 /**
- * @summary Refreshes a logon token.
+ * @summary Refreshes a logon credential.
+ *
+ * @description A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
  *
  * @param request RefreshLoginTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -505,7 +516,9 @@ RefreshLoginTokenResponse Client::refreshLoginTokenWithOptions(const RefreshLogi
 }
 
 /**
- * @summary Refreshes a logon token.
+ * @summary Refreshes a logon credential.
+ *
+ * @description A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
  *
  * @param request RefreshLoginTokenRequest
  * @return RefreshLoginTokenResponse

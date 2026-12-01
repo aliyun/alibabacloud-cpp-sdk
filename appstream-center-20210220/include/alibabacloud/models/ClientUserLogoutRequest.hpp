@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The client ID.
     shared_ptr<string> clientId_ {};
+    // The logon token. This parameter is required. If this parameter is not specified or is left empty, the API returns InvalidParameter.loginToken (HTTP 400). You can call the GetLoginToken or GetStsToken operation to obtain a valid credential.
     shared_ptr<string> loginToken_ {};
+    // The office network ID.
     shared_ptr<string> officeSiteId_ {};
+    // The site to which the account belongs.
     shared_ptr<string> profileRegion_ {};
+    // The ID of the logon session.
     shared_ptr<string> sessionId_ {};
   };
 

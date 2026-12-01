@@ -105,11 +105,17 @@ namespace Models
 
 
     protected:
+      // The end user ID.
       shared_ptr<string> endUserId_ {};
+      // The logon token.
       shared_ptr<string> loginToken_ {};
+      // The region where the user profile is stored.
       shared_ptr<string> profileRegion_ {};
+      // The logon session ID.
       shared_ptr<string> sessionId_ {};
+      // The temporary identity credential.
       shared_ptr<string> stsToken_ {};
+      // The tenant ID (Alibaba Cloud account UID).
       shared_ptr<int64_t> tenantId_ {};
     };
 
@@ -132,7 +138,9 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The details of the temporary identity credential.
     shared_ptr<GetStsTokenResponseBody::StsTokenModel> stsTokenModel_ {};
   };
 

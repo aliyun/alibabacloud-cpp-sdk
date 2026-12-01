@@ -21,7 +21,7 @@ namespace AppstreamCenter20210220
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary 终端用户登出
+       * @summary Logs out the client and destroys the logon credential.
        *
        * @param request ClientUserLogoutRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace AppstreamCenter20210220
       Models::ClientUserLogoutResponse clientUserLogoutWithOptions(const Models::ClientUserLogoutRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 终端用户登出
+       * @summary Logs out the client and destroys the logon credential.
        *
        * @param request ClientUserLogoutRequest
        * @return ClientUserLogoutResponse
@@ -38,7 +38,7 @@ namespace AppstreamCenter20210220
       Models::ClientUserLogoutResponse clientUserLogout(const Models::ClientUserLogoutRequest &request);
 
       /**
-       * @summary Queries the information about identity providers by logon identifier.
+       * @summary Queries the logon configuration information of an office network or enterprise identifier for a client.
        *
        * @param tmpReq FindIdpListByLoginIdentifierRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace AppstreamCenter20210220
       Models::FindIdpListByLoginIdentifierResponse findIdpListByLoginIdentifierWithOptions(const Models::FindIdpListByLoginIdentifierRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about identity providers by logon identifier.
+       * @summary Queries the logon configuration information of an office network or enterprise identifier for a client.
        *
        * @param request FindIdpListByLoginIdentifierRequest
        * @return FindIdpListByLoginIdentifierResponse
@@ -55,7 +55,7 @@ namespace AppstreamCenter20210220
       Models::FindIdpListByLoginIdentifierResponse findIdpListByLoginIdentifier(const Models::FindIdpListByLoginIdentifierRequest &request);
 
       /**
-       * @summary Queries a logon token using an enterprise identifier.
+       * @summary Retrieves logon credentials by using an enterprise identifier.
        *
        * @param tmpReq GetLoginTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +64,7 @@ namespace AppstreamCenter20210220
       Models::GetLoginTokenResponse getLoginTokenWithOptions(const Models::GetLoginTokenRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a logon token using an enterprise identifier.
+       * @summary Retrieves logon credentials by using an enterprise identifier.
        *
        * @param request GetLoginTokenRequest
        * @return GetLoginTokenResponse
@@ -72,7 +72,7 @@ namespace AppstreamCenter20210220
       Models::GetLoginTokenResponse getLoginToken(const Models::GetLoginTokenRequest &request);
 
       /**
-       * @summary Obtains an STS token.
+       * @summary Retrieves the Wuying STS token (temporary identity credential).
        *
        * @param request GetStsTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -81,7 +81,7 @@ namespace AppstreamCenter20210220
       Models::GetStsTokenResponse getStsTokenWithOptions(const Models::GetStsTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains an STS token.
+       * @summary Retrieves the Wuying STS token (temporary identity credential).
        *
        * @param request GetStsTokenRequest
        * @return GetStsTokenResponse
@@ -89,7 +89,9 @@ namespace AppstreamCenter20210220
       Models::GetStsTokenResponse getStsToken(const Models::GetStsTokenRequest &request);
 
       /**
-       * @summary Refreshes a logon token.
+       * @summary Refreshes a logon credential.
+       *
+       * @description A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
        *
        * @param request RefreshLoginTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -98,7 +100,9 @@ namespace AppstreamCenter20210220
       Models::RefreshLoginTokenResponse refreshLoginTokenWithOptions(const Models::RefreshLoginTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Refreshes a logon token.
+       * @summary Refreshes a logon credential.
+       *
+       * @description A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
        *
        * @param request RefreshLoginTokenRequest
        * @return RefreshLoginTokenResponse

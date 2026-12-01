@@ -106,10 +106,15 @@ namespace Models
 
 
     protected:
+      // The allowed network connectivity for the client.
       shared_ptr<string> accessType_ {};
+      // Specifies whether to use ciphertext parameters for logon.
       shared_ptr<string> isLoginByCipherParam_ {};
+      // Specifies whether to prefer VPC access.
       shared_ptr<bool> preferVpcAccess_ {};
+      // The enterprise identifier.
       shared_ptr<string> tenantAlias_ {};
+      // The VPC access address.
       shared_ptr<string> vpcAccessAddress_ {};
     };
 
@@ -197,12 +202,19 @@ namespace Models
 
 
     protected:
+      // The allowed network connectivity for the client.
       shared_ptr<string> accessType_ {};
+      // The office network ID.
       shared_ptr<string> officeSiteId_ {};
+      // Specifies whether to prefer VPC access.
       shared_ptr<bool> preferVpcAccess_ {};
+      // The BID of the account to which the office network belongs.
       shared_ptr<string> providerId_ {};
+      // The region ID.
       shared_ptr<string> regionId_ {};
+      // The SSO service URL.
       shared_ptr<string> ssoServiceUrl_ {};
+      // The VPC access address.
       shared_ptr<string> vpcAccessAddress_ {};
     };
 
@@ -308,14 +320,23 @@ namespace Models
 
 
     protected:
+      // The account type.
       shared_ptr<string> accountType_ {};
+      // The cookies that the client needs to write to the application to implement in-app single sign-on by using cookies.
       shared_ptr<string> cookies_ {};
+      // The configuration ID of the identity provider to which the user belongs.
       shared_ptr<string> idpId_ {};
+      // The name of the user identity provider.
       shared_ptr<string> idpName_ {};
+      // The English name.
       shared_ptr<string> idpNameEN_ {};
+      // The resource provider to which the application belongs.
       shared_ptr<string> idpProvider_ {};
+      // Specifies whether to redirect to the browser for logon.
       shared_ptr<string> jumpSwitch_ {};
+      // The SSO protocol type.
       shared_ptr<string> ssoProtocol_ {};
+      // The SSO service URL.
       shared_ptr<string> ssoServiceUrl_ {};
     };
 
@@ -372,11 +393,17 @@ namespace Models
 
 
   protected:
+    // The identity provider information.
     shared_ptr<vector<FindIdpListByLoginIdentifierResponseBody::IdpInfos>> idpInfos_ {};
+    // The queried office network information.
     shared_ptr<FindIdpListByLoginIdentifierResponseBody::OfficeSiteInfo> officeSiteInfo_ {};
+    // The central service request URL, used for service high availability scenarios.
     shared_ptr<map<string, string>> popRegionConfig_ {};
+    // The site to which the account belongs.
     shared_ptr<string> profileRegion_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The enterprise identifier information.
     shared_ptr<FindIdpListByLoginIdentifierResponseBody::TenantAliasInfo> tenantAliasInfo_ {};
   };
 
