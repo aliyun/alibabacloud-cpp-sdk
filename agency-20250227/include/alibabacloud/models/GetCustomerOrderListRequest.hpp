@@ -209,22 +209,22 @@ namespace Models
   protected:
     // The customer account.
     shared_ptr<string> customerAccount_ {};
-    // The customer UID.
+    // The UID of the customer.
     shared_ptr<int64_t> customerUid_ {};
-    // The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+    // The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
     shared_ptr<int64_t> orderCreateAfter_ {};
-    // The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+    // The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
     shared_ptr<int64_t> orderCreateBefore_ {};
     // The order ID.
     shared_ptr<int64_t> orderId_ {};
-    // The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+    // The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
     shared_ptr<int64_t> orderPayAfter_ {};
-    // The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+    // The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
     shared_ptr<int64_t> orderPayBefore_ {};
     // The order status. Valid values:
-    // - 1: unpaid
-    // - 2: canceled
-    // - 3: paid.
+    // - 1: Unpaid.
+    // - 2: Canceled.
+    // - 3: Paid.
     shared_ptr<int32_t> orderStatus_ {};
     // The list of order types.
     shared_ptr<vector<string>> orderTypeList_ {};
@@ -232,7 +232,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The page size.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
@@ -240,9 +240,9 @@ namespace Models
     shared_ptr<double> payAmountAfter_ {};
     // The maximum actual payment amount.
     shared_ptr<double> payAmountBefore_ {};
-    // The payment type. Valid values:
-    // - 1: non-delegated payment
-    // - 2: delegated payment.
+    // The payment method. Valid values:
+    // - 1: Self-paid.
+    // - 2: Paid on behalf.
     shared_ptr<int32_t> payType_ {};
     // The product code.
     shared_ptr<string> productCode_ {};
@@ -250,8 +250,9 @@ namespace Models
     shared_ptr<string> productName_ {};
     // The opportunity ID.
     shared_ptr<int64_t> projectId_ {};
-    // The employee who follows up with the customer.
+    // The RAM account of the customer manager.
     shared_ptr<string> ramAccountForCustomerManager_ {};
+    // The transaction mode.
     shared_ptr<int32_t> rebateType_ {};
   };
 

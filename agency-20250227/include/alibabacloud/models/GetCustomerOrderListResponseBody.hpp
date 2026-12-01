@@ -254,26 +254,23 @@ namespace Models
       shared_ptr<string> customerAccount_ {};
       // The customer classification.
       shared_ptr<string> customerClassification_ {};
-      // The customer UID.
+      // The UID of the customer.
       shared_ptr<int64_t> customerUid_ {};
-      // The coupon amount.
+      // The voucher amount.
       shared_ptr<double> deductedAmountByCoupons_ {};
       // The discounted price.
       shared_ptr<double> discountedPrice_ {};
       // The order ID.
       shared_ptr<int64_t> orderId_ {};
-      // The order status. Valid values:
-      // - 1: unpaid
-      // - 2: paid
-      // - 3: canceled.
+      // The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.
       shared_ptr<int32_t> orderStatus_ {};
-      // The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.
+      // The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.
       shared_ptr<string> orderType_ {};
       // The payment time.
       shared_ptr<string> paidAt_ {};
-      // The payment type. Valid values:
-      // - 1: non-delegated payment
-      // - 2: delegated payment.
+      // The payment method. Valid values:
+      // - 1: Self-paid.
+      // - 2: Paid on behalf.
       shared_ptr<int32_t> payType_ {};
       // The original price or list price.
       shared_ptr<double> price_ {};
@@ -283,8 +280,9 @@ namespace Models
       shared_ptr<string> productName_ {};
       // The opportunity ID.
       shared_ptr<int64_t> projectId_ {};
-      // The employee who follows up with the customer.
+      // The RAM account of the customer manager.
       shared_ptr<vector<string>> ramAccountForCustomerManagers_ {};
+      // The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.
       shared_ptr<int32_t> rebateType_ {};
     };
 
@@ -364,7 +362,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -376,11 +374,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The total number of entries.
     shared_ptr<int32_t> total_ {};
