@@ -88,15 +88,15 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
+    // The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.
     shared_ptr<string> xGWAccess_ {};
-    // The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.
+    // The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.
     shared_ptr<string> xGWNonce_ {};
-    // The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.
+    // The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.
     shared_ptr<string> xGWSignature_ {};
-    // The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
+    // The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.
     shared_ptr<string> xGWTimestamp_ {};
-    // Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.
+    // The required customer request correlation ID. Exactly one ID is allowed, matching the pattern `[A-Za-z0-9._:-]{1,128}`. The `gw-ingress-` reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.
     // 
     // This parameter is required.
     shared_ptr<string> xRequestId_ {};

@@ -91,9 +91,9 @@ namespace Models
 
 
     protected:
-      // The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.
+      // The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on `code` rather than relying on the full text of `message`. A numeric business code of 500 does not necessarily mean the HTTP status is 500.
       Darabonba::Json code_ {};
-      // The descriptive text of the business error.
+      // The description text of the business error.
       shared_ptr<string> message_ {};
       // The business request correlation ID for failed calls, used to troubleshoot issues.
       shared_ptr<string> requestId_ {};
@@ -223,9 +223,9 @@ namespace Models
 
 
           protected:
-            // The optional content. The structure varies based on the card type. Image-text cards may contain resources.
+            // The optional content. The structure varies with the card type. Image-text cards may contain resources.
             Darabonba::Json content_ {};
-            // Associates with the card reference in the body. The same ID represents the same card.
+            // Associates with the card reference in the body. The same identifier represents the same card.
             shared_ptr<string> sourceSeq_ {};
             // Selects the card display component based on the type.
             shared_ptr<string> type_ {};
@@ -273,15 +273,15 @@ namespace Models
 
 
         protected:
-          // The context title used to display the current process. For the processing status, refer to the status of the corresponding message.
+          // The context title used to display the current process. For the processing status, see the `status` of the corresponding message.
           shared_ptr<string> barTitle_ {};
-          // The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.
+          // The data structure varies with the module type. In `bar/progress`, the thinking process uses `body`, tools and completion prompts use `title`, and materials or images retrieved during the process use `docs` and `images` respectively. For complete keys and examples, refer to the integration guide.
           Darabonba::Json content_ {};
-          // The list of structured content associated with the body, such as image-text cards, returned based on the message type.
+          // The list of structured content associated with the body, such as image-text cards, returned by message type.
           shared_ptr<vector<MetaData::MultiLoad>> multiLoad_ {};
-          // Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.
+          // Associates updates of the same module based on the current request and `sourceSeq`. A new complete snapshot replaces the old snapshot.
           shared_ptr<string> sourceSeq_ {};
-          // The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.
+          // The process module type, such as `bar_thinking`, `bar_tool`, `bar_think_finish`, `bar_ref_source_inline`, or `bar_image_inline`. Select the display component based on the actual type.
           shared_ptr<string> type_ {};
         };
 
@@ -320,13 +320,13 @@ namespace Models
 
 
       protected:
-        // The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.
+        // The optional polymorphic content, parsed based on `mimeType`. The `multi_load/iframe` content is usually a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force-cast any `content` to a string.
         Darabonba::Json content_ {};
-        // The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.
+        // The optional and extensible message metadata. Body messages can provide cards through `multiLoad`. Process messages can include `sourceSeq`, `type`, `barTitle`, and `content` based on the type, which are used to associate and display the corresponding content.
         shared_ptr<Messages::MetaData> metaData_ {};
         // The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.
         shared_ptr<string> mimeType_ {};
-        // The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.
+        // The optional message status, such as `processing` or `complete`. The `complete` status only ends this message and does not replace the SSE `event:complete`. Neither HTTP 200 nor a single message `complete` status is sufficient to determine the success of the entire stream.
         shared_ptr<string> status_ {};
       };
 
@@ -414,11 +414,11 @@ namespace Models
 
 
         protected:
-          // The zero-based index in the original content array, including text blocks.
+          // The zero-based index, counted according to the original `content` array, including text blocks.
           shared_ptr<int32_t> contentIndex_ {};
-          // The file name, returned when available.
+          // Returned when a file name is available.
           shared_ptr<string> fileName_ {};
-          // The ID of the input resource in the current round, used to associate the corresponding resource.
+          // The identifier of the input resource in the current round, used to associate the corresponding resource.
           shared_ptr<string> resourceId_ {};
           // The resource type corresponding to the original content block.
           shared_ptr<string> type_ {};
@@ -471,11 +471,11 @@ namespace Models
 
 
     protected:
-      // The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.
+      // The optional business debugging information, which can be omitted or null. It may contain `intentLabel` in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.
       Darabonba::Json debug_ {};
-      // The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.
+      // The optional extended information attached to the business response. `inputResources` is an array of processing results for the input resources in the current round. Elements may contain `contentIndex`, `type`, `resourceId`, `url`, and `fileName`. `contentIndex` is the zero-based index of the original message `content` array, and text blocks are also counted.
       shared_ptr<Data::ExtraInfo> extraInfo_ {};
-      // The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].
+      // The optional array that may contain multiple body, process, or card messages. The `multi_load/iframe` text is a cumulative snapshot. Do not repeatedly concatenate the full text of each frame. Do not always fetch only `messages[0]`.
       shared_ptr<vector<Data::Messages>> messages_ {};
     };
 
@@ -526,9 +526,9 @@ namespace Models
 
 
     protected:
-      // The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.
+      // The business request ID to which the current response belongs. When returned, it is consistent with `communication.requestId` in the request.
       shared_ptr<string> requestId_ {};
-      // The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
+      // The optional integer that serves as the business response frame identifier. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
       shared_ptr<int64_t> responseId_ {};
       // The customer session ID to which the current response belongs.
       shared_ptr<string> sessionId_ {};
@@ -608,17 +608,17 @@ namespace Models
 
 
     protected:
-      // The error code, which may be provided when audio processing fails.
+      // The error code that may be provided when audio processing fails.
       shared_ptr<string> code_ {};
-      // The Base64 data of the audio frame. The value for the last frame can be an empty string.
+      // The Base64 data of the audio frame. The value for the final frame can be an empty string.
       shared_ptr<string> data_ {};
-      // Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.
+      // Specifies whether this is the last frame of the current audio stream.
       shared_ptr<bool> last_ {};
-      // The error message returned based on the actual error when audio processing fails.
+      // The error description returned based on the actual error when audio processing fails.
       shared_ptr<string> message_ {};
-      // The request ID used to associate the audio error with the current business request.
+      // The ID used to associate the audio error with the current business request.
       shared_ptr<string> requestId_ {};
-      // The frame type. audio indicates an audio frame, and error indicates a processing failure.
+      // The frame type. `audio` indicates audio, and `error` indicates processing failure.
       shared_ptr<string> type_ {};
     };
 
@@ -685,19 +685,19 @@ namespace Models
 
 
   protected:
-    // After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.
+    // After HTTP audio output is enabled, the complete JSON can return audio frames in `audioFrames`. When `type` is `audio`, `data` is Base64 audio data, and `last` is a Boolean identifier for the final frame. When `type` is `error`, it may contain `code`, `requestId`, and `message`. It can be empty or omitted when no audio is present.
     shared_ptr<vector<ChatResponseBody::AudioFrames>> audioFrames_ {};
     // The information used to associate the response frame with the original business request and session.
     shared_ptr<ChatResponseBody::Communication> communication_ {};
-    // The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
+    // The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the `data` field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
     shared_ptr<ChatResponseBody::Data> data_ {};
-    // The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.
+    // The optional error object. If it appears, handle it as a failure. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize associating with the HTTP `X-Request-Id`.
     shared_ptr<ChatResponseBody::Error> error_ {};
-    // The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.
+    // The optional string or numeric value. A successful business response may return the number 0. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.
     Darabonba::Json errorCode_ {};
-    // The description that corresponds to the top-level business status code in the response.
+    // The description corresponding to the top-level business status code in the response.
     shared_ptr<string> errorMsg_ {};
-    // The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.
+    // The optional business request correlation ID at the top level of the response. The POP request ID is provided by the `x-acs-request-id` response header.
     shared_ptr<string> requestId_ {};
   };
 

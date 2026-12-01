@@ -82,7 +82,7 @@ namespace Models
 
 
     protected:
-      // The error code for programmatic identification.
+      // The machine-readable error code.
       // 
       // This parameter is required.
       shared_ptr<string> code_ {};
@@ -90,7 +90,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> message_ {};
-      // The request correlation ID for troubleshooting.
+      // The request correlation ID used for troubleshooting.
       // 
       // This parameter is required.
       shared_ptr<string> requestId_ {};
@@ -137,7 +137,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<bool> effective_ {};
-    // The error details returned upon failure, including the error code, message, and request correlation ID.
+    // The error details returned upon failure, including the error code, error message, and request correlation ID.
     shared_ptr<ManageAgentEntitlementsResponseBody::Error> error_ {};
     // The current entitlement status.
     // 

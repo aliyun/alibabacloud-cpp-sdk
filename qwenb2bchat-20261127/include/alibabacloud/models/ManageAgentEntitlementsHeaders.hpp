@@ -88,19 +88,19 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // Required. The tenant AccessKey ID returned upon initial activation.
+    // The required tenant AccessKey ID returned upon initial activation.
     // 
     // This parameter is required.
     shared_ptr<string> xGWAccess_ {};
-    // Required. A random string for the current request, which is included in the tenant signature.
+    // The required random string for the current request, which is used for tenant signature calculation.
     // 
     // This parameter is required.
     shared_ptr<string> xGWNonce_ {};
-    // Required. The lowercase hexadecimal HMAC-SHA256 signature calculated by using the tenant AccessKey secret.
+    // The required HMAC-SHA256 signature in lowercase hexadecimal, calculated by using the tenant AccessKey secret.
     // 
     // This parameter is required.
     shared_ptr<string> xGWSignature_ {};
-    // Required. The current UNIX timestamp in milliseconds, which is included in the tenant signature.
+    // The required current UNIX timestamp in milliseconds, which is used for tenant signature calculation.
     // 
     // This parameter is required.
     shared_ptr<string> xGWTimestamp_ {};
