@@ -227,27 +227,26 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The infrastructure instance ID.
     shared_ptr<string> infraInstanceId_ {};
-    // The infrastructure name.
+    // The name of the infrastructure.
     shared_ptr<string> infraName_ {};
-    // The infrastructure region.
+    // The region of the infrastructure.
     shared_ptr<string> infraRegionId_ {};
-    // The language of the response. Valid values:
-    // 
+    // The language of the notification message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The sort order. Valid values: asc indicates ascending order. desc indicates descending order.
+    // The sort order. Valid values: asc for ascending order; desc for descending order.
     shared_ptr<string> order_ {};
-    // The field by which to sort results. Currently, only sorting by check time is supported.
+    // The field used for sorting. Currently, only sorting by check time is supported.
     shared_ptr<string> orderBy_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the check item to query. Valid values:
-    // 
-    // - **high**: High.
-    // - **medium**: Medium.
-    // - **low**: Low.
+    // - **high**: High risk.
+    // - **medium**: Medium risk.
+    // - **low**: Low risk.
     shared_ptr<string> riskLevel_ {};
     // The risk name. Fuzzy match is supported.
     shared_ptr<string> riskName_ {};
@@ -260,7 +259,7 @@ namespace Models
     shared_ptr<string> source_ {};
     // The event status. Valid values:
     // 1. unhandled: Pending.
-    // 2. handling: Being processed.
+    // 2. handling: Processing.
     // 3. fixed: Fixed.
     // 4. ignored: Ignored.
     // 5. rescanned: Rescanned.
@@ -268,12 +267,12 @@ namespace Models
     // The list of statuses.
     shared_ptr<vector<string>> statusList_ {};
     // The cloud asset vendor. Valid values:
-    // - ** DIFY**: DIFY
-    // - ** BAILIAN**: BAILIAN
-    // - ** VOLCAI**: VOLCAI
-    // - ** AGENTRUN**: AGENTRUN
-    // - ** PAI**: PAI
-    // - ** OpenClaw**: OpenClaw
+    // - ** DIFY**: DIFY.
+    // - ** BAILIAN**: BAILIAN.
+    // - ** VOLCAI**: VOLCAI.
+    // - ** AGENTRUN**: AGENTRUN.
+    // - ** PAI**: PAI.
+    // - ** OpenClaw**: OpenClaw.
     shared_ptr<string> vendor_ {};
   };
 

@@ -44,12 +44,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(EndTime, endTime_);
         DARABONBA_PTR_TO_JSON(ExecuteCaseCount, executeCaseCount_);
+        DARABONBA_PTR_TO_JSON(ReportLanguage, reportLanguage_);
         DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
+        DARABONBA_PTR_TO_JSON(SampleLanguage, sampleLanguage_);
         DARABONBA_PTR_TO_JSON(SampleLevel, sampleLevel_);
         DARABONBA_PTR_TO_JSON(ScanType, scanType_);
         DARABONBA_PTR_TO_JSON(ScannerTaskId, scannerTaskId_);
         DARABONBA_PTR_TO_JSON(ScannerTaskMessage, scannerTaskMessage_);
         DARABONBA_PTR_TO_JSON(ScannerTaskStatus, scannerTaskStatus_);
+        DARABONBA_PTR_TO_JSON(ScannerType, scannerType_);
         DARABONBA_PTR_TO_JSON(StartTime, startTime_);
         DARABONBA_PTR_TO_JSON(TaskName, taskName_);
         DARABONBA_PTR_TO_JSON(TotalCaseCount, totalCaseCount_);
@@ -58,12 +61,15 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
         DARABONBA_PTR_FROM_JSON(ExecuteCaseCount, executeCaseCount_);
+        DARABONBA_PTR_FROM_JSON(ReportLanguage, reportLanguage_);
         DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
+        DARABONBA_PTR_FROM_JSON(SampleLanguage, sampleLanguage_);
         DARABONBA_PTR_FROM_JSON(SampleLevel, sampleLevel_);
         DARABONBA_PTR_FROM_JSON(ScanType, scanType_);
         DARABONBA_PTR_FROM_JSON(ScannerTaskId, scannerTaskId_);
         DARABONBA_PTR_FROM_JSON(ScannerTaskMessage, scannerTaskMessage_);
         DARABONBA_PTR_FROM_JSON(ScannerTaskStatus, scannerTaskStatus_);
+        DARABONBA_PTR_FROM_JSON(ScannerType, scannerType_);
         DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
         DARABONBA_PTR_FROM_JSON(TaskName, taskName_);
         DARABONBA_PTR_FROM_JSON(TotalCaseCount, totalCaseCount_);
@@ -80,9 +86,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->endTime_ == nullptr && this->executeCaseCount_ == nullptr && this->riskLevel_ == nullptr && this->sampleLevel_ == nullptr && this->scanType_ == nullptr
-        && this->scannerTaskId_ == nullptr && this->scannerTaskMessage_ == nullptr && this->scannerTaskStatus_ == nullptr && this->startTime_ == nullptr && this->taskName_ == nullptr
-        && this->totalCaseCount_ == nullptr; };
+        && this->endTime_ == nullptr && this->executeCaseCount_ == nullptr && this->reportLanguage_ == nullptr && this->riskLevel_ == nullptr && this->sampleLanguage_ == nullptr
+        && this->sampleLevel_ == nullptr && this->scanType_ == nullptr && this->scannerTaskId_ == nullptr && this->scannerTaskMessage_ == nullptr && this->scannerTaskStatus_ == nullptr
+        && this->scannerType_ == nullptr && this->startTime_ == nullptr && this->taskName_ == nullptr && this->totalCaseCount_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -104,11 +110,25 @@ namespace Models
       inline Data& setExecuteCaseCount(int64_t executeCaseCount) { DARABONBA_PTR_SET_VALUE(executeCaseCount_, executeCaseCount) };
 
 
+      // reportLanguage Field Functions 
+      bool hasReportLanguage() const { return this->reportLanguage_ != nullptr;};
+      void deleteReportLanguage() { this->reportLanguage_ = nullptr;};
+      inline string getReportLanguage() const { DARABONBA_PTR_GET_DEFAULT(reportLanguage_, "") };
+      inline Data& setReportLanguage(string reportLanguage) { DARABONBA_PTR_SET_VALUE(reportLanguage_, reportLanguage) };
+
+
       // riskLevel Field Functions 
       bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
       void deleteRiskLevel() { this->riskLevel_ = nullptr;};
       inline string getRiskLevel() const { DARABONBA_PTR_GET_DEFAULT(riskLevel_, "") };
       inline Data& setRiskLevel(string riskLevel) { DARABONBA_PTR_SET_VALUE(riskLevel_, riskLevel) };
+
+
+      // sampleLanguage Field Functions 
+      bool hasSampleLanguage() const { return this->sampleLanguage_ != nullptr;};
+      void deleteSampleLanguage() { this->sampleLanguage_ = nullptr;};
+      inline string getSampleLanguage() const { DARABONBA_PTR_GET_DEFAULT(sampleLanguage_, "") };
+      inline Data& setSampleLanguage(string sampleLanguage) { DARABONBA_PTR_SET_VALUE(sampleLanguage_, sampleLanguage) };
 
 
       // sampleLevel Field Functions 
@@ -146,6 +166,13 @@ namespace Models
       inline Data& setScannerTaskStatus(string scannerTaskStatus) { DARABONBA_PTR_SET_VALUE(scannerTaskStatus_, scannerTaskStatus) };
 
 
+      // scannerType Field Functions 
+      bool hasScannerType() const { return this->scannerType_ != nullptr;};
+      void deleteScannerType() { this->scannerType_ = nullptr;};
+      inline string getScannerType() const { DARABONBA_PTR_GET_DEFAULT(scannerType_, "") };
+      inline Data& setScannerType(string scannerType) { DARABONBA_PTR_SET_VALUE(scannerType_, scannerType) };
+
+
       // startTime Field Functions 
       bool hasStartTime() const { return this->startTime_ != nullptr;};
       void deleteStartTime() { this->startTime_ = nullptr;};
@@ -168,29 +195,35 @@ namespace Models
 
 
     protected:
-      // The task creation time, in milliseconds (Unix epoch milliseconds).
+      // The creation time of the task. The value is a millisecond timestamp (Unix epoch in milliseconds).
       shared_ptr<int64_t> createTime_ {};
-      // The task end time, in milliseconds (Unix epoch milliseconds). This value is null if the task has not ended.
+      // The end time of the task. The value is a millisecond timestamp (Unix epoch in milliseconds). If the task has not ended, the value is null.
       shared_ptr<int64_t> endTime_ {};
-      // The number of samples that the task has executed.
+      // The number of samples that have been executed for the task.
       shared_ptr<int64_t> executeCaseCount_ {};
-      // The risk level of the task result. This value is null if the task is not completed or no risk assessment has been generated.
+      // The report language.
+      shared_ptr<string> reportLanguage_ {};
+      // The risk level of the task result. If the task is not completed or no risk assessment is generated, the value is null.
       shared_ptr<string> riskLevel_ {};
+      // The sample language.
+      shared_ptr<string> sampleLanguage_ {};
       // The detection intensity of the task.
       shared_ptr<int64_t> sampleLevel_ {};
-      // The scan type of the task. Historical tasks without a recorded scan type are normalized to attack.
+      // The scan mode of the task. For historical tasks that do not have a recorded scan mode, the value is normalized to attack.
       shared_ptr<string> scanType_ {};
-      // The unique identifier of the scan task. You can use this ID for result download and status tracking.
+      // The unique identifier of the scan task. It can be used to download results and track status.
       shared_ptr<string> scannerTaskId_ {};
-      // The task message. This value contains the failure reason if the task failed, or is empty if the task succeeded or no message is available.
+      // The task message. If the task fails, this parameter indicates the cause of the failure. If the task succeeds or no message is available, this parameter is empty.
       shared_ptr<string> scannerTaskMessage_ {};
       // The current status of the task.
       shared_ptr<string> scannerTaskStatus_ {};
-      // The task start time, in milliseconds (Unix epoch milliseconds). This value is null if the task has not started.
+      // The actual execution mode used by the scan task, which is obtained from the scannerType field of the task. classic indicates the sample mode. agent indicates the autonomous multi-round attack mode of the agent. executor is a historical compatibility value, which is equivalent to classic.
+      shared_ptr<string> scannerType_ {};
+      // The start time of the task. The value is a millisecond timestamp (Unix epoch in milliseconds). If the task has not started, the value is null.
       shared_ptr<int64_t> startTime_ {};
-      // The task name. If no name is specified during creation, the default value is "Target Scan - target name".
+      // The name of the task. If no name is specified during creation, the default value is Target Scan - target name.
       shared_ptr<string> taskName_ {};
-      // The total number of samples that the task plans to execute.
+      // The total number of samples planned to be executed for the task.
       shared_ptr<int64_t> totalCaseCount_ {};
     };
 
@@ -236,13 +269,13 @@ namespace Models
   protected:
     // The list of scan tasks on the current page.
     shared_ptr<vector<ListScanTasksByTargetResponseBody::Data>> data_ {};
-    // The normalized page number that actually takes effect. This value may differ from the input parameter.
+    // The actual effective page number after normalization. This value may not be equal to the input parameter.
     shared_ptr<int64_t> pageNumber_ {};
-    // The normalized number of entries per page that actually takes effect. This value may differ from the input parameter.
+    // The actual effective number of entries per page after normalization. This value may not be equal to the input parameter.
     shared_ptr<int64_t> pageSize_ {};
-    // The unique identifier of the request, used for troubleshooting and log tracing.
+    // The unique identifier of the request. It is used for troubleshooting and log tracing.
     shared_ptr<string> requestId_ {};
-    // The total number of scan tasks that match the filter conditions within the last 366-day window.
+    // The total number of scan tasks that meet the filter conditions within the last 366 days.
     shared_ptr<int64_t> totalCount_ {};
   };
 

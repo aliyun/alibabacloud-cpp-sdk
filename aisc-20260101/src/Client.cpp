@@ -2,11 +2,13 @@
 #include <alibabacloud/AISC20260101.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::AISC20260101::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace AISC20260101
 {
 
 AlibabaCloud::AISC20260101::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "AISC";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-zhangjiakou" , "aisc.cn-shanghai.aliyuncs.com"},
@@ -613,7 +618,7 @@ GetScannerTaskResultHtmlUrlResponse Client::getScannerTaskResultHtmlUrl(const Ge
 }
 
 /**
- * @summary Retrieves a list of agent risk events.
+ * @summary Queries the event list.
  *
  * @param request ListAIAgentEventRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -716,7 +721,7 @@ ListAIAgentEventResponse Client::listAIAgentEventWithOptions(const ListAIAgentEv
 }
 
 /**
- * @summary Retrieves a list of agent risk events.
+ * @summary Queries the event list.
  *
  * @param request ListAIAgentEventRequest
  * @return ListAIAgentEventResponse
@@ -817,17 +822,17 @@ ListAttackTargetsResponse Client::listAttackTargets(const ListAttackTargetsReque
 }
 
 /**
- * @summary Performs a paged query of scan tasks under a specified scan target for AI Red Teaming. Supports filtering by detection intensity, task status, and scan mode.
+ * @summary Queries the scan tasks of a specified scan target for AI Red Teaming with paging, and supports filtering by detection intensity, task status, and scan mode.
  *
- * @description Performs a paged query of the scan task list under a specified scan target. Only tasks belonging to targets owned by the current tenant are returned.
+ * @description Queries the list of scan tasks under a specified scan target with paging. Only returns the tasks of targets that belong to the current tenant.
  * Query scope and sorting:
- * - Only tasks created within the last 366 days are returned.
- * - Results are sorted by creation time in descending order.
- * - TaskStatus filters by task status. ScanType filters by scan mode. The scan mode is stored in the task execute parameters. Historical tasks without a recorded scan mode are treated as attack.
- * Paged query rules:
- * - PageNumber starts from 1. Values less than 1 are normalized to 1.
- * - PageSize defaults to 10, with a maximum of 100 per page. Values greater than 100 are clamped to 100. Values less than 1 return HTTP status code 400.
- * - The PageNumber and PageSize values in the response are the normalization values that actually take effect.
+ * - Only returns tasks created within the last 366 days.
+ * - Sorts tasks in descending order of creation time.
+ * - TaskStatus filters tasks by status. ScanType filters tasks by scan mode. The scan mode is stored in the task execution parameters. Tasks that do not have a recorded scan mode are processed as attack.
+ * Paging rules:
+ * - PageNumber starts from 1. If the value is less than 1, it is normalized to 1.
+ * - PageSize defaults to 10, with a maximum of 100 per page. If the value is greater than 100, it is clamped to 100. If the value is less than 1, a 400 error is returned.
+ * - The PageNumber and PageSize in the response are the actual effective values after normalization.
  *
  * @param request ListScanTasksByTargetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -878,17 +883,17 @@ ListScanTasksByTargetResponse Client::listScanTasksByTargetWithOptions(const Lis
 }
 
 /**
- * @summary Performs a paged query of scan tasks under a specified scan target for AI Red Teaming. Supports filtering by detection intensity, task status, and scan mode.
+ * @summary Queries the scan tasks of a specified scan target for AI Red Teaming with paging, and supports filtering by detection intensity, task status, and scan mode.
  *
- * @description Performs a paged query of the scan task list under a specified scan target. Only tasks belonging to targets owned by the current tenant are returned.
+ * @description Queries the list of scan tasks under a specified scan target with paging. Only returns the tasks of targets that belong to the current tenant.
  * Query scope and sorting:
- * - Only tasks created within the last 366 days are returned.
- * - Results are sorted by creation time in descending order.
- * - TaskStatus filters by task status. ScanType filters by scan mode. The scan mode is stored in the task execute parameters. Historical tasks without a recorded scan mode are treated as attack.
- * Paged query rules:
- * - PageNumber starts from 1. Values less than 1 are normalized to 1.
- * - PageSize defaults to 10, with a maximum of 100 per page. Values greater than 100 are clamped to 100. Values less than 1 return HTTP status code 400.
- * - The PageNumber and PageSize values in the response are the normalization values that actually take effect.
+ * - Only returns tasks created within the last 366 days.
+ * - Sorts tasks in descending order of creation time.
+ * - TaskStatus filters tasks by status. ScanType filters tasks by scan mode. The scan mode is stored in the task execution parameters. Tasks that do not have a recorded scan mode are processed as attack.
+ * Paging rules:
+ * - PageNumber starts from 1. If the value is less than 1, it is normalized to 1.
+ * - PageSize defaults to 10, with a maximum of 100 per page. If the value is greater than 100, it is clamped to 100. If the value is less than 1, a 400 error is returned.
+ * - The PageNumber and PageSize in the response are the actual effective values after normalization.
  *
  * @param request ListScanTasksByTargetRequest
  * @return ListScanTasksByTargetResponse
@@ -899,7 +904,7 @@ ListScanTasksByTargetResponse Client::listScanTasksByTarget(const ListScanTasksB
 }
 
 /**
- * @summary Get subtask information.
+ * @summary Retrieves subtask information.
  *
  * @param request ListSubTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -912,8 +917,16 @@ ListSubTasksResponse Client::listSubTasksWithOptions(const ListSubTasksRequest &
     query["CurrentPage"] = request.getCurrentPage();
   }
 
+  if (!!request.hasOnlyRunning()) {
+    query["OnlyRunning"] = request.getOnlyRunning();
+  }
+
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRootTaskId()) {
@@ -942,7 +955,7 @@ ListSubTasksResponse Client::listSubTasksWithOptions(const ListSubTasksRequest &
 }
 
 /**
- * @summary Get subtask information.
+ * @summary Retrieves subtask information.
  *
  * @param request ListSubTasksRequest
  * @return ListSubTasksResponse

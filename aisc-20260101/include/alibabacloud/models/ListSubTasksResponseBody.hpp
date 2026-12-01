@@ -90,7 +90,7 @@ namespace Models
 
 
     protected:
-      // The number of data entries displayed on the current page.
+      // The number of entries displayed on the current page.
       shared_ptr<string> count_ {};
       // The current page number.
       shared_ptr<int32_t> currentPage_ {};
@@ -103,14 +103,20 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentName, agentName_);
         DARABONBA_PTR_TO_JSON(FileHash, fileHash_);
+        DARABONBA_PTR_TO_JSON(GmtTaskFinished, gmtTaskFinished_);
+        DARABONBA_PTR_TO_JSON(GmtTaskStart, gmtTaskStart_);
         DARABONBA_PTR_TO_JSON(Id, id_);
         DARABONBA_PTR_TO_JSON(Target, target_);
         DARABONBA_PTR_TO_JSON(TaskResultMessage, taskResultMessage_);
         DARABONBA_PTR_TO_JSON(TaskStatus, taskStatus_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentName, agentName_);
         DARABONBA_PTR_FROM_JSON(FileHash, fileHash_);
+        DARABONBA_PTR_FROM_JSON(GmtTaskFinished, gmtTaskFinished_);
+        DARABONBA_PTR_FROM_JSON(GmtTaskStart, gmtTaskStart_);
         DARABONBA_PTR_FROM_JSON(Id, id_);
         DARABONBA_PTR_FROM_JSON(Target, target_);
         DARABONBA_PTR_FROM_JSON(TaskResultMessage, taskResultMessage_);
@@ -130,9 +136,11 @@ namespace Models
       class TaskResultMessage : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const TaskResultMessage& obj) { 
+          DARABONBA_PTR_TO_JSON(FullCheckResult, fullCheckResult_);
           DARABONBA_PTR_TO_JSON(SkillCheckResult, skillCheckResult_);
         };
         friend void from_json(const Darabonba::Json& j, TaskResultMessage& obj) { 
+          DARABONBA_PTR_FROM_JSON(FullCheckResult, fullCheckResult_);
           DARABONBA_PTR_FROM_JSON(SkillCheckResult, skillCheckResult_);
         };
         TaskResultMessage() = default ;
@@ -149,10 +157,18 @@ namespace Models
         class SkillCheckResult : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const SkillCheckResult& obj) { 
+            DARABONBA_PTR_TO_JSON(EnReportUrl, enReportUrl_);
+            DARABONBA_PTR_TO_JSON(EnRiskName, enRiskName_);
             DARABONBA_PTR_TO_JSON(RiskInfo, riskInfo_);
+            DARABONBA_PTR_TO_JSON(Score, score_);
+            DARABONBA_PTR_TO_JSON(ZhReportUrl, zhReportUrl_);
           };
           friend void from_json(const Darabonba::Json& j, SkillCheckResult& obj) { 
+            DARABONBA_PTR_FROM_JSON(EnReportUrl, enReportUrl_);
+            DARABONBA_PTR_FROM_JSON(EnRiskName, enRiskName_);
             DARABONBA_PTR_FROM_JSON(RiskInfo, riskInfo_);
+            DARABONBA_PTR_FROM_JSON(Score, score_);
+            DARABONBA_PTR_FROM_JSON(ZhReportUrl, zhReportUrl_);
           };
           SkillCheckResult() = default ;
           SkillCheckResult(const SkillCheckResult &) = default ;
@@ -260,9 +276,9 @@ namespace Models
 
 
               protected:
-                // The extended information field. This is a reserved parameter.
+                // The extended information field, which is a reserved parameter.
                 shared_ptr<string> ext_ {};
-                // The risk score. Maximum value: 100.
+                // The risk score. The maximum score is 100.
                 shared_ptr<int32_t> score_ {};
                 // The virus type.
                 shared_ptr<string> type_ {};
@@ -450,7 +466,7 @@ namespace Models
 
 
                   protected:
-                    // The confidence score. Valid values: 0 to 100.
+                    // The confidence level. Valid values: 0 to 100.
                     shared_ptr<float> confidence_ {};
                     // The result description.
                     shared_ptr<string> description_ {};
@@ -507,7 +523,7 @@ namespace Models
                   shared_ptr<string> level_ {};
                   // The list of result details.
                   shared_ptr<vector<Detail::Result>> result_ {};
-                  // The processing suggestion.
+                  // The handling suggestion.
                   shared_ptr<string> suggestion_ {};
                   // The risk type.
                   shared_ptr<string> type_ {};
@@ -534,7 +550,7 @@ namespace Models
               protected:
                 // The list of risk details.
                 shared_ptr<vector<Guardrail::Detail>> detail_ {};
-                // The processing suggestion.
+                // The handling suggestion.
                 shared_ptr<string> suggestion_ {};
               };
 
@@ -613,13 +629,13 @@ namespace Models
 
 
                 protected:
-                  // The detected content.
+                  // The matched content.
                   shared_ptr<string> content_ {};
                   // The description.
                   shared_ptr<string> description_ {};
-                  // The check item name.
+                  // The name of the check item.
                   shared_ptr<string> itemName_ {};
-                  // The line number of the detected content.
+                  // The line number of the matched content.
                   shared_ptr<string> line_ {};
                 };
 
@@ -677,13 +693,13 @@ namespace Models
 
 
             protected:
-              // The configuration detection risks.
+              // The configuration check risk.
               shared_ptr<Ext::Config> config_ {};
-              // The safety guardrail detection risks.
+              // The security guardrail detection risk.
               shared_ptr<Ext::Guardrail> guardrail_ {};
-              // The sensitive information risks.
+              // The sensitive information risk.
               shared_ptr<Ext::Sensitive> sensitive_ {};
-              // The virus detection risks.
+              // The virus detection risk.
               shared_ptr<vector<Ext::Virus>> virus_ {};
             };
 
@@ -713,15 +729,32 @@ namespace Models
 
 
           protected:
-            // The file detection risk list.
+            // The list of file check risks.
             shared_ptr<RiskInfo::Ext> ext_ {};
             // The file path.
             shared_ptr<string> path_ {};
-            // The result type.
+            // The result type of the check. Valid values:
+            // - **0**: No risk.
+            // - **1**: Risk detected.
             shared_ptr<string> resultType_ {};
           };
 
-          virtual bool empty() const override { return this->riskInfo_ == nullptr; };
+          virtual bool empty() const override { return this->enReportUrl_ == nullptr
+        && this->enRiskName_ == nullptr && this->riskInfo_ == nullptr && this->score_ == nullptr && this->zhReportUrl_ == nullptr; };
+          // enReportUrl Field Functions 
+          bool hasEnReportUrl() const { return this->enReportUrl_ != nullptr;};
+          void deleteEnReportUrl() { this->enReportUrl_ = nullptr;};
+          inline string getEnReportUrl() const { DARABONBA_PTR_GET_DEFAULT(enReportUrl_, "") };
+          inline SkillCheckResult& setEnReportUrl(string enReportUrl) { DARABONBA_PTR_SET_VALUE(enReportUrl_, enReportUrl) };
+
+
+          // enRiskName Field Functions 
+          bool hasEnRiskName() const { return this->enRiskName_ != nullptr;};
+          void deleteEnRiskName() { this->enRiskName_ = nullptr;};
+          inline string getEnRiskName() const { DARABONBA_PTR_GET_DEFAULT(enRiskName_, "") };
+          inline SkillCheckResult& setEnRiskName(string enRiskName) { DARABONBA_PTR_SET_VALUE(enRiskName_, enRiskName) };
+
+
           // riskInfo Field Functions 
           bool hasRiskInfo() const { return this->riskInfo_ != nullptr;};
           void deleteRiskInfo() { this->riskInfo_ = nullptr;};
@@ -731,12 +764,620 @@ namespace Models
           inline SkillCheckResult& setRiskInfo(vector<SkillCheckResult::RiskInfo> && riskInfo) { DARABONBA_PTR_SET_RVALUE(riskInfo_, riskInfo) };
 
 
+          // score Field Functions 
+          bool hasScore() const { return this->score_ != nullptr;};
+          void deleteScore() { this->score_ = nullptr;};
+          inline int32_t getScore() const { DARABONBA_PTR_GET_DEFAULT(score_, 0) };
+          inline SkillCheckResult& setScore(int32_t score) { DARABONBA_PTR_SET_VALUE(score_, score) };
+
+
+          // zhReportUrl Field Functions 
+          bool hasZhReportUrl() const { return this->zhReportUrl_ != nullptr;};
+          void deleteZhReportUrl() { this->zhReportUrl_ = nullptr;};
+          inline string getZhReportUrl() const { DARABONBA_PTR_GET_DEFAULT(zhReportUrl_, "") };
+          inline SkillCheckResult& setZhReportUrl(string zhReportUrl) { DARABONBA_PTR_SET_VALUE(zhReportUrl_, zhReportUrl) };
+
+
         protected:
-          // The file detection risk information.
+          // The temporary download URL for the English report of the Skill package.
+          shared_ptr<string> enReportUrl_ {};
+          // The English risk name of the Skill package.
+          shared_ptr<string> enRiskName_ {};
+          // The file check risk information.
           shared_ptr<vector<SkillCheckResult::RiskInfo>> riskInfo_ {};
+          // The check score of the Skill package.
+          shared_ptr<int32_t> score_ {};
+          // The temporary download URL for the Chinese report of the Skill package.
+          shared_ptr<string> zhReportUrl_ {};
         };
 
-        virtual bool empty() const override { return this->skillCheckResult_ == nullptr; };
+        class FullCheckResult : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const FullCheckResult& obj) { 
+            DARABONBA_PTR_TO_JSON(AssetScan, assetScan_);
+            DARABONBA_PTR_TO_JSON(HealthCheck, healthCheck_);
+            DARABONBA_PTR_TO_JSON(McpCheck, mcpCheck_);
+            DARABONBA_PTR_TO_JSON(MemoryCheck, memoryCheck_);
+            DARABONBA_PTR_TO_JSON(SessionCheck, sessionCheck_);
+            DARABONBA_PTR_TO_JSON(SkillCheck, skillCheck_);
+            DARABONBA_PTR_TO_JSON(VulScan, vulScan_);
+          };
+          friend void from_json(const Darabonba::Json& j, FullCheckResult& obj) { 
+            DARABONBA_PTR_FROM_JSON(AssetScan, assetScan_);
+            DARABONBA_PTR_FROM_JSON(HealthCheck, healthCheck_);
+            DARABONBA_PTR_FROM_JSON(McpCheck, mcpCheck_);
+            DARABONBA_PTR_FROM_JSON(MemoryCheck, memoryCheck_);
+            DARABONBA_PTR_FROM_JSON(SessionCheck, sessionCheck_);
+            DARABONBA_PTR_FROM_JSON(SkillCheck, skillCheck_);
+            DARABONBA_PTR_FROM_JSON(VulScan, vulScan_);
+          };
+          FullCheckResult() = default ;
+          FullCheckResult(const FullCheckResult &) = default ;
+          FullCheckResult(FullCheckResult &&) = default ;
+          FullCheckResult(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~FullCheckResult() = default ;
+          FullCheckResult& operator=(const FullCheckResult &) = default ;
+          FullCheckResult& operator=(FullCheckResult &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class VulScan : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const VulScan& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, VulScan& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            VulScan() = default ;
+            VulScan(const VulScan &) = default ;
+            VulScan(VulScan &&) = default ;
+            VulScan(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~VulScan() = default ;
+            VulScan& operator=(const VulScan &) = default ;
+            VulScan& operator=(VulScan &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline VulScan& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline VulScan& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline VulScan& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline VulScan& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class SkillCheck : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const SkillCheck& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, SkillCheck& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            SkillCheck() = default ;
+            SkillCheck(const SkillCheck &) = default ;
+            SkillCheck(SkillCheck &&) = default ;
+            SkillCheck(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~SkillCheck() = default ;
+            SkillCheck& operator=(const SkillCheck &) = default ;
+            SkillCheck& operator=(SkillCheck &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline SkillCheck& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline SkillCheck& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline SkillCheck& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline SkillCheck& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class SessionCheck : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const SessionCheck& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, SessionCheck& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            SessionCheck() = default ;
+            SessionCheck(const SessionCheck &) = default ;
+            SessionCheck(SessionCheck &&) = default ;
+            SessionCheck(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~SessionCheck() = default ;
+            SessionCheck& operator=(const SessionCheck &) = default ;
+            SessionCheck& operator=(SessionCheck &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline SessionCheck& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline SessionCheck& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline SessionCheck& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline SessionCheck& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class MemoryCheck : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const MemoryCheck& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, MemoryCheck& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            MemoryCheck() = default ;
+            MemoryCheck(const MemoryCheck &) = default ;
+            MemoryCheck(MemoryCheck &&) = default ;
+            MemoryCheck(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~MemoryCheck() = default ;
+            MemoryCheck& operator=(const MemoryCheck &) = default ;
+            MemoryCheck& operator=(MemoryCheck &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline MemoryCheck& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline MemoryCheck& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline MemoryCheck& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline MemoryCheck& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class McpCheck : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const McpCheck& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, McpCheck& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            McpCheck() = default ;
+            McpCheck(const McpCheck &) = default ;
+            McpCheck(McpCheck &&) = default ;
+            McpCheck(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~McpCheck() = default ;
+            McpCheck& operator=(const McpCheck &) = default ;
+            McpCheck& operator=(McpCheck &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline McpCheck& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline McpCheck& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline McpCheck& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline McpCheck& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class HealthCheck : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const HealthCheck& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, HealthCheck& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            HealthCheck() = default ;
+            HealthCheck(const HealthCheck &) = default ;
+            HealthCheck(HealthCheck &&) = default ;
+            HealthCheck(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~HealthCheck() = default ;
+            HealthCheck& operator=(const HealthCheck &) = default ;
+            HealthCheck& operator=(HealthCheck &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline HealthCheck& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline HealthCheck& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline HealthCheck& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline HealthCheck& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          class AssetScan : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const AssetScan& obj) { 
+              DARABONBA_PTR_TO_JSON(Message, message_);
+              DARABONBA_PTR_TO_JSON(Percent, percent_);
+              DARABONBA_PTR_TO_JSON(Status, status_);
+              DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
+            };
+            friend void from_json(const Darabonba::Json& j, AssetScan& obj) { 
+              DARABONBA_PTR_FROM_JSON(Message, message_);
+              DARABONBA_PTR_FROM_JSON(Percent, percent_);
+              DARABONBA_PTR_FROM_JSON(Status, status_);
+              DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
+            };
+            AssetScan() = default ;
+            AssetScan(const AssetScan &) = default ;
+            AssetScan(AssetScan &&) = default ;
+            AssetScan(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~AssetScan() = default ;
+            AssetScan& operator=(const AssetScan &) = default ;
+            AssetScan& operator=(AssetScan &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->message_ == nullptr
+        && this->percent_ == nullptr && this->status_ == nullptr && this->strategyId_ == nullptr; };
+            // message Field Functions 
+            bool hasMessage() const { return this->message_ != nullptr;};
+            void deleteMessage() { this->message_ = nullptr;};
+            inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+            inline AssetScan& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+            // percent Field Functions 
+            bool hasPercent() const { return this->percent_ != nullptr;};
+            void deletePercent() { this->percent_ = nullptr;};
+            inline int32_t getPercent() const { DARABONBA_PTR_GET_DEFAULT(percent_, 0) };
+            inline AssetScan& setPercent(int32_t percent) { DARABONBA_PTR_SET_VALUE(percent_, percent) };
+
+
+            // status Field Functions 
+            bool hasStatus() const { return this->status_ != nullptr;};
+            void deleteStatus() { this->status_ = nullptr;};
+            inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+            inline AssetScan& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+            // strategyId Field Functions 
+            bool hasStrategyId() const { return this->strategyId_ != nullptr;};
+            void deleteStrategyId() { this->strategyId_ = nullptr;};
+            inline int64_t getStrategyId() const { DARABONBA_PTR_GET_DEFAULT(strategyId_, 0L) };
+            inline AssetScan& setStrategyId(int64_t strategyId) { DARABONBA_PTR_SET_VALUE(strategyId_, strategyId) };
+
+
+          protected:
+            // The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+            shared_ptr<string> message_ {};
+            // The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+            shared_ptr<int32_t> percent_ {};
+            // The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+            shared_ptr<string> status_ {};
+            // The policy ID corresponding to the check item. This field is used only by the health check item.
+            shared_ptr<int64_t> strategyId_ {};
+          };
+
+          virtual bool empty() const override { return this->assetScan_ == nullptr
+        && this->healthCheck_ == nullptr && this->mcpCheck_ == nullptr && this->memoryCheck_ == nullptr && this->sessionCheck_ == nullptr && this->skillCheck_ == nullptr
+        && this->vulScan_ == nullptr; };
+          // assetScan Field Functions 
+          bool hasAssetScan() const { return this->assetScan_ != nullptr;};
+          void deleteAssetScan() { this->assetScan_ = nullptr;};
+          inline const FullCheckResult::AssetScan & getAssetScan() const { DARABONBA_PTR_GET_CONST(assetScan_, FullCheckResult::AssetScan) };
+          inline FullCheckResult::AssetScan getAssetScan() { DARABONBA_PTR_GET(assetScan_, FullCheckResult::AssetScan) };
+          inline FullCheckResult& setAssetScan(const FullCheckResult::AssetScan & assetScan) { DARABONBA_PTR_SET_VALUE(assetScan_, assetScan) };
+          inline FullCheckResult& setAssetScan(FullCheckResult::AssetScan && assetScan) { DARABONBA_PTR_SET_RVALUE(assetScan_, assetScan) };
+
+
+          // healthCheck Field Functions 
+          bool hasHealthCheck() const { return this->healthCheck_ != nullptr;};
+          void deleteHealthCheck() { this->healthCheck_ = nullptr;};
+          inline const FullCheckResult::HealthCheck & getHealthCheck() const { DARABONBA_PTR_GET_CONST(healthCheck_, FullCheckResult::HealthCheck) };
+          inline FullCheckResult::HealthCheck getHealthCheck() { DARABONBA_PTR_GET(healthCheck_, FullCheckResult::HealthCheck) };
+          inline FullCheckResult& setHealthCheck(const FullCheckResult::HealthCheck & healthCheck) { DARABONBA_PTR_SET_VALUE(healthCheck_, healthCheck) };
+          inline FullCheckResult& setHealthCheck(FullCheckResult::HealthCheck && healthCheck) { DARABONBA_PTR_SET_RVALUE(healthCheck_, healthCheck) };
+
+
+          // mcpCheck Field Functions 
+          bool hasMcpCheck() const { return this->mcpCheck_ != nullptr;};
+          void deleteMcpCheck() { this->mcpCheck_ = nullptr;};
+          inline const FullCheckResult::McpCheck & getMcpCheck() const { DARABONBA_PTR_GET_CONST(mcpCheck_, FullCheckResult::McpCheck) };
+          inline FullCheckResult::McpCheck getMcpCheck() { DARABONBA_PTR_GET(mcpCheck_, FullCheckResult::McpCheck) };
+          inline FullCheckResult& setMcpCheck(const FullCheckResult::McpCheck & mcpCheck) { DARABONBA_PTR_SET_VALUE(mcpCheck_, mcpCheck) };
+          inline FullCheckResult& setMcpCheck(FullCheckResult::McpCheck && mcpCheck) { DARABONBA_PTR_SET_RVALUE(mcpCheck_, mcpCheck) };
+
+
+          // memoryCheck Field Functions 
+          bool hasMemoryCheck() const { return this->memoryCheck_ != nullptr;};
+          void deleteMemoryCheck() { this->memoryCheck_ = nullptr;};
+          inline const FullCheckResult::MemoryCheck & getMemoryCheck() const { DARABONBA_PTR_GET_CONST(memoryCheck_, FullCheckResult::MemoryCheck) };
+          inline FullCheckResult::MemoryCheck getMemoryCheck() { DARABONBA_PTR_GET(memoryCheck_, FullCheckResult::MemoryCheck) };
+          inline FullCheckResult& setMemoryCheck(const FullCheckResult::MemoryCheck & memoryCheck) { DARABONBA_PTR_SET_VALUE(memoryCheck_, memoryCheck) };
+          inline FullCheckResult& setMemoryCheck(FullCheckResult::MemoryCheck && memoryCheck) { DARABONBA_PTR_SET_RVALUE(memoryCheck_, memoryCheck) };
+
+
+          // sessionCheck Field Functions 
+          bool hasSessionCheck() const { return this->sessionCheck_ != nullptr;};
+          void deleteSessionCheck() { this->sessionCheck_ = nullptr;};
+          inline const FullCheckResult::SessionCheck & getSessionCheck() const { DARABONBA_PTR_GET_CONST(sessionCheck_, FullCheckResult::SessionCheck) };
+          inline FullCheckResult::SessionCheck getSessionCheck() { DARABONBA_PTR_GET(sessionCheck_, FullCheckResult::SessionCheck) };
+          inline FullCheckResult& setSessionCheck(const FullCheckResult::SessionCheck & sessionCheck) { DARABONBA_PTR_SET_VALUE(sessionCheck_, sessionCheck) };
+          inline FullCheckResult& setSessionCheck(FullCheckResult::SessionCheck && sessionCheck) { DARABONBA_PTR_SET_RVALUE(sessionCheck_, sessionCheck) };
+
+
+          // skillCheck Field Functions 
+          bool hasSkillCheck() const { return this->skillCheck_ != nullptr;};
+          void deleteSkillCheck() { this->skillCheck_ = nullptr;};
+          inline const FullCheckResult::SkillCheck & getSkillCheck() const { DARABONBA_PTR_GET_CONST(skillCheck_, FullCheckResult::SkillCheck) };
+          inline FullCheckResult::SkillCheck getSkillCheck() { DARABONBA_PTR_GET(skillCheck_, FullCheckResult::SkillCheck) };
+          inline FullCheckResult& setSkillCheck(const FullCheckResult::SkillCheck & skillCheck) { DARABONBA_PTR_SET_VALUE(skillCheck_, skillCheck) };
+          inline FullCheckResult& setSkillCheck(FullCheckResult::SkillCheck && skillCheck) { DARABONBA_PTR_SET_RVALUE(skillCheck_, skillCheck) };
+
+
+          // vulScan Field Functions 
+          bool hasVulScan() const { return this->vulScan_ != nullptr;};
+          void deleteVulScan() { this->vulScan_ = nullptr;};
+          inline const FullCheckResult::VulScan & getVulScan() const { DARABONBA_PTR_GET_CONST(vulScan_, FullCheckResult::VulScan) };
+          inline FullCheckResult::VulScan getVulScan() { DARABONBA_PTR_GET(vulScan_, FullCheckResult::VulScan) };
+          inline FullCheckResult& setVulScan(const FullCheckResult::VulScan & vulScan) { DARABONBA_PTR_SET_VALUE(vulScan_, vulScan) };
+          inline FullCheckResult& setVulScan(FullCheckResult::VulScan && vulScan) { DARABONBA_PTR_SET_RVALUE(vulScan_, vulScan) };
+
+
+        protected:
+          // The result of the asset scanning check item.
+          shared_ptr<FullCheckResult::AssetScan> assetScan_ {};
+          // The result of the health check item.
+          shared_ptr<FullCheckResult::HealthCheck> healthCheck_ {};
+          // The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.
+          shared_ptr<FullCheckResult::McpCheck> mcpCheck_ {};
+          // The result of the memory check item. If the detector is not connected, the result defaults to success.
+          shared_ptr<FullCheckResult::MemoryCheck> memoryCheck_ {};
+          // The result of the session check item. If the detector is not connected, the result defaults to success.
+          shared_ptr<FullCheckResult::SessionCheck> sessionCheck_ {};
+          // The result of the Skill file check item.
+          shared_ptr<FullCheckResult::SkillCheck> skillCheck_ {};
+          // The result of the vulnerability scanning check item.
+          shared_ptr<FullCheckResult::VulScan> vulScan_ {};
+        };
+
+        virtual bool empty() const override { return this->fullCheckResult_ == nullptr
+        && this->skillCheckResult_ == nullptr; };
+        // fullCheckResult Field Functions 
+        bool hasFullCheckResult() const { return this->fullCheckResult_ != nullptr;};
+        void deleteFullCheckResult() { this->fullCheckResult_ = nullptr;};
+        inline const TaskResultMessage::FullCheckResult & getFullCheckResult() const { DARABONBA_PTR_GET_CONST(fullCheckResult_, TaskResultMessage::FullCheckResult) };
+        inline TaskResultMessage::FullCheckResult getFullCheckResult() { DARABONBA_PTR_GET(fullCheckResult_, TaskResultMessage::FullCheckResult) };
+        inline TaskResultMessage& setFullCheckResult(const TaskResultMessage::FullCheckResult & fullCheckResult) { DARABONBA_PTR_SET_VALUE(fullCheckResult_, fullCheckResult) };
+        inline TaskResultMessage& setFullCheckResult(TaskResultMessage::FullCheckResult && fullCheckResult) { DARABONBA_PTR_SET_RVALUE(fullCheckResult_, fullCheckResult) };
+
+
         // skillCheckResult Field Functions 
         bool hasSkillCheckResult() const { return this->skillCheckResult_ != nullptr;};
         void deleteSkillCheckResult() { this->skillCheckResult_ = nullptr;};
@@ -747,17 +1388,41 @@ namespace Models
 
 
       protected:
-        // The skill check task result.
+        // The check result of the full check task, which provides the status and description for each check item.
+        shared_ptr<TaskResultMessage::FullCheckResult> fullCheckResult_ {};
+        // The Skill check task result.
         shared_ptr<TaskResultMessage::SkillCheckResult> skillCheckResult_ {};
       };
 
-      virtual bool empty() const override { return this->fileHash_ == nullptr
-        && this->id_ == nullptr && this->target_ == nullptr && this->taskResultMessage_ == nullptr && this->taskStatus_ == nullptr; };
+      virtual bool empty() const override { return this->agentName_ == nullptr
+        && this->fileHash_ == nullptr && this->gmtTaskFinished_ == nullptr && this->gmtTaskStart_ == nullptr && this->id_ == nullptr && this->target_ == nullptr
+        && this->taskResultMessage_ == nullptr && this->taskStatus_ == nullptr; };
+      // agentName Field Functions 
+      bool hasAgentName() const { return this->agentName_ != nullptr;};
+      void deleteAgentName() { this->agentName_ = nullptr;};
+      inline string getAgentName() const { DARABONBA_PTR_GET_DEFAULT(agentName_, "") };
+      inline Data& setAgentName(string agentName) { DARABONBA_PTR_SET_VALUE(agentName_, agentName) };
+
+
       // fileHash Field Functions 
       bool hasFileHash() const { return this->fileHash_ != nullptr;};
       void deleteFileHash() { this->fileHash_ = nullptr;};
       inline string getFileHash() const { DARABONBA_PTR_GET_DEFAULT(fileHash_, "") };
       inline Data& setFileHash(string fileHash) { DARABONBA_PTR_SET_VALUE(fileHash_, fileHash) };
+
+
+      // gmtTaskFinished Field Functions 
+      bool hasGmtTaskFinished() const { return this->gmtTaskFinished_ != nullptr;};
+      void deleteGmtTaskFinished() { this->gmtTaskFinished_ = nullptr;};
+      inline int64_t getGmtTaskFinished() const { DARABONBA_PTR_GET_DEFAULT(gmtTaskFinished_, 0L) };
+      inline Data& setGmtTaskFinished(int64_t gmtTaskFinished) { DARABONBA_PTR_SET_VALUE(gmtTaskFinished_, gmtTaskFinished) };
+
+
+      // gmtTaskStart Field Functions 
+      bool hasGmtTaskStart() const { return this->gmtTaskStart_ != nullptr;};
+      void deleteGmtTaskStart() { this->gmtTaskStart_ = nullptr;};
+      inline int64_t getGmtTaskStart() const { DARABONBA_PTR_GET_DEFAULT(gmtTaskStart_, 0L) };
+      inline Data& setGmtTaskStart(int64_t gmtTaskStart) { DARABONBA_PTR_SET_VALUE(gmtTaskStart_, gmtTaskStart) };
 
 
       // id Field Functions 
@@ -791,13 +1456,19 @@ namespace Models
 
 
     protected:
+      // The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.
+      shared_ptr<string> agentName_ {};
       // The hash value of the uploaded file.
       shared_ptr<string> fileHash_ {};
+      // The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.
+      shared_ptr<int64_t> gmtTaskFinished_ {};
+      // The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.
+      shared_ptr<int64_t> gmtTaskStart_ {};
       // The task ID.
       shared_ptr<int64_t> id_ {};
       // The detection target.
       shared_ptr<string> target_ {};
-      // The task result information.
+      // The task result message.
       shared_ptr<Data::TaskResultMessage> taskResultMessage_ {};
       // The task status.
       shared_ptr<string> taskStatus_ {};
@@ -835,7 +1506,7 @@ namespace Models
     shared_ptr<vector<ListSubTasksResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListSubTasksResponseBody::PageInfo> pageInfo_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -300,7 +300,7 @@ namespace AISC20260101
       Models::GetScannerTaskResultHtmlUrlResponse getScannerTaskResultHtmlUrl(const Models::GetScannerTaskResultHtmlUrlRequest &request);
 
       /**
-       * @summary Retrieves a list of agent risk events.
+       * @summary Queries the event list.
        *
        * @param request ListAIAgentEventRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -309,7 +309,7 @@ namespace AISC20260101
       Models::ListAIAgentEventResponse listAIAgentEventWithOptions(const Models::ListAIAgentEventRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of agent risk events.
+       * @summary Queries the event list.
        *
        * @param request ListAIAgentEventRequest
        * @return ListAIAgentEventResponse
@@ -334,17 +334,17 @@ namespace AISC20260101
       Models::ListAttackTargetsResponse listAttackTargets(const Models::ListAttackTargetsRequest &request);
 
       /**
-       * @summary Performs a paged query of scan tasks under a specified scan target for AI Red Teaming. Supports filtering by detection intensity, task status, and scan mode.
+       * @summary Queries the scan tasks of a specified scan target for AI Red Teaming with paging, and supports filtering by detection intensity, task status, and scan mode.
        *
-       * @description Performs a paged query of the scan task list under a specified scan target. Only tasks belonging to targets owned by the current tenant are returned.
+       * @description Queries the list of scan tasks under a specified scan target with paging. Only returns the tasks of targets that belong to the current tenant.
        * Query scope and sorting:
-       * - Only tasks created within the last 366 days are returned.
-       * - Results are sorted by creation time in descending order.
-       * - TaskStatus filters by task status. ScanType filters by scan mode. The scan mode is stored in the task execute parameters. Historical tasks without a recorded scan mode are treated as attack.
-       * Paged query rules:
-       * - PageNumber starts from 1. Values less than 1 are normalized to 1.
-       * - PageSize defaults to 10, with a maximum of 100 per page. Values greater than 100 are clamped to 100. Values less than 1 return HTTP status code 400.
-       * - The PageNumber and PageSize values in the response are the normalization values that actually take effect.
+       * - Only returns tasks created within the last 366 days.
+       * - Sorts tasks in descending order of creation time.
+       * - TaskStatus filters tasks by status. ScanType filters tasks by scan mode. The scan mode is stored in the task execution parameters. Tasks that do not have a recorded scan mode are processed as attack.
+       * Paging rules:
+       * - PageNumber starts from 1. If the value is less than 1, it is normalized to 1.
+       * - PageSize defaults to 10, with a maximum of 100 per page. If the value is greater than 100, it is clamped to 100. If the value is less than 1, a 400 error is returned.
+       * - The PageNumber and PageSize in the response are the actual effective values after normalization.
        *
        * @param request ListScanTasksByTargetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -353,17 +353,17 @@ namespace AISC20260101
       Models::ListScanTasksByTargetResponse listScanTasksByTargetWithOptions(const Models::ListScanTasksByTargetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query of scan tasks under a specified scan target for AI Red Teaming. Supports filtering by detection intensity, task status, and scan mode.
+       * @summary Queries the scan tasks of a specified scan target for AI Red Teaming with paging, and supports filtering by detection intensity, task status, and scan mode.
        *
-       * @description Performs a paged query of the scan task list under a specified scan target. Only tasks belonging to targets owned by the current tenant are returned.
+       * @description Queries the list of scan tasks under a specified scan target with paging. Only returns the tasks of targets that belong to the current tenant.
        * Query scope and sorting:
-       * - Only tasks created within the last 366 days are returned.
-       * - Results are sorted by creation time in descending order.
-       * - TaskStatus filters by task status. ScanType filters by scan mode. The scan mode is stored in the task execute parameters. Historical tasks without a recorded scan mode are treated as attack.
-       * Paged query rules:
-       * - PageNumber starts from 1. Values less than 1 are normalized to 1.
-       * - PageSize defaults to 10, with a maximum of 100 per page. Values greater than 100 are clamped to 100. Values less than 1 return HTTP status code 400.
-       * - The PageNumber and PageSize values in the response are the normalization values that actually take effect.
+       * - Only returns tasks created within the last 366 days.
+       * - Sorts tasks in descending order of creation time.
+       * - TaskStatus filters tasks by status. ScanType filters tasks by scan mode. The scan mode is stored in the task execution parameters. Tasks that do not have a recorded scan mode are processed as attack.
+       * Paging rules:
+       * - PageNumber starts from 1. If the value is less than 1, it is normalized to 1.
+       * - PageSize defaults to 10, with a maximum of 100 per page. If the value is greater than 100, it is clamped to 100. If the value is less than 1, a 400 error is returned.
+       * - The PageNumber and PageSize in the response are the actual effective values after normalization.
        *
        * @param request ListScanTasksByTargetRequest
        * @return ListScanTasksByTargetResponse
@@ -371,7 +371,7 @@ namespace AISC20260101
       Models::ListScanTasksByTargetResponse listScanTasksByTarget(const Models::ListScanTasksByTargetRequest &request);
 
       /**
-       * @summary Get subtask information.
+       * @summary Retrieves subtask information.
        *
        * @param request ListSubTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -380,7 +380,7 @@ namespace AISC20260101
       Models::ListSubTasksResponse listSubTasksWithOptions(const Models::ListSubTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Get subtask information.
+       * @summary Retrieves subtask information.
        *
        * @param request ListSubTasksRequest
        * @return ListSubTasksResponse

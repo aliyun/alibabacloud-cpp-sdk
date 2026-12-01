@@ -92,11 +92,11 @@ namespace Models
     protected:
       // The current page number.
       shared_ptr<int32_t> currentPage_ {};
-      // The NextToken value returned when the NextToken-based pagination method is used.
+      // The NextToken value returned when the NextToken pagination method is used.
       shared_ptr<string> nextToken_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of records in the query result.
+      // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -319,35 +319,34 @@ namespace Models
       // 7. app
       // 8. identity
       shared_ptr<string> assetType_ {};
-      // The check time, in UNIX timestamp format. Unit: seconds.
+      // The check time. The value is a UNIX timestamp in seconds.
       shared_ptr<string> checkTime_ {};
-      // The event handling time, in UNIX timestamp format. Unit: seconds.
+      // The event processing time. The value is a UNIX timestamp in seconds.
       shared_ptr<string> handleTime_ {};
       // The primary key ID.
       shared_ptr<int64_t> id_ {};
-      // The infrastructure instance ID.
+      // The ID of the infrastructure instance.
       shared_ptr<string> infraInstanceId_ {};
       // The public IP address of the infrastructure.
       shared_ptr<string> infraInternetIp_ {};
       // The private IP address of the infrastructure.
       shared_ptr<string> infraIntranetIp_ {};
-      // The infrastructure name.
+      // The name of the infrastructure.
       shared_ptr<string> infraName_ {};
-      // The infrastructure region.
+      // The region of the infrastructure.
       shared_ptr<string> infraRegionId_ {};
       // The infrastructure type.
       shared_ptr<string> infraType_ {};
       // The risk description.
       shared_ptr<string> riskDesc_ {};
-      // The risk level of the detected alert. Valid values:
-      // 
-      // - **high**: High.
-      // - **medium**: Medium.
-      // - **low**: Low.
+      // The risk level of the scanned alert. Valid values:
+      // - **high**: High risk.
+      // - **medium**: Medium risk.
+      // - **low**: Low risk.
       shared_ptr<string> riskLevel_ {};
       // The risk name.
       shared_ptr<string> riskName_ {};
-      // The associated skill ID.
+      // The ID of the associated skill.
       shared_ptr<int64_t> skillId_ {};
       // The event source. Valid values:
       // 1. cspm
@@ -358,18 +357,18 @@ namespace Models
       shared_ptr<string> source_ {};
       // The status. Valid values:
       // 1. unhandled: Pending.
-      // 2. handling: Being processed.
+      // 2. handling: Processing.
       // 3. fixed: Fixed.
       // 4. ignored: Ignored.
       // 5. rescanned: Rescanned.
       shared_ptr<string> status_ {};
       // The cloud asset vendor. Valid values:
-      // - ** DIFY**: DIFY
-      // - ** BAILIAN**: BAILIAN
-      // - ** VOLCAI**: VOLCAI
-      // - ** AGENTRUN**: AGENTRUN
-      // - ** PAI**: PAI
-      // - ** OpenClaw**: OpenClaw
+      // - ** DIFY**: DIFY.
+      // - ** BAILIAN**: BAILIAN.
+      // - ** VOLCAI**: VOLCAI.
+      // - ** AGENTRUN**: AGENTRUN.
+      // - ** PAI**: PAI.
+      // - ** OpenClaw**: OpenClaw.
       shared_ptr<string> vendor_ {};
     };
 
@@ -401,7 +400,7 @@ namespace Models
 
 
   protected:
-    // The list of event information returned.
+    // The list of returned event information.
     shared_ptr<vector<ListAIAgentEventResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListAIAgentEventResponseBody::PageInfo> pageInfo_ {};
