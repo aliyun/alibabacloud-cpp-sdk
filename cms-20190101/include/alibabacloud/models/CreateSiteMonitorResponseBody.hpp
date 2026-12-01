@@ -302,20 +302,22 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 indicates success.
+    // The status code.
+    // 
+    // > 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<CreateSiteMonitorResponseBody::CreateResultList> createResultList_ {};
-    // The details of the monitoring task result.
+    // The result details of the monitoring task.
     shared_ptr<CreateSiteMonitorResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation is successful.
+    // - true: The operation was successful.
     // 
-    // - false: The operation fails.
+    // - false: The operation failed.
     shared_ptr<string> success_ {};
   };
 

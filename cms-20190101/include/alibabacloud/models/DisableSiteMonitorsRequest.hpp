@@ -13,10 +13,12 @@ namespace Models
   class DisableSiteMonitorsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DisableSiteMonitorsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(TaskIds, taskIds_);
     };
     friend void from_json(const Darabonba::Json& j, DisableSiteMonitorsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(TaskIds, taskIds_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->regionId_ == nullptr
-        && this->taskIds_ == nullptr; };
+    virtual bool empty() const override { return this->dryRun_ == nullptr
+        && this->regionId_ == nullptr && this->taskIds_ == nullptr; };
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline DisableSiteMonitorsRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -48,8 +57,13 @@ namespace Models
 
 
   protected:
+    // Specifies whether to perform a dry run. Valid values:
+    // - true: performs a dry run. The system validates parameters, permissions, resources, quotas, and dependencies. No resources are created or modified, and no probes, billing, or notifications are triggered. If the validation passes, an HTTP 400 error with the DryRunOperation code is returned. If the validation fails, the actual business error is returned.
+    // - false: performs the actual operation.
+    // Default value: false.
+    shared_ptr<bool> dryRun_ {};
     shared_ptr<string> regionId_ {};
-    // The IDs of site monitoring tasks. Separate multiple IDs with commas (,).
+    // The IDs of the site monitoring tasks. Separate multiple IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> taskIds_ {};

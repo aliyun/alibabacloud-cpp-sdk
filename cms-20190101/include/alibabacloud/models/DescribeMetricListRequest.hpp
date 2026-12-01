@@ -133,7 +133,7 @@ namespace Models
     // 
     // - Format: YYYY-MM-DD hh:mm:ss.
     // 
-    // > The interval between \\`StartTime\\` and \\`EndTime\\` must be less than or equal to 31 days.
+    // > The interval between \`StartTime\` and \`EndTime\` must be less than or equal to 31 days.
     shared_ptr<string> endTime_ {};
     // The expression that is used for real-time computing based on the query results.
     // 
@@ -141,7 +141,7 @@ namespace Models
     shared_ptr<string> express_ {};
     // The number of entries to return on each page for a paged query.
     // 
-    // > The maximum value of \\`Length\\` in a single request is 1440.
+    // > The maximum value of \`Length\` in a single request is 1440.
     shared_ptr<string> length_ {};
     // The name of the metric.
     // 
@@ -157,7 +157,7 @@ namespace Models
     shared_ptr<string> namespace_ {};
     // The pagination cursor.
     // 
-    // > If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \\`NextToken\\` in your next request. A null value indicates that all data has been retrieved.
+    // > If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \`NextToken\` in your next request. A null value indicates that all data has been retrieved.
     shared_ptr<string> nextToken_ {};
     // The statistical period of the monitoring data.
     // 
@@ -176,9 +176,9 @@ namespace Models
     // 
     // - Format: YYYY-MM-DD hh:mm:ss.
     // 
-    // > * The time range is a left-open and right-closed interval. The value of \\`StartTime\\` must be earlier than the value of \\`EndTime\\`.
+    // > * The time range is a left-open and right-closed interval. The value of \`StartTime\` must be earlier than the value of \`EndTime\`.
     // 
-    // - The interval between \\`StartTime\\` and \\`EndTime\\` must be less than or equal to 31 days.
+    // - The interval between \`StartTime\` and \`EndTime\` must be less than or equal to 31 days.
     shared_ptr<string> startTime_ {};
   };
 

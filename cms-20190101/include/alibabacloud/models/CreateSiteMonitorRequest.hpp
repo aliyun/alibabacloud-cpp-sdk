@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AgentGroup, agentGroup_);
       DARABONBA_PTR_TO_JSON(AlertIds, alertIds_);
       DARABONBA_PTR_TO_JSON(CustomSchedule, customSchedule_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(Interval, interval_);
       DARABONBA_PTR_TO_JSON(IspCities, ispCities_);
       DARABONBA_PTR_TO_JSON(OptionsJson, optionsJson_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AgentGroup, agentGroup_);
       DARABONBA_PTR_FROM_JSON(AlertIds, alertIds_);
       DARABONBA_PTR_FROM_JSON(CustomSchedule, customSchedule_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(Interval, interval_);
       DARABONBA_PTR_FROM_JSON(IspCities, ispCities_);
       DARABONBA_PTR_FROM_JSON(OptionsJson, optionsJson_);
@@ -50,8 +52,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->address_ == nullptr
-        && this->agentGroup_ == nullptr && this->alertIds_ == nullptr && this->customSchedule_ == nullptr && this->interval_ == nullptr && this->ispCities_ == nullptr
-        && this->optionsJson_ == nullptr && this->regionId_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr && this->vpcConfig_ == nullptr; };
+        && this->agentGroup_ == nullptr && this->alertIds_ == nullptr && this->customSchedule_ == nullptr && this->dryRun_ == nullptr && this->interval_ == nullptr
+        && this->ispCities_ == nullptr && this->optionsJson_ == nullptr && this->regionId_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr
+        && this->vpcConfig_ == nullptr; };
     // address Field Functions 
     bool hasAddress() const { return this->address_ != nullptr;};
     void deleteAddress() { this->address_ = nullptr;};
@@ -78,6 +81,13 @@ namespace Models
     void deleteCustomSchedule() { this->customSchedule_ = nullptr;};
     inline string getCustomSchedule() const { DARABONBA_PTR_GET_DEFAULT(customSchedule_, "") };
     inline CreateSiteMonitorRequest& setCustomSchedule(string customSchedule) { DARABONBA_PTR_SET_VALUE(customSchedule_, customSchedule) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateSiteMonitorRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // interval Field Functions 
@@ -138,8 +148,13 @@ namespace Models
     shared_ptr<string> agentGroup_ {};
     // The ID of the alert rule. For more information about how to obtain the ID of an existing alert rule in CloudMonitor, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
     shared_ptr<string> alertIds_ {};
-    // The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+    // The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.
     shared_ptr<string> customSchedule_ {};
+    // Specifies whether to perform only a dry run. Valid values:
+    // - true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.
+    // - false: performs the actual operation.
+    // Default value: false.
+    shared_ptr<bool> dryRun_ {};
     // The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.
     shared_ptr<string> interval_ {};
     // The probe information. If this parameter is left empty, the system randomly selects three detection points. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`, which correspond to Beijing, Hangzhou, and Qingdao. For more information about how to obtain detection point information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html).
@@ -151,7 +166,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
-    // The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.
+    // The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

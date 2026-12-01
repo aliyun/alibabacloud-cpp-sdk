@@ -1441,7 +1441,7 @@ CreateMonitoringAgentProcessResponse Client::createMonitoringAgentProcess(const 
 /**
  * @summary Creates a site monitoring task.
  *
- * @description This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com` and the monitoring type is `HTTPS`.
+ * @description This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com`, and the monitoring type is `HTTP`.
  *
  * @param request CreateSiteMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1464,6 +1464,10 @@ CreateSiteMonitorResponse Client::createSiteMonitorWithOptions(const CreateSiteM
 
   if (!!request.hasCustomSchedule()) {
     query["CustomSchedule"] = request.getCustomSchedule();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInterval()) {
@@ -1510,7 +1514,7 @@ CreateSiteMonitorResponse Client::createSiteMonitorWithOptions(const CreateSiteM
 /**
  * @summary Creates a site monitoring task.
  *
- * @description This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com` and the monitoring type is `HTTPS`.
+ * @description This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com`, and the monitoring type is `HTTP`.
  *
  * @param request CreateSiteMonitorRequest
  * @return CreateSiteMonitorResponse
@@ -7255,7 +7259,7 @@ DisableMetricRulesResponse Client::disableMetricRules(const DisableMetricRulesRe
 }
 
 /**
- * @summary Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.
+ * @summary Disables one or more site monitoring tasks.
  *
  * @param request DisableSiteMonitorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7264,6 +7268,10 @@ DisableMetricRulesResponse Client::disableMetricRules(const DisableMetricRulesRe
 DisableSiteMonitorsResponse Client::disableSiteMonitorsWithOptions(const DisableSiteMonitorsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasTaskIds()) {
     query["TaskIds"] = request.getTaskIds();
   }
@@ -7286,7 +7294,7 @@ DisableSiteMonitorsResponse Client::disableSiteMonitorsWithOptions(const Disable
 }
 
 /**
- * @summary Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.
+ * @summary Disables one or more site monitoring tasks.
  *
  * @param request DisableSiteMonitorsRequest
  * @return DisableSiteMonitorsResponse
@@ -8247,7 +8255,7 @@ ModifyMonitorGroupInstancesResponse Client::modifyMonitorGroupInstances(const Mo
 /**
  * @summary Modifies a site monitoring task.
  *
- * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+ * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
  *
  * @param request ModifySiteMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8266,6 +8274,10 @@ ModifySiteMonitorResponse Client::modifySiteMonitorWithOptions(const ModifySiteM
 
   if (!!request.hasCustomSchedule()) {
     query["CustomSchedule"] = request.getCustomSchedule();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInterval()) {
@@ -8312,7 +8324,7 @@ ModifySiteMonitorResponse Client::modifySiteMonitorWithOptions(const ModifySiteM
 /**
  * @summary Modifies a site monitoring task.
  *
- * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+ * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
  *
  * @param request ModifySiteMonitorRequest
  * @return ModifySiteMonitorResponse

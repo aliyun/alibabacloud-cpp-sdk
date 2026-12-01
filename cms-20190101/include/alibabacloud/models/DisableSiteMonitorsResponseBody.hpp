@@ -111,19 +111,19 @@ namespace Models
   protected:
     // The status code.
     // 
-    // > The value 200 indicates success.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The number of detection point records affected by the site monitoring task.
+    // The number of detection point records affected by the site monitoring tasks.
     shared_ptr<DisableSiteMonitorsResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: Successful.
     // 
-    // - false: The operation failed.
+    // - false: Failed.
     shared_ptr<string> success_ {};
   };
 

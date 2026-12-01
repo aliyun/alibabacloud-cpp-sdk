@@ -410,8 +410,8 @@ namespace Models
       shared_ptr<string> expressionListJoin_ {};
       // The alert conditions created by using expressions. This includes but is not limited to the following scenarios:
       // 
-      // - Set an alert blacklist for specific resources. Example: `$instanceId != \\"i-io8kfvcpp7x5****\\" && $Average > 50`. This indicates that no alert is triggered even if the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 50.
-      // - Set a special alert threshold for a specific instance in the rule. Example: `$Average > ($instanceId == \\"i-io8kfvcpp7x5****\\"? 80: 50)`. This indicates that an alert is triggered only when the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 80. For other instances, an alert is triggered when the `Average` value is greater than 50.
+      // - Set an alert blacklist for specific resources. Example: `$instanceId != \"i-io8kfvcpp7x5****\" && $Average > 50`. This indicates that no alert is triggered even if the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 50.
+      // - Set a special alert threshold for a specific instance in the rule. Example: `$Average > ($instanceId == \"i-io8kfvcpp7x5****\"? 80: 50)`. This indicates that an alert is triggered only when the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 80. For other instances, an alert is triggered when the `Average` value is greater than 50.
       // - Limit the number of instances that exceed the threshold in the rule. Example: `count($Average > 20) > 3`. This indicates that an alert is triggered only when the number of instances whose `Average` value is greater than 20 in the alert rule is greater than 3.
       shared_ptr<string> expressionRaw_ {};
       // The alert level. Valid values:

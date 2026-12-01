@@ -353,7 +353,7 @@ namespace Models
       shared_ptr<int64_t> gmtCreate_ {};
       // The ID of the application group.
       shared_ptr<int64_t> groupId_ {};
-      // The dimension based on which log data is aggregated. This parameter is equivalent to the \\`GROUP BY\\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
+      // The dimension based on which log data is aggregated. This parameter is equivalent to the \`GROUP BY\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
       shared_ptr<vector<string>> groupbys_ {};
       // The ID of the Log Monitoring task.
       shared_ptr<int64_t> logId_ {};
@@ -369,11 +369,11 @@ namespace Models
       shared_ptr<string> slsRegionId_ {};
       // The pre-aggregation window. Unit: seconds. Cloud Monitor aggregates data in the specified pre-aggregation window.
       shared_ptr<vector<string>> tumblingwindows_ {};
-      // The filter conditions. This parameter is used with \\`ValueFilterRelation\\`. This parameter is equivalent to the \\`WHERE\\` clause in an SQL statement.
+      // The filter conditions. This parameter is used with \`ValueFilterRelation\`. This parameter is equivalent to the \`WHERE\` clause in an SQL statement.
       // 
-      // If you do not specify this parameter, all data is processed. For example, if a log contains a \\`Level\\` field and you want to count the number of logs where the value of \\`Level\\` is \\`Error\\`, you can set the aggregation function to \\`count\\` and specify a filter condition where \\`Level\\` equals \\`Error\\`.
+      // If you do not specify this parameter, all data is processed. For example, if a log contains a \`Level\` field and you want to count the number of logs where the value of \`Level\` is \`Error\`, you can set the aggregation function to \`count\` and specify a filter condition where \`Level\` equals \`Error\`.
       shared_ptr<vector<LogMonitor::ValueFilter>> valueFilter_ {};
-      // The logical operator for the filter conditions. This parameter is used with \\`ValueFilter\\`. Valid values:
+      // The logical operator for the filter conditions. This parameter is used with \`ValueFilter\`. Valid values:
       // 
       // - and: The logical AND operator.
       // 

@@ -146,7 +146,7 @@ namespace Models
       // 
       // - Maintenance: O&M.
       // 
-      // - \\*: unlimited.
+      // - \*: unlimited.
       shared_ptr<vector<string>> eventTypeList_ {};
       // The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
       // 
@@ -156,7 +156,7 @@ namespace Models
       // 
       // - INFO: information.
       // 
-      // - \\*: all levels.
+      // - \*: all levels.
       shared_ptr<vector<string>> levelList_ {};
       // The name of the event-triggered alert rule. Valid values of N: 1 to 50.
       shared_ptr<vector<string>> nameList_ {};
