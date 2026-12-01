@@ -45,7 +45,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+ * @summary Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
  *
  * @param request ChatRequest
  * @param headers ChatHeaders
@@ -54,6 +54,19 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
  */
 FutureGenerator<ChatResponse> Client::chatWithSSE(const ChatRequest &request, const ChatHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json body = {};
+  if (!!request.hasCommunication()) {
+    body["communication"] = request.getCommunication();
+  }
+
+  if (!!request.hasData()) {
+    body["data"] = request.getData();
+  }
+
+  if (!!request.hasParams()) {
+    body["params"] = request.getParams();
+  }
+
   map<string, string> realHeaders = {};
   if (!!headers.hasCommonHeaders()) {
     realHeaders = headers.getCommonHeaders();
@@ -92,8 +105,9 @@ FutureGenerator<ChatResponse> Client::chatWithSSE(const ChatRequest &request, co
   }
 
   OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , realHeaders}
-  }).get<map<string, map<string, string>>>());
+    {"headers" , realHeaders},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "Chat"},
     {"version" , "2026-11-21"},
@@ -123,7 +137,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+ * @summary Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
  *
  * @param request ChatRequest
  * @param headers ChatHeaders
@@ -132,6 +146,19 @@ return Darabonba::FutureGenerator<json>(__retrun);
  */
 ChatResponse Client::chatWithOptions(const ChatRequest &request, const ChatHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json body = {};
+  if (!!request.hasCommunication()) {
+    body["communication"] = request.getCommunication();
+  }
+
+  if (!!request.hasData()) {
+    body["data"] = request.getData();
+  }
+
+  if (!!request.hasParams()) {
+    body["params"] = request.getParams();
+  }
+
   map<string, string> realHeaders = {};
   if (!!headers.hasCommonHeaders()) {
     realHeaders = headers.getCommonHeaders();
@@ -170,8 +197,9 @@ ChatResponse Client::chatWithOptions(const ChatRequest &request, const ChatHeade
   }
 
   OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , realHeaders}
-  }).get<map<string, map<string, string>>>());
+    {"headers" , realHeaders},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "Chat"},
     {"version" , "2026-11-21"},
@@ -187,7 +215,7 @@ ChatResponse Client::chatWithOptions(const ChatRequest &request, const ChatHeade
 }
 
 /**
- * @summary 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+ * @summary Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
  *
  * @param request ChatRequest
  * @return ChatResponse
@@ -199,7 +227,7 @@ ChatResponse Client::chat(const ChatRequest &request) {
 }
 
 /**
- * @summary 验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。
+ * @summary Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.
  *
  * @param request OpenServiceRequest
  * @param headers OpenServiceHeaders
@@ -261,7 +289,7 @@ OpenServiceResponse Client::openServiceWithOptions(const OpenServiceRequest &req
 }
 
 /**
- * @summary 验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。
+ * @summary Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.
  *
  * @param request OpenServiceRequest
  * @return OpenServiceResponse
@@ -273,7 +301,7 @@ OpenServiceResponse Client::openService(const OpenServiceRequest &request) {
 }
 
 /**
- * @summary 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+ * @summary Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.
  *
  * @param request StreamVoiceRequest
  * @param headers StreamVoiceHeaders
@@ -336,7 +364,7 @@ StreamVoiceResponse Client::streamVoiceWithOptions(const StreamVoiceRequest &req
 }
 
 /**
- * @summary 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+ * @summary Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.
  *
  * @param request StreamVoiceRequest
  * @return StreamVoiceResponse
