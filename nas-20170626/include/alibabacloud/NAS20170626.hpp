@@ -940,13 +940,13 @@ namespace NAS20170626
        * @summary Creates a file system.
        *
        * @description <props="china">
-       * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-       * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+       * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
+       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+       * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
        * <props="intl">
-       * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-       * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+       * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
+       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+       * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
        *
        * @param request CreateFileSystemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -958,13 +958,13 @@ namespace NAS20170626
        * @summary Creates a file system.
        *
        * @description <props="china">
-       * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-       * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+       * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
+       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+       * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
        * <props="intl">
-       * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-       * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+       * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
+       * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+       * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
        *
        * @param request CreateFileSystemRequest
        * @return CreateFileSystemResponse
@@ -2304,9 +2304,34 @@ namespace NAS20170626
       Models::DescribeNfsAclResponse describeNfsAcl(const Models::DescribeNfsAclRequest &request);
 
       /**
+       * @summary Queries the price of a file system instance based on the selected configurations.
+       *
+       * @description Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
+       * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
+       * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+       *
+       * @param request DescribePriceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribePriceResponse
+       */
+      Models::DescribePriceResponse describePriceWithOptions(const Models::DescribePriceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the price of a file system instance based on the selected configurations.
+       *
+       * @description Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
+       * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
+       * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+       *
+       * @param request DescribePriceRequest
+       * @return DescribePriceResponse
+       */
+      Models::DescribePriceResponse describePrice(const Models::DescribePriceRequest &request);
+
+      /**
        * @summary Queries the export directories of a protocol service.
        *
-       * @description This operation applies only to CPFS file systems.
+       * @description This operation applies only to Cloud Parallel File Storage (CPFS) file systems.
        *
        * @param request DescribeProtocolMountTargetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2317,7 +2342,7 @@ namespace NAS20170626
       /**
        * @summary Queries the export directories of a protocol service.
        *
-       * @description This operation applies only to CPFS file systems.
+       * @description This operation applies only to Cloud Parallel File Storage (CPFS) file systems.
        *
        * @param request DescribeProtocolMountTargetRequest
        * @return DescribeProtocolMountTargetResponse
@@ -2413,6 +2438,43 @@ namespace NAS20170626
        * @return DescribeSnapshotsResponse
        */
       Models::DescribeSnapshotsResponse describeSnapshots(const Models::DescribeSnapshotsRequest &request);
+
+      /**
+       * @summary Queries the available specification configurations and constraint relationships between modules for a file system.
+       *
+       * @description Queries the available values of other optional modules and the constraint relationships between modules based on selected parameters such as region, zone, and file system type.
+       * This operation is used to query resource availability before creating a file system instance. After you select the region, zone, and file system type, call this operation to obtain the available values for subsequent optional modules.
+       * The query results are organized by configuration module (Config). Specifications.Specification is an array of configuration modules. Each module describes a type of optional attribute and has a unified structure:
+       * - Key: The driving dimension (selector), which includes Name (dimension name) and Option (array of optional values). If Key is absent, the configuration is not driven by other dimensions and directly exposes Value.
+       * - Value: The output dimension, which includes Name and Option (array of optional values). Capacity configurations additionally include Definition (array of capacity tier definitions). Each item contains OptionName (tier name) and Parameter (array of parameters). The parameters describe the Min/Max/Step capacity ranges as ParameterName/Value key-value pairs.
+       * - Relation: The mapping relationship from Key to Value. Configuration modules with a Key use Relation to control the display of optional values.
+       * - Override: Conditional override, which is used to narrow down Value.Option under specific dimension combinations. Configuration modules with only a Value (such as EncryptConfig) use Override to control the display.
+       * - Invisible: Visibility control. If the parameters selected by the user match all conditions of an Invisible item, the entire configuration module is hidden.
+       * Calling this operation does not create or modify any resources. It is only used to query available resource information.
+       *
+       * @param request DescribeSpecificationsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSpecificationsResponse
+       */
+      Models::DescribeSpecificationsResponse describeSpecificationsWithOptions(const Models::DescribeSpecificationsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the available specification configurations and constraint relationships between modules for a file system.
+       *
+       * @description Queries the available values of other optional modules and the constraint relationships between modules based on selected parameters such as region, zone, and file system type.
+       * This operation is used to query resource availability before creating a file system instance. After you select the region, zone, and file system type, call this operation to obtain the available values for subsequent optional modules.
+       * The query results are organized by configuration module (Config). Specifications.Specification is an array of configuration modules. Each module describes a type of optional attribute and has a unified structure:
+       * - Key: The driving dimension (selector), which includes Name (dimension name) and Option (array of optional values). If Key is absent, the configuration is not driven by other dimensions and directly exposes Value.
+       * - Value: The output dimension, which includes Name and Option (array of optional values). Capacity configurations additionally include Definition (array of capacity tier definitions). Each item contains OptionName (tier name) and Parameter (array of parameters). The parameters describe the Min/Max/Step capacity ranges as ParameterName/Value key-value pairs.
+       * - Relation: The mapping relationship from Key to Value. Configuration modules with a Key use Relation to control the display of optional values.
+       * - Override: Conditional override, which is used to narrow down Value.Option under specific dimension combinations. Configuration modules with only a Value (such as EncryptConfig) use Override to control the display.
+       * - Invisible: Visibility control. If the parameters selected by the user match all conditions of an Invisible item, the entire configuration module is hidden.
+       * Calling this operation does not create or modify any resources. It is only used to query available resource information.
+       *
+       * @param request DescribeSpecificationsRequest
+       * @return DescribeSpecificationsResponse
+       */
+      Models::DescribeSpecificationsResponse describeSpecifications(const Models::DescribeSpecificationsRequest &request);
 
       /**
        * @summary Queries the list of storage plans.

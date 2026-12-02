@@ -234,6 +234,9 @@
 #include <alibabacloud/models/DescribeNfsAclRequest.hpp>
 #include <alibabacloud/models/DescribeNfsAclResponseBody.hpp>
 #include <alibabacloud/models/DescribeNfsAclResponse.hpp>
+#include <alibabacloud/models/DescribePriceRequest.hpp>
+#include <alibabacloud/models/DescribePriceResponseBody.hpp>
+#include <alibabacloud/models/DescribePriceResponse.hpp>
 #include <alibabacloud/models/DescribeProtocolMountTargetRequest.hpp>
 #include <alibabacloud/models/DescribeProtocolMountTargetResponseBody.hpp>
 #include <alibabacloud/models/DescribeProtocolMountTargetResponse.hpp>
@@ -249,6 +252,9 @@
 #include <alibabacloud/models/DescribeSnapshotsRequest.hpp>
 #include <alibabacloud/models/DescribeSnapshotsResponseBody.hpp>
 #include <alibabacloud/models/DescribeSnapshotsResponse.hpp>
+#include <alibabacloud/models/DescribeSpecificationsRequest.hpp>
+#include <alibabacloud/models/DescribeSpecificationsResponseBody.hpp>
+#include <alibabacloud/models/DescribeSpecificationsResponse.hpp>
 #include <alibabacloud/models/DescribeStoragePackagesRequest.hpp>
 #include <alibabacloud/models/DescribeStoragePackagesResponseBody.hpp>
 #include <alibabacloud/models/DescribeStoragePackagesResponse.hpp>

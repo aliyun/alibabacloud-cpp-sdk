@@ -204,6 +204,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(FilesDone, filesDone_);
             DARABONBA_PTR_TO_JSON(FilesTotal, filesTotal_);
             DARABONBA_PTR_TO_JSON(RemainTime, remainTime_);
+            DARABONBA_PTR_TO_JSON(ScanFinished, scanFinished_);
           };
           friend void from_json(const Darabonba::Json& j, ProgressStats& obj) { 
             DARABONBA_PTR_FROM_JSON(ActualBytes, actualBytes_);
@@ -214,6 +215,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(FilesDone, filesDone_);
             DARABONBA_PTR_FROM_JSON(FilesTotal, filesTotal_);
             DARABONBA_PTR_FROM_JSON(RemainTime, remainTime_);
+            DARABONBA_PTR_FROM_JSON(ScanFinished, scanFinished_);
           };
           ProgressStats() = default ;
           ProgressStats(const ProgressStats &) = default ;
@@ -228,7 +230,7 @@ namespace Models
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->actualBytes_ == nullptr
         && this->actualFiles_ == nullptr && this->averageSpeed_ == nullptr && this->bytesDone_ == nullptr && this->bytesTotal_ == nullptr && this->filesDone_ == nullptr
-        && this->filesTotal_ == nullptr && this->remainTime_ == nullptr; };
+        && this->filesTotal_ == nullptr && this->remainTime_ == nullptr && this->scanFinished_ == nullptr; };
           // actualBytes Field Functions 
           bool hasActualBytes() const { return this->actualBytes_ != nullptr;};
           void deleteActualBytes() { this->actualBytes_ = nullptr;};
@@ -285,6 +287,13 @@ namespace Models
           inline ProgressStats& setRemainTime(int64_t remainTime) { DARABONBA_PTR_SET_VALUE(remainTime_, remainTime) };
 
 
+          // scanFinished Field Functions 
+          bool hasScanFinished() const { return this->scanFinished_ != nullptr;};
+          void deleteScanFinished() { this->scanFinished_ = nullptr;};
+          inline bool getScanFinished() const { DARABONBA_PTR_GET_DEFAULT(scanFinished_, false) };
+          inline ProgressStats& setScanFinished(bool scanFinished) { DARABONBA_PTR_SET_VALUE(scanFinished_, scanFinished) };
+
+
         protected:
           shared_ptr<int64_t> actualBytes_ {};
           shared_ptr<int64_t> actualFiles_ {};
@@ -294,6 +303,7 @@ namespace Models
           shared_ptr<int64_t> filesDone_ {};
           shared_ptr<int64_t> filesTotal_ {};
           shared_ptr<int64_t> remainTime_ {};
+          shared_ptr<bool> scanFinished_ {};
         };
 
         virtual bool empty() const override { return this->conflictPolicy_ == nullptr
@@ -541,9 +551,9 @@ namespace Models
 
 
   protected:
-    // The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.
+    // The token used to retrieve the next page of results when the returned results are truncated.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeDataFlowTasksResponseBody::TaskInfo> taskInfo_ {};
   };

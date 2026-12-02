@@ -175,31 +175,31 @@ namespace Models
 
 
     protected:
-      // The permission group bound to the export directory of the protocol service.
+      // The permission group associated with the protocol service export directory.
       shared_ptr<string> accessGroupName_ {};
-      // The time when the export directory of the protocol service was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The time when the protocol service export directory was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The description of the export directory of the protocol service.
+      // The description of the protocol service export directory.
       shared_ptr<string> description_ {};
-      // The ID of the export directory of the protocol service.
+      // The ID of the protocol service export directory.
       shared_ptr<string> exportId_ {};
-      // The ID of the Fileset to which the protocol service is exported.
+      // The fileset ID of the protocol service export directory.
       shared_ptr<string> fsetId_ {};
-      // The directory to which the protocol service is exported.
+      // The exported directory of the protocol service.
       shared_ptr<string> path_ {};
-      // The domain name of the export directory of the protocol service.
+      // The domain name of the protocol service export directory.
       shared_ptr<string> protocolMountTargetDomain_ {};
-      // The ID of the protocol service.
+      // The protocol service ID.
       shared_ptr<string> protocolServiceId_ {};
       // The protocol type supported by the protocol service.
       shared_ptr<string> protocolType_ {};
-      // The status of the mount target.
+      // The mount target status.
       shared_ptr<string> status_ {};
-      // The ID of the vSwitch to which the protocol service is exported.
+      // The vSwitch ID of the protocol service export directory.
       shared_ptr<string> vSwitchId_ {};
       // The list of zone-redundant vSwitch IDs.
       shared_ptr<vector<string>> vSwitchIds_ {};
-      // The ID of the VPC to which the protocol service is exported.
+      // The VPC ID of the protocol service export directory.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -229,11 +229,11 @@ namespace Models
 
 
   protected:
-    // The token used to query the remaining export directories.
+    // The marker used to retrieve the remaining export directories in subsequent queries.
     shared_ptr<string> nextToken_ {};
-    // The collection of export directories of the protocol service.
+    // The collection of protocol service export directories.
     shared_ptr<vector<DescribeProtocolMountTargetResponseBody::ProtocolMountTargets>> protocolMountTargets_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

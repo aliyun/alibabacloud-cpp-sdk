@@ -95,9 +95,9 @@ namespace Models
       shared_ptr<string> key_ {};
       // The value of the filter key. This parameter does not support wildcards.
       // 
-      // - When Key is set to DataFlowIds, Value is set to the data flow ID or a part of the data flow ID. It can be a single DataFlowId or a list of DataFlowIds. You can specify up to 10 data flow IDs. Example: `df-194433a5be31****` or `df-194433a512a2****,df-234533a5be31****`.
-      // - When Key is set to TaskIds, Value is set to the data flow task ID or a part of the data flow task ID. It can be a single task ID or a list of task IDs. You can specify up to 10 data flow task IDs. Example: `task-38aa8e890f45****` or `task-38aa8e890f45****,task-29ae8e890f45****`.
-      // - When Key is set to TaskActions, Value is set to the task type of the data flow. Valid values: **Import**, **Export**, **Evict**, **Inventory**, **StreamImport**, and **StreamExport**. Combined queries are supported. Currently, CPFS for Lingjun only supports Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.
+      // - When Key is set to DataFlowIds, Value is set to a data flow ID or a part of a data flow ID. You can specify one or more data flow IDs. A maximum of 10 data flow IDs can be specified. Example: `df-194433a5be31****` or `df-194433a512a2****,df-234533a5be31****`.
+      // - When Key is set to TaskId, Value is set to a data flow task ID or a part of a data flow task ID. You can specify one or more data flow task IDs. A maximum of 10 data flow task IDs can be specified. Example: `task-38aa8e890f45****` or `task-38aa8e890f45****,task-29ae8e890f45****`.
+      // - When Key is set to TaskActions, Value is set to the type of the data flow task. Valid values: **Import**, **Export**, **Evict**, **Inventory**, **StreamImport**, and **StreamExport**. Combined queries are supported. Currently, CPFS for Lingjun supports only Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.
       // - When Key is set to DataTypes, Value is set to the data type of the data flow task. Valid values: MetaAndData, Metadata, and Data. Combined queries are supported.
       // - When Key is set to Originator, Value is set to the originator of the data flow task. Valid values: User and System.
       // - When Key is set to Status, Value is set to the status of the data flow task. Valid values: Pending, Executing, Failed, Completed, Canceling, and Canceled. Combined queries are supported.
@@ -150,7 +150,7 @@ namespace Models
 
 
   protected:
-    // The file system ID.
+    // The ID of the file system.
     // 
     // - General-purpose CPFS: must start with `cpfs-`, for example, cpfs-099394bd928c****.
     // 
@@ -160,22 +160,21 @@ namespace Models
     shared_ptr<string> fileSystemId_ {};
     // The collection of filter keys.
     shared_ptr<vector<DescribeDataFlowTasksRequest::Filters>> filters_ {};
-    // The maximum number of entries to return for a single request.
+    // The maximum number of results to return per query.
     // 
     // Valid values: 10 to 100.
     // 
     // Default value: 20.
     shared_ptr<int64_t> maxResults_ {};
-    // The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.
+    // The token used to retrieve the next page of results when the returned results are truncated.
     shared_ptr<string> nextToken_ {};
     // Specifies whether to query report information.
     // 
-    // Valid values:
     // - True: Queries reports. This is the default value.
     // - False: Does not query reports.
     // 
-    // > - Setting this parameter to false can accelerate the query speed.
-    // > - Only CPFS for Lingjun supports this parameter.
+    // > - Setting this parameter to false can speed up the query.
+    // > - This parameter is supported only by CPFS for Lingjun.
     shared_ptr<bool> withReports_ {};
   };
 

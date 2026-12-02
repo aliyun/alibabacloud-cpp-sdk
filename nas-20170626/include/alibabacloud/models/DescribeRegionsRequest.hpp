@@ -60,16 +60,17 @@ namespace Models
     // The file system type.
     // 
     // Valid values:
-    // - all: All types.
-    // - standard: General-purpose NAS. This is the default value.
-    // - extreme: Extreme NAS.
-    // - cpfs: Cloud Parallel File Storage.
+    // - all: all types
+    // - standard: General-purpose NAS (default)
+    // - extreme: Extreme NAS
+    // - cpfs: CPFS
+    // - bmcpfs: CPFS for Lingjun
     shared_ptr<string> fileSystemType_ {};
-    // The page number.
+    // The page number of the list.
     // 
-    // Default value: 1.
+    // Starting value (default value): 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of regions per page for paging in a paged query.
+    // The number of regions per page in a paging query.
     // 
     // Valid values: 1 to 100.
     // 

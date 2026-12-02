@@ -165,7 +165,7 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of regions per page.
+    // The number of regions returned on each page.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<DescribeRegionsResponseBody::Regions> regions_ {};
     // The request ID.
