@@ -117,7 +117,7 @@ namespace Models
     shared_ptr<string> resultType_ {};
     // oss url
     shared_ptr<string> resultUrl_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -139,19 +139,19 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The title of the web page.
     shared_ptr<string> title_ {};
     // The URL of the web page.
     shared_ptr<string> url_ {};
     // The URL classification result. Valid values:
-    // - **static_html**: A static HTML page.
-    // - **dynamic_js**: A single-page application (SPA) page that requires JavaScript rendering.
-    // - **audio**: An audio file.
-    // - **video**: A video file.
-    // - **document**: A document file (PDF, Word, PPT, or Excel).
-    // - **unknown**: Unrecognizable.
+    // - **static_html**: Static HTML pages.
+    // - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
+    // - **audio**: Audio files.
+    // - **video**: Video files.
+    // - **document**: Document files, such as PDF, Word, PPT, and Excel.
+    // - **unknown**: Unrecognized.
     shared_ptr<string> urlType_ {};
   };
 

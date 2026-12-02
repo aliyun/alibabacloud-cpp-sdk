@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The document parsing task ID.
+    // The ID of the document parsing task.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -135,11 +135,11 @@ namespace Models
     shared_ptr<string> result_ {};
     // The result type.
     shared_ptr<string> resultType_ {};
-    // The result URL.
+    // The URL of the result.
     shared_ptr<string> resultUrl_ {};
     // The status information.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

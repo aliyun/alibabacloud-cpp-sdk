@@ -1,0 +1,120 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_WEBSEARCHSHRINKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_WEBSEARCHSHRINKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace DtsAI20260401
+{
+namespace Models
+{
+  class WebSearchShrinkRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const WebSearchShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AgentName, agentName_);
+      DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
+      DARABONBA_PTR_TO_JSON(Query, query_);
+      DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(Reserved, reservedShrink_);
+      DARABONBA_PTR_TO_JSON(UrlScopeDomains, urlScopeDomains_);
+      DARABONBA_PTR_TO_JSON(UrlScopeMode, urlScopeMode_);
+    };
+    friend void from_json(const Darabonba::Json& j, WebSearchShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AgentName, agentName_);
+      DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
+      DARABONBA_PTR_FROM_JSON(Query, query_);
+      DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(Reserved, reservedShrink_);
+      DARABONBA_PTR_FROM_JSON(UrlScopeDomains, urlScopeDomains_);
+      DARABONBA_PTR_FROM_JSON(UrlScopeMode, urlScopeMode_);
+    };
+    WebSearchShrinkRequest() = default ;
+    WebSearchShrinkRequest(const WebSearchShrinkRequest &) = default ;
+    WebSearchShrinkRequest(WebSearchShrinkRequest &&) = default ;
+    WebSearchShrinkRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~WebSearchShrinkRequest() = default ;
+    WebSearchShrinkRequest& operator=(const WebSearchShrinkRequest &) = default ;
+    WebSearchShrinkRequest& operator=(WebSearchShrinkRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->agentName_ == nullptr
+        && this->maxResults_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr && this->reservedShrink_ == nullptr && this->urlScopeDomains_ == nullptr
+        && this->urlScopeMode_ == nullptr; };
+    // agentName Field Functions 
+    bool hasAgentName() const { return this->agentName_ != nullptr;};
+    void deleteAgentName() { this->agentName_ = nullptr;};
+    inline string getAgentName() const { DARABONBA_PTR_GET_DEFAULT(agentName_, "") };
+    inline WebSearchShrinkRequest& setAgentName(string agentName) { DARABONBA_PTR_SET_VALUE(agentName_, agentName) };
+
+
+    // maxResults Field Functions 
+    bool hasMaxResults() const { return this->maxResults_ != nullptr;};
+    void deleteMaxResults() { this->maxResults_ = nullptr;};
+    inline int32_t getMaxResults() const { DARABONBA_PTR_GET_DEFAULT(maxResults_, 0) };
+    inline WebSearchShrinkRequest& setMaxResults(int32_t maxResults) { DARABONBA_PTR_SET_VALUE(maxResults_, maxResults) };
+
+
+    // query Field Functions 
+    bool hasQuery() const { return this->query_ != nullptr;};
+    void deleteQuery() { this->query_ = nullptr;};
+    inline string getQuery() const { DARABONBA_PTR_GET_DEFAULT(query_, "") };
+    inline WebSearchShrinkRequest& setQuery(string query) { DARABONBA_PTR_SET_VALUE(query_, query) };
+
+
+    // regionId Field Functions 
+    bool hasRegionId() const { return this->regionId_ != nullptr;};
+    void deleteRegionId() { this->regionId_ = nullptr;};
+    inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+    inline WebSearchShrinkRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+    // reservedShrink Field Functions 
+    bool hasReservedShrink() const { return this->reservedShrink_ != nullptr;};
+    void deleteReservedShrink() { this->reservedShrink_ = nullptr;};
+    inline string getReservedShrink() const { DARABONBA_PTR_GET_DEFAULT(reservedShrink_, "") };
+    inline WebSearchShrinkRequest& setReservedShrink(string reservedShrink) { DARABONBA_PTR_SET_VALUE(reservedShrink_, reservedShrink) };
+
+
+    // urlScopeDomains Field Functions 
+    bool hasUrlScopeDomains() const { return this->urlScopeDomains_ != nullptr;};
+    void deleteUrlScopeDomains() { this->urlScopeDomains_ = nullptr;};
+    inline string getUrlScopeDomains() const { DARABONBA_PTR_GET_DEFAULT(urlScopeDomains_, "") };
+    inline WebSearchShrinkRequest& setUrlScopeDomains(string urlScopeDomains) { DARABONBA_PTR_SET_VALUE(urlScopeDomains_, urlScopeDomains) };
+
+
+    // urlScopeMode Field Functions 
+    bool hasUrlScopeMode() const { return this->urlScopeMode_ != nullptr;};
+    void deleteUrlScopeMode() { this->urlScopeMode_ = nullptr;};
+    inline string getUrlScopeMode() const { DARABONBA_PTR_GET_DEFAULT(urlScopeMode_, "") };
+    inline WebSearchShrinkRequest& setUrlScopeMode(string urlScopeMode) { DARABONBA_PTR_SET_VALUE(urlScopeMode_, urlScopeMode) };
+
+
+  protected:
+    // The name of the agent.
+    shared_ptr<string> agentName_ {};
+    // The maximum number of results to return. Default value: 10. Valid values: 1 to 50.
+    shared_ptr<int32_t> maxResults_ {};
+    // The search query statement.
+    // 
+    // This parameter is required.
+    shared_ptr<string> query_ {};
+    // The region ID.
+    // 
+    // This parameter is required.
+    shared_ptr<string> regionId_ {};
+    // This parameter is reserved and does not need to be specified.
+    shared_ptr<string> reservedShrink_ {};
+    // A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
+    shared_ptr<string> urlScopeDomains_ {};
+    // The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+    shared_ptr<string> urlScopeMode_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace DtsAI20260401
+#endif

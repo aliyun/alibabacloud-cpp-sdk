@@ -2,12 +2,13 @@
 #include <alibabacloud/DtsAI20260401.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
-#include <map>
+#include <alibabacloud/gateway/POP.hpp>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/policy/Retry.hpp>
 #include <darabonba/Exception.hpp>
 #include <darabonba/Convert.hpp>
 #include <darabonba/http/Form.hpp>
+#include <map>
 #include <darabonba/Stream.hpp>
 #include <darabonba/XML.hpp>
 #include <alibabacloud/credentials/Client.hpp>
@@ -16,6 +17,7 @@ using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
 using namespace Darabonba::Http;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Exceptions;
 using namespace AlibabaCloud::Credentials::Models;
@@ -28,10 +30,10 @@ namespace DtsAI20260401
 {
 
 AlibabaCloud::DtsAI20260401::Client::Client(AlibabaCloud::OpenApi::Utils::Models::Config &config): OpenApiClient(config){
+  this->_productId = "DtsAI";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"cn-beijing" , "dtsai.cn-beijing.aliyuncs.com"}
-  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("dtsai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -131,7 +133,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.
+ * @summary Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
  *
  * @param request AuthorizeFileUploadRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -174,7 +176,7 @@ AuthorizeFileUploadResponse Client::authorizeFileUploadWithOptions(const Authori
 }
 
 /**
- * @summary Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.
+ * @summary Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
  *
  * @param request AuthorizeFileUploadRequest
  * @return AuthorizeFileUploadResponse
@@ -187,15 +189,21 @@ AuthorizeFileUploadResponse Client::authorizeFileUpload(const AuthorizeFileUploa
 /**
  * @summary Creates a document parsing task.
  *
- * @description - Region: Only China (Beijing) is supported.
- * - Fees: The service is free of charge during the public preview period.
+ * @description - Region: Only the China (Beijing) region is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
  *
- * @param request CreateDocParserJobRequest
+ * @param tmpReq CreateDocParserJobRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateDocParserJobResponse
  */
-CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDocParserJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDocParserJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateDocParserJobShrinkRequest request = CreateDocParserJobShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasReserved()) {
+    request.setReservedShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getReserved(), "Reserved", "json"));
+  }
+
   json query = {};
   if (!!request.hasAgentName()) {
     query["AgentName"] = request.getAgentName();
@@ -215,6 +223,10 @@ CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDoc
 
   if (!!request.hasChunkSummary()) {
     query["ChunkSummary"] = request.getChunkSummary();
+  }
+
+  if (!!request.hasDocumentStructure()) {
+    query["DocumentStructure"] = request.getDocumentStructure();
   }
 
   if (!!request.hasFileFormat()) {
@@ -281,6 +293,10 @@ CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDoc
     query["RegionId"] = request.getRegionId();
   }
 
+  if (!!request.hasReservedShrink()) {
+    query["Reserved"] = request.getReservedShrink();
+  }
+
   if (!!request.hasResponseMode()) {
     query["ResponseMode"] = request.getResponseMode();
   }
@@ -313,8 +329,8 @@ CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDoc
 /**
  * @summary Creates a document parsing task.
  *
- * @description - Region: Only China (Beijing) is supported.
- * - Fees: The service is free of charge during the public preview period.
+ * @description - Region: Only the China (Beijing) region is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
  *
  * @param request CreateDocParserJobRequest
  * @return CreateDocParserJobResponse
@@ -394,7 +410,7 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -402,7 +418,7 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     createDocParserJobReq.setFileUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -413,9 +429,9 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
 /**
  * @summary Retrieves the result of a document parsing task.
  *
- * @description - Region: Only China (Beijing) is supported.
- * - Fees: Free of charge during the public preview period.
- * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+ * @description - Region: Only the China (Beijing) region is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
+ * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
  *
  * @param request DescribeDocParserJobResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -460,9 +476,9 @@ DescribeDocParserJobResultResponse Client::describeDocParserJobResultWithOptions
 /**
  * @summary Retrieves the result of a document parsing task.
  *
- * @description - Region: Only China (Beijing) is supported.
- * - Fees: Free of charge during the public preview period.
- * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+ * @description - Region: Only the China (Beijing) region is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
+ * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
  *
  * @param request DescribeDocParserJobResultRequest
  * @return DescribeDocParserJobResultResponse
@@ -476,7 +492,7 @@ DescribeDocParserJobResultResponse Client::describeDocParserJobResult(const Desc
  * @summary Queries the status of a document parsing task.
  *
  * @description - Region: Only China (Beijing) is supported.
- * - Fees: The service is free of charge during the public preview period.
+ * - Billing: Free of charge during the public preview.
  *
  * @param request DescribeDocParserJobStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -518,7 +534,7 @@ DescribeDocParserJobStatusResponse Client::describeDocParserJobStatusWithOptions
  * @summary Queries the status of a document parsing task.
  *
  * @description - Region: Only China (Beijing) is supported.
- * - Fees: The service is free of charge during the public preview period.
+ * - Billing: Free of charge during the public preview.
  *
  * @param request DescribeDocParserJobStatusRequest
  * @return DescribeDocParserJobStatusResponse
@@ -529,17 +545,29 @@ DescribeDocParserJobStatusResponse Client::describeDocParserJobStatus(const Desc
 }
 
 /**
- * @summary Retrieves the content of a web page.
+ * @summary Retrieves web page content.
  *
- * @description - Region: Only China (Beijing) and Singapore regions are supported.
- * - Fees: Free of charge during the public preview period.
+ * @description - Region: Only China North 2 (Beijing) is supported.
+ * - Billing: Free during the public preview. No fees are charged.
+ * General notes:
+ * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+ * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+ * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+ * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+ * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
  *
- * @param request WebFetchRequest
+ * @param tmpReq WebFetchRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return WebFetchResponse
  */
-WebFetchResponse Client::webFetchWithOptions(const WebFetchRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+WebFetchResponse Client::webFetchWithOptions(const WebFetchRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  WebFetchShrinkRequest request = WebFetchShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasReserved()) {
+    request.setReservedShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getReserved(), "Reserved", "json"));
+  }
+
   json query = {};
   if (!!request.hasAgentName()) {
     query["AgentName"] = request.getAgentName();
@@ -551,6 +579,10 @@ WebFetchResponse Client::webFetchWithOptions(const WebFetchRequest &request, con
 
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasReservedShrink()) {
+    query["Reserved"] = request.getReservedShrink();
   }
 
   if (!!request.hasUrl()) {
@@ -575,10 +607,16 @@ WebFetchResponse Client::webFetchWithOptions(const WebFetchRequest &request, con
 }
 
 /**
- * @summary Retrieves the content of a web page.
+ * @summary Retrieves web page content.
  *
- * @description - Region: Only China (Beijing) and Singapore regions are supported.
- * - Fees: Free of charge during the public preview period.
+ * @description - Region: Only China North 2 (Beijing) is supported.
+ * - Billing: Free during the public preview. No fees are charged.
+ * General notes:
+ * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+ * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+ * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+ * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+ * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
  *
  * @param request WebFetchRequest
  * @return WebFetchResponse
@@ -589,17 +627,30 @@ WebFetchResponse Client::webFetch(const WebFetchRequest &request) {
 }
 
 /**
- * @summary Performs a web search.
+ * @summary Searches the web.
  *
- * @description - Region: Only China (Beijing) and Singapore regions are supported.
- * - Fees: Free during the public preview period. No fees are charged.
+ * @description - Region: Only China North 2 (Beijing) is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
+ * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+ * General notes:
+ * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+ * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. 
+ * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+ * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+ * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
  *
- * @param request WebSearchRequest
+ * @param tmpReq WebSearchRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return WebSearchResponse
  */
-WebSearchResponse Client::webSearchWithOptions(const WebSearchRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+WebSearchResponse Client::webSearchWithOptions(const WebSearchRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  WebSearchShrinkRequest request = WebSearchShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasReserved()) {
+    request.setReservedShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getReserved(), "Reserved", "json"));
+  }
+
   json query = {};
   if (!!request.hasAgentName()) {
     query["AgentName"] = request.getAgentName();
@@ -615,6 +666,10 @@ WebSearchResponse Client::webSearchWithOptions(const WebSearchRequest &request, 
 
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasReservedShrink()) {
+    query["Reserved"] = request.getReservedShrink();
   }
 
   if (!!request.hasUrlScopeDomains()) {
@@ -643,10 +698,17 @@ WebSearchResponse Client::webSearchWithOptions(const WebSearchRequest &request, 
 }
 
 /**
- * @summary Performs a web search.
+ * @summary Searches the web.
  *
- * @description - Region: Only China (Beijing) and Singapore regions are supported.
- * - Fees: Free during the public preview period. No fees are charged.
+ * @description - Region: Only China North 2 (Beijing) is supported.
+ * - Billing: Free to use during the public preview. No fees are charged.
+ * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+ * General notes:
+ * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+ * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. 
+ * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+ * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+ * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
  *
  * @param request WebSearchRequest
  * @return WebSearchResponse
@@ -654,6 +716,16 @@ WebSearchResponse Client::webSearchWithOptions(const WebSearchRequest &request, 
 WebSearchResponse Client::webSearch(const WebSearchRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return webSearchWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace DtsAI20260401

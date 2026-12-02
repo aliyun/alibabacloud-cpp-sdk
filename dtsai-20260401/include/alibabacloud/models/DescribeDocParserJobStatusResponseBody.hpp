@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The failure reason. This parameter has a value only when Status is failed.
+    // The cause of the failure. This parameter is returned only when Status is set to failed.
     shared_ptr<string> failureMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -106,19 +106,19 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The task status. Valid values:
     // 
-    // - **init**: Created and being prepared.
+    // - **init**: The task is created and being prepared.
     // 
-    // - **pending**: Queued and waiting to be scheduled.
+    // - **pending**: The task is queued and waiting to be scheduled.
     // 
-    // - **running**: Being processed and parsed.
+    // - **running**: The task is being processed and parsed.
     // 
-    // - **success**: Completed. You can call DescribeDocParserJobResult to obtain the result.
+    // - **success**: The task is completed. You can call the DescribeDocParserJobResult operation to obtain the result.
     // 
-    // - **failed**: Failed. The reason is provided in FailureMessage.
+    // - **failed**: The task failed. The cause is provided in the FailureMessage parameter.
     // 
-    // - **cancelled**: Cancelled.
+    // - **cancelled**: The task is canceled.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

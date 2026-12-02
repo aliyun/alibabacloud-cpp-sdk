@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The agent name.
     shared_ptr<string> agentName_ {};
-    // The document parsing task ID, obtained by calling CreateDocParserJob.
+    // The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};

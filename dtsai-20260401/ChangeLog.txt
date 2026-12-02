@@ -1,3 +1,10 @@
+2026-12-02 Version: 1.1.2
+- Update API CreateDocParserJob: add request parameters DocumentStructure.
+- Update API CreateDocParserJob: add request parameters Reserved.
+- Update API WebFetch: add request parameters Reserved.
+- Update API WebSearch: add request parameters Reserved.
+
+
 2026-08-28 Version: 1.1.1
 - Update API AuthorizeFileUpload: add request parameters BatchSize.
 - Update API AuthorizeFileUpload: add response parameters Body.Authorizations.

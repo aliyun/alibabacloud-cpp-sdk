@@ -103,8 +103,11 @@ namespace Models
 
 
     protected:
+      // The Base64-encoded PostObject policy, which includes the object key and file size limit.
       shared_ptr<string> encodedPolicy_ {};
+      // The object key that must be used as-is for the upload.
       shared_ptr<string> objectKey_ {};
+      // The policy signature.
       shared_ptr<string> signature_ {};
     };
 
@@ -215,10 +218,11 @@ namespace Models
   protected:
     // The temporary AccessKey ID used for OSS PostObject.
     shared_ptr<string> accessKeyId_ {};
+    // The list of OSS PostObject direct upload authorizations returned in batch.
     shared_ptr<vector<AuthorizeFileUploadResponseBody::Authorizations>> authorizations_ {};
     // The destination OSS bucket.
     shared_ptr<string> bucket_ {};
-    // The Base64-encoded PostObject policy, which includes the ObjectKey and file size limits.
+    // The Base64-encoded PostObject policy, which includes the object key and file size limit.
     shared_ptr<string> encodedPolicy_ {};
     // OSS Endpoint
     shared_ptr<string> endpoint_ {};
@@ -226,18 +230,19 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
+    // The expiration time of the OSS PostObject direct upload authorization.
     shared_ptr<int64_t> expireTime_ {};
-    // The business-level HTTP status code.
+    // The business semantic status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The object key that must be used as-is for the upload.
     shared_ptr<string> objectKey_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The Security Token Service (STS) temporary security token.
+    // The temporary Security Token Service (STS) token.
     shared_ptr<string> securityToken_ {};
     // The policy signature.
     shared_ptr<string> signature_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

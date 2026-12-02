@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AudioClipOutput, audioClipOutput_);
       DARABONBA_PTR_TO_JSON(AudioWindowSeconds, audioWindowSeconds_);
       DARABONBA_PTR_TO_JSON(ChunkSummary, chunkSummary_);
+      DARABONBA_PTR_TO_JSON(DocumentStructure, documentStructure_);
       DARABONBA_PTR_TO_JSON(FileFormat, fileFormat_);
       DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(FileUrl, fileUrl_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_TO_JSON(ParseScene, parseScene_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_ANY_TO_JSON(Reserved, reserved_);
       DARABONBA_PTR_TO_JSON(ResponseMode, responseMode_);
       DARABONBA_PTR_TO_JSON(ResultType, resultType_);
       DARABONBA_PTR_TO_JSON(TableFormat, tableFormat_);
@@ -44,6 +46,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AudioClipOutput, audioClipOutput_);
       DARABONBA_PTR_FROM_JSON(AudioWindowSeconds, audioWindowSeconds_);
       DARABONBA_PTR_FROM_JSON(ChunkSummary, chunkSummary_);
+      DARABONBA_PTR_FROM_JSON(DocumentStructure, documentStructure_);
       DARABONBA_PTR_FROM_JSON(FileFormat, fileFormat_);
       DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(FileUrl, fileUrl_);
@@ -60,6 +63,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_FROM_JSON(ParseScene, parseScene_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_ANY_FROM_JSON(Reserved, reserved_);
       DARABONBA_PTR_FROM_JSON(ResponseMode, responseMode_);
       DARABONBA_PTR_FROM_JSON(ResultType, resultType_);
       DARABONBA_PTR_FROM_JSON(TableFormat, tableFormat_);
@@ -76,11 +80,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentName_ == nullptr
-        && this->asrLanguage_ == nullptr && this->audioClipOutput_ == nullptr && this->audioWindowSeconds_ == nullptr && this->chunkSummary_ == nullptr && this->fileFormat_ == nullptr
-        && this->fileName_ == nullptr && this->fileUrl_ == nullptr && this->frameOutput_ == nullptr && this->globalSummary_ == nullptr && this->imageMode_ == nullptr
-        && this->imageUnderstanding_ == nullptr && this->mediaChunkIntervalSeconds_ == nullptr && this->mediaChunkStrategy_ == nullptr && this->mediaFramesPerMinute_ == nullptr && this->mediaMaxFrameBudget_ == nullptr
-        && this->mediaMinFrameBudget_ == nullptr && this->ossFileUrl_ == nullptr && this->outputFormat_ == nullptr && this->parseScene_ == nullptr && this->regionId_ == nullptr
-        && this->responseMode_ == nullptr && this->resultType_ == nullptr && this->tableFormat_ == nullptr; };
+        && this->asrLanguage_ == nullptr && this->audioClipOutput_ == nullptr && this->audioWindowSeconds_ == nullptr && this->chunkSummary_ == nullptr && this->documentStructure_ == nullptr
+        && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->fileUrl_ == nullptr && this->frameOutput_ == nullptr && this->globalSummary_ == nullptr
+        && this->imageMode_ == nullptr && this->imageUnderstanding_ == nullptr && this->mediaChunkIntervalSeconds_ == nullptr && this->mediaChunkStrategy_ == nullptr && this->mediaFramesPerMinute_ == nullptr
+        && this->mediaMaxFrameBudget_ == nullptr && this->mediaMinFrameBudget_ == nullptr && this->ossFileUrl_ == nullptr && this->outputFormat_ == nullptr && this->parseScene_ == nullptr
+        && this->regionId_ == nullptr && this->reserved_ == nullptr && this->responseMode_ == nullptr && this->resultType_ == nullptr && this->tableFormat_ == nullptr; };
     // agentName Field Functions 
     bool hasAgentName() const { return this->agentName_ != nullptr;};
     void deleteAgentName() { this->agentName_ = nullptr;};
@@ -114,6 +118,13 @@ namespace Models
     void deleteChunkSummary() { this->chunkSummary_ = nullptr;};
     inline bool getChunkSummary() const { DARABONBA_PTR_GET_DEFAULT(chunkSummary_, false) };
     inline CreateDocParserJobRequest& setChunkSummary(bool chunkSummary) { DARABONBA_PTR_SET_VALUE(chunkSummary_, chunkSummary) };
+
+
+    // documentStructure Field Functions 
+    bool hasDocumentStructure() const { return this->documentStructure_ != nullptr;};
+    void deleteDocumentStructure() { this->documentStructure_ = nullptr;};
+    inline bool getDocumentStructure() const { DARABONBA_PTR_GET_DEFAULT(documentStructure_, false) };
+    inline CreateDocParserJobRequest& setDocumentStructure(bool documentStructure) { DARABONBA_PTR_SET_VALUE(documentStructure_, documentStructure) };
 
 
     // fileFormat Field Functions 
@@ -228,6 +239,15 @@ namespace Models
     inline CreateDocParserJobRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // reserved Field Functions 
+    bool hasReserved() const { return this->reserved_ != nullptr;};
+    void deleteReserved() { this->reserved_ = nullptr;};
+    inline     const Darabonba::Json & getReserved() const { DARABONBA_GET(reserved_) };
+    Darabonba::Json & getReserved() { DARABONBA_GET(reserved_) };
+    inline CreateDocParserJobRequest& setReserved(const Darabonba::Json & reserved) { DARABONBA_SET_VALUE(reserved_, reserved) };
+    inline CreateDocParserJobRequest& setReserved(Darabonba::Json && reserved) { DARABONBA_SET_RVALUE(reserved_, reserved) };
+
+
     // responseMode Field Functions 
     bool hasResponseMode() const { return this->responseMode_ != nullptr;};
     void deleteResponseMode() { this->responseMode_ = nullptr;};
@@ -252,25 +272,27 @@ namespace Models
   protected:
     // The agent name.
     shared_ptr<string> agentName_ {};
-    // The language type for speech recognition.
+    // The language hint for Automatic Speech Recognition (ASR). Valid values: auto, zh, and en. Default value: auto. When auto is used, the language field in the result is empty.
     shared_ptr<string> asrLanguage_ {};
-    // The audio clip output.
+    // Specifies whether to output segmented audio clips to OSS. Default value: true.
     shared_ptr<bool> audioClipOutput_ {};
-    // The audio window duration in seconds.
+    // The audio chunk window duration in seconds. This parameter takes effect only for pure audio. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.
     shared_ptr<int32_t> audioWindowSeconds_ {};
-    // The chunk summary information.
+    // Specifies whether to generate a one-sentence summary for each segment. Default value: true.
     shared_ptr<bool> chunkSummary_ {};
+    // Specifies whether to extract the table of contents and section structure of the document. Default value: false.
+    shared_ptr<bool> documentStructure_ {};
     // The format of the input file. Valid values:
     // 
     // - **pdf**: PDF file.
     // 
-    // - **docx**: Word file in docx format.
+    // - **docx**: Word document (DOCX format).
     // 
-    // - **doc**: Word file in doc format.
+    // - **doc**: Word document (DOC format).
     // 
-    // - **pptx**: PPT file in pptx format.
+    // - **pptx**: PowerPoint presentation (PPTX format).
     // 
-    // - **ppt**: PPT file in ppt format.
+    // - **ppt**: PowerPoint presentation (PPT format).
     // 
     // - **txt**: Plain text file.
     // 
@@ -284,33 +306,33 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fileFormat_ {};
-    // The file name, which must include the file name extension.
+    // The name of the file. The name must include the file name extension.
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};
     // The HTTP or HTTPS URL of the file to be parsed.
-    // >SDKs for various programming languages additionally provide a `CreateDocParserJobAdvance` method that supports passing a local file stream directly (such as Java InputStream), without the need to upload the file to OSS and construct a FileUrl in advance. When using the Advance method, replace the `FileUrl` parameter (URL string) with the `FileUrlObject` parameter (file stream). All other request parameters remain unchanged. The SDK automatically performs the following operations:
-    // >1. Obtains temporary OSS upload credentials.
-    // >2. Uploads the file stream directly to OSS.
-    // >3. Calls the CreateDocParserJob operation using the generated OSS URL.
+    // > SDKs in various languages also provide the `CreateDocParserJobAdvance` method, which allows you to directly pass a local file stream (such as InputStream in Java) without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, use the `FileUrlObject` parameter (file stream) instead of the `FileUrl` parameter (URL string), and keep other request parameters unchanged. The SDK automatically performs the following operations:
+    // > 1. Obtains temporary OSS upload credentials.
+    // > 2. Uploads the file stream directly to OSS.
+    // > 3. Calls the CreateDocParserJob operation by using the generated OSS URL.
     shared_ptr<string> fileUrl_ {};
-    // The frame output result.
+    // Specifies whether to output the original images of keyframes to OSS. This parameter takes effect only for videos. Default value: true. The media references in the result are oss:// protocol addresses, and the caller must have OSS permissions to read them.
     shared_ptr<bool> frameOutput_ {};
-    // The global summary information.
+    // Specifies whether to generate a global summary for the entire media. Default value: true.
     shared_ptr<bool> globalSummary_ {};
-    // The image processing format.
+    // The image hosting mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. In oss mode, image links are returned in the body text.
     shared_ptr<string> imageMode_ {};
-    // The image understanding and analysis setting.
+    // Specifies whether to generate image understanding text. Valid values: full and none. Default value: full.
     shared_ptr<string> imageUnderstanding_ {};
-    // The media chunk interval in seconds.
+    // The media chunk interval in seconds. This parameter takes effect only for videos. It specifies the duration of each segment in seconds when the interval strategy is used. Valid values: 5 to 600.
     shared_ptr<int32_t> mediaChunkIntervalSeconds_ {};
-    // The media chunk strategy.
+    // The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene. In scene mode, the video is chunked by scene. In interval mode, the video is chunked at fixed intervals.
     shared_ptr<string> mediaChunkStrategy_ {};
-    // The number of media frames per minute.
+    // The number of frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.
     shared_ptr<double> mediaFramesPerMinute_ {};
-    // The maximum frame budget for media.
+    // The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit cannot be greater than the upper limit.
     shared_ptr<int32_t> mediaMaxFrameBudget_ {};
-    // The minimum frame budget for media.
+    // The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit cannot be greater than the upper limit.
     shared_ptr<int32_t> mediaMinFrameBudget_ {};
     // The OSS file URL.
     shared_ptr<string> ossFileUrl_ {};
@@ -320,17 +342,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> outputFormat_ {};
-    // The parsing scene.
+    // The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. In formula_ocr mode, full-page OCR is performed, and formulas are output in LaTeX format.
     shared_ptr<string> parseScene_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The response mode.
+    // Reserved for system use. You do not need to specify this parameter.
+    Darabonba::Json reserved_ {};
+    // The response mode. Valid values: async and sync. Default value: async. In async mode, only the JobId is returned, and the caller must poll for the result. In sync mode, the parsing result is returned synchronously within the same request. For more information, see the response description below.
     shared_ptr<string> responseMode_ {};
-    // The result type.
+    // The result return method. Valid values: content and url. Default value: content. In content mode, the Markdown body text is returned. In url mode, a temporary OSS download URL is returned.
     shared_ptr<string> resultType_ {};
-    // The table processing format.
+    // The table format. Valid values: html and markdown. Default value: markdown.
     shared_ptr<string> tableFormat_ {};
   };
 

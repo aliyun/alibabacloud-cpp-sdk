@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AgentName, agentName_);
       DARABONBA_PTR_TO_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_ANY_TO_JSON(Reserved, reserved_);
       DARABONBA_PTR_TO_JSON(Url, url_);
     };
     friend void from_json(const Darabonba::Json& j, WebFetchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentName, agentName_);
       DARABONBA_PTR_FROM_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_ANY_FROM_JSON(Reserved, reserved_);
       DARABONBA_PTR_FROM_JSON(Url, url_);
     };
     WebFetchRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentName_ == nullptr
-        && this->outputFormat_ == nullptr && this->regionId_ == nullptr && this->url_ == nullptr; };
+        && this->outputFormat_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->url_ == nullptr; };
     // agentName Field Functions 
     bool hasAgentName() const { return this->agentName_ != nullptr;};
     void deleteAgentName() { this->agentName_ = nullptr;};
@@ -58,6 +60,15 @@ namespace Models
     inline WebFetchRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // reserved Field Functions 
+    bool hasReserved() const { return this->reserved_ != nullptr;};
+    void deleteReserved() { this->reserved_ = nullptr;};
+    inline     const Darabonba::Json & getReserved() const { DARABONBA_GET(reserved_) };
+    Darabonba::Json & getReserved() { DARABONBA_GET(reserved_) };
+    inline WebFetchRequest& setReserved(const Darabonba::Json & reserved) { DARABONBA_SET_VALUE(reserved_, reserved) };
+    inline WebFetchRequest& setReserved(Darabonba::Json && reserved) { DARABONBA_SET_RVALUE(reserved_, reserved) };
+
+
     // url Field Functions 
     bool hasUrl() const { return this->url_ != nullptr;};
     void deleteUrl() { this->url_ = nullptr;};
@@ -66,7 +77,7 @@ namespace Models
 
 
   protected:
-    // The agent name.
+    // The name of the agent.
     shared_ptr<string> agentName_ {};
     // The output format. Valid values:
     // 
@@ -80,7 +91,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The URL of the target web page to crawl.
+    // Reserved for system use. You do not need to specify this parameter.
+    Darabonba::Json reserved_ {};
+    // The URL of the target web page to fetch.
     // 
     // This parameter is required.
     shared_ptr<string> url_ {};
