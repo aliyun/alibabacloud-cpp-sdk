@@ -96,7 +96,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable confidential computing for the cluster.
+      // Specifies whether to enable confidential computing for the cluster. Valid values:
       // 
       // - true: Enables confidential computing.
       // 
@@ -307,7 +307,7 @@ namespace Models
 
 
       protected:
-        // The instance type of the spot instance.
+        // The spot instance type.
         shared_ptr<string> instanceType_ {};
         // The maximum price per instance.
         // <props="china">Unit: CNY/hour.
@@ -358,13 +358,12 @@ namespace Models
 
 
       protected:
-        // The list of private pool IDs, which are the IDs of elasticity assurances or capacity reservations. You can only specify private pool IDs in Target mode. Valid values of N: 1 to 20.
+        // The list of private pool IDs, which are the IDs of elasticity assurances or capacity reservations. You can specify only the IDs of private pools in Target mode for this parameter. Valid values of N: 1 to 20.
         shared_ptr<vector<string>> privatePoolIds_ {};
-        // The resource pool policy used when creating instances. Resource pools include private pools generated after elasticity assurances or capacity reservations take effect, as well as the public pool. Valid values:
-        // - `PrivatePoolFirst`: prioritizes private pools. If you select this policy and specify resouce_pool_options.private_pool_ids, the system preferentially uses the specified private pools. If no private pool is specified or the specified private pools have insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the system uses the public pool to create instances.
-        // - `PrivatePoolOnly`: uses only private pools. If you select this policy, you must specify resouce_pool_options.private_pool_ids. If the specified private pools have insufficient capacity, the instances fail to start.
-        // - `None`: does not use a resource pool policy.
-        // 
+        // The resource pool policy used when you create instances. Resource pools include private pools generated after an elasticity assurance or a capacity reservation takes effect, as well as public pools. You can select a resource pool when you start instances. Valid values:
+        // PrivatePoolFirst: prioritizes private pools. If you select this policy and specify the resouce_pool_options.private_pool_ids parameter, the system preferentially uses the specified private pools. If no private pool is specified or the specified private pools have insufficient capacity, the system automatically matches the capacity of an open private pool. If no eligible private pool is available, the system uses the public pool to create instances.
+        // PrivatePoolOnly: uses only private pools. If you select this policy, you must specify the resouce_pool_options.private_pool_ids parameter. If the specified private pools have insufficient capacity, the instances fail to be started.
+        // None: does not use a resource pool policy.
         // Default value: None.
         shared_ptr<string> strategy_ {};
       };
@@ -407,12 +406,12 @@ namespace Models
 
 
       protected:
-        // The private pool ID, which is the ID of the elasticity assurance or capacity reservation. When `match_criteria` is set to `Target`, you must specify the private pool ID.
+        // The ID of the private node pool. When the `match_criteria` parameter is set to `Target`, you must specify the ID of the private pool.
         shared_ptr<string> id_ {};
-        // The private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:
-        // - `Open`: the open mode. The system automatically matches an open private pool. If no eligible private pool is available, the system uses the public pool to start the instances.
-        // - `Target`: the targeted mode. The system uses the specified private pool to start the instances. If the specified private pool is unavailable, the instances fail to start.
-        // - `None`: the no-private-pool mode. The system does not use a private pool to start the instances.
+        // The type of the private node pool and the private pool capacity option for instance startup. After an elasticity assurance or a capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:
+        // - `Open`: the open mode. The system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the system uses public pool resources to start the instances.
+        // - `Target`: the specified mode. The system uses the capacity of the specified private pool to start the instances. If the capacity of the specified private pool is unavailable, the instances fail to be started.
+        // - `None`: the no-use mode. The system does not use private pool capacity to start the instances.
         shared_ptr<string> matchCriteria_ {};
       };
 
@@ -444,9 +443,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable nested virtualization. Valid values:
-        // - `disabled`: disables nested virtualization.
-        // - `enabled`: enables nested virtualization.
+        // Specifies whether to enable nested virtualization. Valid values: disabled: disables nested virtualization. enabled: enables nested virtualization.
         shared_ptr<string> nestedVirtualization_ {};
       };
 
@@ -855,44 +852,48 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable auto-renewal for nodes in the node pool. This parameter takes effect only when instance_charge_type is set to `PrePaid`. Valid values:
+      // Specifies whether to enable auto-renewal for nodes in the node pool. This parameter takes effect only when `instance_charge_type` is set to `PrePaid`. Valid values:
       // 
       // - `true`: enables auto-renewal.
       // - `false`: disables auto-renewal.
       // 
       // Default value: `false`.
       shared_ptr<bool> autoRenew_ {};
-      // The auto-renewal period. Valid values:
+      // The auto-renewal duration for a single auto-renewal. Valid values:
       // - If PeriodUnit is set to Week: 1, 2, and 3.
       // - If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
       // 
       // Default value: 1.
       shared_ptr<int64_t> autoRenewPeriod_ {};
-      // **[Deprecated]** Use the security_hardening_os parameter instead.
+      // **[Deprecated]** Use the `security_hardening_os` parameter instead.
       shared_ptr<bool> cisEnabled_ {};
-      // Specifies whether to allow the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the `multi_az_policy` parameter is set to `COST_OPTIMIZED` and sufficient spot instances cannot be created due to price, inventory, or other reasons. Valid values:
+      // Specifies whether to allow the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances when the `multi_az_policy` parameter is set to `COST_OPTIMIZED` and sufficient preemptible instances cannot be created due to price, inventory, or other reasons. Valid values:
       // 
-      // - `true`: allows the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances.
-      // - `false`: does not allow the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances.
+      // - `true`: allows the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances.
+      // - `false`: does not allow the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances.
       shared_ptr<bool> compensateWithOnDemand_ {};
       // The CPU-related configuration options.
       shared_ptr<ScalingGroup::CpuOptions> cpuOptions_ {};
-      // The data cloud disk configuration for nodes in the node pool.
+      // The data cloud disk configuration of nodes in the node pool.
       shared_ptr<vector<DataDisk>> dataDisks_ {};
-      // The deployment set ID. You can use a deployment set to distribute the ECS instances created by the node pool across different physical servers to ensure high availability and underlying disaster recovery capabilities for your business. When you create ECS instances in a deployment set, the system starts the ECS instances in the specified region in a distributed manner based on the predefined deployment policy.
+      // The ID of the deployment set. You can use a deployment set to distribute the ECS instances created by the node pool across different physical servers to ensure high availability and underlying disaster recovery capabilities for your business. When you create ECS instances in a deployment set, the system starts the ECS instances in the specified region in a distributed manner based on the preset deployment policy.
       // 
       // 
       // >Notice: After you select a deployment set, the maximum number of nodes in the node pool is limited. By default, a deployment set supports a maximum of 20 × the number of zones. The number of zones is determined by the vSwitches. Proceed with caution and ensure that the quota in the deployment set is sufficient to prevent node creation failures.
       shared_ptr<string> deploymentsetId_ {};
-      // The expected number of nodes in the node pool. This is the total number of nodes that the node pool should maintain. Configure at least two nodes to ensure the normal operation of cluster components. You can scale out or scale in the node pool by adjusting the expected number of nodes. If you do not need to create nodes, set this parameter to 0 and manually increase the number of nodes later.
+      // The expected number of nodes in the node pool.
+      // 
+      // The total number of nodes that the node pool should maintain. Configure at least two nodes to ensure the normal operation of cluster components. You can scale out or scale in the node pool by adjusting the expected number of nodes.
+      // 
+      // If you do not need to create nodes, set this parameter to 0 and manually increase the number of nodes later.
       shared_ptr<int64_t> desiredSize_ {};
-      // The block device initialization configurations.
+      // The block device initialization configuration.
       shared_ptr<vector<DiskInit>> diskInit_ {};
-      // Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
+      // Specifies whether to enable the high-density cloud disk mode. This parameter is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the number of high-density cloud disks supported by the instance type.
       shared_ptr<bool> enableHighDensityMode_ {};
-      // The ID of the custom image. By default, the system-provided image is used.
+      // The custom image ID. By default, the system-provided image is used.
       shared_ptr<string> imageId_ {};
-      // The type of the operating system image. We recommend that you use this field to specify the operating system for nodes. Valid values:
+      // The operating system image type. Valid values:
       // 
       // - `AliyunLinux`: Alinux2 image.
       // - `AliyunLinuxSecurity`: Alinux2 UEFI image.
@@ -901,7 +902,7 @@ namespace Models
       // - `AliyunLinux3Security`: Alinux3 UEFI image.
       // - `CentOS`: CentOS image.
       // - `Windows`: Windows image.
-      // - `WindowsCore`: Windows Core image.
+      // - `WindowsCore`: WindowsCore image.
       // - `ContainerOS`: container-optimized image.
       // - `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.
       shared_ptr<string> imageType_ {};
@@ -917,11 +918,11 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> instanceChargeType_ {};
-      // The access configurations for ECS instance metadata.
+      // The ECS instance metadata access configuration.
       shared_ptr<InstanceMetadataOptions> instanceMetadataOptions_ {};
       // The instance property configurations.
       shared_ptr<vector<InstancePatterns>> instancePatterns_ {};
-      // The list of instance types for nodes in the node pool. When the node pool scales out nodes, it selects an instance type that meets the requirements from the specified list to create instances.
+      // The list of instance types for nodes in the node pool. When the node pool scales out, it selects an instance type that meets the requirements from the specified list to create instances.
       // 
       // Valid values: 1 to 10.
       // 
@@ -934,46 +935,45 @@ namespace Models
       // - PayByBandwidth: pay-by-bandwidth.
       // - PayByTraffic: pay-by-traffic.
       shared_ptr<string> internetChargeType_ {};
-      // The maximum outbound bandwidth for the public IP address. Unit: Mbit/s. Valid values: 1 to 100.
+      // The maximum outbound bandwidth of the public IP address. Unit: Mbit/s. Valid values: 1 to 100.
       shared_ptr<int64_t> internetMaxBandwidthOut_ {};
-      // The name of the key pair for passwordless logon. This parameter and login_password are mutually exclusive.
+      // The name of the key pair used for password-free logon. You must specify either this parameter or `login_password`.
       // 
-      // > If the node pool uses the ContainerOS operating system, only key_pair is supported.
+      // > If the node pool uses the ContainerOS operating system, only `key_pair` is supported.
       shared_ptr<string> keyPair_ {};
-      // Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
+      // Specifies whether to log on to the scaled-out ECS instances as a non-root user.
       //  
       // - true: logs on as a non-root user (ecs-user).
       // 
       // - false: logs on as the root user.
       shared_ptr<bool> loginAsNonRoot_ {};
-      // The SSH logon password. This parameter and key_pair are mutually exclusive. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
+      // The SSH logon password. You must specify either this parameter or `key_pair`. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
       shared_ptr<string> loginPassword_ {};
       // The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
       // 
-      // - `PRIORITY`: scales ECS instances based on the vSwitches that you specify in the VSwitchIds.N parameter. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+      // - `PRIORITY`: Scales ECS instances based on the vSwitches (VSwitchIds.N) that you specify. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
       // 
-      // - `COST_OPTIMIZED`: attempts to create ECS instances in ascending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons.
+      // - `COST_OPTIMIZED`: Attempts to create instances in ascending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons.
       // 
-      //   > The `COST_OPTIMIZED` value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+      //   > `COST_OPTIMIZED` takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
       // 
-      // - `BALANCE`: evenly allocates ECS instances across the zones specified in the scaling group. If the distribution becomes unbalanced due to insufficient inventory or other reasons, you can call the [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html) API operation to rebalance the resources.
+      // - `BALANCE`: Evenly allocates ECS instances across the multiple zones specified for the scaling group. If the distribution of instances across zones becomes unbalanced due to insufficient inventory or other reasons, you can call the [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html) API operation to rebalance the resources.
       // 
       // Default value: `PRIORITY`.
       shared_ptr<string> multiAzPolicy_ {};
-      // The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
+      // The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
       shared_ptr<int64_t> onDemandBaseCapacity_ {};
-      // The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by the `on_demand_base_capacity` parameter. Valid values: [0,100\\].
+      // The percentage of pay-as-you-go instances among the extra instances after the scaling group meets the minimum number of pay-as-you-go instances specified by the `on_demand_base_capacity` parameter. Valid values: [0,100\].
       shared_ptr<int64_t> onDemandPercentageAboveBaseCapacity_ {};
-      // The subscription period of nodes in the node pool. This parameter takes effect and is required only when instance_charge_type is set to `PrePaid`.
+      // The subscription duration of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
       // 
-      // - If period_unit is set to `Week`, valid values of period are 1, 2, 3, and 4.
-      // - If period_unit is set to `Month`, valid values of period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+      // - If `period_unit` is set to `Week`, valid values of `period` are 1, 2, 3, and 4.
+      // - If `period_unit` is set to `Month`, valid values of `period` are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
       shared_ptr<int64_t> period_ {};
-      // The billing cycle unit of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
-      // 
-      // - `Month`: month.
-      // - `Week`: week.
-      // 
+      // The billing cycle of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
+      // Valid values:
+      // - `Month`: uses the month as the time unit.
+      // - `Week`: uses the week as the time unit.
       // Default value: `Month`.
       shared_ptr<string> periodUnit_ {};
       // **[Deprecated]** Use the `image_type` parameter instead.
@@ -986,31 +986,31 @@ namespace Models
       // 
       // Default value: `AliyunLinux`.
       shared_ptr<string> platform_ {};
-      // The private pool configurations.
+      // The private node pool configurations.
       shared_ptr<ScalingGroup::PrivatePoolOptions> privatePoolOptions_ {};
       // The name of the worker RAM role.
       // 
-      // * If this parameter is left empty, the system uses the default worker RAM role created for the cluster.
-      // * If this parameter is specified, the RAM role must be a **normal service role**, and its **trusted service** must be set to **ECS**. For more information, see [Create a normal service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default worker RAM role created for the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
+      // * If this parameter is left empty, the system uses the worker RAM role that is created by default for the cluster.
+      // * If this parameter is not empty, the specified RAM role must be a **regular service role**, and its **trusted service** must be configured as **Elastic Compute Service**. For more information, see [Create a regular service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the worker RAM role that is created by default for the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
       // 
       // >Notice: This parameter is supported only by ACK managed clusters of version 1.22 and later.
       shared_ptr<string> ramRoleName_ {};
-      // The list of RDS instances.
+      // The list of ApsaraDB RDS instances.
       shared_ptr<vector<string>> rdsInstances_ {};
-      // The resource pool and resource pool policy used when creating instances. Take note of the following items when you configure this parameter:
+      // The resource pool and resource pool policy used when you create instances. Take note of the following items when you configure this parameter:
       // This parameter takes effect only when you create pay-as-you-go instances.
-      // This parameter cannot be configured at the same time as private_pool_options.match_criteria and private_pool_options.id.
+      // This parameter cannot be configured at the same time as the private_pool_options.match_criteria and private_pool_options.id parameters.
       shared_ptr<ScalingGroup::ResourcePoolOptions> resourcePoolOptions_ {};
-      // The scaling group mode. Valid values:
+      // The scaling mode of the scaling group. Valid values:
       // 
-      // - `release`: the standard mode. The system scales the group by creating and releasing ECS instances based on the requested resource usage.
-      // - `recycle`: the fast mode. The system scales the group by creating, stopping, and starting instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.
+      // - `release`: the standard mode. The system scales instances by creating and releasing ECS instances based on the requested resources.
+      // - `recycle`: the swift mode. The system scales instances by creating, stopping, and starting ECS instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources. This does not apply to instances with local disks.
       // 
       // Default value: `release`.
       shared_ptr<string> scalingPolicy_ {};
-      // The security group ID of the node pool. Specify either this parameter or `security_group_ids`. We recommend that you use `security_group_ids`.
+      // The ID of the security group for the node pool. You can specify this parameter or the `security_group_ids` parameter. We recommend that you use the `security_group_ids` parameter.
       shared_ptr<string> securityGroupId_ {};
-      // The list of security group IDs. This parameter and security_group_id are mutually exclusive. We recommend that you use security_group_ids. If both security_group_id and security_group_ids are specified, security_group_ids takes precedence.
+      // The list of security group IDs. Specify either `security_group_id` or `security_group_ids`. Use `security_group_ids`. If both are specified, `security_group_ids` takes precedence.
       shared_ptr<vector<string>> securityGroupIds_ {};
       // Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
       // 
@@ -1019,36 +1019,36 @@ namespace Models
       // 
       // Default value: `false`.
       shared_ptr<bool> securityHardeningOs_ {};
-      // Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
+      // Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
       shared_ptr<bool> socEnabled_ {};
-      // The number of available instance types specified. The scaling group evenly creates spot instances across the specified instance types with the lowest costs. Valid values: [1,10\\].
+      // The number of available instance types. The scaling group creates spot instances evenly across the instance types with the lowest costs. Valid values: [1,10\].
       shared_ptr<int64_t> spotInstancePools_ {};
-      // Specifies whether to enable spot instance replenishment. After this feature is enabled, when the system sends a message that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
+      // Specifies whether to enable spot instance replenishment. After this feature is enabled, when the system sends a message that a spot instance is to be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
       // 
       // - `true`: enables spot instance replenishment.
       // - `false`: disables spot instance replenishment.
       shared_ptr<bool> spotInstanceRemedy_ {};
-      // The market price range configuration for a single spot instance of the current instance type.
+      // The market price range configuration for a single spot instance type.
       shared_ptr<vector<ScalingGroup::SpotPriceLimit>> spotPriceLimit_ {};
-      // The type of spot instance. Valid values:
+      // The bidding policy for spot instances. Valid values:
       // 
       // - `NoSpot`: non-spot instance.
       // 
       // - `SpotWithPriceLimit`: sets a maximum price for the spot instance.
       // 
-      // - `SpotAsPriceGo`: uses the system automatic bidding and follows the actual market price.
+      // - `SpotAsPriceGo`: uses the system automatic bidding, which follows the actual market price.
       // 
       // For more information, see [Spot instances](https://help.aliyun.com/document_detail/165053.html).
       shared_ptr<string> spotStrategy_ {};
-      // Specifies whether to enable burst (performance burst) for the system cloud disk. Valid values:
-      // - true: yes.
-      // - false: no.
+      // Specifies whether to enable performance burst for the system cloud disk. Valid values:
+      // - true: enables performance burst.
+      // - false: disables performance burst.
       // 
-      // This parameter is supported only when system_disk_category is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+      // This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
       shared_ptr<bool> systemDiskBurstingEnabled_ {};
-      // The multiple types of the system cloud disk. If a high-priority disk type is unavailable, the system automatically tries the next priority disk type to create the system cloud disk.
+      // The multiple system cloud disk types. If a high-priority disk type is unavailable, the system automatically tries the next priority disk type to create the system cloud disk.
       shared_ptr<vector<string>> systemDiskCategories_ {};
-      // The type of the system cloud disk. Valid values:
+      // The system cloud disk type of nodes. Valid values:
       // - `cloud_efficiency`: ultra disk.
       // - `cloud_ssd`: standard SSD.
       // - `cloud_essd`: ESSD.
@@ -1067,19 +1067,20 @@ namespace Models
       shared_ptr<bool> systemDiskEncrypted_ {};
       // The ID of the KMS key used for the system cloud disk.
       shared_ptr<string> systemDiskKmsKeyId_ {};
-      // The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+      // The performance level of the system cloud disk for nodes. This parameter takes effect only for ESSDs. The performance level varies with the disk size. For more information, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+      // Valid values:
       // - PL0: medium concurrent I/O performance and relatively stable read/write latency.
       // - PL1: medium concurrent I/O performance and relatively stable read/write latency.
       // - PL2: high concurrent I/O performance and stable read/write latency.
-      // - PL3: extremely high concurrent I/O performance and highly stable read/write latency.
+      // - PL3: ultra-high concurrent I/O performance and extremely stable read/write latency.
       shared_ptr<string> systemDiskPerformanceLevel_ {};
-      // The provisioned read/write IOPS for the system cloud disk.
+      // The provisioned read/write IOPS of the system cloud disk.
       // 
-      // Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.
+      // Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50,000}.
       // 
-      // This parameter is supported only when system_disk_category is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+      // This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
       shared_ptr<int64_t> systemDiskProvisionedIops_ {};
-      // The size of the system cloud disk. Unit: GiB.
+      // The system cloud disk size of nodes. Unit: GiB.
       // 
       // Valid values: 20 to 2048.
       shared_ptr<int64_t> systemDiskSize_ {};
@@ -1150,11 +1151,11 @@ namespace Models
       shared_ptr<string> name_ {};
       // The ID of the resource group to which the node pool belongs. Instances created by the node pool belong to this resource group.
       // 
-      // A resource can belong to only one resource group. You can map resource groups to concepts such as projects, applications, or organizations based on different business scenarios.
+      // A resource can belong to only one resource group. You can map resource groups to concepts such as projects, applications, or organizations based on your business scenarios.
       shared_ptr<string> resourceGroupId_ {};
-      // The type of the node pool. Valid values:
+      // The node pool type. Valid values:
       // 
-      // - `ess`: standard node pool (includes managed features and elastic scaling).
+      // - `ess`: standard node pool (includes managed and elastic scaling features).
       // - `edge`: edge node pool.
       // - `lingjun`: Lingjun node pool.
       // - `hybrid`: hybrid cloud node pool.
@@ -1226,7 +1227,7 @@ namespace Models
       protected:
         // The transparent huge page configuration.
         shared_ptr<Hugepage> hugepage_ {};
-        // The sysctl kernel parameter settings. Only specific kernel parameters are supported, and the cluster version must be 1.28 or later.
+        // The sysctl kernel parameter settings. Only some kernel parameters are supported, and the cluster version must be 1.28 or later.
         Darabonba::Json sysctl_ {};
       };
 
@@ -1499,21 +1500,21 @@ namespace Models
 
 
       protected:
-        // **[Deprecated]** Use the auto_upgrade parameter at the upper level instead.
-        // Specifies whether to enable automatic upgrade. Valid values:
-        // - true: Enables automatic upgrade.
-        // - false: Disables automatic upgrade.
+        // **[Deprecated]** Use the `auto_upgrade` parameter at the upper level instead.
+        // Specifies whether to enable automatic upgrades. Valid values:
+        // - true: Enables automatic upgrades.
+        // - false: Disables automatic upgrades.
         shared_ptr<bool> autoUpgrade_ {};
         // The maximum number of unavailable nodes.
         // Valid values: 1 to 1000.
         // Default value: 1.
         shared_ptr<int64_t> maxUnavailable_ {};
-        // The number of extra nodes. This parameter and surge_percentage are mutually exclusive.
-        // Nodes become unavailable during an upgrade. You can create extra nodes to compensate for the cluster load.
-        // > Ensure that the number of extra nodes does not exceed the current number of nodes.
+        // The number of extra nodes. This parameter and `surge_percentage` are mutually exclusive.
+        // Nodes become unavailable during upgrades. You can create extra nodes to compensate for the cluster load.
+        // > The number of extra nodes should not exceed the current number of nodes.
         shared_ptr<int64_t> surge_ {};
-        // The percentage of extra nodes. This parameter and surge are mutually exclusive.
-        // Number of extra nodes = Percentage of extra nodes × Total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
+        // The percentage of extra nodes. This parameter and `surge` are mutually exclusive.
+        // Number of extra nodes = Percentage of extra nodes × Number of nodes. For example, if the percentage of extra nodes is set to 50% and the number of existing nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
         shared_ptr<int64_t> surgePercentage_ {};
       };
 
@@ -1564,15 +1565,15 @@ namespace Models
 
 
       protected:
-        // The packages to be excluded during vulnerability repair.
-        // Default value: kernel.
+        // The packages to exclude during vulnerability repair.
+        // Default value: `kernel`.
         shared_ptr<string> excludePackages_ {};
-        // Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:
+        // Specifies whether to allow node restarts. This parameter takes effect only when `auto_vul_fix` is set to `true`. Valid values:
         // - true: Allows node restarts.
         // - false: Does not allow node restarts.
         // Default value: true.
         shared_ptr<bool> restartNode_ {};
-        // The vulnerability levels that are allowed for automatic repair. Separate multiple levels with commas (,). Example: asap,later. Valid values:
+        // The vulnerability levels that are allowed for automatic repair, separated by commas. Example: `asap,later`. Valid values:
         // - asap: High.
         // - later: Medium.
         // - nntf: Low.
@@ -1627,17 +1628,17 @@ namespace Models
 
 
       protected:
-        // Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+        // Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
         // - true: Allows automatic kubelet upgrades.
         // - false: Does not allow automatic kubelet upgrades.
         // Default value: true.
         shared_ptr<bool> autoUpgradeKubelet_ {};
-        // Specifies whether to allow automatic operating system upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+        // Specifies whether to allow automatic operating system upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
         // - true: Allows automatic operating system upgrades.
         // - false: Does not allow automatic operating system upgrades.
         // Default value: false.
         shared_ptr<bool> autoUpgradeOs_ {};
-        // Specifies whether to allow automatic runtime upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+        // Specifies whether to allow automatic runtime upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
         // - true: Allows automatic runtime upgrades.
         // - false: Does not allow automatic runtime upgrades.
         // Default value: true.
@@ -1709,15 +1710,15 @@ namespace Models
 
 
       protected:
-        // Specifies whether manual approval is required for node repair.
+        // Specifies whether manual approval is required for node repairs.
         shared_ptr<bool> approvalRequired_ {};
         // The ID of the auto-repair policy. If you do not specify this parameter or specify an empty string, no self-healing rule is bound.
         shared_ptr<string> autoRepairPolicyId_ {};
-        // The maximum number of parallel repairs. When a large number of abnormal nodes exist in the node pool, this parameter specifies the maximum number or percentage of nodes that can be repaired at the same time. You can specify a number (such as 5, valid values: 1 to 100000) or a percentage (such as 10%, valid values: 1% to 100%). Default value: 1.
+        // The maximum number of nodes that can be repaired in parallel. When a large number of abnormal nodes exist in the node pool, this parameter specifies the maximum number or percentage of nodes that can be repaired at the same time. You can specify a number (such as 5, valid values: 1 to 100000) or a percentage (such as 10%, valid values: 1% to 100%). Default value: 1.
         shared_ptr<string> maxParallelRepairingNodes_ {};
-        // The self-healing circuit breaker threshold. When the number or percentage of faulty nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions. You can specify a number (such as 10, valid values: 1 to 100000) or a percentage (such as 20%, valid values: 1% to 100%). Default value: 100%.
+        // The circuit breaker condition for self-healing. When the number or percentage of faulty nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions. You can specify a number (such as 10, valid values: 1 to 100000) or a percentage (such as 20%, valid values: 1% to 100%). Default value: 100%.
         shared_ptr<string> maxUnhealthyNodesThreshold_ {};
-        // Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:
+        // Specifies whether to allow node restarts. This parameter takes effect only when `auto_repair` is set to `true`. Valid values:
         // - true: Allows node restarts.
         // - false: Does not allow node restarts.
         // Default value: true.
@@ -1806,23 +1807,23 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable Elastic Compute Service (ECS) fault detection for node self-healing.
+      // Specifies whether to enable ECS fault detection for node self-healing.
       shared_ptr<bool> autoFaultDiagnosis_ {};
-      // Specifies whether to automatically repair nodes. This parameter takes effect only when enable is set to true. Valid values:
+      // Specifies whether to automatically repair nodes. This parameter takes effect only when `enable` is set to `true`. Valid values:
       // - true: Automatically repairs nodes.
       // - false: Does not automatically repair nodes.
       // Default value: true.
       shared_ptr<bool> autoRepair_ {};
       // The node auto-repair policy.
       shared_ptr<Management::AutoRepairPolicy> autoRepairPolicy_ {};
-      // Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:
-      // - true: Enables automatic upgrade.
-      // - false: Disables automatic upgrade.
+      // Specifies whether to automatically upgrade nodes. This parameter takes effect only when `enable` is set to `true`. Valid values:
+      // - true: Enables automatic upgrades.
+      // - false: Disables automatic upgrades.
       // Default value: true.
       shared_ptr<bool> autoUpgrade_ {};
       // The automatic node upgrade policy.
       shared_ptr<Management::AutoUpgradePolicy> autoUpgradePolicy_ {};
-      // Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVE) vulnerabilities. This parameter takes effect only when enable is set to true. Valid values:
+      // Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVE) vulnerabilities. This parameter takes effect only when `enable` is set to `true`. Valid values:
       // - true: Allows automatic CVE repair.
       // - false: Does not allow automatic CVE repair.
       // Default value: true.
@@ -1833,11 +1834,11 @@ namespace Models
       shared_ptr<bool> driftEnabled_ {};
       // Specifies whether to enable the managed node pool feature. Valid values:
       // - true: Enables the managed node pool feature.
-      // - false: Disables the managed node pool feature. Other related configurations take effect only when this parameter is set to true.
+      // - false: Does not enable the managed node pool feature. Other related configurations take effect only when this parameter is set to true.
       // Default value: false.
       shared_ptr<bool> enable_ {};
-      // **[Deprecated]** Use the auto_upgrade parameter at the upper level instead.
-      // The automatic upgrade configuration. This parameter takes effect only when enable is set to true.
+      // **[Deprecated]** Use the `auto_upgrade` parameter at the upper level instead.
+      // The automatic upgrade configuration. This parameter takes effect only when `enable` is set to `true`.
       shared_ptr<Management::UpgradeConfig> upgradeConfig_ {};
     };
 
@@ -1956,27 +1957,27 @@ namespace Models
 
 
     protected:
-      // Specifies whether to install CloudMonitor on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the CloudMonitor console. Recommended. Valid values:
+      // Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enabling this feature is recommended. Valid values:
       // 
-      // - `true`: Installs CloudMonitor on the ECS node.
+      // - `true`: Installs CloudMonitor on ECS nodes.
       // 
-      // - `false`: Does not install CloudMonitor on the ECS node.
+      // - `false`: Does not install CloudMonitor on ECS nodes.
       // 
       // Default value: `false`.
       shared_ptr<bool> cmsEnabled_ {};
-      // The CPU management policy for the node. The following two policies are supported when the cluster version is 1.12.6 or later:
+      // The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
       // 
       // - `static`: Allows pods with specific resource characteristics on the node to have enhanced CPU affinity and exclusivity.
       // - `none`: Indicates that the existing default CPU affinity scheme is enabled.
       // 
       // Default value: `none`.
       shared_ptr<string> cpuPolicy_ {};
-      // The node labels. Adds labels to the nodes in the Kubernetes cluster.
+      // The node labels. Adds labels to nodes in the Kubernetes cluster.
       shared_ptr<vector<Tag>> labels_ {};
       // The custom node name. After you customize the node name, the node name, ECS instance name, and ECS instance hostname are changed simultaneously.
-      // > For a Windows instance with a custom node name enabled, the hostname is fixed to the IP address, with hyphens (-) replacing dots (.) in the IP address, and without prefixes or suffixes. 
+      // > For Windows instances with custom node names enabled, the hostname is fixed to the IP address, with hyphens (-) replacing dots (.) in the IP address, and does not include prefixes or suffixes. 
       // 
-      // The node name consists of a prefix, the node IP address, and a suffix:
+      // The node name consists of three parts: prefix, node IP address, and suffix:
       // 
       // - The total length is 2 to 64 characters. The node name must start and end with a lowercase letter or a digit.
       // 
@@ -1984,18 +1985,18 @@ namespace Models
       // - The prefix is required (due to ECS limits), and the suffix is optional.
       // - The node IP is the complete private IP address of the node.
       // 
-      // For example, if the node IP address is 192.XX.YY.55, the specified prefix is aliyun.com, and the suffix is test.
+      // For example, if the node IP address is 192.XX.YY.55, the specified prefix is aliyun.com, and the suffix is test:
       // 
       // - If the node is a Linux node, the node name, ECS instance name, and ECS instance hostname are all aliyun.com192.XX.YY.55test.
       // 
       // - If the node is a Windows node, the ECS instance hostname is 192-XX-YY-55, and both the node name and ECS instance name are aliyun.com192.XX.YY.55test.
       shared_ptr<string> nodeNameMode_ {};
-      // The pre-custom data of the instance. Before the node is added to the cluster, the specified pre-custom data script is run. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
+      // The instance pre-user data. Before a node is added to the cluster, the specified instance pre-user data script is executed. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
       shared_ptr<string> preUserData_ {};
       // The name of the container runtime. ACK supports the following three container runtimes:
       // 
       // - containerd: Recommended. Supported by all cluster versions.
-      // - Sandboxed-Container.runv: Sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.
+      // - Sandboxed-Container.runv: Secure sandboxed containers that provide higher isolation. Supported by clusters of version 1.31 and earlier.
       // - docker: Deprecated. Supported by clusters of version 1.22 and earlier.
       // 
       // Default value: containerd.
@@ -2004,13 +2005,13 @@ namespace Models
       shared_ptr<string> runtimeVersion_ {};
       // The taint configuration.
       shared_ptr<vector<Taint>> taints_ {};
-      // Specifies whether the node is unschedulable after scale-out.
+      // Specifies whether scaled-out nodes are unschedulable. Valid values:
       // 
       // - true: Unschedulable.
       // 
       // - false: Schedulable.
       shared_ptr<bool> unschedulable_ {};
-      // The instance user data. After the node is added to the cluster, the specified instance user data script is run. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
+      // The instance user data. After a node is added to the cluster, the specified instance user data script is executed. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
       shared_ptr<string> userData_ {};
     };
 
@@ -2079,15 +2080,15 @@ namespace Models
 
 
     protected:
-      // **[Deprecated]** The network bandwidth of the edge-optimized node pool. Unit: Mbit/s.
+      // **[Deprecated]** The network bandwidth of the edge-enhanced node pool. Unit: Mbit/s.
       shared_ptr<int64_t> bandwidth_ {};
-      // **[Deprecated]** The Cloud Connect Network (CCN) instance ID attached to the edge-optimized node pool.
+      // **[Deprecated]** The Cloud Connect Network (CCN) instance ID attached to the edge-enhanced node pool.
       shared_ptr<string> ccnId_ {};
-      // **[Deprecated]** The region of the CCN instance bound to the edge-optimized node pool.
+      // **[Deprecated]** The region of the CCN instance bound to the edge-enhanced node pool.
       shared_ptr<string> ccnRegionId_ {};
-      // **[Deprecated]** The Cloud Enterprise Network (CEN) instance ID attached to the edge-optimized node pool.
+      // **[Deprecated]** The Cloud Enterprise Network (CEN) instance ID attached to the edge-enhanced node pool.
       shared_ptr<string> cenId_ {};
-      // **[Deprecated]** The subscription duration of the edge-optimized node pool. Unit: months.
+      // **[Deprecated]** The subscription duration of the edge-enhanced node pool. Unit: months.
       shared_ptr<string> improvedPeriod_ {};
     };
 
@@ -2149,9 +2150,9 @@ namespace Models
     protected:
       // Specifies whether to enable automatic addition for the Lingjun node pool.
       shared_ptr<bool> autoAttachEnabled_ {};
-      // The ID of the Lingjun cluster to be associated when creating the Lingjun node pool.
+      // The ID of the Lingjun cluster to be associated when creating a Lingjun node pool.
       shared_ptr<string> clusterId_ {};
-      // The ID of the Lingjun group in the Lingjun cluster to be associated when creating the Lingjun node pool.
+      // The ID of the Lingjun group in the Lingjun cluster to be associated when creating a Lingjun node pool.
       shared_ptr<string> groupId_ {};
       // The worker RAM role used by the Lingjun node pool.
       shared_ptr<string> workerRamRoleName_ {};
@@ -2166,6 +2167,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(is_bond_eip, isBondEip_);
         DARABONBA_PTR_TO_JSON(max_instances, maxInstances_);
         DARABONBA_PTR_TO_JSON(min_instances, minInstances_);
+        DARABONBA_PTR_TO_JSON(priority_policy, priorityPolicy_);
+        DARABONBA_PTR_TO_JSON(scaling_config, scalingConfig_);
+        DARABONBA_PTR_TO_JSON(scaling_config_enabled, scalingConfigEnabled_);
         DARABONBA_PTR_TO_JSON(type, type_);
       };
       friend void from_json(const Darabonba::Json& j, AutoScaling& obj) { 
@@ -2175,6 +2179,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(is_bond_eip, isBondEip_);
         DARABONBA_PTR_FROM_JSON(max_instances, maxInstances_);
         DARABONBA_PTR_FROM_JSON(min_instances, minInstances_);
+        DARABONBA_PTR_FROM_JSON(priority_policy, priorityPolicy_);
+        DARABONBA_PTR_FROM_JSON(scaling_config, scalingConfig_);
+        DARABONBA_PTR_FROM_JSON(scaling_config_enabled, scalingConfigEnabled_);
         DARABONBA_PTR_FROM_JSON(type, type_);
       };
       AutoScaling() = default ;
@@ -2188,9 +2195,75 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class ScalingConfig : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ScalingConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(gpu_utilization_threshold, gpuUtilizationThreshold_);
+          DARABONBA_PTR_TO_JSON(scale_down_enabled, scaleDownEnabled_);
+          DARABONBA_PTR_TO_JSON(unneeded_duration, unneededDuration_);
+          DARABONBA_PTR_TO_JSON(utilization_threshold, utilizationThreshold_);
+        };
+        friend void from_json(const Darabonba::Json& j, ScalingConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(gpu_utilization_threshold, gpuUtilizationThreshold_);
+          DARABONBA_PTR_FROM_JSON(scale_down_enabled, scaleDownEnabled_);
+          DARABONBA_PTR_FROM_JSON(unneeded_duration, unneededDuration_);
+          DARABONBA_PTR_FROM_JSON(utilization_threshold, utilizationThreshold_);
+        };
+        ScalingConfig() = default ;
+        ScalingConfig(const ScalingConfig &) = default ;
+        ScalingConfig(ScalingConfig &&) = default ;
+        ScalingConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ScalingConfig() = default ;
+        ScalingConfig& operator=(const ScalingConfig &) = default ;
+        ScalingConfig& operator=(ScalingConfig &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->gpuUtilizationThreshold_ == nullptr
+        && this->scaleDownEnabled_ == nullptr && this->unneededDuration_ == nullptr && this->utilizationThreshold_ == nullptr; };
+        // gpuUtilizationThreshold Field Functions 
+        bool hasGpuUtilizationThreshold() const { return this->gpuUtilizationThreshold_ != nullptr;};
+        void deleteGpuUtilizationThreshold() { this->gpuUtilizationThreshold_ = nullptr;};
+        inline string getGpuUtilizationThreshold() const { DARABONBA_PTR_GET_DEFAULT(gpuUtilizationThreshold_, "") };
+        inline ScalingConfig& setGpuUtilizationThreshold(string gpuUtilizationThreshold) { DARABONBA_PTR_SET_VALUE(gpuUtilizationThreshold_, gpuUtilizationThreshold) };
+
+
+        // scaleDownEnabled Field Functions 
+        bool hasScaleDownEnabled() const { return this->scaleDownEnabled_ != nullptr;};
+        void deleteScaleDownEnabled() { this->scaleDownEnabled_ = nullptr;};
+        inline bool getScaleDownEnabled() const { DARABONBA_PTR_GET_DEFAULT(scaleDownEnabled_, false) };
+        inline ScalingConfig& setScaleDownEnabled(bool scaleDownEnabled) { DARABONBA_PTR_SET_VALUE(scaleDownEnabled_, scaleDownEnabled) };
+
+
+        // unneededDuration Field Functions 
+        bool hasUnneededDuration() const { return this->unneededDuration_ != nullptr;};
+        void deleteUnneededDuration() { this->unneededDuration_ = nullptr;};
+        inline string getUnneededDuration() const { DARABONBA_PTR_GET_DEFAULT(unneededDuration_, "") };
+        inline ScalingConfig& setUnneededDuration(string unneededDuration) { DARABONBA_PTR_SET_VALUE(unneededDuration_, unneededDuration) };
+
+
+        // utilizationThreshold Field Functions 
+        bool hasUtilizationThreshold() const { return this->utilizationThreshold_ != nullptr;};
+        void deleteUtilizationThreshold() { this->utilizationThreshold_ = nullptr;};
+        inline string getUtilizationThreshold() const { DARABONBA_PTR_GET_DEFAULT(utilizationThreshold_, "") };
+        inline ScalingConfig& setUtilizationThreshold(string utilizationThreshold) { DARABONBA_PTR_SET_VALUE(utilizationThreshold_, utilizationThreshold) };
+
+
+      protected:
+        // The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-gpu-utilization-threshold setting.
+        shared_ptr<string> gpuUtilizationThreshold_ {};
+        // Specifies whether to allow scale-in for the node pool. If not specified, it inherits the global --scale-down-enabled setting.
+        shared_ptr<bool> scaleDownEnabled_ {};
+        // The duration of low utilization after which a node can be scaled in. Use the Go duration syntax, such as 10m or 1h. The value must be greater than 0. If not specified, it inherits the global --scale-down-unneeded-time setting.
+        shared_ptr<string> unneededDuration_ {};
+        // The low utilization threshold for regular nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-utilization-threshold setting.
+        shared_ptr<string> utilizationThreshold_ {};
+      };
+
       virtual bool empty() const override { return this->eipBandwidth_ == nullptr
         && this->eipInternetChargeType_ == nullptr && this->enable_ == nullptr && this->isBondEip_ == nullptr && this->maxInstances_ == nullptr && this->minInstances_ == nullptr
-        && this->type_ == nullptr; };
+        && this->priorityPolicy_ == nullptr && this->scalingConfig_ == nullptr && this->scalingConfigEnabled_ == nullptr && this->type_ == nullptr; };
       // eipBandwidth Field Functions 
       bool hasEipBandwidth() const { return this->eipBandwidth_ != nullptr;};
       void deleteEipBandwidth() { this->eipBandwidth_ = nullptr;};
@@ -2233,6 +2306,29 @@ namespace Models
       inline AutoScaling& setMinInstances(int64_t minInstances) { DARABONBA_PTR_SET_VALUE(minInstances_, minInstances) };
 
 
+      // priorityPolicy Field Functions 
+      bool hasPriorityPolicy() const { return this->priorityPolicy_ != nullptr;};
+      void deletePriorityPolicy() { this->priorityPolicy_ = nullptr;};
+      inline string getPriorityPolicy() const { DARABONBA_PTR_GET_DEFAULT(priorityPolicy_, "") };
+      inline AutoScaling& setPriorityPolicy(string priorityPolicy) { DARABONBA_PTR_SET_VALUE(priorityPolicy_, priorityPolicy) };
+
+
+      // scalingConfig Field Functions 
+      bool hasScalingConfig() const { return this->scalingConfig_ != nullptr;};
+      void deleteScalingConfig() { this->scalingConfig_ = nullptr;};
+      inline const AutoScaling::ScalingConfig & getScalingConfig() const { DARABONBA_PTR_GET_CONST(scalingConfig_, AutoScaling::ScalingConfig) };
+      inline AutoScaling::ScalingConfig getScalingConfig() { DARABONBA_PTR_GET(scalingConfig_, AutoScaling::ScalingConfig) };
+      inline AutoScaling& setScalingConfig(const AutoScaling::ScalingConfig & scalingConfig) { DARABONBA_PTR_SET_VALUE(scalingConfig_, scalingConfig) };
+      inline AutoScaling& setScalingConfig(AutoScaling::ScalingConfig && scalingConfig) { DARABONBA_PTR_SET_RVALUE(scalingConfig_, scalingConfig) };
+
+
+      // scalingConfigEnabled Field Functions 
+      bool hasScalingConfigEnabled() const { return this->scalingConfigEnabled_ != nullptr;};
+      void deleteScalingConfigEnabled() { this->scalingConfigEnabled_ = nullptr;};
+      inline bool getScalingConfigEnabled() const { DARABONBA_PTR_GET_DEFAULT(scalingConfigEnabled_, false) };
+      inline AutoScaling& setScalingConfigEnabled(bool scalingConfigEnabled) { DARABONBA_PTR_SET_VALUE(scalingConfigEnabled_, scalingConfigEnabled) };
+
+
       // type Field Functions 
       bool hasType() const { return this->type_ != nullptr;};
       void deleteType() { this->type_ = nullptr;};
@@ -2241,11 +2337,11 @@ namespace Models
 
 
     protected:
-      // **[Deprecated]** This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+      // **[Deprecated]** This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
       // 
       // The peak bandwidth of the EIP. Unit: Mbit/s.
       shared_ptr<int64_t> eipBandwidth_ {};
-      // **[Deprecated]** This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+      // **[Deprecated]** This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
       // 
       // The billing method of the EIP. Valid values:
       // - `PayByBandwidth`: pay-by-bandwidth.
@@ -2255,15 +2351,15 @@ namespace Models
       shared_ptr<string> eipInternetChargeType_ {};
       // Specifies whether to enable auto scaling. Valid values:
       // 
-      // - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales node resources based on the configured minimum and maximum numbers of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Node scaling](https://help.aliyun.com/document_detail/2746785.html).
+      // - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Auto scaling of nodes](https://help.aliyun.com/document_detail/2746785.html).
       // 
       // - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes to keep the number of nodes at the expected value.
       // 
-      // If this parameter is set to false, other configuration parameters in `auto_scaling` do not take effect.
+      // If this parameter is set to false, other configuration parameters in auto_scaling do not take effect.
       // 
       // Default value: `false`.
       shared_ptr<bool> enable_ {};
-      // **[Deprecated]** This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+      // **[Deprecated]** This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
       // 
       // Specifies whether to bind an elastic IP address (EIP). Valid values:
       // 
@@ -2273,29 +2369,35 @@ namespace Models
       // 
       // Default value: `false`.
       shared_ptr<bool> isBondEip_ {};
-      // The maximum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when `enable` is set to `true`.
+      // The maximum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when enable is set to `true`.
       // 
       // Valid values: [min_instances, 2000]. Default value: 0.
       shared_ptr<int64_t> maxInstances_ {};
-      // The minimum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when `enable` is set to `true`.
+      // The minimum number of scalable instances in the node pool, excluding your existing instances. This parameter takes effect only when `enable` is set to `true`.
       // 
       // Valid values: [0, max_instances]. Default value: 0.
       // 
-      // > - If the minimum number of instances is not 0, the scaling group triggers automatic creation of the corresponding number of ECS instances after it takes effect.
-      // > - Recommended Settings: the maximum number of instances should not be less than the current number of nodes in the node pool. Otherwise, the elastic scaling feature scales in the nodes in the node pool immediately after it takes effect.
+      // > - If the minimum number of instances is not 0, the automatic creation of the corresponding number of ECS instances is performed after the scaling group takes effect.
+      // > - Set the maximum number of instances to a value greater than or equal to the current number of nodes in the node pool. Otherwise, the node pool scales in immediately after the elastic scaling feature takes effect.
       shared_ptr<int64_t> minInstances_ {};
+      // The priority policy for scale-out within the pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher rank indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher rank indicates a higher priority), and none (does not sort by priority, and the auto scaling component selects instances on demand). An empty value or none indicates that no priority sorting is performed, and the auto scaling component selects instances on demand.
+      shared_ptr<string> priorityPolicy_ {};
+      // The node pool-level scale-in configuration. This parameter takes effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configuration of the auto scaling component.
+      shared_ptr<AutoScaling::ScalingConfig> scalingConfig_ {};
+      // Specifies whether to enable node pool-level scaling configuration. This parameter applies only to scaling_config. Default value: false.
+      shared_ptr<bool> scalingConfigEnabled_ {};
       // The instance type for automatic elastic scaling. This parameter takes effect only when `enable` is set to `true`. Valid values:
       // 
       // - `cpu`: standard instance.
       // 
       // - `gpu`: GPU-accelerated instance.
       // 
-      // - `gpushare`: GPU-shared instance.
+      // - `gpushare`: shared GPU instance.
       // 
       // - `spot`: spot instance.
       // 
       // Default value: `cpu`.
-      // >Notice: You cannot modify this parameter after the node pool is created.
+      // >Notice: This field cannot be modified after the node pool is created.
       shared_ptr<string> type_ {};
     };
 
@@ -2328,7 +2430,7 @@ namespace Models
 
     protected:
       // Specifies whether to enable the intelligent hosting mode. Valid values:
-      // - true: Enables the intelligent hosting mode. This can be enabled only when the intelligent hosting mode is enabled for the cluster.
+      // - true: Enables the intelligent hosting mode. This can be enabled only when the cluster has the intelligent hosting mode enabled.
       // - false: Does not enable the intelligent hosting mode.
       shared_ptr<bool> enable_ {};
     };
@@ -2476,13 +2578,13 @@ namespace Models
     shared_ptr<CreateClusterNodePoolRequest::AutoMode> autoMode_ {};
     // The automatic elastic scaling configuration.
     shared_ptr<CreateClusterNodePoolRequest::AutoScaling> autoScaling_ {};
-    // **[Deprecated]** Use desired_size instead. The number of nodes in the node pool.
+    // **[Deprecated]** The number of nodes in the node pool. Use desired_size instead.
     shared_ptr<int64_t> count_ {};
     // The Lingjun node pool configuration.
     shared_ptr<CreateClusterNodePoolRequest::EfloNodeGroup> efloNodeGroup_ {};
-    // Specifies whether the pod network mode uses the host network mode.
-    // - `true`: Host network. Pods directly use the network stack of the host and share the IP address and ports with the host.
-    // - `false`: Container network. Pods have independent network stacks and do not occupy host network ports.
+    // Specifies whether the pod network mode uses the host network mode. Valid values:
+    // - `true`: Host network. Pods directly use the host\"s network stack and share the IP address and ports with the host.
+    // - `false`: Container network. Pods have an independent network stack and do not occupy host network ports.
     shared_ptr<bool> hostNetwork_ {};
     // **[Deprecated]** The edge node pool configuration.
     shared_ptr<CreateClusterNodePoolRequest::InterconnectConfig> interconnectConfig_ {};
@@ -2491,9 +2593,9 @@ namespace Models
     // - `basic`: Public network. Nodes in cloud node pool interact with cloud nodes over the public network. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
     // - `private`: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, providing higher cloud-edge communication quality and more effective security assurance.
     shared_ptr<string> interconnectMode_ {};
-    // Specifies whether Layer 3 network connectivity is enabled among nodes in the edge node pool.
-    // - `true`: Connected. Layer 3 network connectivity is enabled among all nodes in the node pool.
-    // - `false`: Disconnected. Layer 3 network connectivity is disabled among all hosts in the node pool.
+    // Specifies whether nodes in the edge node pool can communicate with each other over a Layer 3 network. Valid values:
+    // - `true`: Connected. All nodes in the node pool can communicate with each other over a Layer 3 network.
+    // - `false`: Disconnected. All hosts in the node pool cannot communicate with each other over a Layer 3 network.
     shared_ptr<bool> intranet_ {};
     // The cluster-related configuration.
     shared_ptr<CreateClusterNodePoolRequest::KubernetesConfig> kubernetesConfig_ {};
@@ -2501,7 +2603,7 @@ namespace Models
     shared_ptr<CreateClusterNodePoolRequest::Management> management_ {};
     // **[Deprecated]** The maximum number of nodes allowed in the edge node pool.
     shared_ptr<int64_t> maxNodes_ {};
-    // The list of node components.
+    // The node component list.
     shared_ptr<vector<CreateClusterNodePoolRequest::NodeComponents>> nodeComponents_ {};
     // The node configuration.
     shared_ptr<CreateClusterNodePoolRequest::NodeConfig> nodeConfig_ {};

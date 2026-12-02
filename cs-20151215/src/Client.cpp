@@ -77,7 +77,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @deprecated OpenAPI AttachInstances is deprecated
  *
- * @summary Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.
+ * @summary Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
  *
  * @description Before calling this operation, read [Limits](https://help.aliyun.com/document_detail/86919.html) to ensure that the ECS instances to be added meet the requirements.
  *
@@ -166,7 +166,7 @@ AttachInstancesResponse Client::attachInstancesWithOptions(const string &Cluster
 /**
  * @deprecated OpenAPI AttachInstances is deprecated
  *
- * @summary Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.
+ * @summary Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
  *
  * @description Before calling this operation, read [Limits](https://help.aliyun.com/document_detail/86919.html) to ensure that the ECS instances to be added meet the requirements.
  *
@@ -1335,7 +1335,7 @@ CreateClusterInspectConfigResponse Client::createClusterInspectConfig(const stri
 }
 
 /**
- * @summary Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.
+ * @summary Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.
  *
  * @param request CreateClusterNodePoolRequest
  * @param headers map
@@ -1428,7 +1428,7 @@ CreateClusterNodePoolResponse Client::createClusterNodePoolWithOptions(const str
 }
 
 /**
- * @summary Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.
+ * @summary Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.
  *
  * @param request CreateClusterNodePoolRequest
  * @return CreateClusterNodePoolResponse
@@ -2688,7 +2688,7 @@ DescribeClusterAddonsUpgradeStatusResponse Client::describeClusterAddonsUpgradeS
 /**
  * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
  *
- * @summary Queries the details of all installed components in a cluster by cluster ID.
+ * @summary Queries the details of all installed components in a cluster based on the cluster ID.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -2715,7 +2715,7 @@ DescribeClusterAddonsVersionResponse Client::describeClusterAddonsVersionWithOpt
 /**
  * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
  *
- * @summary Queries the details of all installed components in a cluster by cluster ID.
+ * @summary Queries the details of all installed components in a cluster based on the cluster ID.
  *
  * @return DescribeClusterAddonsVersionResponse
  */
@@ -2936,7 +2936,7 @@ DescribeClusterLogsResponse Client::describeClusterLogs(const string &ClusterId)
 }
 
 /**
- * @summary Queries the configuration of a specified node pool in a cluster.
+ * @summary クラスター内の指定されたノードプールの構成を照会します。
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -2961,7 +2961,7 @@ DescribeClusterNodePoolDetailResponse Client::describeClusterNodePoolDetailWithO
 }
 
 /**
- * @summary Queries the configuration of a specified node pool in a cluster.
+ * @summary クラスター内の指定されたノードプールの構成を照会します。
  *
  * @return DescribeClusterNodePoolDetailResponse
  */
@@ -2974,12 +2974,12 @@ DescribeClusterNodePoolDetailResponse Client::describeClusterNodePoolDetail(cons
 /**
  * @summary Queries all node pools in a cluster.
  *
- * @description - When you remove a node, perform standard operations by using this API operation or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
- * - Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
- * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.
- * - Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
- * - When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
- * - Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.
+ * @description - When removing nodes, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
+ * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
+ * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.
+ * - Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
+ * - When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
+ * - Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.
  *
  * @param request DescribeClusterNodePoolsRequest
  * @param headers map
@@ -3014,12 +3014,12 @@ DescribeClusterNodePoolsResponse Client::describeClusterNodePoolsWithOptions(con
 /**
  * @summary Queries all node pools in a cluster.
  *
- * @description - When you remove a node, perform standard operations by using this API operation or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
- * - Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
- * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.
- * - Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
- * - When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
- * - Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.
+ * @description - When removing nodes, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
+ * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
+ * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.
+ * - Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
+ * - When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
+ * - Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.
  *
  * @param request DescribeClusterNodePoolsRequest
  * @return DescribeClusterNodePoolsResponse
@@ -3677,7 +3677,7 @@ DescribeEventsForRegionResponse Client::describeEventsForRegion(const string &re
 /**
  * @deprecated OpenAPI DescribeExternalAgent is deprecated
  *
- * @summary Queries the agent configuration of a registered cluster based on the cluster ID.
+ * @summary Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.
  *
  * @description For more information about cluster registration, see [Register an external Kubernetes cluster](https://help.aliyun.com/document_detail/121053.html).
  *
@@ -3718,7 +3718,7 @@ DescribeExternalAgentResponse Client::describeExternalAgentWithOptions(const str
 /**
  * @deprecated OpenAPI DescribeExternalAgent is deprecated
  *
- * @summary Queries the agent configuration of a registered cluster based on the cluster ID.
+ * @summary Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.
  *
  * @description For more information about cluster registration, see [Register an external Kubernetes cluster](https://help.aliyun.com/document_detail/121053.html).
  *
@@ -5772,7 +5772,7 @@ ListNodePoolComponentInstancesResponse Client::listNodePoolComponentInstances(co
 }
 
 /**
- * @summary Queries the node components that can be installed in a node pool.
+ * @summary Queries the installable node components for a node pool.
  *
  * @param tmpReq ListNodePoolComponentsRequest
  * @param headers map
@@ -5835,7 +5835,7 @@ ListNodePoolComponentsResponse Client::listNodePoolComponentsWithOptions(const s
 }
 
 /**
- * @summary Queries the node components that can be installed in a node pool.
+ * @summary Queries the installable node components for a node pool.
  *
  * @param request ListNodePoolComponentsRequest
  * @return ListNodePoolComponentsResponse
@@ -6367,9 +6367,9 @@ ModifyClusterAddonResponse Client::modifyClusterAddon(const string &clusterId, c
 }
 
 /**
- * @summary Modifies the configurations of a specified node pool.
+ * @summary Updates the configurations of a specified node pool based on the node pool ID.
  *
- * @description <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
+ * @description <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
  *
  * @param request ModifyClusterNodePoolRequest
  * @param headers map
@@ -6434,9 +6434,9 @@ ModifyClusterNodePoolResponse Client::modifyClusterNodePoolWithOptions(const str
 }
 
 /**
- * @summary Modifies the configurations of a specified node pool.
+ * @summary Updates the configurations of a specified node pool based on the node pool ID.
  *
- * @description <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
+ * @description <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
  *
  * @param request ModifyClusterNodePoolRequest
  * @return ModifyClusterNodePoolResponse

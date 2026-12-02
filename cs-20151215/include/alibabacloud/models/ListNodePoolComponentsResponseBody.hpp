@@ -81,7 +81,7 @@ namespace Models
 
 
     protected:
-      // The configuration schema of the node component, including custom parameters and system parameters.
+      // The parameter schema of the node component, including custom parameters and system parameters.
       shared_ptr<string> configSchema_ {};
       // The name of the node component.
       shared_ptr<string> name_ {};
@@ -117,9 +117,9 @@ namespace Models
   protected:
     // The list of node components.
     shared_ptr<vector<ListNodePoolComponentsResponseBody::Components>> components_ {};
-    // The maximum number of results to return. Default value: 200.
+    // The maximum number of results per page. Default value: 200.
     shared_ptr<int32_t> maxResults_ {};
-    // The next token for pagination.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
   };
 

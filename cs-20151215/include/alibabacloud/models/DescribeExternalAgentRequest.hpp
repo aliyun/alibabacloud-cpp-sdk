@@ -49,16 +49,15 @@ namespace Models
 
   protected:
     // The agent permission mode. Valid values:
-    // 
-    // - admin: the administrator mode, which grants all permissions.
-    // - restricted: the restricted mode, which grants only specific permissions.
+    // - admin: Administrator mode. The agent has all permissions.
+    // - restricted: Restricted mode. The agent has only partial permissions.
     // 
     // Default value: admin.
     shared_ptr<string> agentMode_ {};
-    // Specifies whether to obtain internal network access credentials. Valid values:
+    // Specifies whether to obtain internal network access credentials.
     // 
-    // - `true`: obtains only internal network connection credentials.
-    // - `false`: obtains only public network connection credentials.
+    // - `true`: Retrieves only internal network connection credentials.
+    // - `false`: Retrieves only public network connection credentials.
     // 
     // Default value: `false`.
     shared_ptr<string> privateIpAddress_ {};
