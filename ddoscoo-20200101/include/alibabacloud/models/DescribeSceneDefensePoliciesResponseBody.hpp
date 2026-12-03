@@ -125,30 +125,30 @@ namespace Models
 
 
       protected:
-        // The protection rule when the policy takes effect.
+        // The protection rules when the policy takes effect.
         // 
-        // If **PolicyType** is **1**, the value is **{"cc_rule_enable": false }**, which indicates that frequency control is disabled.
+        // If **PolicyType** is set to **1**, the value is **{"cc_rule_enable": false }**, which indicates that frequency control is disabled.
         // 
-        // If **PolicyType** is **2**, the value is **{"ai_rule_enable": 0}**, which indicates that AI-based intelligent analysis is disabled.
+        // If **PolicyType** is set to **2**, the value is **{"ai_rule_enable": 0}**, which indicates that AI-based intelligent protection is disabled.
         shared_ptr<string> newValue_ {};
         // The type of protection feature change triggered when the policy takes effect. Valid values:
-        // - **1**: frequency control feature change.
-        // - **2**: AI-based intelligent analysis feature change.
+        // - **1**: Frequency control feature change.
+        // - **2**: AI-based intelligent protection feature change.
         shared_ptr<int32_t> policyType_ {};
         // The runtime status of the policy. Valid values:
-        // - **0**: not delivered or policy restored successfully.
-        // - **1**: active (policy takes effect).
-        // - **2**: being restored (policy restoration).
-        // - **3**: policy took effect successfully.
-        // - **4**: policy failed to take effect.
-        // - **5**: policy restoration failed.
-        // - **6**: the configuration of the object associated with the policy does not exist (may have been deleted).
+        // - **0**: Not delivered or the policy was restored successfully.
+        // - **1**: Taking effect.
+        // - **2**: Restoring.
+        // - **3**: The policy took effect successfully.
+        // - **4**: The policy failed to take effect.
+        // - **5**: The policy restoration failed.
+        // - **6**: The configuration of the object corresponding to the policy does not exist. The object may have been deleted.
         shared_ptr<int32_t> status_ {};
-        // The protection rule before the policy takes effect.
+        // The protection rules before the policy takes effect.
         // 
-        // If **PolicyType** is **1**, the value is **{"cc_rule_enable": true}**, which indicates that frequency control is enabled.
+        // If **PolicyType** is set to **1**, the value is **{"cc_rule_enable": true}**, which indicates that frequency control is enabled.
         // 
-        // If **PolicyType** is **2**, the value is **{"ai_rule_enable": 1}**, which indicates that AI-based intelligent analysis is enabled.
+        // If **PolicyType** is set to **2**, the value is **{"ai_rule_enable": 1}**, which indicates that AI-based intelligent protection is enabled.
         shared_ptr<string> oldValue_ {};
       };
 
@@ -222,31 +222,31 @@ namespace Models
 
     protected:
       // The execution status of the policy. Valid values:
-      // - **1**: not executed or execution completed.
-      // - **0**: being executed.
-      // - **-1**: execution failed.
+      // - **1**: Not executed or execution completed.
+      // - **0**: Executing.
+      // - **-1**: Execution failed.
       shared_ptr<int32_t> done_ {};
-      // The time when the policy stops taking effect. The value is a timestamp. Unit: milliseconds.
+      // The time when the policy stops taking effect. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
       // The policy name.
       shared_ptr<string> name_ {};
-      // The number of protected objects in the policy.
+      // The number of protected objects for the policy.
       shared_ptr<int32_t> objectCount_ {};
-      // The policy ID.
+      // The ID of the policy.
       shared_ptr<string> policyId_ {};
       // The runtime rules of the policy.
       shared_ptr<vector<Policies::RuntimePolicies>> runtimePolicies_ {};
-      // The time when the policy starts to take effect. The value is a timestamp. Unit: milliseconds.
+      // The time when the policy starts taking effect. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The status of the policy. Valid values:
-      // - **0**: disabled.
-      // - **1**: pending activation.
-      // - **2**: active.
-      // - **3**: expired.
+      // The effective status of the policy. Valid values:
+      // - **0**: Disabled.
+      // - **1**: Pending to take effect.
+      // - **2**: In effect.
+      // - **3**: Expired.
       shared_ptr<int32_t> status_ {};
-      // The templatetype used by the policy. Valid values:
+      // The template type used by the policy. Valid values:
       // - **promotion**: Important Activity template.
-      // - **bypass**: full forwarding template.
+      // - **bypass**: Full forwarding template.
       shared_ptr<string> template_ {};
     };
 
@@ -278,11 +278,11 @@ namespace Models
   protected:
     // The detailed configurations of the scenario-specific policies.
     shared_ptr<vector<DescribeSceneDefensePoliciesResponseBody::Policies>> policies_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

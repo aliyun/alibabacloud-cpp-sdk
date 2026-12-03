@@ -57,6 +57,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const RuleList& obj) { 
           DARABONBA_PTR_TO_JSON(Action, action_);
+          DARABONBA_PTR_TO_JSON(CaseInsensitive, caseInsensitive_);
           DARABONBA_PTR_TO_JSON(ConditionList, conditionList_);
           DARABONBA_PTR_TO_JSON(ExpirePeriod, expirePeriod_);
           DARABONBA_PTR_TO_JSON(Expires, expires_);
@@ -65,6 +66,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, RuleList& obj) { 
           DARABONBA_PTR_FROM_JSON(Action, action_);
+          DARABONBA_PTR_FROM_JSON(CaseInsensitive, caseInsensitive_);
           DARABONBA_PTR_FROM_JSON(ConditionList, conditionList_);
           DARABONBA_PTR_FROM_JSON(ExpirePeriod, expirePeriod_);
           DARABONBA_PTR_FROM_JSON(Expires, expires_);
@@ -151,37 +153,42 @@ namespace Models
         protected:
           // The match content.
           shared_ptr<string> content_ {};
-          // The match conditions of the rule. The value is a JSON string. The value contains the following fields:
+          // The match conditions of the rule. The structure is as follows:
+          //  > If multiple match conditions are configured, the conditions are connected by the AND logical operator.
           // 
-          // > If you specify multiple match conditions, the logical relation between these conditions is AND.
+          //    - **field**: String. The match field.
+          //    - **match_method**: String. The match method.
+          //  
+          //         > For more information about the valid values of **field** and **match_method**, see the supplementary description below the request parameter table.
           // 
-          // - **field**: The match field. This parameter is of the string type.
-          // 
-          // - **match_method**: The match method. This parameter is of the string type.
-          // 
-          //   > For more information about the valid values of **field** and **match_method**, see the "Additional information about field and match_method" section in this topic.
-          // 
-          // - **content**: The match content. This parameter is of the string type.
-          // 
-          // - **header_name**: The name of the header field. This parameter is of the string type. This parameter is required only when **field** is set to **header**.
+          //    - **content**: String. The match content.
+          // - **header_name**: String. The name of the header field. This parameter takes effect only when **field** is set to **header**.
           shared_ptr<vector<string>> contentList_ {};
           // The match field.
           shared_ptr<string> field_ {};
           // The name of the custom HTTP header field.
           // 
-          // > This parameter is required only when **Field** is set to **header**.
+          // > This parameter takes effect only when **Field** is set to **header**.
           shared_ptr<string> headerName_ {};
           // The logical operator.
           shared_ptr<string> matchMethod_ {};
         };
 
         virtual bool empty() const override { return this->action_ == nullptr
-        && this->conditionList_ == nullptr && this->expirePeriod_ == nullptr && this->expires_ == nullptr && this->name_ == nullptr && this->owner_ == nullptr; };
+        && this->caseInsensitive_ == nullptr && this->conditionList_ == nullptr && this->expirePeriod_ == nullptr && this->expires_ == nullptr && this->name_ == nullptr
+        && this->owner_ == nullptr; };
         // action Field Functions 
         bool hasAction() const { return this->action_ != nullptr;};
         void deleteAction() { this->action_ = nullptr;};
         inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
         inline RuleList& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+        // caseInsensitive Field Functions 
+        bool hasCaseInsensitive() const { return this->caseInsensitive_ != nullptr;};
+        void deleteCaseInsensitive() { this->caseInsensitive_ = nullptr;};
+        inline bool getCaseInsensitive() const { DARABONBA_PTR_GET_DEFAULT(caseInsensitive_, false) };
+        inline RuleList& setCaseInsensitive(bool caseInsensitive) { DARABONBA_PTR_SET_VALUE(caseInsensitive_, caseInsensitive) };
 
 
         // conditionList Field Functions 
@@ -222,27 +229,23 @@ namespace Models
 
 
       protected:
-        // The action that is performed on requests that match the rule. Valid values:
-        // 
-        // - **accept**: allows the requests.
-        // 
-        // - **block**: blocks the requests.
-        // 
-        // - **challenge**: triggers a JavaScript Challenge for the requests.
+        // The action performed on matched requests. Valid values:
+        // - **accept**: allow
+        // - **block**: block
+        // - **challenge**: challenge
         shared_ptr<string> action_ {};
+        shared_ptr<bool> caseInsensitive_ {};
         // The list of match conditions.
         shared_ptr<vector<RuleList::ConditionList>> conditionList_ {};
-        // The validity period of the rule. This value is a UNIX timestamp. Unit: seconds.
+        // The expiration timestamp of the rule. Unit: seconds.
         shared_ptr<int64_t> expirePeriod_ {};
-        // The validity period of the rule. Unit: seconds. This parameter is required only when the **action** of the rule is **block**. Requests that match the rule are blocked within the validity period. A value of **0** indicates that the rule is permanently valid.
+        // The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action of the rule is block (**action** is **block**). Access requests are blocked within the validity period. A value of **0** indicates that the rule permanently takes effect.
         shared_ptr<int64_t> expires_ {};
         // The name of the rule.
         shared_ptr<string> name_ {};
         // The source of the rule. Valid values:
-        // 
-        // - **manual** (default): The rule is manually created.
-        // 
-        // - **clover**: The rule is automatically generated.
+        // - **manual**: manually added (default)
+        // - **clover**: automatically generated
         shared_ptr<string> owner_ {};
       };
 
@@ -290,7 +293,7 @@ namespace Models
 
 
   protected:
-    // The precise access control rules for the website.
+    // The accurate access control rules for website services.
     shared_ptr<vector<DescribeWebPreciseAccessRuleResponseBody::PreciseAccessConfigList>> preciseAccessConfigList_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

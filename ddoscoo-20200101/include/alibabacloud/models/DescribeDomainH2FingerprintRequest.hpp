@@ -75,20 +75,23 @@ namespace Models
 
 
   protected:
-    // The domain name of the website.
+    // The domain name of the website service.
     // 
-    // > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all websites that are protected by Anti-DDoS Pro and Anti-DDoS Premium.
+    // > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all website services that are added to Anti-DDoS Pro and Anti-DDoS Premium.
     shared_ptr<string> domain_ {};
-    // The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.
-    // > The value must be on the hour or half hour.
+    // The end time of the query. The value is a UNIX timestamp. Unit: seconds.
+    // > The time must be specified in whole minutes.
     shared_ptr<int64_t> endTime_ {};
     // The number of entries to return.
     // 
     // This parameter is required.
     shared_ptr<int64_t> limit_ {};
+    // The source of the queried data. Valid values:
+    // - **block**: statistics on blocked access sources.
+    // - **visit**: statistics on normal access sources.
     shared_ptr<string> queryType_ {};
-    // The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
-    // > The value must be on the hour or half hour.
+    // The start time of the query. The value is a UNIX timestamp. Unit: seconds.
+    // > The time must be specified in whole minutes.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

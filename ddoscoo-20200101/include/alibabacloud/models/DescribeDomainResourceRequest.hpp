@@ -78,19 +78,18 @@ namespace Models
 
 
   protected:
-    // The domain name to query.
+    // The domain name of the website to query.
     shared_ptr<string> domain_ {};
-    // The IDs of the Anti-DDoS Pro instances to query.
+    // The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The number of the page to return. The default value is **1**.
+    // The page number of the page to return in a paged query. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of forwarding rules per page.
+    // The number of forwarding rules to return on each page in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The matching pattern for the query. Valid values:
+    // The matching mode for the query. Valid values:
     // 
-    // - **fuzzy** (default): Specifies a fuzzy search.
-    // 
-    // - **exact**: Specifies an exact match.
+    // - **fuzzy** (default): fuzzy match.
+    // - **exact**: exact match.
     shared_ptr<string> queryDomainPattern_ {};
   };
 

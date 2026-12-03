@@ -92,10 +92,8 @@ namespace Models
 
       protected:
         // The blocking status. Valid values:
-        // 
-        // - **0**: not blocked
-        // 
-        // - **1**: blocked
+        // - **0**: Not blocked.
+        // - **1**: Blocked.
         shared_ptr<int32_t> block_ {};
         // The region.
         shared_ptr<string> region_ {};
@@ -122,7 +120,7 @@ namespace Models
     protected:
       // The domain name of the website.
       shared_ptr<string> domain_ {};
-      // The information about the blocked regions.
+      // The blocked regions.
       shared_ptr<vector<AreaBlockConfigs::RegionList>> regionList_ {};
     };
 
@@ -145,7 +143,7 @@ namespace Models
 
 
   protected:
-    // The configuration information of the Location Blacklist feature (for domain names).
+    // The Location Blacklist configurations for website services by domain name.
     shared_ptr<vector<DescribeWebAreaBlockConfigsResponseBody::AreaBlockConfigs>> areaBlockConfigs_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

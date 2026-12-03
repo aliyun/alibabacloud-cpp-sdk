@@ -165,18 +165,24 @@ namespace Models
 
 
         protected:
-          // The status code. Valid values: **100** to **599**.
+          // The status code. Value range: **100** to **599**.
           // 
-          // - **200**: Successful.
-          // - Other values: An error code.
+          // - **200**: Success.
+          // - Other values: Error codes.
           shared_ptr<int32_t> code_ {};
-          // When the ratio is not used, the action is triggered only when the corresponding status code reaches **CountThreshold**. Valid range: **2** to **50000**.
+          // The count threshold. If you do not use a ratio, the action is triggered only when the number of responses with the specified status code reaches the value of **CountThreshold**. Valid values: **2** to **50000**.
           shared_ptr<int32_t> countThreshold_ {};
-          // Indicates whether the feature is enabled. Valid values:
+          // Specifies whether the status code is enabled. Valid values:
+          // 
+          // - **true**: Enabled.
+          // - **false**: Disabled.
           shared_ptr<bool> enabled_ {};
-          // When the ratio is used, the action is triggered only when the corresponding status code reaches **RatioThreshold**. Valid range: **1** to **100**.
+          // The ratio threshold. If you use a ratio, the action is triggered only when the proportion of responses with the specified status code reaches the value of **RatioThreshold**. Valid values: **1** to **100**.
           shared_ptr<int32_t> ratioThreshold_ {};
-          // Indicates whether to use the ratio:
+          // Specifies whether to use a ratio. Valid values:
+          // 
+          // - **true**: Use a ratio.
+          // - **false**: Do not use a ratio.
           shared_ptr<bool> useRatio_ {};
         };
 
@@ -227,14 +233,16 @@ namespace Models
 
 
         protected:
-          // The statistics source. Valid values:
-          // - **ip**: by IP address
-          // - **header**: by header
-          // - **uri**: by URI
+          // The statistical source. Valid values:
+          // - **ip**: Count by IP address.
+          // - **header**: Count by header. 
+          // - **uri**: Count by URI.
           shared_ptr<string> field_ {};
-          // This parameter is required only when the statistics source is set to header.
+          // This parameter is required only when the statistical source is header.
           shared_ptr<string> headerName_ {};
           // The deduplication mode. Valid values:
+          // - **count**: Do not perform deduplication.
+          // - **distinct**: Perform deduplication.
           shared_ptr<string> mode_ {};
         };
 
@@ -305,13 +313,15 @@ namespace Models
         protected:
           // The statistical period. Unit: seconds.
           shared_ptr<int32_t> interval_ {};
-          // The field name. This parameter is required only when the statistics source is set to header.
+          // The name of the field. This parameter is required only when the statistical source is header.
           shared_ptr<string> subKey_ {};
-          // The statistics source. Valid values:
+          // The statistical source. Valid values:
+          // - **ip**: Count by IP address.
+          // - **header**: Count by header.
           shared_ptr<string> target_ {};
           // The trigger threshold.
           shared_ptr<int32_t> threshold_ {};
-          // The blocking duration. Unit: seconds.
+          // The block duration. Unit: seconds.
           shared_ptr<int32_t> ttl_ {};
         };
 
@@ -382,15 +392,17 @@ namespace Models
 
 
         protected:
-          // The matching content.
+          // The match content.
           shared_ptr<string> content_ {};
-          // The matching content when the matching method is set to equal to one of multiple values.
+          // The match content when the match method is equal to one of multiple values.
           shared_ptr<vector<string>> contentList_ {};
-          // The matching field.
+          // The match field.
           shared_ptr<string> field_ {};
           // The name of the custom HTTP header field.
+          // 
+          // > This parameter is valid only when **Field** is set to **header**.
           shared_ptr<string> headerName_ {};
-          // The matching method.
+          // The match method.
           shared_ptr<string> matchMethod_ {};
         };
 
@@ -483,31 +495,31 @@ namespace Models
 
 
       protected:
-        // The matching action. Valid values:
+        // The match action. Valid values:
         // - **accept**: Allow.
         // - **block**: Block.
         // - **challenge**: JavaScript Challenge.
         // - **watch**: Monitor.
         shared_ptr<string> action_ {};
-        // The list of matching conditions.
+        // The list of match conditions.
         shared_ptr<vector<RuleDetail::Condition>> condition_ {};
-        // The legacy rule format. This parameter is deprecated.
+        // **[Deprecated]** The legacy rule format.
         shared_ptr<int32_t> count_ {};
-        // The legacy rule format. This parameter is deprecated.
+        // **[Deprecated]** The legacy rule format.
         shared_ptr<int32_t> interval_ {};
-        // The legacy rule format. This parameter is deprecated.
+        // **[Deprecated]** The legacy rule format.
         shared_ptr<string> mode_ {};
         // The name of the rule.
         shared_ptr<string> name_ {};
-        // The frequency statistics.
+        // The rate limit statistics.
         shared_ptr<RuleDetail::RateLimit> rateLimit_ {};
-        // The deduplication statistics. This parameter is optional. If this parameter is not specified, deduplication is not performed.
+        // The deduplication statistics. This parameter is optional. If not specified, deduplication is not performed.
         shared_ptr<RuleDetail::Statistics> statistics_ {};
         // The status code.
         shared_ptr<RuleDetail::StatusCode> statusCode_ {};
-        // The legacy rule format. This parameter is deprecated.
+        // **[Deprecated]** The legacy rule format.
         shared_ptr<int32_t> ttl_ {};
-        // The legacy rule format. This parameter is deprecated.
+        // **[Deprecated]** The legacy rule format.
         shared_ptr<string> uri_ {};
       };
 
@@ -544,13 +556,15 @@ namespace Models
 
 
     protected:
-      // The validity period of the rule. Unit: seconds. This parameter takes effect when the matching action is set to block (action is block). Access requests are blocked within the validity period. A value of 0 indicates that the rule is permanently effective.
+      // The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action is block. Access requests are blocked within the validity period. A value of 0 indicates that the rule permanently takes effect.
       shared_ptr<int64_t> expires_ {};
       // The name of the rule.
       shared_ptr<string> name_ {};
       // The source of the rule. Valid values:
+      // - **manual**: Manually added. This is the default value.
+      // - **clover**: Automatically generated.
       shared_ptr<string> owner_ {};
-      // The rule details.
+      // The details of the rule.
       shared_ptr<WebCCRules::RuleDetail> ruleDetail_ {};
     };
 
@@ -587,13 +601,13 @@ namespace Models
 
 
   protected:
-    // The domain name of the website.
+    // The domain name of the website service.
     shared_ptr<string> domain_ {};
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+    // The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The total number of frequency control rules.
     shared_ptr<string> totalCount_ {};
-    // The frequency control (HTTP flood mitigation) custom rules.
+    // The custom frequency control rules.
     shared_ptr<vector<DescribeWebCCRulesV2ResponseBody::WebCCRules>> webCCRules_ {};
   };
 

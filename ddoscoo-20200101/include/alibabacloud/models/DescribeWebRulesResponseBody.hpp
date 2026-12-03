@@ -145,12 +145,12 @@ namespace Models
 
 
       protected:
-        // The origin server address.
+        // The address of the origin server.
         shared_ptr<string> realServer_ {};
         // The type of the origin server address. Valid values:
         // 
-        // - **0**: the IP address of the origin server.
-        // - **1**: the domain name of the origin server. This is typically used when another proxy service (such as WAF) is deployed between the origin server and Anti-DDoS Pro or Anti-DDoS Premium. The value specifies the redirect address of the proxy service (such as the WAF CNAME address).
+        // - **0**: The IP address of the origin server.
+        // - **1**: The domain name of the origin server. This value is typically used in scenarios where other proxy services, such as WAF, are deployed between the origin server and Anti-DDoS Pro or Anti-DDoS Premium. It specifically refers to the redirect address of the proxy service, such as the CNAME address of WAF.
         shared_ptr<int32_t> rsType_ {};
       };
 
@@ -196,7 +196,7 @@ namespace Models
       protected:
         // The list of ports.
         shared_ptr<vector<string>> proxyPorts_ {};
-        // The forwarding protocol type. Valid values:
+        // The forwarding Protocol Type. Valid values:
         // - **http**: HTTP.
         // - **https**: HTTPS.
         // - **websocket**: WebSocket.
@@ -251,14 +251,14 @@ namespace Models
 
 
       protected:
-        // The ID of the GM certificate.
+        // The ID of the SM certificate.
         shared_ptr<string> certId_ {};
-        // Indicates whether GM authentication is enabled.
+        // Specifies whether the SM authentication feature is enabled. Valid values:
         // 
         // - 0: Disabled.
         // - 1: Enabled.
         shared_ptr<int64_t> gmEnable_ {};
-        // Indicates whether only GM client access is supported.
+        // Specifies whether only SM clients are allowed to access the service. Valid values:
         // 
         // - 0: Disabled.
         // - 1: Enabled.
@@ -483,104 +483,106 @@ namespace Models
 
 
     protected:
-      // The IP blacklist (for the domain name).
+      // The IP blacklist for the domain name.
       shared_ptr<vector<string>> blackList_ {};
-      // Indicates whether Frequency Control (HTTP flood mitigation) is enabled. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // Specifies whether the Frequency Control (CC) protection feature is enabled. Valid values:
+      // - **true**: The feature is enabled.
+      // - **false**: The feature is disabled.
       shared_ptr<bool> ccEnabled_ {};
-      // Indicates whether custom Frequency Control (HTTP flood mitigation) rules are enabled. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // Specifies whether custom Frequency Control (CC) protection is enabled. Valid values:
+      // - **true**: Custom Frequency Control (CC) protection is enabled.
+      // - **false**: Custom Frequency Control (CC) protection is disabled.
       shared_ptr<bool> ccRuleEnabled_ {};
-      // The mode of Frequency Control (HTTP flood mitigation). Valid values:
+      // The mode of the Frequency Control (CC) protection feature. Valid values:
       // - **default**: Normal mode.
       // - **gf_under_attack**: Emergency mode.
-      // - **gf_sos_verify**: strict mode.
+      // - **gf_sos_verify**: Strict mode.
       // - **gf_sos_enhance**: Super strict mode.
       shared_ptr<string> ccTemplate_ {};
       // The expiration timestamp of the associated certificate.
-      // > This parameter is not currently in use.
+      // > This parameter is not used.
       shared_ptr<int64_t> certExpireTime_ {};
-      // The certificate name.
+      // The name of the certificate.
       shared_ptr<string> certName_ {};
-      // The certificate region. Valid values:
-      // - cn-hangzhou: the Chinese mainland (default).
+      // The region of the certificate. Valid values:
+      // - cn-hangzhou: the Chinese mainland. This is the default value.
       // - ap-southeast-1: outside the Chinese mainland.
       shared_ptr<string> certRegion_ {};
-      // The CNAME address assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.
+      // The CNAME address assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name of the website.
       shared_ptr<string> cname_ {};
       // The list of custom cipher suites.
       shared_ptr<vector<string>> customCiphers_ {};
       // The domain name of the website.
       shared_ptr<string> domain_ {};
-      // The China Cryptographic Standards (GM) certificate configuration.
+      // The configurations related to the ShangMi (SM) algorithm.
       shared_ptr<WebRules::GmCert> gmCert_ {};
-      // Indicates whether HTTP 2.0 is enabled. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // Specifies whether HTTP/2 is supported. Valid values:
+      // - **true**: HTTP/2 is supported.
+      // - **false**: HTTP/2 is not supported.
       shared_ptr<bool> http2Enable_ {};
-      // Indicates whether the HTTPS forced redirect feature is enabled. Valid values:
+      // Specifies whether the forcible redirect from HTTP to HTTPS feature is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // - **true**: The feature is enabled.
+      // - **false**: The feature is disabled.
       shared_ptr<bool> http2HttpsEnable_ {};
-      // Indicates whether the HTTP back-to-origin feature is enabled. Valid values:
+      // Specifies whether the back-to-origin over HTTP feature is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // - **true**: The feature is enabled.
+      // - **false**: The feature is disabled.
       shared_ptr<bool> https2HttpEnable_ {};
-      // Indicates whether the Online Certificate Status Protocol (OCSP) feature is enabled. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // Specifies whether the Online Certificate Status Protocol (OCSP) feature is enabled. Valid values:
+      // - **true**: The feature is enabled.
+      // - **false**: The feature is disabled.
       shared_ptr<bool> ocspEnabled_ {};
-      // Deprecated. For more information, see the API operation DescribeL7RsPolicy.
+      // **[Deprecated]** For more information, see the DescribeL7RsPolicy operation.
       shared_ptr<string> policyMode_ {};
-      // Indicates whether website forwarding is enabled. Valid values:
+      // Specifies whether website forwarding is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // - **true**: Website forwarding is enabled.
+      // - **false**: Website forwarding is disabled.
       shared_ptr<bool> proxyEnabled_ {};
       // The forwarding protocol and port configurations.
       shared_ptr<vector<WebRules::ProxyTypes>> proxyTypes_ {};
-      // The reason why the domain name is penalized for a violation. Valid values:
-      // - **1**: The domain name does not have an Internet Content Provider (ICP) filing.
-      // - **2**: The business operated on the domain name does not comply with regulatory requirements.
+      // The reason why the domain name is penalized for violations. Valid values:
+      // - **1**: The domain name does not have an ICP filing.
+      // - **2**: The business operated by the domain name does not meet regulatory requirements.
       // 
-      // If both reasons **1** and **2** apply, the value **2** is returned.
+      // If both reasons **1** and **2** apply, this parameter returns **2**.
       shared_ptr<int32_t> punishReason_ {};
-      // Indicates whether the domain name is penalized for a violation. Valid values:
+      // Specifies whether the domain name is penalized for violations. Valid values:
       // 
-      // - **true**: The domain name is penalized. You can check the **PunishReason** parameter for the specific reason.
-      // - **false**: The domain name is not penalized.
+      // - **true**: The domain name is penalized for violations. You can check the **PunishReason** parameter for the specific reason.
+      // - **false**: The domain name is not penalized for violations.
       shared_ptr<bool> punishStatus_ {};
-      // The origin server address information.
+      // The address information of the origin server.
       shared_ptr<vector<WebRules::RealServers>> realServers_ {};
-      // Indicates whether TLS 1.3 is enabled. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // Specifies whether TLS 1.3 is supported. Valid values:
+      // - **true**: TLS 1.3 is supported.
+      // - **false**: TLS 1.3 is not supported.
       shared_ptr<bool> ssl13Enabled_ {};
       // The type of cipher suite. Valid values:
       // 
-      // - **default**: custom cipher suites.
-      // - **all**: all cipher suites, including strong and weak cipher suites.
-      // - **strong**: strong cipher suites.
+      // - **default**: Custom cipher suite.
+      // - **all**: All cipher suites, including strong and weak cipher suites.
+      // - **strong**: Strong cipher suites.
       shared_ptr<string> sslCiphers_ {};
-      // The supported TLS protocol version. Valid values:
+      // The supported TLS versions. Valid values:
       // 
-      // - **tls1.0**: TLS 1.0 and later.
-      // - **tls1.1**: TLS 1.1 and later.
-      // - **tls1.2**: TLS 1.2 and later.
+      // - **tls1.0**: TLS 1.0 and later versions.
+      // - **tls1.1**: TLS 1.1 and later versions.
+      // - **tls1.2**: TLS 1.2 and later versions.
       shared_ptr<string> sslProtocols_ {};
       // The list of cipher suites used for TLS 1.3.
       shared_ptr<vector<string>> tls13CustomCiphers_ {};
-      // The name of the certificate uploaded to SSL Certificates Service.
+      // The name of the certificate uploaded by the user to SSL Certificates Service.
       shared_ptr<string> userCertName_ {};
-      // Indicates whether WAF protection is enabled for the domain name. Valid values: true: Enabled. false: Disabled.
+      // Specifies whether WAF protection is enabled for the domain name. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       // 
       // This parameter is required.
       shared_ptr<bool> wafProtectionEnable_ {};
-      // The IP whitelist (for the domain name).
+      // The IP address whitelist for the domain name.
       shared_ptr<vector<string>> whiteList_ {};
     };
 
@@ -610,11 +612,11 @@ namespace Models
 
 
   protected:
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The total number of website forwarding rules.
+    // The total number of forwarding rules for website services returned.
     shared_ptr<int64_t> totalCount_ {};
-    // The configurations of website forwarding rules.
+    // The configurations of the forwarding rules for website services.
     shared_ptr<vector<DescribeWebRulesResponseBody::WebRules>> webRules_ {};
   };
 

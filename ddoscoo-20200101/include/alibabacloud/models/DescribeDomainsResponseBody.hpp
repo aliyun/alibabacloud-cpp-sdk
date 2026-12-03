@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // An array consisting of details of the domain name for which the forwarding rules are configured.
+    // The domain names for which website service forwarding rules are configured.
     shared_ptr<vector<string>> domains_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

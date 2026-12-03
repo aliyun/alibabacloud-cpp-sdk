@@ -41,9 +41,8 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
-    // 
-    // > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all instances.
+    // The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances.
+    // > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> instanceIds_ {};

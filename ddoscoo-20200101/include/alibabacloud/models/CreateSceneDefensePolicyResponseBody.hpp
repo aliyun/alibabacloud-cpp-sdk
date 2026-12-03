@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the policy is created. Valid values:
     // - **true**: The policy is created.
-    // - **false**: The policy failed to be created.
+    // - **false**: The policy is not created.
     shared_ptr<bool> success_ {};
   };
 

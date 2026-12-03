@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+    // The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The name of the scheduling rule that you want to delete.
+    // The name of the rule to delete.
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};

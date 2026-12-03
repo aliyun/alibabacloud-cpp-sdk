@@ -87,13 +87,13 @@ namespace Models
 
 
     protected:
-      // The number of advanced mitigation sessions that are used within the current calendar month.
+      // The total number of advanced mitigation sessions used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
       shared_ptr<int32_t> defenseCountTotalUsageOfCurrentMonth_ {};
-      // The number of available global advanced mitigation sessions for the Insurance mitigation plan.
+      // The number of remaining advanced mitigation sessions of the Insurance mitigation plan in the global advanced mitigation session.
       shared_ptr<int32_t> flowPackCountRemain_ {};
-      // The maximum number of advanced mitigation sessions available for the current calendar month. The advanced mitigation sessions include the advanced mitigation sessions that are provided free of charge and the global advanced mitigation sessions that you purchase.
+      // The maximum number of advanced mitigation sessions that can be used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
       shared_ptr<int32_t> maxUsableDefenseCountCurrentMonth_ {};
-      // The number of available global advanced mitigation sessions for the Secure Chinese Mainland Acceleration (Sec-CMA) mitigation plan.
+      // The number of remaining advanced mitigation sessions for secure acceleration in the global advanced mitigation session.
       shared_ptr<int32_t> secHighSpeedCountRemain_ {};
     };
 
@@ -116,7 +116,7 @@ namespace Models
 
 
   protected:
-    // The statistics on the number of advanced mitigation sessions.
+    // The statistics on advanced mitigation sessions.
     shared_ptr<DescribeDefenseCountStatisticsResponseBody::DefenseCountStatistics> defenseCountStatistics_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

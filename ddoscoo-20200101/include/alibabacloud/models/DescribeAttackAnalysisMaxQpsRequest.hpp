@@ -57,12 +57,13 @@ namespace Models
 
 
   protected:
-    // The end time of the query. Use the UNIX timestamp format. Unit: seconds.
+    // The end time of the query. The value is a UNIX timestamp. Unit: seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
+    // The IP address of the Anti-DDoS Proxy instance to query.
     shared_ptr<string> ip_ {};
-    // The start time of the query. Use the UNIX timestamp format. Unit: seconds.
+    // The start time of the query. The value is a UNIX timestamp. Unit: seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

@@ -145,23 +145,27 @@ namespace Models
 
 
       protected:
-        // The timeout period for a new connection. Valid values: **1** to **10**. Unit: seconds. Default value: **5**.
+        // The timeout period for new connections.
+        // Valid values: **1** to **10** seconds. Default value: **5**.
         shared_ptr<int32_t> connectTimeout_ {};
-        // The expiration time of a connection, in seconds. If the number of failures at the origin server exceeds the **MaxFails** value, the address of the origin server is set to down and the expiration time is **FailTimeout**. The final value is the maximum value of **ConnectTimeout** and **FailTimeout**. Valid values: **1** to **3600**. Unit: seconds. Default value: **10**.
+        // The failure timeout period, in seconds. If the addresses of the origin server have failed more than **MaxFails** times, the Settings of the addresses of the origin server are set to down for the **FailTimeout** period. The final value is the maximum of **ConnectTimeout** and **FailTimeout**.
+        // Valid values: **1** to **3600** seconds. Default value: **10**.
         shared_ptr<int32_t> failTimeout_ {};
-        // The maximum number of failures. This parameter is related to health check. Valid values: **1** to **10**. Unit: seconds. Default value: **3**.
+        // The maximum number of failures for health checks.
+        // Valid values: **1** to **10**. Default value: **3**.
         shared_ptr<int32_t> maxFails_ {};
-        // The primary/secondary flag. Valid values:
+        // The primary/secondary attribute flag. Valid values:
         // 
-        // - **active**: primary
-        // 
-        // - **backup**: secondary
+        // - **active**: primary.
+        // - **backup**: secondary.
         shared_ptr<string> mode_ {};
-        // The timeout period for a read connection. Valid values: **10** to **300**. Unit: seconds. Default value: **120**.
+        // The read connection timeout period.
+        // Valid values: **10** to **300** seconds. Default value: **120**.
         shared_ptr<int32_t> readTimeout_ {};
-        // The timeout period for a write connection. Valid values: **10** to **300**. Unit: seconds. Default value: **120**.
+        // The write connection timeout period.
+        // Valid values: **10** to **300** seconds. Default value: **120**.
         shared_ptr<int32_t> sendTimeout_ {};
-        // The weight of the origin server. This parameter takes effect only if the value of **ProxyMode** is **rr** or **ip_hash**.\\*\\*\\*\\*
+        // The weight of the server. This parameter takes effect only when the round-robin algorithm (**ProxyMode** is set to **rr**) or the IP hash algorithm (**ProxyMode** is set to **ip_hash**) is used.
         // 
         // Valid values: **1** to **100**. Default value: **100**. A server with a higher weight receives more requests.
         shared_ptr<int32_t> weight_ {};
@@ -193,15 +197,14 @@ namespace Models
 
 
     protected:
-      // The parameters for back-to-origin settings.
+      // The back-to-origin parameters.
       shared_ptr<Attributes::Attribute> attribute_ {};
       // The address of the origin server.
       shared_ptr<string> realServer_ {};
       // The address type of the origin server. Valid values:
       // 
-      // - **0**: IP address
-      // 
-      // - **1**: domain name
+      // - **0**: IP address.
+      // - **1**: domain name.
       shared_ptr<int32_t> rsType_ {};
     };
 
@@ -245,25 +248,22 @@ namespace Models
 
 
   protected:
-    // The details about the parameters for back-to-origin settings.
+    // The back-to-origin parameter information.
     shared_ptr<vector<DescribeL7RsPolicyResponseBody::Attributes>> attributes_ {};
-    // The scheduling algorithm for back-to-origin traffic. Valid values:
+    // The load balancing algorithm for back-to-origin requests. Valid values:
     // 
-    // - **ip_hash**: the IP hash algorithm. This algorithm is used to redirect the requests from the same IP address to the same origin server.
-    // 
-    // - **rr**: the round-robin algorithm. This algorithm is used to redirect requests to origin servers in turn.
-    // 
-    // - **least_time**: the least response time algorithm. This algorithm is used to minimize the latency when requests are forwarded from Anti-DDoS Pro or Anti-DDoS Premium instances to origin servers based on the intelligent DNS resolution feature.
+    // - **ip_hash**: the IP hash algorithm. Requests are mapped based on the source IP addresses. All requests from the same IP address are forwarded to the same origin server.
+    // - **rr**: the polling algorithm. The system will allocate all requests to different origin servers in turn.
+    // - **least_time**: the least time algorithm. This algorithm uses intelligent DNS parse capabilities to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server.
     shared_ptr<string> proxyMode_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The timeout period for a read or write connection.
+    // The maximum read and write connection timeout period for the current user.
     shared_ptr<int64_t> rsAttrRwTimeoutMax_ {};
-    // The back-to-origin retry switch. Valid values:
+    // Specifies whether to enable back-to-origin retries. Valid values:
     // 
-    // - **1**: on
-    // 
-    // - **0**: off
+    // - **1**: enabled.
+    // - **0**: disabled.
     shared_ptr<int32_t> upstreamRetry_ {};
   };
 

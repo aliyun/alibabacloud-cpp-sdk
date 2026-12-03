@@ -141,17 +141,14 @@ namespace Models
 
 
       protected:
-        // The array of ports associated with the protocol.
+        // The ports used by the website to provide external services.
         shared_ptr<vector<string>> proxyPorts_ {};
-        // The proxy protocol. Valid values:
+        // The protocol type used by the website to provide external services. Valid values:
         // 
-        // - **http**: HTTP
-        // 
-        // - **https**: HTTPS
-        // 
-        // - **websocket**: WebSocket
-        // 
-        // - **websockets**: WebSockets
+        // - **http**: HTTP.
+        // - **https**: HTTPS.
+        // - **websocket**: WebSocket.
+        // - **websockets**: WebSockets.
         shared_ptr<string> proxyType_ {};
       };
 
@@ -349,135 +346,110 @@ namespace Models
 
 
     protected:
-      // An array of IP addresses on the blocklist for the domain.
+      // The IP addresses in the blacklist for the domain name.
       shared_ptr<vector<string>> blackList_ {};
-      // Whether CC protection is enabled. Valid values:
+      // Indicates whether Frequency Control protection is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> ccEnabled_ {};
-      // Whether custom CC protection rules are enabled. Valid values:
+      // Indicates whether custom Frequency Control protection is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> ccRuleEnabled_ {};
-      // The CC protection mode. Valid values:
+      // The mode of Frequency Control protection. Valid values:
       // 
-      // - **default**: normal mode
-      // 
-      // - **gf_under_attack**: Emergency mode
-      // 
-      // - **gf_sos_verify**: Strict mode
-      // 
-      // - **gf_sos_enhance**: Super Strict mode
+      // - **default**: Normal mode.
+      // - **gf_under_attack**: Emergency mode.
+      // - **gf_sos_verify**: Strict mode.
+      // - **gf_sos_enhance**: Super Strict mode.
       shared_ptr<string> ccTemplate_ {};
-      // The name of the SSL certificate used by the domain.
+      // The name of the SSL certificate used by the domain name.
       shared_ptr<string> certName_ {};
-      // The CNAME assigned to the domain by Anti-DDoS Pro.
+      // The CNAME record assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.
       shared_ptr<string> cname_ {};
-      // An array of custom cipher suites.
+      // The custom cipher suites.
       shared_ptr<vector<string>> customCiphers_ {};
-      // The domain name.
+      // The domain name of the website service.
       shared_ptr<string> domain_ {};
-      // Whether HTTP/2 is enabled. Valid values:
+      // Indicates whether HTTP/2 is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> http2Enable_ {};
-      // Whether forced HTTPS redirect is enabled. Valid values:
+      // Indicates whether HTTPS force redirect is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> http2HttpsEnable_ {};
-      // Whether HTTP back-to-source is enabled. Valid values:
+      // Indicates whether HTTP back-to-origin is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> https2HttpEnable_ {};
-      // The advanced HTTPS settings, formatted as a JSON string. These settings apply only when the domain uses HTTPS (the `ProxyType` value includes `https`). The string contains the following fields:
+      // The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (the value of **ProxyType** includes **https**). The value is a JSON string that contains the following fields:
       // 
-      // - **Http2https**: integer. Specifies whether to enable forced HTTPS redirect. Valid values: **0** (disabled) and **1** (enabled).
-      // 
-      // - **Https2http**: integer. Specifies whether to enable HTTP back-to-source. Valid values: **0** (disabled) and **1** (enabled).
-      // 
-      // - **Http2**: integer. Specifies whether to enable HTTP/2. Valid values: **0** (disabled) and **1** (enabled).
+      // - **Http2https**: Integer type | Indicates whether HTTPS force redirect is enabled. Valid values: **0** (disabled) and **1** (enabled).
+      // - **Https2http**: Integer type | Indicates whether HTTP back-to-origin is enabled. Valid values: **0** (disabled) and **1** (enabled).
+      // - **Http2**: Integer type | Indicates whether HTTP/2 is enabled. Valid values: **0** (disabled) and **1** (enabled).
       shared_ptr<string> httpsExt_ {};
-      // An array of IDs for the Anti-DDoS Pro instances associated with the domain.
+      // The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances associated with the domain name.
       shared_ptr<vector<string>> instanceIds_ {};
-      // Whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
-      // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // Indicates whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> ocspEnabled_ {};
-      // The back-to-source load balancing algorithm. This algorithm determines how traffic is distributed to origin servers. Valid values:
+      // The type of the back-to-origin load balancing algorithm. Valid values:
       // 
-      // - **ip_hash**: IP Hash. This algorithm hashes the source IP address and routes all requests from the same IP address to the same origin server.
-      // 
-      // - **rr**: Round Robin. This algorithm distributes requests across origin servers in turn.
-      // 
-      // - **least_time**: Least Time. This algorithm uses intelligent DNS resolution to minimize end-to-end latency from the protection node to the origin server.
+      // - **ip_hash**: IP hash algorithm. This algorithm maps requests based on the source IP addresses and directs all requests from the same IP address to the same origin server.
+      // - **rr**: Round-robin algorithm. This algorithm is used to allocate requests to different origin servers in turn.
+      // - **least_time**: Least-time algorithm. This algorithm uses intelligent DNS resolution capability to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server when you forward the traffic back.
       shared_ptr<string> policyMode_ {};
-      // Whether Anti-DDoS Pro forwards traffic for the domain. Valid values:
+      // Indicates whether Anti-DDoS Pro or Anti-DDoS Premium forwards traffic for the website service. Valid values:
       // 
-      // - **true**: Forwarding is enabled.
-      // 
-      // - **false**: Forwarding is disabled.
+      // - **true**: Traffic is forwarded.
+      // - **false**: Traffic forwarding is stopped.
       shared_ptr<bool> proxyEnabled_ {};
-      // An array of proxy configurations for the domain, each specifying a protocol and its associated ports.
+      // The protocol and port configurations of the website.
       shared_ptr<vector<WebRules::ProxyTypes>> proxyTypes_ {};
-      // The reason the domain is penalized. Valid values:
+      // The reason why the domain name is penalized for violations. Valid values:
+      // - **1**: The domain name does not have an ICP filing.
+      // - **2**: The business operated by the domain name does not meet regulatory requirements.
       // 
-      // - **1**: The domain does not have an ICP filing.
-      // 
-      // - **2**: The business hosted on the domain does not meet regulatory requirements.
-      // 
-      // If both reasons apply, this parameter returns **2**.
+      // If both reasons **1** and **2** apply, this parameter returns **2**.
       shared_ptr<int32_t> punishReason_ {};
-      // Whether the domain is penalized. Valid values:
+      // Indicates whether the domain name is penalized for violations. Valid values:
       // 
-      // - **true**: The domain is penalized. For more information, see the `PunishReason` parameter.
-      // 
-      // - **false**: The domain is not penalized.
+      // - **true**: The domain name is penalized. You can check the **PunishReason** parameter for the specific reason.
+      // - **false**: The domain name is not penalized.
       shared_ptr<bool> punishStatus_ {};
-      // An array of origin server addresses.
+      // The addresses of the origin servers.
       shared_ptr<vector<string>> realServers_ {};
       // The address type of the origin server. Valid values:
       // 
-      // - **0**: IP address
-      // 
-      // - **1**: domain
+      // - **0**: IP address.
+      // - **1**: domain name.
       shared_ptr<int32_t> rsType_ {};
-      // Whether TLS 1.3 is enabled. Valid values:
+      // Indicates whether TLS 1.3 is enabled. Valid values:
       // 
-      // - **true**: Enabled.
-      // 
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> ssl13Enabled_ {};
-      // The cipher suite configuration type. Valid values:
+      // The type of the cipher suite. Valid values:
       // 
-      // - **default**: Custom
-      // 
-      // - **all**: All
-      // 
-      // - **strong**: Strong
-      // 
-      // - **improved**: Improved
+      // - **default**: custom cipher suite.
+      // - **all**: all cipher suites.
+      // - **strong**: strong cipher suite.
+      // - **improved**: enhanced cipher suite.
       shared_ptr<string> sslCiphers_ {};
-      // The minimum TLS protocol version. Valid values:
+      // The TLS version. Valid values:
       // 
-      // - **tls1.0**: TLS 1.0 and later versions.
-      // 
-      // - **tls1.1**: TLS 1.1 and later versions.
-      // 
-      // - **tls1.2**: TLS 1.2 and later versions.
+      // - **tls1.0**: TLS 1.0 and later.
+      // - **tls1.1**: TLS 1.1 and later.
+      // - **tls1.2**: TLS 1.2 and later.
       shared_ptr<string> sslProtocols_ {};
-      // An array of IP addresses on the allowlist for the domain.
+      // The IP addresses in the whitelist for the domain name.
       shared_ptr<vector<string>> whiteList_ {};
     };
 
@@ -507,11 +479,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of web rules returned.
+    // The total number of forwarding rules for website services returned.
     shared_ptr<int64_t> totalCount_ {};
-    // An array of web rule configurations.
+    // The configurations of the forwarding rules for website services.
     shared_ptr<vector<DescribeDomainResourceResponseBody::WebRules>> webRules_ {};
   };
 

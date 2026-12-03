@@ -79,18 +79,17 @@ namespace Models
     // - **tcp**
     // - **udp**
     shared_ptr<string> forwardProtocol_ {};
-    // The forward port.
+    // The redirection port.
     shared_ptr<int32_t> frontendPort_ {};
-    // The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
-    // > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+    // The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance. You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The page number to return in a paging query. For example, set this parameter to **1** to return the first page of results.
+    // The page number to return for a paginated query. For example, to query the first page of results, set the value to **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records displayed on each page.
+    // The number of entries to return on each page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

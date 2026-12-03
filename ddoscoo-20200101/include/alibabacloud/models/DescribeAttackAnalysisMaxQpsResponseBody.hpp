@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The peak value of the DDoS attack. Unit: QPS.
+    // The peak QPS of DDoS attacks. Unit: QPS.
     shared_ptr<int64_t> qps_ {};
-    // The ID of this request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -88,27 +88,23 @@ namespace Models
 
 
     protected:
-      // The mode of the Intelligent Protection policy. Valid values:
-      // 
-      // *   **normal**
-      // *   **loose**
-      // *   **strict**
+      // The mode of AI-based intelligent protection. Valid values:
+      // - **normal**: Normal.
+      // - **loose**: Loose.
+      // - **strict**: Strict.
       shared_ptr<string> mode_ {};
-      // The status of the Intelligent Protection policy. Valid values:
-      // 
-      // *   **on**: enabled
-      // *   **off**: disabled
+      // The status of the AI-based intelligent protection switch. Valid values:
+      // - **on**: Enabled.
+      // - **off**: Disabled.
       shared_ptr<string> switch_ {};
-      // The protection mode for ports 80 and 443. Valid values:
-      // 
-      // *   **normal**
-      // *   **loose**
-      // *   **strict**
+      // The protection pattern for ports 80 and 443. Valid values:
+      // - **normal**: Normal.
+      // - **loose**: Loose.
+      // - **strict**: Strict.
       shared_ptr<string> webMode_ {};
-      // The status of the Intelligent Protection policy for ports 80 and 443. Valid values:
-      // 
-      // *   **on**: enabled
-      // *   **off**: disabled
+      // The status of the protection switch for ports 80 and 443. Valid values:
+      // - **on**: Enabled.
+      // - **off**: Disabled.
       shared_ptr<string> webSwitch_ {};
     };
 
@@ -131,7 +127,7 @@ namespace Models
 
 
   protected:
-    // An array that consists of the configurations of the Intelligent Protection policy.
+    // The configuration information of AI-based intelligent protection for non-website services.
     shared_ptr<vector<DescribePortAutoCcStatusResponseBody::PortAutoCcStatus>> portAutoCcStatus_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

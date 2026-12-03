@@ -38,9 +38,9 @@ namespace Models
 
 
   protected:
-    // The ID of the policy that you want to enable.
+    // The ID of the policy to enable.
     // 
-    // > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+    // > You can call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};

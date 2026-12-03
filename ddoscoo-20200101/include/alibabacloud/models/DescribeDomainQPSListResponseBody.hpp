@@ -134,19 +134,19 @@ namespace Models
 
 
     protected:
-      // The attack QPS.
+      // The QPS of attacks.
       shared_ptr<int64_t> attackQps_ {};
       // The number of cache hits.
       shared_ptr<int64_t> cacheHits_ {};
       // The index number of the returned data.
       shared_ptr<int64_t> index_ {};
-      // The peak attack QPS.
+      // The peak QPS of attacks.
       shared_ptr<int64_t> maxAttackQps_ {};
-      // The peak of normal QPS.
+      // The peak normal QPS.
       shared_ptr<int64_t> maxNormalQps_ {};
-      // The peak of total QPS.
+      // The peak total QPS.
       shared_ptr<int64_t> maxQps_ {};
-      // The time when the data was collected. The value is a UNIX timestamp. Unit: seconds.
+      // The statistical time. The time is in the UNIX timestamp format. Unit: seconds.
       shared_ptr<int64_t> time_ {};
       // The total number of requests.
       shared_ptr<int64_t> totalCount_ {};
@@ -173,7 +173,7 @@ namespace Models
 
 
   protected:
-    // An array that consists of the statistics on the QPS of the website.
+    // The QPS statistics for website services.
     shared_ptr<vector<DescribeDomainQPSListResponseBody::DomainQPSList>> domainQPSList_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

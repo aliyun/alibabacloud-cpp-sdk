@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The domain name of the website.
-    // > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+    // The domain name of the website service.
+    // > The domain name must have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
     shared_ptr<string> domain_ {};
-    // The end time of the query. Specify a UNIX timestamp. Unit: seconds.
-    // > The value must be on the hour or on the minute.
+    // The end time of the query. The value is a UNIX timestamp in seconds.
+    // > The time must be on the minute.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -96,15 +96,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> limit_ {};
+    // The source of the queried data. Valid values:
+    // - **block**: statistics on blocked access sources.
+    // - **visit**: statistics on normal access sources.
     shared_ptr<string> queryType_ {};
-    // The region of the service. Valid values:
+    // The service region. Valid values:
     // - **cn**: the Chinese mainland.
     // - **cn-hongkong**: outside the Chinese mainland.
     // 
     // This parameter is required.
     shared_ptr<string> region_ {};
-    // The start time of the query. Specify a UNIX timestamp. Unit: seconds.
-    // > The value must be on the hour or on the minute.
+    // The start time of the query. The value is a UNIX timestamp in seconds.
+    // > The time must be on the minute.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

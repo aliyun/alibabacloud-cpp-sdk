@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The domain name of the website that is added to Anti-DDoS Pro and Anti-DDoS Premium for protection.
+    // The domain name of the website to be protected by Anti-DDoS Pro and Anti-DDoS Premium.
     shared_ptr<string> domain_ {};
-    // The start index, which specifies the position from which the results are displayed. Default value: **0**.
+    // The starting index of the entries to return. Default value: **0**.
     shared_ptr<string> offset_ {};
     // The source of the rule. Valid values:
-    // - **manual** (default): manually added.
-    // - **clover**: automatically generated.
+    // - **manual** (default): Manually added.
+    // - **clover**: Automatically generated.
     shared_ptr<string> owner_ {};
-    // The number of entries per page. Maximum value: **20**. Default value: **20**.
+    // The number of entries to return on each page. Maximum value: **20**. Default value: **20**.
     shared_ptr<string> pageSize_ {};
   };
 

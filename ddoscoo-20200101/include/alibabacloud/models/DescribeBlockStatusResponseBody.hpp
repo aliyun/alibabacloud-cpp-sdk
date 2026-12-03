@@ -116,8 +116,8 @@ namespace Models
         // The end time of the blocking. The value is a UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> endTime_ {};
         // The type of the blocked line. Valid values:
-        // - **ct**: China Telecom international line.
-        // - **cut**: China Unicom international line.
+        // - **ct**: China Telecom overseas line.
+        // - **cut**: China Unicom overseas line.
         shared_ptr<string> line_ {};
         // The start time of the blocking. The value is a UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> startTime_ {};

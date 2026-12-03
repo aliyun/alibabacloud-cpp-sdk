@@ -38,9 +38,9 @@ namespace Models
 
 
   protected:
-    // The ID of the resource group to which the instance belongs in Resource Management.
+    // The ID of the resource group to which the Anti-DDoS Pro and Anti-DDoS Premium instance belongs in Resource Management.
     // 
-    // If you do not configure this parameter, the instance belongs to the default resource group.
+    // If you do not specify this parameter, the default resource group is used.
     shared_ptr<string> resourceGroupId_ {};
   };
 

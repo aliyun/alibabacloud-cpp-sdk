@@ -71,12 +71,9 @@ namespace Models
 
     protected:
       // The access mode. Valid values:
-      // 
-      // - **0**: A record access
-      // 
-      // - **1**: Anti-DDoS Proxy mode
-      // 
-      // - **2**: Back-to-origin mode
+      // - **0**: A record
+      // - **1**: Anti-DDoS mode
+      // - **2**: back-to-origin mode
       shared_ptr<int32_t> accessMode_ {};
       // The domain name of the website.
       shared_ptr<string> domain_ {};
@@ -101,7 +98,7 @@ namespace Models
 
 
   protected:
-    // The access mode information of website businesses.
+    // The access mode information of the website services.
     shared_ptr<vector<DescribeWebAccessModeResponseBody::DomainModes>> domainModes_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

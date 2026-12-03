@@ -2,11 +2,13 @@
 #include <alibabacloud/Ddoscoo20200101.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace Ddoscoo20200101
 {
 
 AlibabaCloud::Ddoscoo20200101::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "ddoscoo";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("ddoscoo", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,10 +41,10 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.
+ * @summary Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description ### QPS limit
- * If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.
+ * @description ### QPS limits
+ * The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
  *
  * @param request AddAutoCcBlacklistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -78,10 +83,10 @@ AddAutoCcBlacklistResponse Client::addAutoCcBlacklistWithOptions(const AddAutoCc
 }
 
 /**
- * @summary Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.
+ * @summary Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description ### QPS limit
- * If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.
+ * @description ### QPS limits
+ * The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
  *
  * @param request AddAutoCcBlacklistRequest
  * @return AddAutoCcBlacklistResponse
@@ -92,12 +97,12 @@ AddAutoCcBlacklistResponse Client::addAutoCcBlacklist(const AddAutoCcBlacklistRe
 }
 
 /**
- * @summary Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
- * After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) to clear the whitelist IP address list.
+ * @description This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+ * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) operation to clear the whitelist.
  * ### QPS limit
- * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request AddAutoCcWhitelistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -136,12 +141,12 @@ AddAutoCcWhitelistResponse Client::addAutoCcWhitelistWithOptions(const AddAutoCc
 }
 
 /**
- * @summary Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
- * After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) to clear the whitelist IP address list.
+ * @description This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+ * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) operation to clear the whitelist.
  * ### QPS limit
- * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request AddAutoCcWhitelistRequest
  * @return AddAutoCcWhitelistResponse
@@ -268,7 +273,7 @@ AttachSceneDefenseObjectResponse Client::attachSceneDefenseObject(const AttachSc
 }
 
 /**
- * @summary Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.
+ * @summary Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.
  *
  * @param request ConfigDomainSecurityProfileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -307,7 +312,7 @@ ConfigDomainSecurityProfileResponse Client::configDomainSecurityProfileWithOptio
 }
 
 /**
- * @summary Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.
+ * @summary Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.
  *
  * @param request ConfigDomainSecurityProfileRequest
  * @return ConfigDomainSecurityProfileResponse
@@ -318,7 +323,7 @@ ConfigDomainSecurityProfileResponse Client::configDomainSecurityProfile(const Co
 }
 
 /**
- * @summary Configures an Anti-DDoS Global Mitigation Policy.
+ * @summary Configures the Anti-DDoS Global Mitigation Policy.
  *
  * @param request ConfigL7GlobalRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -353,7 +358,7 @@ ConfigL7GlobalRuleResponse Client::configL7GlobalRuleWithOptions(const ConfigL7G
 }
 
 /**
- * @summary Configures an Anti-DDoS Global Mitigation Policy.
+ * @summary Configures the Anti-DDoS Global Mitigation Policy.
  *
  * @param request ConfigL7GlobalRuleRequest
  * @return ConfigL7GlobalRuleResponse
@@ -422,7 +427,7 @@ ConfigL7RsPolicyResponse Client::configL7RsPolicy(const ConfigL7RsPolicyRequest 
 }
 
 /**
- * @summary Configures the persistent connection settings for back-to-origin requests of a domain name.
+ * @summary Configures the back-to-origin keep-alive settings for a domain name.
  *
  * @param request ConfigL7UsKeepaliveRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -461,7 +466,7 @@ ConfigL7UsKeepaliveResponse Client::configL7UsKeepaliveWithOptions(const ConfigL
 }
 
 /**
- * @summary Configures the persistent connection settings for back-to-origin requests of a domain name.
+ * @summary Configures the back-to-origin keep-alive settings for a domain name.
  *
  * @param request ConfigL7UsKeepaliveRequest
  * @return ConfigL7UsKeepaliveResponse
@@ -794,7 +799,7 @@ ConfigUdpReflectResponse Client::configUdpReflect(const ConfigUdpReflectRequest 
 }
 
 /**
- * @summary Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.
+ * @summary Creates or modifies a custom rule for Frequency Control (CC protection) of website services.
  *
  * @param request ConfigWebCCRuleV2Request
  * @param runtime runtime options for this request RuntimeOptions
@@ -833,7 +838,7 @@ ConfigWebCCRuleV2Response Client::configWebCCRuleV2WithOptions(const ConfigWebCC
 }
 
 /**
- * @summary Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.
+ * @summary Creates or modifies a custom rule for Frequency Control (CC protection) of website services.
  *
  * @param request ConfigWebCCRuleV2Request
  * @return ConfigWebCCRuleV2Response
@@ -894,7 +899,7 @@ ConfigWebCCTemplateResponse Client::configWebCCTemplate(const ConfigWebCCTemplat
 }
 
 /**
- * @summary Configures the IP blacklist and whitelist for a website.
+ * @summary Configures IP address blacklists and whitelists for website services.
  *
  * @param request ConfigWebIpSetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -937,7 +942,7 @@ ConfigWebIpSetResponse Client::configWebIpSetWithOptions(const ConfigWebIpSetReq
 }
 
 /**
- * @summary Configures the IP blacklist and whitelist for a website.
+ * @summary Configures IP address blacklists and whitelists for website services.
  *
  * @param request ConfigWebIpSetRequest
  * @return ConfigWebIpSetResponse
@@ -1230,7 +1235,7 @@ CreateSceneDefensePolicyResponse Client::createSceneDefensePolicy(const CreateSc
 }
 
 /**
- * @summary Creates a Sec-Traffic Manager rule.
+ * @summary Creates a scheduling rule for Sec-Traffic Manager.
  *
  * @param request CreateSchedulerRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1277,7 +1282,7 @@ CreateSchedulerRuleResponse Client::createSchedulerRuleWithOptions(const CreateS
 }
 
 /**
- * @summary Creates a Sec-Traffic Manager rule.
+ * @summary Creates a scheduling rule for Sec-Traffic Manager.
  *
  * @param request CreateSchedulerRuleRequest
  * @return CreateSchedulerRuleResponse
@@ -1432,7 +1437,7 @@ CreateWebCCRuleResponse Client::createWebCCRule(const CreateWebCCRuleRequest &re
 }
 
 /**
- * @summary Creates a forwarding rule for a website.
+ * @summary Creates a forwarding rule for website services.
  *
  * @param request CreateWebRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1487,7 +1492,7 @@ CreateWebRuleResponse Client::createWebRuleWithOptions(const CreateWebRuleReques
 }
 
 /**
- * @summary Creates a forwarding rule for a website.
+ * @summary Creates a forwarding rule for website services.
  *
  * @param request CreateWebRuleRequest
  * @return CreateWebRuleResponse
@@ -1544,7 +1549,7 @@ DeleteAsyncTaskResponse Client::deleteAsyncTask(const DeleteAsyncTaskRequest &re
 }
 
 /**
- * @summary Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DeleteAutoCcBlacklistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1583,7 +1588,7 @@ DeleteAutoCcBlacklistResponse Client::deleteAutoCcBlacklistWithOptions(const Del
 }
 
 /**
- * @summary Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DeleteAutoCcBlacklistRequest
  * @return DeleteAutoCcBlacklistResponse
@@ -1594,7 +1599,7 @@ DeleteAutoCcBlacklistResponse Client::deleteAutoCcBlacklist(const DeleteAutoCcBl
 }
 
 /**
- * @summary Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
  * @param request DeleteAutoCcWhitelistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1629,7 +1634,7 @@ DeleteAutoCcWhitelistResponse Client::deleteAutoCcWhitelistWithOptions(const Del
 }
 
 /**
- * @summary Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
  * @param request DeleteAutoCcWhitelistRequest
  * @return DeleteAutoCcWhitelistResponse
@@ -1788,7 +1793,7 @@ DeletePortResponse Client::deletePort(const DeletePortRequest &request) {
 }
 
 /**
- * @summary Deletes a scenario-specific custom policy.
+ * @summary Deletes a scenario-specific policy.
  *
  * @param request DeleteSceneDefensePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1819,7 +1824,7 @@ DeleteSceneDefensePolicyResponse Client::deleteSceneDefensePolicyWithOptions(con
 }
 
 /**
- * @summary Deletes a scenario-specific custom policy.
+ * @summary Deletes a scenario-specific policy.
  *
  * @param request DeleteSceneDefensePolicyRequest
  * @return DeleteSceneDefensePolicyResponse
@@ -1830,7 +1835,7 @@ DeleteSceneDefensePolicyResponse Client::deleteSceneDefensePolicy(const DeleteSc
 }
 
 /**
- * @summary Deletes a scheduling rule of Sec-Traffic Manager.
+ * @summary Deletes a Sec-Traffic Manager scheduling rule.
  *
  * @param request DeleteSchedulerRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1865,7 +1870,7 @@ DeleteSchedulerRuleResponse Client::deleteSchedulerRuleWithOptions(const DeleteS
 }
 
 /**
- * @summary Deletes a scheduling rule of Sec-Traffic Manager.
+ * @summary Deletes a Sec-Traffic Manager scheduling rule.
  *
  * @param request DeleteSchedulerRuleRequest
  * @return DeleteSchedulerRuleResponse
@@ -2002,7 +2007,7 @@ DeleteWebCCRuleResponse Client::deleteWebCCRule(const DeleteWebCCRuleRequest &re
 }
 
 /**
- * @summary Deletes custom frequency control rules of a website.
+ * @summary Deletes custom Frequency Control (CC protection) rules for website services.
  *
  * @param request DeleteWebCCRuleV2Request
  * @param runtime runtime options for this request RuntimeOptions
@@ -2041,7 +2046,7 @@ DeleteWebCCRuleV2Response Client::deleteWebCCRuleV2WithOptions(const DeleteWebCC
 }
 
 /**
- * @summary Deletes custom frequency control rules of a website.
+ * @summary Deletes custom Frequency Control (CC protection) rules for website services.
  *
  * @param request DeleteWebCCRuleV2Request
  * @return DeleteWebCCRuleV2Response
@@ -2052,11 +2057,11 @@ DeleteWebCCRuleV2Response Client::deleteWebCCRuleV2(const DeleteWebCCRuleV2Reque
 }
 
 /**
- * @summary Deletes the custom rules of the Static Page Caching policy for a website.
+ * @summary Deletes custom rules for the static page caching feature of websites.
  *
- * @description You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation deletes custom rules for the static page caching feature of websites in batches.
+ * ### QPS limit
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
  *
  * @param request DeleteWebCacheCustomRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2095,11 +2100,11 @@ DeleteWebCacheCustomRuleResponse Client::deleteWebCacheCustomRuleWithOptions(con
 }
 
 /**
- * @summary Deletes the custom rules of the Static Page Caching policy for a website.
+ * @summary Deletes custom rules for the static page caching feature of websites.
  *
- * @description You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation deletes custom rules for the static page caching feature of websites in batches.
+ * ### QPS limit
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
  *
  * @param request DeleteWebCacheCustomRuleRequest
  * @return DeleteWebCacheCustomRuleResponse
@@ -2110,7 +2115,7 @@ DeleteWebCacheCustomRuleResponse Client::deleteWebCacheCustomRule(const DeleteWe
 }
 
 /**
- * @summary Deletes the accurate access control rules that are created for a website.
+ * @summary Deletes accurate access control rules for website services.
  *
  * @param request DeleteWebPreciseAccessRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2149,7 +2154,7 @@ DeleteWebPreciseAccessRuleResponse Client::deleteWebPreciseAccessRuleWithOptions
 }
 
 /**
- * @summary Deletes the accurate access control rules that are created for a website.
+ * @summary Deletes accurate access control rules for website services.
  *
  * @param request DeleteWebPreciseAccessRuleRequest
  * @return DeleteWebPreciseAccessRuleResponse
@@ -2264,7 +2269,7 @@ DescribeAsyncTasksResponse Client::describeAsyncTasks(const DescribeAsyncTasksRe
 }
 
 /**
- * @summary Queries the peak value (QPS) of DDoS attacks within a specified time period.
+ * @summary Queries the peak QPS of DDoS attacks within a specified time period.
  *
  * @param request DescribeAttackAnalysisMaxQpsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2303,7 +2308,7 @@ DescribeAttackAnalysisMaxQpsResponse Client::describeAttackAnalysisMaxQpsWithOpt
 }
 
 /**
- * @summary Queries the peak value (QPS) of DDoS attacks within a specified time period.
+ * @summary Queries the peak QPS of DDoS attacks within a specified time period.
  *
  * @param request DescribeAttackAnalysisMaxQpsRequest
  * @return DescribeAttackAnalysisMaxQpsResponse
@@ -2314,7 +2319,7 @@ DescribeAttackAnalysisMaxQpsResponse Client::describeAttackAnalysisMaxQps(const 
 }
 
 /**
- * @summary Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DescribeAutoCcBlacklistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2361,7 +2366,7 @@ DescribeAutoCcBlacklistResponse Client::describeAutoCcBlacklistWithOptions(const
 }
 
 /**
- * @summary Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DescribeAutoCcBlacklistRequest
  * @return DescribeAutoCcBlacklistResponse
@@ -2522,7 +2527,7 @@ DescribeBackSourceCidrResponse Client::describeBackSourceCidr(const DescribeBack
 }
 
 /**
- * @summary Queries the blackhole filtering status of an Anti-DDoS Proxy instance.
+ * @summary Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DescribeBlackholeStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2553,7 +2558,7 @@ DescribeBlackholeStatusResponse Client::describeBlackholeStatusWithOptions(const
 }
 
 /**
- * @summary Queries the blackhole filtering status of an Anti-DDoS Proxy instance.
+ * @summary Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
  * @param request DescribeBlackholeStatusRequest
  * @return DescribeBlackholeStatusResponse
@@ -2564,12 +2569,12 @@ DescribeBlackholeStatusResponse Client::describeBlackholeStatus(const DescribeBl
 }
 
 /**
- * @summary Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+ * @summary Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
  *
- * @description This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
- * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).
+ * @description Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+ * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.
  * ### QPS limit
- * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.
  *
  * @param request DescribeBlockStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2604,12 +2609,12 @@ DescribeBlockStatusResponse Client::describeBlockStatusWithOptions(const Describ
 }
 
 /**
- * @summary Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+ * @summary Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
  *
- * @description This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
- * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).
+ * @description Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+ * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.
  * ### QPS limit
- * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.
  *
  * @param request DescribeBlockStatusRequest
  * @return DescribeBlockStatusResponse
@@ -2620,7 +2625,7 @@ DescribeBlockStatusResponse Client::describeBlockStatus(const DescribeBlockStatu
 }
 
 /**
- * @summary Describes the CDN interaction rule configurations for a specified domain name.
+ * @summary Queries the CDN interaction rule configurations for a specified domain name.
  *
  * @param request DescribeCdnLinkageRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2663,7 +2668,7 @@ DescribeCdnLinkageRulesResponse Client::describeCdnLinkageRulesWithOptions(const
 }
 
 /**
- * @summary Describes the CDN interaction rule configurations for a specified domain name.
+ * @summary Queries the CDN interaction rule configurations for a specified domain name.
  *
  * @param request DescribeCdnLinkageRulesRequest
  * @return DescribeCdnLinkageRulesResponse
@@ -2726,9 +2731,9 @@ DescribeCertsResponse Client::describeCerts(const DescribeCertsRequest &request)
 }
 
 /**
- * @summary Queries the CNAME reuse information about websites.
+ * @summary Queries the CNAME reuse information for website services.
  *
- * @description This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).
+ * @description This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.
  *
  * @param request DescribeCnameReusesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2763,9 +2768,9 @@ DescribeCnameReusesResponse Client::describeCnameReusesWithOptions(const Describ
 }
 
 /**
- * @summary Queries the CNAME reuse information about websites.
+ * @summary Queries the CNAME reuse information for website services.
  *
- * @description This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).
+ * @description This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.
  *
  * @param request DescribeCnameReusesRequest
  * @return DescribeCnameReusesResponse
@@ -3078,7 +3083,7 @@ DescribeDDosEventIspResponse Client::describeDDosEventIsp(const DescribeDDosEven
 }
 
 /**
- * @summary Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).
+ * @summary Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).
  *
  * @param request DescribeDDosEventMaxRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3117,7 +3122,7 @@ DescribeDDosEventMaxResponse Client::describeDDosEventMaxWithOptions(const Descr
 }
 
 /**
- * @summary Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).
+ * @summary Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).
  *
  * @param request DescribeDDosEventMaxRequest
  * @return DescribeDDosEventMaxResponse
@@ -3186,12 +3191,12 @@ DescribeDDosEventSrcIpResponse Client::describeDDosEventSrcIp(const DescribeDDos
 }
 
 /**
- * @summary Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.
+ * @summary Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
  *
- * @description You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.
- * >  This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).
- * ### [](#qps-)QPS limits
- * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.
+ * >Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+ * ### Rate limit
+ * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
  *
  * @param request DescribeDefenseCountStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3222,12 +3227,12 @@ DescribeDefenseCountStatisticsResponse Client::describeDefenseCountStatisticsWit
 }
 
 /**
- * @summary Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.
+ * @summary Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
  *
- * @description You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.
- * >  This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).
- * ### [](#qps-)QPS limits
- * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.
+ * >Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+ * ### Rate limit
+ * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
  *
  * @param request DescribeDefenseCountStatisticsRequest
  * @return DescribeDefenseCountStatisticsResponse
@@ -3304,7 +3309,7 @@ DescribeDefenseRecordsResponse Client::describeDefenseRecords(const DescribeDefe
 }
 
 /**
- * @summary Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.
+ * @summary Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.
  *
  * @param request DescribeDestinationPortEventRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3351,7 +3356,7 @@ DescribeDestinationPortEventResponse Client::describeDestinationPortEventWithOpt
 }
 
 /**
- * @summary Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.
+ * @summary Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.
  *
  * @param request DescribeDestinationPortEventRequest
  * @return DescribeDestinationPortEventResponse
@@ -3362,7 +3367,7 @@ DescribeDestinationPortEventResponse Client::describeDestinationPortEvent(const 
 }
 
 /**
- * @summary Queries the attack events launched against a website.
+ * @summary Queries attack events against website services.
  *
  * @param request DescribeDomainAttackEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3413,7 +3418,7 @@ DescribeDomainAttackEventsResponse Client::describeDomainAttackEventsWithOptions
 }
 
 /**
- * @summary Queries the attack events launched against a website.
+ * @summary Queries attack events against website services.
  *
  * @param request DescribeDomainAttackEventsRequest
  * @return DescribeDomainAttackEventsResponse
@@ -3424,7 +3429,7 @@ DescribeDomainAttackEventsResponse Client::describeDomainAttackEvents(const Desc
 }
 
 /**
- * @summary Queries the bandwidths of a website.
+ * @summary Queries the bandwidth and traffic of a website.
  *
  * @param request DescribeDomainBpsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3471,7 +3476,7 @@ DescribeDomainBpsResponse Client::describeDomainBpsWithOptions(const DescribeDom
 }
 
 /**
- * @summary Queries the bandwidths of a website.
+ * @summary Queries the bandwidth and traffic of a website.
  *
  * @param request DescribeDomainBpsRequest
  * @return DescribeDomainBpsResponse
@@ -3482,7 +3487,7 @@ DescribeDomainBpsResponse Client::describeDomainBps(const DescribeDomainBpsReque
 }
 
 /**
- * @summary Queries the status of the CC protection feature for the specified domain names.
+ * @summary Queries the enabling status of the HTTP flood protection feature for specified domain names.
  *
  * @param request DescribeDomainCcProtectSwitchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3517,7 +3522,7 @@ DescribeDomainCcProtectSwitchResponse Client::describeDomainCcProtectSwitchWithO
 }
 
 /**
- * @summary Queries the status of the CC protection feature for the specified domain names.
+ * @summary Queries the enabling status of the HTTP flood protection feature for specified domain names.
  *
  * @param request DescribeDomainCcProtectSwitchRequest
  * @return DescribeDomainCcProtectSwitchResponse
@@ -3640,7 +3645,7 @@ DescribeDomainOverviewResponse Client::describeDomainOverview(const DescribeDoma
 }
 
 /**
- * @summary Queries the statistics on the queries per second (QPS) of a website.
+ * @summary Queries the QPS statistics for website services.
  *
  * @param request DescribeDomainQPSListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3687,7 +3692,7 @@ DescribeDomainQPSListResponse Client::describeDomainQPSListWithOptions(const Des
 }
 
 /**
- * @summary Queries the statistics on the queries per second (QPS) of a website.
+ * @summary Queries the QPS statistics for website services.
  *
  * @param request DescribeDomainQPSListRequest
  * @return DescribeDomainQPSListResponse
@@ -3698,12 +3703,12 @@ DescribeDomainQPSListResponse Client::describeDomainQPSList(const DescribeDomain
 }
 
 /**
- * @summary Describes the forwarding rule configuration for a web service.
+ * @summary Queries the configurations of forwarding rules for website services.
  *
- * @description This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
- * This API integrates with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+ * @description This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+ * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
  * ### QPS limit
- * The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.
+ * The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
  *
  * @param request DescribeDomainResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3750,12 +3755,12 @@ DescribeDomainResourceResponse Client::describeDomainResourceWithOptions(const D
 }
 
 /**
- * @summary Describes the forwarding rule configuration for a web service.
+ * @summary Queries the configurations of forwarding rules for website services.
  *
- * @description This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
- * This API integrates with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+ * @description This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+ * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
  * ### QPS limit
- * The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.
+ * The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
  *
  * @param request DescribeDomainResourceRequest
  * @return DescribeDomainResourceResponse
@@ -3978,7 +3983,7 @@ DescribeDomainTopAttackListResponse Client::describeDomainTopAttackList(const De
 }
 
 /**
- * @summary Queries the top N client fingerprints for a website.
+ * @summary Queries the top N client fingerprints for websites.
  *
  * @param request DescribeDomainTopFingerprintRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4033,7 +4038,7 @@ DescribeDomainTopFingerprintResponse Client::describeDomainTopFingerprintWithOpt
 }
 
 /**
- * @summary Queries the top N client fingerprints for a website.
+ * @summary Queries the top N client fingerprints for websites.
  *
  * @param request DescribeDomainTopFingerprintRequest
  * @return DescribeDomainTopFingerprintResponse
@@ -4044,7 +4049,7 @@ DescribeDomainTopFingerprintResponse Client::describeDomainTopFingerprint(const 
 }
 
 /**
- * @summary Queries the top N HTTP methods for a website.
+ * @summary Queries the top N HTTP methods for websites.
  *
  * @param request DescribeDomainTopHttpMethodRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4095,7 +4100,7 @@ DescribeDomainTopHttpMethodResponse Client::describeDomainTopHttpMethodWithOptio
 }
 
 /**
- * @summary Queries the top N HTTP methods for a website.
+ * @summary Queries the top N HTTP methods for websites.
  *
  * @param request DescribeDomainTopHttpMethodRequest
  * @return DescribeDomainTopHttpMethodResponse
@@ -4106,7 +4111,7 @@ DescribeDomainTopHttpMethodResponse Client::describeDomainTopHttpMethod(const De
 }
 
 /**
- * @summary Queries the top N referers of a website.
+ * @summary Queries the top N referers for a website.
  *
  * @param request DescribeDomainTopRefererRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4157,7 +4162,7 @@ DescribeDomainTopRefererResponse Client::describeDomainTopRefererWithOptions(con
 }
 
 /**
- * @summary Queries the top N referers of a website.
+ * @summary Queries the top N referers for a website.
  *
  * @param request DescribeDomainTopRefererRequest
  * @return DescribeDomainTopRefererResponse
@@ -4168,7 +4173,7 @@ DescribeDomainTopRefererResponse Client::describeDomainTopReferer(const Describe
 }
 
 /**
- * @summary Queries the top User-Agents for a website.
+ * @summary Queries the top user agents for a website.
  *
  * @param request DescribeDomainTopUserAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4219,7 +4224,7 @@ DescribeDomainTopUserAgentResponse Client::describeDomainTopUserAgentWithOptions
 }
 
 /**
- * @summary Queries the top User-Agents for a website.
+ * @summary Queries the top user agents for a website.
  *
  * @param request DescribeDomainTopUserAgentRequest
  * @return DescribeDomainTopUserAgentResponse
@@ -4458,7 +4463,7 @@ DescribeDomainViewTopUrlResponse Client::describeDomainViewTopUrl(const Describe
 }
 
 /**
- * @summary Queries domain names for which forwarding rules are created.
+ * @summary Queries the domain names for which website service forwarding rules are configured.
  *
  * @param request DescribeDomainsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4493,7 +4498,7 @@ DescribeDomainsResponse Client::describeDomainsWithOptions(const DescribeDomains
 }
 
 /**
- * @summary Queries domain names for which forwarding rules are created.
+ * @summary Queries the domain names for which website service forwarding rules are configured.
  *
  * @param request DescribeDomainsRequest
  * @return DescribeDomainsResponse
@@ -4658,7 +4663,7 @@ DescribeElasticQpsRecordResponse Client::describeElasticQpsRecord(const Describe
 }
 
 /**
- * @summary Queries the custom headers for a domain name.
+ * @summary Queries the custom headers of a domain name.
  *
  * @param request DescribeHeadersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4693,7 +4698,7 @@ DescribeHeadersResponse Client::describeHeadersWithOptions(const DescribeHeaders
 }
 
 /**
- * @summary Queries the custom headers for a domain name.
+ * @summary Queries the custom headers of a domain name.
  *
  * @param request DescribeHeadersRequest
  * @return DescribeHeadersResponse
@@ -4888,11 +4893,11 @@ DescribeInstanceExtResponse Client::describeInstanceExt(const DescribeInstanceEx
 }
 
 /**
- * @summary Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.
+ * @summary Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
- * @description This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
- * ### QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.
+ * @description Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+ * ### Rate limit
+ * The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.
  *
  * @param request DescribeInstanceIdsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4931,11 +4936,11 @@ DescribeInstanceIdsResponse Client::describeInstanceIdsWithOptions(const Describ
 }
 
 /**
- * @summary Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.
+ * @summary Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.
  *
- * @description This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
- * ### QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.
+ * @description Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+ * ### Rate limit
+ * The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.
  *
  * @param request DescribeInstanceIdsRequest
  * @return DescribeInstanceIdsResponse
@@ -4996,7 +5001,7 @@ DescribeInstanceSpecsResponse Client::describeInstanceSpecs(const DescribeInstan
 }
 
 /**
- * @summary Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.
+ * @summary Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.
  *
  * @param request DescribeInstanceStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5027,7 +5032,7 @@ DescribeInstanceStatisticsResponse Client::describeInstanceStatisticsWithOptions
 }
 
 /**
- * @summary Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.
+ * @summary Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.
  *
  * @param request DescribeInstanceStatisticsRequest
  * @return DescribeInstanceStatisticsResponse
@@ -5224,7 +5229,7 @@ DescribeL7GlobalRuleResponse Client::describeL7GlobalRule(const DescribeL7Global
 }
 
 /**
- * @summary Queries the back-to-origin policies for the forwarding rule of a website.
+ * @summary Queries the back-to-origin policies of forwarding rules for website services.
  *
  * @param request DescribeL7RsPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5263,7 +5268,7 @@ DescribeL7RsPolicyResponse Client::describeL7RsPolicyWithOptions(const DescribeL
 }
 
 /**
- * @summary Queries the back-to-origin policies for the forwarding rule of a website.
+ * @summary Queries the back-to-origin policies of forwarding rules for website services.
  *
  * @param request DescribeL7RsPolicyRequest
  * @return DescribeL7RsPolicyResponse
@@ -5274,7 +5279,7 @@ DescribeL7RsPolicyResponse Client::describeL7RsPolicy(const DescribeL7RsPolicyRe
 }
 
 /**
- * @summary Queries the persistent connection settings for back-to-origin requests of a domain name.
+ * @summary Queries the back-to-origin keep-alive connection settings for a domain name.
  *
  * @param request DescribeL7UsKeepaliveRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5305,7 +5310,7 @@ DescribeL7UsKeepaliveResponse Client::describeL7UsKeepaliveWithOptions(const Des
 }
 
 /**
- * @summary Queries the persistent connection settings for back-to-origin requests of a domain name.
+ * @summary Queries the back-to-origin keep-alive connection settings for a domain name.
  *
  * @param request DescribeL7UsKeepaliveRequest
  * @return DescribeL7UsKeepaliveResponse
@@ -5616,7 +5621,7 @@ DescribeOpEntitiesResponse Client::describeOpEntities(const DescribeOpEntitiesRe
 /**
  * @summary Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+ * @description This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
  *
  * @param request DescribePortRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5665,7 +5670,7 @@ DescribePortResponse Client::describePortWithOptions(const DescribePortRequest &
 /**
  * @summary Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
- * @description This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+ * @description This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
  *
  * @param request DescribePortRequest
  * @return DescribePortResponse
@@ -5738,7 +5743,7 @@ DescribePortAttackMaxFlowResponse Client::describePortAttackMaxFlow(const Descri
 }
 
 /**
- * @summary Queries the configurations of the Intelligent Protection policy for non-website services.
+ * @summary Queries the configuration information of AI-based intelligent protection for non-website services.
  *
  * @param request DescribePortAutoCcStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5769,7 +5774,7 @@ DescribePortAutoCcStatusResponse Client::describePortAutoCcStatusWithOptions(con
 }
 
 /**
- * @summary Queries the configurations of the Intelligent Protection policy for non-website services.
+ * @summary Queries the configuration information of AI-based intelligent protection for non-website services.
  *
  * @param request DescribePortAutoCcStatusRequest
  * @return DescribePortAutoCcStatusResponse
@@ -6234,12 +6239,12 @@ DescribePortViewSourceProvincesResponse Client::describePortViewSourceProvinces(
 }
 
 /**
- * @summary Queries the protected objects of a scenario-specific custom policy.
+ * @summary Queries the protected objects of a scenario-specific policy.
  *
- * @description You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
- * Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) operation.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the protected objects of a scenario-specific policy.
+ * Before you call this operation, you must call [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) to create a scenario-specific policy.
+ * ### QPS limit
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.
  *
  * @param request DescribeSceneDefenseObjectsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6274,12 +6279,12 @@ DescribeSceneDefenseObjectsResponse Client::describeSceneDefenseObjectsWithOptio
 }
 
 /**
- * @summary Queries the protected objects of a scenario-specific custom policy.
+ * @summary Queries the protected objects of a scenario-specific policy.
  *
- * @description You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
- * Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) operation.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the protected objects of a scenario-specific policy.
+ * Before you call this operation, you must call [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) to create a scenario-specific policy.
+ * ### QPS limit
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.
  *
  * @param request DescribeSceneDefenseObjectsRequest
  * @return DescribeSceneDefenseObjectsResponse
@@ -6294,7 +6299,7 @@ DescribeSceneDefenseObjectsResponse Client::describeSceneDefenseObjects(const De
  *
  * @description This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.
  * ### QPS limit
- * You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.
+ * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
  *
  * @param request DescribeSceneDefensePoliciesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6337,7 +6342,7 @@ DescribeSceneDefensePoliciesResponse Client::describeSceneDefensePoliciesWithOpt
  *
  * @description This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.
  * ### QPS limit
- * You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.
+ * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
  *
  * @param request DescribeSceneDefensePoliciesRequest
  * @return DescribeSceneDefensePoliciesResponse
@@ -6348,7 +6353,7 @@ DescribeSceneDefensePoliciesResponse Client::describeSceneDefensePolicies(const 
 }
 
 /**
- * @summary Queries the scheduling rules of Sec-Traffic Manager.
+ * @summary Queries the scheduling rules of a traffic scheduler.
  *
  * @param request DescribeSchedulerRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6391,7 +6396,7 @@ DescribeSchedulerRulesResponse Client::describeSchedulerRulesWithOptions(const D
 }
 
 /**
- * @summary Queries the scheduling rules of Sec-Traffic Manager.
+ * @summary Queries the scheduling rules of a traffic scheduler.
  *
  * @param request DescribeSchedulerRulesRequest
  * @return DescribeSchedulerRulesResponse
@@ -7190,7 +7195,7 @@ DescribeWebAccessLogStatusResponse Client::describeWebAccessLogStatus(const Desc
 }
 
 /**
- * @summary Queries the access mode of website businesses.
+ * @summary Queries the access modes for website services.
  *
  * @param request DescribeWebAccessModeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7221,7 +7226,7 @@ DescribeWebAccessModeResponse Client::describeWebAccessModeWithOptions(const Des
 }
 
 /**
- * @summary Queries the access mode of website businesses.
+ * @summary Queries the access modes for website services.
  *
  * @param request DescribeWebAccessModeRequest
  * @return DescribeWebAccessModeResponse
@@ -7232,7 +7237,7 @@ DescribeWebAccessModeResponse Client::describeWebAccessMode(const DescribeWebAcc
 }
 
 /**
- * @summary Queries the configuration information of the Location Blacklist feature (for domain names) in website services.
+ * @summary Queries the Location Blacklist configurations for website services by domain name.
  *
  * @param request DescribeWebAreaBlockConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7267,7 +7272,7 @@ DescribeWebAreaBlockConfigsResponse Client::describeWebAreaBlockConfigsWithOptio
 }
 
 /**
- * @summary Queries the configuration information of the Location Blacklist feature (for domain names) in website services.
+ * @summary Queries the Location Blacklist configurations for website services by domain name.
  *
  * @param request DescribeWebAreaBlockConfigsRequest
  * @return DescribeWebAreaBlockConfigsResponse
@@ -7336,7 +7341,7 @@ DescribeWebCCRulesResponse Client::describeWebCCRules(const DescribeWebCCRulesRe
 }
 
 /**
- * @summary Queries the custom rules of frequency control (HTTP flood mitigation) for website services.
+ * @summary Queries the custom rules for Frequency Control (CC) protection for website services.
  *
  * @param request DescribeWebCCRulesV2Request
  * @param runtime runtime options for this request RuntimeOptions
@@ -7379,7 +7384,7 @@ DescribeWebCCRulesV2Response Client::describeWebCCRulesV2WithOptions(const Descr
 }
 
 /**
- * @summary Queries the custom rules of frequency control (HTTP flood mitigation) for website services.
+ * @summary Queries the custom rules for Frequency Control (CC) protection for website services.
  *
  * @param request DescribeWebCCRulesV2Request
  * @return DescribeWebCCRulesV2Response
@@ -7390,11 +7395,11 @@ DescribeWebCCRulesV2Response Client::describeWebCCRulesV2(const DescribeWebCCRul
 }
 
 /**
- * @summary Queries the Static Page Caching configuration of websites.
+ * @summary Queries the configurations of the static page caching feature for website services.
  *
- * @description You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.
+ * ### QPS limits
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
  *
  * @param request DescribeWebCacheConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7429,11 +7434,11 @@ DescribeWebCacheConfigsResponse Client::describeWebCacheConfigsWithOptions(const
 }
 
 /**
- * @summary Queries the Static Page Caching configuration of websites.
+ * @summary Queries the configurations of the static page caching feature for website services.
  *
- * @description You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.
- * ### Limits
- * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+ * @description This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.
+ * ### QPS limits
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
  *
  * @param request DescribeWebCacheConfigsRequest
  * @return DescribeWebCacheConfigsResponse
@@ -7444,7 +7449,7 @@ DescribeWebCacheConfigsResponse Client::describeWebCacheConfigs(const DescribeWe
 }
 
 /**
- * @summary Queries the status of protection features for website services.
+ * @summary Queries the enabling status of each protection feature for website services.
  *
  * @param request DescribeWebCcProtectSwitchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7479,7 +7484,7 @@ DescribeWebCcProtectSwitchResponse Client::describeWebCcProtectSwitchWithOptions
 }
 
 /**
- * @summary Queries the status of protection features for website services.
+ * @summary Queries the enabling status of each protection feature for website services.
  *
  * @param request DescribeWebCcProtectSwitchRequest
  * @return DescribeWebCcProtectSwitchResponse
@@ -7578,7 +7583,7 @@ DescribeWebInstanceRelationsResponse Client::describeWebInstanceRelations(const 
 }
 
 /**
- * @summary Queries the precise access control rules configured for a website.
+ * @summary Queries the accurate access control rules for website services.
  *
  * @param request DescribeWebPreciseAccessRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7617,7 +7622,7 @@ DescribeWebPreciseAccessRuleResponse Client::describeWebPreciseAccessRuleWithOpt
 }
 
 /**
- * @summary Queries the precise access control rules configured for a website.
+ * @summary Queries the accurate access control rules for website services.
  *
  * @param request DescribeWebPreciseAccessRuleRequest
  * @return DescribeWebPreciseAccessRuleResponse
@@ -7692,10 +7697,10 @@ DescribeWebReportTopIpResponse Client::describeWebReportTopIp(const DescribeWebR
 /**
  * @summary Queries the configurations of website forwarding rules.
  *
- * @description This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
- * Before you invoke this operation, you must have invoked [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create website forwarding rules.
+ * @description This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+ * Before you invoke this operation, you must invoke [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create a forwarding rule for a website service.
  * ### QPS limit
- * You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
  *
  * @param request DescribeWebRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7752,10 +7757,10 @@ DescribeWebRulesResponse Client::describeWebRulesWithOptions(const DescribeWebRu
 /**
  * @summary Queries the configurations of website forwarding rules.
  *
- * @description This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
- * Before you invoke this operation, you must have invoked [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create website forwarding rules.
+ * @description This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+ * Before you invoke this operation, you must invoke [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create a forwarding rule for a website service.
  * ### QPS limit
- * You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+ * The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
  *
  * @param request DescribeWebRulesRequest
  * @return DescribeWebRulesResponse
@@ -7816,7 +7821,7 @@ DetachSceneDefenseObjectResponse Client::detachSceneDefenseObject(const DetachSc
 }
 
 /**
- * @summary Disables a scenario-specific policy.
+ * @summary Disables scenario-specific policies.
  *
  * @param request DisableSceneDefensePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7847,7 +7852,7 @@ DisableSceneDefensePolicyResponse Client::disableSceneDefensePolicyWithOptions(c
 }
 
 /**
- * @summary Disables a scenario-specific policy.
+ * @summary Disables scenario-specific policies.
  *
  * @param request DisableSceneDefensePolicyRequest
  * @return DisableSceneDefensePolicyResponse
@@ -8122,7 +8127,7 @@ EmptySlsLogstoreResponse Client::emptySlsLogstore(const EmptySlsLogstoreRequest 
 }
 
 /**
- * @summary Enables a scenario-specific custom policy.
+ * @summary Enables scenario-specific policies.
  *
  * @param request EnableSceneDefensePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8153,7 +8158,7 @@ EnableSceneDefensePolicyResponse Client::enableSceneDefensePolicyWithOptions(con
 }
 
 /**
- * @summary Enables a scenario-specific custom policy.
+ * @summary Enables scenario-specific policies.
  *
  * @param request EnableSceneDefensePolicyRequest
  * @return EnableSceneDefensePolicyResponse
@@ -8394,9 +8399,9 @@ ModifyBlackholeStatusResponse Client::modifyBlackholeStatus(const ModifyBlackhol
 }
 
 /**
- * @summary Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.
+ * @summary Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
  *
- * @description >  This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).
+ * @description > This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.
  *
  * @param request ModifyBlockStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8439,9 +8444,9 @@ ModifyBlockStatusResponse Client::modifyBlockStatusWithOptions(const ModifyBlock
 }
 
 /**
- * @summary Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.
+ * @summary Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
  *
- * @description >  This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).
+ * @description > This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.
  *
  * @param request ModifyBlockStatusRequest
  * @return ModifyBlockStatusResponse
@@ -8934,7 +8939,7 @@ ModifyHttp2EnableResponse Client::modifyHttp2Enable(const ModifyHttp2EnableReque
 }
 
 /**
- * @summary Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
  * @param request ModifyInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9021,7 +9026,7 @@ ModifyInstanceResponse Client::modifyInstanceWithOptions(const ModifyInstanceReq
 }
 
 /**
- * @summary Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
  *
  * @param request ModifyInstanceRequest
  * @return ModifyInstanceResponse
@@ -9348,7 +9353,7 @@ ModifyQpsModeResponse Client::modifyQpsMode(const ModifyQpsModeRequest &request)
 }
 
 /**
- * @summary Modifies a scenario-specific custom policy.
+ * @summary Modifies a scenario-specific policy.
  *
  * @param request ModifySceneDefensePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9395,7 +9400,7 @@ ModifySceneDefensePolicyResponse Client::modifySceneDefensePolicyWithOptions(con
 }
 
 /**
- * @summary Modifies a scenario-specific custom policy.
+ * @summary Modifies a scenario-specific policy.
  *
  * @param request ModifySceneDefensePolicyRequest
  * @return ModifySceneDefensePolicyResponse
@@ -9660,7 +9665,7 @@ ModifyWebAccessModeResponse Client::modifyWebAccessMode(const ModifyWebAccessMod
 }
 
 /**
- * @summary Sets the blocked regions for Location Blacklist (domain-specific) of website services.
+ * @summary Configures the blocked regions for the Location Blacklist (for domain names) for website services.
  *
  * @param request ModifyWebAreaBlockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9699,7 +9704,7 @@ ModifyWebAreaBlockResponse Client::modifyWebAreaBlockWithOptions(const ModifyWeb
 }
 
 /**
- * @summary Sets the blocked regions for Location Blacklist (domain-specific) of website services.
+ * @summary Configures the blocked regions for the Location Blacklist (for domain names) for website services.
  *
  * @param request ModifyWebAreaBlockRequest
  * @return ModifyWebAreaBlockResponse
@@ -10204,7 +10209,7 @@ ModifyWebPreciseAccessSwitchResponse Client::modifyWebPreciseAccessSwitch(const 
 }
 
 /**
- * @summary Modifies an existing website forwarding rule.
+ * @summary Modifies the forwarding rules for an existing website service.
  *
  * @param request ModifyWebRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10259,7 +10264,7 @@ ModifyWebRuleResponse Client::modifyWebRuleWithOptions(const ModifyWebRuleReques
 }
 
 /**
- * @summary Modifies an existing website forwarding rule.
+ * @summary Modifies the forwarding rules for an existing website service.
  *
  * @param request ModifyWebRuleRequest
  * @return ModifyWebRuleResponse

@@ -92,11 +92,11 @@ namespace Models
     protected:
       // The attacked domain name.
       shared_ptr<string> domain_ {};
-      // The time when the DDoS attack stopped. The value is a UNIX timestamp. Unit: seconds.
+      // The end time of the attack. Specify a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> endTime_ {};
-      // The peak attack QPS.
+      // The Peak Attack Throughput in queries per second (QPS).
       shared_ptr<int64_t> maxQps_ {};
-      // The time when the DDoS attack started. The value is a UNIX timestamp. Unit: seconds.
+      // The start time of the attack. Specify a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -126,11 +126,11 @@ namespace Models
 
 
   protected:
-    // An array that consists of the details of the DDoS attack event.
+    // The information about DDoS attack events against website services.
     shared_ptr<vector<DescribeDomainAttackEventsResponseBody::DomainAttackEvents>> domainAttackEvents_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of returned DDoS attack events.
+    // The total number of attack events.
     shared_ptr<int64_t> totalCount_ {};
   };
 

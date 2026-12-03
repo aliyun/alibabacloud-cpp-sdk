@@ -76,23 +76,25 @@ namespace Models
 
   protected:
     // The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
-    // 
-    // > Call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
+    // > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The keyword for a fuzzy search. The value is a prefix of the source IP address that you want to query.
+    // The prefix of the source IP address used for keyword-based queries.
     // 
-    // > The keyword must be more than three characters long.
+    // > The prefix must be more than three characters in length.
     shared_ptr<string> keyWord_ {};
-    // The number of the page to return for a paged query. For example, to query the results on the first page, set the value to **1**.
+    // The page number to return for a paged query. For example, to query the first page, set the value to **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records to display on each page.
+    // The number of entries to return on each page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The source of the blacklisted IP addresses to query. Valid values:
+    // - **manual**: Manually added.
+    // - **auto**: Automatically added.
     shared_ptr<string> queryType_ {};
   };
 

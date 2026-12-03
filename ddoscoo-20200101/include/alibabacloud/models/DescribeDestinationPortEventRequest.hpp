@@ -75,11 +75,10 @@ namespace Models
 
 
   protected:
-    // The type of the attack event that you want to query. Valid values:
+    // The attack event type to query. Valid values:
     // 
-    // - **defense**: attack events that trigger traffic scrubbing.
-    // 
-    // - **blackhole**: attack events that trigger blackhole filtering.
+    // - **defense**: traffic scrubbing events for volumetric attacks.
+    // - **blackhole**: blackhole filtering events for volumetric attacks.
     // 
     // This parameter is required.
     shared_ptr<string> eventType_ {};
@@ -87,21 +86,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ip_ {};
-    // The number of destination ports to return. The ports are sorted in descending order of the number of received request packets. By default, the first **10** ports are returned.
+    // The number of destination ports to return. The ports are sorted in descending order based on the number of request packets. By default, the top **10** ports are returned.
     // 
     // This parameter is required.
     shared_ptr<int64_t> range_ {};
-    // The region in which your service is deployed. Valid values:
-    // 
-    // - **cn**: a region in the Chinese mainland.
-    // 
-    // - **cn-hongkong**: a region outside the Chinese mainland.
+    // The service region. Valid values:
+    // - **cn**: the Chinese mainland.
+    // - **cn-hongkong**: outside the Chinese mainland.
     // 
     // This parameter is required.
     shared_ptr<string> region_ {};
-    // The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+    // The start time of the query. The value is a UNIX timestamp in seconds.
     // 
-    // > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+    // > The time must be on the minute.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

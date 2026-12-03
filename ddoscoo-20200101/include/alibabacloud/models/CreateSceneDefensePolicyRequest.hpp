@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The end time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+    // The time when the policy stops taking effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -74,13 +74,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The start time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+    // The time when the policy takes effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
-    // The policy template. Valid values:
-    // - **promotion**: Important Activity template.
-    // - **bypass**: full forwarding.
+    // The policy template type. Set the value to **promotion**, which indicates an important activity.
     // 
     // This parameter is required.
     shared_ptr<string> template_ {};

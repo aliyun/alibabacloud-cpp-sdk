@@ -79,15 +79,13 @@ namespace Models
 
 
     protected:
-      // The reused canonical name value.
+      // The reused CNAME value.
       shared_ptr<string> cname_ {};
       // The domain name of the website.
       shared_ptr<string> domain_ {};
       // Indicates whether CNAME reuse is enabled. Valid values:
-      // 
-      // - **0**: disabled
-      // 
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> enable_ {};
     };
 

@@ -39,7 +39,7 @@ namespace Models
 
   protected:
     // The domain name of the website service.
-    // > The domain name must have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+    // > The domain name must have a traffic forwarding rule configured for the website service. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
     shared_ptr<string> domain_ {};
   };
 

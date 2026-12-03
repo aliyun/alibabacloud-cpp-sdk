@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // The bandwidths.
+    // The list of queried bandwidth data.
     shared_ptr<vector<DescribeDomainBpsResponseBody::DomainBps>> domainBps_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

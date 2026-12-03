@@ -60,15 +60,14 @@ namespace Models
 
 
   protected:
-    // The domain name of the website.
-    // 
-    // > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+    // The domain name of the website service.
+    // > A traffic forwarding rule for website services must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
     // 
     // This parameter is required.
     shared_ptr<string> domain_ {};
-    // The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+    // The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // An array that consists of the names of rules to delete.
+    // The names of the accurate access control rules to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> ruleNames_ {};

@@ -116,14 +116,13 @@ namespace Models
         // The expiration time of the page cache. Unit: seconds.
         shared_ptr<int64_t> cacheTtl_ {};
         // The cache mode. Valid values:
-        // 
-        // *   **standard**: The standard cache mode is used.
-        // *   **aggressive**: The enhanced cache mode is used.
-        // *   **bypass**: No data is cached.
+        // - **standard**: Standard mode.
+        // - **aggressive**: Strong Mode.
+        // - **bypass**: No caching.
         shared_ptr<string> mode_ {};
         // The name of the rule.
         shared_ptr<string> name_ {};
-        // The path to the cached page.
+        // The path of the cached page.
         shared_ptr<string> uri_ {};
       };
 
@@ -160,20 +159,18 @@ namespace Models
 
 
     protected:
-      // An array that consists of custom caching rules.
+      // The configurations of custom cache rules.
       shared_ptr<vector<DomainCacheConfigs::CustomRules>> customRules_ {};
       // The domain name of the website.
       shared_ptr<string> domain_ {};
-      // The status of the Static Page Caching policy. Valid values:
-      // 
-      // *   **1**: enabled
-      // *   **0**: disabled
+      // The enabling status. Valid values:
+      // - **1**: Enabled.
+      // - **0**: Disabled.
       shared_ptr<int32_t> enable_ {};
       // The cache mode. Valid values:
-      // 
-      // *   **standard**: The standard cache mode is used.
-      // *   **aggressive**: The enhanced cache mode is used.
-      // *   **bypass**: No data is cached.
+      // - **standard**: Standard mode.
+      // - **aggressive**: Strong Mode.
+      // - **bypass**: No caching.
       shared_ptr<string> mode_ {};
     };
 
@@ -196,7 +193,7 @@ namespace Models
 
 
   protected:
-    // An array that consists of Static Page Caching configurations.
+    // The configuration information of the static page caching feature.
     shared_ptr<vector<DescribeWebCacheConfigsResponseBody::DomainCacheConfigs>> domainCacheConfigs_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

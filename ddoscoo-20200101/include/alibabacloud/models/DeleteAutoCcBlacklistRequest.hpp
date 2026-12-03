@@ -57,18 +57,17 @@ namespace Models
 
 
   protected:
-    // A JSON string that contains the IP addresses to remove from the blacklist. The string has the following structure:
-    // 
-    // - **src**: The IP address to remove. This is a required string.
+    // The details of the blacklisted IP addresses. The details are expressed as a JSON string in the following structure:
+    // - **src**: String. Required. The blacklisted IP address.
     // 
     // This parameter is required.
     shared_ptr<string> blacklist_ {};
     // The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
-    // 
-    // > Call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
+    // > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The query type.
     shared_ptr<string> queryType_ {};
   };
 

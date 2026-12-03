@@ -171,24 +171,24 @@ namespace Models
     // - **Ipv4**: IPv4.
     // - **Ipv6**: IPv6.
     shared_ptr<string> addressType_ {};
-    // The burstable protection bandwidth (the Chinese mainland). Unit: Gbit/s.
+    // The burstable protection bandwidth in the Chinese mainland. Unit: Gbit/s.
     shared_ptr<string> bandwidth_ {};
-    // The basic protection bandwidth (the Chinese mainland). Unit: Gbit/s.
+    // The basic protection bandwidth in the Chinese mainland. Unit: Gbit/s.
     shared_ptr<string> baseBandwidth_ {};
     // The number of protected domain names.
     shared_ptr<string> domainCount_ {};
-    // The mitigation plan (the Chinese mainland). Valid values:
+    // The mitigation plan in the Chinese mainland. Valid values:
     // 
-    // - **coop**: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
-    // - **advance**: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
+    // - **coop**: indicates the Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
+    // - **advance**: indicates the Premium Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
     shared_ptr<string> editionSale_ {};
-    // The function version. Valid values:
+    // The feature edition. Valid values:
     // 
-    // - **0**: standard features.
-    // - **1**: enhanced features.
+    // - **0**: Standard features.
+    // - **1**: Enhanced features.
     shared_ptr<string> functionVersion_ {};
     // The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
-    // > You can invoke [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+    // > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -198,34 +198,32 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> modifyType_ {};
-    // The clean bandwidth (outside the Chinese mainland). Unit: Mbit/s.
+    // The clean bandwidth outside the Chinese mainland. Unit: Mbit/s.
     shared_ptr<string> normalBandwidth_ {};
     // The clean queries per second (QPS). Unit: Mbit/s.
     shared_ptr<string> normalQps_ {};
     // The number of protected ports.
     shared_ptr<string> portCount_ {};
-    // The mitigation plan (outside the Chinese mainland). Valid values:
+    // The mitigation plan outside the Chinese mainland. Valid values:
     // 
-    // - **0**: Insurance mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
-    // - **1**: Unlimited mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
-    // - **2**: acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
-    // - **3**: secure acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
+    // - **0**: indicates the Insurance mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
+    // - **1**: indicates the Unlimited mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
+    // - **2**: indicates the acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
+    // - **3**: indicates the secure acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
     shared_ptr<string> productPlan_ {};
-    // The product type.
+    // The product type. Valid values:
     // 
-    // Valid values:
-    // 
-    // - **ddoscoo**: indicates that the China site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.
-    // - **ddoscoo_intl**: indicates that the international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.
-    // - **ddosDip**: indicates that the China site account or international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) instance.
+    // - **ddoscoo**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the China site.
+    // - **ddoscoo_intl**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the International site.
+    // - **ddosDip**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance outside the Chinese mainland by using an Alibaba Cloud account on the China site or International site.
     // 
     // This parameter is required.
     shared_ptr<string> productType_ {};
-    // The clean bandwidth (the Chinese mainland). Unit: Mbit/s.
+    // The clean bandwidth in the Chinese mainland. Unit: Mbit/s.
     shared_ptr<string> serviceBandwidth_ {};
-    // The line resource of the instance (the Chinese mainland). Valid values:
+    // The line resource of the instance in the Chinese mainland. Valid values:
     // 
-    // - **coop-line-001**: eight-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
+    // - **coop-line-001**: indicates the 8-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
     shared_ptr<string> servicePartner_ {};
   };
 

@@ -50,11 +50,9 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
-    // 
-    // - **true**: Yes
-    // 
-    // - **false**: No
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> success_ {};
   };
 

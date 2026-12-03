@@ -81,11 +81,11 @@ namespace Models
 
 
     protected:
-      // The domain name that is protected by the policy.
+      // The domain name protected by the policy.
       shared_ptr<string> domain_ {};
-      // The ID of the policy.
+      // The ID of the scenario-specific policy.
       shared_ptr<string> policyId_ {};
-      // The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance that is protected by the policy.
+      // The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.
       shared_ptr<string> vip_ {};
     };
 
@@ -115,14 +115,14 @@ namespace Models
 
 
   protected:
-    // The information about the protected assets.
+    // The information about the protected objects of the scenario-specific policy.
     shared_ptr<vector<DescribeSceneDefenseObjectsResponseBody::Objects>> objects_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   **true**: yes
-    // *   **false**: no
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 
