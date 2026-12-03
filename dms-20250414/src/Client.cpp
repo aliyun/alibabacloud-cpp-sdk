@@ -2978,7 +2978,7 @@ GetAgenticDataSourceResponse Client::getAgenticDataSource(const GetAgenticDataSo
 }
 
 /**
- * @summary Queries the details of a database in Agentic DMS based on the database UUID.
+ * @summary Queries the details of a database in Agentic DMS by database UUID.
  *
  * @param request GetAgenticDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3009,7 +3009,7 @@ GetAgenticDatabaseResponse Client::getAgenticDatabaseWithOptions(const GetAgenti
 }
 
 /**
- * @summary Queries the details of a database in Agentic DMS based on the database UUID.
+ * @summary Queries the details of a database in Agentic DMS by database UUID.
  *
  * @param request GetAgenticDatabaseRequest
  * @return GetAgenticDatabaseResponse
@@ -4405,7 +4405,7 @@ ListAgenticDataSourcesResponse Client::listAgenticDataSources(const ListAgenticD
 }
 
 /**
- * @summary Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+ * @summary Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
  *
  * @param request ListAgenticDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4456,7 +4456,7 @@ ListAgenticDatabaseResponse Client::listAgenticDatabaseWithOptions(const ListAge
 }
 
 /**
- * @summary Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+ * @summary Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
  *
  * @param request ListAgenticDatabaseRequest
  * @return ListAgenticDatabaseResponse
@@ -7083,7 +7083,7 @@ SearchAgenticCatalogResponse Client::searchAgenticCatalog(const SearchAgenticCat
 }
 
 /**
- * @summary Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+ * @summary Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
  *
  * @param request SearchAgenticDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7134,7 +7134,7 @@ SearchAgenticDatabaseResponse Client::searchAgenticDatabaseWithOptions(const Sea
 }
 
 /**
- * @summary Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+ * @summary Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
  *
  * @param request SearchAgenticDatabaseRequest
  * @return SearchAgenticDatabaseResponse

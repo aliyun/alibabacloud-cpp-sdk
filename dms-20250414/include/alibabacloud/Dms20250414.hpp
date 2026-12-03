@@ -934,7 +934,7 @@ namespace Dms20250414
       Models::GetAgenticDataSourceResponse getAgenticDataSource(const Models::GetAgenticDataSourceRequest &request);
 
       /**
-       * @summary Queries the details of a database in Agentic DMS based on the database UUID.
+       * @summary Queries the details of a database in Agentic DMS by database UUID.
        *
        * @param request GetAgenticDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -943,7 +943,7 @@ namespace Dms20250414
       Models::GetAgenticDatabaseResponse getAgenticDatabaseWithOptions(const Models::GetAgenticDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a database in Agentic DMS based on the database UUID.
+       * @summary Queries the details of a database in Agentic DMS by database UUID.
        *
        * @param request GetAgenticDatabaseRequest
        * @return GetAgenticDatabaseResponse
@@ -1414,7 +1414,7 @@ namespace Dms20250414
       Models::ListAgenticDataSourcesResponse listAgenticDataSources(const Models::ListAgenticDataSourcesRequest &request);
 
       /**
-       * @summary Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+       * @summary Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
        *
        * @param request ListAgenticDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1423,7 +1423,7 @@ namespace Dms20250414
       Models::ListAgenticDatabaseResponse listAgenticDatabaseWithOptions(const Models::ListAgenticDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+       * @summary Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
        *
        * @param request ListAgenticDatabaseRequest
        * @return ListAgenticDatabaseResponse
@@ -2121,7 +2121,7 @@ namespace Dms20250414
       Models::SearchAgenticCatalogResponse searchAgenticCatalog(const Models::SearchAgenticCatalogRequest &request);
 
       /**
-       * @summary Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+       * @summary Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
        *
        * @param request SearchAgenticDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2130,7 +2130,7 @@ namespace Dms20250414
       Models::SearchAgenticDatabaseResponse searchAgenticDatabaseWithOptions(const Models::SearchAgenticDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+       * @summary Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
        *
        * @param request SearchAgenticDatabaseRequest
        * @return SearchAgenticDatabaseResponse

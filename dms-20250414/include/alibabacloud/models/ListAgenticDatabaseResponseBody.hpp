@@ -100,11 +100,11 @@ namespace Models
   protected:
     // The list of databases.
     shared_ptr<vector<AgenticDatabase>> data_ {};
-    // The error code returned when a request exception occurs.
+    // The error code returned when an exception occurs.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The maximum number of entries returned per page in the current query.
+    // The maximum number of entries returned per page in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query. An empty value indicates that no more data is available. If the value is not empty, use it as the NextToken parameter in the next request to query the next page.
     shared_ptr<string> nextToken_ {};

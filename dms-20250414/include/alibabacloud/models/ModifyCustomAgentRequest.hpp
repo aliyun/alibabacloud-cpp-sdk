@@ -249,6 +249,7 @@ namespace Models
     class ExecutionConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const ExecutionConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(ClarificationTendency, clarificationTendency_);
         DARABONBA_PTR_TO_JSON(ForbiddenAppendDataSource, forbiddenAppendDataSource_);
         DARABONBA_PTR_TO_JSON(SkipAskHuman, skipAskHuman_);
         DARABONBA_PTR_TO_JSON(SkipPlan, skipPlan_);
@@ -256,6 +257,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SkipWebReportConfirm, skipWebReportConfirm_);
       };
       friend void from_json(const Darabonba::Json& j, ExecutionConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(ClarificationTendency, clarificationTendency_);
         DARABONBA_PTR_FROM_JSON(ForbiddenAppendDataSource, forbiddenAppendDataSource_);
         DARABONBA_PTR_FROM_JSON(SkipAskHuman, skipAskHuman_);
         DARABONBA_PTR_FROM_JSON(SkipPlan, skipPlan_);
@@ -273,8 +275,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->forbiddenAppendDataSource_ == nullptr
-        && this->skipAskHuman_ == nullptr && this->skipPlan_ == nullptr && this->skipSqlConfirm_ == nullptr && this->skipWebReportConfirm_ == nullptr; };
+      virtual bool empty() const override { return this->clarificationTendency_ == nullptr
+        && this->forbiddenAppendDataSource_ == nullptr && this->skipAskHuman_ == nullptr && this->skipPlan_ == nullptr && this->skipSqlConfirm_ == nullptr && this->skipWebReportConfirm_ == nullptr; };
+      // clarificationTendency Field Functions 
+      bool hasClarificationTendency() const { return this->clarificationTendency_ != nullptr;};
+      void deleteClarificationTendency() { this->clarificationTendency_ = nullptr;};
+      inline double getClarificationTendency() const { DARABONBA_PTR_GET_DEFAULT(clarificationTendency_, 0.0) };
+      inline ExecutionConfig& setClarificationTendency(double clarificationTendency) { DARABONBA_PTR_SET_VALUE(clarificationTendency_, clarificationTendency) };
+
+
       // forbiddenAppendDataSource Field Functions 
       bool hasForbiddenAppendDataSource() const { return this->forbiddenAppendDataSource_ != nullptr;};
       void deleteForbiddenAppendDataSource() { this->forbiddenAppendDataSource_ = nullptr;};
@@ -311,6 +320,15 @@ namespace Models
 
 
     protected:
+      // The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.** Valid values: [0, 1].
+      // 
+      // Descriptions of specific values:
+      // - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+      // - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+      // - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+      // - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+      // - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+      shared_ptr<double> clarificationTendency_ {};
       // Specifies whether to disable appending data sources during the session.
       shared_ptr<bool> forbiddenAppendDataSource_ {};
       // Specifies whether to disable user inquiries during the process.

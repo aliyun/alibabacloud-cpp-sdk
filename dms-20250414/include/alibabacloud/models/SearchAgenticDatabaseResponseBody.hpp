@@ -100,20 +100,20 @@ namespace Models
   protected:
     // The list of databases.
     shared_ptr<vector<AgenticDatabase>> data_ {};
-    // The error code. This parameter is returned when a request exception occurs.
+    // The error code. This parameter is returned when an exception occurs.
     shared_ptr<string> errorCode_ {};
     // The error message. This parameter is returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The maximum number of entries returned per page in the current query.
+    // The maximum number of entries returned per page in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query. An empty value indicates that no more data is available. If the value is not empty, use it as the NextToken parameter in the next request to query the next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 
