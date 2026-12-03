@@ -124,25 +124,25 @@ namespace Models
 
 
   protected:
-    // The contact ID.
+    // The ID of the contact.
     shared_ptr<int64_t> contactId_ {};
     // The email address of the contact.
     shared_ptr<string> email_ {};
     // Indicates whether the email address is verified.
     shared_ptr<int32_t> emailStatus_ {};
-    // The ID card number of the contact. This is required for the CFCA certificate brand and not required for other brands.
+    // The ID card number of the contact. This parameter is required for the CFCA certificate brand and is not required for other brands.
     shared_ptr<string> idCard_ {};
     // The phone number of the contact.
     shared_ptr<string> mobile_ {};
-    // Indicates whether the phone number is verified.
+    // Indicates whether the mobile phone number is verified.
     shared_ptr<int32_t> mobileStatus_ {};
     // The name of the certificate contact.
     shared_ptr<string> name_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format.
     shared_ptr<vector<string>> webhookList_ {};
-    // The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format as a string.
+    // The webhook URLs of DingTalk, WeCom, or Lark chatbots, formatted as a string in list format.
     shared_ptr<string> webhooks_ {};
   };
 

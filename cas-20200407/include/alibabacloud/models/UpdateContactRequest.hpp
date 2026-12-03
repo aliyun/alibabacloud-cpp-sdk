@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The contact ID.
+    // The ID of the contact.
     // 
     // This parameter is required.
     shared_ptr<int64_t> contactId_ {};
@@ -96,7 +96,7 @@ namespace Models
     shared_ptr<string> mobile_ {};
     // The name of the certificate contact.
     shared_ptr<string> name_ {};
-    // The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+    // The webhook URLs for DingTalk, WeCom, or Lark bots, provided as a string in list format.
     shared_ptr<string> webhooks_ {};
   };
 

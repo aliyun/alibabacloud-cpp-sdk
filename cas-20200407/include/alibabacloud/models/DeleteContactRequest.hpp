@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The contact ID.
+    // The ID of the contact.
     // 
     // This parameter is required.
     shared_ptr<int64_t> contactId_ {};

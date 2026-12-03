@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The instance ID. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

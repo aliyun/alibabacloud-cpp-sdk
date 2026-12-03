@@ -87,7 +87,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+    // The webhook URLs for DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
     shared_ptr<string> webhooks_ {};
   };
 

@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> certificateId_ {};
-    // The UID of the user with whom the certificate is shared.
+    // The UID of the user who receives the shared certificate. The UID is the Alibaba Cloud account ID, not the PrincipalId of a RAM user. The target account must belong to the same company entity as the source account.
     // 
     // This parameter is required.
     shared_ptr<int64_t> targetUserId_ {};

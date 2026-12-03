@@ -21,9 +21,9 @@ namespace Cas20200407
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Adds an AccessKey for authorization.
+       * @summary Adds an authorized access key.
        *
-       * @description The single-user QPS limit for this API is 100 queries per second (QPS). Calls that exceed this limit are throttled, which can affect your business operations. Call this API at a reasonable rate to avoid throttling.
+       * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
        *
        * @param request AddCloudAccessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -32,9 +32,9 @@ namespace Cas20200407
       Models::AddCloudAccessResponse addCloudAccessWithOptions(const Models::AddCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an AccessKey for authorization.
+       * @summary Adds an authorized access key.
        *
-       * @description The single-user QPS limit for this API is 100 queries per second (QPS). Calls that exceed this limit are throttled, which can affect your business operations. Call this API at a reasonable rate to avoid throttling.
+       * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
        *
        * @param request AddCloudAccessRequest
        * @return AddCloudAccessResponse
@@ -59,12 +59,12 @@ namespace Cas20200407
       Models::ApplyCertificateResponse applyCertificate(const Models::ApplyCertificateRequest &request);
 
       /**
-       * @summary Updates the notification status in batches
+       * @summary Updates notification statuses in batches.
        *
-       * @description After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the status of a CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates that have been issued by the CA certificate also become invalid accordingly.
-       * Before you call this operation, you must have called [CreateRootCACertificate](https://help.aliyun.com/document_detail/465962.html) to create a root CA certificate and called [CreateSubCACertificate](https://help.aliyun.com/document_detail/465959.html) to create a sub CA certificate.
+       * @description After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and certificates issued by this CA certificate also become invalid.
+       * Before you call this operation, you must call [CreateRootCACertificate](https://help.aliyun.com/document_detail/465962.html) to create a root CA certificate and call [CreateSubCACertificate](https://help.aliyun.com/document_detail/465959.html) to create a subordinate CA certificate.
        * ## QPS limit
-       * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.
+       * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request BatchUpdateNoticeStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -73,12 +73,12 @@ namespace Cas20200407
       Models::BatchUpdateNoticeStatusResponse batchUpdateNoticeStatusWithOptions(const Models::BatchUpdateNoticeStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the notification status in batches
+       * @summary Updates notification statuses in batches.
        *
-       * @description After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the status of a CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates that have been issued by the CA certificate also become invalid accordingly.
-       * Before you call this operation, you must have called [CreateRootCACertificate](https://help.aliyun.com/document_detail/465962.html) to create a root CA certificate and called [CreateSubCACertificate](https://help.aliyun.com/document_detail/465959.html) to create a sub CA certificate.
+       * @description After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and certificates issued by this CA certificate also become invalid.
+       * Before you call this operation, you must call [CreateRootCACertificate](https://help.aliyun.com/document_detail/465962.html) to create a root CA certificate and call [CreateSubCACertificate](https://help.aliyun.com/document_detail/465959.html) to create a subordinate CA certificate.
        * ## QPS limit
-       * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.
+       * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request BatchUpdateNoticeStatusRequest
        * @return BatchUpdateNoticeStatusResponse
@@ -86,9 +86,9 @@ namespace Cas20200407
       Models::BatchUpdateNoticeStatusResponse batchUpdateNoticeStatus(const Models::BatchUpdateNoticeStatusRequest &request);
 
       /**
-       * @summary Revokes an issued certificate or cancels a pending certificate order and restores the quota.
+       * @summary Revokes the issued certificate for an issued order, or cancels a pending order and refunds the quota.
        *
-       * @description This API has a limit of 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This can affect your business. Call the API at a reasonable rate.
+       * @description The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request CancelCertificateForPackageRequestRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -97,9 +97,9 @@ namespace Cas20200407
       Models::CancelCertificateForPackageRequestResponse cancelCertificateForPackageRequestWithOptions(const Models::CancelCertificateForPackageRequestRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes an issued certificate or cancels a pending certificate order and restores the quota.
+       * @summary Revokes the issued certificate for an issued order, or cancels a pending order and refunds the quota.
        *
-       * @description This API has a limit of 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This can affect your business. Call the API at a reasonable rate.
+       * @description The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request CancelCertificateForPackageRequestRequest
        * @return CancelCertificateForPackageRequestResponse
@@ -107,9 +107,9 @@ namespace Cas20200407
       Models::CancelCertificateForPackageRequestResponse cancelCertificateForPackageRequest(const Models::CancelCertificateForPackageRequestRequest &request);
 
       /**
-       * @summary Cancels a certificate application order that is pending domain verification or under review.
+       * @summary Withdraws certificate application orders that are pending verification or under review.
        *
-       * @description This API is limited to 100 queries per second (QPS) for each user. API calls that exceed this limit are throttled. Because this can impact your business, you should call this API at a reasonable rate.
+       * @description The queries per second (QPS) limit per user for this API operation is 100. If you exceed the limit, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
        *
        * @param request CancelOrderRequestRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -118,9 +118,9 @@ namespace Cas20200407
       Models::CancelOrderRequestResponse cancelOrderRequestWithOptions(const Models::CancelOrderRequestRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancels a certificate application order that is pending domain verification or under review.
+       * @summary Withdraws certificate application orders that are pending verification or under review.
        *
-       * @description This API is limited to 100 queries per second (QPS) for each user. API calls that exceed this limit are throttled. Because this can impact your business, you should call this API at a reasonable rate.
+       * @description The queries per second (QPS) limit per user for this API operation is 100. If you exceed the limit, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
        *
        * @param request CancelOrderRequestRequest
        * @return CancelOrderRequestResponse
@@ -128,7 +128,13 @@ namespace Cas20200407
       Models::CancelOrderRequestResponse cancelOrderRequest(const Models::CancelOrderRequestRequest &request);
 
       /**
-       * @summary Revokes a certificate application.
+       * @summary Withdraws a certificate application.
+       * (1) Purchase a subscription instance (in the cas_dv-cn-* format) in the Certificate Management Service console.
+       * (2) Call the UpdateInstance operation to specify the certificate application information.
+       * (3) Call the ApplyCertificate operation to submit the application for review and change the instance status to pending.
+       * (4) Call the ListInstances operation with Status set to \\"pending\\" to query the instances whose applications can be withdrawn.
+       *
+       * @description The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
        *
        * @param request CancelPendingCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -137,7 +143,13 @@ namespace Cas20200407
       Models::CancelPendingCertificateResponse cancelPendingCertificateWithOptions(const Models::CancelPendingCertificateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes a certificate application.
+       * @summary Withdraws a certificate application.
+       * (1) Purchase a subscription instance (in the cas_dv-cn-* format) in the Certificate Management Service console.
+       * (2) Call the UpdateInstance operation to specify the certificate application information.
+       * (3) Call the ApplyCertificate operation to submit the application for review and change the instance status to pending.
+       * (4) Call the ListInstances operation with Status set to \\"pending\\" to query the instances whose applications can be withdrawn.
+       *
+       * @description The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
        *
        * @param request CancelPendingCertificateRequest
        * @return CancelPendingCertificateResponse
@@ -145,11 +157,11 @@ namespace Cas20200407
       Models::CancelPendingCertificateResponse cancelPendingCertificate(const Models::CancelPendingCertificateRequest &request);
 
       /**
-       * @summary Submits a certificate application by using a purchased certificate package quota.
+       * @summary Submits a certificate application.
        *
-       * @description - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455800.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - After you call this operation to submit a certificate application and the certificate is issued, the certificate quota provided by the resource plan that you purchased is consumed. When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate that you want to apply for.
-       * - After you call this operation to submit a certificate application, you also need to call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required for domain name ownership verification and manually complete the verification. Then, your certificate application is reviewed by the certificate authority (CA). If you use the Domain Name System (DNS) verification method, you must complete the verification on your DNS service provider system. If you use the file verification method, you must complete the verification on the DNS server.
+       * @description - Before you initiate the request, make sure that you have purchased a certificate resource plan of the corresponding specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455800.html) operation to query the usage overview of the certificate resource plan of the specified specifications, including the total number of purchased certificate resource plans of the specifications, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - After you call this operation to submit a certificate application and the certificate is successfully issued, the quota of the purchased certificate resource plan of the corresponding specifications is consumed. When you initiate the request, you can use the **ProductCode** parameter to specify the specifications of the certificate for which you want to apply.
+       * - After you call this operation to submit a certificate application, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to complete domain name verification. Then, you must manually complete the verification on the DNS management platform of the domain name (DNS verification) or the domain name server (file verification). After the verification is complete, the certificate application order enters the review process of the certificate authority (CA).
        *
        * @param request CreateCertificateForPackageRequestRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -158,11 +170,11 @@ namespace Cas20200407
       Models::CreateCertificateForPackageRequestResponse createCertificateForPackageRequestWithOptions(const Models::CreateCertificateForPackageRequestRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a certificate application by using a purchased certificate package quota.
+       * @summary Submits a certificate application.
        *
-       * @description - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455800.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - After you call this operation to submit a certificate application and the certificate is issued, the certificate quota provided by the resource plan that you purchased is consumed. When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate that you want to apply for.
-       * - After you call this operation to submit a certificate application, you also need to call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required for domain name ownership verification and manually complete the verification. Then, your certificate application is reviewed by the certificate authority (CA). If you use the Domain Name System (DNS) verification method, you must complete the verification on your DNS service provider system. If you use the file verification method, you must complete the verification on the DNS server.
+       * @description - Before you initiate the request, make sure that you have purchased a certificate resource plan of the corresponding specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455800.html) operation to query the usage overview of the certificate resource plan of the specified specifications, including the total number of purchased certificate resource plans of the specifications, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - After you call this operation to submit a certificate application and the certificate is successfully issued, the quota of the purchased certificate resource plan of the corresponding specifications is consumed. When you initiate the request, you can use the **ProductCode** parameter to specify the specifications of the certificate for which you want to apply.
+       * - After you call this operation to submit a certificate application, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to complete domain name verification. Then, you must manually complete the verification on the DNS management platform of the domain name (DNS verification) or the domain name server (file verification). After the verification is complete, the certificate application order enters the review process of the certificate authority (CA).
        *
        * @param request CreateCertificateForPackageRequestRequest
        * @return CreateCertificateForPackageRequestResponse
@@ -170,12 +182,12 @@ namespace Cas20200407
       Models::CreateCertificateForPackageRequestResponse createCertificateForPackageRequest(const Models::CreateCertificateForPackageRequestRequest &request);
 
       /**
-       * @summary Purchases, applies for, and issues a domain validated (DV) certificate by using extended certificate services.
+       * @summary Completes the purchase, application, and issuance process for a DV certificate.
        *
-       * @description - You can call this operation to apply for only DV certificates. If you want to apply for an organization validated (OV) or extended validation (EV) certificate, we recommend that you call the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation. This operation allows you to apply for certificates of all specifications and specify the method to generate a certificate signing request (CSR) file.
-       * - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate.
-       * - After you call this operation to submit a certificate application, Certificate Management Service automatically creates a CSR file for your application and consumes the certificate quota in the certificate resource plans of the specified specifications that you purchased. After you call this operation, you also need to call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required to complete domain name verification, and manually complete the verification. If you use the DNS verification method, you must complete the verification on the management platform of the domain name. If you use the file verification method, you must complete the verification on your DNS server. Then, the certificate authority (CA) will review your certificate application.
+       * @description - This operation is only used to apply for DV certificates. To apply for OV or EV certificates, we recommend that you use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to submit a certificate application. This operation is active and can be used to apply for certificates of all specifications, and allows you to select the CSR generation method.
+       * - Before you invoke this operation, make sure that you have purchased a certificate resource plan of the corresponding specification. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can invoke the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage overview of a certificate resource plan of a specified specification, including the total number of purchased certificate resource plans of the specification, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - When you invoke this operation, you can use the **ProductCode** parameter to specify the specification of the certificate to apply for.
+       * - After you invoke this operation to submit a certificate application, Certificate Management Service automatically creates a CSR file for you and consumes a certificate from the purchased certificate resource plan of the corresponding specification. After you invoke this operation, you must invoke the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to authenticate the domain name. Then, you must manually authenticate the domain name on the DNS management platform of the domain name (to authenticate via DNS) or the domain name server (to authenticate via file). After you authenticate the domain name, the certificate application order enters the review process of the CA.
        *
        * @param request CreateCertificateRequestRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -184,12 +196,12 @@ namespace Cas20200407
       Models::CreateCertificateRequestResponse createCertificateRequestWithOptions(const Models::CreateCertificateRequestRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Purchases, applies for, and issues a domain validated (DV) certificate by using extended certificate services.
+       * @summary Completes the purchase, application, and issuance process for a DV certificate.
        *
-       * @description - You can call this operation to apply for only DV certificates. If you want to apply for an organization validated (OV) or extended validation (EV) certificate, we recommend that you call the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation. This operation allows you to apply for certificates of all specifications and specify the method to generate a certificate signing request (CSR) file.
-       * - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate.
-       * - After you call this operation to submit a certificate application, Certificate Management Service automatically creates a CSR file for your application and consumes the certificate quota in the certificate resource plans of the specified specifications that you purchased. After you call this operation, you also need to call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required to complete domain name verification, and manually complete the verification. If you use the DNS verification method, you must complete the verification on the management platform of the domain name. If you use the file verification method, you must complete the verification on your DNS server. Then, the certificate authority (CA) will review your certificate application.
+       * @description - This operation is only used to apply for DV certificates. To apply for OV or EV certificates, we recommend that you use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to submit a certificate application. This operation is active and can be used to apply for certificates of all specifications, and allows you to select the CSR generation method.
+       * - Before you invoke this operation, make sure that you have purchased a certificate resource plan of the corresponding specification. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can invoke the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage overview of a certificate resource plan of a specified specification, including the total number of purchased certificate resource plans of the specification, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - When you invoke this operation, you can use the **ProductCode** parameter to specify the specification of the certificate to apply for.
+       * - After you invoke this operation to submit a certificate application, Certificate Management Service automatically creates a CSR file for you and consumes a certificate from the purchased certificate resource plan of the corresponding specification. After you invoke this operation, you must invoke the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to authenticate the domain name. Then, you must manually authenticate the domain name on the DNS management platform of the domain name (to authenticate via DNS) or the domain name server (to authenticate via file). After you authenticate the domain name, the certificate application order enters the review process of the CA.
        *
        * @param request CreateCertificateRequestRequest
        * @return CreateCertificateRequestResponse
@@ -197,12 +209,12 @@ namespace Cas20200407
       Models::CreateCertificateRequestResponse createCertificateRequest(const Models::CreateCertificateRequestRequest &request);
 
       /**
-       * @summary Purchases, applies for, and issues a domain validated (DV) certificate by using a custom certificate signing request (CSR) file.
+       * @summary Purchases, applies for, and issues a Domain Validation (DV) certificate with a custom certificate signing request (CSR) file. The certificate extension service allows you to purchase and apply for a DV certificate in a single step.
        *
-       * @description - You can use this operation to apply for only a domain validated (DV) certificate. You cannot use this operation to apply for an organization validated (OV) certificate. We recommend that you use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to apply for a certificate. You can use the CreateCertificateForPackageRequest operation to apply for certificates of all types and specify the CSR generation method.
-       * - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate that you want to apply for.
-       * - After you call this operation to submit a certificate application, the certificate quota of the required specifications that you purchased is consumed. After you call this operation, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required for domain name ownership verification and manually complete the verification. Then, your certificate application is reviewed by the certificate authority (CA). If you use the Domain Name System (DNS) verification method, you must complete the verification on your DNS service provider system. If you use the file verification method, you must complete the verification on the DNS server.
+       * @description - This operation applies only to DV certificates and does not support Organization Validation (OV) certificates. Use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to submit a certificate application. This operation supports applications for all certificate specifications and allows you to select the CSR generation method.
+       * - Before you initiate a request, make sure that you have purchased a certificate resource plan of the corresponding specification. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage overview of a certificate resource plan of a specified specification, including the total number of purchased certificate resource plans of the specification, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - When you initiate a request, you can use the **ProductCode** parameter to specify the certificate specification for which you want to apply.
+       * - After you call this operation to submit a certificate application, the quota of the purchased certificate resource plan of the corresponding specification is consumed. After you call this operation, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to complete domain name validation. Then, you must manually complete the validation on the DNS management platform of the domain name (DNS validation) or the domain name server (file validation). After the validation is complete, your certificate application order enters the review process of the certificate authority (CA).
        *
        * @param request CreateCertificateWithCsrRequestRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -211,12 +223,12 @@ namespace Cas20200407
       Models::CreateCertificateWithCsrRequestResponse createCertificateWithCsrRequestWithOptions(const Models::CreateCertificateWithCsrRequestRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Purchases, applies for, and issues a domain validated (DV) certificate by using a custom certificate signing request (CSR) file.
+       * @summary Purchases, applies for, and issues a Domain Validation (DV) certificate with a custom certificate signing request (CSR) file. The certificate extension service allows you to purchase and apply for a DV certificate in a single step.
        *
-       * @description - You can use this operation to apply for only a domain validated (DV) certificate. You cannot use this operation to apply for an organization validated (OV) certificate. We recommend that you use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to apply for a certificate. You can use the CreateCertificateForPackageRequest operation to apply for certificates of all types and specify the CSR generation method.
-       * - Before you call this operation, make sure that you have purchased a certificate resource plan of the required specifications. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage of a certificate resource plan of specified specifications, including the total number of certificate resource plans that you purchase, the number of certificate applications that you submit, and the number of certificates that are issued.
-       * - When you call this operation, you can use the **ProductCode** parameter to specify the specifications of the certificate that you want to apply for.
-       * - After you call this operation to submit a certificate application, the certificate quota of the required specifications that you purchased is consumed. After you call this operation, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information that is required for domain name ownership verification and manually complete the verification. Then, your certificate application is reviewed by the certificate authority (CA). If you use the Domain Name System (DNS) verification method, you must complete the verification on your DNS service provider system. If you use the file verification method, you must complete the verification on the DNS server.
+       * @description - This operation applies only to DV certificates and does not support Organization Validation (OV) certificates. Use the [CreateCertificateForPackageRequest](https://help.aliyun.com/document_detail/455296.html) operation to submit a certificate application. This operation supports applications for all certificate specifications and allows you to select the CSR generation method.
+       * - Before you initiate a request, make sure that you have purchased a certificate resource plan of the corresponding specification. For more information about how to purchase a certificate resource plan, see [Purchase a certificate resource plan](https://help.aliyun.com/document_detail/28542.html). You can call the [DescribePackageState](https://help.aliyun.com/document_detail/455803.html) operation to query the usage overview of a certificate resource plan of a specified specification, including the total number of purchased certificate resource plans of the specification, the number of submitted certificate applications, and the number of successfully issued certificates.
+       * - When you initiate a request, you can use the **ProductCode** parameter to specify the certificate specification for which you want to apply.
+       * - After you call this operation to submit a certificate application, the quota of the purchased certificate resource plan of the corresponding specification is consumed. After you call this operation, you must call the [DescribeCertificateState](https://help.aliyun.com/document_detail/455800.html) operation to obtain the information required to complete domain name validation. Then, you must manually complete the validation on the DNS management platform of the domain name (DNS validation) or the domain name server (file validation). After the validation is complete, your certificate application order enters the review process of the certificate authority (CA).
        *
        * @param request CreateCertificateWithCsrRequestRequest
        * @return CreateCertificateWithCsrRequestResponse
@@ -241,7 +253,7 @@ namespace Cas20200407
       Models::CreateCompanyResponse createCompany(const Models::CreateCompanyRequest &request);
 
       /**
-       * @summary Creates a certificate application contact.
+       * @summary Creates a contact for certificate applications.
        *
        * @param request CreateContactRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -250,7 +262,7 @@ namespace Cas20200407
       Models::CreateContactResponse createContactWithOptions(const Models::CreateContactRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a certificate application contact.
+       * @summary Creates a contact for certificate applications.
        *
        * @param request CreateContactRequest
        * @return CreateContactResponse
@@ -258,7 +270,7 @@ namespace Cas20200407
       Models::CreateContactResponse createContact(const Models::CreateContactRequest &request);
 
       /**
-       * @summary Creates a certificate signing request (CSR) that contains information about an SSL certificate to apply for, such as the domain names and the certificate holder. You must provide a CSR when you submit a certificate application to a certificate authority (CA).
+       * @summary Creates a certificate signing request (CSR). A CSR is a certificate request file that contains your SSL certificate information, such as the domain names bound to the certificate, and the name and geographic location of the certificate holder. You must provide a CSR when you submit a certificate application to a certificate authority (CA). After the CA approves your application, it uses its root CA private key to sign the CSR and generates the SSL certificate public key, which is the SSL certificate issued to you. The private key of the SSL certificate is the private key generated when you create the CSR.
        *
        * @param request CreateCsrRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -267,7 +279,7 @@ namespace Cas20200407
       Models::CreateCsrResponse createCsrWithOptions(const Models::CreateCsrRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a certificate signing request (CSR) that contains information about an SSL certificate to apply for, such as the domain names and the certificate holder. You must provide a CSR when you submit a certificate application to a certificate authority (CA).
+       * @summary Creates a certificate signing request (CSR). A CSR is a certificate request file that contains your SSL certificate information, such as the domain names bound to the certificate, and the name and geographic location of the certificate holder. You must provide a CSR when you submit a certificate application to a certificate authority (CA). After the CA approves your application, it uses its root CA private key to sign the CSR and generates the SSL certificate public key, which is the SSL certificate issued to you. The private key of the SSL certificate is the private key generated when you create the CSR.
        *
        * @param request CreateCsrRequest
        * @return CreateCsrResponse
@@ -275,9 +287,9 @@ namespace Cas20200407
       Models::CreateCsrResponse createCsr(const Models::CreateCsrRequest &request);
 
       /**
-       * @summary Creates a certificate deployment task to deploy an SSL certificate to one or more Alibaba Cloud services immediately or at a scheduled time.
+       * @summary Creates certificate deployment tasks to deploy issued SSL certificates to Alibaba Cloud or third-party cloud services. You can run the tasks immediately or at a specified time to provide trusted identity authentication and secure data transmission for your websites.
        *
-       * @description After the task creation is completed, the task will be in the editing state. You need to call the UpdateDeploymentJobStatus interface to change the status to the pending state, otherwise the task will not be executed.
+       * @description After a task is created, it is in the editing state. You must call the UpdateDeploymentJobStatus operation to change the state to pending execution. Otherwise, the task will not be executed.
        *
        * @param request CreateDeploymentJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -286,9 +298,9 @@ namespace Cas20200407
       Models::CreateDeploymentJobResponse createDeploymentJobWithOptions(const Models::CreateDeploymentJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a certificate deployment task to deploy an SSL certificate to one or more Alibaba Cloud services immediately or at a scheduled time.
+       * @summary Creates certificate deployment tasks to deploy issued SSL certificates to Alibaba Cloud or third-party cloud services. You can run the tasks immediately or at a specified time to provide trusted identity authentication and secure data transmission for your websites.
        *
-       * @description After the task creation is completed, the task will be in the editing state. You need to call the UpdateDeploymentJobStatus interface to change the status to the pending state, otherwise the task will not be executed.
+       * @description After a task is created, it is in the editing state. You must call the UpdateDeploymentJobStatus operation to change the state to pending execution. Otherwise, the task will not be executed.
        *
        * @param request CreateDeploymentJobRequest
        * @return CreateDeploymentJobResponse
@@ -313,9 +325,9 @@ namespace Cas20200407
       Models::CreateRollbackTaskResponse createRollbackTask(const Models::CreateRollbackTaskRequest &request);
 
       /**
-       * @summary Issues a single client certificate from the general user certificate repository.
+       * @summary Applies for the issuance of a single client certificate in a general user certificate repository.
        *
-       * @description This API is limited to 10 QPS per user. Exceeding this limit triggers throttling, which can affect your business. Call this API at a reasonable rate to avoid disruption.
+       * @description The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
        *
        * @param request CreateWHClientCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -324,9 +336,9 @@ namespace Cas20200407
       Models::CreateWHClientCertificateResponse createWHClientCertificateWithOptions(const Models::CreateWHClientCertificateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Issues a single client certificate from the general user certificate repository.
+       * @summary Applies for the issuance of a single client certificate in a general user certificate repository.
        *
-       * @description This API is limited to 10 QPS per user. Exceeding this limit triggers throttling, which can affect your business. Call this API at a reasonable rate to avoid disruption.
+       * @description The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
        *
        * @param request CreateWHClientCertificateRequest
        * @return CreateWHClientCertificateResponse
@@ -359,9 +371,9 @@ namespace Cas20200407
       Models::CreateWarehouseResponse createWarehouse(const Models::CreateWarehouseRequest &request);
 
       /**
-       * @summary Decrypts data that was encrypted by using a certificate in a certificate application repository.
+       * @summary Decrypts a certificate in a certificate repository.
        *
-       * @description The queries per second (QPS) limit for this API operation is 10 per user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
+       * @description The queries per second (QPS) limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DecryptRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -370,9 +382,9 @@ namespace Cas20200407
       Models::DecryptResponse decryptWithOptions(const Models::DecryptRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Decrypts data that was encrypted by using a certificate in a certificate application repository.
+       * @summary Decrypts a certificate in a certificate repository.
        *
-       * @description The queries per second (QPS) limit for this API operation is 10 per user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
+       * @description The queries per second (QPS) limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DecryptRequest
        * @return DecryptResponse
@@ -460,7 +472,7 @@ namespace Cas20200407
       Models::DeleteContactResponse deleteContact(const Models::DeleteContactRequest &request);
 
       /**
-       * @summary Deletes a certificate signing request (CSR).
+       * @summary Deletes a certificate signing request (CSR) that is no longer needed.
        *
        * @param request DeleteCsrRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -469,7 +481,7 @@ namespace Cas20200407
       Models::DeleteCsrResponse deleteCsrWithOptions(const Models::DeleteCsrRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a certificate signing request (CSR).
+       * @summary Deletes a certificate signing request (CSR) that is no longer needed.
        *
        * @param request DeleteCsrRequest
        * @return DeleteCsrResponse
@@ -496,10 +508,10 @@ namespace Cas20200407
       /**
        * @summary Deletes an instance.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
        *
        * @param request DeleteInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -510,10 +522,10 @@ namespace Cas20200407
       /**
        * @summary Deletes an instance.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
        *
        * @param request DeleteInstanceRequest
        * @return DeleteInstanceResponse
@@ -546,9 +558,9 @@ namespace Cas20200407
       Models::DeletePCACertResponse deletePCACert(const Models::DeletePCACertRequest &request);
 
       /**
-       * @summary Deletes an expired, revoked, or uploaded certificate.
+       * @summary Deletes expired, revoked, or uploaded certificates.
        *
-       * @description The China single-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation at an appropriate frequency.
+       * @description The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DeleteUserCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -557,9 +569,9 @@ namespace Cas20200407
       Models::DeleteUserCertificateResponse deleteUserCertificateWithOptions(const Models::DeleteUserCertificateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an expired, revoked, or uploaded certificate.
+       * @summary Deletes expired, revoked, or uploaded certificates.
        *
-       * @description The China single-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation at an appropriate frequency.
+       * @description The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DeleteUserCertificateRequest
        * @return DeleteUserCertificateResponse
@@ -609,12 +621,11 @@ namespace Cas20200407
       Models::DeleteWorkerResourceResponse deleteWorkerResource(const Models::DeleteWorkerResourceRequest &request);
 
       /**
-       * @summary Queries the status of a certificate application order, such as domain validation progress.
+       * @summary Queries the status of a specified certificate application order.
        *
-       * @description If you have not completed domain ownership validation after submitting a certificate request, you can call this operation to obtain the information required to complete domain validation. Using the returned domain validation information, you can complete domain validation on the DNS management platform (DNS validation method) or on the domain server (file validation method).
-       * Your certificate request will enter the CA center review stage only after you complete domain validation. After the CA center approves your certificate request, a certificate will be issued to you. If the certificate has been issued, you can call this operation to obtain the issued certificate file and private key content.
-       * <props="china">
-       * For the complete process of requesting a certificate using the resource plan API, see [Process of requesting a certificate using API operations](https://help.aliyun.com/document_detail/204741.html).
+       * @description If you have not completed domain name ownership verification after submitting a certificate application, you can call this operation to obtain the information required to complete the verification. You can complete the domain name verification on the DNS management platform of the domain name (DNS verification) or the domain name server (file verification) based on the returned verification information.
+       * The certificate application enters the review process of the certificate authority (CA) only after you complete the domain name verification. After the CA approves your certificate application, the certificate is issued. If the certificate is already issued, you can call this operation to obtain the issued certificate file and the private key content.
+       * <props="china">For the complete process of applying for a certificate by using the certificate resource plan API, refer to [Process of applying for a certificate by using the API](https://help.aliyun.com/document_detail/204741.html).
        *
        * @param request DescribeCertificateStateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -623,12 +634,11 @@ namespace Cas20200407
       Models::DescribeCertificateStateResponse describeCertificateStateWithOptions(const Models::DescribeCertificateStateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the status of a certificate application order, such as domain validation progress.
+       * @summary Queries the status of a specified certificate application order.
        *
-       * @description If you have not completed domain ownership validation after submitting a certificate request, you can call this operation to obtain the information required to complete domain validation. Using the returned domain validation information, you can complete domain validation on the DNS management platform (DNS validation method) or on the domain server (file validation method).
-       * Your certificate request will enter the CA center review stage only after you complete domain validation. After the CA center approves your certificate request, a certificate will be issued to you. If the certificate has been issued, you can call this operation to obtain the issued certificate file and private key content.
-       * <props="china">
-       * For the complete process of requesting a certificate using the resource plan API, see [Process of requesting a certificate using API operations](https://help.aliyun.com/document_detail/204741.html).
+       * @description If you have not completed domain name ownership verification after submitting a certificate application, you can call this operation to obtain the information required to complete the verification. You can complete the domain name verification on the DNS management platform of the domain name (DNS verification) or the domain name server (file verification) based on the returned verification information.
+       * The certificate application enters the review process of the certificate authority (CA) only after you complete the domain name verification. After the CA approves your certificate application, the certificate is issued. If the certificate is already issued, you can call this operation to obtain the issued certificate file and the private key content.
+       * <props="china">For the complete process of applying for a certificate by using the certificate resource plan API, refer to [Process of applying for a certificate by using the API](https://help.aliyun.com/document_detail/204741.html).
        *
        * @param request DescribeCertificateStateRequest
        * @return DescribeCertificateStateResponse
@@ -805,11 +815,11 @@ namespace Cas20200407
       Models::GetCertificateDetailResponse getCertificateDetail(const Models::GetCertificateDetailRequest &request);
 
       /**
-       * @summary Retrieves the number of certificate resource plans.
+       * @summary Queries the number of certificate resource plans.
        *
-       * @description This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.
-       * ## Rate limit
-       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+       * @description Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.
+       * ## QPS limits
+       * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
        *
        * @param request GetCertificatePackageCountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -818,11 +828,11 @@ namespace Cas20200407
       Models::GetCertificatePackageCountResponse getCertificatePackageCountWithOptions(const Models::GetCertificatePackageCountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the number of certificate resource plans.
+       * @summary Queries the number of certificate resource plans.
        *
-       * @description This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.
-       * ## Rate limit
-       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+       * @description Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.
+       * ## QPS limits
+       * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
        *
        * @param request GetCertificatePackageCountRequest
        * @return GetCertificatePackageCountResponse
@@ -830,7 +840,7 @@ namespace Cas20200407
       Models::GetCertificatePackageCountResponse getCertificatePackageCount(const Models::GetCertificatePackageCountRequest &request);
 
       /**
-       * @summary Retrieves the details of a company.
+       * @summary Retrieves the company details.
        *
        * @param request GetCompanyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -839,7 +849,7 @@ namespace Cas20200407
       Models::GetCompanyResponse getCompanyWithOptions(const Models::GetCompanyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a company.
+       * @summary Retrieves the company details.
        *
        * @param request GetCompanyRequest
        * @return GetCompanyResponse
@@ -849,6 +859,10 @@ namespace Cas20200407
       /**
        * @summary Retrieves a contact.
        *
+       * @description Queries the details of a contact.
+       * ## Rate limit
+       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Plan your calls accordingly.
+       *
        * @param request GetContactRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetContactResponse
@@ -857,6 +871,10 @@ namespace Cas20200407
 
       /**
        * @summary Retrieves a contact.
+       *
+       * @description Queries the details of a contact.
+       * ## Rate limit
+       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Plan your calls accordingly.
        *
        * @param request GetContactRequest
        * @return GetContactResponse
@@ -883,10 +901,10 @@ namespace Cas20200407
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Queries the status information of a Private Certificate Authority (PCA) instance that you purchased through the SSL Certificate Service console by using the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+       * @description Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
        * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request GetInstanceDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -897,10 +915,10 @@ namespace Cas20200407
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Queries the status information of a Private Certificate Authority (PCA) instance that you purchased through the SSL Certificate Service console by using the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+       * @description Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
        * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request GetInstanceDetailRequest
        * @return GetInstanceDetailResponse
@@ -925,12 +943,12 @@ namespace Cas20200407
       Models::GetInstanceSummaryResponse getInstanceSummary(const Models::GetInstanceSummaryRequest &request);
 
       /**
-       * @summary Retrieves the resources that match a certificate.
+       * @summary Queries the matched resources.
        *
-       * @description 本接口用于通过私有 CA 实例的 ID，查询您通过 SSL 证书服务控制台购买的私有 CA 实例的状态信息，例如，CA 实例的状态、包含的证书数量、已签发的证书数量等。
-       * 调用本接口前，您必须已经通过[数字证书管理服务控制台](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist)购买了私有 CA。具体操作，请参见[购买私有 CA](https://help.aliyun.com/document_detail/208553.html)。
-       * ## QPS 限制
-       * 本接口的单用户 QPS 限制为 10 次/秒。超过限制，API 调用将会被限流，这可能影响您的业务，请合理调用。
+       * @description Queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+       * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * ## QPS limits
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request GetMatchedResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -939,12 +957,12 @@ namespace Cas20200407
       Models::GetMatchedResourcesResponse getMatchedResourcesWithOptions(const Models::GetMatchedResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the resources that match a certificate.
+       * @summary Queries the matched resources.
        *
-       * @description 本接口用于通过私有 CA 实例的 ID，查询您通过 SSL 证书服务控制台购买的私有 CA 实例的状态信息，例如，CA 实例的状态、包含的证书数量、已签发的证书数量等。
-       * 调用本接口前，您必须已经通过[数字证书管理服务控制台](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist)购买了私有 CA。具体操作，请参见[购买私有 CA](https://help.aliyun.com/document_detail/208553.html)。
-       * ## QPS 限制
-       * 本接口的单用户 QPS 限制为 10 次/秒。超过限制，API 调用将会被限流，这可能影响您的业务，请合理调用。
+       * @description Queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+       * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * ## QPS limits
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
        *
        * @param request GetMatchedResourcesRequest
        * @return GetMatchedResourcesResponse
@@ -975,7 +993,11 @@ namespace Cas20200407
       Models::GetRiskCountResponse getRiskCount();
 
       /**
-       * @summary Queries the processing result and status of a submitted certificate application.
+       * @summary Queries the submission result of a certificate application.
+       *
+       * @description This operation queries the submission result of a certificate application.
+       * ## QPS limit
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request GetTaskAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -984,7 +1006,11 @@ namespace Cas20200407
       Models::GetTaskAttributeResponse getTaskAttributeWithOptions(const Models::GetTaskAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the processing result and status of a submitted certificate application.
+       * @summary Queries the submission result of a certificate application.
+       *
+       * @description This operation queries the submission result of a certificate application.
+       * ## QPS limit
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request GetTaskAttributeRequest
        * @return GetTaskAttributeResponse
@@ -1247,12 +1273,12 @@ namespace Cas20200407
       Models::ListDeploymentJobResourceResponse listDeploymentJobResource(const Models::ListDeploymentJobResourceRequest &request);
 
       /**
-       * @summary Retrieves a list of instances.
+       * @summary Queries the list of instances.
        *
-       * @description Queries the status information of Private Certificate Authority (PCA) instances that you purchased through the SSL Certificate console by specifying the IDs of the private CA instances. For example, you can query the status of a CA instance, the number of digital certificates included, and the number of digital certificates issued.
-       * Before invoking this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
        *
        * @param request ListInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1261,12 +1287,12 @@ namespace Cas20200407
       Models::ListInstancesResponse listInstancesWithOptions(const Models::ListInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of instances.
+       * @summary Queries the list of instances.
        *
-       * @description Queries the status information of Private Certificate Authority (PCA) instances that you purchased through the SSL Certificate console by specifying the IDs of the private CA instances. For example, you can query the status of a CA instance, the number of digital certificates included, and the number of digital certificates issued.
-       * Before invoking this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
        *
        * @param request ListInstancesRequest
        * @return ListInstancesResponse
@@ -1274,12 +1300,12 @@ namespace Cas20200407
       Models::ListInstancesResponse listInstances(const Models::ListInstancesRequest &request);
 
       /**
-       * @summary Retrieves a list of tag keys and values.
+       * @summary Queries the list of tag keys and values.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as appropriate.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Make API invocations at a reasonable rate.
        *
        * @param request ListTagKeysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1288,12 +1314,12 @@ namespace Cas20200407
       Models::ListTagKeysResponse listTagKeysWithOptions(const Models::ListTagKeysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of tag keys and values.
+       * @summary Queries the list of tag keys and values.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as appropriate.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Make API invocations at a reasonable rate.
        *
        * @param request ListTagKeysRequest
        * @return ListTagKeysResponse
@@ -1301,12 +1327,12 @@ namespace Cas20200407
       Models::ListTagKeysResponse listTagKeys(const Models::ListTagKeysRequest &request);
 
       /**
-       * @summary Retrieves the tags associated with a resource.
+       * @summary Queries the tags associated with a resource.
        *
-       * @description This operation queries the status information of a private Certificate Authority (CA) instance that you purchased through the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of digital certificates included, and the number of digital certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation appropriately.
+       * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * ## Rate limit
+       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
        *
        * @param request ListTagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1315,12 +1341,12 @@ namespace Cas20200407
       Models::ListTagResourcesResponse listTagResourcesWithOptions(const Models::ListTagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the tags associated with a resource.
+       * @summary Queries the tags associated with a resource.
        *
-       * @description This operation queries the status information of a private Certificate Authority (CA) instance that you purchased through the SSL Certificate console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of digital certificates included, and the number of digital certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation appropriately.
+       * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * ## Rate limit
+       * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
        *
        * @param request ListTagResourcesRequest
        * @return ListTagResourcesResponse
@@ -1328,11 +1354,11 @@ namespace Cas20200407
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
-       * @summary Retrieves the list of managed orders.
+       * @summary Queries the list of managed orders.
        *
-       * @description Queries the managed orders for a certificate or order.
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+       * @description This operation queries the managed orders for a certificate or an order.
+       * ## QPS limits
+       * The queries per second (QPS) limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate.
        *
        * @param request ListTrusteeOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1341,11 +1367,11 @@ namespace Cas20200407
       Models::ListTrusteeOrderResponse listTrusteeOrderWithOptions(const Models::ListTrusteeOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of managed orders.
+       * @summary Queries the list of managed orders.
        *
-       * @description Queries the managed orders for a certificate or order.
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+       * @description This operation queries the managed orders for a certificate or an order.
+       * ## QPS limits
+       * The queries per second (QPS) limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate.
        *
        * @param request ListTrusteeOrderRequest
        * @return ListTrusteeOrderResponse
@@ -1355,9 +1381,9 @@ namespace Cas20200407
       /**
        * @summary Queries the list of user certificates or orders.
        *
-       * @description This operation is used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+       * @description This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+       * ## QPS limits
+       * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
        *
        * @param request ListUserCertificateOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1368,9 +1394,9 @@ namespace Cas20200407
       /**
        * @summary Queries the list of user certificates or orders.
        *
-       * @description This operation is used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
-       * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+       * @description This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+       * ## QPS limits
+       * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
        *
        * @param request ListUserCertificateOrderRequest
        * @return ListUserCertificateOrderResponse
@@ -1439,6 +1465,10 @@ namespace Cas20200407
       /**
        * @summary Refunds an instance within 7 days.
        *
+       * @description This operation refunds an instance within 7 days. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
+       * ## QPS limit
+       * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+       *
        * @param request RefundInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return RefundInstanceResponse
@@ -1447,6 +1477,10 @@ namespace Cas20200407
 
       /**
        * @summary Refunds an instance within 7 days.
+       *
+       * @description This operation refunds an instance within 7 days. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
+       * ## QPS limit
+       * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request RefundInstanceRequest
        * @return RefundInstanceResponse
@@ -1523,7 +1557,7 @@ namespace Cas20200407
       Models::RevokeWHClientCertificateResponse revokeWHClientCertificate(const Models::RevokeWHClientCertificateRequest &request);
 
       /**
-       * @summary Shares a certificate.
+       * @summary Shares a certificate. Notes: 1) The definition and configuration methods of a company entity, such as through enterprise financial management or a resource directory. 2) The constraint that the source and target accounts must belong to the same company entity. 3) How to query the company entity association of the current account by calling the ListCompanies API.
        *
        * @param request ShareCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1532,7 +1566,7 @@ namespace Cas20200407
       Models::ShareCertificateResponse shareCertificateWithOptions(const Models::ShareCertificateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Shares a certificate.
+       * @summary Shares a certificate. Notes: 1) The definition and configuration methods of a company entity, such as through enterprise financial management or a resource directory. 2) The constraint that the source and target accounts must belong to the same company entity. 3) How to query the company entity association of the current account by calling the ListCompanies API.
        *
        * @param request ShareCertificateRequest
        * @return ShareCertificateResponse
@@ -1565,12 +1599,12 @@ namespace Cas20200407
       Models::SignResponse sign(const Models::SignRequest &request);
 
       /**
-       * @summary Adds resource tags.
+       * @summary Adds tags to a resource.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of SSL certificates included, and the number of SSL certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
        *
        * @param request TagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1579,12 +1613,12 @@ namespace Cas20200407
       Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds resource tags.
+       * @summary Adds tags to a resource.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased in the Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of SSL certificates included, and the number of SSL certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+       * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
        *
        * @param request TagResourcesRequest
        * @return TagResourcesResponse
@@ -1594,10 +1628,10 @@ namespace Cas20200407
       /**
        * @summary Removes tags.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased through the SSL Certificate console by using the ID of the private CA instance. The status information includes the CA instance status, the number of digital certificates included, and the number of digital certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the total number of digital certificates, and the number of issued digital certificates.
+       * Before you invoke this operation, you must purchase a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the operation at a reasonable rate.
        *
        * @param request UntagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1608,10 +1642,10 @@ namespace Cas20200407
       /**
        * @summary Removes tags.
        *
-       * @description Queries the status information of a private Certificate Authority (CA) instance that you purchased through the SSL Certificate console by using the ID of the private CA instance. The status information includes the CA instance status, the number of digital certificates included, and the number of digital certificates issued.
-       * Before you invoke this operation, you must have purchased a private CA through the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+       * @description This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the total number of digital certificates, and the number of issued digital certificates.
+       * Before you invoke this operation, you must purchase a private CA in the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
        * ## QPS limit
-       * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+       * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the operation at a reasonable rate.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse
@@ -1619,7 +1653,7 @@ namespace Cas20200407
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
-       * @summary Updates company information.
+       * @summary Updates the company information.
        *
        * @param request UpdateCompanyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1628,7 +1662,7 @@ namespace Cas20200407
       Models::UpdateCompanyResponse updateCompanyWithOptions(const Models::UpdateCompanyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates company information.
+       * @summary Updates the company information.
        *
        * @param request UpdateCompanyRequest
        * @return UpdateCompanyResponse
@@ -1780,9 +1814,9 @@ namespace Cas20200407
       Models::UploadPCACertResponse uploadPCACert(const Models::UploadPCACertRequest &request);
 
       /**
-       * @summary Uploads a certificate, including a standard SM certificate or a non-SM certificate.
+       * @summary Uploads a certificate, including standard ShangMi (SM) or non-ShangMi certificates.
        *
-       * @description The maximum number of calls per user is 100 per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
+       * @description The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request UploadUserCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1791,9 +1825,9 @@ namespace Cas20200407
       Models::UploadUserCertificateResponse uploadUserCertificateWithOptions(const Models::UploadUserCertificateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uploads a certificate, including a standard SM certificate or a non-SM certificate.
+       * @summary Uploads a certificate, including standard ShangMi (SM) or non-ShangMi certificates.
        *
-       * @description The maximum number of calls per user is 100 per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
+       * @description The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request UploadUserCertificateRequest
        * @return UploadUserCertificateResponse

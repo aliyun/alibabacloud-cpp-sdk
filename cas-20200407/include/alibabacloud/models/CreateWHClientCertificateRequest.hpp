@@ -186,83 +186,71 @@ namespace Models
 
 
   protected:
-    // The expiration time of the client certificate, specified as a Unix timestamp in seconds.
+    // The expiration time of the client certificate. The value is a UNIX timestamp. Unit: seconds.
     // 
-    // > The `BeforeTime` and `AfterTime` parameters must be specified together or not at all.
+    // > The BeforeTime and AfterTime parameters must be both empty or both specified.
     shared_ptr<int64_t> afterTime_ {};
-    // The key algorithm for the client certificate. The format is `<encryption_algorithm>_<key_length>`. Valid values:
+    // The key algorithm of the client certificate. The key algorithm is in the `<Encryption algorithm>_<Key length>` format. Valid values:
     // 
-    // - **RSA_1024**: The corresponding signature algorithm is Sha256WithRSA.
+    // - **RSA_1024**: The signature algorithm is Sha256WithRSA.
+    // - **RSA_2048**: The signature algorithm is Sha256WithRSA.
+    // - **RSA_4096**: The signature algorithm is Sha256WithRSA.
+    // - **ECC_256**: The signature algorithm is Sha256WithECDSA.
+    // - **ECC_384**: The signature algorithm is Sha256WithECDSA.
+    // - **ECC_512**: The signature algorithm is Sha256WithECDSA.
+    // - **SM2_256**: The signature algorithm is SM3WithSM2.
     // 
-    // - **RSA_2048**: The corresponding signature algorithm is Sha256WithRSA.
-    // 
-    // - **RSA_4096**: The corresponding signature algorithm is Sha256WithRSA.
-    // 
-    // - **ECC_256**: The corresponding signature algorithm is Sha256WithECDSA.
-    // 
-    // - **ECC_384**: The corresponding signature algorithm is Sha256WithECDSA.
-    // 
-    // - **ECC_512**: The corresponding signature algorithm is Sha256WithECDSA.
-    // 
-    // - **SM2_256**: The corresponding signature algorithm is SM3WithSM2.
-    // 
-    // The encryption algorithm of the client certificate must match that of the issuing subordinate CA certificate, but the key lengths can differ. For example, if the key algorithm of the subordinate CA certificate is RSA_2048, the key algorithm for the client certificate must be one of RSA_1024, RSA_2048, or RSA_4096.
+    // The encryption algorithm of the client certificate must be the same as that of the subordinate CA certificate, but the key length can be different. For example, if the key algorithm of the subordinate CA certificate is RSA_2048, the key algorithm of the client certificate must be RSA_1024, RSA_2048, or RSA_4096.
     shared_ptr<string> algorithm_ {};
-    // The issuance time of the client certificate, as a Unix timestamp in seconds. If omitted, this defaults to the time of the API call.
+    // The issuance time of the client certificate. The value is a UNIX timestamp. Default value: the time when you call this operation. Unit: seconds.
     // 
-    // > The `BeforeTime` and `AfterTime` parameters must be specified together or not at all.
+    // > The BeforeTime and AfterTime parameters must be both empty or both specified.
     shared_ptr<int64_t> beforeTime_ {};
-    // The common name of the client certificate. Supports Chinese, English, and other characters.
+    // The common name of the client certificate. Chinese and English characters are supported.
     shared_ptr<string> commonName_ {};
-    // The country where the organization is located.
+    // The country where the company or organization of the user who purchases the certificate is located.
     shared_ptr<string> country_ {};
-    // The content of the certificate signing request (CSR). You can generate a CSR with tools like OpenSSL or Keytool.
+    // The content of the certificate signing request (CSR). You can use OpenSSL or Keytool to generate a CSR.
     shared_ptr<string> csr_ {};
-    // The validity period of the client certificate, in days.
+    // The validity period of the client certificate. Unit: days.
     // 
-    // You cannot leave the `Days`, `BeforeTime`, and `AfterTime` parameters all empty. The `BeforeTime` and `AfterTime` parameters must be specified together or not at all.
+    // The Days, BeforeTime, and AfterTime parameters cannot be left empty at the same time. The BeforeTime and AfterTime parameters must be both empty or both specified. The configuration rules are as follows:
     // 
-    // - If you specify the `Days` parameter, specifying `BeforeTime` and `AfterTime` is optional.
+    // - If you specify the Days parameter, you can choose to specify or not specify the BeforeTime and AfterTime parameters.
+    // - If you do not specify the Days parameter, you must specify the BeforeTime and AfterTime parameters.
     // 
-    // - If you do not specify the `Days` parameter, you must specify both `BeforeTime` and `AfterTime`.
     // 
-    // > If you specify `Days`, `BeforeTime`, and `AfterTime` simultaneously, the `Days` parameter takes precedence in determining the validity period.
+    // > If you specify the Days, BeforeTime, and AfterTime parameters at the same time, the validity period of the client certificate is subject to the value of the Days parameter.
     shared_ptr<int64_t> days_ {};
-    // Specifies which certificate content to return in the response.
-    // 
-    // - **0**: Does not return the certificate (default).
-    // 
-    // - **1**: Returns the certificate.
-    // 
-    // - **2**: Returns the certificate and its certificate chain.
+    // Specifies whether to immediately return the digital certificate. Valid values:
+    // - **0**: No. This is the default value.
+    // - **1**: Yes, return the certificate.
+    // - **2**: Yes, return the certificate and its certificate chain.
     shared_ptr<int64_t> immediately_ {};
-    // The city where the organization is located. Chinese, English, and other characters are supported.
+    // The name of the city where the organization is located. Chinese and English characters are supported.
     shared_ptr<string> locality_ {};
-    // The validity period of the certificate, in months.
+    // The certificate validity period. Unit: months.
     shared_ptr<int64_t> months_ {};
-    // The organization name associated with the root CA certificate, typically your company or enterprise name. Supports Chinese, English, and other characters.
+    // The name of the organization associated with the root CA certificate. The organization corresponds to your enterprise or institution. Chinese and English characters are supported.
     shared_ptr<string> organization_ {};
-    // The name of the department or business unit within the organization.
+    // The name of the company or organization to which the certificate belongs.
     shared_ptr<string> organizationUnit_ {};
-    // The unique identifier of the issuing subordinate CA certificate.
+    // The unique identifier of the subordinate CA certificate that issues the client certificate.
     // 
     // This parameter is required.
     shared_ptr<string> parentIdentifier_ {};
-    // The type of the subject alternative name (SAN) for the client certificate. Valid values:
+    // The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:
     // 
-    // - **1**: email address.
-    // 
-    // - **2**: domain name.
-    // 
+    // - **1**: Email address.
+    // - **2**: Domain name.
     // - **6**: Uniform Resource Identifier (URI).
-    // 
     // - **7**: IP address.
     shared_ptr<int64_t> sanType_ {};
-    // The value of the SAN extension. To specify multiple values, separate them with commas (,).
+    // The specific SAN of the client certificate. You can specify multiple SANs. Separate multiple SANs with commas (,).
     shared_ptr<string> sanValue_ {};
-    // The province, municipality, or autonomous region where the organization is located. Chinese, English, and other characters are supported.
+    // The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported.
     shared_ptr<string> state_ {};
-    // The validity period of the certificate, in years.
+    // The certificate validity period. Unit: years.
     shared_ptr<int64_t> years_ {};
   };
 

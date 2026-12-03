@@ -160,17 +160,17 @@ namespace Models
   protected:
     // The city.
     shared_ptr<string> city_ {};
-    // The address of the company.
+    // The company address.
     shared_ptr<string> companyAddress_ {};
     // The company code.
     shared_ptr<string> companyCode_ {};
-    // The email address of the company.
+    // The company email address.
     shared_ptr<string> companyEmail_ {};
     // The company ID.
     shared_ptr<int64_t> companyId_ {};
     // The name of the company or organization.
     shared_ptr<string> companyName_ {};
-    // The phone number of the company.
+    // The company phone number.
     shared_ptr<string> companyPhone_ {};
     // The company type.
     shared_ptr<int32_t> companyType_ {};

@@ -141,19 +141,19 @@ namespace Models
 
 
   protected:
-    // The page number of the current page displayed in a paged query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries returned in this query.
+    // The maximum number of results returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. An empty value of NextToken indicates that there is no next page.
+    // The token used to start the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The maximum number of entries per page in a paged query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of tag keys.
     shared_ptr<vector<ListTagKeysResponseBody::TagKeys>> tagKeys_ {};
-    // The total number of entries in the list.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

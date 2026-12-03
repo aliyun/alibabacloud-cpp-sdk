@@ -57,16 +57,13 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request. Alibaba Cloud generates this ID for each request. Use this ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The error message.
+    // The failure message.
     shared_ptr<string> taskMessage_ {};
-    // The result of the task.
-    // 
-    // - success: The submission is successful.
-    // 
+    // The task result. Valid values:
+    // - success: The submission succeeded.
     // - processing: The submission is in progress.
-    // 
     // - failed: The submission failed.
     shared_ptr<string> taskStatus_ {};
   };

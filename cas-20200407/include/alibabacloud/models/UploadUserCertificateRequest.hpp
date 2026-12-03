@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(EncryptCert, encryptCert_);
       DARABONBA_PTR_TO_JSON(EncryptPrivateKey, encryptPrivateKey_);
+      DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Key, key_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(EncryptCert, encryptCert_);
       DARABONBA_PTR_FROM_JSON(EncryptPrivateKey, encryptPrivateKey_);
+      DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Key, key_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
@@ -93,8 +95,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->cert_ == nullptr
-        && this->clientToken_ == nullptr && this->encryptCert_ == nullptr && this->encryptPrivateKey_ == nullptr && this->key_ == nullptr && this->name_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->signCert_ == nullptr && this->signPrivateKey_ == nullptr && this->tags_ == nullptr; };
+        && this->clientToken_ == nullptr && this->encryptCert_ == nullptr && this->encryptPrivateKey_ == nullptr && this->instanceId_ == nullptr && this->key_ == nullptr
+        && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->signCert_ == nullptr && this->signPrivateKey_ == nullptr && this->tags_ == nullptr; };
     // cert Field Functions 
     bool hasCert() const { return this->cert_ != nullptr;};
     void deleteCert() { this->cert_ = nullptr;};
@@ -121,6 +123,13 @@ namespace Models
     void deleteEncryptPrivateKey() { this->encryptPrivateKey_ = nullptr;};
     inline string getEncryptPrivateKey() const { DARABONBA_PTR_GET_DEFAULT(encryptPrivateKey_, "") };
     inline UploadUserCertificateRequest& setEncryptPrivateKey(string encryptPrivateKey) { DARABONBA_PTR_SET_VALUE(encryptPrivateKey_, encryptPrivateKey) };
+
+
+    // instanceId Field Functions 
+    bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+    void deleteInstanceId() { this->instanceId_ = nullptr;};
+    inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+    inline UploadUserCertificateRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
     // key Field Functions 
@@ -168,26 +177,28 @@ namespace Models
 
 
   protected:
-    // The content of the non-SM certificate in PEM format.
+    // The content of a non-ShangMi certificate in PEM format.
     shared_ptr<string> cert_ {};
-    // The client token used to ensure the idempotence of the request.
+    // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+    // The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
     shared_ptr<string> encryptCert_ {};
-    // The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+    // The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
     shared_ptr<string> encryptPrivateKey_ {};
-    // The private key of the non-SM certificate in PEM format.
+    // The identifier of the upload instance after certificate upload hosting is enabled.
+    shared_ptr<string> instanceId_ {};
+    // The private key content of a non-ShangMi certificate in PEM format.
     shared_ptr<string> key_ {};
-    // The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.
+    // The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
     // > Certificate names must be unique within the same account.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+    // The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
     shared_ptr<string> signCert_ {};
-    // The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+    // The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
     shared_ptr<string> signPrivateKey_ {};
     // The list of tags.
     shared_ptr<vector<UploadUserCertificateRequest::Tags>> tags_ {};

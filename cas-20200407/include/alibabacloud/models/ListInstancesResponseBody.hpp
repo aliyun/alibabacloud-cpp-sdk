@@ -46,6 +46,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const InstanceList& obj) { 
         DARABONBA_PTR_TO_JSON(AutoReissue, autoReissue_);
+        DARABONBA_PTR_TO_JSON(AutoRenewalStatus, autoRenewalStatus_);
         DARABONBA_PTR_TO_JSON(Brand, brand_);
         DARABONBA_PTR_TO_JSON(CertIdentifier, certIdentifier_);
         DARABONBA_PTR_TO_JSON(CertificateDomain, certificateDomain_);
@@ -75,6 +76,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, InstanceList& obj) { 
         DARABONBA_PTR_FROM_JSON(AutoReissue, autoReissue_);
+        DARABONBA_PTR_FROM_JSON(AutoRenewalStatus, autoRenewalStatus_);
         DARABONBA_PTR_FROM_JSON(Brand, brand_);
         DARABONBA_PTR_FROM_JSON(CertIdentifier, certIdentifier_);
         DARABONBA_PTR_FROM_JSON(CertificateDomain, certificateDomain_);
@@ -114,17 +116,24 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->autoReissue_ == nullptr
-        && this->brand_ == nullptr && this->certIdentifier_ == nullptr && this->certificateDomain_ == nullptr && this->certificateId_ == nullptr && this->certificateName_ == nullptr
-        && this->certificateNotAfter_ == nullptr && this->certificateNotBefore_ == nullptr && this->certificateRevokeTime_ == nullptr && this->certificateStatus_ == nullptr && this->certificateType_ == nullptr
-        && this->domain_ == nullptr && this->fullDomainCount_ == nullptr && this->instanceEndTime_ == nullptr && this->instanceId_ == nullptr && this->instanceStartTime_ == nullptr
-        && this->instanceType_ == nullptr && this->keyAlgorithm_ == nullptr && this->orderEndTime_ == nullptr && this->orderStartTime_ == nullptr && this->pendingResult_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr && this->usingProductList_ == nullptr && this->versionType_ == nullptr
-        && this->wildcardDomainCount_ == nullptr; };
+        && this->autoRenewalStatus_ == nullptr && this->brand_ == nullptr && this->certIdentifier_ == nullptr && this->certificateDomain_ == nullptr && this->certificateId_ == nullptr
+        && this->certificateName_ == nullptr && this->certificateNotAfter_ == nullptr && this->certificateNotBefore_ == nullptr && this->certificateRevokeTime_ == nullptr && this->certificateStatus_ == nullptr
+        && this->certificateType_ == nullptr && this->domain_ == nullptr && this->fullDomainCount_ == nullptr && this->instanceEndTime_ == nullptr && this->instanceId_ == nullptr
+        && this->instanceStartTime_ == nullptr && this->instanceType_ == nullptr && this->keyAlgorithm_ == nullptr && this->orderEndTime_ == nullptr && this->orderStartTime_ == nullptr
+        && this->pendingResult_ == nullptr && this->resourceGroupId_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr && this->usingProductList_ == nullptr
+        && this->versionType_ == nullptr && this->wildcardDomainCount_ == nullptr; };
       // autoReissue Field Functions 
       bool hasAutoReissue() const { return this->autoReissue_ != nullptr;};
       void deleteAutoReissue() { this->autoReissue_ = nullptr;};
       inline string getAutoReissue() const { DARABONBA_PTR_GET_DEFAULT(autoReissue_, "") };
       inline InstanceList& setAutoReissue(string autoReissue) { DARABONBA_PTR_SET_VALUE(autoReissue_, autoReissue) };
+
+
+      // autoRenewalStatus Field Functions 
+      bool hasAutoRenewalStatus() const { return this->autoRenewalStatus_ != nullptr;};
+      void deleteAutoRenewalStatus() { this->autoRenewalStatus_ = nullptr;};
+      inline string getAutoRenewalStatus() const { DARABONBA_PTR_GET_DEFAULT(autoRenewalStatus_, "") };
+      inline InstanceList& setAutoRenewalStatus(string autoRenewalStatus) { DARABONBA_PTR_SET_VALUE(autoRenewalStatus_, autoRenewalStatus) };
 
 
       // brand Field Functions 
@@ -312,17 +321,21 @@ namespace Models
 
 
     protected:
-      // Indicates whether automatic managed renewal is enabled. Valid values:
+      // Indicates whether automatic management is enabled. Valid values:
       // - enable: Enabled.
-      // - disable: Not enabled.
+      // - disable: Disabled.
       shared_ptr<string> autoReissue_ {};
+      // The auto-renewal status. Valid values:
+      // - **enable**: Auto-renewal.
+      // - **disable**: Manual renewal. You will receive a notification in the console before the instance expires.
+      shared_ptr<string> autoRenewalStatus_ {};
       // The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
       shared_ptr<string> brand_ {};
-      // The global certificate ID, in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services. Valid values:
-      // - For the China site: certificate ID + "-cn-hangzhou".
-      // - For the China site (Chinese): certificate ID + "-ap-southeast-1".
+      // The global certificate ID. The format is Certificate ID + "-" + Site region ID. It is commonly used in various Alibaba Cloud services.
+      // - For the China site, the format is Certificate ID + "-cn-hangzhou".
+      // - For the international site, the format is Certificate ID + "-ap-southeast-1".
       // 
-      // For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the China site (Chinese) is "123-ap-southeast-1".
+      // For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
       shared_ptr<string> certIdentifier_ {};
       // The domain name of the latest issued certificate.
       shared_ptr<string> certificateDomain_ {};
@@ -330,31 +343,33 @@ namespace Models
       shared_ptr<int64_t> certificateId_ {};
       // The certificate name.
       shared_ptr<string> certificateName_ {};
-      // The end time of the latest certificate. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+      // The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
       shared_ptr<int64_t> certificateNotAfter_ {};
-      // The start time of the latest certificate. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+      // The start time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
       shared_ptr<int64_t> certificateNotBefore_ {};
-      // The revocation time of the latest certificate. The value is a UNIX timestamp in seconds.
+      // The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
       shared_ptr<int64_t> certificateRevokeTime_ {};
-      // The status of the certificate. Valid values:
+      // The certificate status. Valid values:
       // - **issued**: Issued.
       // - **revoked**: Revoked.
-      // - **willExpire**: About to expire.
+      // - **willExpire**: Expiring soon.
       // - **expired**: Expired.
       shared_ptr<string> certificateStatus_ {};
-      // The type of the certificate. Valid values: DV, OV, and EV.
+      // The certificate type. Valid values: DV, OV, and EV.
       shared_ptr<string> certificateType_ {};
-      // The domain name attached to the certificate.
+      // The domain name bound to the certificate.
       shared_ptr<string> domain_ {};
-      // The number of exact-match domain names.
+      // The number of exact domain names.
       shared_ptr<int32_t> fullDomainCount_ {};
-      // The expiration time of the instance. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+      // The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
       shared_ptr<int64_t> instanceEndTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The start time of the instance. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+      // The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
       shared_ptr<int64_t> instanceStartTime_ {};
-      // The instance type. Valid values: BUY (official certificate) and TEST (test certificate).
+      // The instance type. Valid values:
+      // - BUY: Official certificate.
+      // - TEST: Test certificate.
       shared_ptr<string> instanceType_ {};
       // The certificate algorithm. Default value: RSA_2048. Valid values:
       // - **RSA_2048**
@@ -363,28 +378,28 @@ namespace Models
       // - **ECC_256**
       // - **SM2**
       shared_ptr<string> keyAlgorithm_ {};
-      // The end time when the instance was purchased. The value is a UNIX timestamp in seconds. This value is used to determine the purchase duration of the instance.
+      // The end time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
       shared_ptr<int64_t> orderEndTime_ {};
-      // The start time when the instance was purchased. The value is a UNIX timestamp in seconds. This value is used to determine the refund time limit.
+      // The start time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the refund time limit.
       shared_ptr<int64_t> orderStartTime_ {};
       // The result returned by the CA during the last certificate operation.
       shared_ptr<string> pendingResult_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The purchased instance specification.
+      // The specifications of the purchased instance.
       shared_ptr<string> spec_ {};
       // The instance status. Valid values:
-      // - **inactive**: Pending use.
-      // - **pending**: Under review. The latest certificate commit is under review.
-      // - **willExpire**: The instance is about to expire.
-      // - **expired**: The instance has expired.
+      // - **inactive**: Pending.
+      // - **pending**: Under review. The latest certificate is submitted for review.
+      // - **willExpire**: Expiring soon.
+      // - **expired**: Expired.
       // - **refund**: Refunded.
       // - **normal**: Normal.
-      // - **closed**: Shutdown and unavailable.
+      // - **closed**: Closed. The instance cannot be used.
       shared_ptr<string> status_ {};
-      // The deployment list of cloud services for the latest certificate.
+      // The list of cloud services where the latest certificate is deployed.
       shared_ptr<vector<string>> usingProductList_ {};
-      // The version type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
+      // The edition. Valid values: basic, standard, professional, and ultimate.
       shared_ptr<string> versionType_ {};
       // The number of wildcard domain names.
       shared_ptr<int32_t> wildcardDomainCount_ {};
@@ -445,17 +460,17 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paging query.
+    // The current page number displayed during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The number of instances for which managed renewal is not enabled.
+    // The number of unmanaged instances.
     shared_ptr<int64_t> disableReissueCount_ {};
-    // The number of instances for which managed renewal is enabled.
+    // The number of managed instances.
     shared_ptr<int64_t> enableReissueCount_ {};
     // The list of instances.
     shared_ptr<vector<ListInstancesResponseBody::InstanceList>> instanceList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The number of records displayed per page.
+    // The number of records returned on each page.
     shared_ptr<int32_t> showSize_ {};
     // The total number of instances.
     shared_ptr<int64_t> totalCount_ {};

@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> csr_ {};
-    // The content of the certificate\\"s private key in PEM format.
+    // The content of the certificate\"s private key in PEM format.
     shared_ptr<string> key_ {};
     // The name of the CSR. The name can be up to 50 characters long and can contain uppercase letters (A–Z), lowercase letters (a–z), digits (0–9), underscores (_), and hyphens (-).
     shared_ptr<string> name_ {};

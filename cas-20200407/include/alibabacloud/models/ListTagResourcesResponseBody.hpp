@@ -164,9 +164,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return. Default value: 20.
+    // The maximum number of results to return. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If this parameter is empty, no more results exist.
+    // The token for the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -187,11 +187,11 @@ namespace Models
       shared_ptr<string> companyEmail_ {};
       // The company ID.
       shared_ptr<int64_t> companyId_ {};
-      // The name of the company or organization.
+      // The company or organization name.
       shared_ptr<string> companyName_ {};
       // The company phone number.
       shared_ptr<string> companyPhone_ {};
-      // The company code.
+      // The company type.
       shared_ptr<int32_t> companyType_ {};
       // The country code.
       shared_ptr<string> countryCode_ {};
@@ -247,11 +247,11 @@ namespace Models
   protected:
     // The list of companies.
     shared_ptr<vector<ListCompaniesResponseBody::CompanyList>> companyList_ {};
-    // Settings the page number of the current page in a paged query for paging. Default value: 1.
+    // The current page number during paging. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of certificates to display per page in a paged query. Default value: 10.
+    // The number of certificates to display on each page during paging. Default value: 10.
     shared_ptr<int32_t> showSize_ {};
     // The total number of search results.
     shared_ptr<int32_t> totalCount_ {};

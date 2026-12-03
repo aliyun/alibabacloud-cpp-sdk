@@ -75,25 +75,23 @@ namespace Models
 
 
   protected:
-    // The list of primary key identifiers to be synchronized to Certificate Management Service. Separate multiple IDs with commas (,).
+    // The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> ids_ {};
-    // The language type for the request and the received message. Valid values:
-    // 
+    // Specifies the language of the request and response. Valid values:
     // - **zh**: Chinese
-    // 
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The business code of message notification. The value is fixed as ssl.
+    // The business code for message notifications. The value is fixed to ssl.
     shared_ptr<string> noticeBiz_ {};
-    // Specifies whether to enable message notification.
-    // \\--enable: enables message notification.
-    // \\--disable: disables message notification.
+    // Specifies whether to enable message notifications. Valid values:
+    // - --enable: Enabled.
+    // - --disable: Disabled.
     // 
     // This parameter is required.
     shared_ptr<string> noticeStatus_ {};
-    // The source IP address of the request.
+    // Specifies the source IP address of the request.
     shared_ptr<string> sourceIp_ {};
   };
 

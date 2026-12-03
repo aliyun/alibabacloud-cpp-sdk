@@ -38,9 +38,8 @@ namespace Models
 
 
   protected:
-    // The ID of the order.
-    // 
-    // > Call [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) to obtain this ID.
+    // The order ID.
+    // > You can obtain the ID by calling the [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};

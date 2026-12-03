@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The contact ID.
+    // The ID of the contact.
     shared_ptr<int64_t> contactId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

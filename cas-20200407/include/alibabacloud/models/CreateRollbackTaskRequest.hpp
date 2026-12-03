@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the deployment task.
+    // The ID of the deployment job.
     // 
     // This parameter is required.
     shared_ptr<int64_t> jobId_ {};

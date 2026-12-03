@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The company ID.
     shared_ptr<int64_t> companyId_ {};
-    // The page number of the current page. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The search keyword. For example, a keyword for the company name, province, country code, or city.
+    // The search keyword, such as the company name, province, country code, or city.
     shared_ptr<string> keyword_ {};
-    // The number of contacts to display per page in a paged query.
+    // The number of contacts to display on each page during paging.
     shared_ptr<int32_t> showSize_ {};
   };
 

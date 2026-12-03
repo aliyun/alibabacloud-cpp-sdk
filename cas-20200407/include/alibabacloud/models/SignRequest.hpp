@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The unique identifier of the certificate. You can get this value by calling the [ListCert](https://help.aliyun.com/document_detail/455806.html) operation.
     // 
-    // - The identifier of an SSL certificate is typically in the format \\"{Certificate ID}-cn-hangzhou\\".
+    // - The identifier of an SSL certificate is typically in the format \"{Certificate ID}-cn-hangzhou\".
     // 
     // - For a PCA certificate, this is the Identifier from the corresponding private certificate.
     shared_ptr<string> certIdentifier_ {};

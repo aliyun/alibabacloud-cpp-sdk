@@ -94,13 +94,13 @@ namespace Models
 
 
   protected:
-    // The page number of the current page displayed in a paged query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries in the result set. Default value: 20.
+    // The maximum number of results to return for a paged query. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. An empty value of NextToken indicates that there is no next page.
+    // The token used to start the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The maximum number of entries per page in a paged query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
     // 
@@ -108,7 +108,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The resource type. The value is fixed as **instance**.
+    // The resource type. Set the value to **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

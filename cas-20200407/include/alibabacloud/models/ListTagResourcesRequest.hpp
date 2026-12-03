@@ -133,21 +133,21 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return. Default value: 20.
+    // The maximum number of results to return. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If this parameter is empty, no more results exist.
+    // The token for the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource ID. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+    // The resource ID. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
     shared_ptr<vector<string>> resourceId_ {};
     // The resource type. Default value: **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The information about instances and tags. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+    // The information about the queried instances and tags. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};
   };
 

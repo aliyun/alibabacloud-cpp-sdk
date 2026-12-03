@@ -144,7 +144,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> city_ {};
-    // The address of the company.
+    // The company address.
     // 
     // This parameter is required.
     shared_ptr<string> companyAddress_ {};
@@ -152,13 +152,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> companyCode_ {};
-    // The email address of the company.
+    // The company email address.
     shared_ptr<string> companyEmail_ {};
     // The name of the company or organization.
     // 
     // This parameter is required.
     shared_ptr<string> companyName_ {};
-    // The phone number of the company.
+    // The company phone number.
     // 
     // This parameter is required.
     shared_ptr<string> companyPhone_ {};

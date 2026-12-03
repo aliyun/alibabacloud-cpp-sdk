@@ -205,7 +205,7 @@ namespace Models
       // 
       // - **SM2**: the SM2 algorithm
       shared_ptr<string> algorithm_ {};
-      // The start date of the certificate\\"s validity period. This value is a UNIX timestamp in milliseconds.
+      // The start date of the certificate\"s validity period. This value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> beforeDate_ {};
       // The type of the certificate. Valid values:
       // 

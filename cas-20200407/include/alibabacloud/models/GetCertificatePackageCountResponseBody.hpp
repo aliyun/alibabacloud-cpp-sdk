@@ -86,15 +86,15 @@ namespace Models
   protected:
     // The message notification quota.
     shared_ptr<string> noticeCountDetail_ {};
-    // The product details of certificate brands.
+    // The product details for certificate brands.
     shared_ptr<string> productCountList_ {};
     // The forwarding quota of the acceleration gateway.
     shared_ptr<string> proxyCountDetail_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of domain names bound to the certificates.
+    // The total number of domain names bound to certificates.
     shared_ptr<string> totalCountDetail_ {};
-    // The usage of the hosting quota.
+    // The usage of the managed quota.
     shared_ptr<string> trusteeCountDetail_ {};
   };
 

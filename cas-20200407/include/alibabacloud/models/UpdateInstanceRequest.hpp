@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateInstanceRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AutoReissue, autoReissue_);
+      DARABONBA_PTR_TO_JSON(AutoRenewalStatus, autoRenewalStatus_);
       DARABONBA_PTR_TO_JSON(CertificateName, certificateName_);
       DARABONBA_PTR_TO_JSON(City, city_);
       DARABONBA_PTR_TO_JSON(CompanyId, companyId_);
@@ -32,6 +33,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpdateInstanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AutoReissue, autoReissue_);
+      DARABONBA_PTR_FROM_JSON(AutoRenewalStatus, autoRenewalStatus_);
       DARABONBA_PTR_FROM_JSON(CertificateName, certificateName_);
       DARABONBA_PTR_FROM_JSON(City, city_);
       DARABONBA_PTR_FROM_JSON(CompanyId, companyId_);
@@ -96,25 +98,32 @@ namespace Models
 
 
     protected:
-      // The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value cannot be an empty string.
+      // The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
       // 
-      // The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> tagKey_ {};
-      // The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value can be an empty string.
+      // The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
       // 
-      // The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> tagValue_ {};
     };
 
     virtual bool empty() const override { return this->autoReissue_ == nullptr
-        && this->certificateName_ == nullptr && this->city_ == nullptr && this->companyId_ == nullptr && this->contactIdList_ == nullptr && this->countryCode_ == nullptr
-        && this->csr_ == nullptr && this->domain_ == nullptr && this->generateCsrMethod_ == nullptr && this->instanceId_ == nullptr && this->keyAlgorithm_ == nullptr
-        && this->province_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr && this->validationMethod_ == nullptr; };
+        && this->autoRenewalStatus_ == nullptr && this->certificateName_ == nullptr && this->city_ == nullptr && this->companyId_ == nullptr && this->contactIdList_ == nullptr
+        && this->countryCode_ == nullptr && this->csr_ == nullptr && this->domain_ == nullptr && this->generateCsrMethod_ == nullptr && this->instanceId_ == nullptr
+        && this->keyAlgorithm_ == nullptr && this->province_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr && this->validationMethod_ == nullptr; };
     // autoReissue Field Functions 
     bool hasAutoReissue() const { return this->autoReissue_ != nullptr;};
     void deleteAutoReissue() { this->autoReissue_ = nullptr;};
     inline string getAutoReissue() const { DARABONBA_PTR_GET_DEFAULT(autoReissue_, "") };
     inline UpdateInstanceRequest& setAutoReissue(string autoReissue) { DARABONBA_PTR_SET_VALUE(autoReissue_, autoReissue) };
+
+
+    // autoRenewalStatus Field Functions 
+    bool hasAutoRenewalStatus() const { return this->autoRenewalStatus_ != nullptr;};
+    void deleteAutoRenewalStatus() { this->autoRenewalStatus_ = nullptr;};
+    inline string getAutoRenewalStatus() const { DARABONBA_PTR_GET_DEFAULT(autoRenewalStatus_, "") };
+    inline UpdateInstanceRequest& setAutoRenewalStatus(string autoRenewalStatus) { DARABONBA_PTR_SET_VALUE(autoRenewalStatus_, autoRenewalStatus) };
 
 
     // certificateName Field Functions 
@@ -224,32 +233,37 @@ namespace Models
     // - enable: Enabled.
     // - disable: Disabled.
     shared_ptr<string> autoReissue_ {};
+    // The auto-renewal status. Valid values:
+    // 
+    // - **enable**: Automatic renewal.
+    // - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
+    shared_ptr<string> autoRenewalStatus_ {};
     // The name of the instance. When a certificate is issued, this name is used as the default name of the certificate.
     shared_ptr<string> certificateName_ {};
-    // The city where the company or organization of the certificate purchaser is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+    // The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
     shared_ptr<string> city_ {};
-    // The company information ID. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+    // The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
     shared_ptr<int64_t> companyId_ {};
-    // The list of contact IDs. If a contact already exists, you do not need to specify this parameter. If no contact has been configured, specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+    // The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
     shared_ptr<vector<int64_t>> contactIdList_ {};
-    // The country or region code of the certificate organization. For example, CN indicates China and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+    // The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
     shared_ptr<string> countryCode_ {};
-    // The CSR content. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How do I create a CSR file?](https://help.aliyun.com/document_detail/42218.html).
+    // The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
     shared_ptr<string> csr_ {};
-    // The domain name to which the certificate is bound. Requirements:
+    // The domain name to be bound to the certificate. Requirements:
     // 
-    // - You can specify a single domain name or a wildcard domain name (for example, `*.aliyundoc.com`).
-    // - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is included is determined based on the first domain name.
+    // - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
+    // - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
     // 
     // >Notice:  
     // 
-    // When the certificate is bound to multiple domain names, this parameter is required. This parameter and the **Csr** parameter cannot both be empty. If you specify both this parameter and the **Csr** parameter, the **CN** field value in the **Csr** parameter is used as the domain name to which the certificate is bound.
+    // When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr** parameter cannot be empty at the same time. If you specify both this parameter and the **Csr** parameter, the value of the **CN** field in the **Csr** parameter is used as the domain name bound to the certificate.
     shared_ptr<string> domain_ {};
     // The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
-    // - online: The system generates the CSR. The Csr parameter is ignored.
-    // - upload: You upload the CSR. The Csr parameter is required.
+    // - online: The system generates the CSR. In this case, the Csr parameter is ignored.
+    // - upload: You upload the CSR. In this case, the Csr parameter is required.
     shared_ptr<string> generateCsrMethod_ {};
-    // The ID of the instance.
+    // The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -266,9 +280,9 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The list of tags.
     shared_ptr<vector<UpdateInstanceRequest::Tags>> tags_ {};
-    // The validation method for the certificate application. Valid values:
-    // - DNS: DNS validation, which uses TXT or CNAME records.
-    // - HTTP: File validation.
+    // The verification method for the certificate application. Valid values:
+    // - DNS: DNS verification, which uses TXT or CNAME records.
+    // - HTTP: File verification.
     shared_ptr<string> validationMethod_ {};
   };
 

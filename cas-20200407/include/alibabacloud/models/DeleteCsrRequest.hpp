@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the CSR.
+    // The CSR ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> csrId_ {};
