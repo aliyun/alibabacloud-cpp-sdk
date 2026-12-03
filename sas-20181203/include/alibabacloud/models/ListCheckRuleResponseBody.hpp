@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of data entries displayed on the current page.
+      // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number in a paginated query.
+      // The page number of the current page returned for a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of data entries displayed per page in a paginated query.
+      // The maximum number of entries returned per page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // Total number of data entries.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -109,6 +109,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CheckId, checkId_);
         DARABONBA_PTR_TO_JSON(CheckPolicies, checkPolicies_);
         DARABONBA_PTR_TO_JSON(CheckShowName, checkShowName_);
+        DARABONBA_PTR_TO_JSON(EffectEndTime, effectEndTime_);
+        DARABONBA_PTR_TO_JSON(EffectStartTime, effectStartTime_);
+        DARABONBA_PTR_TO_JSON(EffectStatus, effectStatus_);
+        DARABONBA_PTR_TO_JSON(EffectType, effectType_);
         DARABONBA_PTR_TO_JSON(InstanceSubType, instanceSubType_);
         DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
         DARABONBA_PTR_TO_JSON(Remark, remark_);
@@ -125,6 +129,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
         DARABONBA_PTR_FROM_JSON(CheckPolicies, checkPolicies_);
         DARABONBA_PTR_FROM_JSON(CheckShowName, checkShowName_);
+        DARABONBA_PTR_FROM_JSON(EffectEndTime, effectEndTime_);
+        DARABONBA_PTR_FROM_JSON(EffectStartTime, effectStartTime_);
+        DARABONBA_PTR_FROM_JSON(EffectStatus, effectStatus_);
+        DARABONBA_PTR_FROM_JSON(EffectType, effectType_);
         DARABONBA_PTR_FROM_JSON(InstanceSubType, instanceSubType_);
         DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
         DARABONBA_PTR_FROM_JSON(Remark, remark_);
@@ -173,14 +181,15 @@ namespace Models
 
 
       protected:
-        // Display name of the item\\"s chapter.
+        // The display name of the check item section.
         shared_ptr<string> sectionShowName_ {};
       };
 
       virtual bool empty() const override { return this->aliUid_ == nullptr
         && this->assetSubType_ == nullptr && this->assetType_ == nullptr && this->checkId_ == nullptr && this->checkPolicies_ == nullptr && this->checkShowName_ == nullptr
-        && this->instanceSubType_ == nullptr && this->instanceType_ == nullptr && this->remark_ == nullptr && this->ruleId_ == nullptr && this->ruleType_ == nullptr
-        && this->scopeType_ == nullptr && this->vendor_ == nullptr && this->vendorName_ == nullptr; };
+        && this->effectEndTime_ == nullptr && this->effectStartTime_ == nullptr && this->effectStatus_ == nullptr && this->effectType_ == nullptr && this->instanceSubType_ == nullptr
+        && this->instanceType_ == nullptr && this->remark_ == nullptr && this->ruleId_ == nullptr && this->ruleType_ == nullptr && this->scopeType_ == nullptr
+        && this->vendor_ == nullptr && this->vendorName_ == nullptr; };
       // aliUid Field Functions 
       bool hasAliUid() const { return this->aliUid_ != nullptr;};
       void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -223,6 +232,34 @@ namespace Models
       void deleteCheckShowName() { this->checkShowName_ = nullptr;};
       inline string getCheckShowName() const { DARABONBA_PTR_GET_DEFAULT(checkShowName_, "") };
       inline CheckRules& setCheckShowName(string checkShowName) { DARABONBA_PTR_SET_VALUE(checkShowName_, checkShowName) };
+
+
+      // effectEndTime Field Functions 
+      bool hasEffectEndTime() const { return this->effectEndTime_ != nullptr;};
+      void deleteEffectEndTime() { this->effectEndTime_ = nullptr;};
+      inline int64_t getEffectEndTime() const { DARABONBA_PTR_GET_DEFAULT(effectEndTime_, 0L) };
+      inline CheckRules& setEffectEndTime(int64_t effectEndTime) { DARABONBA_PTR_SET_VALUE(effectEndTime_, effectEndTime) };
+
+
+      // effectStartTime Field Functions 
+      bool hasEffectStartTime() const { return this->effectStartTime_ != nullptr;};
+      void deleteEffectStartTime() { this->effectStartTime_ = nullptr;};
+      inline int64_t getEffectStartTime() const { DARABONBA_PTR_GET_DEFAULT(effectStartTime_, 0L) };
+      inline CheckRules& setEffectStartTime(int64_t effectStartTime) { DARABONBA_PTR_SET_VALUE(effectStartTime_, effectStartTime) };
+
+
+      // effectStatus Field Functions 
+      bool hasEffectStatus() const { return this->effectStatus_ != nullptr;};
+      void deleteEffectStatus() { this->effectStatus_ = nullptr;};
+      inline string getEffectStatus() const { DARABONBA_PTR_GET_DEFAULT(effectStatus_, "") };
+      inline CheckRules& setEffectStatus(string effectStatus) { DARABONBA_PTR_SET_VALUE(effectStatus_, effectStatus) };
+
+
+      // effectType Field Functions 
+      bool hasEffectType() const { return this->effectType_ != nullptr;};
+      void deleteEffectType() { this->effectType_ = nullptr;};
+      inline string getEffectType() const { DARABONBA_PTR_GET_DEFAULT(effectType_, "") };
+      inline CheckRules& setEffectType(string effectType) { DARABONBA_PTR_SET_VALUE(effectType_, effectType) };
 
 
       // instanceSubType Field Functions 
@@ -284,12 +321,12 @@ namespace Models
     protected:
       // The UID of the current user.
       shared_ptr<int64_t> aliUid_ {};
-      // The subtype of the cloud product.
+      // The subtype of the cloud service.
       // 
-      // > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) AssetSubType.
+      // > For more information, refer to the AssetSubType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
       shared_ptr<int32_t> assetSubType_ {};
-      // The type of cloud asset.
-      // > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) AssetType.
+      // The type of the cloud asset.
+      // > For more information, refer to the AssetType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
       shared_ptr<int32_t> assetType_ {};
       // The ID of the check item.
       shared_ptr<int64_t> checkId_ {};
@@ -297,29 +334,37 @@ namespace Models
       shared_ptr<vector<CheckRules::CheckPolicies>> checkPolicies_ {};
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
-      // The sub-asset type of the cloud product.
+      // The end time when the whitelist takes effect.
+      shared_ptr<int64_t> effectEndTime_ {};
+      // The start time when the whitelist takes effect.
+      shared_ptr<int64_t> effectStartTime_ {};
+      // The effective status of the whitelist.
+      shared_ptr<string> effectStatus_ {};
+      // The effective mode of the whitelist.
+      shared_ptr<string> effectType_ {};
+      // The asset subtype of the cloud service.
       shared_ptr<string> instanceSubType_ {};
-      // The asset type of the cloud product.
+      // The asset type of the cloud service.
       shared_ptr<string> instanceType_ {};
-      // Remark.
+      // The remark.
       shared_ptr<string> remark_ {};
-      // The ID of the rule.
+      // The rule ID.
       shared_ptr<int64_t> ruleId_ {};
-      // The type of rule. Default is **WHITE**. Values:
-      // - **WHITE**: Add to whitelist
+      // The rule type. Default value: **WHITE**. Valid values:
+      // - **WHITE**: whitelist
       shared_ptr<string> ruleType_ {};
-      // The scope where the rule applies. Values:
-      // - **INSTNACE**: Instance
-      // - **ITEM**: Check item
+      // The effective scope of the rule. Valid values:
+      // - **INSTNACE**: instance
+      // - **ITEM**: check item
       shared_ptr<string> scopeType_ {};
-      // The server vendor. Values:
+      // The server vendor. Valid values:
       // 
       // - **0**: Alibaba Cloud asset
-      // - **1**: Non-cloud asset
+      // - **1**: non-Alibaba Cloud asset
       // - **2**: IDC asset
-      // - **3**, **4**, **5**, **7**: Other cloud assets
+      // - **3**, **4**, **5**, **7**: other cloud asset
       shared_ptr<int32_t> vendor_ {};
-      // The name of the server provider.
+      // The name of the server service provider.
       shared_ptr<string> vendorName_ {};
     };
 
@@ -351,11 +396,11 @@ namespace Models
 
 
   protected:
-    // Check rules.
+    // The check rules.
     shared_ptr<vector<ListCheckRuleResponseBody::CheckRules>> checkRules_ {};
-    // Pagination information.
+    // The pagination information.
     shared_ptr<ListCheckRuleResponseBody::PageInfo> pageInfo_ {};
-    // The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used for troubleshooting and problem localization.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

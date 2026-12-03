@@ -84,24 +84,24 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query. Default value: **1**.
+    // The page number of the current page for paging. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the event has been handled. Valid values:
+    // Specifies whether the event is handled. Valid values:
     // - **y**: Handled. 
     // - **n**: Unhandled. 
     // - **a**: All.
     shared_ptr<string> dealed_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
+    // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return per page in a paged query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.
+    // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
-    // Invalid parameter.
+    // An invalid parameter.
     shared_ptr<string> requestId_ {};
     // The ID of the alert event.
-    // >You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to obtain this parameter.
+    // > You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to query this parameter.
     shared_ptr<int64_t> securityEventId_ {};
   };
 

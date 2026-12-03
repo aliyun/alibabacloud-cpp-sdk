@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The number of days after the model is initially created before learning stops.
+    // Specifies the number of days the model continues to learn after initial creation.
     shared_ptr<int32_t> durationDaysAfterInit_ {};
-    // The number of days after which the model ends if no new processes are added.
+    // Specifies the number of days without new processes before the model stops.
     shared_ptr<int32_t> durationDaysAfterStop_ {};
     // The ID of the policy to delete.
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // The policy name.
+    // The Policy Name.
     shared_ptr<string> name_ {};
     // The whitelist mode. Valid values:
     // 

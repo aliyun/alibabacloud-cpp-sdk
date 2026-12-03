@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries returned on the current page during paging for a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number.
+      // The page number of the current page returned during paging for a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries per page.
+      // The maximum number of entries returned per page during paging for a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -111,6 +111,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CheckSaleType, checkSaleType_);
         DARABONBA_PTR_TO_JSON(CheckShowName, checkShowName_);
         DARABONBA_PTR_TO_JSON(CheckType, checkType_);
+        DARABONBA_PTR_TO_JSON(FirstCheckTime, firstCheckTime_);
         DARABONBA_PTR_TO_JSON(InstanceSubType, instanceSubType_);
         DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
         DARABONBA_PTR_TO_JSON(LastCheckTime, lastCheckTime_);
@@ -133,6 +134,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CheckSaleType, checkSaleType_);
         DARABONBA_PTR_FROM_JSON(CheckShowName, checkShowName_);
         DARABONBA_PTR_FROM_JSON(CheckType, checkType_);
+        DARABONBA_PTR_FROM_JSON(FirstCheckTime, firstCheckTime_);
         DARABONBA_PTR_FROM_JSON(InstanceSubType, instanceSubType_);
         DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
         DARABONBA_PTR_FROM_JSON(LastCheckTime, lastCheckTime_);
@@ -231,25 +233,25 @@ namespace Models
 
 
       protected:
-        // The ID of the requirement item for the check item.
+        // The requirement ID of the check item.
         shared_ptr<int64_t> requirementId_ {};
-        // The display name of the requirement item for the check item.
+        // The display name of the requirement for the check item.
         shared_ptr<string> requirementShowName_ {};
-        // The ID of the section for the check item.
+        // The section ID of the check item.
         shared_ptr<int64_t> sectionId_ {};
         // The display name of the section for the check item.
         shared_ptr<string> sectionShowName_ {};
         // The standard ID of the check item.
         shared_ptr<int64_t> standardId_ {};
-        // The standard display name of the check item.
+        // The display name of the standard for the check item.
         shared_ptr<string> standardShowName_ {};
       };
 
       virtual bool empty() const override { return this->assetSubType_ == nullptr
         && this->assetType_ == nullptr && this->assetVendor_ == nullptr && this->checkId_ == nullptr && this->checkPolicies_ == nullptr && this->checkSaleType_ == nullptr
-        && this->checkShowName_ == nullptr && this->checkType_ == nullptr && this->instanceSubType_ == nullptr && this->instanceType_ == nullptr && this->lastCheckTime_ == nullptr
-        && this->operationType_ == nullptr && this->riskLevel_ == nullptr && this->status_ == nullptr && this->statusMessage_ == nullptr && this->taskId_ == nullptr
-        && this->trialPermission_ == nullptr && this->trialPermissionType_ == nullptr && this->vendor_ == nullptr && this->vendorShowName_ == nullptr; };
+        && this->checkShowName_ == nullptr && this->checkType_ == nullptr && this->firstCheckTime_ == nullptr && this->instanceSubType_ == nullptr && this->instanceType_ == nullptr
+        && this->lastCheckTime_ == nullptr && this->operationType_ == nullptr && this->riskLevel_ == nullptr && this->status_ == nullptr && this->statusMessage_ == nullptr
+        && this->taskId_ == nullptr && this->trialPermission_ == nullptr && this->trialPermissionType_ == nullptr && this->vendor_ == nullptr && this->vendorShowName_ == nullptr; };
       // assetSubType Field Functions 
       bool hasAssetSubType() const { return this->assetSubType_ != nullptr;};
       void deleteAssetSubType() { this->assetSubType_ = nullptr;};
@@ -306,6 +308,13 @@ namespace Models
       void deleteCheckType() { this->checkType_ = nullptr;};
       inline string getCheckType() const { DARABONBA_PTR_GET_DEFAULT(checkType_, "") };
       inline Checks& setCheckType(string checkType) { DARABONBA_PTR_SET_VALUE(checkType_, checkType) };
+
+
+      // firstCheckTime Field Functions 
+      bool hasFirstCheckTime() const { return this->firstCheckTime_ != nullptr;};
+      void deleteFirstCheckTime() { this->firstCheckTime_ = nullptr;};
+      inline int64_t getFirstCheckTime() const { DARABONBA_PTR_GET_DEFAULT(firstCheckTime_, 0L) };
+      inline Checks& setFirstCheckTime(int64_t firstCheckTime) { DARABONBA_PTR_SET_VALUE(firstCheckTime_, firstCheckTime) };
 
 
       // instanceSubType Field Functions 
@@ -395,179 +404,118 @@ namespace Models
     protected:
       // The subtype of the cloud service.
       shared_ptr<int32_t> assetSubType_ {};
-      // The type of the asset. Valid values:
-      // 
-      // - **0**: an ECS instance
-      // 
-      // - **1**: a SLB instance
-      // 
-      // - **2**: a NAT gateway
-      // 
-      // - **3**: an ApsaraDB RDS instance
-      // 
-      // - **4**: an ApsaraDB for MongoDB instance
-      // 
-      // - **5**: an ApsaraDB for Redis instance
-      // 
-      // - **6**: a container image
-      // 
-      // - **7**: a container
+      // The asset type. Valid values:  
+      // - **0**: Elastic Computing Service server.
+      // - **1**: load balancing SLB.
+      // - **2**: NAT gateway.
+      // - **3**: RDS database.
+      // - **4**: MongoDB database.
+      // - **5**: Redis database.
+      // - **6**: Container image.
+      // - **7**: Container.
       shared_ptr<int32_t> assetType_ {};
-      // The service provider of the asset. Valid values:
-      // 
-      // - **0**: Alibaba Cloud
-      // 
-      // - **3**: Huawei Cloud
-      // 
-      // - **4**: Microsoft Azure
-      // 
-      // - **5**: AWS
-      // 
-      // - **7**: Tencent Cloud
+      // The provider of the asset. Valid values:
+      // - **0**: Alibaba Cloud.
+      // - **3**: Other cloud providers.
+      // - **4**: Other cloud providers.
+      // - **5**: Other cloud providers.
+      // - **7**: Other cloud providers.
       shared_ptr<int32_t> assetVendor_ {};
-      // The ID of the check item.
+      // The check item ID.
       shared_ptr<int64_t> checkId_ {};
-      // The check policies.
+      // The check item policies.
       shared_ptr<vector<Checks::CheckPolicies>> checkPolicies_ {};
-      // The type of the check item. Valid values:
+      // The billing type of the check item. Valid values:
       // 
-      // - **0**: paid
-      // 
-      // - **1**: free
+      // - **0**: Paid check item.
+      // - **1**: Free check item.
       shared_ptr<int32_t> checkSaleType_ {};
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
-      // The source type of the situation awareness check item:
-      // 
-      // - **CUSTOM**: User-defined
-      // 
-      // - **SYSTEM**: Predefined by the situation awareness platform
+      // The source type of the Threat Detection Service check item. Valid values:
+      //  - **CUSTOM**: Custom.
+      //  - **SYSTEM**: Predefined by the Threat Detection Service platform.
       shared_ptr<string> checkType_ {};
+      // The time of the first check.
+      shared_ptr<int64_t> firstCheckTime_ {};
       // The asset subtype of the cloud service. Valid values:
       // 
-      // - If the **InstanceType** parameter is set to **ECS**, this parameter supports the following valid values:
-      // 
-      //   - **INSTANCE**
-      // 
-      //   - **DISK**
-      // 
-      //   - **SECURITY_GROUP**
-      // 
-      // - If the **InstanceType** parameter is set to **ACR**, this parameter supports the following valid values:
-      // 
-      //   - **REPOSITORY_ENTERPRISE**
-      // 
-      //   - **REPOSITORY_PERSON**
-      // 
-      // - If the **InstanceType** parameter is set to **RAM**, this parameter supports the following valid values:
-      // 
-      //   - **ALIAS**
-      // 
-      //   - **USER**
-      // 
-      //   - **POLICY**
-      // 
-      //   - **GROUP**
-      // 
-      // - If the **InstanceType** parameter is set to **WAF**, this parameter supports the following valid values:
-      // 
-      //   - **DOMAIN**
-      // 
-      // - If the **InstanceType** parameter is set to other values, this parameter supports the following valid values:
-      // 
-      //   - **INSTANCE**
+      // - When **InstanceType** is set to **ECS**, valid values are:
+      //     - **INSTANCE**
+      //     - **DISK**
+      //     - **SECURITY_GROUP**
+      // - When **InstanceType** is set to **ACR**, valid values are:
+      //     - **REPOSITORY_ENTERPRISE**
+      //     - **REPOSITORY_PERSON**
+      // - When **InstanceType** is set to **RAM**, valid values are:
+      //     - **ALIAS**
+      //     - **USER**
+      //     - **POLICY**
+      //     - **GROUP**
+      // - When **InstanceType** is set to **WAF**, valid values are:
+      //     - **DOMAIN**
+      // - When **InstanceType** is set to other values, valid values are:
+      //     - **INSTANCE**
       shared_ptr<string> instanceSubType_ {};
-      // The asset type of the cloud service. Valid values:
+      // The asset types of the cloud services. Valid values:
       // 
-      // - **ECS**: ECS
-      // 
-      // - **SLB**: SLB
-      // 
-      // - **RDS**: ApsaraDB RDS
-      // 
-      // - **MONGODB**: MongoDB
-      // 
-      // - **KVSTORE**: Redis
-      // 
-      // - **ACR**: Container Registry
-      // 
-      // - **CSK**: ACK
-      // 
-      // - **VPC**: VPC
-      // 
-      // - **ACTIONTRAIL**: ActionTrail
-      // 
-      // - **CDN**: CDN
-      // 
-      // - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
-      // 
-      // - **RDC**: Apsara Devops
-      // 
-      // - **RAM**: RAM
-      // 
-      // - **DDOS**: Anti-DDoS
-      // 
-      // - **WAF**: WAF
-      // 
-      // - **OSS**: OSS
-      // 
-      // - **POLARDB**: PolarDB
-      // 
-      // - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
-      // 
-      // - **MSE**: MSE
-      // 
-      // - **NAS**: NAS
-      // 
-      // - **SDDP**: SDDP
-      // 
-      // - **EIP**: EIP
+      // - **ECS**: cloud server.
+      // - **SLB**: load balancing.
+      // - **RDS**: RDS database.
+      // - **MONGODB**: MongoDB database.
+      // - **KVSTORE**: Redis database.
+      // - **ACR**: ACR.
+      // - **CSK**: CSK.
+      // - **VPC**: VPC.
+      // - **ACTIONTRAIL**: ActionTrail.
+      // - **CDN**: CDN.
+      // - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+      // - **RDC**: Apsara Devops.
+      // - **RAM**: RAM.
+      // - **DDOS**: distributed deny service.
+      // - **WAF**: WAF.
+      // - **OSS**: access control.
+      // - **POLARDB**: PolarDB.
+      // - **POSTGRESQL**: PostgreSQL.
+      // - **MSE**: MSE.
+      // - **NAS**: NAS.
+      // - **SDDP**: SDDP.
+      // - **EIP**: EIP.
       shared_ptr<string> instanceType_ {};
-      // The timestamp when the last check was performed. Unit: milliseconds.
+      // The timestamp of the last check. Unit: milliseconds.
       shared_ptr<int64_t> lastCheckTime_ {};
-      // Indicates whether fixing is supported. Valid values:
-      // 
-      // - **SUPPORT_REPAIR**
-      // 
-      // - **NOT_SUPPORT_REPAIR**
+      // Specifies whether remediation is supported. Valid values:
+      // - **SUPPORT_REPAIR**: Supported.
+      // - **NOT_SUPPORT_REPAIR**: Not supported.
       shared_ptr<string> operationType_ {};
       // The risk level of the check item. Valid values:
       // 
-      // - **HIGH**
-      // 
-      // - **MEDIUM**
-      // 
-      // - **LOW**
+      // - **HIGH**: High.
+      // - **MEDIUM**: Medium.
+      // - **LOW**: Low.
       shared_ptr<string> riskLevel_ {};
       // The status of the check item. Valid values:
       // 
-      // - **PASS**: passed
-      // 
-      // - **NOT_PASS**: failed
-      // 
-      // - **CHECKING**: being checked
-      // 
-      // - **NOT_CHECK**: not checked
-      // 
-      // - **WHITELIST**: added to the whitelist
-      // 
-      // - **FAILED**: failed
+      // - **PASS**: Passed.
+      // - **NOT_PASS**: Not passed.
+      // - **CHECKING**: Checking.
+      // - **NOT_CHECK**: Not checked.
+      // - **WHITELIST**: Whitelisted.
+      // - **FAILED**: Failed.
       shared_ptr<string> status_ {};
-      // The message returned if the status of the check item is abnormal.
+      // The abnormal status message of the check item.
       shared_ptr<string> statusMessage_ {};
       // The ID of the check task.
       shared_ptr<string> taskId_ {};
-      // Indicates whether the TRIAL permission is required.
+      // Specifies whether the check depends on the TRIAL permission.
       shared_ptr<bool> trialPermission_ {};
-      // Check whether the data delivery period for ActionTrail is enabled for more than 30 days to establish a baseline of behaviour.
-      // 
-      // - **0**: REQUIRED
-      // 
-      // - **1**: NOT REQUIRED
+      // Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
+      // - **1**: Required.
+      // - **0**: Not required.
       shared_ptr<int32_t> trialPermissionType_ {};
-      // The cloud service provider.
+      // The cloud provider value.
       shared_ptr<string> vendor_ {};
-      // The name of the cloud service provider.
+      // The cloud provider name.
       shared_ptr<string> vendorShowName_ {};
     };
 
@@ -599,11 +547,11 @@ namespace Models
 
 
   protected:
-    // The check items.
+    // The list of check item information.
     shared_ptr<vector<ListCheckResultResponseBody::Checks>> checks_ {};
-    // The pagination information.
+    // The paging information for a paged query.
     shared_ptr<ListCheckResultResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request.
+    // The unique identifier generated by Alibaba Cloud for the request.
     shared_ptr<string> requestId_ {};
   };
 

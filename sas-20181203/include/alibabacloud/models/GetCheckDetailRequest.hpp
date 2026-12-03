@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckId, checkId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, GetCheckDetailRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     GetCheckDetailRequest() = default ;
     GetCheckDetailRequest(const GetCheckDetailRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->lang_ == nullptr && this->regionId_ == nullptr; };
+        && this->lang_ == nullptr && this->regionId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -56,22 +58,28 @@ namespace Models
     inline GetCheckDetailRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetCheckDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the check item.
-    // 
-    // >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of check items.
+    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve this data.
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
     // 
-    // *   **zh**: Chinese.
-    // *   **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The region ID of the instance.
-    // 
-    // >  You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID.
+    // The ID of the region where the instance resides.
+    // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to retrieve this data.
     shared_ptr<string> regionId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

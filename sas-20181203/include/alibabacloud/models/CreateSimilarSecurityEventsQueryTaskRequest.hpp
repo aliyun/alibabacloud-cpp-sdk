@@ -96,20 +96,21 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run of the request. Valid values:
-    // - true: performs a dry run without performing the actual operation.
-    // - false: performs the actual operation.
+    // Specifies whether to precheck the request. Valid values:
+    // - true: The system only prechecks the request and does not perform the actual operation.
+    // - false: The system performs the actual operation.
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
+    // The UID of the member accounts in the resource folder. This parameter is used to specify the target member accounts in multi-account scenarios.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The ID of the alert event.
     // 
     // This parameter is required.
     shared_ptr<int64_t> securityEventId_ {};
-    // The code value of alerting events of the same type or rule hits.
+    // The code of alerting events that hit the same rule or have the same rule hits.
     shared_ptr<string> similarEventScenarioCode_ {};
-    // The source IP address.
+    // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
   };
 

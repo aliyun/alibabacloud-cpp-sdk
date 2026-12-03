@@ -89,17 +89,17 @@ namespace Models
 
     protected:
       // The ID of the server group.
-      // > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
+      // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
       shared_ptr<string> groupId_ {};
       // The operation type. Valid values:
       // 
-      // - **add**: increase.
-      // - **del**: delete.
+      // - **add**: Add.
+      // - **del**: Delete.
       shared_ptr<string> operation_ {};
       // The UUID of the server.
-      // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+      // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
       shared_ptr<string> uuid_ {};
-      // The ID of the VPC-connected instance.
+      // The VPC-connected instance ID.
       shared_ptr<string> vpcInstanceId_ {};
     };
 

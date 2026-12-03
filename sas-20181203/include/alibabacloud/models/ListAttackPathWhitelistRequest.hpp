@@ -84,21 +84,19 @@ namespace Models
 
 
   protected:
-    // The page number Settings of the current page for paging in a paged query. Default value: **1**.
+    // The page number Settings for the current page during paging in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return per page for paging in a paged query. Default value: 20.
+    // The maximum number of entries per page during paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The path name description.
-    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+    // The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
     shared_ptr<string> pathNameDesc_ {};
-    // The path type.
-    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+    // The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
     shared_ptr<string> pathType_ {};
-    // The whitelist name.
+    // The name of the whitelist.
     shared_ptr<string> whitelistName_ {};
   };
 

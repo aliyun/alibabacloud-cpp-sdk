@@ -87,13 +87,13 @@ namespace Models
 
 
     protected:
-      // The total number of web tamper-proofing licenses.
+      // The total number of file tamper-proofing authorizations.
       shared_ptr<string> authTotal_ {};
-      // The number of bound tamper-proofing licenses.
+      // The number of bound tamper-proofing authorizations.
       shared_ptr<int32_t> bindCount_ {};
-      // The total number of web tamper-proofing rules.
+      // The total number of file tamper-proofing rules.
       shared_ptr<int32_t> protectedDirectoriesCount_ {};
-      // The total number of online web tamper-proofing clients.
+      // The total number of online file tamper-proofing clients.
       shared_ptr<int32_t> protectedInstancesCount_ {};
     };
 

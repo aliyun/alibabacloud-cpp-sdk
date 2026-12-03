@@ -111,21 +111,21 @@ namespace Models
 
 
     protected:
-      // The JSON string of the automatic scan configuration. The following fields are included:
+      // The JSON string for the automatic scan configuration. Fields:
       // 
-      // - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true**: enabled. **false**: disabled.
-      // - **autoRule**: the configuration for enabling automatic scanning.
-      // - **ruleOperator**: the rule operator for the configuration. Set the value to **include**.
-      // - **operator**: the logical operator. Set the value to **or**.
+      // - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true** (enabled) and **false** (disabled).
+      // - **autoRule**: the enablement configuration.
+      // - **ruleOperator**: the enablement configuration rule. Valid value: **include**.
+      // - **operator**: the logical operator. Valid value: **or**.
       // - **rule**: the rule.
-      // - **condition**: the rule condition. Valid values: **vendor**: vendor, **assetType**: primary asset type, **assetSubType**: secondary asset type.
-      // > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+      // - **condition**: the rule condition. Valid values: **vendor** (vendor), **assetType** (primary asset type), and **assetSubType** (secondary asset type).
+      // > For more information about the specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
       shared_ptr<string> autoConfig_ {};
       // The type of the automatic scan configuration. Valid values:
-      // - **0**: Automatic scan is disabled.
-      // - **1**: Automatically scan newly added cloud assets.
+      // - **0**: disable automatic scanning
+      // - **1**: automatically scan new cloud assets
       shared_ptr<int32_t> autoType_ {};
-      // The ID of the configuration.
+      // The configuration ID.
       shared_ptr<string> configId_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
@@ -177,13 +177,13 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<UpdateCheckScopeConfigResponseBody::Data> data_ {};
-    // The returned message of the request result.
+    // The message returned for the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // - **true**: The request was successful.

@@ -109,9 +109,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int32_t> assetType_ {};
-      // The instance ID of the cloud service asset.
+      // Instance ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
       // 
       // This parameter is required.
       shared_ptr<string> instanceId_ {};
@@ -148,11 +148,11 @@ namespace Models
 
 
   protected:
-    // The list of cloud service assets for attack path analysis.
+    // The list of cloud service assets in the attack path.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateAttackPathSensitiveAssetConfigRequest::AttackPathAssetList>> attackPathAssetList_ {};
-    // The ID of the attack path sensitive asset configuration.
+    // The ID of the sensitive asset configuration for the attack path.
     // 
     // This parameter is required.
     shared_ptr<string> attackPathSensitiveAssetConfigId_ {};

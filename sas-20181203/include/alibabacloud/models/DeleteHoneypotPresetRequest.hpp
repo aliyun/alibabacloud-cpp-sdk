@@ -49,13 +49,13 @@ namespace Models
 
   protected:
     // The unique ID of the honeypot template.
-    // >Call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
+    // >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotPresetId_ {};
-    // The language of the content in the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
   };
 

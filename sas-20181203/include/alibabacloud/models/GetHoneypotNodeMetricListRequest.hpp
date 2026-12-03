@@ -106,12 +106,12 @@ namespace Models
     // The end time. Supported formats:
     // 
     // - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
-    // - Formatted time: YYYY-MM-DDThh:mm:ssZ.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> endTime_ {};
-    // The expression used to perform real-time calculations on the query results.
+    // The expression used to perform real-time calculations on the queried results.
     // > Currently, only groupby (similar to the GROUP BY clause in databases) is supported.
     shared_ptr<string> express_ {};
-    // The number of records to return on each page for paging in a paged query.
+    // The number of records to return on each page for paged queries.
     // 
     // > The maximum value of Length for a single request is 1440.
     shared_ptr<string> length_ {};
@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<string> period_ {};
     // The start time. Supported formats:
     // - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
-    // - Formatted time: YYYY-MM-DDThh:mm:ssZ.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
     // - The interval between StartTime and EndTime must be less than or equal to 31 days.
     shared_ptr<string> startTime_ {};
   };

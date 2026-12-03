@@ -48,13 +48,13 @@ namespace Models
 
 
   protected:
-    // The name of the domain name or website to query.
+    // The domain name or website name to query.
     // 
-    // > Fuzzy match is not supported. Enter the complete domain name or website name.
+    // > Fuzzy search is not supported. You must enter the complete domain name or website name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

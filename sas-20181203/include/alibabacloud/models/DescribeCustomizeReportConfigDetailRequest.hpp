@@ -70,7 +70,7 @@ namespace Models
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The report ID.\\
+    // The report ID.\
     // Call the [DescribeCustomizeReportList](https://help.aliyun.com/document_detail/271655.html) operation to obtain the value of ReportId from the response.
     // 
     // This parameter is required.

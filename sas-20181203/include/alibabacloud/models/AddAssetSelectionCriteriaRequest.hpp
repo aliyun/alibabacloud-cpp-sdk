@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Criteria, criteria_);
       DARABONBA_PTR_TO_JSON(CriteriaOperation, criteriaOperation_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SelectionKey, selectionKey_);
       DARABONBA_PTR_TO_JSON(TargetOperationList, targetOperationList_);
     };
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Criteria, criteria_);
       DARABONBA_PTR_FROM_JSON(CriteriaOperation, criteriaOperation_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SelectionKey, selectionKey_);
       DARABONBA_PTR_FROM_JSON(TargetOperationList, targetOperationList_);
     };
@@ -80,15 +82,16 @@ namespace Models
     protected:
       // The operation type. Valid values:
       // 
-      // - **add**: Add.
-      // - **del**: Delete.
+      // - **add**: Adds.
+      // - **del**: Deletes.
       shared_ptr<string> operation_ {};
       // The asset ID. If you select assets by machine, the value is the UUID of the machine. If you select assets by group, the value is the group ID. If you select assets by VPC, the value is the VPC ID.
       shared_ptr<string> target_ {};
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->criteria_ == nullptr && this->criteriaOperation_ == nullptr && this->dryRun_ == nullptr && this->selectionKey_ == nullptr && this->targetOperationList_ == nullptr; };
+        && this->criteria_ == nullptr && this->criteriaOperation_ == nullptr && this->dryRun_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->selectionKey_ == nullptr
+        && this->targetOperationList_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -117,6 +120,13 @@ namespace Models
     inline AddAssetSelectionCriteriaRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddAssetSelectionCriteriaRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // selectionKey Field Functions 
     bool hasSelectionKey() const { return this->selectionKey_ != nullptr;};
     void deleteSelectionKey() { this->selectionKey_ = nullptr;};
@@ -134,26 +144,26 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies the conditions for searching for assets. The value of this parameter is in JSON format. Note that the parameter value is case-sensitive.
-    // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+    // Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.
+    // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
     // The operation type for the criteria. Valid values:
     // 
     // - **add**: Adds assets.
     // - **del**: Deletes assets.
     shared_ptr<string> criteriaOperation_ {};
-    // Specifies whether to perform a dry run. Valid values:
-    // - true: performs a dry run. The system checks the request but does not perform the actual operation.
-    // - false: performs the actual operation.
-    // Default value: false.
+    // Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // The unique identifier for this asset selection.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The unique identifier for the current asset selection.
     // 
     // This parameter is required.
     shared_ptr<string> selectionKey_ {};
-    // The asset list.
+    // The list of assets.
     shared_ptr<vector<AddAssetSelectionCriteriaRequest::TargetOperationList>> targetOperationList_ {};
   };
 

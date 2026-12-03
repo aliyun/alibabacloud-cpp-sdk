@@ -36,6 +36,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const UserDefineRuleDetail& obj) { 
         DARABONBA_PTR_TO_JSON(ActionType, actionType_);
         DARABONBA_PTR_TO_JSON(Cmdline, cmdline_);
+        DARABONBA_PTR_TO_JSON(Direction, direction_);
         DARABONBA_PTR_TO_JSON(Domain, domain_);
         DARABONBA_PTR_TO_JSON(FilePath, filePath_);
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
@@ -58,6 +59,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, UserDefineRuleDetail& obj) { 
         DARABONBA_PTR_FROM_JSON(ActionType, actionType_);
         DARABONBA_PTR_FROM_JSON(Cmdline, cmdline_);
+        DARABONBA_PTR_FROM_JSON(Direction, direction_);
         DARABONBA_PTR_FROM_JSON(Domain, domain_);
         DARABONBA_PTR_FROM_JSON(FilePath, filePath_);
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
@@ -89,10 +91,10 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->actionType_ == nullptr
-        && this->cmdline_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr
-        && this->IP_ == nullptr && this->id_ == nullptr && this->md5List_ == nullptr && this->name_ == nullptr && this->newFilePath_ == nullptr
-        && this->parentCmdline_ == nullptr && this->parentProcPath_ == nullptr && this->platform_ == nullptr && this->port_ == nullptr && this->portStr_ == nullptr
-        && this->procPath_ == nullptr && this->registryContent_ == nullptr && this->registryKey_ == nullptr && this->type_ == nullptr; };
+        && this->cmdline_ == nullptr && this->direction_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->gmtCreate_ == nullptr
+        && this->gmtModified_ == nullptr && this->IP_ == nullptr && this->id_ == nullptr && this->md5List_ == nullptr && this->name_ == nullptr
+        && this->newFilePath_ == nullptr && this->parentCmdline_ == nullptr && this->parentProcPath_ == nullptr && this->platform_ == nullptr && this->port_ == nullptr
+        && this->portStr_ == nullptr && this->procPath_ == nullptr && this->registryContent_ == nullptr && this->registryKey_ == nullptr && this->type_ == nullptr; };
       // actionType Field Functions 
       bool hasActionType() const { return this->actionType_ != nullptr;};
       void deleteActionType() { this->actionType_ = nullptr;};
@@ -105,6 +107,13 @@ namespace Models
       void deleteCmdline() { this->cmdline_ = nullptr;};
       inline string getCmdline() const { DARABONBA_PTR_GET_DEFAULT(cmdline_, "") };
       inline UserDefineRuleDetail& setCmdline(string cmdline) { DARABONBA_PTR_SET_VALUE(cmdline_, cmdline) };
+
+
+      // direction Field Functions 
+      bool hasDirection() const { return this->direction_ != nullptr;};
+      void deleteDirection() { this->direction_ = nullptr;};
+      inline string getDirection() const { DARABONBA_PTR_GET_DEFAULT(direction_, "") };
+      inline UserDefineRuleDetail& setDirection(string direction) { DARABONBA_PTR_SET_VALUE(direction_, direction) };
 
 
       // domain Field Functions 
@@ -236,18 +245,20 @@ namespace Models
     protected:
       // The action type. Valid values:
       // 
-      // - **0**: added to the whitelist
-      // - **1**: added to the blacklist.
+      // - **0**: Add to whitelist
+      // - **1**: Add to blacklist
       shared_ptr<string> actionType_ {};
       // The command line.
       shared_ptr<string> cmdline_ {};
+      // The traffic direction for common IP rules (where Type is 9). in indicates the inbound direction, and out indicates the outbound direction.
+      shared_ptr<string> direction_ {};
       // The domain name.
       shared_ptr<string> domain_ {};
       // The file path.
       shared_ptr<string> filePath_ {};
       // The creation time.
       shared_ptr<int64_t> gmtCreate_ {};
-      // The most recent modification time.
+      // The last modification time.
       shared_ptr<int64_t> gmtModified_ {};
       // The IP address.
       shared_ptr<string> IP_ {};
@@ -267,7 +278,7 @@ namespace Models
       // 
       // - **linux**
       // - **windows**
-      // - **all**.
+      // - **all**
       shared_ptr<string> platform_ {};
       // The port number.
       shared_ptr<int32_t> port_ {};
@@ -281,13 +292,13 @@ namespace Models
       shared_ptr<string> registryKey_ {};
       // The rule type. Valid values:
       // 
-      // - **1**: process hash
-      // - **2**: command line
-      // - **3**: process network
-      // - **4**: file read/write
-      // - **5**: registry operation
-      // - **6**: dynamic-link library loading
-      // - **7**: file rename.
+      // - **1**: Process hash
+      // - **2**: Command line
+      // - **3**: Process network
+      // - **4**: File read and write
+      // - **5**: Registry operation
+      // - **6**: Load dynamic-link library
+      // - **7**: File rename
       shared_ptr<int32_t> type_ {};
     };
 
@@ -310,7 +321,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+    // The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The rule details.
     shared_ptr<GetClientUserDefineRuleResponseBody::UserDefineRuleDetail> userDefineRuleDetail_ {};

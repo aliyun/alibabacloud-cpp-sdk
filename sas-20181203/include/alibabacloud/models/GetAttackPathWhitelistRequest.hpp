@@ -38,8 +38,8 @@ namespace Models
 
 
   protected:
-    // The attack path whitelist ID.
-    // > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query attack path whitelist IDs.
+    // The ID of the attack path whitelist.
+    // > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the attack path whitelist ID.
     // 
     // This parameter is required.
     shared_ptr<string> attackPathWhitelistId_ {};

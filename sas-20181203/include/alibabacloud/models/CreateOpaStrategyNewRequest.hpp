@@ -114,23 +114,21 @@ namespace Models
 
 
     protected:
-      // The ID of the cluster node to which the rule is applied.
+      // The instance ID of the policy in the cluster.
       // 
-      // > This parameter is not required when you create the instance.
+      // >Notice: This parameter is not required when you create a policy.
       shared_ptr<string> ackPolicyInstanceId_ {};
-      // Specifies whether to include all namespaces. Valid values:
+      // Specifies whether all namespaces are included. Valid values:
       // 
-      // - **1**: includes all namespaces.
-      // 
-      // - **0**: does not include all namespaces.
+      // - **1**: Yes.
+      // - **0**: No.
       shared_ptr<int32_t> allNamespace_ {};
-      // The ID of the cluster that is specified in the rule.
-      // 
-      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to query the cluster ID.
+      // The ID of the cluster included in the policy.
+      // >You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
-      // The namespaces.
+      // The list of namespaces.
       // 
-      // > This parameter is valid only when the AllNamespace parameter is set to 0.
+      // >Notice: This parameter takes effect only when AllNamespace is set to 0.
       shared_ptr<vector<string>> namespaceList_ {};
     };
 
@@ -222,17 +220,13 @@ namespace Models
 
 
         protected:
-          // The ID of the vulnerability types. Valid values:
-          // 
-          // - **cve**: system vulnerability
-          // 
-          // - **app**: application vulnerability
+          // The ID of the vulnerability type. Valid values:
+          // - **cve**: System vulnerability.
+          // - **app**: Application vulnerability.
           shared_ptr<string> id_ {};
-          // The name of the vulnerability. Valid values:
-          // 
-          // - **system vulnerability**
-          // 
-          // - **application vulnerability**
+          // The name of the vulnerability type. Valid values:
+          // - **System vulnerability**
+          // - **Application vulnerability**
           shared_ptr<string> name_ {};
         };
 
@@ -274,13 +268,11 @@ namespace Models
 
 
         protected:
-          // The ID of the vulnerability.
-          // 
-          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query the ID.
+          // The vulnerability ID.
+          // >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the vulnerability.
-          // 
-          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query the name.
+          // The vulnerability name.
+          // >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -314,11 +306,11 @@ namespace Models
 
 
       protected:
-        // The vulnerabilities.
+        // The list of vulnerabilities.
         shared_ptr<vector<Vul::Item>> item_ {};
-        // Risk type of vulnerability.
+        // The list of vulnerability types.
         shared_ptr<vector<Vul::RiskClass>> riskClass_ {};
-        // The risk levels.
+        // The list of risk levels.
         shared_ptr<vector<string>> riskLevel_ {};
       };
 
@@ -381,13 +373,11 @@ namespace Models
 
 
         protected:
-          // The ID of the sensitive files.
-          // 
-          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the ID of the malicious sample.
+          // The ID of the sensitive file type.
+          // >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the sensitive files.
-          // 
-          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the ID of the malicious sample.
+          // The name of the sensitive file type.
+          // >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -412,9 +402,9 @@ namespace Models
 
 
       protected:
-        // The configuration of sensitive file.
+        // The list of sensitive file check items.
         shared_ptr<vector<SensitiveFile::Item>> item_ {};
-        // The risk levels.
+        // The list of risk levels.
         shared_ptr<vector<string>> riskLevel_ {};
       };
 
@@ -478,12 +468,10 @@ namespace Models
 
         protected:
           // The ID of the malicious sample.
-          // 
-          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query the ID.
+          // >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> id_ {};
           // The name of the malicious sample.
-          // 
-          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query the name.
+          // >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -508,9 +496,9 @@ namespace Models
 
 
       protected:
-        // The malicious samples.
+        // The list of malicious samples.
         shared_ptr<vector<MaliciousFile::Item>> item_ {};
-        // The risk levels.
+        // The list of risk levels.
         shared_ptr<vector<string>> riskLevel_ {};
       };
 
@@ -573,13 +561,11 @@ namespace Models
 
 
         protected:
-          // The ID of the image build risk.
-          // 
-          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the ID of the malicious sample.
+          // The ID of the risky image build command type.
+          // >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the image build risk.
-          // 
-          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the ID of the malicious sample.
+          // The name of the risky image build command type.
+          // >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -604,9 +590,9 @@ namespace Models
 
 
       protected:
-        // The configuration of image build risk.
+        // The list of risk items.
         shared_ptr<vector<BuildRisk::Item>> item_ {};
-        // The risk levels.
+        // The list of risk levels.
         shared_ptr<vector<string>> riskLevel_ {};
       };
 
@@ -670,12 +656,10 @@ namespace Models
 
         protected:
           // The ID of the baseline check item.
-          // 
-          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query the ID.
+          // >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
           shared_ptr<string> id_ {};
           // The name of the baseline check item.
-          // 
-          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query the name.
+          // >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
           shared_ptr<string> name_ {};
         };
 
@@ -700,9 +684,9 @@ namespace Models
 
 
       protected:
-        // The baseline check items.
+        // The list of baseline check items.
         shared_ptr<vector<Baseline::Item>> item_ {};
-        // The risk levels.
+        // The risk level.
         shared_ptr<vector<string>> riskLevel_ {};
       };
 
@@ -754,15 +738,15 @@ namespace Models
 
 
     protected:
-      // The baseline risks.
+      // The baseline.
       shared_ptr<AlarmDetail::Baseline> baseline_ {};
-      // The configuration of image build risk.
+      // The information about risky image build commands.
       shared_ptr<AlarmDetail::BuildRisk> buildRisk_ {};
-      // The malicious sample risks.
+      // The malicious sample information.
       shared_ptr<AlarmDetail::MaliciousFile> maliciousFile_ {};
-      // The configuration of sensitive file.
+      // The sensitive file information.
       shared_ptr<AlarmDetail::SensitiveFile> sensitiveFile_ {};
-      // The vulnerability risks.
+      // The vulnerability information.
       shared_ptr<AlarmDetail::Vul> vul_ {};
     };
 
@@ -879,55 +863,48 @@ namespace Models
 
 
   protected:
-    // The risks that you want to detect by using the rule.
+    // The details of the alert content included in the policy.
     shared_ptr<CreateOpaStrategyNewRequest::AlarmDetail> alarmDetail_ {};
     // The cluster ID.
-    // 
-    // > This parameter is deprecated.
+    // >Notice: **[Deprecated]**</notice>
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     // 
-    // > This parameter is deprecated.
+    // >Notice: **[Deprecated]**</notice>
     shared_ptr<string> clusterName_ {};
-    // The rule description.
+    // The policy description.
     shared_ptr<string> description_ {};
-    // The image names.
+    // The list of image names.
     shared_ptr<vector<string>> imageName_ {};
-    // The container tags.
+    // The list of container labels.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the rule supports malicious Internet images. Valid values:
+    // Specifies whether the policy supports malicious images from the Internet. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: Supported.
+    // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The action that is performed when the rule is hit. Valid values:
+    // The action to perform when the policy is matched. Valid values:
     // 
-    // - **1**: trigger alerts
-    // 
-    // - **2**: block
-    // 
-    // - **3**: allow
+    // - **1**: Alert.
+    // - **2**: Block.
+    // - **3**: Allow.
     shared_ptr<int32_t> ruleAction_ {};
-    // The application scope of the rule.
+    // The list of policy scopes.
     shared_ptr<vector<CreateOpaStrategyNewRequest::Scopes>> scopes_ {};
-    // The rule ID.
+    // The policy ID.
+    // >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     // 
-    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query the rule ID.
-    // 
-    // > This parameter is invalid when you create a rule.
+    // <notice>This parameter does not take effect when you create a policy.
     shared_ptr<int64_t> strategyId_ {};
-    // The rule name.
+    // The policy name.
     shared_ptr<string> strategyName_ {};
-    // The ID of the rule template.
-    // 
-    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query the ID of the rule template.
+    // The policy template ID.
+    // >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
-    // Specifies whether the rule supports unscanned images. Valid values:
+    // Specifies whether the policy supports unscanned images. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: Supported.
+    // - **false**: Not supported.
     shared_ptr<bool> unScanedImage_ {};
     // The whitelist.
     shared_ptr<vector<string>> whiteList_ {};

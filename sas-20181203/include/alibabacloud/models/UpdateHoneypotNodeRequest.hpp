@@ -73,8 +73,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> availableProbeNum_ {};
-    // The ID of the management node.
-    // >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+    // The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};

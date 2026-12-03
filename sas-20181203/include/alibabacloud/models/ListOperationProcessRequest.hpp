@@ -14,9 +14,14 @@ namespace Models
   class ListOperationProcessRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListOperationProcessRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(CheckId, checkId_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
+      DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(Realtime, realtime_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
+      DARABONBA_PTR_TO_JSON(ServiceName, serviceName_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
       DARABONBA_PTR_TO_JSON(StatusCodes, statusCodes_);
       DARABONBA_PTR_TO_JSON(TaskIds, taskIds_);
@@ -24,9 +29,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TaskTypes, taskTypes_);
     };
     friend void from_json(const Darabonba::Json& j, ListOperationProcessRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
+      DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(Realtime, realtime_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
+      DARABONBA_PTR_FROM_JSON(ServiceName, serviceName_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
       DARABONBA_PTR_FROM_JSON(StatusCodes, statusCodes_);
       DARABONBA_PTR_FROM_JSON(TaskIds, taskIds_);
@@ -44,9 +54,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->endTime_ == nullptr && this->pageSize_ == nullptr && this->startTime_ == nullptr && this->statusCodes_ == nullptr && this->taskIds_ == nullptr
+    virtual bool empty() const override { return this->checkId_ == nullptr
+        && this->currentPage_ == nullptr && this->endTime_ == nullptr && this->instanceId_ == nullptr && this->pageSize_ == nullptr && this->realtime_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr && this->serviceName_ == nullptr && this->startTime_ == nullptr && this->statusCodes_ == nullptr && this->taskIds_ == nullptr
         && this->taskSources_ == nullptr && this->taskTypes_ == nullptr; };
+    // checkId Field Functions 
+    bool hasCheckId() const { return this->checkId_ != nullptr;};
+    void deleteCheckId() { this->checkId_ = nullptr;};
+    inline int64_t getCheckId() const { DARABONBA_PTR_GET_DEFAULT(checkId_, 0L) };
+    inline ListOperationProcessRequest& setCheckId(int64_t checkId) { DARABONBA_PTR_SET_VALUE(checkId_, checkId) };
+
+
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -61,11 +79,39 @@ namespace Models
     inline ListOperationProcessRequest& setEndTime(int64_t endTime) { DARABONBA_PTR_SET_VALUE(endTime_, endTime) };
 
 
+    // instanceId Field Functions 
+    bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+    void deleteInstanceId() { this->instanceId_ = nullptr;};
+    inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+    inline ListOperationProcessRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
     // pageSize Field Functions 
     bool hasPageSize() const { return this->pageSize_ != nullptr;};
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline ListOperationProcessRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // realtime Field Functions 
+    bool hasRealtime() const { return this->realtime_ != nullptr;};
+    void deleteRealtime() { this->realtime_ = nullptr;};
+    inline bool getRealtime() const { DARABONBA_PTR_GET_DEFAULT(realtime_, false) };
+    inline ListOperationProcessRequest& setRealtime(bool realtime) { DARABONBA_PTR_SET_VALUE(realtime_, realtime) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListOperationProcessRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
+    // serviceName Field Functions 
+    bool hasServiceName() const { return this->serviceName_ != nullptr;};
+    void deleteServiceName() { this->serviceName_ = nullptr;};
+    inline string getServiceName() const { DARABONBA_PTR_GET_DEFAULT(serviceName_, "") };
+    inline ListOperationProcessRequest& setServiceName(string serviceName) { DARABONBA_PTR_SET_VALUE(serviceName_, serviceName) };
 
 
     // startTime Field Functions 
@@ -112,12 +158,21 @@ namespace Models
 
 
   protected:
-    // The page number of the current page to display in a paged query. This parameter is used for paging.
+    // The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+    shared_ptr<int64_t> checkId_ {};
+    // The page number of the current page returned for a paged query during paging.
     shared_ptr<int32_t> currentPage_ {};
     // The end time of the query based on the task completion time. Unit: milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The number of entries per page.
+    // The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+    shared_ptr<string> instanceId_ {};
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
+    // Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.
+    shared_ptr<bool> realtime_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.
+    shared_ptr<string> serviceName_ {};
     // The start time of the query based on the task creation time. Unit: milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // The list of task status codes.
@@ -126,12 +181,12 @@ namespace Models
     shared_ptr<vector<string>> taskIds_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};
-    // The task type. Valid values:
-    // - CHECK_ALL: full check.
-    // - CHECK_POLICY: check performed based on check items in the configured policy.
-    // - CHECK_SCHEDULE: scheduled check.
-    // - CHECK_ITEM: check performed based on specified check items.
-    // - CHECK_INSTANCE: check performed based on specified check items and instances.
+    // The task types. Valid values:
+    // - CHECK_ALL: Full check.
+    // - CHECK_POLICY: Checks executed based on the check items in the configured policy.
+    // - CHECK_SCHEDULE: Scheduled checks.
+    // - CHECK_ITEM: Checks based on specified check items.
+    // - CHECK_INSTANCE: Checks based on specified check items and instances.
     shared_ptr<vector<string>> taskTypes_ {};
   };
 

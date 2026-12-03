@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The total number of authorizations.
     shared_ptr<int64_t> honeyPotAuthCount_ {};
-    // The number of consumed authorizations.
+    // The number of used authorizations.
     shared_ptr<int32_t> honeyPotCount_ {};
-    // The request ID. Alibaba Cloud generates a unique identifier for each API request. You can use this ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

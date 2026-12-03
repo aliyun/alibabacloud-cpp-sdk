@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(PolicyShowName, policyShowName_);
       DARABONBA_PTR_TO_JSON(PolicyType, policyType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ListCheckPoliciesRequest& obj) { 
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(PolicyShowName, policyShowName_);
       DARABONBA_PTR_FROM_JSON(PolicyType, policyType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     ListCheckPoliciesRequest() = default ;
@@ -48,7 +50,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkTypes_ == nullptr
         && this->currentPage_ == nullptr && this->dependentPolicyId_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->policyId_ == nullptr
-        && this->policyShowName_ == nullptr && this->policyType_ == nullptr && this->type_ == nullptr; };
+        && this->policyShowName_ == nullptr && this->policyType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // checkTypes Field Functions 
     bool hasCheckTypes() const { return this->checkTypes_ != nullptr;};
     void deleteCheckTypes() { this->checkTypes_ = nullptr;};
@@ -107,6 +109,13 @@ namespace Models
     inline ListCheckPoliciesRequest& setPolicyType(string policyType) { DARABONBA_PTR_SET_VALUE(policyType_, policyType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckPoliciesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -115,36 +124,35 @@ namespace Models
 
 
   protected:
-    // The types of policies to be queried (default queries both custom and system predefined policies).
+    // The types of policies to query. By default, both custom and system predefined policies are queried.
     shared_ptr<vector<string>> checkTypes_ {};
-    // Specifies the page number from which to start displaying the query results. The starting value is **1**. The default value is **1**, indicating that the display starts from the **1st** page.
+    // The page number of the page to return. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // ID of the associated parent policy.
-    // 
-    // (The specific dependency relationship from low to high is: Section -> Requirement -> Standard)
+    // The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
     shared_ptr<int64_t> dependentPolicyId_ {};
-    // Language type for request and response messages, with a default value of **zh**. Possible values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // Number of check item information entries displayed per page during pagination. The default value is **50**, indicating 50 entries per page.
+    // The number of check item entries to return per page in a paging query. Default value: **50**.
     shared_ptr<int32_t> pageSize_ {};
-    // ID of the newly added classification setting.
+    // The ID of the classification setting.
     shared_ptr<int64_t> policyId_ {};
-    // Name of the newly added classification setting.
+    // The name of the classification setting.
     shared_ptr<string> policyShowName_ {};
-    // Policy type of the custom check item rule:
-    // - **STANDARD**: New standard
-    // - **REQUIREMENT**: New requirement
-    // - **SECTION**: New section
+    // The policy type of the custom check item rule. Valid values:
+    // - **STANDARD**: Standard.
+    // - **REQUIREMENT**: Requirement.
+    // - **SECTION**: Section.
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
-    // Name of the associated major policy category (required when PolicyType is STANDARD):
-    // - **AISPM**: AI Configuration Management (AI-SPM)
-    // - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM)
-    // - **RISK**: Security Risk
-    // - **COMPLIANCE**: Compliance Risk
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+    // - **AISPM**: AI configuration management (AI-SPM).
+    // - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
+    // - **RISK**: Security risk.
+    // - **COMPLIANCE**: Compliance risk.
     shared_ptr<string> type_ {};
   };
 

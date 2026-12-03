@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The name of the release batch.
     shared_ptr<string> batchName_ {};
-    // The page number of the current page when paging is used.
+    // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page when paging is used.
+    // The maximum number of entries to return per page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

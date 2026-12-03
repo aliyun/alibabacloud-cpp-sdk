@@ -94,9 +94,9 @@ namespace Models
     protected:
       // The MD5 hash of the process.
       shared_ptr<string> md5_ {};
-      // The path of the process.
+      // The process path.
       shared_ptr<string> processPath_ {};
-      // The remarks.
+      // The remark.
       shared_ptr<string> remark_ {};
       // The SHA-256 hash of the process.
       shared_ptr<string> sha256_ {};
@@ -139,13 +139,13 @@ namespace Models
 
 
   protected:
-    // The list of event IDs.
+    // The list of specified event IDs.
     shared_ptr<vector<int64_t>> eventIdList_ {};
-    // The handling remarks.
+    // The handling remark.
     shared_ptr<string> handleRemark_ {};
     // The list of processes.
     shared_ptr<vector<AddUnknownThreatDetectProcessRequest::ProcessList>> processList_ {};
-    // The list of asset UUIDs for which the process is to be added.
+    // The list of asset UUIDs to which the processes are to be added.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

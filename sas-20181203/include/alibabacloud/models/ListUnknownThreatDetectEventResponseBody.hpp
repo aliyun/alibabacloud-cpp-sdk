@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of alerting events displayed on the current page in a paging query.
+      // The number of alerting events returned on the current page for paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page for paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries displayed on each page in a paging query.
+      // The maximum number of entries returned on each page for paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -331,45 +331,52 @@ namespace Models
 
 
     protected:
+      // The description of the analysis result.
       shared_ptr<string> analyzeDesc_ {};
+      // The analysis result. Valid values:
+      // - **black**: Malicious process
+      // - **white**: Normal process
+      // - **abnormal**: Abnormal process
       shared_ptr<string> analyzeResult_ {};
       // The process chain.
       shared_ptr<string> cmdChain_ {};
-      // The process command line.
+      // The command line of the process.
       shared_ptr<string> cmdline_ {};
       // The number of occurrences.
       shared_ptr<int32_t> count_ {};
-      // The timestamp of the first occurrence.
+      // The timestamp when the event first occurred.
       shared_ptr<int64_t> firstTime_ {};
+      // The remarks on the handling.
       shared_ptr<string> handleRemark_ {};
+      // The type of action taken to handle the alert event.
       shared_ptr<string> handleType_ {};
       // The unique identifier of the file.
       shared_ptr<string> hashKey_ {};
-      // The event ID.
+      // The ID of the event.
       shared_ptr<string> id_ {};
-      // The instance name.
+      // The name of the instance.
       shared_ptr<string> instanceName_ {};
       // The public IP address.
       shared_ptr<string> internetIp_ {};
       // The private IP address.
       shared_ptr<string> intranetIp_ {};
-      // The timestamp of the most recent occurrence.
+      // The timestamp when the event was last detected.
       shared_ptr<int64_t> lastTime_ {};
-      // The MD5 hash of the file.
+      // The MD5 hash value of the file.
       shared_ptr<string> md5_ {};
-      // The parent command line.
+      // The command line of the parent process.
       shared_ptr<string> parentCmdline_ {};
-      // The parent process ID.
+      // The ID of the parent process.
       shared_ptr<string> parentPid_ {};
-      // The parent process path.
+      // The path of the parent process.
       shared_ptr<string> parentProcessPath_ {};
-      // The process ID.
+      // The ID of the process.
       shared_ptr<string> pid_ {};
-      // The process path.
+      // The path of the process.
       shared_ptr<string> processPath_ {};
-      // The SHA-256 hash of the file.
+      // The SHA-256 hash value of the file.
       shared_ptr<string> sha256_ {};
-      // The event status. Valid values:
+      // The status of the event. Valid values:
       // 
       // - **1**: Unhandled.
       // - **2**: Blocked.
@@ -407,7 +414,7 @@ namespace Models
 
 
   protected:
-    // The returned data details.
+    // The details of the returned data.
     shared_ptr<vector<ListUnknownThreatDetectEventResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListUnknownThreatDetectEventResponseBody::PageInfo> pageInfo_ {};

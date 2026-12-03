@@ -104,18 +104,18 @@ namespace Models
     protected:
       // The subtype of the cloud service asset.
       // 
-      // > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the subtype of the cloud service asset.
+      // > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the subtype of the cloud service asset.
       shared_ptr<int32_t> assetSubType_ {};
       // The type of the cloud service asset.
       // 
-      // > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the type of the cloud service asset.
+      // > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the type of the cloud service asset.
       shared_ptr<int32_t> assetType_ {};
       // The node type. Valid values:
-      // - **start**: the start node
-      // - **end**: the end node
+      // - **start**: Start node.
+      // - **end**: End node.
       shared_ptr<string> nodeType_ {};
       // The vendor of the cloud service asset.
-      // > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the vendor of the cloud service asset.
+      // > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the vendor of the cloud service asset.
       shared_ptr<int32_t> vendor_ {};
     };
 
@@ -198,16 +198,16 @@ namespace Models
     shared_ptr<int64_t> endTime_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paging query. Default value: **20**.
+    // The maximum number of entries to return on each page for a paging query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
     // The description of the path name.
-    // > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the description of the path name.
+    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the description of the path name.
     shared_ptr<string> pathNameDesc_ {};
     // The path type.
-    // > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path type.
+    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
     shared_ptr<string> pathType_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};

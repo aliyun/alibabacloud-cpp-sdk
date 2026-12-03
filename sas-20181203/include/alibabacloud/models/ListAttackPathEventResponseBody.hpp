@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paging query.
+      // The number of entries returned on the current page for a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The current page number for a paging query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -229,9 +229,9 @@ namespace Models
         shared_ptr<string> instanceName_ {};
         // The region ID of the cloud service asset instance.
         shared_ptr<string> regionId_ {};
-        // The sensitive asset flag. Valid values:
-        // - **0**: non-sensitive asset
-        // - **1**: sensitive asset
+        // Indicates whether the asset is sensitive. Valid values:
+        // - **0**: The asset is not sensitive.
+        // - **1**: The asset is sensitive.
         shared_ptr<int32_t> sensitiveAssetFlag_ {};
         // The vendor of the cloud service asset.
         shared_ptr<int32_t> vendor_ {};
@@ -331,9 +331,9 @@ namespace Models
         shared_ptr<string> instanceName_ {};
         // The region ID of the cloud service asset instance.
         shared_ptr<string> regionId_ {};
-        // The sensitive asset flag. Valid values:
-        // - **0**: non-sensitive asset
-        // - **1**: sensitive asset
+        // Indicates whether the asset is sensitive. Valid values:
+        // - **0**: The asset is not sensitive.
+        // - **1**: The asset is sensitive.
         shared_ptr<int32_t> sensitiveAssetFlag_ {};
         // The vendor of the cloud service asset.
         shared_ptr<int32_t> vendor_ {};
@@ -410,11 +410,11 @@ namespace Models
 
 
     protected:
-      // The destination asset.
+      // The end asset.
       shared_ptr<AttackPathEventList::DstAsset> dstAsset_ {};
       // The ID of the alert event.
       shared_ptr<int64_t> eventId_ {};
-      // The timestamp of the latest detection. Unit: milliseconds.
+      // The timestamp when the event was last detected. Unit: milliseconds.
       shared_ptr<int64_t> lastTime_ {};
       // The path name.
       shared_ptr<string> pathName_ {};
@@ -426,7 +426,7 @@ namespace Models
       shared_ptr<string> pathTypeDesc_ {};
       // The risk level.
       shared_ptr<string> riskLevel_ {};
-      // The source asset.
+      // The start asset.
       shared_ptr<AttackPathEventList::SrcAsset> srcAsset_ {};
     };
 

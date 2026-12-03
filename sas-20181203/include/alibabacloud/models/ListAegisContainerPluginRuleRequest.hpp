@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The query conditions. The format is as follows:
+    // The query conditions. Format:
     // ```json
     // [
     //   {
@@ -84,26 +84,26 @@ namespace Models
     //   }
     // ]
     // ```
-    // **- name**: The condition name. The following conditions are supported:
-    // - **ruleName**: The rule name.
+    // **- name**: the name of the condition. Valid values:
+    // - **ruleName**: the name of the rule
     // 
-    // **- value**: The condition value.
+    // **- value**: the value of the condition
     shared_ptr<string> criteria_ {};
-    // The page number of the current page in a paginated query.
+    // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of entries to return on each page in a paginated query.
+    // The number of entries to return on each page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The rule type. Valid values:
-    // - **0**: User-defined.
-    // - **1**: System built-in.
+    // The type of the rule. Valid values:
+    // - **0**: custom rule
+    // - **1**: built-in rule
     shared_ptr<int32_t> ruleType_ {};
   };
 

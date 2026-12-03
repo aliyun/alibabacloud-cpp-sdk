@@ -78,20 +78,19 @@ namespace Models
 
 
   protected:
-    // End time, timestamp format.
+    // The end time in timestamp format.
     shared_ptr<int64_t> endTimeStamp_ {};
-    // The language of the content within the request and response. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The risk levels of the alert events.
+    // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};
-    // The source IP address of the attack.
+    // The IP address of the attack source.
     // 
     // This parameter is required.
     shared_ptr<string> srcIp_ {};
-    // Start time, timestamp format.
+    // The start time in timestamp format.
     shared_ptr<int64_t> startTimeStamp_ {};
   };
 

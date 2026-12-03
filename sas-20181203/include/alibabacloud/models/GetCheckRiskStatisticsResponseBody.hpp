@@ -110,17 +110,17 @@ namespace Models
 
 
     protected:
-      // Check items handled today.
+      // The number of check items handled today.
       shared_ptr<int32_t> handledCheckToday_ {};
-      // A risk item exists.
+      // The total number of historically handled check items.
       shared_ptr<int32_t> handledCheckTotal_ {};
-      // Total days since check items were handled.
+      // The number of days for which historically handled check items are counted.
       shared_ptr<int32_t> handledDays_ {};
-      // Check items that failed to pass the check.
+      // The number of failed check items.
       shared_ptr<int32_t> riskCheckCnt_ {};
-      // Days since check items failed.
+      // The number of days for which failed check items are counted.
       shared_ptr<int32_t> riskDays_ {};
-      // Risks to be handled.
+      // The number of pending risks.
       shared_ptr<int32_t> riskWarningCnt_ {};
     };
 
@@ -239,19 +239,19 @@ namespace Models
 
 
       protected:
-        // The name of the baseline type.
+        // The name of the baseline category.
         shared_ptr<string> alias_ {};
-        // The number of high-risk items.
+        // The number of high-risk check items.
         shared_ptr<int32_t> highWarningCount_ {};
-        // The number of low-risk items.
+        // The number of low-risk check items.
         shared_ptr<int32_t> lowWarningCount_ {};
-        // The number of medium-risk items.
+        // The number of medium-risk check items.
         shared_ptr<int32_t> mediumWarningCount_ {};
         // The number of passed check items.
         shared_ptr<int32_t> passCount_ {};
         // The total number of check items.
         shared_ptr<int32_t> totalCount_ {};
-        // The baseline type.
+        // The baseline category.
         shared_ptr<string> typeName_ {};
       };
 
@@ -310,17 +310,17 @@ namespace Models
 
 
     protected:
-      // The number of high-risk items.
+      // The number of high-risk check items.
       shared_ptr<int32_t> highWarningCount_ {};
-      // The number of low-risk items.
+      // The number of low-risk check items.
       shared_ptr<int32_t> lowWarningCount_ {};
-      // The number of medium-risk items.
+      // The number of medium-risk check items.
       shared_ptr<int32_t> mediumWarningCount_ {};
       // The number of passed check items.
       shared_ptr<int32_t> passCount_ {};
       // The name of the risk scenario.
       shared_ptr<string> sceneName_ {};
-      // The statistics on check items that are used in the risk scenario by baseline type.
+      // The list of statistics information for baseline categorization check items in the risk scenario.
       shared_ptr<vector<Data::SubStatistics>> subStatistics_ {};
       // The total number of check items.
       shared_ptr<int32_t> totalCount_ {};
@@ -363,11 +363,11 @@ namespace Models
   protected:
     // The number of risk scenarios.
     shared_ptr<int32_t> count_ {};
-    // An array consisting of the statistics on check items that are used in risk scenarios.
+    // The list of statistics information for check items in risk scenarios.
     shared_ptr<vector<GetCheckRiskStatisticsResponseBody::Data>> data_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Historical check item statistics.
+    // The historical statistics of check items.
     shared_ptr<GetCheckRiskStatisticsResponseBody::Summary> summary_ {};
   };
 

@@ -87,21 +87,19 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: **1**.
+    // Specifies the number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The status of the alert event. Default value: **a**. Valid values:
-    // 
-    // *   **a**: all states
-    // *   **y**: handled
-    // *   **n**: unhandled
+    // Specifies whether the event is handled. Default value: **a**. Valid values:
+    // - **a**: All
+    // - **y**: Handled 
+    // - **n**: Unhandled
     shared_ptr<string> dealed_ {};
     // The destination IP address.
     shared_ptr<string> dstIp_ {};
-    // The number of entries per page. Default value: 100. If you leave this parameter empty, 100 entries are returned on each page.
-    // 
-    // >  We recommend that you do not leave this parameter empty. We recommend that you set the value to a value no greater than 100.
+    // Specifies the maximum number of entries to return on each page when paging. The default number of entries per page is 100. If the PageSize parameter is left empty, 100 entries are returned by default.
+    // > Set PageSize to a value up to 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The risk levels.
+    // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};
     // The source IP address.
     shared_ptr<string> srcIp_ {};

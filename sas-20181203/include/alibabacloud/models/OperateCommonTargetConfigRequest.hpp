@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const OperateCommonTargetConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(FieldName, fieldName_);
       DARABONBA_PTR_TO_JSON(FieldValue, fieldValue_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(TargetOperations, targetOperations_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
@@ -23,6 +24,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, OperateCommonTargetConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(FieldName, fieldName_);
       DARABONBA_PTR_FROM_JSON(FieldValue, fieldValue_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(TargetOperations, targetOperations_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->fieldName_ == nullptr
-        && this->fieldValue_ == nullptr && this->sourceIp_ == nullptr && this->targetOperations_ == nullptr && this->targetType_ == nullptr && this->type_ == nullptr; };
+        && this->fieldValue_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->targetOperations_ == nullptr && this->targetType_ == nullptr
+        && this->type_ == nullptr; };
     // fieldName Field Functions 
     bool hasFieldName() const { return this->fieldName_ != nullptr;};
     void deleteFieldName() { this->fieldName_ = nullptr;};
@@ -53,6 +56,13 @@ namespace Models
     void deleteFieldValue() { this->fieldValue_ = nullptr;};
     inline string getFieldValue() const { DARABONBA_PTR_GET_DEFAULT(fieldValue_, "") };
     inline OperateCommonTargetConfigRequest& setFieldValue(string fieldValue) { DARABONBA_PTR_SET_VALUE(fieldValue_, fieldValue) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline OperateCommonTargetConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // sourceIp Field Functions 
@@ -85,38 +95,41 @@ namespace Models
 
   protected:
     // The target type of the image switch. Valid values:
-    // - **repoName**: The name of the repository.
-    // - **repoNamespace**: The namespace of the repository.
+    // - **repoName**: the repository name
+    // - **repoNamespace**: the repository namespace name
     shared_ptr<string> fieldName_ {};
-    // The name of the repository or the namespace of the repository.
+    // The repository name or the repository namespace name.
     shared_ptr<string> fieldValue_ {};
-    // The IP address of the access source.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The parameters for configuring proactive defense for servers, including the following parameters:
+    // The parameters for configuring proactive defense for servers. This includes the following parameters:
     // 
-    // - **targetType**: The dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
-    // - **target**: The UUID of the server for which you want to configure the defense settings.
-    // - **flag**: Specifies whether to enable or disable proactive defense for the server. Valid values: **add** (enable) and **del** (disable).
+    // - **targetType**: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
+    // - **target**: the UUID of the server for which you want to configure defense settings
+    // - **flag**: specifies whether to enable or disable proactive defense for the server. Valid values: **add** (enable) and **del** (disable).
     // 
     // This parameter is required.
     shared_ptr<string> targetOperations_ {};
-    // The target Asset Type. Valid values:
-    // - **uuid**: The UUID of the server.
-    // - **Cluster**: The ID of the cluster.
-    // - **image_repo**: The name of the image repository.
+    // The target asset type. Valid values:
+    // - **uuid**: the server UUID
+    // - **Cluster**: the cluster ID
+    // - **image_repo**: the image repository name
     shared_ptr<string> targetType_ {};
     // The switch type. Valid values:
-    // - **alidetect-scan-enable**: Local file detection is performed only locally.
-    // - **ACTION-TRIAL-PERMISSION**: ActionTrail data delivery.
-    // - **alidetect**: Local file detection engine.
-    // - **container_prevent_escape**: Container escape prevention.
-    // - **image_repo**: Repository image scanning.
-    // - **proc_filter_switch**: Log filtering.
-    // - **agentless**: Agentless detection.
-    // - **rasp**: Application defense.
-    // - **sensitiveFile**: Sensitive information scanning.
-    // - **aliscriptengine**: Deep detection engine.
-    // - **containerNetwork**: Container visualization.
+    // - **alidetect-scan-enable**: local-only file detection
+    // - **ACTION-TRIAL-PERMISSION**: ActionTrail data delivery
+    // - **alidetect**: the local file detection engine
+    // - **container_prevent_escape**: container escape prevention
+    // - **image_repo**: repository image scanning
+    // - **proc_filter_switch**: log filtering
+    // - **agentless**: agentless detection
+    // - **rasp**: application protection
+    // - **sensitiveFile**: sensitive information scanning
+    // - **aliscriptengine**: the deep detection engine
+    // - **containerNetwork**: container visualization
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

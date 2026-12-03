@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(FieldValue, fieldValue_);
       DARABONBA_PTR_TO_JSON(GroupField, groupField_);
+      DARABONBA_PTR_TO_JSON(IncludeMulticloud, includeMulticloud_);
       DARABONBA_PTR_TO_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
     };
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(FieldValue, fieldValue_);
       DARABONBA_PTR_FROM_JSON(GroupField, groupField_);
+      DARABONBA_PTR_FROM_JSON(IncludeMulticloud, includeMulticloud_);
       DARABONBA_PTR_FROM_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
     };
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->currentPage_ == nullptr && this->fieldValue_ == nullptr && this->groupField_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr; };
+        && this->currentPage_ == nullptr && this->fieldValue_ == nullptr && this->groupField_ == nullptr && this->includeMulticloud_ == nullptr && this->logicalExp_ == nullptr
+        && this->pageSize_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -69,6 +72,13 @@ namespace Models
     inline DescribeGroupedContainerInstancesRequest& setGroupField(string groupField) { DARABONBA_PTR_SET_VALUE(groupField_, groupField) };
 
 
+    // includeMulticloud Field Functions 
+    bool hasIncludeMulticloud() const { return this->includeMulticloud_ != nullptr;};
+    void deleteIncludeMulticloud() { this->includeMulticloud_ = nullptr;};
+    inline bool getIncludeMulticloud() const { DARABONBA_PTR_GET_DEFAULT(includeMulticloud_, false) };
+    inline DescribeGroupedContainerInstancesRequest& setIncludeMulticloud(bool includeMulticloud) { DARABONBA_PTR_SET_VALUE(includeMulticloud_, includeMulticloud) };
+
+
     // logicalExp Field Functions 
     bool hasLogicalExp() const { return this->logicalExp_ != nullptr;};
     void deleteLogicalExp() { this->logicalExp_ = nullptr;};
@@ -84,33 +94,35 @@ namespace Models
 
 
   protected:
-    // The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
-    // > You can search for assets by instance ID, instance name, VPC ID, region, public IP address, and other conditions. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
+    // The conditions for searching assets. The value is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
+    // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The search condition for the specified group type. Set the search condition based on the type specified by GroupField:
-    // - If **GroupField** is set to **pod**: specify the pod name to query.
-    // - If **GroupField** is set to **appName**: specify the application name to query.
-    // - If **GroupField** is set to **namespace**: specify the namespace to query.
-    // - If **GroupField** is set to **clusterId**: specify the cluster ID to query.
-    // - If **GroupField** is set to **image**: specify the image name to query.
-    // > All the preceding search conditions support fuzzy match.
+    // The search condition for different group types. Specify the search condition based on the value of GroupField:
+    // - If **GroupField** is set to **pod**, specify the name of the pod to query.
+    // - If **GroupField** is set to **appName**, specify the name of the application to query.
+    // - If **GroupField** is set to **namespace**, specify the namespace to query.
+    // - If **GroupField** is set to **clusterId**, specify the ID of the cluster to query.
+    // - If **GroupField** is set to **image**, specify the name of the image to query.
+    // > Fuzzy search is supported for all the preceding search conditions.
     shared_ptr<string> fieldValue_ {};
     // The group type to query. Valid values:
-    // - **pod**: pod
-    // - **appName**: application name
-    // - **namespace**: namespace
-    // - **clusterId**: cluster ID
+    // - **pod**: pod.
+    // - **appName**: application name.
+    // - **namespace**: namespace.
+    // - **clusterId**: cluster ID.
     // - **image**: image.
     // 
     // This parameter is required.
     shared_ptr<string> groupField_ {};
+    // Specifies whether to enable the unified multi-cloud directory. This parameter takes effect only when GroupField is set to clusterId. If this parameter is omitted or set to false, the historical query logic is used.
+    shared_ptr<bool> includeMulticloud_ {};
     // The logical relationship among multiple search conditions. Valid values:
-    // - **OR**: The search conditions are evaluated with a logical OR.
-    // - **AND**: The search conditions are evaluated with a logical AND.
+    // - **OR**: The logical relationship among multiple conditions is **OR**.
+    // - **AND**: The logical relationship among multiple conditions is **AND**.
     shared_ptr<string> logicalExp_ {};
-    // The number of container assets to display on each page when paging is used. Default value: **20**, which indicates that 20 container assets are displayed on each page.
+    // Settings for paging in a paged query, specifying the number of container assets to return on each page. Default value: **20**, which indicates that 20 container asset entries are displayed on each page.
     // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
   };

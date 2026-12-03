@@ -87,9 +87,9 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query.
+    // The page number of the current page when paging is used.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of honeypot IDs.
+    // The honeypot IDs.
     shared_ptr<vector<string>> honeypotIds_ {};
     // The name of the honeypot.
     shared_ptr<string> honeypotName_ {};
@@ -97,7 +97,7 @@ namespace Models
     shared_ptr<string> nodeId_ {};
     // The name of the honeypot management node.
     shared_ptr<string> nodeName_ {};
-    // The maximum number of entries to return per page in a paged query.
+    // The maximum number of entries to return on each page when paging is used.
     shared_ptr<int32_t> pageSize_ {};
   };
 

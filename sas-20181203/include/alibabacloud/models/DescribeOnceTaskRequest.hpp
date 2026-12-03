@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(EndTimeQuery, endTimeQuery_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(StartTimeQuery, startTimeQuery_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(EndTimeQuery, endTimeQuery_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(StartTimeQuery, startTimeQuery_);
@@ -44,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->endTimeQuery_ == nullptr && this->pageSize_ == nullptr && this->rootTaskId_ == nullptr && this->source_ == nullptr && this->startTimeQuery_ == nullptr
-        && this->taskId_ == nullptr && this->taskType_ == nullptr; };
+        && this->endTimeQuery_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->rootTaskId_ == nullptr && this->source_ == nullptr
+        && this->startTimeQuery_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -65,6 +67,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline DescribeOnceTaskRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeOnceTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // rootTaskId Field Functions 
@@ -105,19 +114,22 @@ namespace Models
   protected:
     // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The timestamp when the root task ends. Unit: milliseconds.
+    // The timestamp when the root task ended. Unit: milliseconds.
     shared_ptr<int64_t> endTimeQuery_ {};
-    // The number of client tasks per page for paging. Default value: **20**, which indicates that each page contains 20 client tasks.
+    // The number of client tasks per page in a paged query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The root task ID.
-    // > You can call the [DescribeOnceTask](~~DescribeOnceTask~~) operation and specify TaskType to query the root task list. You can obtain this parameter from TaskManageResponseList[].TaskId in the response.
-    // > **TaskType** and **RootTaskId** cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.
+    // > You can call the [DescribeOnceTask](~~DescribeOnceTask~~) operation and specify TaskType to query the root task list. Obtain this parameter from TaskManageResponseList[].TaskId in the response.
+    // > You must specify at least one of **TaskType** and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
     shared_ptr<string> rootTaskId_ {};
     // The source of the task. Valid values include but are not limited to:
-    // - **schedule**: automatic scheduling of vulnerability scanning
+    // - **schedule**: automatic scheduling for vulnerability scanning
     // - **console**: one-click detection in the vulnerability scanning console
     shared_ptr<string> source_ {};
-    // The timestamp when the root task starts. Unit: milliseconds.
+    // The timestamp when the root task started. Unit: milliseconds.
     shared_ptr<int64_t> startTimeQuery_ {};
     // The task ID.
     shared_ptr<string> taskId_ {};
@@ -127,7 +139,7 @@ namespace Models
     // - **CLIENT_DEV_OPS**: cloud O&M task
     // - **ASSET_SECURITY_CHECK**: asset collection task
     // - **ASSET_REFRESH_HOST**: host asset synchronization task
-    // > **TaskType** and **RootTaskId** cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.
+    // > You must specify at least one of **TaskType** and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
     shared_ptr<string> taskType_ {};
   };
 

@@ -163,62 +163,63 @@ namespace Models
 
 
   protected:
-    // The authorization version of the asset. Valid values:
-    // - **6**: Anti-virus Edition
-    // - **5**: Advanced Edition
-    // - **3**: Enterprise Edition
-    // - **7**: Ultimate Edition
-    // - **10**: Value-added Service Edition
+    // Specifies the authorization version of the asset. Valid values:
+    // - **6**: Anti-virus Edition.
+    // - **5**: Premium Edition.
+    // - **3**: Enterprise Edition.
+    // - **7**: Ultimate Edition.
+    // - **10**: Value-added Service Edition.
     shared_ptr<int32_t> authVersion_ {};
     // Specifies whether to enable automatic binding. Valid values:
     // 
-    // - **0**: Disabled
-    // - **1**: Enabled
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     shared_ptr<int32_t> autoBind_ {};
-    // The set of UUIDs to be bound.
+    // The collection of UUIDs to be bound.
     // 
-    // > **Bind** and **UnBind** cannot be empty at the same time.
+    // > **Bind** and **UnBind** cannot be left empty at the same time.
     shared_ptr<vector<string>> bind_ {};
     // Specifies whether to bind all assets. Default value: **false**. Valid values:
     // 
-    // - **true**: Yes
-    // - **false**: No
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> bindAll_ {};
     // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Sets the conditions for searching assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.
+    // Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.
     // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // Specifies whether to only precheck the request. true: only prechecks the request and does not perform the actual operation. false: performs the request normally. Default value: false.
+    // Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
     // Specifies whether the operation is a pre-binding operation. Valid values:
     // 
-    // - **0**: No
-    // - **1**: Yes
+    // - **0**: No.
+    // - **1**: Yes.
     // 
     // 
-    // > After pre-binding is enabled, the system automatically binds the corresponding number of licenses of the specified version to the specified servers after the purchase is completed.
+    // > After you enable pre-binding, the system automatically binds the corresponding version of authorization licenses to the specified servers after the purchase is completed.
     shared_ptr<int32_t> isPreBind_ {};
     // Specifies the logical relationship among multiple search conditions. Default value: **OR**. Valid values:
-    // - **OR**: Specifies the **OR** logical relationship among multiple conditions.
-    // - **AND**: Specifies the **AND** logical relationship among multiple conditions.
+    // - **OR**: The conditions have an **OR** logical relationship.
+    // - **AND**: The conditions have an **AND** logical relationship.
     shared_ptr<string> logicalExp_ {};
-    // The version of the order associated with the pre-binding operation. Valid values:
+    // Specifies the order version associated with the pre-binding operation. Valid values:
     // 
-    // - **level7**: Anti-virus Edition
-    // - **level3**: Advanced Edition
-    // - **level2**: Enterprise Edition
-    // - **level8**: Ultimate Edition
-    // - **level10**: Value-added services only
+    // - **level7**: Anti-virus Edition.
+    // - **level3**: Premium Edition.
+    // - **level2**: Enterprise Edition.
+    // - **level8**: Ultimate Edition.
+    // - **level10**: Value-added services only.
     shared_ptr<string> ntmVersion_ {};
-    // The ID of the order associated with the pre-binding operation.
+    // The order ID associated with the pre-binding operation.
     shared_ptr<int64_t> preBindOrderId_ {};
+    // The product code, which specifies the product for which the authorization is bound. For example, EDR indicates that the EDR authorization is bound.
     shared_ptr<string> productCode_ {};
-    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
     // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The set of UUIDs to be unbound.
-    // > **Bind** and **UnBind** cannot be empty at the same time.
+    // The collection of UUIDs to be unbound.
+    // > **Bind** and **UnBind** cannot be left empty at the same time.
     shared_ptr<vector<string>> unBind_ {};
   };
 

@@ -81,7 +81,7 @@ namespace Models
     shared_ptr<int64_t> eventId_ {};
     // The file hash. If the file already exists in the cloud, you can use this parameter to trigger deep analysis.
     shared_ptr<string> hash_ {};
-    // The request source. The system verifies the purchased edition based on the request source. Valid values:
+    // The request source. The system verifies the purchased edition based on different request sources. Valid values:
     // 
     // - **edr**: AgenticEDR
     // 

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_GENERATEK8SACCESSINFOREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_GENERATEK8SACCESSINFOREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -19,10 +20,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AuditLogStore, auditLogStore_);
       DARABONBA_PTR_TO_JSON(AuditProject, auditProject_);
       DARABONBA_PTR_TO_JSON(AuditRegionId, auditRegionId_);
+      DARABONBA_PTR_TO_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_TO_JSON(ClusterName, clusterName_);
       DARABONBA_PTR_TO_JSON(CpuArch, cpuArch_);
+      DARABONBA_PTR_TO_JSON(DeploymentProfileCodes, deploymentProfileCodes_);
       DARABONBA_PTR_TO_JSON(ExpireDate, expireDate_);
       DARABONBA_PTR_TO_JSON(GroupId, groupId_);
+      DARABONBA_PTR_TO_JSON(InstallPolicyVersion, installPolicyVersion_);
       DARABONBA_PTR_TO_JSON(Vendor, vendor_);
     };
     friend void from_json(const Darabonba::Json& j, GenerateK8sAccessInfoRequest& obj) { 
@@ -32,10 +36,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AuditLogStore, auditLogStore_);
       DARABONBA_PTR_FROM_JSON(AuditProject, auditProject_);
       DARABONBA_PTR_FROM_JSON(AuditRegionId, auditRegionId_);
+      DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_FROM_JSON(ClusterName, clusterName_);
       DARABONBA_PTR_FROM_JSON(CpuArch, cpuArch_);
+      DARABONBA_PTR_FROM_JSON(DeploymentProfileCodes, deploymentProfileCodes_);
       DARABONBA_PTR_FROM_JSON(ExpireDate, expireDate_);
       DARABONBA_PTR_FROM_JSON(GroupId, groupId_);
+      DARABONBA_PTR_FROM_JSON(InstallPolicyVersion, installPolicyVersion_);
       DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
     };
     GenerateK8sAccessInfoRequest() = default ;
@@ -51,7 +58,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aliyunYundunGatewayApiName_ == nullptr
         && this->aliyunYundunGatewayPopName_ == nullptr && this->aliyunYundunGatewayProjectName_ == nullptr && this->auditLogStore_ == nullptr && this->auditProject_ == nullptr && this->auditRegionId_ == nullptr
-        && this->clusterName_ == nullptr && this->cpuArch_ == nullptr && this->expireDate_ == nullptr && this->groupId_ == nullptr && this->vendor_ == nullptr; };
+        && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->cpuArch_ == nullptr && this->deploymentProfileCodes_ == nullptr && this->expireDate_ == nullptr
+        && this->groupId_ == nullptr && this->installPolicyVersion_ == nullptr && this->vendor_ == nullptr; };
     // aliyunYundunGatewayApiName Field Functions 
     bool hasAliyunYundunGatewayApiName() const { return this->aliyunYundunGatewayApiName_ != nullptr;};
     void deleteAliyunYundunGatewayApiName() { this->aliyunYundunGatewayApiName_ = nullptr;};
@@ -94,6 +102,13 @@ namespace Models
     inline GenerateK8sAccessInfoRequest& setAuditRegionId(string auditRegionId) { DARABONBA_PTR_SET_VALUE(auditRegionId_, auditRegionId) };
 
 
+    // clusterId Field Functions 
+    bool hasClusterId() const { return this->clusterId_ != nullptr;};
+    void deleteClusterId() { this->clusterId_ = nullptr;};
+    inline string getClusterId() const { DARABONBA_PTR_GET_DEFAULT(clusterId_, "") };
+    inline GenerateK8sAccessInfoRequest& setClusterId(string clusterId) { DARABONBA_PTR_SET_VALUE(clusterId_, clusterId) };
+
+
     // clusterName Field Functions 
     bool hasClusterName() const { return this->clusterName_ != nullptr;};
     void deleteClusterName() { this->clusterName_ = nullptr;};
@@ -106,6 +121,15 @@ namespace Models
     void deleteCpuArch() { this->cpuArch_ = nullptr;};
     inline string getCpuArch() const { DARABONBA_PTR_GET_DEFAULT(cpuArch_, "") };
     inline GenerateK8sAccessInfoRequest& setCpuArch(string cpuArch) { DARABONBA_PTR_SET_VALUE(cpuArch_, cpuArch) };
+
+
+    // deploymentProfileCodes Field Functions 
+    bool hasDeploymentProfileCodes() const { return this->deploymentProfileCodes_ != nullptr;};
+    void deleteDeploymentProfileCodes() { this->deploymentProfileCodes_ = nullptr;};
+    inline const vector<string> & getDeploymentProfileCodes() const { DARABONBA_PTR_GET_CONST(deploymentProfileCodes_, vector<string>) };
+    inline vector<string> getDeploymentProfileCodes() { DARABONBA_PTR_GET(deploymentProfileCodes_, vector<string>) };
+    inline GenerateK8sAccessInfoRequest& setDeploymentProfileCodes(const vector<string> & deploymentProfileCodes) { DARABONBA_PTR_SET_VALUE(deploymentProfileCodes_, deploymentProfileCodes) };
+    inline GenerateK8sAccessInfoRequest& setDeploymentProfileCodes(vector<string> && deploymentProfileCodes) { DARABONBA_PTR_SET_RVALUE(deploymentProfileCodes_, deploymentProfileCodes) };
 
 
     // expireDate Field Functions 
@@ -122,6 +146,13 @@ namespace Models
     inline GenerateK8sAccessInfoRequest& setGroupId(int64_t groupId) { DARABONBA_PTR_SET_VALUE(groupId_, groupId) };
 
 
+    // installPolicyVersion Field Functions 
+    bool hasInstallPolicyVersion() const { return this->installPolicyVersion_ != nullptr;};
+    void deleteInstallPolicyVersion() { this->installPolicyVersion_ = nullptr;};
+    inline string getInstallPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(installPolicyVersion_, "") };
+    inline GenerateK8sAccessInfoRequest& setInstallPolicyVersion(string installPolicyVersion) { DARABONBA_PTR_SET_VALUE(installPolicyVersion_, installPolicyVersion) };
+
+
     // vendor Field Functions 
     bool hasVendor() const { return this->vendor_ != nullptr;};
     void deleteVendor() { this->vendor_ = nullptr;};
@@ -130,40 +161,40 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayApiName_ {};
-    // **[Deprecated]** This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
-    // **[Deprecated]** This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // The SLS Logstore for audit logs.
+    // The SLS Logstore for the audit log.
     shared_ptr<string> auditLogStore_ {};
-    // The Simple Log Service (SLS) project for audit logs.
+    // The Simple Log Service (SLS) project for the audit log.
     shared_ptr<string> auditProject_ {};
     // The region of the audit log.
     shared_ptr<string> auditRegionId_ {};
+    // The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
+    shared_ptr<string> clusterId_ {};
     // The name of the Kubernetes cluster.
-    // 
-    // This parameter is required.
     shared_ptr<string> clusterName_ {};
-    // The CPU architecture, which can be ARM architecture or x86 architecture.
+    // The CPU architecture, which can be the ARM architecture or the x86 architecture.
     shared_ptr<string> cpuArch_ {};
-    // The expiration time for container access. This value is a UNIX timestamp in milliseconds.
+    // The expected deployment profiles. The server re-verifies the authorization, directory, and actual capabilities.
+    shared_ptr<vector<string>> deploymentProfileCodes_ {};
+    // The expiration time for container access. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expireDate_ {};
-    // The ID of the server group.
-    // 
-    // This parameter is required.
+    // The ID of the host group.
     shared_ptr<int64_t> groupId_ {};
-    // The cloud asset vendor. Valid values:
+    // The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.
+    shared_ptr<string> installPolicyVersion_ {};
+    // The cloud asset provider. Valid values:
     // - **Tencent**
     // - **HUAWEICLOUD**
     // - **Azure**
     // - **AWS** 
     // - **Other cloud assets**
-    // 
-    // This parameter is required.
     shared_ptr<string> vendor_ {};
   };
 

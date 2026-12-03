@@ -13,11 +13,13 @@ namespace Models
   class GetOnceTaskResultInfoRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetOnceTaskResultInfoRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TaskId, taskId_);
       DARABONBA_PTR_TO_JSON(TaskName, taskName_);
       DARABONBA_PTR_TO_JSON(TaskType, taskType_);
     };
     friend void from_json(const Darabonba::Json& j, GetOnceTaskResultInfoRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
       DARABONBA_PTR_FROM_JSON(TaskName, taskName_);
       DARABONBA_PTR_FROM_JSON(TaskType, taskType_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->taskId_ == nullptr
-        && this->taskName_ == nullptr && this->taskType_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->taskId_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetOnceTaskResultInfoRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // taskId Field Functions 
     bool hasTaskId() const { return this->taskId_ != nullptr;};
     void deleteTaskId() { this->taskId_ = nullptr;};
@@ -57,55 +66,38 @@ namespace Models
 
 
   protected:
-    // The ID of the one-time task.
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The ID of the scan task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The name of the task. Valid values:
-    // 
-    // - **CLIENT_PROBLEM_CHECK**: client troubleshooting task
-    // 
-    // - **CLIENT_DEV_OPS**: cloud O\\&M task
-    // 
-    // - **ASSET_SECURITY_CHECK**: asset collection task
-    // 
-    // - **ASSETS_COLLECTION**: asset fingerprint collection task
-    // 
-    // - **IMAGE_SCAN**: container image scan task
-    // 
-    // - **AI_SECURITY_CHECK**: AI asset synchronization task
-    // 
-    // - **IDC_PROBE_SCAN**: IDC probe scan task
-    // 
-    // - **ATTACK_SURFACE_SCAN**: attack surface and boundary asset scan task
-    // 
-    // - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-    // 
-    // - **VUL_CHECK_TASK**: vulnerability scan task
+    // The node name. Valid values:
+    // - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
+    // - **CLIENT_DEV_OPS**: Cloud O&M node.
+    // - **ASSET_SECURITY_CHECK**: Asset collection node.
+    // - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
+    // - **IMAGE_SCAN**: Container image scan node.
+    // - **AI_SECURITY_CHECK**: AI asset synchronization node.
+    // - **IDC_PROBE_SCAN**: IDC probe scan node.
+    // - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
+    // - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
+    // - **VUL_CHECK_TASK**: Vulnerability scanning node.
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
-    // The type of the task. Valid values:
-    // 
-    // - **CLIENT_PROBLEM_CHECK**: client troubleshooting task
-    // 
-    // - **CLIENT_DEV_OPS**: cloud O\\&M task
-    // 
-    // - **ASSET_SECURITY_CHECK**: asset collection task
-    // 
-    // - **ASSETS_COLLECTION**: asset fingerprint collection task
-    // 
-    // - **IMAGE_SCAN**: container image scan task
-    // 
-    // - **AI_SECURITY_CHECK**: AI asset synchronization task
-    // 
-    // - **IDC_PROBE_SCAN**: IDC probe scan task
-    // 
-    // - **ATTACK_SURFACE_SCAN**: attack surface and boundary asset scan task
-    // 
-    // - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-    // 
-    // - **VUL_CHECK_TASK**: vulnerability scan task
+    // The node type. Valid values:
+    // - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
+    // - **CLIENT_DEV_OPS**: Cloud O&M node.
+    // - **ASSET_SECURITY_CHECK**: Asset collection node.
+    // - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
+    // - **IMAGE_SCAN**: Container image scan node.
+    // - **AI_SECURITY_CHECK**: AI asset synchronization node.
+    // - **IDC_PROBE_SCAN**: IDC probe scan node.
+    // - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
+    // - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
+    // - **VUL_CHECK_TASK**: Vulnerability scanning node.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

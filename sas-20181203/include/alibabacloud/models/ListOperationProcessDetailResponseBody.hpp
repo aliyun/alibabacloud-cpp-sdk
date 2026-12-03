@@ -201,20 +201,20 @@ namespace Models
       shared_ptr<vector<ProcessDetails::Checks>> checks_ {};
       // The timestamp when the task was created. Unit: milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The operation subtask ID.
+      // The ID of the operation subtask.
       shared_ptr<string> detailTaskId_ {};
       // The timestamp when the operation subtask ended. Unit: milliseconds.
       shared_ptr<int64_t> endTime_ {};
       // The timestamp when the operation subtask started. Unit: milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The operation subtask status code. Valid values:
+      // The status code of the operation subtask. Valid values:
       // - 0: Not started.
       // - 1: Checking.
-      // - 2: Succeeded.
+      // - 2: Successful.
       // - 3: Timed out.
       // - 4: Failed.
       shared_ptr<int32_t> statusCode_ {};
-      // The operation subtask ID.
+      // The ID of the operation subtask.
       shared_ptr<string> taskId_ {};
     };
 
@@ -274,9 +274,9 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page.
+      // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query.
+      // The page number of the current page for paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -316,7 +316,7 @@ namespace Models
     shared_ptr<ListOperationProcessDetailResponseBody::PageInfo> pageInfo_ {};
     // The list of operation subtask information.
     shared_ptr<vector<ListOperationProcessDetailResponseBody::ProcessDetails>> processDetails_ {};
-    // The request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

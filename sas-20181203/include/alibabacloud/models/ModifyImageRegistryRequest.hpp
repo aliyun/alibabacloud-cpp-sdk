@@ -96,15 +96,15 @@ namespace Models
   protected:
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The image registry ID. Call the [ListImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain this ID.
+    // The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
     shared_ptr<int64_t> id_ {};
     // The password.
     shared_ptr<string> password_ {};
     // The port number.
     shared_ptr<int32_t> port_ {};
-    // The registry IP address.
+    // The IP address of the registry.
     shared_ptr<string> registryHostIp_ {};
-    // The number of images to scan per hour.
+    // The number of images scanned per hour.
     shared_ptr<int32_t> transPerHour_ {};
     // The username.
     shared_ptr<string> userName_ {};

@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(OperationTaskInstances, operationTaskInstances_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Statuses, statuses_);
       DARABONBA_PTR_TO_JSON(TaskId, taskId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(OperationTaskInstances, operationTaskInstances_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Statuses, statuses_);
       DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
@@ -93,15 +95,15 @@ namespace Models
     protected:
       // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
-      // The ID of the region where the instance is located.
+      // The region ID of the instance.
       shared_ptr<string> regionId_ {};
-      // Cloud asset vendor.
+      // The cloud asset vendor.
       shared_ptr<string> vendor_ {};
     };
 
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->currentPage_ == nullptr && this->lang_ == nullptr && this->operationTaskInstances_ == nullptr && this->pageSize_ == nullptr && this->statuses_ == nullptr
-        && this->taskId_ == nullptr && this->type_ == nullptr; };
+        && this->currentPage_ == nullptr && this->lang_ == nullptr && this->operationTaskInstances_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->statuses_ == nullptr && this->taskId_ == nullptr && this->type_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -139,6 +141,13 @@ namespace Models
     inline ListOperationTaskRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListOperationTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // statuses Field Functions 
     bool hasStatuses() const { return this->statuses_ != nullptr;};
     void deleteStatuses() { this->statuses_ = nullptr;};
@@ -165,69 +174,48 @@ namespace Models
   protected:
     // The ID of the check item.
     // 
-    // > You can call the [ListCheckResult](~~ListCheckResult~~) API to obtain the check item ID.
+    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
     shared_ptr<int64_t> checkId_ {};
-    // The page number to display in a paginated query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // Set the language type for the request and response messages. The default value is **zh**. Values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // 
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The instance information of the operation tasks to be queried.
+    // The instance information of the operation tasks to query.
     shared_ptr<vector<ListOperationTaskRequest::OperationTaskInstances>> operationTaskInstances_ {};
-    // The maximum number of items to display per page in a paginated query.
+    // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // A list of task statuses. Multiple statuses should be separated by commas (,). Values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of task statuses. Separate multiple statuses with commas (,). Valid values:
     // 
-    // - **INIT**: Initialization
-    // 
-    // - **FAIL**: Processing failed
-    // 
-    // - **THROTTLING**: Repairing concurrently
-    // 
-    // - **IN_BACKUP**: Backing up
-    // 
-    // - **BACKED_UP**: Backed up
-    // 
-    // - **BACKUP_FAIL**: Backup failed
-    // 
-    // - **REPAIRING**: Repairing
-    // 
-    // - **REPAIR_SUCCESS**: Repair succeeded
-    // 
-    // - **REPAIR_FAIL**: Repair failed
-    // 
-    // - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success
-    // 
-    // - **REPAIR_SUCCESS_UNVERIFIED**: Repair success verification failed
-    // 
-    // - **REPAIR_SUCCESS_VERIFIED**: Repair success verified
-    // 
-    // - **REPAIR_RE_EXECUTE**: Re-executing repair
-    // 
-    // - **ROLL_BACKING**: Rolling back
-    // 
-    // - **ROLL_BACKED**: Rolled back
-    // 
-    // - **ROLL_BACK_FAIL**: Rollback failed
-    // 
-    // - **ROLL_BACK_INIT**: Rollback initiated
-    // 
-    // - **ROLL_BACK_VERIFYING**: Verifying rollback success
-    // 
-    // - **ROLL_BACK_UNVERIFIED**: Rollback success verification failed
-    // 
-    // - **ROLL_BACK_VERIFIED**: Rollback success verified
+    // - **INIT**: Initialized.
+    // - **FAIL**: Processing failed.
+    // - **THROTTLING**: Repairing concurrently.
+    // - **IN_BACKUP**: Backing up.
+    // - **BACKED_UP**: Backed up.
+    // - **BACKUP_FAIL**: Backup failed.
+    // - **REPAIRING**: Repairing.
+    // - **REPAIR_SUCCESS**: Repair succeeded.
+    // - **REPAIR_FAIL**: Repair failed.
+    // - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
+    // - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
+    // - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
+    // - **REPAIR_RE_EXECUTE**: Re-executing repair.
+    // - **ROLL_BACKING**: Rolling back.
+    // - **ROLL_BACKED**: Rolled back.
+    // - **ROLL_BACK_FAIL**: Rollback failed.
+    // - **ROLL_BACK_INIT**: Rollback initiated.
+    // - **ROLL_BACK_VERIFYING**: Verifying rollback success.
+    // - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
+    // - **ROLL_BACK_VERIFIED**: Rollback success verified.
     shared_ptr<vector<string>> statuses_ {};
-    // The ID of the task to be queried.
+    // The ID of the task to query.
     shared_ptr<string> taskId_ {};
-    // The type of operation task to be queried:
-    // 
-    // - REPAIR: Repair
-    // 
-    // - ROLLBACK: Rollback
+    // The type of the operation task to query. Valid values:
+    // - REPAIR: Repair.
+    // - ROLLBACK: Rollback.
     shared_ptr<string> type_ {};
   };
 

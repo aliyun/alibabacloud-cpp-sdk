@@ -136,12 +136,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to bind the port. Valid values:
+      // Specifies whether the port is bound. Valid values:
       // 
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> bindPort_ {};
-      // The end port that the probe listens on.
+      // The ending listening port of the probe.
       shared_ptr<int32_t> endPort_ {};
       // Specifies whether the port is fixed. Valid values:
       // 
@@ -155,7 +155,7 @@ namespace Models
       // - **tcp**
       // - **udp**
       shared_ptr<string> proto_ {};
-      // The start port that the probe listens on.
+      // The starting listening port of the probe.
       shared_ptr<int32_t> startPort_ {};
       // The destination port.
       shared_ptr<int32_t> targetPort_ {};
@@ -254,37 +254,37 @@ namespace Models
 
 
   protected:
-    // The unique ID of the bound service.
+    // The unique ID of the service binding.
     shared_ptr<string> bindId_ {};
     // The list of bound ports.
     shared_ptr<vector<UpdateHoneypotProbeBindRequest::BindPortList>> bindPortList_ {};
     // The service binding type. Valid values:
     // 
-    // - **forward_honey**: forwards traffic to the honeypot.
-    // - **scan_port**: listens for scans.
+    // - **forward_honey**: Forwards traffic to a honeypot.
+    // - **scan_port**: Listens for scans.
     shared_ptr<string> bindType_ {};
-    // The page number of the page to return. The value starts from **1**. Default value: **1**, which indicates that the first page is returned.
+    // The page number of the page to return. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The honeypot ID.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+    // The ID of the honeypot.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
     shared_ptr<string> honeypotId_ {};
-    // The probe service port ID.
+    // The ID of the probe service port.
     shared_ptr<int64_t> id_ {};
     // The language of the request and response. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
+    // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
     // The listening port range.
     shared_ptr<string> ports_ {};
-    // The probe ID.
-    // >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+    // The ID of the probe.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
     shared_ptr<string> probeId_ {};
-    // The list of listening IP addresses.
+    // The list of listener IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};
-    // The listening port status setting.
+    // The status setting of the listening port.
     shared_ptr<int32_t> setStatus_ {};
   };
 

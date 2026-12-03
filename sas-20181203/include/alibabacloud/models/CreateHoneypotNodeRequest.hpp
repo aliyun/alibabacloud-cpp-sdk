@@ -69,7 +69,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow the honeypot to access the Internet. Valid values:
+    // Specifies whether to allow honeypots to access the Internet. Valid values:
     // 
     // - **true**: Allowed.
     // - **false**: Not allowed.
@@ -80,7 +80,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nodeName_ {};
-    // The list of allowed CIDR blocks. This parameter is required. At least one allowed CIDR block must be specified, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).
+    // The allowed CIDR blocks. This parameter is required. You must specify at least one allowed CIDR block, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).
     shared_ptr<vector<string>> securityGroupProbeIpList_ {};
   };
 

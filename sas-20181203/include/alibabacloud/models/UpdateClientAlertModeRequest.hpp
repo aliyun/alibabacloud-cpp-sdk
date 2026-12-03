@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateClientAlertModeRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Mode, mode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateClientAlertModeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Mode, mode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
     UpdateClientAlertModeRequest() = default ;
@@ -33,12 +35,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->mode_ == nullptr
-        && this->uuids_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->uuids_ == nullptr; };
     // mode Field Functions 
     bool hasMode() const { return this->mode_ != nullptr;};
     void deleteMode() { this->mode_ = nullptr;};
     inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
     inline UpdateClientAlertModeRequest& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateClientAlertModeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuids Field Functions 
@@ -55,6 +64,7 @@ namespace Models
     // - **strict**: Strict mode. Defense mode has a certain risk of false positives and is recommended during critical event protection.
     // - **balance**: Balanced mode. Defense mode detects more suspicious risks while reducing false positives.
     shared_ptr<string> mode_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of server UUIDs.
     shared_ptr<vector<string>> uuids_ {};
   };

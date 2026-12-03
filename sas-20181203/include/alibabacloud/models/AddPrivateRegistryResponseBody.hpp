@@ -181,7 +181,7 @@ namespace Models
     protected:
       // The user ID.
       shared_ptr<int64_t> aliUid_ {};
-      // The domain name of the registry.
+      // The domain name of the repository.
       shared_ptr<string> domainName_ {};
       // The unique ID.
       shared_ptr<int64_t> id_ {};
@@ -195,18 +195,18 @@ namespace Models
       // - **1**: HTTP.
       // - **2**: HTTPS.
       shared_ptr<int64_t> protocolType_ {};
-      // The region ID of the registry.
+      // The region ID of the repository.
       shared_ptr<string> regionId_ {};
-      // The IP address of the registry.
+      // The IP address of the repository.
       shared_ptr<string> registryHostIp_ {};
-      // The type of the image registry. Valid values:
+      // The type of the image repository. Valid values:
       // 
       // - **harbor**: Harbor environment.
       // - **quay**: Quay environment.
       shared_ptr<string> registryType_ {};
-      // The version of the image registry. Default value: **-**. Valid values:
+      // The version of the image repository. Default value: **-**. Valid values:
       // 
-      // - **\\-**: Default.
+      // - **\-**: Default.
       // - **V1**: Version 1.0.
       // - **V2**: Version 2.0.
       shared_ptr<string> registryVersion_ {};

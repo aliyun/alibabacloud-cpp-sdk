@@ -121,21 +121,27 @@ namespace Models
 
 
   protected:
+    // The analysis result. Valid values:
+    // - **black**: Abnormal process
+    // - **white**: Normal process
     shared_ptr<string> analyzeResult_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The unique identifier of the file.
     shared_ptr<string> hashKey_ {};
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paging query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The parent process path.
+    // The path of the parent process.
     shared_ptr<string> parentProcessPath_ {};
-    // The process path.
+    // The path of the process.
     shared_ptr<string> processPath_ {};
-    // The filter condition based on instance name or IP address.
+    // The keyword used to filter results by instance name or IP address.
     shared_ptr<string> remark_ {};
-    // The event status. Valid values:
+    // The status of the event. Valid values:
     // 
     // - **1**: Unhandled.
     // - **2**: Blocked.

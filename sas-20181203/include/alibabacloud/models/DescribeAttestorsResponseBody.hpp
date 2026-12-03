@@ -92,11 +92,11 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number.
+      // The page number of the current page returned in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries per page.
+      // The maximum number of entries returned on each page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -169,11 +169,11 @@ namespace Models
       shared_ptr<string> keyId_ {};
       // The region ID of the KMS key.
       shared_ptr<string> keyRegionId_ {};
-      // The version ID of the Key Management Service (KMS) key.
+      // The ID of the KMS key version.
       shared_ptr<string> keyVersionId_ {};
-      // The name of the witness.
+      // The name of the attestor.
       shared_ptr<string> name_ {};
-      // The description.
+      // The remarks.
       shared_ptr<string> remark_ {};
     };
 
@@ -205,11 +205,11 @@ namespace Models
 
 
   protected:
-    // The witnesses.
+    // The attestors.
     shared_ptr<vector<DescribeAttestorsResponseBody::Attestors>> attestors_ {};
     // The pagination information.
     shared_ptr<DescribeAttestorsResponseBody::PageInfo> pageInfo_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

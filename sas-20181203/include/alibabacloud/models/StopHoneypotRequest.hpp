@@ -48,8 +48,8 @@ namespace Models
 
 
   protected:
-    // The honeypot ID.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+    // The ID of the honeypot.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotId_ {};

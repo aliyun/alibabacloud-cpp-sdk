@@ -57,14 +57,14 @@ namespace Models
 
 
   protected:
-    // The identifier of the request source. Set the value to sas.
+    // The source identifier of the request. Set the value to sas.
     shared_ptr<string> from_ {};
-    // The language type of the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

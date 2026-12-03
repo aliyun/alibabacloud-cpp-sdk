@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ListFileProtectClientRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
@@ -23,6 +24,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ListFileProtectClientRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
-        && this->currentPage_ == nullptr && this->pageSize_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr && this->ruleName_ == nullptr; };
+        && this->currentPage_ == nullptr && this->fileName_ == nullptr && this->pageSize_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr
+        && this->ruleName_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -53,6 +56,13 @@ namespace Models
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
     inline int32_t getCurrentPage() const { DARABONBA_PTR_GET_DEFAULT(currentPage_, 0) };
     inline ListFileProtectClientRuleRequest& setCurrentPage(int32_t currentPage) { DARABONBA_PTR_SET_VALUE(currentPage_, currentPage) };
+
+
+    // fileName Field Functions 
+    bool hasFileName() const { return this->fileName_ != nullptr;};
+    void deleteFileName() { this->fileName_ = nullptr;};
+    inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+    inline ListFileProtectClientRuleRequest& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
     // pageSize Field Functions 
@@ -94,9 +104,11 @@ namespace Models
     // 
     // - 3: high-risk
     shared_ptr<int32_t> alertLevel_ {};
-    // The page number of the current page in a paged query.
+    // The page number of the current page during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page for a paged query.
+    // The name of the file.
+    shared_ptr<string> fileName_ {};
+    // The maximum number of entries to return per page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The operating system type. Valid values:
     // 
@@ -105,13 +117,13 @@ namespace Models
     shared_ptr<string> platform_ {};
     // The rule action. Valid values:
     // 
-    // - **block**: Block.
+    // - **block**: block
     // 
-    // - **monitor**: Monitor.
+    // - **monitor**: monitor
     // 
-    // - **pass**: Allow.
+    // - **pass**: allow
     shared_ptr<string> ruleAction_ {};
-    // The rule name.
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
   };
 

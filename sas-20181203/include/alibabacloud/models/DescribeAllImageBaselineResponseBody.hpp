@@ -157,11 +157,11 @@ namespace Models
           protected:
             // The alias of the baseline sub-item.
             shared_ptr<string> alias_ {};
-            // The type key of the baseline main item.
+            // The type key of the primary baseline item.
             shared_ptr<string> classKey_ {};
             // The name key of the baseline sub-item.
             shared_ptr<string> itemKey_ {};
-            // The name key of the baseline main item.
+            // The name key of the primary baseline item.
             shared_ptr<string> nameKey_ {};
           };
 
@@ -198,13 +198,13 @@ namespace Models
 
 
         protected:
-          // The alias of the baseline main item.
+          // The alias of the primary baseline item.
           shared_ptr<string> alias_ {};
           // The list of baseline sub-items.
           shared_ptr<vector<BaselineNameList::BaselineItemList>> baselineItemList_ {};
-          // The type key of the baseline main item.
+          // The type key of the primary baseline item.
           shared_ptr<string> classKey_ {};
-          // The name key of the baseline main item.
+          // The name key of the primary baseline item.
           shared_ptr<string> nameKey_ {};
         };
 
@@ -236,7 +236,7 @@ namespace Models
       protected:
         // The alias of the baseline category.
         shared_ptr<string> alias_ {};
-        // The list of baseline main items.
+        // The list of primary baseline items.
         shared_ptr<vector<BaselineClassList::BaselineNameList>> baselineNameList_ {};
         // The type key of the baseline category.
         shared_ptr<string> classKey_ {};
@@ -278,7 +278,7 @@ namespace Models
   protected:
     // The details of the image baseline check list.
     shared_ptr<DescribeAllImageBaselineResponseBody::ImageBaselines> imageBaselines_ {};
-    // The ID of the request. The ID is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

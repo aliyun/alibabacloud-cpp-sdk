@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_DESCRIBECONTAINERFIELDSTATISTICSRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_DESCRIBECONTAINERFIELDSTATISTICSRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -38,6 +39,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ClusterCount, clusterCount_);
         DARABONBA_PTR_TO_JSON(ContainerCount, containerCount_);
         DARABONBA_PTR_TO_JSON(ImageCount, imageCount_);
+        DARABONBA_PTR_TO_JSON(InstallPolicyVersion, installPolicyVersion_);
         DARABONBA_PTR_TO_JSON(InstanceCount, instanceCount_);
         DARABONBA_PTR_TO_JSON(NamespaceCount, namespaceCount_);
         DARABONBA_PTR_TO_JSON(PodCount, podCount_);
@@ -47,12 +49,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(RiskImageCount, riskImageCount_);
         DARABONBA_PTR_TO_JSON(RiskInstanceCount, riskInstanceCount_);
         DARABONBA_PTR_TO_JSON(RiskPodCount, riskPodCount_);
+        DARABONBA_PTR_TO_JSON(UnifiedListSupported, unifiedListSupported_);
+        DARABONBA_PTR_TO_JSON(VendorSummaries, vendorSummaries_);
       };
       friend void from_json(const Darabonba::Json& j, ContainerGroupedFields& obj) { 
         DARABONBA_PTR_FROM_JSON(AppCount, appCount_);
         DARABONBA_PTR_FROM_JSON(ClusterCount, clusterCount_);
         DARABONBA_PTR_FROM_JSON(ContainerCount, containerCount_);
         DARABONBA_PTR_FROM_JSON(ImageCount, imageCount_);
+        DARABONBA_PTR_FROM_JSON(InstallPolicyVersion, installPolicyVersion_);
         DARABONBA_PTR_FROM_JSON(InstanceCount, instanceCount_);
         DARABONBA_PTR_FROM_JSON(NamespaceCount, namespaceCount_);
         DARABONBA_PTR_FROM_JSON(PodCount, podCount_);
@@ -62,6 +67,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(RiskImageCount, riskImageCount_);
         DARABONBA_PTR_FROM_JSON(RiskInstanceCount, riskInstanceCount_);
         DARABONBA_PTR_FROM_JSON(RiskPodCount, riskPodCount_);
+        DARABONBA_PTR_FROM_JSON(UnifiedListSupported, unifiedListSupported_);
+        DARABONBA_PTR_FROM_JSON(VendorSummaries, vendorSummaries_);
       };
       ContainerGroupedFields() = default ;
       ContainerGroupedFields(const ContainerGroupedFields &) = default ;
@@ -74,10 +81,65 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class VendorSummaries : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const VendorSummaries& obj) { 
+          DARABONBA_PTR_TO_JSON(ClusterCount, clusterCount_);
+          DARABONBA_PTR_TO_JSON(PendingInstallCount, pendingInstallCount_);
+          DARABONBA_PTR_TO_JSON(Vendor, vendor_);
+        };
+        friend void from_json(const Darabonba::Json& j, VendorSummaries& obj) { 
+          DARABONBA_PTR_FROM_JSON(ClusterCount, clusterCount_);
+          DARABONBA_PTR_FROM_JSON(PendingInstallCount, pendingInstallCount_);
+          DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
+        };
+        VendorSummaries() = default ;
+        VendorSummaries(const VendorSummaries &) = default ;
+        VendorSummaries(VendorSummaries &&) = default ;
+        VendorSummaries(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~VendorSummaries() = default ;
+        VendorSummaries& operator=(const VendorSummaries &) = default ;
+        VendorSummaries& operator=(VendorSummaries &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->clusterCount_ == nullptr
+        && this->pendingInstallCount_ == nullptr && this->vendor_ == nullptr; };
+        // clusterCount Field Functions 
+        bool hasClusterCount() const { return this->clusterCount_ != nullptr;};
+        void deleteClusterCount() { this->clusterCount_ = nullptr;};
+        inline int32_t getClusterCount() const { DARABONBA_PTR_GET_DEFAULT(clusterCount_, 0) };
+        inline VendorSummaries& setClusterCount(int32_t clusterCount) { DARABONBA_PTR_SET_VALUE(clusterCount_, clusterCount) };
+
+
+        // pendingInstallCount Field Functions 
+        bool hasPendingInstallCount() const { return this->pendingInstallCount_ != nullptr;};
+        void deletePendingInstallCount() { this->pendingInstallCount_ = nullptr;};
+        inline int32_t getPendingInstallCount() const { DARABONBA_PTR_GET_DEFAULT(pendingInstallCount_, 0) };
+        inline VendorSummaries& setPendingInstallCount(int32_t pendingInstallCount) { DARABONBA_PTR_SET_VALUE(pendingInstallCount_, pendingInstallCount) };
+
+
+        // vendor Field Functions 
+        bool hasVendor() const { return this->vendor_ != nullptr;};
+        void deleteVendor() { this->vendor_ = nullptr;};
+        inline int32_t getVendor() const { DARABONBA_PTR_GET_DEFAULT(vendor_, 0) };
+        inline VendorSummaries& setVendor(int32_t vendor) { DARABONBA_PTR_SET_VALUE(vendor_, vendor) };
+
+
+      protected:
+        // The total number of eligible clusters.
+        shared_ptr<int32_t> clusterCount_ {};
+        // The number of clusters where no client is explicitly detected. Clusters with unknown status are not included.
+        shared_ptr<int32_t> pendingInstallCount_ {};
+        // The cloud vendor ID.
+        shared_ptr<int32_t> vendor_ {};
+      };
+
       virtual bool empty() const override { return this->appCount_ == nullptr
-        && this->clusterCount_ == nullptr && this->containerCount_ == nullptr && this->imageCount_ == nullptr && this->instanceCount_ == nullptr && this->namespaceCount_ == nullptr
-        && this->podCount_ == nullptr && this->riskAppCount_ == nullptr && this->riskClusterCount_ == nullptr && this->riskContainerCount_ == nullptr && this->riskImageCount_ == nullptr
-        && this->riskInstanceCount_ == nullptr && this->riskPodCount_ == nullptr; };
+        && this->clusterCount_ == nullptr && this->containerCount_ == nullptr && this->imageCount_ == nullptr && this->installPolicyVersion_ == nullptr && this->instanceCount_ == nullptr
+        && this->namespaceCount_ == nullptr && this->podCount_ == nullptr && this->riskAppCount_ == nullptr && this->riskClusterCount_ == nullptr && this->riskContainerCount_ == nullptr
+        && this->riskImageCount_ == nullptr && this->riskInstanceCount_ == nullptr && this->riskPodCount_ == nullptr && this->unifiedListSupported_ == nullptr && this->vendorSummaries_ == nullptr; };
       // appCount Field Functions 
       bool hasAppCount() const { return this->appCount_ != nullptr;};
       void deleteAppCount() { this->appCount_ = nullptr;};
@@ -104,6 +166,13 @@ namespace Models
       void deleteImageCount() { this->imageCount_ = nullptr;};
       inline int32_t getImageCount() const { DARABONBA_PTR_GET_DEFAULT(imageCount_, 0) };
       inline ContainerGroupedFields& setImageCount(int32_t imageCount) { DARABONBA_PTR_SET_VALUE(imageCount_, imageCount) };
+
+
+      // installPolicyVersion Field Functions 
+      bool hasInstallPolicyVersion() const { return this->installPolicyVersion_ != nullptr;};
+      void deleteInstallPolicyVersion() { this->installPolicyVersion_ = nullptr;};
+      inline string getInstallPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(installPolicyVersion_, "") };
+      inline ContainerGroupedFields& setInstallPolicyVersion(string installPolicyVersion) { DARABONBA_PTR_SET_VALUE(installPolicyVersion_, installPolicyVersion) };
 
 
       // instanceCount Field Functions 
@@ -169,6 +238,22 @@ namespace Models
       inline ContainerGroupedFields& setRiskPodCount(int32_t riskPodCount) { DARABONBA_PTR_SET_VALUE(riskPodCount_, riskPodCount) };
 
 
+      // unifiedListSupported Field Functions 
+      bool hasUnifiedListSupported() const { return this->unifiedListSupported_ != nullptr;};
+      void deleteUnifiedListSupported() { this->unifiedListSupported_ = nullptr;};
+      inline bool getUnifiedListSupported() const { DARABONBA_PTR_GET_DEFAULT(unifiedListSupported_, false) };
+      inline ContainerGroupedFields& setUnifiedListSupported(bool unifiedListSupported) { DARABONBA_PTR_SET_VALUE(unifiedListSupported_, unifiedListSupported) };
+
+
+      // vendorSummaries Field Functions 
+      bool hasVendorSummaries() const { return this->vendorSummaries_ != nullptr;};
+      void deleteVendorSummaries() { this->vendorSummaries_ = nullptr;};
+      inline const vector<ContainerGroupedFields::VendorSummaries> & getVendorSummaries() const { DARABONBA_PTR_GET_CONST(vendorSummaries_, vector<ContainerGroupedFields::VendorSummaries>) };
+      inline vector<ContainerGroupedFields::VendorSummaries> getVendorSummaries() { DARABONBA_PTR_GET(vendorSummaries_, vector<ContainerGroupedFields::VendorSummaries>) };
+      inline ContainerGroupedFields& setVendorSummaries(const vector<ContainerGroupedFields::VendorSummaries> & vendorSummaries) { DARABONBA_PTR_SET_VALUE(vendorSummaries_, vendorSummaries) };
+      inline ContainerGroupedFields& setVendorSummaries(vector<ContainerGroupedFields::VendorSummaries> && vendorSummaries) { DARABONBA_PTR_SET_RVALUE(vendorSummaries_, vendorSummaries) };
+
+
     protected:
       // The number of applications.
       shared_ptr<int32_t> appCount_ {};
@@ -178,24 +263,30 @@ namespace Models
       shared_ptr<int32_t> containerCount_ {};
       // The number of images.
       shared_ptr<int32_t> imageCount_ {};
+      // The new installation policy version allowed by the server.
+      shared_ptr<string> installPolicyVersion_ {};
       // The number of instances.
       shared_ptr<int32_t> instanceCount_ {};
       // The number of namespaces.
       shared_ptr<int32_t> namespaceCount_ {};
       // The number of pods.
       shared_ptr<int32_t> podCount_ {};
-      // The number of the applications on which risks are detected.
+      // The number of at-risk applications.
       shared_ptr<int32_t> riskAppCount_ {};
-      // The number of the clusters on which risks are detected.
+      // The number of at-risk clusters calculated based on the existing statistical criteria. Only clusters with a riskLevel of 0 are excluded, and clusters with an empty riskLevel are included. This count does not indicate that clusters with unknown risks have completed risk assessment.
       shared_ptr<int32_t> riskClusterCount_ {};
-      // The number of the containers on which risks are detected.
+      // The number of at-risk containers.
       shared_ptr<int32_t> riskContainerCount_ {};
-      // The number of the images on which risks are detected.
+      // The number of at-risk images.
       shared_ptr<int32_t> riskImageCount_ {};
-      // The number of the instances on which risks are detected.
+      // The number of at-risk instances.
       shared_ptr<int32_t> riskInstanceCount_ {};
-      // The number of the pods on which risks are detected.
+      // The number of at-risk pods.
       shared_ptr<int32_t> riskPodCount_ {};
+      // Specifies whether the backend structure and unified directory capabilities are ready. If the value is false, the frontend uses the original entry point.
+      shared_ptr<bool> unifiedListSupported_ {};
+      // The vendor cluster statistics aggregated by the same filter domain, which are not extrapolated from the current page.
+      shared_ptr<vector<ContainerGroupedFields::VendorSummaries>> vendorSummaries_ {};
     };
 
     virtual bool empty() const override { return this->containerGroupedFields_ == nullptr
@@ -217,9 +308,9 @@ namespace Models
 
 
   protected:
-    // The statistical information about containers.
+    // The container statistics information.
     shared_ptr<DescribeContainerFieldStatisticsResponseBody::ContainerGroupedFields> containerGroupedFields_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

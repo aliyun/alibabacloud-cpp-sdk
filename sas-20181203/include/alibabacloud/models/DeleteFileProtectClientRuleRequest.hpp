@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteFileProtectClientRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_TO_JSON(ExcludeIdList, excludeIdList_);
+      DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(IdList, idList_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
@@ -25,6 +26,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, DeleteFileProtectClientRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_FROM_JSON(ExcludeIdList, excludeIdList_);
+      DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(IdList, idList_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
@@ -43,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
-        && this->excludeIdList_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr && this->ruleName_ == nullptr
-        && this->selectAll_ == nullptr; };
+        && this->excludeIdList_ == nullptr && this->fileName_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr
+        && this->ruleName_ == nullptr && this->selectAll_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -59,6 +61,13 @@ namespace Models
     inline vector<int64_t> getExcludeIdList() { DARABONBA_PTR_GET(excludeIdList_, vector<int64_t>) };
     inline DeleteFileProtectClientRuleRequest& setExcludeIdList(const vector<int64_t> & excludeIdList) { DARABONBA_PTR_SET_VALUE(excludeIdList_, excludeIdList) };
     inline DeleteFileProtectClientRuleRequest& setExcludeIdList(vector<int64_t> && excludeIdList) { DARABONBA_PTR_SET_RVALUE(excludeIdList_, excludeIdList) };
+
+
+    // fileName Field Functions 
+    bool hasFileName() const { return this->fileName_ != nullptr;};
+    void deleteFileName() { this->fileName_ = nullptr;};
+    inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+    inline DeleteFileProtectClientRuleRequest& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
     // idList Field Functions 
@@ -101,32 +110,31 @@ namespace Models
   protected:
     // The alert notification level. Valid values:
     // 
-    // - 0: No alerts.
-    // 
-    // - 1: Reminder.
-    // 
-    // - 2: Suspicious.
-    // 
-    // - 3: High-risk.
+    // - 0: no alert
+    // - 1: reminder
+    // - 2: suspicious
+    // - 3: high-risk
     shared_ptr<int32_t> alertLevel_ {};
     // The list of excluded policy IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
+    // The file name.
+    shared_ptr<string> fileName_ {};
     // The list of policy IDs.
     shared_ptr<vector<int64_t>> idList_ {};
-    // The type of the operating system. Valid values:
+    // The operating system type. Valid values:
     // 
-    // - **windows**: Windows.
-    // - **linux**: Linux.
+    // - **windows**: Windows
+    // - **linux**: Linux
     shared_ptr<string> platform_ {};
-    // The action of the policy. Valid values:
+    // The action to be performed by the policy. Valid values:
     // 
-    // - **monitor**: Alert.
-    // - **block**: Block.
-    // - **pass**: Allow.
+    // - **monitor**: alert
+    // - **block**: block
+    // - **pass**: allow
     shared_ptr<string> ruleAction_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};
-    // Specifies whether to select all.
+    // Specifies whether to select all items.
     // 
     // This parameter is required.
     shared_ptr<bool> selectAll_ {};

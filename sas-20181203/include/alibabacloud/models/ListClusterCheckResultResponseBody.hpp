@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of data entries displayed on the current page during paging in a paged query.
+      // The number of data entries returned on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
       // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of alerting events to display on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
+      // The number of alerting events to return on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -219,15 +219,15 @@ namespace Models
 
 
       protected:
-        // The ID of the regulation for the check item.
+        // The regulation ID of the check item.
         shared_ptr<int64_t> requirementId_ {};
         // The display name of the regulation for the check item.
         shared_ptr<string> requirementShowName_ {};
-        // The ID of the section for the check item.
+        // The section ID of the check item.
         shared_ptr<int64_t> sectionId_ {};
         // The display name of the section for the check item.
         shared_ptr<string> sectionShowName_ {};
-        // The ID of the standard for the check item.
+        // The standard ID of the check item.
         shared_ptr<int64_t> standardId_ {};
         // The display name of the standard for the check item.
         shared_ptr<string> standardShowName_ {};
@@ -344,7 +344,7 @@ namespace Models
       shared_ptr<int32_t> assetType_ {};
       // The ID of the check item.
       shared_ptr<int64_t> checkId_ {};
-      // The standards, regulations, and sections associated with the check result.
+      // The standard, regulation, and section information associated with the check result.
       shared_ptr<vector<Checks::CheckPolicies>> checkPolicies_ {};
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
@@ -373,7 +373,7 @@ namespace Models
       shared_ptr<string> instanceSubType_ {};
       // The asset type of the cloud service.
       shared_ptr<string> instanceType_ {};
-      // The timestamp of the latest check. Unit: milliseconds.
+      // The timestamp of the last check. Unit: milliseconds.
       shared_ptr<int64_t> lastCheckTime_ {};
       // The risk level of the check item. Valid values:
       // 
@@ -397,11 +397,11 @@ namespace Models
       shared_ptr<int32_t> trialPermissionType_ {};
       // The vendor of the asset. Valid values:
       // 
-      // 0: Alibaba Cloud.
-      // 3: Other cloud.
-      // 4: Other cloud.
-      // 5: Other cloud.
-      // 7: Other cloud.
+      // 0: Alibaba Cloud
+      // 3: Third-party cloud
+      // 4: Third-party cloud
+      // 5: Third-party cloud
+      // 7: Third-party cloud
       shared_ptr<string> vendor_ {};
     };
 

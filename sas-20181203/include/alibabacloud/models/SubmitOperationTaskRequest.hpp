@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OperationTaskInstances, operationTaskInstances_);
       DARABONBA_PTR_TO_JSON(RelationKey, relationKey_);
       DARABONBA_PTR_TO_JSON(RepairTempParam, repairTempParam_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, SubmitOperationTaskRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OperationTaskInstances, operationTaskInstances_);
       DARABONBA_PTR_FROM_JSON(RelationKey, relationKey_);
       DARABONBA_PTR_FROM_JSON(RepairTempParam, repairTempParam_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     SubmitOperationTaskRequest() = default ;
@@ -157,7 +159,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->dimensionType_ == nullptr && this->operationTaskInstances_ == nullptr && this->relationKey_ == nullptr && this->repairTempParam_ == nullptr && this->type_ == nullptr; };
+        && this->dimensionType_ == nullptr && this->operationTaskInstances_ == nullptr && this->relationKey_ == nullptr && this->repairTempParam_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->type_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -197,6 +200,13 @@ namespace Models
     inline SubmitOperationTaskRequest& setRepairTempParam(vector<SubmitOperationTaskRequest::RepairTempParam> && repairTempParam) { DARABONBA_PTR_SET_RVALUE(repairTempParam_, repairTempParam) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline SubmitOperationTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -222,6 +232,7 @@ namespace Models
     shared_ptr<string> relationKey_ {};
     // The temporary parameters required for the remediation task.
     shared_ptr<vector<SubmitOperationTaskRequest::RepairTempParam>> repairTempParam_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The task type for the submitted task. Valid values:
     // - REPAIR: remediation task
     // - ROLLBACK: rollback task

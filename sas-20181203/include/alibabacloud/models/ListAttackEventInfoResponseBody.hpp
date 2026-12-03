@@ -98,11 +98,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paging query.
+      // The number of entries on the current page for a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page for a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries displayed on each page in a paging query.
+      // The maximum number of entries per page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -275,50 +275,50 @@ namespace Models
 
     protected:
       // The attack type. Valid values:
-      // - 9: SQL Server brute-force attacks
-      // - 5: SSH brute-force attacks
-      // - 6: RDP brute-force attacks
-      // - 101: Java Struts2 attack blocked
-      // - 102: Redis attack blocked
-      // - 103: China Chopper (AntSword) WebShell communication
-      // - 104: China Chopper WebShell communication
-      // - 133: XISE WebShell communication
-      // - 161: WebShell upload
-      // - 209: PHP WebShell upload
-      // - 210: JSP WebShell upload
-      // - 211: ASP WebShell upload
-      // - 215: Special extension WebShell upload
-      // - ai_webshell: WebShell upload intelligent defense
-      // - java_common_rce: Java common RCE vulnerability blocked
-      // - alinet_webrce: Adaptive web attack defense
-      // - other: Other
+      // - 9: SQL Server brute-force attacks.
+      // - 5: SSH brute-force attacks.
+      // - 6: RDP brute-force attacks.
+      // - 101: Java Struts2 attack interception.
+      // - 102: Redis attack interception.
+      // - 103: AntSword WebShell communication.
+      // - 104: China Chopper WebShell communication.
+      // - 133: XISE WebShell communication.
+      // - 161: WebShell upload.
+      // - 209: PHP WebShell upload.
+      // - 210: JSP WebShell upload.
+      // - 211: ASP WebShell upload.
+      // - 215: WebShell upload with special suffix.
+      // - ai_webshell: Intelligent defense against WebShell upload.
+      // - java_common_rce: Interception of common Java RCE vulnerabilities.
+      // - alinet_webrce: Adaptive web attack defense.
+      // - other: Other.
       shared_ptr<string> attackType_ {};
       // The mapped name of the attack type. Valid values:
-      // - 9: SQL Server brute-force attacks
-      // - 5: SSH brute-force attacks
-      // - 6: RDP brute-force attacks
-      // - 101: Java Struts2 attack blocked
-      // - 102: Redis attack blocked
-      // - 103: China Chopper (AntSword) WebShell communication
-      // - 104: China Chopper WebShell communication
-      // - 133: XISE WebShell communication
-      // - 161: WebShell upload
-      // - 209: PHP WebShell upload
-      // - 210: JSP WebShell upload
-      // - 211: ASP WebShell upload
-      // - 215: Special extension WebShell upload
-      // - ai_webshell: WebShell upload intelligent defense
-      // - java_common_rce: Java common RCE vulnerability blocked
-      // - alinet_webrce: Adaptive web attack defense
-      // - other: Other
+      // - 9: SQL Server brute-force attacks.
+      // - 5: SSH brute-force attacks.
+      // - 6: RDP brute-force attacks.
+      // - 101: Java Struts2 attack interception.
+      // - 102: Redis attack interception.
+      // - 103: AntSword WebShell communication.
+      // - 104: China Chopper WebShell communication.
+      // - 133: XISE WebShell communication.
+      // - 161: WebShell upload.
+      // - 209: PHP WebShell upload.
+      // - 210: JSP WebShell upload.
+      // - 211: ASP WebShell upload.
+      // - 215: WebShell upload with special suffix.
+      // - ai_webshell: Intelligent defense against WebShell upload.
+      // - java_common_rce: Interception of common Java RCE vulnerabilities.
+      // - alinet_webrce: Adaptive web attack defense.
+      // - other: Other.
       shared_ptr<string> attackTypeName_ {};
       // The number of attacks.
       shared_ptr<int32_t> count_ {};
-      // The Attack Target Ports of the Attack Target.
+      // The attack target ports.
       shared_ptr<string> dstPort_ {};
-      // The time when the attack event first occurred, in timestamp format.
+      // The time when the attack event first occurred. The value is a timestamp.
       shared_ptr<int64_t> firstTime_ {};
-      // The time when the attack event first occurred, in string format.
+      // The time string when the attack event first occurred.
       shared_ptr<string> firstTimeStr_ {};
       // The ID of the attack event.
       shared_ptr<string> id_ {};
@@ -328,15 +328,13 @@ namespace Models
       shared_ptr<string> internetIp_ {};
       // The private IP address of the attacked asset.
       shared_ptr<string> intranetIp_ {};
-      // The time when the attack event most recently occurred.
-      // 
-      // This parameter is a UNIX timestamp. Unit: milliseconds.
+      // The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> latestTime_ {};
-      // The time when the attack event most recently occurred, in string format.
+      // The time string when the attack event last occurred.
       shared_ptr<string> latestTimeStr_ {};
       // The MD5 hash of the attack payload.
       shared_ptr<string> payloadMd5_ {};
-      // The Attack Source IP Addresses.
+      // The attack source IP addresses.
       shared_ptr<string> srcIp_ {};
       // The attack status. Valid values:
       // - block: Blocked (defended).
@@ -402,21 +400,21 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
     shared_ptr<string> code_ {};
-    // The HTTP status code. A value of 200 indicates that the request was successful.
+    // The HTTP status code. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of attack events.
     shared_ptr<vector<ListAttackEventInfoResponseBody::List>> list_ {};
-    // The returned message of the request result.
+    // The message returned for the request.
     shared_ptr<string> message_ {};
     // The pagination information.
     shared_ptr<ListAttackEventInfoResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

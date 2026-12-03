@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(OperationTaskInstances, operationTaskInstances_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(OperationTaskInstances, operationTaskInstances_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -91,14 +93,15 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The vendor of the asset. Valid values:
+      // The asset vendor. Valid values:
       // 
       // - **ALIYUN**: Alibaba Cloud
       shared_ptr<string> vendor_ {};
     };
 
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->endTime_ == nullptr && this->lang_ == nullptr && this->operationTaskInstances_ == nullptr && this->startTime_ == nullptr && this->type_ == nullptr; };
+        && this->endTime_ == nullptr && this->lang_ == nullptr && this->operationTaskInstances_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->startTime_ == nullptr
+        && this->type_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -129,6 +132,13 @@ namespace Models
     inline ListOperationCheckRequest& setOperationTaskInstances(vector<ListOperationCheckRequest::OperationTaskInstances> && operationTaskInstances) { DARABONBA_PTR_SET_RVALUE(operationTaskInstances_, operationTaskInstances) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListOperationCheckRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // startTime Field Functions 
     bool hasStartTime() const { return this->startTime_ != nullptr;};
     void deleteStartTime() { this->startTime_ = nullptr;};
@@ -145,10 +155,10 @@ namespace Models
 
   protected:
     // The ID of the check item.
-    // > Call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve this parameter.
+    // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
     // This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
     shared_ptr<int64_t> checkId_ {};
-    // The timestamp of the end time of the queried task. Unit: milliseconds.
+    // The timestamp of the end time of the queried task, in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The language of the request and response. Default value: zh. Valid values:
     // - **zh**: Chinese
@@ -156,11 +166,12 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The information about the instances to be operated.
     // 
-    // > The information about each instance must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
+    // > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
     // 
     // This parameter is required.
     shared_ptr<vector<ListOperationCheckRequest::OperationTaskInstances>> operationTaskInstances_ {};
-    // The timestamp of the start time of the queried task. Unit: milliseconds.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The timestamp of the start time of the queried task, in milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // The type of the task. Valid values:
     // - **REPAIR**: repair task

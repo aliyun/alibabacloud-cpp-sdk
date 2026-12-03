@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Statuses, statuses_);
     };
     friend void from_json(const Darabonba::Json& j, ListCheckItemsRequest& obj) { 
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Statuses, statuses_);
     };
     ListCheckItemsRequest() = default ;
@@ -44,7 +46,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
         && this->checkShowName_ == nullptr && this->checkTypes_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr
-        && this->statuses_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->statuses_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -89,6 +91,13 @@ namespace Models
     inline ListCheckItemsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckItemsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // statuses Field Functions 
     bool hasStatuses() const { return this->statuses_ != nullptr;};
     void deleteStatuses() { this->statuses_ = nullptr;};
@@ -103,20 +112,20 @@ namespace Models
     shared_ptr<int64_t> checkId_ {};
     // The name of the custom check item.
     shared_ptr<string> checkShowName_ {};
-    // The source type of the situational awareness check item.
+    // The source type of the Threat Detection Service check item.
     shared_ptr<vector<string>> checkTypes_ {};
-    // Specifies the page number to display when performing a paginated query. The starting value is **1**, and the default value is **1**.
+    // The page number of the current page to return during a paged query. For paging, pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The language type for requests and responses. The default value is **zh**. Values:
-    // 
-    // - **zh**: Chinese
-    // 
-    // - **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.
-    // 
-    // > It is recommended that the PageSize value is not left empty.
+    // The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of the check item.
     shared_ptr<vector<string>> statuses_ {};
   };

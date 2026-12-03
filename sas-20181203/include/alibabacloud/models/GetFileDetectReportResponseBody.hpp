@@ -155,7 +155,7 @@ namespace Models
       // 
       // Valid values:
       // 
-      // - The threat type. The value is an array. The elements in the array can be DDoS trojans, mining programs, network layer intrusions, network service scans, network sharing and discovery, mining pools, exploits, dark webs, malicious logons, malicious download sources, C\\&C servers, webshells, and web attacks.
+      // - The threat type. The value is an array. The elements in the array can be DDoS trojans, mining programs, network layer intrusions, network service scans, network sharing and discovery, mining pools, exploits, dark webs, malicious logons, malicious download sources, C\&C servers, webshells, and web attacks.
       shared_ptr<string> intelligences_ {};
       // The details of the cloud sandbox check results.
       shared_ptr<string> sandbox_ {};

@@ -48,10 +48,10 @@ namespace Models
 
 
   protected:
-    // Indicates whether the emergency vulnerability scan is authorized. Valid values:
+    // Indicates whether authorization for urgent vulnerability scanning is granted. Valid values:
     // 
     // - **true**: Authorized.
-    // - **false**: Not authorized.
+    // - **false**: Unauthorized.
     shared_ptr<bool> auth_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -116,29 +116,29 @@ namespace Models
 
 
     protected:
-      // The subtype of the cloud asset.
+      // The subtype of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud asset.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
       shared_ptr<int32_t> assetSubType_ {};
-      // The type of the cloud asset.
+      // The type of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud asset.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
       shared_ptr<int32_t> assetType_ {};
-      // Instance ID of the cloud asset instance.
+      // Instance ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud asset instance.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
       shared_ptr<string> instanceId_ {};
       // The node type. Valid values:
-      // - **start**: start node.
-      // - **end**: end node.
+      // - **start**: The start node.
+      // - **end**: The end node.
       shared_ptr<string> nodeType_ {};
-      // The region ID of the cloud asset instance.
+      // The region ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud asset instance.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
       shared_ptr<string> regionId_ {};
-      // The vendor of the cloud asset.
+      // The vendor of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud asset.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
       shared_ptr<int32_t> vendor_ {};
     };
 
@@ -197,7 +197,7 @@ namespace Models
 
 
   protected:
-    // The list of cloud assets in the attack path.
+    // The list of cloud service assets in the attack path.
     shared_ptr<vector<UpdateAttackPathWhitelistRequest::AttackPathAssetList>> attackPathAssetList_ {};
     // The ID of the attack path whitelist.
     // > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query the ID of the attack path whitelist.
@@ -217,8 +217,8 @@ namespace Models
     shared_ptr<string> whitelistName_ {};
     // The whitelist type. Valid values:
     // 
-    // - **ALL_ASSET**: all assets.
-    // - **PART_ASSET**: partial assets.
+    // - **ALL_ASSET**: All assets.
+    // - **PART_ASSET**: Partial assets.
     shared_ptr<string> whitelistType_ {};
   };
 

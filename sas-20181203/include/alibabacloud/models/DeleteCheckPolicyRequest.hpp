@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteCheckPolicyRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PolicyIds, policyIds_);
       DARABONBA_PTR_TO_JSON(PolicyType, policyType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteCheckPolicyRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PolicyIds, policyIds_);
       DARABONBA_PTR_FROM_JSON(PolicyType, policyType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DeleteCheckPolicyRequest() = default ;
     DeleteCheckPolicyRequest(const DeleteCheckPolicyRequest &) = default ;
@@ -33,7 +35,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->policyIds_ == nullptr
-        && this->policyType_ == nullptr; };
+        && this->policyType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // policyIds Field Functions 
     bool hasPolicyIds() const { return this->policyIds_ != nullptr;};
     void deletePolicyIds() { this->policyIds_ = nullptr;};
@@ -50,19 +52,26 @@ namespace Models
     inline DeleteCheckPolicyRequest& setPolicyType(string policyType) { DARABONBA_PTR_SET_VALUE(policyType_, policyType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteCheckPolicyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // Array of policies to delete
+    // The array of policies to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> policyIds_ {};
-    // Policy type for custom check rule:
-    // 
-    // *   **STANDARD**: Standard-level policy
-    // *   **REQUIREMENT**: Requirement-level policy
-    // *   **SECTION**: Section-level policy
+    // The policy type of the custom check item rule. Valid values:
+    // - **STANDARD**: standard
+    // - **REQUIREMENT**: requirement
+    // - **SECTION**: section
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

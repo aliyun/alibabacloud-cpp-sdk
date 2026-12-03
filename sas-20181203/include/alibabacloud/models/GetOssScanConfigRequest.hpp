@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The bucket name.
+    // The name of the bucket. You must specify at least one of BucketName and Id. If neither is specified, the API returns InvalidBucketName (HTTP 400).
     shared_ptr<string> bucketName_ {};
-    // The policy ID.
+    // The ID of the policy.
     shared_ptr<string> id_ {};
   };
 

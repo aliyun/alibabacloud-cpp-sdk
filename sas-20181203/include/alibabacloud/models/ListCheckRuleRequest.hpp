@@ -17,8 +17,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckId, checkId_);
       DARABONBA_PTR_TO_JSON(CheckName, checkName_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_TO_JSON(EffectStatus, effectStatus_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
       DARABONBA_PTR_TO_JSON(ScopeType, scopeType_);
       DARABONBA_PTR_TO_JSON(TaskSources, taskSources_);
@@ -27,8 +29,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(CheckName, checkName_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_FROM_JSON(EffectStatus, effectStatus_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
       DARABONBA_PTR_FROM_JSON(ScopeType, scopeType_);
       DARABONBA_PTR_FROM_JSON(TaskSources, taskSources_);
@@ -45,8 +49,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->checkName_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ruleType_ == nullptr
-        && this->scopeType_ == nullptr && this->taskSources_ == nullptr; };
+        && this->checkName_ == nullptr && this->currentPage_ == nullptr && this->effectStatus_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleType_ == nullptr && this->scopeType_ == nullptr && this->taskSources_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -68,6 +72,13 @@ namespace Models
     inline ListCheckRuleRequest& setCurrentPage(int32_t currentPage) { DARABONBA_PTR_SET_VALUE(currentPage_, currentPage) };
 
 
+    // effectStatus Field Functions 
+    bool hasEffectStatus() const { return this->effectStatus_ != nullptr;};
+    void deleteEffectStatus() { this->effectStatus_ = nullptr;};
+    inline string getEffectStatus() const { DARABONBA_PTR_GET_DEFAULT(effectStatus_, "") };
+    inline ListCheckRuleRequest& setEffectStatus(string effectStatus) { DARABONBA_PTR_SET_VALUE(effectStatus_, effectStatus) };
+
+
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -80,6 +91,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline ListCheckRuleRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleType Field Functions 
@@ -108,27 +126,30 @@ namespace Models
   protected:
     // The ID of the check item.
     // 
-    // > You can call the [ListCheckResult](~~ListCheckResult~~) API to get the check item ID.
+    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
     shared_ptr<int64_t> checkId_ {};
     // The name of the check item.
     shared_ptr<string> checkName_ {};
-    // The page number displayed in a paginated query.
+    // The page number of the current page returned for a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // Set the language type for the request and response messages. The default is **zh**. Values:
+    // The effective status of the whitelist.
+    shared_ptr<string> effectStatus_ {};
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     shared_ptr<string> lang_ {};
-    // The number of check items displayed per page in a paginated query. The default value is **20**, indicating 20 check items per page.
+    // The number of check items to return on each page for a paging query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The type of rule. Default is **WHITE**. Values:
-    // - **WHITE**: Add to whitelist
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The rule type. Default value: **WHITE**. Valid values:
+    // - **WHITE**: whitelist
     shared_ptr<string> ruleType_ {};
-    // The scope where the rule applies. Values:
-    // - **INSTNACE**: Instance
-    // - **ITEM**: Check item
+    // The effective scope of the rule. Valid values:
+    // - **INSTNACE**: instance
+    // - **ITEM**: check item
     shared_ptr<string> scopeType_ {};
-    // List of task sources.
+    // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};
   };
 

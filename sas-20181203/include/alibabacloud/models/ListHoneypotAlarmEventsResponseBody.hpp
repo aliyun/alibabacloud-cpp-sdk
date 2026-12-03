@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries returned on the current page when paging.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page. Default value: 100.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -193,13 +193,13 @@ namespace Models
 
 
       protected:
-        // The extended value that corresponds to the field key.
+        // The extended value of the field key.
         shared_ptr<string> fieldExtInfo_ {};
         // The key of the field.
         shared_ptr<string> fieldKey_ {};
-        // The type of the field. You can ignore this internal parameter.
+        // The field type. This is an internal field and can be ignored.
         shared_ptr<string> fieldType_ {};
-        // The value that corresponds to the field key.
+        // The value of the field key.
         shared_ptr<string> fieldValue_ {};
       };
 
@@ -281,31 +281,31 @@ namespace Models
     protected:
       // The event ID.
       shared_ptr<int64_t> alarmEventId_ {};
-      // The name of the alert event.
+      // The alert event name.
       shared_ptr<string> alarmEventName_ {};
-      // The type of the alert event.
+      // The alert event type.
       shared_ptr<string> alarmEventType_ {};
       // The unique identifier of the alert event.
       shared_ptr<string> alarmUniqueInfo_ {};
-      // The total number of times that the alert event was generated.
+      // The total number of occurrences of the event.
       shared_ptr<int32_t> eventCount_ {};
-      // The timestamp that indicates the time when the alert event was first detected. Unit: milliseconds.
+      // The timestamp when the event was first detected. Unit: milliseconds.
       shared_ptr<int64_t> firstTime_ {};
-      // The timestamp that indicates the time when the alert event was last detected. Unit: milliseconds.
+      // The timestamp when the event was last detected. Unit: milliseconds.
       shared_ptr<int64_t> lastTime_ {};
-      // The risk information.
+      // The list of risk summaries.
       shared_ptr<vector<HoneypotAlarmEvents::MergeFieldList>> mergeFieldList_ {};
-      // The handling status of the alert event. Valid values:
+      // The processing status of the alert event. Valid values:
       // 
-      // *   **1**: pending
-      // *   **2**: ignored
-      // *   **4**: confirmed
+      // - **1**: Pending
+      // - **2**: Ignored
+      // - **4**: Confirmed
       shared_ptr<int32_t> operateStatus_ {};
       // The risk level. Valid values:
       // 
-      // *   **2**: low
-      // *   **3**: medium
-      // *   **4**: high
+      // - **2**: Low risk
+      // - **3**: Medium risk
+      // - **4**: High risk
       shared_ptr<string> riskLevel_ {};
     };
 
@@ -337,7 +337,7 @@ namespace Models
 
 
   protected:
-    // The alert events.
+    // The list of alert events.
     shared_ptr<vector<ListHoneypotAlarmEventsResponseBody::HoneypotAlarmEvents>> honeypotAlarmEvents_ {};
     // The pagination information.
     shared_ptr<ListHoneypotAlarmEventsResponseBody::PageInfo> pageInfo_ {};

@@ -94,7 +94,7 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query.
+      // The page number of the current page returned for a paged query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -298,25 +298,25 @@ namespace Models
 
 
     protected:
-      // Indicates whether the cloud asset has security alerts. Valid values:
-      // - **YES**: The cloud asset has security alerts.
-      // - **NO**: The cloud asset does not have security alerts.
+      // Indicates whether security alerts exist for the cloud asset. Valid values:
+      // - **YES**: Security alerts exist.
+      // - **NO**: No security alerts exist.
       shared_ptr<string> alarmStatus_ {};
-      // The subtype of the cloud product, which corresponds to the asset type. Valid values:
+      // The subtype of the cloud service. The asset type and subtype. Valid values:
       // 
-      // - **0**: ECS server 
+      // - **0**: Elastic Compute Service (ECS) server 
       // 
       //     * **0**: instance
-      //     * **1**: cloud disk (storage)
+      //     * **1**: disk (storage)
       //     * **2**: security group
-      // - **1**: Server Load Balancer (SLB)
-      //     * **0**: Server Load Balancer (SLB)
+      // - **1**: Server Load Balancer
+      //     * **0**: Server Load Balancer
       //     * **1**: Application Load Balancer (ALB)
       // - **3**: ApsaraDB RDS
       //     * **0**: instance
       // - **4**: ApsaraDB for MongoDB
       //     * **0**: instance
-      // - **5**: ApsaraDB for Tair (Redis-compatible)
+      // - **5**: ApsaraDB Tair (Redis OSS-Compatible)
       //     * **0**: instance
       // - **6**: Container Registry
       //     * **1**: Enterprise Edition
@@ -327,12 +327,12 @@ namespace Models
       //     * **0**: NAT gateway
       //     * **1**: EIP
       //     * **2**: VPN
-      //     * **3**: flow log
+      //     * **3**: FLOW_LOG
       // - **11**: ActionTrail
       //     * **0**: trail
-      // - **12**: CDN
+      // - **12**: Alibaba Cloud CDN
       //     * **0**: instance
-      // - **13**: SSL Certificates Service
+      // - **13**: Certificate Management Service
       //     * **0**: certificate
       // - **14**: Yunxiao
       //     * **0**: organization
@@ -340,19 +340,19 @@ namespace Models
       //     * **0**: instance
       // - **17**: Web Application Firewall (WAF)
       //      * **0**: domain name
-      // - **18**: OSS
+      // - **18**: Object Storage Service (OSS)
       //     * **0**: bucket
       // - **19**: PolarDB
       //     * **0**: cluster
       // - **20**: ApsaraDB for PostgreSQL
       //     * **0**: instance
-      // - **21**: Microservices Engine (MSE)
+      // - **21**: Microservices Engine
       //     * **0**: cluster
       // - **22**: Apsara File Storage NAS
       //     * **0**: file system
       // - **23**: Data Security Center (DSC)
       //     * **0**: instance
-      // - **24**: EIP
+      // - **24**: Elastic IP Address (EIP)
       //     * **0**: Anycast EIP
       // - **25**: EIAM
       //     * **0**: instance
@@ -365,28 +365,28 @@ namespace Models
       shared_ptr<string> assetSubTypeName_ {};
       // The type of the asset. Valid values:
       // 
-      // - **0**: ECS server
-      // - **1**: Server Load Balancer (SLB)
+      // - **0**: Elastic Compute Service (ECS) server
+      // - **1**: Server Load Balancer
       // - **3**: ApsaraDB RDS
       // - **4**: ApsaraDB for MongoDB
-      // - **5**: ApsaraDB for Tair (Redis-compatible)
+      // - **5**: ApsaraDB Tair (Redis OSS-Compatible)
       // - **6**: Container Registry
       // - **8**: Container Service for Kubernetes (ACK)
       // - **9**: Virtual Private Cloud (VPC)
       // - **11**: ActionTrail
-      // - **12**: Content Delivery Network (CDN)
-      // - **13**: SSL Certificates Service
+      // - **12**: Alibaba Cloud CDN
+      // - **13**: Certificate Management Service
       // - **14**: Yunxiao
       // - **16**: Anti-DDoS
       // - **17**: Web Application Firewall (WAF)
       // - **18**: Object Storage Service (OSS)
       // - **19**: PolarDB
       // - **20**: ApsaraDB for PostgreSQL
-      // - **21**: Microservices Engine (MSE)
+      // - **21**: Microservices Engine
       // - **22**: Apsara File Storage NAS
       // - **23**: Data Security Center (DSC)
       // - **24**: Elastic IP Address (EIP)
-      // - **25**: Elastic Identity and Access Management (EIAM)
+      // - **25**: EIAM
       // - **26**: PolarDB-X
       // - **27**: Elasticsearch
       shared_ptr<int32_t> assetType_ {};
@@ -394,7 +394,7 @@ namespace Models
       shared_ptr<string> assetTypeName_ {};
       // The UUID of the asset.
       shared_ptr<string> assetUuid_ {};
-      // The time when the instance was created. The value is a UNIX timestamp in milliseconds.
+      // The time when the instance was created. The time is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createdTime_ {};
       // The ID of the cloud asset instance.
       shared_ptr<string> instanceId_ {};
@@ -404,9 +404,9 @@ namespace Models
       shared_ptr<string> internetIp_ {};
       // The ID of the region where the asset instance resides.
       shared_ptr<string> regionId_ {};
-      // Indicates whether the cloud asset has security risks. Valid values:
-      // - **YES**: The cloud asset has security risks.
-      // - **NO**: The cloud asset does not have security risks.
+      // Indicates whether security risks exist for the cloud asset. Valid values:
+      // - **YES**: Security risks exist.
+      // - **NO**: No security risks exist.
       shared_ptr<string> riskStatus_ {};
       // The CSPM sales identifier.
       shared_ptr<int32_t> saleCspm_ {};
@@ -416,12 +416,12 @@ namespace Models
       shared_ptr<string> securityInfo_ {};
       // The list of tags.
       shared_ptr<vector<string>> tags_ {};
-      // The asset vendor. Valid values:
+      // The vendor of the asset. Valid values:
       // 
       // - **0**: Alibaba Cloud asset
-      // - **1**: non-Alibaba Cloud asset
+      // - **1**: non-cloud asset
       // - **2**: IDC asset
-      // - **3**, **4**, **5**, and **7**: other cloud asset
+      // - **3**, **4**, **5**, and **7**: other cloud assets
       // - **8**: lightweight asset
       shared_ptr<int32_t> vendor_ {};
       // The account ID of the multi-cloud instance.
@@ -469,7 +469,7 @@ namespace Models
     shared_ptr<vector<ListCloudAssetInstancesResponseBody::Instances>> instances_ {};
     // The pagination information.
     shared_ptr<ListCloudAssetInstancesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
     // 

@@ -18,9 +18,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckId, checkId_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_TO_JSON(EffectEndTime, effectEndTime_);
+      DARABONBA_PTR_TO_JSON(EffectStartTime, effectStartTime_);
+      DARABONBA_PTR_TO_JSON(EffectType, effectType_);
       DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
       DARABONBA_PTR_TO_JSON(InstanceList, instanceList_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
     };
     friend void from_json(const Darabonba::Json& j, AddCheckInstanceResultWhiteListRequest& obj) { 
@@ -28,9 +32,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_FROM_JSON(EffectEndTime, effectEndTime_);
+      DARABONBA_PTR_FROM_JSON(EffectStartTime, effectStartTime_);
+      DARABONBA_PTR_FROM_JSON(EffectType, effectType_);
       DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
       DARABONBA_PTR_FROM_JSON(InstanceList, instanceList_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
     };
     AddCheckInstanceResultWhiteListRequest() = default ;
@@ -91,8 +99,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->checkGroupId_ == nullptr
-        && this->checkId_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->instanceIds_ == nullptr && this->instanceList_ == nullptr
-        && this->remark_ == nullptr && this->ruleType_ == nullptr; };
+        && this->checkId_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->effectEndTime_ == nullptr && this->effectStartTime_ == nullptr
+        && this->effectType_ == nullptr && this->instanceIds_ == nullptr && this->instanceList_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleType_ == nullptr; };
     // checkGroupId Field Functions 
     bool hasCheckGroupId() const { return this->checkGroupId_ != nullptr;};
     void deleteCheckGroupId() { this->checkGroupId_ = nullptr;};
@@ -121,6 +130,27 @@ namespace Models
     inline AddCheckInstanceResultWhiteListRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
+    // effectEndTime Field Functions 
+    bool hasEffectEndTime() const { return this->effectEndTime_ != nullptr;};
+    void deleteEffectEndTime() { this->effectEndTime_ = nullptr;};
+    inline int64_t getEffectEndTime() const { DARABONBA_PTR_GET_DEFAULT(effectEndTime_, 0L) };
+    inline AddCheckInstanceResultWhiteListRequest& setEffectEndTime(int64_t effectEndTime) { DARABONBA_PTR_SET_VALUE(effectEndTime_, effectEndTime) };
+
+
+    // effectStartTime Field Functions 
+    bool hasEffectStartTime() const { return this->effectStartTime_ != nullptr;};
+    void deleteEffectStartTime() { this->effectStartTime_ = nullptr;};
+    inline int64_t getEffectStartTime() const { DARABONBA_PTR_GET_DEFAULT(effectStartTime_, 0L) };
+    inline AddCheckInstanceResultWhiteListRequest& setEffectStartTime(int64_t effectStartTime) { DARABONBA_PTR_SET_VALUE(effectStartTime_, effectStartTime) };
+
+
+    // effectType Field Functions 
+    bool hasEffectType() const { return this->effectType_ != nullptr;};
+    void deleteEffectType() { this->effectType_ = nullptr;};
+    inline string getEffectType() const { DARABONBA_PTR_GET_DEFAULT(effectType_, "") };
+    inline AddCheckInstanceResultWhiteListRequest& setEffectType(string effectType) { DARABONBA_PTR_SET_VALUE(effectType_, effectType) };
+
+
     // instanceIds Field Functions 
     bool hasInstanceIds() const { return this->instanceIds_ != nullptr;};
     void deleteInstanceIds() { this->instanceIds_ = nullptr;};
@@ -146,6 +176,13 @@ namespace Models
     inline AddCheckInstanceResultWhiteListRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddCheckInstanceResultWhiteListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleType Field Functions 
     bool hasRuleType() const { return this->ruleType_ != nullptr;};
     void deleteRuleType() { this->ruleType_ = nullptr;};
@@ -159,18 +196,27 @@ namespace Models
     // The ID of the check item.
     // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
     shared_ptr<int64_t> checkId_ {};
-    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run. A value of true indicates that only a dry run is performed and the actual operation is not performed. A value of false indicates that the actual operation is performed. Default value: false.
+    // Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
+    // The end time when the whitelist takes effect.
+    shared_ptr<int64_t> effectEndTime_ {};
+    // The start time when the whitelist takes effect.
+    shared_ptr<int64_t> effectStartTime_ {};
+    // The effective mode of the whitelist.
+    shared_ptr<string> effectType_ {};
     // The instance IDs of the assets.
     shared_ptr<vector<string>> instanceIds_ {};
     // The information about the asset instances.
     shared_ptr<vector<AddCheckInstanceResultWhiteListRequest::InstanceList>> instanceList_ {};
-    // The remarks. The value can be up to 65,535 bytes in length.
+    // The remark. The maximum length is 65,535 bytes.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The type of the rule. Default value: **WHITE**. Valid values:
-    // - WHITE: Adds the instances to the whitelist.
+    // - WHITE: Adds the instance to the whitelist.
     shared_ptr<string> ruleType_ {};
   };
 

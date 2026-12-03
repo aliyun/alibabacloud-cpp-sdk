@@ -137,9 +137,9 @@ namespace Models
         protected:
           // The number of neighbor nodes.
           shared_ptr<int32_t> count_ {};
-          // Indicates whether there is a next page.
+          // Indicates whether more pages are available.
           shared_ptr<bool> hasMore_ {};
-          // The type of the neighbor node. The value is fixed as **alert**.
+          // The type of the neighbor node. The value is fixed to **alert**.
           shared_ptr<string> type_ {};
         };
 
@@ -192,13 +192,13 @@ namespace Models
       protected:
         // The number of occurrences.
         shared_ptr<int32_t> count_ {};
-        // The vertex ID.
+        // The ID of the vertex.
         shared_ptr<string> id_ {};
         // The name of the entity represented by the vertex.
         shared_ptr<string> name_ {};
-        // The information about neighbor nodes.
+        // The information about the neighbor nodes.
         shared_ptr<vector<VertexList::NeighborList>> neighborList_ {};
-        // The point in time.
+        // The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> time_ {};
         // The type of the entity represented by the vertex.
         shared_ptr<string> type_ {};
@@ -271,8 +271,8 @@ namespace Models
       protected:
         // Indicates whether the edge is directed. Valid values:
         // 
-        // - **1**: yes
-        // - **0**: no.
+        // - **1**: Yes
+        // - **0**: No
         shared_ptr<int32_t> directed_ {};
         // The rendering color of the edge.
         shared_ptr<string> displayColor_ {};
@@ -280,7 +280,7 @@ namespace Models
         shared_ptr<string> name_ {};
         // The ID of the edge type.
         shared_ptr<string> relationTypeId_ {};
-        // Deprecated.
+        // **[Deprecated]**
         shared_ptr<string> showType_ {};
       };
 
@@ -404,13 +404,13 @@ namespace Models
 
 
       protected:
-        // Deprecated.
+        // **[Deprecated]**
         shared_ptr<int32_t> dbId_ {};
         // The rendering color of the vertex.
         shared_ptr<string> displayColor_ {};
         // The icon style of the vertex.
         shared_ptr<string> displayIcon_ {};
-        // Deprecated.
+        // **[Deprecated]**
         shared_ptr<string> displayTemplate_ {};
         // The creation time.
         shared_ptr<int64_t> gmtCreate_ {};
@@ -418,13 +418,13 @@ namespace Models
         shared_ptr<int64_t> gmtModified_ {};
         // The ID of the vertex type record.
         shared_ptr<string> id_ {};
-        // Deprecated.
+        // **[Deprecated]**
         shared_ptr<int32_t> limit_ {};
         // The name of the vertex type.
         shared_ptr<string> name_ {};
         // The namespace.
         shared_ptr<string> namespace_ {};
-        // Deprecated.
+        // **[Deprecated]**
         shared_ptr<int32_t> offset_ {};
       };
 
@@ -495,13 +495,13 @@ namespace Models
       protected:
         // The number of occurrences.
         shared_ptr<int32_t> count_ {};
-        // The end vertex ID of the edge in the trace graph.
+        // The ID of the end vertex of the edge in the tracing graph.
         shared_ptr<string> endId_ {};
-        // The start vertex ID of the edge in the trace graph.
+        // The ID of the start vertex of the edge in the tracing graph.
         shared_ptr<string> startId_ {};
-        // The point in time.
+        // The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> time_ {};
-        // The type of the edge in the trace graph.
+        // The type of the edge in the tracing graph.
         shared_ptr<string> type_ {};
       };
 
@@ -544,13 +544,13 @@ namespace Models
 
 
     protected:
-      // The edge information in the trace graph.
+      // The edge information in the tracing graph.
       shared_ptr<vector<TraceInfoDetail::EdgeList>> edgeList_ {};
-      // The metadata configuration of vertex types.
+      // The metadata configuration information of the vertex type.
       shared_ptr<vector<TraceInfoDetail::EntityTypeList>> entityTypeList_ {};
-      // The metadata configuration of edge types.
+      // The metadata configuration information of the edge type.
       shared_ptr<vector<TraceInfoDetail::RelationTypeList>> relationTypeList_ {};
-      // The information about all vertices in the trace graph.
+      // The information about all vertices in the tracing graph.
       shared_ptr<vector<TraceInfoDetail::VertexList>> vertexList_ {};
     };
 
@@ -582,11 +582,11 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // The status of the API call. Valid values:
+    // - **true**: The API call succeeded.
+    // - **false**: The API call failed.
     shared_ptr<bool> success_ {};
-    // The details of the trace graph.
+    // The details of the tracing graph.
     shared_ptr<DescribeTraceInfoDetailResponseBody::TraceInfoDetail> traceInfoDetail_ {};
   };
 

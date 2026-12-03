@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AliyunYundunGatewayApiName, aliyunYundunGatewayApiName_);
       DARABONBA_PTR_TO_JSON(AliyunYundunGatewayPopName, aliyunYundunGatewayPopName_);
       DARABONBA_PTR_TO_JSON(AliyunYundunGatewayProjectName, aliyunYundunGatewayProjectName_);
+      DARABONBA_PTR_TO_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
     };
     friend void from_json(const Darabonba::Json& j, ListK8sAccessInfoRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AliyunYundunGatewayApiName, aliyunYundunGatewayApiName_);
       DARABONBA_PTR_FROM_JSON(AliyunYundunGatewayPopName, aliyunYundunGatewayPopName_);
       DARABONBA_PTR_FROM_JSON(AliyunYundunGatewayProjectName, aliyunYundunGatewayProjectName_);
+      DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
     };
     ListK8sAccessInfoRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aliyunYundunGatewayApiName_ == nullptr
-        && this->aliyunYundunGatewayPopName_ == nullptr && this->aliyunYundunGatewayProjectName_ == nullptr && this->lang_ == nullptr; };
+        && this->aliyunYundunGatewayPopName_ == nullptr && this->aliyunYundunGatewayProjectName_ == nullptr && this->clusterId_ == nullptr && this->lang_ == nullptr; };
     // aliyunYundunGatewayApiName Field Functions 
     bool hasAliyunYundunGatewayApiName() const { return this->aliyunYundunGatewayApiName_ != nullptr;};
     void deleteAliyunYundunGatewayApiName() { this->aliyunYundunGatewayApiName_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline ListK8sAccessInfoRequest& setAliyunYundunGatewayProjectName(string aliyunYundunGatewayProjectName) { DARABONBA_PTR_SET_VALUE(aliyunYundunGatewayProjectName_, aliyunYundunGatewayProjectName) };
 
 
+    // clusterId Field Functions 
+    bool hasClusterId() const { return this->clusterId_ != nullptr;};
+    void deleteClusterId() { this->clusterId_ = nullptr;};
+    inline string getClusterId() const { DARABONBA_PTR_GET_DEFAULT(clusterId_, "") };
+    inline ListK8sAccessInfoRequest& setClusterId(string clusterId) { DARABONBA_PTR_SET_VALUE(clusterId_, clusterId) };
+
+
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -66,13 +75,15 @@ namespace Models
 
 
   protected:
-    // This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayApiName_ {};
-    // This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
-    // This parameter is deprecated and does not need to be specified.
+    // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // The language type for requests and responses. Valid values:
+    // Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
+    shared_ptr<string> clusterId_ {};
+    // The language type of the request and response messages. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};

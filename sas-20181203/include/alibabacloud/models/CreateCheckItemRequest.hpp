@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceSubType, instanceSubType_);
       DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(SectionIds, sectionIds_);
       DARABONBA_PTR_TO_JSON(Solution, solution_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceSubType, instanceSubType_);
       DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(SectionIds, sectionIds_);
       DARABONBA_PTR_FROM_JSON(Solution, solution_);
@@ -90,9 +92,9 @@ namespace Models
 
 
     protected:
-      // The type of the check item solution information. Valid values:
+      // The type of the solution information for the check item. Valid values:
       // 
-      // - **text**: text
+      // - **text**: Text.
       shared_ptr<string> type_ {};
       // The content of the solution for the check item risk.
       shared_ptr<string> value_ {};
@@ -138,9 +140,9 @@ namespace Models
     protected:
       // The type of the check item description. Valid values:
       // 
-      // - **text**: text
+      // - **text**: Text.
       shared_ptr<string> type_ {};
-      // The content of the description.
+      // The specific content of the description.
       shared_ptr<string> value_ {};
     };
 
@@ -184,7 +186,7 @@ namespace Models
     protected:
       // The type of the help information for the check item risk. Valid values:
       // 
-      // - **text**: text
+      // - **text**: Text.
       shared_ptr<string> type_ {};
       // The content of the help information for the check item risk.
       shared_ptr<string> value_ {};
@@ -192,8 +194,8 @@ namespace Models
 
     virtual bool empty() const override { return this->assistInfo_ == nullptr
         && this->checkRule_ == nullptr && this->checkShowName_ == nullptr && this->description_ == nullptr && this->instanceSubType_ == nullptr && this->instanceType_ == nullptr
-        && this->remark_ == nullptr && this->riskLevel_ == nullptr && this->sectionIds_ == nullptr && this->solution_ == nullptr && this->status_ == nullptr
-        && this->vendor_ == nullptr; };
+        && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->sectionIds_ == nullptr && this->solution_ == nullptr
+        && this->status_ == nullptr && this->vendor_ == nullptr; };
     // assistInfo Field Functions 
     bool hasAssistInfo() const { return this->assistInfo_ != nullptr;};
     void deleteAssistInfo() { this->assistInfo_ = nullptr;};
@@ -247,6 +249,13 @@ namespace Models
     inline CreateCheckItemRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateCheckItemRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -289,7 +298,7 @@ namespace Models
   protected:
     // The help information of the check item.
     shared_ptr<CreateCheckItemRequest::AssistInfo> assistInfo_ {};
-    // The rule definition of the custom check item.
+    // The definition rule of the custom check item.
     // 
     // This parameter is required.
     shared_ptr<string> checkRule_ {};
@@ -311,6 +320,9 @@ namespace Models
     shared_ptr<string> instanceType_ {};
     // The remarks.
     shared_ptr<string> remark_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the check item. Valid values:
     // - **HIGH**: High risk.
     // - **MEDIUM**: Medium risk.
@@ -318,18 +330,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> riskLevel_ {};
-    // The IDs of the sections associated with the check item.
+    // The array of section IDs associated with the check item.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> sectionIds_ {};
     // The solution information of the check item.
     shared_ptr<CreateCheckItemRequest::Solution> solution_ {};
     // The status of the check item. Valid values:
-    // - **EDIT**: Being edited.
+    // - **EDIT**: Editing.
     // - **RELEASE**: Published.
     // 
-    // > - Changing the status from **Published** to **Being edited** will purge all historical records.
-    // > - Only check items in the **Published** status can be used for checks.
+    // > - Changing the status from **Published** to **Editing** clears all historical records.
+    // > - You can use the check item to perform checks only when it is in the **Published** state.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

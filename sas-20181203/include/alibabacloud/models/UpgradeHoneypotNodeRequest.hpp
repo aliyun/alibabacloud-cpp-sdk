@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow the honeypot to access the Internet. Valid values:
+    // Specifies whether to allow honeypots to access the Internet. Valid values:
     // - **true**: Allowed.
     // - **false**: Not allowed.
     shared_ptr<bool> allowHoneypotAccessInternet_ {};
-    // The language of the request and response. Valid values:
+    // The language of the request and response messages. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The ID of the management node to upgrade.
     // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
-    // Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (400).
+    // Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).
     shared_ptr<string> nodeId_ {};
   };
 

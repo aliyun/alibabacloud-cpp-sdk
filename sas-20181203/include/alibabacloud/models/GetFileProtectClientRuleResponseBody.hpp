@@ -175,12 +175,9 @@ namespace Models
       // The alert notification level. Valid values:
       // 
       // - 0: no alert
-      // 
       // - 1: reminder
-      // 
       // - 2: suspicious
-      // 
-      // - 3: high-risk.
+      // - 3: high-risk
       shared_ptr<int32_t> alertLevel_ {};
       // The list of excluded users.
       shared_ptr<vector<string>> excludeUsers_ {};
@@ -195,26 +192,24 @@ namespace Models
       // The operating system type. Valid values:
       // 
       // - **windows**: Windows
-      // - **linux**: Linux.
+      // - **linux**: Linux
       shared_ptr<string> platform_ {};
       // The process paths. Wildcards are supported.
       shared_ptr<vector<string>> procPaths_ {};
-      // The action that the rule takes on the client. Valid values:
+      // The behavior of the rule on the client. Valid values:
       // 
       // - monitor: alert
-      // 
       // - block: block
-      // 
-      // - pass: allow.
+      // - pass: allow
       shared_ptr<string> ruleAction_ {};
       // The rule name.
       shared_ptr<string> ruleName_ {};
       // The rule status. Valid values:
       // 
-      // - **0**: disabled.
-      // - **1**: enabled.
+      // - **0**: disabled
+      // - **1**: enabled
       shared_ptr<int32_t> status_ {};
-      // The switch ID that corresponds to the rule.
+      // The ID of the switch associated with the rule.
       shared_ptr<string> switchId_ {};
     };
 

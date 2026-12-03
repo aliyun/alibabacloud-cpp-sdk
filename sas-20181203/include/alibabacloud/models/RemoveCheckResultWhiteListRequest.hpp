@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckGroupId, checkGroupId_);
       DARABONBA_PTR_TO_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CheckGroupId, checkGroupId_);
       DARABONBA_PTR_FROM_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -39,7 +41,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkGroupId_ == nullptr
-        && this->checkIds_ == nullptr && this->instanceIds_ == nullptr && this->ruleId_ == nullptr && this->type_ == nullptr; };
+        && this->checkIds_ == nullptr && this->instanceIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr && this->type_ == nullptr; };
     // checkGroupId Field Functions 
     bool hasCheckGroupId() const { return this->checkGroupId_ != nullptr;};
     void deleteCheckGroupId() { this->checkGroupId_ = nullptr;};
@@ -65,6 +67,13 @@ namespace Models
     inline RemoveCheckResultWhiteListRequest& setInstanceIds(vector<string> && instanceIds) { DARABONBA_PTR_SET_RVALUE(instanceIds_, instanceIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline RemoveCheckResultWhiteListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleId Field Functions 
     bool hasRuleId() const { return this->ruleId_ != nullptr;};
     void deleteRuleId() { this->ruleId_ = nullptr;};
@@ -80,17 +89,17 @@ namespace Models
 
 
   protected:
-    // This parameter is deprecated.
+    // **[Deprecated]**.
     shared_ptr<string> checkGroupId_ {};
-    // The IDs of the check items.
+    // The list of check item IDs.
     shared_ptr<vector<int64_t>> checkIds_ {};
-    // A set of cloud product instance IDs that require validation.
+    // The set of cloud service instance IDs to be verified.
     shared_ptr<vector<string>> instanceIds_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the whitelist rule.
-    // 
-    // >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of whitelist rules.
+    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the whitelist rule ID.
     shared_ptr<int64_t> ruleId_ {};
-    // This parameter is deprecated.
+    // **[Deprecated]**.
     shared_ptr<string> type_ {};
   };
 

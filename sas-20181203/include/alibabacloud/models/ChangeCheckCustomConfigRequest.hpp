@@ -18,12 +18,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CustomConfigs, customConfigs_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RepairConfigs, repairConfigs_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ChangeCheckCustomConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(CustomConfigs, customConfigs_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RepairConfigs, repairConfigs_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ChangeCheckCustomConfigRequest() = default ;
     ChangeCheckCustomConfigRequest(const ChangeCheckCustomConfigRequest &) = default ;
@@ -92,13 +94,13 @@ namespace Models
 
 
     protected:
-      // The ID of the repair flow used during the repair process.
+      // The ID of the repair flow corresponding to the repair operation.
       shared_ptr<string> flowId_ {};
-      // The name of the repair parameter, which is unique within the check item.
+      // The name of the repair parameter for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
       shared_ptr<string> operation_ {};
-      // The user-configured value string of the repair configuration item.
+      // The user-configured string value of the repair configuration item for the check item.
       shared_ptr<string> value_ {};
     };
 
@@ -149,16 +151,16 @@ namespace Models
 
 
     protected:
-      // The name of the custom configuration item, which is unique within the check item.
+      // The name of the custom configuration item for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
       shared_ptr<string> operation_ {};
-      // The user-configured value string of the custom configuration item.
+      // The user-configured string value of the custom configuration item for the check item.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->customConfigs_ == nullptr && this->regionId_ == nullptr && this->repairConfigs_ == nullptr; };
+        && this->customConfigs_ == nullptr && this->regionId_ == nullptr && this->repairConfigs_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -191,6 +193,13 @@ namespace Models
     inline ChangeCheckCustomConfigRequest& setRepairConfigs(vector<ChangeCheckCustomConfigRequest::RepairConfigs> && repairConfigs) { DARABONBA_PTR_SET_RVALUE(repairConfigs_, repairConfigs) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ChangeCheckCustomConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the check item.
     // 
@@ -200,11 +209,14 @@ namespace Models
     shared_ptr<vector<ChangeCheckCustomConfigRequest::CustomConfigs>> customConfigs_ {};
     // The region of the Security Center instance. Valid values:
     // 
-    // - **cn-hangzhou:** China
-    // - **ap-southeast-1:** Singapore
+    // - **cn-hangzhou**: China (Hangzhou)
+    // - **ap-southeast-1**: Singapore
     shared_ptr<string> regionId_ {};
-    // The repair parameters supported by the repair feature of the check item.
+    // The repair parameters supported by the check item repair feature.
     shared_ptr<vector<ChangeCheckCustomConfigRequest::RepairConfigs>> repairConfigs_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

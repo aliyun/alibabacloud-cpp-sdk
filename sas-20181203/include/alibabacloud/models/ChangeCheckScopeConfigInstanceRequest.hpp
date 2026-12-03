@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AddAssetUuids, addAssetUuids_);
       DARABONBA_PTR_TO_JSON(ConfigId, configId_);
       DARABONBA_PTR_TO_JSON(DeleteAssetUuids, deleteAssetUuids_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SelectionKey, selectionKey_);
     };
     friend void from_json(const Darabonba::Json& j, ChangeCheckScopeConfigInstanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AddAssetUuids, addAssetUuids_);
       DARABONBA_PTR_FROM_JSON(ConfigId, configId_);
       DARABONBA_PTR_FROM_JSON(DeleteAssetUuids, deleteAssetUuids_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SelectionKey, selectionKey_);
     };
     ChangeCheckScopeConfigInstanceRequest() = default ;
@@ -37,7 +39,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->addAssetUuids_ == nullptr
-        && this->configId_ == nullptr && this->deleteAssetUuids_ == nullptr && this->selectionKey_ == nullptr; };
+        && this->configId_ == nullptr && this->deleteAssetUuids_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->selectionKey_ == nullptr; };
     // addAssetUuids Field Functions 
     bool hasAddAssetUuids() const { return this->addAssetUuids_ != nullptr;};
     void deleteAddAssetUuids() { this->addAssetUuids_ = nullptr;};
@@ -63,6 +65,13 @@ namespace Models
     inline ChangeCheckScopeConfigInstanceRequest& setDeleteAssetUuids(vector<string> && deleteAssetUuids) { DARABONBA_PTR_SET_RVALUE(deleteAssetUuids_, deleteAssetUuids) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ChangeCheckScopeConfigInstanceRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // selectionKey Field Functions 
     bool hasSelectionKey() const { return this->selectionKey_ != nullptr;};
     void deleteSelectionKey() { this->selectionKey_ = nullptr;};
@@ -71,14 +80,18 @@ namespace Models
 
 
   protected:
-    // The UUIDs of the cloud assets to add.
+    // The list of UUIDs of the cloud assets to add.
     shared_ptr<vector<string>> addAssetUuids_ {};
-    // The ID of the scan scope configuration. You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain the ID.
+    // The ID of the scan scope configuration.
+    // >You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> configId_ {};
-    // The UUIDs of the cloud assets to delete.
+    // The list of UUIDs of the cloud assets to delete.
     shared_ptr<vector<string>> deleteAssetUuids_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The cross-page select-all key.
     shared_ptr<string> selectionKey_ {};
   };

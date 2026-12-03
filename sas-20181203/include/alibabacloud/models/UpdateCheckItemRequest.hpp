@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceSubType, instanceSubType_);
       DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(SectionIds, sectionIds_);
       DARABONBA_PTR_TO_JSON(Solution, solution_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceSubType, instanceSubType_);
       DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(SectionIds, sectionIds_);
       DARABONBA_PTR_FROM_JSON(Solution, solution_);
@@ -96,7 +98,7 @@ namespace Models
       // 
       // - **text**: Text.
       shared_ptr<string> type_ {};
-      // The solution content for the check item risk.
+      // The content of the solution for the check item risk.
       shared_ptr<string> value_ {};
     };
 
@@ -194,8 +196,8 @@ namespace Models
 
     virtual bool empty() const override { return this->assistInfo_ == nullptr
         && this->checkId_ == nullptr && this->checkRule_ == nullptr && this->checkShowName_ == nullptr && this->description_ == nullptr && this->instanceSubType_ == nullptr
-        && this->instanceType_ == nullptr && this->remark_ == nullptr && this->riskLevel_ == nullptr && this->sectionIds_ == nullptr && this->solution_ == nullptr
-        && this->status_ == nullptr && this->vendor_ == nullptr; };
+        && this->instanceType_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->sectionIds_ == nullptr
+        && this->solution_ == nullptr && this->status_ == nullptr && this->vendor_ == nullptr; };
     // assistInfo Field Functions 
     bool hasAssistInfo() const { return this->assistInfo_ != nullptr;};
     void deleteAssistInfo() { this->assistInfo_ = nullptr;};
@@ -256,6 +258,13 @@ namespace Models
     inline UpdateCheckItemRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateCheckItemRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -296,10 +305,10 @@ namespace Models
 
 
   protected:
-    // The help information for the check item.
+    // The help information of the check item.
     shared_ptr<UpdateCheckItemRequest::AssistInfo> assistInfo_ {};
-    // The ID of the custom check item to update.
-    // > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
+    // The ID of the custom check item to be updated.
+    // > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
@@ -310,31 +319,32 @@ namespace Models
     // The description of the check item.
     shared_ptr<UpdateCheckItemRequest::Description> description_ {};
     // The asset subtype of the cloud service.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
     shared_ptr<string> instanceSubType_ {};
     // The asset type of the cloud service.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
     shared_ptr<string> instanceType_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the check item. Valid values:
-    // - **HIGH**: High.
-    // - **MEDIUM**: Medium.
-    // - **LOW**: Low.
+    // - **HIGH**: High-risk.
+    // - **MEDIUM**: Medium-risk.
+    // - **LOW**: Low-risk.
     shared_ptr<string> riskLevel_ {};
-    // The IDs of the sections associated with the check item.
+    // The array of section IDs associated with the check item.
     shared_ptr<vector<int64_t>> sectionIds_ {};
-    // The solution information for the check item.
+    // The solution information of the check item.
     shared_ptr<UpdateCheckItemRequest::Solution> solution_ {};
     // The status of the check item. Valid values:
-    // - **EDIT**: Being edited.
+    // - **EDIT**: Editing.
     // - **RELEASE**: Published.
     // 
-    // > - Changing the status from **Published** to **Being edited** purges all historical records.
-    // > - Only check items in the **Published** status can be used for checks.
+    // > - Changing the status from **RELEASE** to **EDIT** clears all history records.
+    // > - Only check items in the **RELEASE** status can be used for checks.
     shared_ptr<string> status_ {};
     // The cloud asset vendor.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain the available vendors.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
     shared_ptr<string> vendor_ {};
   };
 

@@ -66,19 +66,19 @@ namespace Models
 
 
   protected:
-    // The honeypot ID.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+    // The ID of the honeypot.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotId_ {};
     // The custom name of the honeypot.
     shared_ptr<string> honeypotName_ {};
-    // The language of the content in the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The custom configuration of the honeypot.
-    // >The value of this parameter is obtained from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
+    // > The value of this parameter is derived from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
     shared_ptr<string> meta_ {};
   };
 

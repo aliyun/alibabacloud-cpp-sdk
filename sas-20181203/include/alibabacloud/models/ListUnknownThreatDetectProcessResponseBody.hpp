@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries on the current page.
       shared_ptr<string> count_ {};
-      // The page number of the current page returned during paging for a paged query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned on each page during paging for a paged query.
+      // The maximum number of entries per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -175,9 +175,9 @@ namespace Models
 
 
       protected:
-        // The English tag of the process.
+        // The process tag in English.
         shared_ptr<string> tagEn_ {};
-        // The Chinese tag of the process.
+        // The process tag in Chinese.
         shared_ptr<string> tagZh_ {};
       };
 
@@ -263,11 +263,11 @@ namespace Models
       // - **white**: normal process
       // - **abnormal**: abnormal process
       shared_ptr<string> analyzeResult_ {};
-      // The English description of the process behavior.
+      // The description of the process behavior in English.
       shared_ptr<string> explanationEn_ {};
-      // The Chinese description of the process behavior.
+      // The description of the process behavior in Chinese.
       shared_ptr<string> explanationZh_ {};
-      // The timestamp of the first occurrence.
+      // The timestamp when the event first occurred.
       shared_ptr<int64_t> firstTime_ {};
       // The MD5 hash of the file.
       shared_ptr<string> md5_ {};

@@ -67,20 +67,20 @@ namespace Models
 
   protected:
     // The node type. Valid values:
-    // - **start**: start node.
-    // - **end**: end node.
+    // - **start**: start node
+    // - **end**: end node
     shared_ptr<string> nodeType_ {};
     // The path name.
     // 
-    // > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path names.
+    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
     shared_ptr<string> pathName_ {};
     // The path type.
-    // > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
     shared_ptr<string> pathType_ {};
     // The support type. Valid values:
-    // - **event**: attack path alert event.
-    // - **whitelist**: attack path whitelist.
-    // - **sensitive**: attack path sensitive asset.
+    // - **event**: attack path alert events
+    // - **whitelist**: attack path whitelists
+    // - **sensitive**: sensitive assets in attack paths
     // 
     // This parameter is required.
     shared_ptr<string> supportType_ {};

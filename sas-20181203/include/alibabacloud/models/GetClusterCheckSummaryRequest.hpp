@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster to query.
+    // The ID of the cluster.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};

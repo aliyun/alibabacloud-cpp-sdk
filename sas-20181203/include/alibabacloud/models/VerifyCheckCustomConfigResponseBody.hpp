@@ -112,13 +112,13 @@ namespace Models
 
 
       protected:
-        // The name of the check item configuration. The name is unique within the check item.
+        // The name of the configuration item for the check item. The name is unique within the same check item.
         shared_ptr<string> name_ {};
         // The display name of the user check configuration.
         shared_ptr<string> showName_ {};
-        // The type of the parameter that has an error. Valid values:
-        // - repair: repair parameter
-        // - custom: custom configuration parameter.
+        // The type of the parameter that caused the error. Valid values:
+        // - **repair**: repair parameter.
+        // - **custom**: custom configuration parameter.
         shared_ptr<string> type_ {};
       };
 
@@ -173,14 +173,14 @@ namespace Models
       shared_ptr<string> errorCode_ {};
       // The error message.
       shared_ptr<string> errorMsg_ {};
-      // The related configurations that caused this error.
+      // The related configurations that caused the error.
       shared_ptr<vector<ErrorRepairConfigs::LinkErrorConfigs>> linkErrorConfigs_ {};
-      // The name of the repair configuration item for the check item. The name is unique within the check item.
+      // The name of the repair configuration item for the check item. The name is unique within the same check item.
       shared_ptr<string> name_ {};
-      // The type of the parameter that has an error. Valid values:
-      // - repair: repair parameter.
+      // The type of the parameter that caused the error. Valid values:
+      // - **repair**: repair parameter.
       shared_ptr<string> type_ {};
-      // The name of the repair parameter for the check item. The name is unique within the check item.
+      // The name of the repair parameter for the check item. The name is unique within the same check item.
       shared_ptr<string> value_ {};
     };
 
@@ -222,9 +222,9 @@ namespace Models
 
 
     protected:
-      // The error code returned upon failure. This parameter is not returned upon success. Valid values:
-      // - **CspmVerifyCheckCustomItemNoPass**: The asset did not pass the custom rule that was configured.
-      // - **CspmVerifyCheckCustomItemError**: A validation error occurred because the input rule has issues.
+      // The error code returned when the validation fails. This parameter is not returned when the validation succeeds. Valid values:
+      // - **CspmVerifyCheckCustomItemNoPass**: The asset failed the configured custom rule.
+      // - **CspmVerifyCheckCustomItemError**: A validation error occurred because the input rule is invalid.
       shared_ptr<string> errorCode_ {};
       // The exception information.
       shared_ptr<string> errorMsg_ {};
@@ -306,13 +306,13 @@ namespace Models
 
 
       protected:
-        // The name of the check item configuration. The name is unique within the check item.
+        // The name of the configuration item for the check item. The name is unique within the same check item.
         shared_ptr<string> name_ {};
         // The display name of the user check configuration.
         shared_ptr<string> showName_ {};
-        // The type of the parameter that has an error. Valid values:
-        // - repair: repair parameter
-        // - custom: custom configuration parameter.
+        // The type of the parameter that caused the error. Valid values:
+        // - **repair**: repair parameter.
+        // - **custom**: custom configuration parameter.
         shared_ptr<string> type_ {};
       };
 
@@ -367,12 +367,12 @@ namespace Models
       shared_ptr<string> errorCode_ {};
       // The error message.
       shared_ptr<string> errorMsg_ {};
-      // The related configurations that caused this error.
+      // The related configurations that caused the error.
       shared_ptr<vector<ErrorCheckConfigs::LinkErrorConfigs>> linkErrorConfigs_ {};
-      // The name of the custom configuration item for the check item. The name is unique within the check item.
+      // The name of the custom configuration item for the check item. The name is unique within the same check item.
       shared_ptr<string> name_ {};
-      // The type of the parameter that has an error. Valid values:
-      // - custom: custom configuration parameter.
+      // The type of the parameter that caused the error. Valid values:
+      // - **custom**: custom configuration parameter.
       shared_ptr<string> type_ {};
       // The user-configured value string of the custom configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -415,13 +415,13 @@ namespace Models
 
 
   protected:
-    // The list of check parameters that have configuration check errors.
+    // The list of check parameters that failed the configuration check.
     shared_ptr<vector<VerifyCheckCustomConfigResponseBody::ErrorCheckConfigs>> errorCheckConfigs_ {};
-    // The error code returned for the custom check item validation.
+    // The error codes returned for the custom check item validation.
     shared_ptr<VerifyCheckCustomConfigResponseBody::ErrorCheckCustomConfig> errorCheckCustomConfig_ {};
-    // The list of repair parameters that have configuration check errors.
+    // The list of repair parameters that failed the configuration check.
     shared_ptr<vector<VerifyCheckCustomConfigResponseBody::ErrorRepairConfigs>> errorRepairConfigs_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

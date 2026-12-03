@@ -16,7 +16,11 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ModifyCheckRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AddInstanceList, addInstanceList_);
       DARABONBA_PTR_TO_JSON(DeleteInstanceList, deleteInstanceList_);
+      DARABONBA_PTR_TO_JSON(EffectEndTime, effectEndTime_);
+      DARABONBA_PTR_TO_JSON(EffectStartTime, effectStartTime_);
+      DARABONBA_PTR_TO_JSON(EffectType, effectType_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
       DARABONBA_PTR_TO_JSON(ScopeType, scopeType_);
@@ -24,7 +28,11 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ModifyCheckRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AddInstanceList, addInstanceList_);
       DARABONBA_PTR_FROM_JSON(DeleteInstanceList, deleteInstanceList_);
+      DARABONBA_PTR_FROM_JSON(EffectEndTime, effectEndTime_);
+      DARABONBA_PTR_FROM_JSON(EffectStartTime, effectStartTime_);
+      DARABONBA_PTR_FROM_JSON(EffectType, effectType_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
       DARABONBA_PTR_FROM_JSON(ScopeType, scopeType_);
@@ -129,7 +137,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->addInstanceList_ == nullptr
-        && this->deleteInstanceList_ == nullptr && this->remark_ == nullptr && this->ruleId_ == nullptr && this->ruleType_ == nullptr && this->scopeType_ == nullptr; };
+        && this->deleteInstanceList_ == nullptr && this->effectEndTime_ == nullptr && this->effectStartTime_ == nullptr && this->effectType_ == nullptr && this->remark_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr && this->ruleType_ == nullptr && this->scopeType_ == nullptr; };
     // addInstanceList Field Functions 
     bool hasAddInstanceList() const { return this->addInstanceList_ != nullptr;};
     void deleteAddInstanceList() { this->addInstanceList_ = nullptr;};
@@ -148,11 +157,39 @@ namespace Models
     inline ModifyCheckRuleRequest& setDeleteInstanceList(vector<ModifyCheckRuleRequest::DeleteInstanceList> && deleteInstanceList) { DARABONBA_PTR_SET_RVALUE(deleteInstanceList_, deleteInstanceList) };
 
 
+    // effectEndTime Field Functions 
+    bool hasEffectEndTime() const { return this->effectEndTime_ != nullptr;};
+    void deleteEffectEndTime() { this->effectEndTime_ = nullptr;};
+    inline int64_t getEffectEndTime() const { DARABONBA_PTR_GET_DEFAULT(effectEndTime_, 0L) };
+    inline ModifyCheckRuleRequest& setEffectEndTime(int64_t effectEndTime) { DARABONBA_PTR_SET_VALUE(effectEndTime_, effectEndTime) };
+
+
+    // effectStartTime Field Functions 
+    bool hasEffectStartTime() const { return this->effectStartTime_ != nullptr;};
+    void deleteEffectStartTime() { this->effectStartTime_ = nullptr;};
+    inline int64_t getEffectStartTime() const { DARABONBA_PTR_GET_DEFAULT(effectStartTime_, 0L) };
+    inline ModifyCheckRuleRequest& setEffectStartTime(int64_t effectStartTime) { DARABONBA_PTR_SET_VALUE(effectStartTime_, effectStartTime) };
+
+
+    // effectType Field Functions 
+    bool hasEffectType() const { return this->effectType_ != nullptr;};
+    void deleteEffectType() { this->effectType_ = nullptr;};
+    inline string getEffectType() const { DARABONBA_PTR_GET_DEFAULT(effectType_, "") };
+    inline ModifyCheckRuleRequest& setEffectType(string effectType) { DARABONBA_PTR_SET_VALUE(effectType_, effectType) };
+
+
     // remark Field Functions 
     bool hasRemark() const { return this->remark_ != nullptr;};
     void deleteRemark() { this->remark_ = nullptr;};
     inline string getRemark() const { DARABONBA_PTR_GET_DEFAULT(remark_, "") };
     inline ModifyCheckRuleRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyCheckRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleId Field Functions 
@@ -177,23 +214,30 @@ namespace Models
 
 
   protected:
-    // The list of instances to add in this rule update. If no instances need to be added, you do not need to specify this parameter.
+    // The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
     shared_ptr<vector<ModifyCheckRuleRequest::AddInstanceList>> addInstanceList_ {};
-    // The list of instances to delete in this rule update. If no instances need to be deleted, you do not need to specify this parameter.
+    // The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
     shared_ptr<vector<ModifyCheckRuleRequest::DeleteInstanceList>> deleteInstanceList_ {};
-    // The remarks.
+    // The whitelist effective end time.
+    shared_ptr<int64_t> effectEndTime_ {};
+    // The whitelist effective start time.
+    shared_ptr<int64_t> effectStartTime_ {};
+    // The whitelist effective mode.
+    shared_ptr<string> effectType_ {};
+    // The remark.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
-    // > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+    // > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};
     // The rule type. Default value: **WHITE**. Valid values:
-    // - **WHITE**: whitelist.
+    // - **WHITE**: Whitelist.
     shared_ptr<string> ruleType_ {};
-    // The scope of the rule. Valid values:
-    // - **INSTNACE**: instance
-    // - **ITEM**: check item.
+    // The effective scope of the rule. Valid values:
+    // - **INSTNACE**: Instance.
+    // - **ITEM**: Check item.
     shared_ptr<string> scopeType_ {};
   };
 

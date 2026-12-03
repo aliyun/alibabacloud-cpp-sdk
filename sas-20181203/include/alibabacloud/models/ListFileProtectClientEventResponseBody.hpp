@@ -81,9 +81,9 @@ namespace Models
 
 
     protected:
-      // The number of the page to return in a paged query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries to return on each page in a paged query.
+      // The maximum number of entries to return per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -303,25 +303,25 @@ namespace Models
     protected:
       // The alert notification level. Valid values:
       // 
-      // - 0: no alert
+      // - 0: No alert.
       // 
-      // - 1: reminder
+      // - 1: Reminder.
       // 
-      // - 2: suspicious
+      // - 2: Suspicious.
       // 
-      // - 3: high-risk
+      // - 3: High-risk.
       shared_ptr<int32_t> alertLevel_ {};
       // The command line of the event.
       shared_ptr<string> cmdLine_ {};
       // The number of times the event occurred.
       shared_ptr<int32_t> count_ {};
-      // The file path.
+      // The path of the file.
       shared_ptr<string> filePath_ {};
-      // The timestamp when the event was first detected. Unit: milliseconds.
+      // The time when the event was first detected. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> firstTime_ {};
-      // The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+      // The time when the event was handled. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> handleTime_ {};
-      // The event ID.
+      // The ID of the event.
       shared_ptr<int64_t> id_ {};
       // The name of the server instance.
       shared_ptr<string> instanceName_ {};
@@ -329,7 +329,7 @@ namespace Models
       shared_ptr<string> internetIp_ {};
       // The private IP address of the instance.
       shared_ptr<string> intranetIp_ {};
-      // The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+      // The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> latestTime_ {};
       // The type of operation performed on the file. Valid values:
       // 
@@ -337,30 +337,30 @@ namespace Models
       // - **WRITE**: File write.
       // - **READ**: File read.
       // - **RENAME**: File rename.
-      // - **CHOWN**: Setting the file owner and file group.
+      // - **CHOWN**: Change of file owner and group.
       shared_ptr<string> operation_ {};
-      // The operating system type. Valid values:
+      // The type of the operating system. Valid values:
       // 
       // - **windows**: Windows.
       // - **linux**: Linux.
       shared_ptr<string> platform_ {};
-      // The process path.
+      // The path of the process.
       shared_ptr<string> procPath_ {};
-      // The process permission.
+      // The permissions of the process.
       shared_ptr<string> procPermission_ {};
       // The process ID of the event.
       shared_ptr<string> processId_ {};
       // The remarks.
       shared_ptr<string> remark_ {};
-      // The rule action. Valid values:
+      // The action of the rule. Valid values:
       // 
       // - **block**: Block.
       // 
       // - **monitor**: Monitor.
       shared_ptr<string> ruleAction_ {};
-      // The rule name.
+      // The name of the rule.
       shared_ptr<string> ruleName_ {};
-      // The event status. Valid values:
+      // The status of the event. Valid values:
       // 
       // - 0: Unhandled. 
       // - 1: Handled.

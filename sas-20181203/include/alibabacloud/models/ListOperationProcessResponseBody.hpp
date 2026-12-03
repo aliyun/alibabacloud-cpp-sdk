@@ -37,11 +37,24 @@ namespace Models
     class Processes : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Processes& obj) { 
+        DARABONBA_PTR_TO_JSON(CheckId, checkId_);
+        DARABONBA_PTR_TO_JSON(CheckName, checkName_);
+        DARABONBA_PTR_TO_JSON(CheckResult, checkResult_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(DetailTaskReadyCount, detailTaskReadyCount_);
         DARABONBA_PTR_TO_JSON(DetailTaskTotalCount, detailTaskTotalCount_);
         DARABONBA_PTR_TO_JSON(EndTime, endTime_);
         DARABONBA_PTR_TO_JSON(FinishCount, finishCount_);
+        DARABONBA_PTR_TO_JSON(HasRisk, hasRisk_);
+        DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_TO_JSON(PreviousStatus, previousStatus_);
+        DARABONBA_PTR_TO_JSON(ReasonCode, reasonCode_);
+        DARABONBA_PTR_TO_JSON(ReasonMessage, reasonMessage_);
+        DARABONBA_PTR_TO_JSON(ResultChange, resultChange_);
+        DARABONBA_PTR_TO_JSON(ResultChanged, resultChanged_);
+        DARABONBA_PTR_TO_JSON(RiskChange, riskChange_);
+        DARABONBA_PTR_TO_JSON(RiskChanged, riskChanged_);
+        DARABONBA_PTR_TO_JSON(ServiceName, serviceName_);
         DARABONBA_PTR_TO_JSON(StartTime, startTime_);
         DARABONBA_PTR_TO_JSON(StatusCode, statusCode_);
         DARABONBA_PTR_TO_JSON(TaskId, taskId_);
@@ -50,11 +63,24 @@ namespace Models
         DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
       };
       friend void from_json(const Darabonba::Json& j, Processes& obj) { 
+        DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
+        DARABONBA_PTR_FROM_JSON(CheckName, checkName_);
+        DARABONBA_PTR_FROM_JSON(CheckResult, checkResult_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(DetailTaskReadyCount, detailTaskReadyCount_);
         DARABONBA_PTR_FROM_JSON(DetailTaskTotalCount, detailTaskTotalCount_);
         DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
         DARABONBA_PTR_FROM_JSON(FinishCount, finishCount_);
+        DARABONBA_PTR_FROM_JSON(HasRisk, hasRisk_);
+        DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_FROM_JSON(PreviousStatus, previousStatus_);
+        DARABONBA_PTR_FROM_JSON(ReasonCode, reasonCode_);
+        DARABONBA_PTR_FROM_JSON(ReasonMessage, reasonMessage_);
+        DARABONBA_PTR_FROM_JSON(ResultChange, resultChange_);
+        DARABONBA_PTR_FROM_JSON(ResultChanged, resultChanged_);
+        DARABONBA_PTR_FROM_JSON(RiskChange, riskChange_);
+        DARABONBA_PTR_FROM_JSON(RiskChanged, riskChanged_);
+        DARABONBA_PTR_FROM_JSON(ServiceName, serviceName_);
         DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
         DARABONBA_PTR_FROM_JSON(StatusCode, statusCode_);
         DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
@@ -73,9 +99,33 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->detailTaskReadyCount_ == nullptr && this->detailTaskTotalCount_ == nullptr && this->endTime_ == nullptr && this->finishCount_ == nullptr && this->startTime_ == nullptr
-        && this->statusCode_ == nullptr && this->taskId_ == nullptr && this->taskSource_ == nullptr && this->taskType_ == nullptr && this->totalCount_ == nullptr; };
+      virtual bool empty() const override { return this->checkId_ == nullptr
+        && this->checkName_ == nullptr && this->checkResult_ == nullptr && this->createTime_ == nullptr && this->detailTaskReadyCount_ == nullptr && this->detailTaskTotalCount_ == nullptr
+        && this->endTime_ == nullptr && this->finishCount_ == nullptr && this->hasRisk_ == nullptr && this->instanceId_ == nullptr && this->previousStatus_ == nullptr
+        && this->reasonCode_ == nullptr && this->reasonMessage_ == nullptr && this->resultChange_ == nullptr && this->resultChanged_ == nullptr && this->riskChange_ == nullptr
+        && this->riskChanged_ == nullptr && this->serviceName_ == nullptr && this->startTime_ == nullptr && this->statusCode_ == nullptr && this->taskId_ == nullptr
+        && this->taskSource_ == nullptr && this->taskType_ == nullptr && this->totalCount_ == nullptr; };
+      // checkId Field Functions 
+      bool hasCheckId() const { return this->checkId_ != nullptr;};
+      void deleteCheckId() { this->checkId_ = nullptr;};
+      inline int64_t getCheckId() const { DARABONBA_PTR_GET_DEFAULT(checkId_, 0L) };
+      inline Processes& setCheckId(int64_t checkId) { DARABONBA_PTR_SET_VALUE(checkId_, checkId) };
+
+
+      // checkName Field Functions 
+      bool hasCheckName() const { return this->checkName_ != nullptr;};
+      void deleteCheckName() { this->checkName_ = nullptr;};
+      inline string getCheckName() const { DARABONBA_PTR_GET_DEFAULT(checkName_, "") };
+      inline Processes& setCheckName(string checkName) { DARABONBA_PTR_SET_VALUE(checkName_, checkName) };
+
+
+      // checkResult Field Functions 
+      bool hasCheckResult() const { return this->checkResult_ != nullptr;};
+      void deleteCheckResult() { this->checkResult_ = nullptr;};
+      inline int32_t getCheckResult() const { DARABONBA_PTR_GET_DEFAULT(checkResult_, 0) };
+      inline Processes& setCheckResult(int32_t checkResult) { DARABONBA_PTR_SET_VALUE(checkResult_, checkResult) };
+
+
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -109,6 +159,76 @@ namespace Models
       void deleteFinishCount() { this->finishCount_ = nullptr;};
       inline int32_t getFinishCount() const { DARABONBA_PTR_GET_DEFAULT(finishCount_, 0) };
       inline Processes& setFinishCount(int32_t finishCount) { DARABONBA_PTR_SET_VALUE(finishCount_, finishCount) };
+
+
+      // hasRisk Field Functions 
+      bool hasHasRisk() const { return this->hasRisk_ != nullptr;};
+      void deleteHasRisk() { this->hasRisk_ = nullptr;};
+      inline bool getHasRisk() const { DARABONBA_PTR_GET_DEFAULT(hasRisk_, false) };
+      inline Processes& setHasRisk(bool hasRisk) { DARABONBA_PTR_SET_VALUE(hasRisk_, hasRisk) };
+
+
+      // instanceId Field Functions 
+      bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+      void deleteInstanceId() { this->instanceId_ = nullptr;};
+      inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+      inline Processes& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
+      // previousStatus Field Functions 
+      bool hasPreviousStatus() const { return this->previousStatus_ != nullptr;};
+      void deletePreviousStatus() { this->previousStatus_ = nullptr;};
+      inline int32_t getPreviousStatus() const { DARABONBA_PTR_GET_DEFAULT(previousStatus_, 0) };
+      inline Processes& setPreviousStatus(int32_t previousStatus) { DARABONBA_PTR_SET_VALUE(previousStatus_, previousStatus) };
+
+
+      // reasonCode Field Functions 
+      bool hasReasonCode() const { return this->reasonCode_ != nullptr;};
+      void deleteReasonCode() { this->reasonCode_ = nullptr;};
+      inline string getReasonCode() const { DARABONBA_PTR_GET_DEFAULT(reasonCode_, "") };
+      inline Processes& setReasonCode(string reasonCode) { DARABONBA_PTR_SET_VALUE(reasonCode_, reasonCode) };
+
+
+      // reasonMessage Field Functions 
+      bool hasReasonMessage() const { return this->reasonMessage_ != nullptr;};
+      void deleteReasonMessage() { this->reasonMessage_ = nullptr;};
+      inline string getReasonMessage() const { DARABONBA_PTR_GET_DEFAULT(reasonMessage_, "") };
+      inline Processes& setReasonMessage(string reasonMessage) { DARABONBA_PTR_SET_VALUE(reasonMessage_, reasonMessage) };
+
+
+      // resultChange Field Functions 
+      bool hasResultChange() const { return this->resultChange_ != nullptr;};
+      void deleteResultChange() { this->resultChange_ = nullptr;};
+      inline string getResultChange() const { DARABONBA_PTR_GET_DEFAULT(resultChange_, "") };
+      inline Processes& setResultChange(string resultChange) { DARABONBA_PTR_SET_VALUE(resultChange_, resultChange) };
+
+
+      // resultChanged Field Functions 
+      bool hasResultChanged() const { return this->resultChanged_ != nullptr;};
+      void deleteResultChanged() { this->resultChanged_ = nullptr;};
+      inline bool getResultChanged() const { DARABONBA_PTR_GET_DEFAULT(resultChanged_, false) };
+      inline Processes& setResultChanged(bool resultChanged) { DARABONBA_PTR_SET_VALUE(resultChanged_, resultChanged) };
+
+
+      // riskChange Field Functions 
+      bool hasRiskChange() const { return this->riskChange_ != nullptr;};
+      void deleteRiskChange() { this->riskChange_ = nullptr;};
+      inline string getRiskChange() const { DARABONBA_PTR_GET_DEFAULT(riskChange_, "") };
+      inline Processes& setRiskChange(string riskChange) { DARABONBA_PTR_SET_VALUE(riskChange_, riskChange) };
+
+
+      // riskChanged Field Functions 
+      bool hasRiskChanged() const { return this->riskChanged_ != nullptr;};
+      void deleteRiskChanged() { this->riskChanged_ = nullptr;};
+      inline bool getRiskChanged() const { DARABONBA_PTR_GET_DEFAULT(riskChanged_, false) };
+      inline Processes& setRiskChanged(bool riskChanged) { DARABONBA_PTR_SET_VALUE(riskChanged_, riskChanged) };
+
+
+      // serviceName Field Functions 
+      bool hasServiceName() const { return this->serviceName_ != nullptr;};
+      void deleteServiceName() { this->serviceName_ = nullptr;};
+      inline string getServiceName() const { DARABONBA_PTR_GET_DEFAULT(serviceName_, "") };
+      inline Processes& setServiceName(string serviceName) { DARABONBA_PTR_SET_VALUE(serviceName_, serviceName) };
 
 
       // startTime Field Functions 
@@ -154,6 +274,12 @@ namespace Models
 
 
     protected:
+      // The ID of the check item for the current real-time check.
+      shared_ptr<int64_t> checkId_ {};
+      // The name of the check item for the current real-time check.
+      shared_ptr<string> checkName_ {};
+      // The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.
+      shared_ptr<int32_t> checkResult_ {};
       // The creation time of the task. Unit: milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The number of completed subtasks.
@@ -162,31 +288,49 @@ namespace Models
       shared_ptr<int32_t> detailTaskTotalCount_ {};
       // The end time of the task. Unit: milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The number of completed items.
+      // The number of completed tasks.
       shared_ptr<int32_t> finishCount_ {};
+      // Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.
+      shared_ptr<bool> hasRisk_ {};
+      // The Asset instance ID for the current real-time check.
+      shared_ptr<string> instanceId_ {};
+      // The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.
+      shared_ptr<int32_t> previousStatus_ {};
+      // The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.
+      shared_ptr<string> reasonCode_ {};
+      // The reason message for the termination of the real-time task, which corresponds to ReasonCode.
+      shared_ptr<string> reasonMessage_ {};
+      // The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.
+      shared_ptr<string> resultChange_ {};
+      // Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.
+      shared_ptr<bool> resultChanged_ {};
+      // The risk change type. Valid values: NEW_RISK (new risk), RESOLVED (risk resolved), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared).
+      shared_ptr<string> riskChange_ {};
+      // Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.
+      shared_ptr<bool> riskChanged_ {};
+      // The identifier of the cloud service that triggered the current real-time check.
+      shared_ptr<string> serviceName_ {};
       // The start time of the task. Unit: milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The check task status code. Valid values:
-      // 
-      // - 0: not started.
-      // - 1: checking.
-      // - 2: check completed.
-      // - 3: timed out.
+      // The check task status codes. Valid values:
+      // - 0: Not started.
+      // - 1: Checking.
+      // - 2: Check completed.
+      // - 3: Timed out.
       shared_ptr<int32_t> statusCode_ {};
       // The ID of the operation task.
       shared_ptr<string> taskId_ {};
       // The task source. Valid values:
-      // 
       // - **YAO_CHI**: ApsaraDB.
       shared_ptr<string> taskSource_ {};
-      // The task type. Valid values:
-      // - CHECK_ALL: full check.
-      // - CHECK_POLICY: check performed based on check items in the configured policy.
-      // - CHECK_SCHEDULE: scheduled check.
-      // - CHECK_ITEM: check performed based on specified check items.
-      // - CHECK_INSTANCE: check performed based on specified check items and instances.
+      // The task types. Valid values:
+      // - CHECK_ALL: Full check.
+      // - CHECK_POLICY: Checks executed based on the check items in the configured policy.
+      // - CHECK_SCHEDULE: Scheduled checks.
+      // - CHECK_ITEM: Checks based on specified check items.
+      // - CHECK_INSTANCE: Checks based on specified check items and instances.
       shared_ptr<string> taskType_ {};
-      // The total number of entries returned.
+      // The total number of queried entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -246,9 +390,9 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page.
+      // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page to display in a paged query. This parameter is used for paging.
+      // The page number of the current page returned for a paged query during paging.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -288,7 +432,7 @@ namespace Models
     shared_ptr<ListOperationProcessResponseBody::PageInfo> pageInfo_ {};
     // The list of operation task information.
     shared_ptr<vector<ListOperationProcessResponseBody::Processes>> processes_ {};
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

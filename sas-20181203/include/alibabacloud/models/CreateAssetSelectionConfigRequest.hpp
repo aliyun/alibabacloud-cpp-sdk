@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
     };
     friend void from_json(const Darabonba::Json& j, CreateAssetSelectionConfigRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
     };
     CreateAssetSelectionConfigRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->businessType_ == nullptr
-        && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->platform_ == nullptr && this->targetType_ == nullptr; };
+        && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->platform_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->targetType_ == nullptr; };
     // businessType Field Functions 
     bool hasBusinessType() const { return this->businessType_ != nullptr;};
     void deleteBusinessType() { this->businessType_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline CreateAssetSelectionConfigRequest& setPlatform(string platform) { DARABONBA_PTR_SET_VALUE(platform_, platform) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateAssetSelectionConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // targetType Field Functions 
     bool hasTargetType() const { return this->targetType_ != nullptr;};
     void deleteTargetType() { this->targetType_ = nullptr;};
@@ -77,39 +86,42 @@ namespace Models
   protected:
     // The business type of the asset selection. Valid values:
     // 
-    // - **VIRUS_SCAN_CYCLE_CONFIG**: Virus scan configuration.
-    // - **VIRUS_SCAN_ONCE_TASK**: One-time virus scan.
-    // - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: Whitelist rule for agentless detection alerts.
-    // - **AGENTLESS_VUL_WHITE_LIST_[ID]**: Whitelist rule for agentless detection vulnerabilities.
-    // - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: Core file protection.
+    // - **VIRUS_SCAN_CYCLE_CONFIG**: virus scan configuration
+    // - **VIRUS_SCAN_ONCE_TASK**: one-time virus scan task
+    // - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelist rule
+    // - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelist rule
+    // - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection
     // 
     // This parameter is required.
     shared_ptr<string> businessType_ {};
     // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to only precheck the request. Valid values:
-    // - true: Prechecks the request without performing the actual operation.
-    // - false: Performs the request.
+    // - true: prechecks the request without performing the actual operation.
+    // - false: performs the actual operation.
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
     // The operating system of the target asset. Valid values:
     // 
-    // - **all**: All operating systems.
-    // - **windows**: Windows operating system.
-    // - **linux**: Linux operating system.
-    // > If this parameter is left empty, the default value is matched based on the **BusinessType** value.
-    // > - **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
-    // > - **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
-    // > - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
-    // > - **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
-    // > - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
+    // - **all**: all operating systems
+    // - **windows**: Windows operating system
+    // - **linux**: Linux operating system
+    // > If this parameter is left empty, the default value is matched based on the **BusinessType** parameter.
+    // >- **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
+    // >- **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
+    // >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
+    // >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
+    // >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
     shared_ptr<string> platform_ {};
+    // The Alibaba Cloud account ID of the member accounts in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The target Asset Type. Valid values:
     // 
-    // - **all_instance**: All servers.
-    // - **instance**: By server.
-    // - **group**: By group.
-    // - **vpc**: By VPC.
+    // - **all_instance**: all servers
+    // - **instance**: specific servers
+    // - **group**: specific groups
+    // - **vpc**: specific VPCs
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};

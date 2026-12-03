@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TaskSource, taskSource_);
     };
     friend void from_json(const Darabonba::Json& j, VerifyCheckInstanceResultRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TaskSource, taskSource_);
     };
     VerifyCheckInstanceResultRequest() = default ;
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->checkIds_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->instanceIds_ == nullptr && this->taskSource_ == nullptr; };
+        && this->checkIds_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->instanceIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->taskSource_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -81,6 +84,13 @@ namespace Models
     inline VerifyCheckInstanceResultRequest& setInstanceIds(vector<string> && instanceIds) { DARABONBA_PTR_SET_RVALUE(instanceIds_, instanceIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline VerifyCheckInstanceResultRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // taskSource Field Functions 
     bool hasTaskSource() const { return this->taskSource_ != nullptr;};
     void deleteTaskSource() { this->taskSource_ = nullptr;};
@@ -105,6 +115,7 @@ namespace Models
     // The list of instance IDs of the assets affected by the check item.
     // Note: This parameter is actually required. If it is not provided, the API returns a 400 error (Code: -101).
     shared_ptr<vector<string>> instanceIds_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source of the task. Valid values:
     // 
     // - **YAO_CHI**: ApsaraDB console.

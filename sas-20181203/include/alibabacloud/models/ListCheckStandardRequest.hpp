@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceSubTypes, instanceSubTypes_);
       DARABONBA_PTR_TO_JSON(InstanceTypes, instanceTypes_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_TO_JSON(Vendors, vendors_);
     };
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceSubTypes, instanceSubTypes_);
       DARABONBA_PTR_FROM_JSON(InstanceTypes, instanceTypes_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_FROM_JSON(Vendors, vendors_);
     };
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->instanceIds_ == nullptr
-        && this->instanceSubTypes_ == nullptr && this->instanceTypes_ == nullptr && this->lang_ == nullptr && this->taskSources_ == nullptr && this->vendors_ == nullptr; };
+        && this->instanceSubTypes_ == nullptr && this->instanceTypes_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->taskSources_ == nullptr
+        && this->vendors_ == nullptr; };
     // instanceIds Field Functions 
     bool hasInstanceIds() const { return this->instanceIds_ != nullptr;};
     void deleteInstanceIds() { this->instanceIds_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline ListCheckStandardRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckStandardRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // taskSources Field Functions 
     bool hasTaskSources() const { return this->taskSources_ != nullptr;};
     void deleteTaskSources() { this->taskSources_ = nullptr;};
@@ -103,17 +113,18 @@ namespace Models
     shared_ptr<vector<string>> instanceTypes_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};
     // The list of cloud vendors. Valid values:
-    // - **ALIYUN**: Alibaba Cloud.
-    // - **TENCENT**: Tencent Cloud.
-    // - **HUAWEICLOUD**: Huawei Cloud.
-    // - **MICROSOFT**: Azure.
-    // - **AWS**: Amazon Web Services (AWS).
+    // - **ALIYUN**: Alibaba Cloud
+    // - **TENCENT**: Tencent Cloud
+    // - **HUAWEICLOUD**: Huawei Cloud
+    // - **MICROSOFT**: Azure
+    // - **AWS**: Amazon Web Services (AWS)
     shared_ptr<vector<string>> vendors_ {};
   };
 

@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CustomCheckConfig, customCheckConfig_);
       DARABONBA_PTR_TO_JSON(CustomConfigs, customConfigs_);
       DARABONBA_PTR_TO_JSON(RepairConfigs, repairConfigs_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, VerifyCheckCustomConfigRequest& obj) { 
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CustomCheckConfig, customCheckConfig_);
       DARABONBA_PTR_FROM_JSON(CustomConfigs, customConfigs_);
       DARABONBA_PTR_FROM_JSON(RepairConfigs, repairConfigs_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     VerifyCheckCustomConfigRequest() = default ;
@@ -94,11 +96,11 @@ namespace Models
 
 
     protected:
-      // The ID of the repair flow that corresponds to the repair operation.
+      // The ID of the repair flow corresponding to the repair operation.
       shared_ptr<string> flowId_ {};
-      // The name of the repair parameter for the check item. The name is unique within the check item.
+      // The name of the repair parameter for the check item. The name is unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the repair configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -151,9 +153,9 @@ namespace Models
 
 
     protected:
-      // The name of the custom configuration item for the check item. The name is unique within the check item.
+      // The name of the custom configuration item for the check item. The name is unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the custom configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -270,48 +272,48 @@ namespace Models
 
 
     protected:
-      // The definition rule of the custom check item.
+      // The definition rule for the custom check item.
       shared_ptr<string> checkRule_ {};
-      // The asset instance on which you want to test the rule.
+      // The asset instance used to test the rule.
       shared_ptr<CustomCheckConfig::CloudAssetInstance> cloudAssetInstance_ {};
       // The asset subtype of the cloud service.
       shared_ptr<string> instanceSubType_ {};
       // The asset type of the cloud service. Valid values:
       // 
-      // - **ECS**: server
-      // - **SLB**: load balancing
-      // - **RDS**: ApsaraDB RDS database
-      // - **MONGODB**: ApsaraDB for MongoDB database
-      // - **KVSTORE**: ApsaraDB for Redis database
-      // - **ACR**: ACR
-      // - **CSK**: CSK
-      // - **VPC**: VPC
-      // - **ACTIONTRAIL**: ActionTrail
-      // - **CDN**: CDN
-      // - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
-      // - **RDC**: Apsara Devops
-      // - **RAM**: RAM
-      // - **DDOS**: distributed deny of service
-      // - **WAF**: WAF
-      // - **OSS**: access control
-      // - **POLARDB**: POLARDB
-      // - **POSTGRESQL**: PostgreSQL
-      // - **MSE**: MSE
-      // - **NAS**: NAS
-      // - **SDDP**: SDDP
-      // - **EIP**: EIP.
+      // - **ECS**: cloud server.
+      // - **SLB**: load balancing.
+      // - **RDS**: RDS database.
+      // - **MONGODB**: MongoDB database.
+      // - **KVSTORE**: Redis database.
+      // - **ACR**: Container Registry (ACR).
+      // - **CSK**: Container Service for Kubernetes (CSK).
+      // - **VPC**: Virtual Private Cloud (VPC).
+      // - **ACTIONTRAIL**: ActionTrail.
+      // - **CDN**: Content Delivery Network (CDN).
+      // - **CAS**: SSL Certificates Service.
+      // - **RDC**: Apsara Devops.
+      // - **RAM**: Resource Access Management (RAM).
+      // - **DDOS**: distributed denial of service.
+      // - **WAF**: Web Application Firewall (WAF).
+      // - **OSS**: Object Storage Service (OSS).
+      // - **POLARDB**: PolarDB.
+      // - **POSTGRESQL**: PostgreSQL.
+      // - **MSE**: Microservices Engine (MSE).
+      // - **NAS**: File Storage NAS.
+      // - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
+      // - **EIP**: Elastic IP Address (EIP).
       shared_ptr<string> instanceType_ {};
       // The cloud asset vendor. Valid values:
-      // - **ALIYUN**: Alibaba Cloud
-      // - **Tencent**: Tencent Cloud
-      // - **HUAWEICLOUD**: Huawei Cloud
-      // - **Azure**: Microsoft Azure
+      // - **ALIYUN**: Alibaba Cloud.
+      // - **Tencent**: Tencent Cloud.
+      // - **HUAWEICLOUD**: Huawei Cloud.
+      // - **Azure**: Microsoft Azure.
       // - **AWS**: Amazon Web Services (AWS).
       shared_ptr<string> vendor_ {};
     };
 
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->customCheckConfig_ == nullptr && this->customConfigs_ == nullptr && this->repairConfigs_ == nullptr && this->type_ == nullptr; };
+        && this->customCheckConfig_ == nullptr && this->customConfigs_ == nullptr && this->repairConfigs_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -346,6 +348,13 @@ namespace Models
     inline VerifyCheckCustomConfigRequest& setRepairConfigs(vector<VerifyCheckCustomConfigRequest::RepairConfigs> && repairConfigs) { DARABONBA_PTR_SET_RVALUE(repairConfigs_, repairConfigs) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline VerifyCheckCustomConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -362,7 +371,8 @@ namespace Models
     shared_ptr<vector<VerifyCheckCustomConfigRequest::CustomConfigs>> customConfigs_ {};
     // The repair parameters supported by the repair feature of the check item.
     shared_ptr<vector<VerifyCheckCustomConfigRequest::RepairConfigs>> repairConfigs_ {};
-    // The validation type for Threat Detection Service parameters. Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The parameter validation type for Threat Detection Service. Valid values:
     // - **REPAIR_CONFIG**: repair and custom parameter validation (default).
     // - **CHECK_ITEM_CONFIG**: custom check item validation.
     shared_ptr<string> type_ {};

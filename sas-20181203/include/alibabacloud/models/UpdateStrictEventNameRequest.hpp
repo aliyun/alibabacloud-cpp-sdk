@@ -17,11 +17,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventNameList, eventNameList_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Operator, operator_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateStrictEventNameRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(EventNameList, eventNameList_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Operator, operator_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdateStrictEventNameRequest() = default ;
     UpdateStrictEventNameRequest(const UpdateStrictEventNameRequest &) = default ;
@@ -35,7 +37,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->eventNameList_ == nullptr
-        && this->lang_ == nullptr && this->operator_ == nullptr; };
+        && this->lang_ == nullptr && this->operator_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // eventNameList Field Functions 
     bool hasEventNameList() const { return this->eventNameList_ != nullptr;};
     void deleteEventNameList() { this->eventNameList_ = nullptr;};
@@ -59,6 +61,13 @@ namespace Models
     inline UpdateStrictEventNameRequest& setOperator(string _operator) { DARABONBA_PTR_SET_VALUE(operator_, _operator) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateStrictEventNameRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of strict mode alerts to be updated. This is a full list. Strict mode alerts not included in this list will be subjected to the opposite operation.
     // > You can call [DescribeStrictEventName](~~DescribeStrictEventName~~) to obtain the list of all strict mode alerts.
@@ -76,6 +85,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> operator_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

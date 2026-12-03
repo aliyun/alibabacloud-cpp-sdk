@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<int64_t> checkId_ {};
     // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The instance ID of the asset that you don\\"t want to query.
+    // The instance ID of the asset that you don\"t want to query.
     shared_ptr<string> filterUuid_ {};
     // The instance ID of the asset.
     shared_ptr<string> instanceId_ {};

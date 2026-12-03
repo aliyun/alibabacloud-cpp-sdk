@@ -176,7 +176,7 @@ namespace Models
       shared_ptr<string> runMode_ {};
       // The status of the policy task. Valid values:
       // 
-      // *   \\-1: waiting
+      // *   \-1: waiting
       // *   0: starting
       // *   1: running
       // *   2: finished

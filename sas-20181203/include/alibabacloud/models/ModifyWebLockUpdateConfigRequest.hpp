@@ -217,7 +217,7 @@ namespace Models
     // The local backup path for securely backing up the protected directory.  
     // The format of the directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. Refer to the following directory formats:
     //  - Linux server: /usr/local/aegis/bak
-    //  - Windows server: C:\\Program Files (x86)\\Alibaba\\Aegis\\bak.
+    //  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.
     // 
     // This parameter is required.
     shared_ptr<string> localBackupDir_ {};

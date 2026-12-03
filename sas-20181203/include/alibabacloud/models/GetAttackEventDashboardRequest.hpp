@@ -59,10 +59,10 @@ namespace Models
   protected:
     // The timestamp of the end time.
     shared_ptr<int64_t> endTime_ {};
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The timestamp of the start time.
     shared_ptr<int64_t> startTime_ {};

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The process ID.
     shared_ptr<string> processId_ {};
-    // The remark for the process.
+    // The remarks.
     shared_ptr<string> remark_ {};
   };
 

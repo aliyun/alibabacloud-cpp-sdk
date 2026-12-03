@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The application vulnerability scanning epoch. Valid values:
+    // The application vulnerability scanning epoch.
     // 
     // - 1week
     // - 2weeks

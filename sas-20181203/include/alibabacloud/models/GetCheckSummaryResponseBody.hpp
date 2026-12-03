@@ -201,7 +201,7 @@ namespace Models
         shared_ptr<int32_t> notCheckLowCount_ {};
         // The number of unchecked check items with a medium risk level.
         shared_ptr<int32_t> notCheckMediumCount_ {};
-        // The number of check items that failed.
+        // The number of check items that failed the check.
         shared_ptr<int32_t> notPassCount_ {};
         // The number of failed check items with a high risk level.
         shared_ptr<int32_t> notPassHighCount_ {};
@@ -209,7 +209,7 @@ namespace Models
         shared_ptr<int32_t> notPassLowCount_ {};
         // The number of failed check items with a medium risk level.
         shared_ptr<int32_t> notPassMediumCount_ {};
-        // The number of check items that passed.
+        // The number of check items that passed the check.
         shared_ptr<int32_t> passCount_ {};
         // The number of passed check items with a high risk level.
         shared_ptr<int32_t> passHighCount_ {};
@@ -390,7 +390,7 @@ namespace Models
           shared_ptr<int32_t> notCheckLowCount_ {};
           // The number of unchecked check items with a medium risk level.
           shared_ptr<int32_t> notCheckMediumCount_ {};
-          // The number of check items that failed.
+          // The number of check items that failed the check.
           shared_ptr<int32_t> notPassCount_ {};
           // The number of failed check items with a high risk level.
           shared_ptr<int32_t> notPassHighCount_ {};
@@ -398,7 +398,7 @@ namespace Models
           shared_ptr<int32_t> notPassLowCount_ {};
           // The number of failed check items with a medium risk level.
           shared_ptr<int32_t> notPassMediumCount_ {};
-          // The number of check items that passed.
+          // The number of check items that passed the check.
           shared_ptr<int32_t> passCount_ {};
           // The number of passed check items with a high risk level.
           shared_ptr<int32_t> passHighCount_ {};
@@ -470,11 +470,11 @@ namespace Models
 
 
       protected:
-        // The number of check items that failed.
+        // The number of check items that failed the check.
         shared_ptr<int32_t> failCount_ {};
-        // The check item ID.
+        // The ID of the check item.
         shared_ptr<int64_t> id_ {};
-        // The number of check items that passed.
+        // The number of check items that passed the check.
         shared_ptr<int32_t> passCount_ {};
         // The number of check items with a **high** risk level.
         shared_ptr<int32_t> riskLevelHighCount_ {};
@@ -482,7 +482,7 @@ namespace Models
         shared_ptr<int32_t> riskLevelLowCount_ {};
         // The number of check items with a **medium** risk level.
         shared_ptr<int32_t> riskLevelMediumCount_ {};
-        // The check item name.
+        // The name of the check item.
         shared_ptr<string> showName_ {};
         // The risk statistics information for the standard.
         shared_ptr<Standards::StandardStatistic> standardStatistic_ {};
@@ -534,13 +534,13 @@ namespace Models
       shared_ptr<int32_t> failCount_ {};
       // The number of check items that passed the check.
       shared_ptr<int64_t> passCount_ {};
-      // The standard output of check items.
+      // The standard output of the check items.
       shared_ptr<vector<Summarys::Standards>> standards_ {};
-      // The check item type. Valid values:
+      // The type of the check item. Valid values:
       // 
-      // - **COMPLIANCE**: Compliance.
-      // - **RISK**: Security risk.
-      // - **IDENTITY_PERMISSION**: Identity and access management.
+      // - **COMPLIANCE**: Compliance
+      // - **RISK**: Security risk
+      // - **IDENTITY_PERMISSION**: Identity and permissions
       shared_ptr<string> type_ {};
       // The risk statistics information for the risk category.
       shared_ptr<Summarys::TypeStatistic> typeStatistic_ {};
@@ -684,7 +684,7 @@ namespace Models
       shared_ptr<int32_t> notCheckLowCount_ {};
       // The number of unchecked check items with a medium risk level.
       shared_ptr<int32_t> notCheckMediumCount_ {};
-      // The number of check items that failed.
+      // The number of check items that failed the check.
       shared_ptr<int32_t> notPassCount_ {};
       // The number of failed check items with a high risk level.
       shared_ptr<int32_t> notPassHighCount_ {};
@@ -692,7 +692,7 @@ namespace Models
       shared_ptr<int32_t> notPassLowCount_ {};
       // The number of failed check items with a medium risk level.
       shared_ptr<int32_t> notPassMediumCount_ {};
-      // The number of check items that passed.
+      // The number of check items that passed the check.
       shared_ptr<int32_t> passCount_ {};
       // The number of passed check items with a high risk level.
       shared_ptr<int32_t> passHighCount_ {};
@@ -783,11 +783,11 @@ namespace Models
 
 
   protected:
-    // The statistics information related to the number of check items.
+    // The statistics information on the number of check items.
     shared_ptr<GetCheckSummaryResponseBody::OverallItemStatistic> overallItemStatistic_ {};
     // The overall risk statistics information.
     shared_ptr<GetCheckSummaryResponseBody::OverallStatistic> overallStatistic_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The overview results.
     shared_ptr<vector<GetCheckSummaryResponseBody::Summarys>> summarys_ {};

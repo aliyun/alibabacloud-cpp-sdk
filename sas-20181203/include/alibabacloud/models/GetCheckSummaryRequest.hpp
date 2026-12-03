@@ -80,16 +80,16 @@ namespace Models
 
 
   protected:
-    // Specifies whether to return check item statistics information, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
+    // Specifies whether to return the statistics information of check items, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
     // - **true**: Returns the statistics information.
     // - **false**: Does not return the statistics information.
     shared_ptr<bool> isItemStatistic_ {};
-    // The language type for requests and responses.
+    // The language of the request and response.
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The ID of the member accounts in the resource directory.
-    // >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<string> resourceDirectoryAccountId_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};

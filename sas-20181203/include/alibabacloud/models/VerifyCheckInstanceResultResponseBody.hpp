@@ -86,7 +86,7 @@ namespace Models
       // The operation code of the cloud service configuration check task. Valid values:
       // 
       // - **Throttling**: Throttling.
-      // - **ActionTrailUnauthorized**: Unauthorized error.
+      // - **ActionTrialUnauthorized**: Unauthorized error.
       shared_ptr<string> operateCode_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};

@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ModifyClientUserDefineRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ActionType, actionType_);
       DARABONBA_PTR_TO_JSON(Cmdline, cmdline_);
+      DARABONBA_PTR_TO_JSON(Direction, direction_);
       DARABONBA_PTR_TO_JSON(Domain, domain_);
       DARABONBA_PTR_TO_JSON(FilePath, filePath_);
       DARABONBA_PTR_TO_JSON(IP, IP_);
@@ -35,6 +36,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ModifyClientUserDefineRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ActionType, actionType_);
       DARABONBA_PTR_FROM_JSON(Cmdline, cmdline_);
+      DARABONBA_PTR_FROM_JSON(Direction, direction_);
       DARABONBA_PTR_FROM_JSON(Domain, domain_);
       DARABONBA_PTR_FROM_JSON(FilePath, filePath_);
       DARABONBA_PTR_FROM_JSON(IP, IP_);
@@ -64,10 +66,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->actionType_ == nullptr
-        && this->cmdline_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->IP_ == nullptr && this->id_ == nullptr
-        && this->md5List_ == nullptr && this->name_ == nullptr && this->newFilePath_ == nullptr && this->parentCmdline_ == nullptr && this->parentProcPath_ == nullptr
-        && this->platform_ == nullptr && this->port_ == nullptr && this->portStr_ == nullptr && this->procPath_ == nullptr && this->registryContent_ == nullptr
-        && this->registryKey_ == nullptr && this->type_ == nullptr; };
+        && this->cmdline_ == nullptr && this->direction_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->IP_ == nullptr
+        && this->id_ == nullptr && this->md5List_ == nullptr && this->name_ == nullptr && this->newFilePath_ == nullptr && this->parentCmdline_ == nullptr
+        && this->parentProcPath_ == nullptr && this->platform_ == nullptr && this->port_ == nullptr && this->portStr_ == nullptr && this->procPath_ == nullptr
+        && this->registryContent_ == nullptr && this->registryKey_ == nullptr && this->type_ == nullptr; };
     // actionType Field Functions 
     bool hasActionType() const { return this->actionType_ != nullptr;};
     void deleteActionType() { this->actionType_ = nullptr;};
@@ -80,6 +82,13 @@ namespace Models
     void deleteCmdline() { this->cmdline_ = nullptr;};
     inline string getCmdline() const { DARABONBA_PTR_GET_DEFAULT(cmdline_, "") };
     inline ModifyClientUserDefineRuleRequest& setCmdline(string cmdline) { DARABONBA_PTR_SET_VALUE(cmdline_, cmdline) };
+
+
+    // direction Field Functions 
+    bool hasDirection() const { return this->direction_ != nullptr;};
+    void deleteDirection() { this->direction_ = nullptr;};
+    inline string getDirection() const { DARABONBA_PTR_GET_DEFAULT(direction_, "") };
+    inline ModifyClientUserDefineRuleRequest& setDirection(string direction) { DARABONBA_PTR_SET_VALUE(direction_, direction) };
 
 
     // domain Field Functions 
@@ -195,15 +204,17 @@ namespace Models
 
 
   protected:
-    // The action type. Valid values:
+    // The operation type. Valid values:
     // 
-    // - **0**: allow
-    // - **1**: block.
+    // - **0**: whitelist
+    // - **1**: blacklist
     // 
     // This parameter is required.
     shared_ptr<int32_t> actionType_ {};
     // The command line.
     shared_ptr<string> cmdline_ {};
+    // The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.
+    shared_ptr<string> direction_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
     // The file path.
@@ -212,17 +223,18 @@ namespace Models
     shared_ptr<string> IP_ {};
     // The ID of the custom rule.
     // 
-    // >Call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
+    // >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to query this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The list of process hashes.
     shared_ptr<string> md5List_ {};
     // The rule name.
+    // > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The custom rule name is too long."
     shared_ptr<string> name_ {};
-    // The new file path for file rename.
+    // The new file path for file renaming.
     shared_ptr<string> newFilePath_ {};
-    // The parent process command line.
+    // The parent command line.
     shared_ptr<string> parentCmdline_ {};
     // The parent process path.
     shared_ptr<string> parentProcPath_ {};
@@ -230,9 +242,9 @@ namespace Models
     // 
     // - **windows**: Windows
     // - **linux**: Linux
-    // - **all**: all.
+    // - **all**: all
     shared_ptr<string> platform_ {};
-    // The port number. This parameter is deprecated.
+    // **[Deprecated]** The port number.
     shared_ptr<int32_t> port_ {};
     // The port number. Valid values: 1 to 65535.
     shared_ptr<string> portStr_ {};
@@ -247,10 +259,12 @@ namespace Models
     // - **1**: process hash
     // - **2**: command line
     // - **3**: process network
-    // - **4**: file read/write
+    // - **4**: file read and write
     // - **5**: registry operation
     // - **6**: dynamic-link library loading
-    // - **7**: file rename.
+    // - **7**: file renaming
+    // 
+    // This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value".
     shared_ptr<int32_t> type_ {};
   };
 

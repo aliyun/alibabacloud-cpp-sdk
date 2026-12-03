@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // Number of data entries displayed on the current page in a paginated query.
+      // The number of entries returned on the current page during paging for a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page when performing a paginated query.
+      // The page number of the current page during paging for a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of records displayed per page when performing a paginated query.
+      // The maximum number of entries returned per page during paging for a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // Total number of data entries found.
+      // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -183,11 +183,11 @@ namespace Models
 
 
       protected:
-        // The type of the check item solution information. Values:
+        // The type of the Solutions information for the check item. Valid values:
         // 
-        // - **text**:Text
+        // - **text**: text.
         shared_ptr<string> type_ {};
-        // The content of the solution for the check item risk.
+        // The content of the Solutions for the check item risk.
         shared_ptr<string> value_ {};
       };
 
@@ -229,9 +229,9 @@ namespace Models
 
 
       protected:
-        // The type of the check description attribute. Values:
+        // The type of the check description attribute. Valid values:
         // 
-        // - **text**:Text
+        // - **text**: text.
         shared_ptr<string> type_ {};
         // The specific content of the description.
         shared_ptr<string> value_ {};
@@ -329,21 +329,16 @@ namespace Models
         shared_ptr<int64_t> sectionId_ {};
         // The display name of the section for the check item.
         shared_ptr<string> sectionShowName_ {};
-        // Standard ID of the inspection item.
+        // The ID of the standard for the check item.
         shared_ptr<int64_t> standardId_ {};
         // The display name of the standard for the check item.
         shared_ptr<string> standardShowName_ {};
-        // The name of the associated policy category:
-        // 
-        // - **AISPM**:AI Configuration Management (AI-SPM)
-        // 
-        // - **KISPM**:Kubernetes Configuration Management (KSPM)
-        // 
-        // - **IDENTITY_PERMISSION**:Identity and Permission Management (CIEM)
-        // 
-        // - **RISK**:Security Risk
-        // 
-        // - **COMPLIANCE**:Compliance Risk
+        // The name of the associated policy category. Valid values:
+        // - **AISPM**: AI configuration management (AI-SPM).
+        // - **KISPM**: Kubernetes configuration management (KSPM).
+        // - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+        // - **RISK**: security risk.
+        // - **COMPLIANCE**: compliance risk.
         shared_ptr<string> type_ {};
       };
 
@@ -385,9 +380,9 @@ namespace Models
 
 
       protected:
-        // The type of the help information for the check item risk. Values:
+        // The type of the help information for the check item risk. Valid values:
         // 
-        // - **text**:Text
+        // - **text**: text.
         shared_ptr<string> type_ {};
         // The content of the help information for the check item risk.
         shared_ptr<string> value_ {};
@@ -508,41 +503,34 @@ namespace Models
       shared_ptr<CheckItems::AssistInfo> assistInfo_ {};
       // The ID of the check item.
       shared_ptr<int64_t> checkId_ {};
-      // A list of standard, regulation, and section information associated with the check result.
+      // The list of standards, requirements, and sections associated with the check result.
       shared_ptr<vector<CheckItems::CheckPolicies>> checkPolicies_ {};
-      // Define rules for custom inspection items.
+      // The definition rule of the custom check item.
       shared_ptr<string> checkRule_ {};
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
-      // The source type of the Security Posture check item:
-      // 
-      // - **CUSTOM**: User-defined
-      // 
-      // - **SYSTEM**: Predefined by the Security Posture platform
+      // The source type of the Threat Detection Service check item. Valid values:
+      //  - **CUSTOM**: user-defined.
+      //  - **SYSTEM**: predefined by the Threat Detection Service platform.
       shared_ptr<string> checkType_ {};
-      // The description information of the check item.
+      // The description of the check item.
       shared_ptr<CheckItems::Description> description_ {};
-      // The sub-type of the cloud product\\"s asset.
+      // The asset subtype of the cloud service.
       shared_ptr<string> instanceSubType_ {};
-      // The asset type of the cloud product.
+      // The asset type of the cloud service.
       shared_ptr<string> instanceType_ {};
-      // Remark information.
+      // The remark information.
       shared_ptr<string> remark_ {};
-      // The risk level of the check item. Values:
-      // 
-      // - **HIGH**: High risk
-      // 
-      // - **MEDIUM**: Medium risk
-      // 
-      // - **LOW**: Low risk
+      // The risk level of the check item. Valid values:
+      // - **HIGH**: high risk.
+      // - **MEDIUM**: medium risk.
+      // - **LOW**: low risk.
       shared_ptr<string> riskLevel_ {};
-      // The solution information for the check item.
+      // The Solutions information for the check item.
       shared_ptr<CheckItems::Solution> solution_ {};
-      // The status of the check item. Values:
-      // 
-      // - **EDIT**: In editing
-      // 
-      // - **RELEASE**: Released
+      // The status of the check item. Valid values:
+      // - **EDIT**: editing.
+      // - **RELEASE**: published.
       shared_ptr<string> status_ {};
       // The cloud asset vendor.
       shared_ptr<string> vendor_ {};
@@ -576,11 +564,11 @@ namespace Models
 
 
   protected:
-    // Information about the check items.
+    // The check item information.
     shared_ptr<vector<ListCheckItemsResponseBody::CheckItems>> checkItems_ {};
-    // Page information for paginated queries.
+    // The paging information for a paged query.
     shared_ptr<ListCheckItemsResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the current request, which is a unique identifier generated by Alibaba Cloud for this request and can be used for troubleshooting and problem localization.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

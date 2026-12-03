@@ -138,20 +138,20 @@ namespace Models
       protected:
         // Specifies whether to bind the port. Valid values:
         // 
-        // - **true**: Yes.
-        // - **false**: No.
+        // - **true**: yes
+        // - **false**: no
         shared_ptr<bool> bindPort_ {};
         // The end port.
         shared_ptr<int32_t> endPort_ {};
         // Specifies whether the port is fixed. Valid values:
         // 
-        // - **0**: No.
-        // - **1**: Yes.
+        // - **0**: no
+        // - **1**: yes
         shared_ptr<bool> fixed_ {};
         // The start port.
         shared_ptr<int32_t> startPort_ {};
         // The destination port.
-        // > This parameter is required when **HoneypotId** is not empty.
+        // > This parameter is required when **HoneypotId** is specified.
         shared_ptr<int32_t> targetPort_ {};
       };
 
@@ -176,8 +176,8 @@ namespace Models
     protected:
       // The list of listening ports.
       shared_ptr<vector<HoneypotBindList::BindPortList>> bindPortList_ {};
-      // The honeypot ID.
-      // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+      // The ID of the honeypot.
+      // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
       shared_ptr<string> honeypotId_ {};
     };
 
@@ -264,29 +264,29 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable ARP spoof detection. Valid values:
-    // - **true**: Enabled.
-    // - **false**: Disabled.
+    // Specifies whether to enable ARP spoofing detection. Valid values:
+    // - **true**: enabled
+    // - **false**: disabled
     shared_ptr<bool> arp_ {};
     // The business group.
     shared_ptr<string> businessGroupId_ {};
-    // The management node ID.
-    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+    // The ID of the management node.
+    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the value.
     // 
     // This parameter is required.
     shared_ptr<string> controlNodeId_ {};
-    // The probe name.
+    // The name of the probe.
     // 
     // This parameter is required.
     shared_ptr<string> displayName_ {};
-    // The collection of service configurations.
+    // The configuration service collection.
     shared_ptr<vector<CreateHoneypotProbeRequest::HoneypotBindList>> honeypotBindList_ {};
     // Specifies whether to enable ping scan detection. Valid values:
     // 
-    // - **true**: Enabled.
-    // - **false**: Disabled.
+    // - **true**: enabled
+    // - **false**: disabled
     shared_ptr<bool> ping_ {};
-    // The probe type. Valid values:
+    // The type of the probe. Valid values:
     // 
     // - **host_probe**: host probe
     // 
@@ -294,16 +294,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> probeType_ {};
-    // The probe version.
+    // The version of the probe.
     shared_ptr<string> probeVersion_ {};
     // The proxy IP address.
     shared_ptr<string> proxyIp_ {};
-    // The instance UUID.
+    // The UUID of the instance.
     // > This parameter is required when **ProbeType** is set to **host_probe**.
     shared_ptr<string> uuid_ {};
     // The ID of the virtual private cloud (VPC).
     // 
-    // > This parameter is required when **ProbeType** is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain this value.
+    // > This parameter is required when **ProbeType** is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the value.
     shared_ptr<string> vpcId_ {};
   };
 

@@ -66,13 +66,11 @@ namespace Models
 
 
   protected:
-    // The IP address for brute-force attacks prevention that you want to enable on the server.
+    // The IP address on the server for which to enable protection against brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The direction in which the brute-force attacks blocking policy blocks the IP address on the server.
-    // 
-    // Valid values:
+    // The direction of the IP address blocked by the interception policy for brute-force attacks on the server. Valid values:
     // - **in**: inbound
     // - **out**: outbound
     shared_ptr<string> bound_ {};

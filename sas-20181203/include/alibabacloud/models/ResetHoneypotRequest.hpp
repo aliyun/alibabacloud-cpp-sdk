@@ -50,14 +50,13 @@ namespace Models
   protected:
     // The ID of the honeypot.
     // 
-    // >  You can call the [ListHoneypot](~~ListHoneypot~~) operation to query the IDs of honeypots.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve this value.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotId_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
   };
 

@@ -122,7 +122,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> lang_ {};
-    // The Settings for paging in a paged query. Specifies the number of records to display on each page. Default value: **20**, which indicates that 20 records are displayed on each page.
+    // The Settings for paging specify the number of records to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevels_ {};

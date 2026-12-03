@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(InstanceList, instanceList_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
     };
     friend void from_json(const Darabonba::Json& j, ListCheckRuleInstanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(InstanceList, instanceList_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
     };
     ListCheckRuleInstanceRequest() = default ;
@@ -75,15 +77,15 @@ namespace Models
 
     protected:
       // The instance ID of the asset.
-      // > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+      // > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
       shared_ptr<string> instanceId_ {};
       // The region where the asset resides.
-      // > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+      // > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
       shared_ptr<string> regionId_ {};
     };
 
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->instanceList_ == nullptr && this->pageSize_ == nullptr && this->ruleId_ == nullptr; };
+        && this->instanceList_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -107,6 +109,13 @@ namespace Models
     inline ListCheckRuleInstanceRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckRuleInstanceRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleId Field Functions 
     bool hasRuleId() const { return this->ruleId_ != nullptr;};
     void deleteRuleId() { this->ruleId_ = nullptr;};
@@ -115,14 +124,15 @@ namespace Models
 
 
   protected:
-    // The page number to return when paging is used.
+    // The page number of the current page for a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The list of instances.
     shared_ptr<vector<ListCheckRuleInstanceRequest::InstanceList>> instanceList_ {};
-    // The maximum number of entries to return per page when paging is used. Default value: **20**.
+    // The maximum number of entries to return on each page for a paged query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The rule ID.
-    // > Call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The ID of the rule.
+    // > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};

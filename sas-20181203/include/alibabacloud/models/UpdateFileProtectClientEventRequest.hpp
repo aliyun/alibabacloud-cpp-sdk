@@ -206,7 +206,7 @@ namespace Models
   protected:
     // The list of alert notification levels.
     shared_ptr<vector<int32_t>> alertLevels_ {};
-    // The end time. The value is a UNIX timestamp.
+    // The timestamp of the end time.
     shared_ptr<int64_t> endTime_ {};
     // The list of excluded event IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
@@ -223,7 +223,6 @@ namespace Models
     // The internal IP address.
     shared_ptr<string> intranetIp_ {};
     // The new status. Valid values:
-    // 
     // - **0**: Unhandled.
     // - **1**: Handled.
     // - **2**: Whitelisted.

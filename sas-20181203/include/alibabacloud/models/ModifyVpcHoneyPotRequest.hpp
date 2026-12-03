@@ -48,16 +48,16 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable or disable the honeypot. Valid values:
+    // Specifies the action to perform on the cloud honeypot instance. Valid values:
     // 
-    // *   **disable**
-    // *   **enable**
+    // - **disable**: Suspends the instance.
+    // - **enable**: Starts the instance.
     // 
     // This parameter is required.
     shared_ptr<string> honeyPotAction_ {};
-    // The ID of the virtual private cloud (VPC) on which the honeypot is deployed.
+    // The VPC ID of the cloud honeypot instance to take effect.
     // 
-    // >  You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to query the IDs of VPCs.
+    // > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID.
     // 
     // This parameter is required.
     shared_ptr<string> vpcId_ {};

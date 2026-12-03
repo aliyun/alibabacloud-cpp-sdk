@@ -414,25 +414,25 @@ namespace Models
     protected:
       // The agent.
       shared_ptr<string> agent_ {};
-      // The container name.
+      // The name of the container.
       shared_ptr<string> containerName_ {};
-      // The timestamp of the latest Asset Fingerprints scan, in milliseconds.
+      // The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
-      // The asset description.
+      // The description of the asset.
       shared_ptr<string> description_ {};
       // The domain name of the web site.
       // > This parameter is returned only when **Biz** is set to **web_server**.
       shared_ptr<string> domain_ {};
-      // The endpoint address of the large language model service.
+      // The endpoint URL of the large language model service.
       shared_ptr<string> endPoint_ {};
-      // The file path for requesting the large language model service.
+      // The file path used to request the large language model service.
       shared_ptr<string> file_ {};
       // The file path of the kernel module.
       // > This parameter is returned only when **Biz** is set to **lkm**.
       shared_ptr<string> filepath_ {};
       // The digest of the image.
       shared_ptr<string> imageDigest_ {};
-      // The image name.
+      // The name of the image.
       shared_ptr<string> imageName_ {};
       // The installation path of the AI tool.
       shared_ptr<string> installationPath_ {};
@@ -449,20 +449,20 @@ namespace Models
       // The listening protocol of the web site process.
       // > This parameter is returned only when **Biz** is set to **web_server**.
       shared_ptr<string> listenProtocol_ {};
-      // The MCP name.
+      // The name of the MCP.
       shared_ptr<string> mcpName_ {};
       // The name of the AI tool.
       shared_ptr<string> middlewareName_ {};
       // The version of the AI tool.
       shared_ptr<string> middlewareVersion_ {};
-      // The name of the large language model provider.
+      // The name of the large language model vendor.
       shared_ptr<string> modelName_ {};
-      // The module name.
+      // The name of the module.
       // > This parameter is returned only when **Biz** is set to **lkm**.
       shared_ptr<string> moduleName_ {};
-      // The meaning of this parameter varies based on the value of **Biz**:
-      // - When **Biz** is set to **web_server**, this parameter indicates the web root path.
-      // - When **Biz** is set to **autorun**, this parameter indicates the startup item path.
+      // The meaning varies based on the value of **Biz**:
+      // - If **Biz** is set to **web_server**, this parameter indicates the web root path.
+      // - If **Biz** is set to **autorun**, this parameter indicates the startup item path.
       shared_ptr<string> path_ {};
       // The directory permissions of the web site.
       // > This parameter is returned only when **Biz** is set to **web_server**.
@@ -473,14 +473,14 @@ namespace Models
       // The port of the web site.
       // > This parameter is returned only when **Biz** is set to **web_server**.
       shared_ptr<string> port_ {};
-      // The timestamp when the web site process started, in milliseconds.
+      // The timestamp when the web site process was started. Unit: milliseconds.
       // > This parameter is returned only when **Biz** is set to **web_server**.
       shared_ptr<int64_t> processStarted_ {};
-      // The region ID of the instance.
+      // The ID of the region where the instance resides.
       shared_ptr<string> regionId_ {};
-      // The RepoName of the image.
+      // The repository name of the image.
       shared_ptr<string> repoName_ {};
-      // The repo namespace of the image.
+      // The repository namespace of the image.
       shared_ptr<string> repoNamespace_ {};
       // The type of the web site.
       // > This parameter is returned only when **Biz** is set to **web_server**.
@@ -488,13 +488,13 @@ namespace Models
       // The size of the kernel module.
       // > This parameter is returned only when **Biz** is set to **lkm**.
       shared_ptr<int32_t> size_ {};
-      // The skill name.
+      // The name of the skill.
       shared_ptr<string> skillsName_ {};
       // The tag.
       shared_ptr<string> tag_ {};
-      // The transport name.
+      // The name of the transport.
       shared_ptr<string> transportName_ {};
-      // The number of dependencies on the kernel module.
+      // The number of dependencies for the kernel module.
       // > This parameter is returned only when **Biz** is set to **lkm**.
       shared_ptr<int32_t> usedByCount_ {};
       // The user of the web site.
@@ -572,15 +572,15 @@ namespace Models
 
 
     protected:
-      // The number of Asset Fingerprints detail entries on the current page.
+      // The number of Asset Fingerprints details displayed on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page during a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The NextToken value returned when the NextToken method is used.
+      // The NextToken value returned when the NextToken pagination method is used.
       shared_ptr<string> nextToken_ {};
-      // The number of Asset Fingerprints details displayed per page in a paging query.
+      // The number of Asset Fingerprints details displayed per page during a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of Asset Fingerprints detail entries returned.
+      // The total number of Asset Fingerprints details returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -612,11 +612,11 @@ namespace Models
 
 
   protected:
-    // The paging information displayed on the page.
+    // The paging information displayed during a paging query.
     shared_ptr<GetAssetsPropertyDetailResponseBody::PageInfo> pageInfo_ {};
     // The collection of Asset Fingerprints details.
     shared_ptr<vector<GetAssetsPropertyDetailResponseBody::Propertys>> propertys_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. This ID is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

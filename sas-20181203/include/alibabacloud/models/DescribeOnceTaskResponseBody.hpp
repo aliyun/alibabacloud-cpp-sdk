@@ -166,18 +166,18 @@ namespace Models
     protected:
       // The task execution details. This parameter is in JSON format.
       // 
-      // - **causeCode**: The return code for the troubleshooting cause.
-      // - **causeMsg**: The return message for the troubleshooting cause.
-      // - **resCode**: The troubleshooting return code.
-      // - **resMsg**: The troubleshooting return message.
-      // - **problemType**: The problem type.
-      // - **dispatchType**: The task dispatch method.
-      // - **uuid**: The server UUID.
-      // - **instanceId**: The server instance ID.
-      // - **internetIp**: The public IP address of the server.
-      // - **intranetIp**: The private IP address of the server.
-      // - **instanceName**: The server instance name.
-      // - **url**: The download link for the troubleshooting log.
+      // - **causeCode**: return code for the troubleshooting cause
+      // - **causeMsg**: return message for the troubleshooting cause
+      // - **resCode**: troubleshooting return code
+      // - **resMsg**: troubleshooting return message
+      // - **problemType**: problem type
+      // - **dispatchType**: task delivery method
+      // - **uuid**: server UUID
+      // - **instanceId**: server instance ID
+      // - **internetIp**: public IP address of the server
+      // - **intranetIp**: private IP address of the server
+      // - **instanceName**: server instance name
+      // - **url**: download link for the troubleshooting log
       shared_ptr<string> detailData_ {};
       // The number of failed tasks.
       shared_ptr<int32_t> failCount_ {};
@@ -187,27 +187,27 @@ namespace Models
       shared_ptr<string> resultInfo_ {};
       // The number of successfully executed tasks.
       shared_ptr<int32_t> successCount_ {};
-      // The timestamp when the task actually ends. Unit: milliseconds.
+      // The timestamp when the task actually ended. Unit: milliseconds.
       shared_ptr<int64_t> taskEndTime_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
       // The task name.
       shared_ptr<string> taskName_ {};
-      // The timestamp when the task actually starts. Unit: milliseconds.
+      // The timestamp when the task actually started. Unit: milliseconds.
       shared_ptr<int64_t> taskStartTime_ {};
       // The task status. Valid values:
-      // - **1**: Started.
-      // - **2**: Completed.
-      // - **3**: Failed.
-      // - **4**: Timed out.
+      // - **1**: started
+      // - **2**: completed
+      // - **3**: failed
+      // - **4**: timed out
       shared_ptr<int32_t> taskStatus_ {};
       // The text object of the task status. Valid values:
-      // - **INIT**: Pending.
-      // - **START**: Started.
-      // - **DISPATCH**: Self-check command issued.
-      // - **SUCCESS**: Self-check completed.
-      // - **FAIL**: Execution failed.
-      // - **TIMEOUT**: Timed out.
+      // - **INIT**: pending
+      // - **START**: started
+      // - **DISPATCH**: self-check command delivered
+      // - **SUCCESS**: self-check completed
+      // - **FAIL**: execution failed
+      // - **TIMEOUT**: timed out
       shared_ptr<string> taskStatusText_ {};
       // The task type. Valid values:
       // - **CLIENT_PROBLEM_CHECK**: client task
@@ -272,11 +272,11 @@ namespace Models
 
 
     protected:
-      // The number of client tasks displayed on the current page for paging.
+      // The number of client tasks displayed on the current page in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page for paging.
+      // The current page number in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of client tasks per page for paging. Default value: **20**, which indicates that each page contains 20 client tasks.
+      // The number of client tasks per page in a paged query. Default value: **20**.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of client tasks returned.
       shared_ptr<int32_t> totalCount_ {};

@@ -81,9 +81,9 @@ namespace Models
 
 
     protected:
-      // The current page number for paged queries.
+      // The current page number for the paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries displayed per page for paged queries.
+      // The maximum number of entries per page for the paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -302,19 +302,19 @@ namespace Models
 
 
     protected:
-      // Specifies whether all prefixes are matched.
+      // Specifies whether to match all prefixes.
       shared_ptr<bool> allKeyPrefix_ {};
-      // Specifies whether to automatically add new buckets to the scan policy. Valid values: 0 (disabled) and 1 (enabled).
+      // Specifies whether to automatically add new buckets to the scan policy. A value of 0 indicates that the feature is disabled, and a value of 1 indicates that the feature is enabled.
       shared_ptr<int32_t> autoAdd_ {};
-      // The configuration name used when automatically adding buckets.
+      // The name of the configuration used when automatically adding buckets.
       shared_ptr<string> autoAddConfigName_ {};
       // The number of buckets.
       shared_ptr<int32_t> bucketCount_ {};
       // The list of bucket names.
       shared_ptr<vector<string>> bucketNameList_ {};
-      // The maximum number of files to extract. The minimum value is 1 and the maximum value is 1000. If the maximum number of files is exceeded, the decompression operation stops immediately. Files that have already been extracted are still scanned.
+      // The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. If the maximum number of files is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.
       shared_ptr<int32_t> decompressMaxFileCount_ {};
-      // The maximum number of decompression layers for nested compressed archives. The minimum value is 1 and the maximum value is 5. If the maximum number of layers is exceeded, the decompression operation stops immediately. Files that have already been extracted are still scanned.
+      // The maximum decompression depth for nested compressed files. The minimum value is 1 and the maximum value is 5. If the maximum decompression depth is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.
       shared_ptr<int32_t> decompressMaxLayer_ {};
       // The list of decryption types.
       shared_ptr<vector<string>> decryptionList_ {};
@@ -322,29 +322,29 @@ namespace Models
       // - **1**: Enabled.
       // - **0**: Disabled.
       shared_ptr<int32_t> enable_ {};
-      // The detection end time in HH:mm:ss format.
+      // The end time of the scan, in the HH:mm:ss format.
       shared_ptr<string> endTime_ {};
-      // The configuration ID.
+      // The ID of the configuration.
       shared_ptr<int64_t> id_ {};
       // The list of file directories to scan.
       shared_ptr<vector<string>> keyPrefixList_ {};
-      // The list of file suffixes to scan.
+      // The list of file name extensions to scan.
       shared_ptr<vector<string>> keySuffixList_ {};
-      // The timestamp in milliseconds. Only files whose last modification time is after this timestamp are scanned.
+      // The start timestamp in milliseconds for scanning files that were last modified after the specified time.
       shared_ptr<int64_t> lastModifiedStartTime_ {};
-      // The last update timestamp.
+      // The timestamp of the last update.
       shared_ptr<int64_t> lastUpdateTime_ {};
-      // The configuration name.
+      // The name of the configuration.
       shared_ptr<string> name_ {};
-      // Specifies whether real-time incremental detection is enabled. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
+      // Specifies whether to enable real-time incremental scanning. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
       shared_ptr<bool> realTimeIncr_ {};
-      // The scan days. Each number represents a day of the week.
+      // The scan days, where numbers represent the days of the week.
       shared_ptr<vector<int32_t>> scanDayList_ {};
       // The business source. Valid values:
-      // - **OSS**: OSS
-      // - **NAS**: NAS
+      // - **OSS**: OSS.
+      // - **NAS**: NAS.
       shared_ptr<string> source_ {};
-      // The detection start time in HH:mm:ss format.
+      // The start time of the scan, in the HH:mm:ss format.
       shared_ptr<string> startTime_ {};
     };
 
@@ -380,7 +380,7 @@ namespace Models
     shared_ptr<vector<ListOssScanConfigResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListOssScanConfigResponseBody::PageInfo> pageInfo_ {};
-    // The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The VPC ID of the honeypot instance that you want to delete.
+    // The VPC ID of the honeypot instance to be deleted.
     // 
     // > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID of the honeypot instance.
     // 

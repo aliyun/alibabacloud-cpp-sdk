@@ -38,9 +38,9 @@ namespace Models
 
 
   protected:
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
+    // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
   };

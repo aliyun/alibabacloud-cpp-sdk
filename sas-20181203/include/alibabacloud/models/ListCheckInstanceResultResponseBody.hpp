@@ -96,7 +96,7 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<string> count_ {};
-      // The page number of the current page for a paging query.
+      // The page number of the current page returned for a paging query.
       shared_ptr<int32_t> currentPage_ {};
       // The maximum number of entries returned per page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
@@ -186,8 +186,8 @@ namespace Models
         shared_ptr<string> showName_ {};
         // The type of the check result for the instance. Valid values:
         // 
-        // - **text**: Text.
-        // - **link**: Link.
+        // - **text**: text
+        // - **link**: link
         shared_ptr<string> type_ {};
       };
 
@@ -238,13 +238,13 @@ namespace Models
 
 
     protected:
-      // The metadata list for the list type.
+      // The list of metadata for the list type.
       shared_ptr<vector<Columns::Grids>> grids_ {};
       // The key of the list property.
       shared_ptr<string> key_ {};
       // Specifies whether search is supported. Valid values:
-      // - **true**: Supported.
-      // - **false**: Not supported.
+      // - **true**: yes
+      // - **false**: no
       shared_ptr<bool> search_ {};
       // The key used for search.
       shared_ptr<string> searchKey_ {};
@@ -252,8 +252,8 @@ namespace Models
       shared_ptr<string> showName_ {};
       // The property type of the check result for the instance. Valid values:
       // 
-      // - **text**: Text.
-      // - **link**: Link.
+      // - **text**: text
+      // - **link**: link
       shared_ptr<string> type_ {};
     };
 
@@ -360,9 +360,9 @@ namespace Models
 
 
         protected:
-          // The unique name of the configuration.
+          // The unique name of the corresponding configuration.
           shared_ptr<string> name_ {};
-          // The localized name of the configuration item.
+          // The internationalized name of the corresponding configuration item.
           shared_ptr<string> showName_ {};
           // The value of the configuration for the current asset.
           shared_ptr<string> value_ {};
@@ -394,7 +394,7 @@ namespace Models
 
 
       protected:
-        // The current instance information displayed for the remediation configuration.
+        // The current instance information displayed for the corresponding fix configuration.
         shared_ptr<vector<InstanceInfo::Config>> config_ {};
         // The time of the first check. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> firstUpdateTime_ {};
@@ -468,24 +468,24 @@ namespace Models
       shared_ptr<int64_t> id_ {};
       // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
-      // The instance information displayed for the check item.
+      // The instance information displayed for the corresponding check item.
       shared_ptr<BasicData::InstanceInfo> instanceInfo_ {};
       // The name of the server instance.
       shared_ptr<string> instanceName_ {};
       // The region ID of the instance.
       shared_ptr<string> regionId_ {};
-      // The statuses of the check item. Multiple statuses are separated by commas (,). Valid values:
+      // The statuses of the check items. Separate multiple statuses with commas (,). Valid values:
       // 
-      // - **PASS**: Passed.
-      // - **NOT_PASS**: Not passed.
-      // - **CHECKING**: Checking.
-      // - **NOT_CHECK**: Not checked.
-      // - **WHITELIST**: Whitelisted.
-      // - **FAILED**: Failed.
+      // - **PASS**: passed
+      // - **NOT_PASS**: not passed
+      // - **CHECKING**: checking
+      // - **NOT_CHECK**: not checked
+      // - **WHITELIST**: whitelisted
+      // - **FAILED**: failed
       shared_ptr<string> status_ {};
-      // The status exception message for the check item.
+      // The abnormal status message of the check item.
       shared_ptr<string> statusMessage_ {};
-      // The multi-cloud vendor account name.
+      // The name of the multi-cloud vendor account.
       shared_ptr<string> vendorUserName_ {};
     };
 
@@ -535,15 +535,15 @@ namespace Models
 
 
   protected:
-    // The list of basic information about the affected instances.
+    // The basic information about the affected instances.
     shared_ptr<vector<ListCheckInstanceResultResponseBody::BasicData>> basicData_ {};
-    // The list of extended information about the affected instances.
+    // The extended information about the affected instances.
     shared_ptr<vector<Darabonba::Json>> checks_ {};
-    // The metadata for the affected instances display list.
+    // The metadata of the display list for the affected instance information.
     shared_ptr<vector<ListCheckInstanceResultResponseBody::Columns>> columns_ {};
-    // The paging information displayed for a paging query.
+    // The information displayed on the page during a paging query.
     shared_ptr<ListCheckInstanceResultResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

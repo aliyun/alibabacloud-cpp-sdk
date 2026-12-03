@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The IDs of the processes to delete.
+    // The list of process IDs.
     shared_ptr<vector<string>> processIdList_ {};
   };
 

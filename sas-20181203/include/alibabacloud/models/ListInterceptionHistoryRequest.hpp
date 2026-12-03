@@ -108,20 +108,20 @@ namespace Models
   protected:
     // The ID of the container cluster to query.
     shared_ptr<string> clusterId_ {};
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The end timestamp of the query.
     shared_ptr<int64_t> endTime_ {};
     // The alert name.
     shared_ptr<string> historyName_ {};
-    // The types of exception events.
+    // The type of the unusual event.
     shared_ptr<vector<int32_t>> interceptionTypes_ {};
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page for a paged query.
+    // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The start timestamp of the query.
     shared_ptr<int64_t> startTime_ {};

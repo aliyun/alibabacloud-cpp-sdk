@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // ID of the attack path sensitive asset configuration.
+    // The ID of the attack path sensitive asset setting.
     // 
     // This parameter is required.
     shared_ptr<string> attackPathSensitiveAssetConfigId_ {};

@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ChangeAssetRefreshTaskConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AssetRefreshConfigs, assetRefreshConfigs_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ChangeAssetRefreshTaskConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AssetRefreshConfigs, assetRefreshConfigs_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ChangeAssetRefreshTaskConfigRequest() = default ;
     ChangeAssetRefreshTaskConfigRequest(const ChangeAssetRefreshTaskConfigRequest &) = default ;
@@ -100,7 +102,7 @@ namespace Models
       // The configuration type. Valid values:
       // - **0**: Host refresh task
       // - **1**: Cloud service refresh task
-      // - **2**: AccessKey scheduled check task
+      // - **2**: Scheduled AccessKey (AK) verification task
       shared_ptr<int32_t> refreshConfigType_ {};
       // The synchronization cycle. Valid values:
       // 
@@ -115,7 +117,7 @@ namespace Models
       //  - **1**: Enabled
       // - **0**: Disabled
       shared_ptr<int32_t> status_ {};
-      // The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.
+      // The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.
       shared_ptr<int64_t> targetId_ {};
       // The cloud asset vendor. Valid values:
       // 
@@ -126,7 +128,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->assetRefreshConfigs_ == nullptr
-        && this->regionId_ == nullptr; };
+        && this->regionId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // assetRefreshConfigs Field Functions 
     bool hasAssetRefreshConfigs() const { return this->assetRefreshConfigs_ != nullptr;};
     void deleteAssetRefreshConfigs() { this->assetRefreshConfigs_ = nullptr;};
@@ -143,11 +145,21 @@ namespace Models
     inline ChangeAssetRefreshTaskConfigRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ChangeAssetRefreshTaskConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of asset refresh configurations.
     shared_ptr<vector<ChangeAssetRefreshTaskConfigRequest::AssetRefreshConfigs>> assetRefreshConfigs_ {};
-    // The region of the Security Center instance.
+    // The region ID of the Security Center instance.
     shared_ptr<string> regionId_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

@@ -74,15 +74,14 @@ namespace Models
     protected:
       // The name of the middleware type.
       shared_ptr<string> name_ {};
-      // The type of the middleware. Valid values:
-      // 
-      // *   **system_service**: system service
-      // *   **software_library**: software library
-      // *   **docker_component**: container component
-      // *   **database**: database
-      // *   **web_container**: web container
-      // *   **jar**: JAR package
-      // *   **web_framework**: web framework
+      // The type of the middleware. Valid values:  
+      // - **system_service**: System service
+      // - **software_library**: Software library
+      // - **docker_component**: Container component
+      // - **database**: Database
+      // - **web_container**: Web container
+      // - **jar**: JAR package
+      // - **web_framework**: Web framework
       shared_ptr<string> type_ {};
     };
 
@@ -142,13 +141,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of middleware types returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number for paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page.
+      // The number of middleware types returned per page for paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of middleware types returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -182,7 +181,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribePropertyTypeScaItemResponseBody::PageInfo> pageInfo_ {};
-    // An array that consists of the middleware types.
+    // The middleware types.
     shared_ptr<vector<DescribePropertyTypeScaItemResponseBody::PropertyTypeItems>> propertyTypeItems_ {};
     // The ID of the request, which is used to locate and troubleshoot issues.
     shared_ptr<string> requestId_ {};

@@ -57,16 +57,13 @@ namespace Models
 
 
   protected:
-    // The unique ID of the bound service.
+    // The unique ID of the service binding record.
     shared_ptr<string> bindId_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // Specifies the language of the request and response messages. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The probe ID.
-    // 
-    // >  You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query the IDs of probes.
+    // The probe ID. >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     shared_ptr<string> probeId_ {};
   };
 

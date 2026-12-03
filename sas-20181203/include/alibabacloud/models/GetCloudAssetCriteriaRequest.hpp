@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetCloudAssetCriteriaRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CloudAssetTypes, cloudAssetTypes_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Value, value_);
     };
     friend void from_json(const Darabonba::Json& j, GetCloudAssetCriteriaRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CloudAssetTypes, cloudAssetTypes_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Value, value_);
     };
     GetCloudAssetCriteriaRequest() = default ;
@@ -70,142 +72,95 @@ namespace Models
 
 
     protected:
-      // The subtype of the cloud service or asset. Valid values:
+      // The subtype of the cloud service. The asset type and subtype. Valid values:
       // 
-      // *   **0**: ECS
-      // 
-      //     *   **0**: instance
-      //     *   **1**: disk (storage)
-      //     *   **2**: security group
-      // 
-      // *   **1**: SLB
-      // 
-      //     *   **0**: SLB
-      //     *   **1**: Application Load Balancer (ALB)
-      // 
-      // *   **3**: ApsaraDB RDS
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **4**: MongoDB
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **5**: Redis
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **6**: Container Registry
-      // 
-      //     *   **1**: Enterprise Edition
-      //     *   **2**: Personal Edition
-      // 
-      // *   **8**: ACK
-      // 
-      //     *   **0**: cluster
-      // 
-      // *   **9**: VPC
-      // 
-      //     *   **0**: NAT gateway
-      //     *   **1**: Elastic IP address (EIP)
-      //     *   **2**: VPN
-      //     *   **3**: VPC Flow Logs
-      // 
-      // *   **11**: ActionTrail
-      // 
-      //     *   **0**: trail
-      // 
-      // *   **12**: CDN
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **13**: Certificate Management Service (formerly SSL Certificates Service)
-      // 
-      //     *   **0**: certificate
-      // 
-      // *   **14**: Apsara Devops
-      // 
-      //     *   **0**: organization
-      // 
-      // *   **16**: Anti-DDoS
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **17**: WAF
-      // 
-      //     *   **0**: domain name
-      // 
-      // *   **18**: OSS
-      // 
-      //     *   **0**: bucket
-      // 
-      // *   **19**: PolarDB
-      // 
-      //     *   **0**: cluster
-      // 
-      // *   **20**: ApsaraDB RDS for PostgreSQL
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **21**: MSE
-      // 
-      //     *   **0**: cluster
-      // 
-      // *   **22**: NAS
-      // 
-      //     *   **0**: file system
-      // 
-      // *   **23**: DSC
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **24**: EIP
-      // 
-      //     *   **0**: Anycast EIP
-      // 
-      // *   **25**: IDaaS EIAM
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **26**: PolarDB-X
-      // 
-      //     *   **0**: instance
-      // 
-      // *   **27**: Elasticsearch
-      // 
-      //     *   **0**: instance
+      // - **0**: cloud server ECS 
+      //     *  **1**: Disk (storage)
+      //     *  **2**: Security group
+      //     *  **100**: Instance
+      // - **1**: Server Load Balancer
+      //     *  **0**: Server Load Balancer
+      //     *  **1**: Application Load Balancer
+      // - **3**: ApsaraDB RDS
+      //     *  **0**: Instance
+      // - **4**: ApsaraDB for MongoDB
+      //     *  **0**: Instance
+      // - **5**: Tair (Redis® OSS-Compatible)
+      //     *  **0**: Instance
+      // - **6**: Container Registry
+      //     *  **1**: Enterprise Edition
+      //     *  **2**: Personal Edition
+      // - **8**: Container Service for Kubernetes (ACK)
+      //     *  **0**: Cluster
+      // - **9**: Virtual Private Cloud (VPC)
+      //     *  **0**: NAT gateway
+      //     *  **1**: EIP
+      //     *  **2**: VPN
+      //     *  **3**: Flow log
+      // - **11**: ActionTrail
+      //     *  **0**: Trail
+      // - **12**: Alibaba Cloud CDN
+      //     *  **0**: Instance
+      // - **13**: Certificate Management Service
+      //     *  **0**: Certificate
+      // - **14**: Apsara DevOps
+      //     *  **0**: Organization
+      // - **16**: Anti-DDoS
+      //     *  **0**: Instance
+      // - **17**: Web Application Firewall (WAF)
+      //     *  **0**: Domain name
+      // - **18**: Object Storage Service (OSS)
+      //     *  **0**: Bucket
+      // - **19**: PolarDB
+      //     *  **0**: Cluster
+      // - **20**: ApsaraDB for PostgreSQL
+      //     *  **0**: Instance
+      // - **21**: Microservices Engine
+      //     *  **0**: Cluster
+      // - **22**: File Storage NAS
+      //     *  **0**: File system
+      // - **23**: Data Security Center (DSC)
+      //     *  **0**: Instance
+      // - **24**: Elastic IP Address (EIP)
+      //     *  **0**: Anycast EIP
+      // - **25**: Identity as a Service (IDaaS) EIAM
+      //     *  **0**: Instance
+      // - **26**: PolarDB-X
+      //     *  **0**: Instance
+      // - **27**: Elasticsearch
+      //     *  **0**: Instance
       shared_ptr<int32_t> assetSubType_ {};
       // The type of the asset. Valid values:
       // 
-      // *   **0**: Elastic Compute Service (ECS)
-      // *   **1**: Server Load Balancer (SLB)
-      // *   **3**: ApsaraDB RDS
-      // *   **4**: ApsaraDB for MongoDB (MongoDB)
-      // *   **5**: ApsaraDB for Redis (Redis)
-      // *   **6**: Container Registry
-      // *   **8**: Container Service for Kubernetes (ACK)
-      // *   **9**: Virtual Private Cloud (VPC)
-      // *   **11**: ActionTrail
-      // *   **12**: Alibaba Cloud CDN (CDN)
-      // *   **13**: Certificate Management Service (formerly SSL Certificates Service)
-      // *   **14**: Apsara Devops
-      // *   **16**: Anti-DDoS
-      // *   **17**: Web Application Firewall (WAF)
-      // *   **18**: Object Storage Service (OSS)
-      // *   **19**: PolarDB
-      // *   **20**: ApsaraDB RDS for PostgreSQL
-      // *   **21**: Microservices Engine (MSE)
-      // *   **22**: File Storage NAS (NAS)
-      // *   **23**: Data Security Center (DSC)
-      // *   **24**: Elastic IP Address (EIP)
-      // *   **25**: IDaaS EIAM
-      // *   **26**: PolarDB-X
-      // *   **27**: Elasticsearch
+      // - **0**: cloud server ECS
+      // - **1**: Server Load Balancer
+      // - **3**: ApsaraDB RDS
+      // - **4**: ApsaraDB for MongoDB
+      // - **5**: Tair (Redis® OSS-Compatible)
+      // - **6**: Container Registry
+      // - **8**: Container Service for Kubernetes (ACK)
+      // - **9**: Virtual Private Cloud (VPC)
+      // - **11**: ActionTrail
+      // - **12**: Alibaba Cloud CDN
+      // - **13**: Certificate Management Service
+      // - **14**: Apsara DevOps
+      // - **16**: Anti-DDoS
+      // - **17**: Web Application Firewall (WAF)
+      // - **18**: Object Storage Service (OSS)
+      // - **19**: PolarDB
+      // - **20**: ApsaraDB for PostgreSQL
+      // - **21**: Microservices Engine
+      // - **22**: File Storage NAS
+      // - **23**: Data Security Center (DSC)
+      // - **24**: Elastic IP Address (EIP)
+      // - **25**: Identity as a Service (IDaaS) EIAM
+      // - **26**: PolarDB-X
+      // - **27**: Elasticsearch
       shared_ptr<int32_t> assetType_ {};
     };
 
     virtual bool empty() const override { return this->cloudAssetTypes_ == nullptr
-        && this->value_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->value_ == nullptr; };
     // cloudAssetTypes Field Functions 
     bool hasCloudAssetTypes() const { return this->cloudAssetTypes_ != nullptr;};
     void deleteCloudAssetTypes() { this->cloudAssetTypes_ = nullptr;};
@@ -213,6 +168,13 @@ namespace Models
     inline vector<GetCloudAssetCriteriaRequest::CloudAssetTypes> getCloudAssetTypes() { DARABONBA_PTR_GET(cloudAssetTypes_, vector<GetCloudAssetCriteriaRequest::CloudAssetTypes>) };
     inline GetCloudAssetCriteriaRequest& setCloudAssetTypes(const vector<GetCloudAssetCriteriaRequest::CloudAssetTypes> & cloudAssetTypes) { DARABONBA_PTR_SET_VALUE(cloudAssetTypes_, cloudAssetTypes) };
     inline GetCloudAssetCriteriaRequest& setCloudAssetTypes(vector<GetCloudAssetCriteriaRequest::CloudAssetTypes> && cloudAssetTypes) { DARABONBA_PTR_SET_RVALUE(cloudAssetTypes_, cloudAssetTypes) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetCloudAssetCriteriaRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // value Field Functions 
@@ -223,9 +185,12 @@ namespace Models
 
 
   protected:
-    // The types of cloud assets.
+    // The list of asset type information for cloud assets.
     shared_ptr<vector<GetCloudAssetCriteriaRequest::CloudAssetTypes>> cloudAssetTypes_ {};
-    // The keyword for fuzzy search when you query the asset.
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The fuzzy match value entered when querying cloud assets.
     shared_ptr<string> value_ {};
   };
 

@@ -87,17 +87,16 @@ namespace Models
 
 
     protected:
-      // The scheduled fix cycle. Unit: days.
+      // The scheduled repair cycle. Unit: days.
       shared_ptr<int32_t> imageFixCycle_ {};
-      // The scheduled image fix switch. Valid values:
-      // 
+      // The switch for scheduled image repair. Valid values:
       // - **on**: Enabled.
       // - **off**: Disabled.
       shared_ptr<string> imageFixSwitch_ {};
-      // The scope of the scheduled image fix. This parameter is in JSON format and contains the following fields:
+      // The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:
       // 
-      // - **type**: The target type. The value is fixed as repo.
-      // - **target**: The target content. Format: namespace/image repository.
+      // - **type**: The target type, which is fixed to repo.
+      // - **target**: The target content, in the format of namespace/image repository.
       shared_ptr<string> imageFixTarget_ {};
       // The time range during which the image was modified. Unit: days.
       shared_ptr<int32_t> imageTimeRange_ {};
@@ -122,9 +121,9 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<DescribeImageFixCycleConfigResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

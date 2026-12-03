@@ -268,7 +268,7 @@ namespace Models
 
 
               protected:
-                // The options for the rule parameter when the parameter type is selection.
+                // The options for the rule parameter when the parameter type is Selection.
                 shared_ptr<string> enumValue_ {};
                 // The maximum value of the rule parameter.
                 shared_ptr<int32_t> maxValue_ {};
@@ -282,8 +282,8 @@ namespace Models
                 shared_ptr<string> paramName_ {};
                 // The type of the rule parameter. Valid values:
                 // 
-                // - **1**: input
-                // - **2**: selection.
+                // - **1**: Input.
+                // - **2**: Selection.
                 shared_ptr<int32_t> paramType_ {};
                 // The configured value of the rule parameter.
                 shared_ptr<string> value_ {};
@@ -331,7 +331,7 @@ namespace Models
             protected:
               // The default value of the rule.
               shared_ptr<int32_t> defaultValue_ {};
-              // Indicates whether the rule is optional. Valid values:
+              // Specifies whether the rule is optional. Valid values:
               // 
               // - **1**: Optional.
               // - **0**: Not optional.
@@ -383,7 +383,7 @@ namespace Models
             shared_ptr<int64_t> checkId_ {};
             // The check item.
             shared_ptr<string> checkItem_ {};
-            // The list of rule information.
+            // The list of rules.
             shared_ptr<vector<CheckDetails::Rules>> rules_ {};
           };
 
@@ -431,17 +431,17 @@ namespace Models
           shared_ptr<string> alias_ {};
           // The list of custom check item details.
           shared_ptr<vector<SubTypes::CheckDetails>> checkDetails_ {};
-          // Indicates whether the sub-risk item is selected. Valid values:
+          // Specifies whether the sub-risk item is selected. Valid values:
           // 
           // - **true**: Selected.
           // - **false**: Not selected.
           shared_ptr<bool> on_ {};
-          // The supported operating system. Valid values:
+          // The supported operating systems. Valid values:
           // 
           // - **windows**
-          // - **linux**.
+          // - **linux**
           shared_ptr<string> supportedOs_ {};
-          // The type name of the sub-check item.
+          // The name of the sub-check item type.
           shared_ptr<string> typeName_ {};
         };
 
@@ -480,7 +480,7 @@ namespace Models
       protected:
         // The alias of the check item.
         shared_ptr<string> alias_ {};
-        // Indicates whether the risk item is selected. Valid values:
+        // Specifies whether the risk item is selected. Valid values:
         // 
         // - **true**: Selected.
         // - **false**: Not selected.
@@ -579,16 +579,16 @@ namespace Models
       // - **common**: Standard policy.
       // - **custom**: Custom policy.
       shared_ptr<string> customType_ {};
-      // The detection cycle of the policy.
+      // The check cycle of the policy.
       shared_ptr<int32_t> cycleDays_ {};
-      // The detection cycle of the policy. Valid values:
+      // The start time of the check cycle for the policy. Valid values:
       // 
       // - **0**: 00:00 to 06:00
       // - **6**: 06:00 to 12:00
       // - **12**: 12:00 to 18:00
-      // - **18**: 18:00 to 24:00.
+      // - **18**: 18:00 to 24:00
       shared_ptr<int32_t> cycleStartTime_ {};
-      // The end time of the baseline check policy execution.
+      // The end time of the baseline check policy execution. The time is in the HH:mm:ss format.
       shared_ptr<string> endTime_ {};
       // The ID of the policy.
       shared_ptr<int32_t> id_ {};
@@ -596,19 +596,19 @@ namespace Models
       shared_ptr<string> name_ {};
       // The subtype of the baseline check item.
       shared_ptr<string> riskSubTypeName_ {};
-      // The list of risk item whitelists.
+      // The whitelist of risk items.
       shared_ptr<vector<Strategy::RiskTypeWhiteListQueryResultList>> riskTypeWhiteListQueryResultList_ {};
-      // The start time of the baseline check policy.
+      // The start time of the baseline check policy. The time is in the HH:mm:ss format.
       shared_ptr<string> startTime_ {};
-      // The method used to add assets to the policy. Valid values:
+      // The method used to add the assets to which the policy applies. Valid values:
       // 
-      // - **groupId**: Assets are added by asset group.
-      // - **uuid**: Assets are added individually.
+      // - **groupId**: Add by asset group.
+      // - **uuid**: Add by individual asset.
       shared_ptr<string> targetType_ {};
-      // The type of the policy. Valid values:
+      // The method used to add the policy. Valid values:
       // 
-      // - **1**: system-added policy. The policy name is the default policy.
-      // - **2**: user-added policy.
+      // - **1**: System-added policy. The policy name is Default Policy.
+      // - **2**: User-added policy.
       shared_ptr<int32_t> type_ {};
     };
 
@@ -631,9 +631,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The information about the policy.
+    // The policy information.
     shared_ptr<DescribeStrategyDetailResponseBody::Strategy> strategy_ {};
   };
 

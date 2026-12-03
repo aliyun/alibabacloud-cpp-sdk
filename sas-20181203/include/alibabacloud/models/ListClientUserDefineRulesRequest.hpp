@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(RuleCategory, ruleCategory_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ListClientUserDefineRulesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(RuleCategory, ruleCategory_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     ListClientUserDefineRulesRequest() = default ;
@@ -37,7 +39,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->name_ == nullptr && this->pageSize_ == nullptr && this->type_ == nullptr; };
+        && this->name_ == nullptr && this->pageSize_ == nullptr && this->ruleCategory_ == nullptr && this->type_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -57,6 +59,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline ListClientUserDefineRulesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // ruleCategory Field Functions 
+    bool hasRuleCategory() const { return this->ruleCategory_ != nullptr;};
+    void deleteRuleCategory() { this->ruleCategory_ = nullptr;};
+    inline string getRuleCategory() const { DARABONBA_PTR_GET_DEFAULT(ruleCategory_, "") };
+    inline ListClientUserDefineRulesRequest& setRuleCategory(string ruleCategory) { DARABONBA_PTR_SET_VALUE(ruleCategory_, ruleCategory) };
 
 
     // type Field Functions 
@@ -79,7 +88,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The types of rules.
+    // The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.
+    shared_ptr<string> ruleCategory_ {};
+    // The list of rule types.
     shared_ptr<vector<int32_t>> type_ {};
   };
 

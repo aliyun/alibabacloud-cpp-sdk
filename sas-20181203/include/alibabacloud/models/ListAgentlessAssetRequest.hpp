@@ -115,9 +115,9 @@ namespace Models
 
 
   protected:
-    // The page number of the current page for paging in a paged query.
+    // The page number of the current page during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The type of the cloud disk. Valid values:
+    // The cloud disk type. Valid values:
     // 
     // - **system**: system cloud disk
     // 
@@ -125,17 +125,17 @@ namespace Models
     shared_ptr<string> diskType_ {};
     // The ID of the asset instance.
     shared_ptr<string> instanceId_ {};
-    // The IDs of the asset instances to query.
+    // The list of asset instance IDs to query.
     shared_ptr<vector<string>> instanceIds_ {};
     // The name of the asset instance.
     shared_ptr<string> instanceName_ {};
-    // The maximum number of entries to return on each page for paging in a paged query.
+    // The maximum number of entries to return on each page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The type of the operating system.
+    // The operating system type.
     shared_ptr<string> platform_ {};
     // The region ID.
     shared_ptr<string> scanRegionId_ {};
-    // The object type to scan. Valid values:
+    // The object type of the detection. Valid values:
     // 
     // - **3**: user snapshot
     // 

@@ -112,17 +112,15 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run on the request. Valid values:
-    // - **true**: Performs a dry run only and does not perform the actual operation.
-    // - **false**: Performs the actual operation.
+    // Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
     shared_ptr<bool> dryRun_ {};
-    // The switch configuration of the EDR module.
+    // The switch configurations for the EDR module.
     shared_ptr<string> edrModuleSwitchShrink_ {};
-    // Specifies whether to enable the free trial. Default value: false. You cannot modify this parameter.
+    // Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
     shared_ptr<bool> freeTrial_ {};
-    // Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:
+    // Specifies whether to automatically bind new assets to host and container protection. Valid values:
     // 
     // - **0**: disabled
     // - **1**: enabled
@@ -136,28 +134,28 @@ namespace Models
     shared_ptr<int32_t> postPaidHostAutoBindVersion_ {};
     // The pay-as-you-go instance ID. This parameter is required.
     // 
-    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
+    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
     shared_ptr<string> postPayInstanceId_ {};
     // The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
     // - Key:
-    //   - **VUL**: Vulnerability remediation module
-    //   - **CSPM**: Cloud Security Posture Management (CSPM) module
-    //   - **AGENTLESS**: Agentless detection module
-    //   - **SERVERLESS**: Serverless security module
-    //   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
-    //   - **POST_HOST**: Host and container security module
-    //   - **SDK**: Malicious file detection SDK module
-    //   - **RASP**: Application protection module
-    //   - **CTDR_STORAGE**: Log management module
-    //   - **ANTI_RANSOMWARE**: Anti-ransomware module
+    //   - **VUL**: vulnerability fixing module
+    //   - **CSPM**: cloud security posture management module
+    //   - **AGENTLESS**: agentless detection module
+    //   - **SERVERLESS**: serverless security module
+    //   - **CTDR**: threat analysis and response module
+    //   - **POST_HOST**: host and container security module
+    //   - **SDK**: malicious file detection SDK module
+    //   - **RASP**: application protection module
+    //   - **CTDR_STORAGE**: log management module
+    //   - **ANTI_RANSOMWARE**: anti-ransomware management
     // - Value: 0 indicates disabled, and 1 indicates enabled.
     // 
     // > The values of modules that are not specified remain unchanged.
     // 
-    // <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+    // <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<string> postPayModuleSwitch_ {};
-    // The switch status of pay-as-you-go modules.
-    // >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+    // The switches of pay-as-you-go modules.
+    // >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<string> postPayModuleSwitchObjShrink_ {};
   };
 

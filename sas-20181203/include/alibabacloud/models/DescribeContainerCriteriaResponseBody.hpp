@@ -35,11 +35,13 @@ namespace Models
     class CriteriaList : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const CriteriaList& obj) { 
+        DARABONBA_PTR_TO_JSON(MultiValues, multiValues_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(Type, type_);
         DARABONBA_PTR_TO_JSON(Values, values_);
       };
       friend void from_json(const Darabonba::Json& j, CriteriaList& obj) { 
+        DARABONBA_PTR_FROM_JSON(MultiValues, multiValues_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(Type, type_);
         DARABONBA_PTR_FROM_JSON(Values, values_);
@@ -55,8 +57,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->name_ == nullptr
-        && this->type_ == nullptr && this->values_ == nullptr; };
+      virtual bool empty() const override { return this->multiValues_ == nullptr
+        && this->name_ == nullptr && this->type_ == nullptr && this->values_ == nullptr; };
+      // multiValues Field Functions 
+      bool hasMultiValues() const { return this->multiValues_ != nullptr;};
+      void deleteMultiValues() { this->multiValues_ = nullptr;};
+      inline string getMultiValues() const { DARABONBA_PTR_GET_DEFAULT(multiValues_, "") };
+      inline CriteriaList& setMultiValues(string multiValues) { DARABONBA_PTR_SET_VALUE(multiValues_, multiValues) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
@@ -79,35 +88,37 @@ namespace Models
 
 
     protected:
-      // The name of the query condition.
+      // The JSON string of multi-level filter values. The region filter returns available regions grouped by cloud provider ID (vendor) and region group (regionIds). This parameter can be empty if there are no multi-level filter values.
+      shared_ptr<string> multiValues_ {};
+      // The name of the search criterion. Valid values:
       // 
-      // - **instanceId**: container instance ID.
-      // - **clusterId**: cluster ID.
-      // - **regionId**: container region.
-      // - **clusterName**: cluster name.
-      // - **image**: image name.
-      // - **imageRepoName**: image repository name.
-      // - **imageRepoNamespace**: image repository namespace.
-      // - **imageRepoTag**: image repository tag.
-      // - **imageDigest**: image digest.
-      // - **clusterType**: cluster type.
-      // - **hostIp**: public IP address.
-      // - **pod**: pod.
-      // - **podIp**: pod IP address.
-      // - **containerId**: container ID.
-      // - **vulStatus**: whether the container has vulnerabilities.
-      // - **alarmStatus**: whether the container has security alerts.
-      // - **riskStatus**: whether the container has risks.
-      // - **riskLevel**: container risk level.
-      // - **containerScope**: container type.
+      // - **instanceId**: Container instance ID.
+      // - **clusterId**: Cluster ID.
+      // - **regionId**: Container region.
+      // - **clusterName**: Cluster name.
+      // - **image**: Image name.
+      // - **imageRepoName**: Image repository name.
+      // - **imageRepoNamespace**: Image repository namespace.
+      // - **imageRepoTag**: Image repository tag.
+      // - **imageDigest**: Image digest.
+      // - **clusterType**: Cluster type.
+      // - **hostIp**: Public IP address.
+      // - **pod**: Pod.
+      // - **podIp**: Pod IP address.
+      // - **containerId**: Container ID.
+      // - **vulStatus**: Whether the container has vulnerabilities.
+      // - **alarmStatus**: Whether the container has security alerts.
+      // - **riskStatus**: Whether the container has risks.
+      // - **riskLevel**: Container risk level.
+      // - **containerScope**: Container type.
       shared_ptr<string> name_ {};
-      // The type of the query condition. Valid values:
+      // The type of the search criterion. Valid values:
       // 
-      // - **input**: You must manually enter the query field.
-      // - **select**: You must select a subtype of the query condition from a drop-down list.
+      // - **input**: Requires manual input for the search field.
+      // - **select**: Requires selecting the subtype of the search criterion from a drop-down list.
       shared_ptr<string> type_ {};
-      // The available options when **Type** (the type of the query condition) is **select**.
-      // > When **Type** (the type of the query condition) is **input**, this parameter returns an empty value.
+      // The available options when **Type** is **select**.
+      // > If **Type** is **input**, this parameter is empty.
       shared_ptr<string> values_ {};
     };
 

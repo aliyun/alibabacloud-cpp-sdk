@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of entries displayed on the current page in a paged query.
+      // The number of entries displayed on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query.
+      // The current page number displayed during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of query results.
+      // The total number of returned entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -179,11 +179,11 @@ namespace Models
 
 
       protected:
-        // The type of the check description attribute. Valid values:
+        // The type of the check description property. Valid values:
         // 
-        // - **text**: text
+        // - **text**: Text.
         shared_ptr<string> type_ {};
-        // The text content when the check item risk description type is text.
+        // The text content of the check item risk description when the type is text.
         shared_ptr<string> value_ {};
       };
 
@@ -252,15 +252,15 @@ namespace Models
 
 
       protected:
-        // The default value string of the custom configuration item for the check item.
+        // The default string value of the custom configuration item.
         shared_ptr<string> defaultValue_ {};
-        // The name of the user-defined check configuration.
+        // The name of the custom check configuration.
         shared_ptr<string> name_ {};
-        // The display name of the user-defined check configuration.
+        // The display name of the custom check configuration.
         shared_ptr<string> showName_ {};
-        // The JSON string that defines the type of the custom configuration item for the check item.
+        // The JSON string that defines the type of the custom configuration item.
         shared_ptr<string> typeDefine_ {};
-        // The user-configured value string of the custom configuration item for the check item.
+        // The user-configured string value of the custom configuration item.
         shared_ptr<string> value_ {};
       };
 
@@ -359,80 +359,80 @@ namespace Models
 
 
     protected:
-      // The check item ID.
+      // The ID of the check item.
       shared_ptr<int64_t> checkId_ {};
-      // The check item name.
+      // The name of the check item.
       shared_ptr<string> checkShowName_ {};
       // The source type of the Threat Detection Service check item. Valid values:
-      //  - **CUSTOM**: user-defined
-      //  - **SYSTEM**: predefined by the Threat Detection Service platform
+      //  - **CUSTOM**: Custom.
+      //  - **SYSTEM**: Predefined by Threat Detection Service.
       shared_ptr<string> checkType_ {};
-      // The list of user-defined check configuration information.
+      // The list of custom check configurations.
       shared_ptr<vector<CheckItems::CustomConfigs>> customConfigs_ {};
-      // The check item description.
+      // The description of the check item.
       shared_ptr<CheckItems::Description> description_ {};
-      // The estimated number of licenses that the check item will consume.
+      // The estimated number of authorizations consumed by the check item.
       shared_ptr<int32_t> estimatedCount_ {};
       // The estimated number of instances affected by the check item.
       shared_ptr<int32_t> instanceEstimatedCount_ {};
       // The asset subtype of the cloud service. Valid values:
       // 
-      // - When **InstanceType** is set to **ECS**, valid values are:
+      // - If **InstanceType** is set to **ECS**, valid values:
       //     - **INSTANCE**
       //     - **DISK**
       //     - **SECURITY_GROUP**
-      // - When **InstanceType** is set to **ACR**, valid values are:
+      // - If **InstanceType** is set to **ACR**, valid values:
       //     - **REPOSITORY_ENTERPRISE**
       //     - **REPOSITORY_PERSON**
-      // - When **InstanceType** is set to **RAM**, valid values are:
+      // - If **InstanceType** is set to **RAM**, valid values:
       //     - **ALIAS**
       //     - **USER**
       //     - **POLICY**
       //     - **GROUP**
-      // - When **InstanceType** is set to **WAF**, valid values are:
+      // - If **InstanceType** is set to **WAF**, valid values:
       //     - **DOMAIN**
-      // - When **InstanceType** is set to other values, valid values are:
+      // - If **InstanceType** is set to other values, valid values:
       //     - **INSTANCE**
       shared_ptr<string> instanceSubType_ {};
       // The asset type of the cloud service. Valid values:
       // 
-      // - **ECS**: Elastic Compute Service server
-      // - **SLB**: load balancing
-      // - **RDS**: RDS database
-      // - **MONGODB**: MongoDB database
-      // - **KVSTORE**: Redis database
-      // - **ACR**: ACR
-      // - **CSK**: CSK
-      // - **VPC**: VPC
-      // - **ACTIONTRAIL**: ActionTrail
-      // - **CDN**: CDN
-      // - **CAS**: SSL Certificates Service (formerly Digital Certificate Management Service)
-      // - **RDC**: Yunxiao
-      // - **RAM**: RAM
-      // - **DDOS**: distributed denial of service
-      // - **WAF**: WAF
-      // - **OSS**: access control
-      // - **POLARDB**: PolarDB
-      // - **POSTGRESQL**: PostgreSQL
-      // - **MSE**: MSE
-      // - **NAS**: NAS
-      // - **SDDP**: SDDP
-      // - **EIP**: EIP
+      // - **ECS**: Elastic Compute Service.
+      // - **SLB**: Server Load Balancer.
+      // - **RDS**: ApsaraDB RDS.
+      // - **MONGODB**: ApsaraDB for MongoDB.
+      // - **KVSTORE**: ApsaraDB for Redis.
+      // - **ACR**: Container Registry.
+      // - **CSK**: Container Service for Kubernetes.
+      // - **VPC**: Virtual Private Cloud.
+      // - **ACTIONTRAIL**: ActionTrail.
+      // - **CDN**: Alibaba Cloud CDN.
+      // - **CAS**: Certificate Management Service (formerly SSL Certificates Service).
+      // - **RDC**: Yunxiao.
+      // - **RAM**: Resource Access Management.
+      // - **DDOS**: Anti-DDoS.
+      // - **WAF**: Web Application Firewall.
+      // - **OSS**: Object Storage Service.
+      // - **POLARDB**: PolarDB.
+      // - **POSTGRESQL**: PostgreSQL.
+      // - **MSE**: Microservices Engine.
+      // - **NAS**: File Storage NAS.
+      // - **SDDP**: Sensitive Data Discovery and Protection.
+      // - **EIP**: Elastic IP Address.
       shared_ptr<string> instanceType_ {};
       // The risk level of the check item. Valid values:
-      // - **HIGH**: high risk
-      // - **MEDIUM**: medium risk
-      // - **LOW**: low risk
+      // - **HIGH**: High risk.
+      // - **MEDIUM**: Medium risk.
+      // - **LOW**: Low risk.
       shared_ptr<string> riskLevel_ {};
       // The list of sections associated with the check item.
       shared_ptr<vector<int64_t>> sectionIds_ {};
-      // The cloud asset vendor. Valid values:
+      // The vendor of the cloud asset. Valid values:
       // 
-      // - **0**: Alibaba Cloud asset
-      // - **1**: non-cloud asset
-      // - **2**: IDC asset
-      // - **3**, **4**, **5**, **7**: other cloud assets
-      // - **8**: simple application server
+      // - **0**: Alibaba Cloud assets.
+      // - **1**: Assets outside Alibaba Cloud.
+      // - **2**: IDC assets.
+      // - **3**, **4**, **5**, **7**: Other cloud assets.
+      // - **8**: Simple application servers.
       shared_ptr<string> vendor_ {};
     };
 
@@ -464,11 +464,11 @@ namespace Models
 
 
   protected:
-    // The list of check item information.
+    // The list of check items.
     shared_ptr<vector<ListCheckItemResponseBody::CheckItems>> checkItems_ {};
-    // The page information for a paged query.
+    // The paging information for a paged query.
     shared_ptr<ListCheckItemResponseBody::PageInfo> pageInfo_ {};
-    // The request ID. This is a unique identifier generated by Alibaba Cloud for the request. You can use it to troubleshoot and locate issues.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

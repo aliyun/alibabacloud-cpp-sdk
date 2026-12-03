@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the witness.
+    // The name of the attestor.
     shared_ptr<string> name_ {};
-    // The number of entries per page.
+    // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.

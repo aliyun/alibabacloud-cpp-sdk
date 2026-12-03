@@ -168,53 +168,53 @@ namespace Models
 
   protected:
     // The ID of the container cluster to query.
-    // > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this parameter.
     shared_ptr<string> clusterId_ {};
     // The container field. Valid values:
     // 
     // - **clusterId**: cluster ID
     // - **image**: image name
     // - **imageId**: image ID
-    // - **namespace**: namespace.
+    // - **namespace**: namespace
     shared_ptr<string> containerFieldName_ {};
     // The value of the container field.
     shared_ptr<string> containerFieldValue_ {};
-    // The page number for a paged query.
+    // The page number for a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The group ID of the server to query.
-    // > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the group ID of the server.
+    // The ID of the server group to query.
+    // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
     shared_ptr<int64_t> groupId_ {};
     // The language of the request and response. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page for a paged query.
+    // The maximum number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the baseline check risk item.
     shared_ptr<string> riskName_ {};
     // The status of the baseline check. Valid values:
-    // - **1**: failed 
-    // - **3**: passed.
+    // - **1**: Failed 
+    // - **3**: Passed
     shared_ptr<int32_t> riskStatus_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
     // The status of the check item. Valid values:
-    // - **1**: failed
-    // - **2**: verifying 
-    // - **3**: passed 
-    // - **5**: expired 
-    // - **6**: ignored.
+    // - **1**: Failed
+    // - **2**: Verifying 
+    // - **3**: Passed 
+    // - **5**: Invalid 
+    // - **6**: Ignored
     shared_ptr<string> status_ {};
     // The ID of the baseline check policy.
     shared_ptr<int64_t> strategyId_ {};
     // The query type. Valid values:
-    // - **uuid**: asset ID.
+    // - **uuid**: asset ID
     shared_ptr<string> targetType_ {};
-    // The level-1 type of the baseline.
-    // > Call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain this parameter.
+    // The primary type of the baseline.
+    // > You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to query this parameter.
     shared_ptr<string> typeName_ {};
     // The UUID of the asset.
-    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query this parameter.
     shared_ptr<string> uuids_ {};
   };
 

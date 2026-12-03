@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The current page number for paged queries.
+    // The current page number for the paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The policy name.
     shared_ptr<string> name_ {};
-    // The maximum number of entries to display on each page for paged queries.
+    // The number of entries per page for the paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The business source. Valid values:
-    // - **OSS**: OSS
-    // - **NAS**: NAS
+    // - **OSS**: OSS.
+    // - **NAS**: NAS.
     shared_ptr<string> source_ {};
   };
 

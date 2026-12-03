@@ -99,12 +99,12 @@ namespace Models
   protected:
     // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end time in UNIX timestamp format.
+    // The end time. The value is a UNIX timestamp.
     shared_ptr<int64_t> endTimeStamp_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
@@ -112,7 +112,7 @@ namespace Models
     shared_ptr<vector<string>> riskLevelList_ {};
     // The source IP address of the attack.
     shared_ptr<string> srcIp_ {};
-    // The start time in UNIX timestamp format.
+    // The start time. The value is a UNIX timestamp.
     shared_ptr<int64_t> startTimeStamp_ {};
   };
 

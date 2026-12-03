@@ -248,7 +248,7 @@ namespace Models
 
 
     protected:
-      // The duration for which the policy has been in effect, in days.
+      // The number of days the policy has been in effect.
       shared_ptr<int64_t> effectDays_ {};
       // The name of the instance.
       shared_ptr<string> instanceName_ {};
@@ -274,8 +274,8 @@ namespace Models
       shared_ptr<string> status_ {};
       // The whitelist mode. Valid values:
       // 
-      // - **hash**: the hash of the process
-      // - **path**: the path of the process
+      // - **hash**: process hash
+      // - **path**: process path
       shared_ptr<string> studyMode_ {};
       // The remaining learning time, in days.
       shared_ptr<int64_t> studyRemainDays_ {};

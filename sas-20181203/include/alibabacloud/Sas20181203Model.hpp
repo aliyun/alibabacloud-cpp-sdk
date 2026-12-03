@@ -120,6 +120,7 @@
 #include <alibabacloud/models/CheckSecurityEventIdRequest.hpp>
 #include <alibabacloud/models/CheckSecurityEventIdResponseBody.hpp>
 #include <alibabacloud/models/CheckSecurityEventIdResponse.hpp>
+#include <alibabacloud/models/CheckStsTokenAuthRequest.hpp>
 #include <alibabacloud/models/CheckStsTokenAuthResponseBody.hpp>
 #include <alibabacloud/models/CheckStsTokenAuthResponse.hpp>
 #include <alibabacloud/models/CheckTrialFixCountRequest.hpp>
@@ -489,6 +490,7 @@
 #include <alibabacloud/models/DeleteVulWhitelistRequest.hpp>
 #include <alibabacloud/models/DeleteVulWhitelistResponseBody.hpp>
 #include <alibabacloud/models/DeleteVulWhitelistResponse.hpp>
+#include <alibabacloud/models/DescribeAIAssetSummaryRequest.hpp>
 #include <alibabacloud/models/DescribeAIAssetSummaryResponseBody.hpp>
 #include <alibabacloud/models/DescribeAIAssetSummaryResponse.hpp>
 #include <alibabacloud/models/DescribeAccessKeyLeakDetailRequest.hpp>
@@ -516,6 +518,7 @@
 #include <alibabacloud/models/DescribeAlarmEventStackInfoRequest.hpp>
 #include <alibabacloud/models/DescribeAlarmEventStackInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeAlarmEventStackInfoResponse.hpp>
+#include <alibabacloud/models/DescribeAllEntityRequest.hpp>
 #include <alibabacloud/models/DescribeAllEntityResponseBody.hpp>
 #include <alibabacloud/models/DescribeAllEntityResponse.hpp>
 #include <alibabacloud/models/DescribeAllGroupsRequest.hpp>
@@ -530,6 +533,7 @@
 #include <alibabacloud/models/DescribeAntiBruteForceRulesRequest.hpp>
 #include <alibabacloud/models/DescribeAntiBruteForceRulesResponseBody.hpp>
 #include <alibabacloud/models/DescribeAntiBruteForceRulesResponse.hpp>
+#include <alibabacloud/models/DescribeAppVulScanCycleRequest.hpp>
 #include <alibabacloud/models/DescribeAppVulScanCycleResponseBody.hpp>
 #include <alibabacloud/models/DescribeAppVulScanCycleResponse.hpp>
 #include <alibabacloud/models/DescribeAssetDetailByUuidRequest.hpp>
@@ -538,6 +542,7 @@
 #include <alibabacloud/models/DescribeAssetDetailByUuidsRequest.hpp>
 #include <alibabacloud/models/DescribeAssetDetailByUuidsResponseBody.hpp>
 #include <alibabacloud/models/DescribeAssetDetailByUuidsResponse.hpp>
+#include <alibabacloud/models/DescribeAssetSummaryRequest.hpp>
 #include <alibabacloud/models/DescribeAssetSummaryResponseBody.hpp>
 #include <alibabacloud/models/DescribeAssetSummaryResponse.hpp>
 #include <alibabacloud/models/DescribeAssetsScaProcessNumRequest.hpp>
@@ -552,6 +557,7 @@
 #include <alibabacloud/models/DescribeAttestorsRequest.hpp>
 #include <alibabacloud/models/DescribeAttestorsResponseBody.hpp>
 #include <alibabacloud/models/DescribeAttestorsResponse.hpp>
+#include <alibabacloud/models/DescribeAutoDelConfigRequest.hpp>
 #include <alibabacloud/models/DescribeAutoDelConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeAutoDelConfigResponse.hpp>
 #include <alibabacloud/models/DescribeBackUpExportInfoRequest.hpp>
@@ -572,6 +578,7 @@
 #include <alibabacloud/models/DescribeBackupPolicyRequest.hpp>
 #include <alibabacloud/models/DescribeBackupPolicyResponseBody.hpp>
 #include <alibabacloud/models/DescribeBackupPolicyResponse.hpp>
+#include <alibabacloud/models/DescribeBackupRestoreCountRequest.hpp>
 #include <alibabacloud/models/DescribeBackupRestoreCountResponseBody.hpp>
 #include <alibabacloud/models/DescribeBackupRestoreCountResponse.hpp>
 #include <alibabacloud/models/DescribeBinarySecurityPoliciesRequest.hpp>
@@ -583,11 +590,13 @@
 #include <alibabacloud/models/DescribeBruteForceSummaryRequest.hpp>
 #include <alibabacloud/models/DescribeBruteForceSummaryResponseBody.hpp>
 #include <alibabacloud/models/DescribeBruteForceSummaryResponse.hpp>
+#include <alibabacloud/models/DescribeCanAccessVpcSaleRequest.hpp>
 #include <alibabacloud/models/DescribeCanAccessVpcSaleResponseBody.hpp>
 #include <alibabacloud/models/DescribeCanAccessVpcSaleResponse.hpp>
 #include <alibabacloud/models/DescribeCanFixVulListRequest.hpp>
 #include <alibabacloud/models/DescribeCanFixVulListResponseBody.hpp>
 #include <alibabacloud/models/DescribeCanFixVulListResponse.hpp>
+#include <alibabacloud/models/DescribeCanTrySasRequest.hpp>
 #include <alibabacloud/models/DescribeCanTrySasResponseBody.hpp>
 #include <alibabacloud/models/DescribeCanTrySasResponse.hpp>
 #include <alibabacloud/models/DescribeChartDataRequest.hpp>
@@ -684,6 +693,7 @@
 #include <alibabacloud/models/DescribeContainerCriteriaRequest.hpp>
 #include <alibabacloud/models/DescribeContainerCriteriaResponseBody.hpp>
 #include <alibabacloud/models/DescribeContainerCriteriaResponse.hpp>
+#include <alibabacloud/models/DescribeContainerFieldStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeContainerFieldStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeContainerFieldStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeContainerGroupedFieldDetailRequest.hpp>
@@ -710,8 +720,10 @@
 #include <alibabacloud/models/DescribeContainerTagsRequest.hpp>
 #include <alibabacloud/models/DescribeContainerTagsResponseBody.hpp>
 #include <alibabacloud/models/DescribeContainerTagsResponse.hpp>
+#include <alibabacloud/models/DescribeCountNotScannedImageRequest.hpp>
 #include <alibabacloud/models/DescribeCountNotScannedImageResponseBody.hpp>
 #include <alibabacloud/models/DescribeCountNotScannedImageResponse.hpp>
+#include <alibabacloud/models/DescribeCountScannedImageRequest.hpp>
 #include <alibabacloud/models/DescribeCountScannedImageResponseBody.hpp>
 #include <alibabacloud/models/DescribeCountScannedImageResponse.hpp>
 #include <alibabacloud/models/DescribeCriteriaRequest.hpp>
@@ -747,6 +759,7 @@
 #include <alibabacloud/models/DescribeDefaultKeyInfoRequest.hpp>
 #include <alibabacloud/models/DescribeDefaultKeyInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeDefaultKeyInfoResponse.hpp>
+#include <alibabacloud/models/DescribeDefaultProxyInstallVersionRequest.hpp>
 #include <alibabacloud/models/DescribeDefaultProxyInstallVersionResponseBody.hpp>
 #include <alibabacloud/models/DescribeDefaultProxyInstallVersionResponse.hpp>
 #include <alibabacloud/models/DescribeDingTalkRequest.hpp>
@@ -785,6 +798,7 @@
 #include <alibabacloud/models/DescribeDynamicDictUploadInfoRequest.hpp>
 #include <alibabacloud/models/DescribeDynamicDictUploadInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeDynamicDictUploadInfoResponse.hpp>
+#include <alibabacloud/models/DescribeEmgUserAgreementRequest.hpp>
 #include <alibabacloud/models/DescribeEmgUserAgreementResponseBody.hpp>
 #include <alibabacloud/models/DescribeEmgUserAgreementResponse.hpp>
 #include <alibabacloud/models/DescribeEmgVulItemRequest.hpp>
@@ -814,6 +828,7 @@
 #include <alibabacloud/models/DescribeExposedInstanceListRequest.hpp>
 #include <alibabacloud/models/DescribeExposedInstanceListResponseBody.hpp>
 #include <alibabacloud/models/DescribeExposedInstanceListResponse.hpp>
+#include <alibabacloud/models/DescribeExposedStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeExposedStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeExposedStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeExposedStatisticsDetailRequest.hpp>
@@ -822,6 +837,7 @@
 #include <alibabacloud/models/DescribeFieldStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeFieldStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeFieldStatisticsResponse.hpp>
+#include <alibabacloud/models/DescribeFixUsedCountRequest.hpp>
 #include <alibabacloud/models/DescribeFixUsedCountResponseBody.hpp>
 #include <alibabacloud/models/DescribeFixUsedCountResponse.hpp>
 #include <alibabacloud/models/DescribeFrontVulPatchListRequest.hpp>
@@ -911,6 +927,7 @@
 #include <alibabacloud/models/DescribeImageEventOperationPageRequest.hpp>
 #include <alibabacloud/models/DescribeImageEventOperationPageResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageEventOperationPageResponse.hpp>
+#include <alibabacloud/models/DescribeImageFixCycleConfigRequest.hpp>
 #include <alibabacloud/models/DescribeImageFixCycleConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageFixCycleConfigResponse.hpp>
 #include <alibabacloud/models/DescribeImageFixTaskRequest.hpp>
@@ -947,8 +964,10 @@
 #include <alibabacloud/models/DescribeImageRepoListRequest.hpp>
 #include <alibabacloud/models/DescribeImageRepoListResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageRepoListResponse.hpp>
+#include <alibabacloud/models/DescribeImageRiskLevelStatisticRequest.hpp>
 #include <alibabacloud/models/DescribeImageRiskLevelStatisticResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageRiskLevelStatisticResponse.hpp>
+#include <alibabacloud/models/DescribeImageScanAuthCountRequest.hpp>
 #include <alibabacloud/models/DescribeImageScanAuthCountResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageScanAuthCountResponse.hpp>
 #include <alibabacloud/models/DescribeImageSecurityScanCountRequest.hpp>
@@ -962,6 +981,7 @@
 #include <alibabacloud/models/DescribeImageSensitiveFileListShrinkRequest.hpp>
 #include <alibabacloud/models/DescribeImageSensitiveFileListResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageSensitiveFileListResponse.hpp>
+#include <alibabacloud/models/DescribeImageStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeImageStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeImageStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeImageVulListRequest.hpp>
@@ -973,8 +993,10 @@
 #include <alibabacloud/models/DescribeInstallCaptchaRequest.hpp>
 #include <alibabacloud/models/DescribeInstallCaptchaResponseBody.hpp>
 #include <alibabacloud/models/DescribeInstallCaptchaResponse.hpp>
+#include <alibabacloud/models/DescribeInstallCodeRequest.hpp>
 #include <alibabacloud/models/DescribeInstallCodeResponseBody.hpp>
 #include <alibabacloud/models/DescribeInstallCodeResponse.hpp>
+#include <alibabacloud/models/DescribeInstallCodesRequest.hpp>
 #include <alibabacloud/models/DescribeInstallCodesResponseBody.hpp>
 #include <alibabacloud/models/DescribeInstallCodesResponse.hpp>
 #include <alibabacloud/models/DescribeInstanceAntiBruteForceRulesRequest.hpp>
@@ -989,6 +1011,7 @@
 #include <alibabacloud/models/DescribeInstanceVulStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeInstanceVulStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeInstanceVulStatisticsResponse.hpp>
+#include <alibabacloud/models/DescribeLatestScanTaskRequest.hpp>
 #include <alibabacloud/models/DescribeLatestScanTaskResponseBody.hpp>
 #include <alibabacloud/models/DescribeLatestScanTaskResponse.hpp>
 #include <alibabacloud/models/DescribeLogMetaRequest.hpp>
@@ -1000,6 +1023,7 @@
 #include <alibabacloud/models/DescribeLoginBaseConfigsRequest.hpp>
 #include <alibabacloud/models/DescribeLoginBaseConfigsResponseBody.hpp>
 #include <alibabacloud/models/DescribeLoginBaseConfigsResponse.hpp>
+#include <alibabacloud/models/DescribeLoginSwitchConfigsRequest.hpp>
 #include <alibabacloud/models/DescribeLoginSwitchConfigsResponseBody.hpp>
 #include <alibabacloud/models/DescribeLoginSwitchConfigsResponse.hpp>
 #include <alibabacloud/models/DescribeLogstoreStorageRequest.hpp>
@@ -1011,8 +1035,10 @@
 #include <alibabacloud/models/DescribeMatchedMaliciousNamesRequest.hpp>
 #include <alibabacloud/models/DescribeMatchedMaliciousNamesResponseBody.hpp>
 #include <alibabacloud/models/DescribeMatchedMaliciousNamesResponse.hpp>
+#include <alibabacloud/models/DescribeModuleConfigRequest.hpp>
 #include <alibabacloud/models/DescribeModuleConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeModuleConfigResponse.hpp>
+#include <alibabacloud/models/DescribeMonitorAccountsRequest.hpp>
 #include <alibabacloud/models/DescribeMonitorAccountsResponseBody.hpp>
 #include <alibabacloud/models/DescribeMonitorAccountsResponse.hpp>
 #include <alibabacloud/models/DescribeNeedAsyncQueryRequest.hpp>
@@ -1210,8 +1236,10 @@
 #include <alibabacloud/models/DescribeSummaryInfoRequest.hpp>
 #include <alibabacloud/models/DescribeSummaryInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeSummaryInfoResponse.hpp>
+#include <alibabacloud/models/DescribeSupervisonInfoRequest.hpp>
 #include <alibabacloud/models/DescribeSupervisonInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeSupervisonInfoResponse.hpp>
+#include <alibabacloud/models/DescribeSupportRegionRequest.hpp>
 #include <alibabacloud/models/DescribeSupportRegionResponseBody.hpp>
 #include <alibabacloud/models/DescribeSupportRegionResponse.hpp>
 #include <alibabacloud/models/DescribeSuspEventDetailRequest.hpp>
@@ -1233,6 +1261,7 @@
 #include <alibabacloud/models/DescribeSuspiciousOverallConfigRequest.hpp>
 #include <alibabacloud/models/DescribeSuspiciousOverallConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeSuspiciousOverallConfigResponse.hpp>
+#include <alibabacloud/models/DescribeSuspiciousSecurityEventyStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeSuspiciousSecurityEventyStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeSuspiciousSecurityEventyStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeSuspiciousUUIDConfigRequest.hpp>
@@ -1268,13 +1297,16 @@
 #include <alibabacloud/models/DescribeUniBackupPolicyDetailRequest.hpp>
 #include <alibabacloud/models/DescribeUniBackupPolicyDetailResponseBody.hpp>
 #include <alibabacloud/models/DescribeUniBackupPolicyDetailResponse.hpp>
+#include <alibabacloud/models/DescribeUniBackupStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeUniBackupStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeUniBackupStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeUniRecoverableListRequest.hpp>
 #include <alibabacloud/models/DescribeUniRecoverableListResponseBody.hpp>
 #include <alibabacloud/models/DescribeUniRecoverableListResponse.hpp>
+#include <alibabacloud/models/DescribeUniSupportRegionRequest.hpp>
 #include <alibabacloud/models/DescribeUniSupportRegionResponseBody.hpp>
 #include <alibabacloud/models/DescribeUniSupportRegionResponse.hpp>
+#include <alibabacloud/models/DescribeUserBackupMachinesRequest.hpp>
 #include <alibabacloud/models/DescribeUserBackupMachinesResponseBody.hpp>
 #include <alibabacloud/models/DescribeUserBackupMachinesResponse.hpp>
 #include <alibabacloud/models/DescribeUserBaselineAuthorizationRequest.hpp>
@@ -1289,6 +1321,7 @@
 #include <alibabacloud/models/DescribeUuidsByVulNamesRequest.hpp>
 #include <alibabacloud/models/DescribeUuidsByVulNamesResponseBody.hpp>
 #include <alibabacloud/models/DescribeUuidsByVulNamesResponse.hpp>
+#include <alibabacloud/models/DescribeVendorListRequest.hpp>
 #include <alibabacloud/models/DescribeVendorListResponseBody.hpp>
 #include <alibabacloud/models/DescribeVendorListResponse.hpp>
 #include <alibabacloud/models/DescribeVersionConfigRequest.hpp>
@@ -1303,6 +1336,7 @@
 #include <alibabacloud/models/DescribeVpcHoneyPotListRequest.hpp>
 #include <alibabacloud/models/DescribeVpcHoneyPotListResponseBody.hpp>
 #include <alibabacloud/models/DescribeVpcHoneyPotListResponse.hpp>
+#include <alibabacloud/models/DescribeVpcListRequest.hpp>
 #include <alibabacloud/models/DescribeVpcListResponseBody.hpp>
 #include <alibabacloud/models/DescribeVpcListResponse.hpp>
 #include <alibabacloud/models/DescribeVulCheckTaskStatusDetailRequest.hpp>
@@ -1320,6 +1354,7 @@
 #include <alibabacloud/models/DescribeVulExportInfoRequest.hpp>
 #include <alibabacloud/models/DescribeVulExportInfoResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulExportInfoResponse.hpp>
+#include <alibabacloud/models/DescribeVulFixStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeVulFixStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulFixStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeVulListRequest.hpp>
@@ -1328,6 +1363,7 @@
 #include <alibabacloud/models/DescribeVulListPageRequest.hpp>
 #include <alibabacloud/models/DescribeVulListPageResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulListPageResponse.hpp>
+#include <alibabacloud/models/DescribeVulMetaCountStatisticsRequest.hpp>
 #include <alibabacloud/models/DescribeVulMetaCountStatisticsResponseBody.hpp>
 #include <alibabacloud/models/DescribeVulMetaCountStatisticsResponse.hpp>
 #include <alibabacloud/models/DescribeVulNumStatisticsRequest.hpp>
@@ -1354,6 +1390,7 @@
 #include <alibabacloud/models/DescribeWebLockConfigListRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockConfigListResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockConfigListResponse.hpp>
+#include <alibabacloud/models/DescribeWebLockExclusiveFileTypeRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockExclusiveFileTypeResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockExclusiveFileTypeResponse.hpp>
 #include <alibabacloud/models/DescribeWebLockFileChangeStatisticsRequest.hpp>
@@ -1362,8 +1399,10 @@
 #include <alibabacloud/models/DescribeWebLockFileEventsRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockFileEventsResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockFileEventsResponse.hpp>
+#include <alibabacloud/models/DescribeWebLockFileTypeSummaryRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockFileTypeSummaryResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockFileTypeSummaryResponse.hpp>
+#include <alibabacloud/models/DescribeWebLockInclusiveFileTypeRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockInclusiveFileTypeResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockInclusiveFileTypeResponse.hpp>
 #include <alibabacloud/models/DescribeWebLockProcessBlockStatisticsRequest.hpp>
@@ -1375,6 +1414,7 @@
 #include <alibabacloud/models/DescribeWebLockStatusRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockStatusResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockStatusResponse.hpp>
+#include <alibabacloud/models/DescribeWebLockTotalFileChangeCountRequest.hpp>
 #include <alibabacloud/models/DescribeWebLockTotalFileChangeCountResponseBody.hpp>
 #include <alibabacloud/models/DescribeWebLockTotalFileChangeCountResponse.hpp>
 #include <alibabacloud/models/DescribeWebPathRequest.hpp>
@@ -1419,6 +1459,7 @@
 #include <alibabacloud/models/EnableCustomInstanceBlockRecordRequest.hpp>
 #include <alibabacloud/models/EnableCustomInstanceBlockRecordResponseBody.hpp>
 #include <alibabacloud/models/EnableCustomInstanceBlockRecordResponse.hpp>
+#include <alibabacloud/models/EnableServiceAccessResourceDirectoryRequest.hpp>
 #include <alibabacloud/models/EnableServiceAccessResourceDirectoryResponseBody.hpp>
 #include <alibabacloud/models/EnableServiceAccessResourceDirectoryResponse.hpp>
 #include <alibabacloud/models/ExecStrategyRequest.hpp>
@@ -1506,6 +1547,7 @@
 #include <alibabacloud/models/GetAttackPathEventDetailRequest.hpp>
 #include <alibabacloud/models/GetAttackPathEventDetailResponseBody.hpp>
 #include <alibabacloud/models/GetAttackPathEventDetailResponse.hpp>
+#include <alibabacloud/models/GetAttackPathEventStatisticsRequest.hpp>
 #include <alibabacloud/models/GetAttackPathEventStatisticsResponseBody.hpp>
 #include <alibabacloud/models/GetAttackPathEventStatisticsResponse.hpp>
 #include <alibabacloud/models/GetAttackPathSensitiveAssetConfigRequest.hpp>
@@ -1514,14 +1556,19 @@
 #include <alibabacloud/models/GetAttackPathWhitelistRequest.hpp>
 #include <alibabacloud/models/GetAttackPathWhitelistResponseBody.hpp>
 #include <alibabacloud/models/GetAttackPathWhitelistResponse.hpp>
+#include <alibabacloud/models/GetAttackTypeListRequest.hpp>
 #include <alibabacloud/models/GetAttackTypeListResponseBody.hpp>
 #include <alibabacloud/models/GetAttackTypeListResponse.hpp>
+#include <alibabacloud/models/GetAuthSummaryRequest.hpp>
 #include <alibabacloud/models/GetAuthSummaryResponseBody.hpp>
 #include <alibabacloud/models/GetAuthSummaryResponse.hpp>
+#include <alibabacloud/models/GetAuthVersionStatisticRequest.hpp>
 #include <alibabacloud/models/GetAuthVersionStatisticResponseBody.hpp>
 #include <alibabacloud/models/GetAuthVersionStatisticResponse.hpp>
+#include <alibabacloud/models/GetBackupAutoConfigStatusRequest.hpp>
 #include <alibabacloud/models/GetBackupAutoConfigStatusResponseBody.hpp>
 #include <alibabacloud/models/GetBackupAutoConfigStatusResponse.hpp>
+#include <alibabacloud/models/GetBackupStorageCountRequest.hpp>
 #include <alibabacloud/models/GetBackupStorageCountResponseBody.hpp>
 #include <alibabacloud/models/GetBackupStorageCountResponse.hpp>
 #include <alibabacloud/models/GetBuildRiskDefineRuleConfigRequest.hpp>
@@ -1587,6 +1634,7 @@
 #include <alibabacloud/models/GetClusterScannerYamlRequest.hpp>
 #include <alibabacloud/models/GetClusterScannerYamlResponseBody.hpp>
 #include <alibabacloud/models/GetClusterScannerYamlResponse.hpp>
+#include <alibabacloud/models/GetClusterStrategyCountRequest.hpp>
 #include <alibabacloud/models/GetClusterStrategyCountResponseBody.hpp>
 #include <alibabacloud/models/GetClusterStrategyCountResponse.hpp>
 #include <alibabacloud/models/GetClusterSuspEventStatisticsRequest.hpp>
@@ -1601,11 +1649,13 @@
 #include <alibabacloud/models/GetContainerDefenseRuleDetailRequest.hpp>
 #include <alibabacloud/models/GetContainerDefenseRuleDetailResponseBody.hpp>
 #include <alibabacloud/models/GetContainerDefenseRuleDetailResponse.hpp>
+#include <alibabacloud/models/GetCurrentVersionPublishRequest.hpp>
 #include <alibabacloud/models/GetCurrentVersionPublishResponseBody.hpp>
 #include <alibabacloud/models/GetCurrentVersionPublishResponse.hpp>
 #include <alibabacloud/models/GetDataTrendRequest.hpp>
 #include <alibabacloud/models/GetDataTrendResponseBody.hpp>
 #include <alibabacloud/models/GetDataTrendResponse.hpp>
+#include <alibabacloud/models/GetDefenceCountRequest.hpp>
 #include <alibabacloud/models/GetDefenceCountResponseBody.hpp>
 #include <alibabacloud/models/GetDefenceCountResponse.hpp>
 #include <alibabacloud/models/GetDockerhubImageRiskRankInfoRequest.hpp>
@@ -1614,6 +1664,7 @@
 #include <alibabacloud/models/GetDockerhubImageRiskStatisticRequest.hpp>
 #include <alibabacloud/models/GetDockerhubImageRiskStatisticResponseBody.hpp>
 #include <alibabacloud/models/GetDockerhubImageRiskStatisticResponse.hpp>
+#include <alibabacloud/models/GetFileDetectApiInvokeInfoRequest.hpp>
 #include <alibabacloud/models/GetFileDetectApiInvokeInfoResponseBody.hpp>
 #include <alibabacloud/models/GetFileDetectApiInvokeInfoResponse.hpp>
 #include <alibabacloud/models/GetFileDetectReportRequest.hpp>
@@ -1634,6 +1685,7 @@
 #include <alibabacloud/models/GetFileProtectClientRuleDashboardRequest.hpp>
 #include <alibabacloud/models/GetFileProtectClientRuleDashboardResponseBody.hpp>
 #include <alibabacloud/models/GetFileProtectClientRuleDashboardResponse.hpp>
+#include <alibabacloud/models/GetFileProtectDashboardRequest.hpp>
 #include <alibabacloud/models/GetFileProtectDashboardResponseBody.hpp>
 #include <alibabacloud/models/GetFileProtectDashboardResponse.hpp>
 #include <alibabacloud/models/GetFileProtectEventRequest.hpp>
@@ -1645,6 +1697,7 @@
 #include <alibabacloud/models/GetFileProtectRuleRequest.hpp>
 #include <alibabacloud/models/GetFileProtectRuleResponseBody.hpp>
 #include <alibabacloud/models/GetFileProtectRuleResponse.hpp>
+#include <alibabacloud/models/GetFileUploadLimitRequest.hpp>
 #include <alibabacloud/models/GetFileUploadLimitResponseBody.hpp>
 #include <alibabacloud/models/GetFileUploadLimitResponse.hpp>
 #include <alibabacloud/models/GetFunctionTrialStatusRequest.hpp>
@@ -1686,6 +1739,7 @@
 #include <alibabacloud/models/GetInstanceAlarmStatisticsRequest.hpp>
 #include <alibabacloud/models/GetInstanceAlarmStatisticsResponseBody.hpp>
 #include <alibabacloud/models/GetInstanceAlarmStatisticsResponse.hpp>
+#include <alibabacloud/models/GetInstanceAuthRangeRequest.hpp>
 #include <alibabacloud/models/GetInstanceAuthRangeResponseBody.hpp>
 #include <alibabacloud/models/GetInstanceAuthRangeResponse.hpp>
 #include <alibabacloud/models/GetInterceptionRuleDetailRequest.hpp>
@@ -1725,6 +1779,7 @@
 #include <alibabacloud/models/GetOnceTaskResultInfoRequest.hpp>
 #include <alibabacloud/models/GetOnceTaskResultInfoResponseBody.hpp>
 #include <alibabacloud/models/GetOnceTaskResultInfoResponse.hpp>
+#include <alibabacloud/models/GetOpaClusterBaseLineListRequest.hpp>
 #include <alibabacloud/models/GetOpaClusterBaseLineListResponseBody.hpp>
 #include <alibabacloud/models/GetOpaClusterBaseLineListResponse.hpp>
 #include <alibabacloud/models/GetOpaClusterImageListRequest.hpp>
@@ -1742,6 +1797,7 @@
 #include <alibabacloud/models/GetOpaStrategyDetailNewRequest.hpp>
 #include <alibabacloud/models/GetOpaStrategyDetailNewResponseBody.hpp>
 #include <alibabacloud/models/GetOpaStrategyDetailNewResponse.hpp>
+#include <alibabacloud/models/GetOpaStrategyTemplateSummaryRequest.hpp>
 #include <alibabacloud/models/GetOpaStrategyTemplateSummaryResponseBody.hpp>
 #include <alibabacloud/models/GetOpaStrategyTemplateSummaryResponse.hpp>
 #include <alibabacloud/models/GetOssBucketScanStatisticRequest.hpp>
@@ -1753,12 +1809,16 @@
 #include <alibabacloud/models/GetPropertyScheduleConfigRequest.hpp>
 #include <alibabacloud/models/GetPropertyScheduleConfigResponseBody.hpp>
 #include <alibabacloud/models/GetPropertyScheduleConfigResponse.hpp>
+#include <alibabacloud/models/GetPublishCronRequest.hpp>
 #include <alibabacloud/models/GetPublishCronResponseBody.hpp>
 #include <alibabacloud/models/GetPublishCronResponse.hpp>
+#include <alibabacloud/models/GetRdTreeRequest.hpp>
 #include <alibabacloud/models/GetRdTreeResponseBody.hpp>
 #include <alibabacloud/models/GetRdTreeResponse.hpp>
+#include <alibabacloud/models/GetRegistryScanDayNumRequest.hpp>
 #include <alibabacloud/models/GetRegistryScanDayNumResponseBody.hpp>
 #include <alibabacloud/models/GetRegistryScanDayNumResponse.hpp>
+#include <alibabacloud/models/GetRulesCountRequest.hpp>
 #include <alibabacloud/models/GetRulesCountResponseBody.hpp>
 #include <alibabacloud/models/GetRulesCountResponse.hpp>
 #include <alibabacloud/models/GetSasContainerWebDefenseRuleRequest.hpp>
@@ -1797,11 +1857,13 @@
 #include <alibabacloud/models/GetSwitchRegionDetailRequest.hpp>
 #include <alibabacloud/models/GetSwitchRegionDetailResponseBody.hpp>
 #include <alibabacloud/models/GetSwitchRegionDetailResponse.hpp>
+#include <alibabacloud/models/GetTenantCheckAvailableRequest.hpp>
 #include <alibabacloud/models/GetTenantCheckAvailableResponseBody.hpp>
 #include <alibabacloud/models/GetTenantCheckAvailableResponse.hpp>
 #include <alibabacloud/models/GetUnknownThreatDetectStatisticRequest.hpp>
 #include <alibabacloud/models/GetUnknownThreatDetectStatisticResponseBody.hpp>
 #include <alibabacloud/models/GetUnknownThreatDetectStatisticResponse.hpp>
+#include <alibabacloud/models/GetUserLangRequest.hpp>
 #include <alibabacloud/models/GetUserLangResponseBody.hpp>
 #include <alibabacloud/models/GetUserLangResponse.hpp>
 #include <alibabacloud/models/GetValidDeductInstancesRequest.hpp>
@@ -1810,6 +1872,7 @@
 #include <alibabacloud/models/GetVirusScanConfigRequest.hpp>
 #include <alibabacloud/models/GetVirusScanConfigResponseBody.hpp>
 #include <alibabacloud/models/GetVirusScanConfigResponse.hpp>
+#include <alibabacloud/models/GetVirusScanLatestTaskStatisticRequest.hpp>
 #include <alibabacloud/models/GetVirusScanLatestTaskStatisticResponseBody.hpp>
 #include <alibabacloud/models/GetVirusScanLatestTaskStatisticResponse.hpp>
 #include <alibabacloud/models/GetVulStatisticsRequest.hpp>
@@ -1870,6 +1933,7 @@
 #include <alibabacloud/models/JoinWebLockProcessWhiteListRequest.hpp>
 #include <alibabacloud/models/JoinWebLockProcessWhiteListResponseBody.hpp>
 #include <alibabacloud/models/JoinWebLockProcessWhiteListResponse.hpp>
+#include <alibabacloud/models/ListAccountsInResourceDirectoryRequest.hpp>
 #include <alibabacloud/models/ListAccountsInResourceDirectoryResponseBody.hpp>
 #include <alibabacloud/models/ListAccountsInResourceDirectoryResponse.hpp>
 #include <alibabacloud/models/ListAegisContainerPluginRuleRequest.hpp>
@@ -1885,6 +1949,7 @@
 #include <alibabacloud/models/ListAgentlessMaliciousFilesRequest.hpp>
 #include <alibabacloud/models/ListAgentlessMaliciousFilesResponseBody.hpp>
 #include <alibabacloud/models/ListAgentlessMaliciousFilesResponse.hpp>
+#include <alibabacloud/models/ListAgentlessRegionRequest.hpp>
 #include <alibabacloud/models/ListAgentlessRegionResponseBody.hpp>
 #include <alibabacloud/models/ListAgentlessRegionResponse.hpp>
 #include <alibabacloud/models/ListAgentlessRelateMaliciousRequest.hpp>
@@ -1897,6 +1962,7 @@
 #include <alibabacloud/models/ListAgentlessTaskShrinkRequest.hpp>
 #include <alibabacloud/models/ListAgentlessTaskResponseBody.hpp>
 #include <alibabacloud/models/ListAgentlessTaskResponse.hpp>
+#include <alibabacloud/models/ListAssetCleanConfigRequest.hpp>
 #include <alibabacloud/models/ListAssetCleanConfigResponseBody.hpp>
 #include <alibabacloud/models/ListAssetCleanConfigResponse.hpp>
 #include <alibabacloud/models/ListAssetInfoPublishRequest.hpp>
@@ -1972,6 +2038,7 @@
 #include <alibabacloud/models/ListClientAlertModeRequest.hpp>
 #include <alibabacloud/models/ListClientAlertModeResponseBody.hpp>
 #include <alibabacloud/models/ListClientAlertModeResponse.hpp>
+#include <alibabacloud/models/ListClientUserDefineRuleTypesRequest.hpp>
 #include <alibabacloud/models/ListClientUserDefineRuleTypesResponseBody.hpp>
 #include <alibabacloud/models/ListClientUserDefineRuleTypesResponse.hpp>
 #include <alibabacloud/models/ListClientUserDefineRulesRequest.hpp>
@@ -2007,6 +2074,7 @@
 #include <alibabacloud/models/ListContainerDefenseRuleRequest.hpp>
 #include <alibabacloud/models/ListContainerDefenseRuleResponseBody.hpp>
 #include <alibabacloud/models/ListContainerDefenseRuleResponse.hpp>
+#include <alibabacloud/models/ListContainerDefenseRuleClustersRequest.hpp>
 #include <alibabacloud/models/ListContainerDefenseRuleClustersResponseBody.hpp>
 #include <alibabacloud/models/ListContainerDefenseRuleClustersResponse.hpp>
 #include <alibabacloud/models/ListCriteriaStrategyRequest.hpp>
@@ -2105,6 +2173,7 @@
 #include <alibabacloud/models/ListKspmInstancesRequest.hpp>
 #include <alibabacloud/models/ListKspmInstancesResponseBody.hpp>
 #include <alibabacloud/models/ListKspmInstancesResponse.hpp>
+#include <alibabacloud/models/ListLogShipperRegionsRequest.hpp>
 #include <alibabacloud/models/ListLogShipperRegionsResponseBody.hpp>
 #include <alibabacloud/models/ListLogShipperRegionsResponse.hpp>
 #include <alibabacloud/models/ListMachineAppsRequest.hpp>
@@ -2150,6 +2219,7 @@
 #include <alibabacloud/models/ListPodRiskRequest.hpp>
 #include <alibabacloud/models/ListPodRiskResponseBody.hpp>
 #include <alibabacloud/models/ListPodRiskResponse.hpp>
+#include <alibabacloud/models/ListPrivateK8sRequest.hpp>
 #include <alibabacloud/models/ListPrivateK8sResponseBody.hpp>
 #include <alibabacloud/models/ListPrivateK8sResponse.hpp>
 #include <alibabacloud/models/ListPrivateRegistryListRequest.hpp>
@@ -2161,6 +2231,7 @@
 #include <alibabacloud/models/ListPublishBatchRequest.hpp>
 #include <alibabacloud/models/ListPublishBatchResponseBody.hpp>
 #include <alibabacloud/models/ListPublishBatchResponse.hpp>
+#include <alibabacloud/models/ListRdDefaultSyncListRequest.hpp>
 #include <alibabacloud/models/ListRdDefaultSyncListResponseBody.hpp>
 #include <alibabacloud/models/ListRdDefaultSyncListResponse.hpp>
 #include <alibabacloud/models/ListRuleTargetAllRequest.hpp>
@@ -2172,11 +2243,13 @@
 #include <alibabacloud/models/ListSupportAttackPathAssetRequest.hpp>
 #include <alibabacloud/models/ListSupportAttackPathAssetResponseBody.hpp>
 #include <alibabacloud/models/ListSupportAttackPathAssetResponse.hpp>
+#include <alibabacloud/models/ListSupportObjectSuffixRequest.hpp>
 #include <alibabacloud/models/ListSupportObjectSuffixResponseBody.hpp>
 #include <alibabacloud/models/ListSupportObjectSuffixResponse.hpp>
 #include <alibabacloud/models/ListSystemAggregationRulesRequest.hpp>
 #include <alibabacloud/models/ListSystemAggregationRulesResponseBody.hpp>
 #include <alibabacloud/models/ListSystemAggregationRulesResponse.hpp>
+#include <alibabacloud/models/ListSystemClientRuleTypesRequest.hpp>
 #include <alibabacloud/models/ListSystemClientRuleTypesResponseBody.hpp>
 #include <alibabacloud/models/ListSystemClientRuleTypesResponse.hpp>
 #include <alibabacloud/models/ListSystemClientRulesRequest.hpp>
@@ -2557,6 +2630,7 @@
 #include <alibabacloud/models/QueryGroupedSecurityEventMarkMissListRequest.hpp>
 #include <alibabacloud/models/QueryGroupedSecurityEventMarkMissListResponseBody.hpp>
 #include <alibabacloud/models/QueryGroupedSecurityEventMarkMissListResponse.hpp>
+#include <alibabacloud/models/QueryGuidTaskListRequest.hpp>
 #include <alibabacloud/models/QueryGuidTaskListResponseBody.hpp>
 #include <alibabacloud/models/QueryGuidTaskListResponse.hpp>
 #include <alibabacloud/models/QueryJenkinsImageRegistryPersistenceDayRequest.hpp>
@@ -2653,11 +2727,13 @@
 #include <alibabacloud/models/StartBaselineSecurityCheckRequest.hpp>
 #include <alibabacloud/models/StartBaselineSecurityCheckResponseBody.hpp>
 #include <alibabacloud/models/StartBaselineSecurityCheckResponse.hpp>
+#include <alibabacloud/models/StartDiscoverDatabaseTaskRequest.hpp>
 #include <alibabacloud/models/StartDiscoverDatabaseTaskResponseBody.hpp>
 #include <alibabacloud/models/StartDiscoverDatabaseTaskResponse.hpp>
 #include <alibabacloud/models/StartHoneypotRequest.hpp>
 #include <alibabacloud/models/StartHoneypotResponseBody.hpp>
 #include <alibabacloud/models/StartHoneypotResponse.hpp>
+#include <alibabacloud/models/StartIdcProbeScanRequest.hpp>
 #include <alibabacloud/models/StartIdcProbeScanResponseBody.hpp>
 #include <alibabacloud/models/StartIdcProbeScanResponse.hpp>
 #include <alibabacloud/models/StartPreCheckDatabaseRequest.hpp>
@@ -2675,6 +2751,7 @@
 #include <alibabacloud/models/SubmitOperationTaskRequest.hpp>
 #include <alibabacloud/models/SubmitOperationTaskResponseBody.hpp>
 #include <alibabacloud/models/SubmitOperationTaskResponse.hpp>
+#include <alibabacloud/models/SubmitTenantCheckRequest.hpp>
 #include <alibabacloud/models/SubmitTenantCheckResponseBody.hpp>
 #include <alibabacloud/models/SubmitTenantCheckResponse.hpp>
 #include <alibabacloud/models/TriggerCheckResponseBody.hpp>

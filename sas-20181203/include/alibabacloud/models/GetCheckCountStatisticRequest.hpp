@@ -15,12 +15,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetCheckCountStatisticRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StatisticType, statisticType_);
       DARABONBA_PTR_TO_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_TO_JSON(Vendors, vendors_);
     };
     friend void from_json(const Darabonba::Json& j, GetCheckCountStatisticRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StatisticType, statisticType_);
       DARABONBA_PTR_FROM_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_FROM_JSON(Vendors, vendors_);
@@ -37,12 +39,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->lang_ == nullptr
-        && this->statisticType_ == nullptr && this->taskSources_ == nullptr && this->vendors_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->statisticType_ == nullptr && this->taskSources_ == nullptr && this->vendors_ == nullptr; };
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
     inline string getLang() const { DARABONBA_PTR_GET_DEFAULT(lang_, "") };
     inline GetCheckCountStatisticRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetCheckCountStatisticRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // statisticType Field Functions 
@@ -71,21 +80,20 @@ namespace Models
 
 
   protected:
-    // Language parameter
+    // The language parameter.
     shared_ptr<string> lang_ {};
-    // The type of the statistics. Valid values:
-    // 
-    // - **user**: the top five users that are granted excessive permissions.
-    // 
-    // - **role**: the top five roles that are granted excessive permissions.
-    // 
-    // - **instance**: the top five cloud services on which risks are detected.
-    // 
-    // - **host**: the top five servers on which baseline risks are detected.
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The data statistics type. Valid values:
+    // - **user**: The top 5 over-authorized users.
+    // - **role**: The top 5 over-authorized roles.
+    // - **instance**: The top 5 risky cloud services.
+    // - **host**: The top 5 servers with baseline risks.
     shared_ptr<string> statisticType_ {};
-    // Task source.
+    // The task sources.
     shared_ptr<vector<string>> taskSources_ {};
-    // The cloud service providers.
+    // The list of cloud providers.
     shared_ptr<vector<string>> vendors_ {};
   };
 

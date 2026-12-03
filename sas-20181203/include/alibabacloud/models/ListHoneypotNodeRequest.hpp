@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The number of the page to return.
+    // The page number for the paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The ID of the management node.
+    // The ID of the node.
     shared_ptr<string> nodeId_ {};
     // The name of the management node.
     shared_ptr<string> nodeName_ {};
-    // The number of entries to return on each page.
+    // The maximum number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
   };
 

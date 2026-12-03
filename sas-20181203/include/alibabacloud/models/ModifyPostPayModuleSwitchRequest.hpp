@@ -53,8 +53,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AntiRansomware, antiRansomware_);
         DARABONBA_PTR_TO_JSON(BasicService, basicService_);
         DARABONBA_PTR_TO_JSON(Cspm, cspm_);
+        DARABONBA_PTR_TO_JSON(CspmInstance, cspmInstance_);
         DARABONBA_PTR_TO_JSON(Ctdr, ctdr_);
         DARABONBA_PTR_TO_JSON(CtdrStorage, ctdrStorage_);
+        DARABONBA_PTR_TO_JSON(ImageScan, imageScan_);
         DARABONBA_PTR_TO_JSON(PostHost, postHost_);
         DARABONBA_PTR_TO_JSON(Rasp, rasp_);
         DARABONBA_PTR_TO_JSON(Sdk, sdk_);
@@ -68,8 +70,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AntiRansomware, antiRansomware_);
         DARABONBA_PTR_FROM_JSON(BasicService, basicService_);
         DARABONBA_PTR_FROM_JSON(Cspm, cspm_);
+        DARABONBA_PTR_FROM_JSON(CspmInstance, cspmInstance_);
         DARABONBA_PTR_FROM_JSON(Ctdr, ctdr_);
         DARABONBA_PTR_FROM_JSON(CtdrStorage, ctdrStorage_);
+        DARABONBA_PTR_FROM_JSON(ImageScan, imageScan_);
         DARABONBA_PTR_FROM_JSON(PostHost, postHost_);
         DARABONBA_PTR_FROM_JSON(Rasp, rasp_);
         DARABONBA_PTR_FROM_JSON(Sdk, sdk_);
@@ -89,9 +93,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->agentless_ == nullptr
-        && this->aiDigital_ == nullptr && this->antiRansomware_ == nullptr && this->basicService_ == nullptr && this->cspm_ == nullptr && this->ctdr_ == nullptr
-        && this->ctdrStorage_ == nullptr && this->postHost_ == nullptr && this->rasp_ == nullptr && this->sdk_ == nullptr && this->serverless_ == nullptr
-        && this->vul_ == nullptr && this->webLock_ == nullptr; };
+        && this->aiDigital_ == nullptr && this->antiRansomware_ == nullptr && this->basicService_ == nullptr && this->cspm_ == nullptr && this->cspmInstance_ == nullptr
+        && this->ctdr_ == nullptr && this->ctdrStorage_ == nullptr && this->imageScan_ == nullptr && this->postHost_ == nullptr && this->rasp_ == nullptr
+        && this->sdk_ == nullptr && this->serverless_ == nullptr && this->vul_ == nullptr && this->webLock_ == nullptr; };
       // agentless Field Functions 
       bool hasAgentless() const { return this->agentless_ != nullptr;};
       void deleteAgentless() { this->agentless_ = nullptr;};
@@ -127,6 +131,13 @@ namespace Models
       inline PostPayModuleSwitchObj& setCspm(int32_t cspm) { DARABONBA_PTR_SET_VALUE(cspm_, cspm) };
 
 
+      // cspmInstance Field Functions 
+      bool hasCspmInstance() const { return this->cspmInstance_ != nullptr;};
+      void deleteCspmInstance() { this->cspmInstance_ = nullptr;};
+      inline int32_t getCspmInstance() const { DARABONBA_PTR_GET_DEFAULT(cspmInstance_, 0) };
+      inline PostPayModuleSwitchObj& setCspmInstance(int32_t cspmInstance) { DARABONBA_PTR_SET_VALUE(cspmInstance_, cspmInstance) };
+
+
       // ctdr Field Functions 
       bool hasCtdr() const { return this->ctdr_ != nullptr;};
       void deleteCtdr() { this->ctdr_ = nullptr;};
@@ -139,6 +150,13 @@ namespace Models
       void deleteCtdrStorage() { this->ctdrStorage_ = nullptr;};
       inline int32_t getCtdrStorage() const { DARABONBA_PTR_GET_DEFAULT(ctdrStorage_, 0) };
       inline PostPayModuleSwitchObj& setCtdrStorage(int32_t ctdrStorage) { DARABONBA_PTR_SET_VALUE(ctdrStorage_, ctdrStorage) };
+
+
+      // imageScan Field Functions 
+      bool hasImageScan() const { return this->imageScan_ != nullptr;};
+      void deleteImageScan() { this->imageScan_ = nullptr;};
+      inline int32_t getImageScan() const { DARABONBA_PTR_GET_DEFAULT(imageScan_, 0) };
+      inline PostPayModuleSwitchObj& setImageScan(int32_t imageScan) { DARABONBA_PTR_SET_VALUE(imageScan_, imageScan) };
 
 
       // postHost Field Functions 
@@ -184,11 +202,11 @@ namespace Models
 
 
     protected:
-      // The Agentless detection module. Valid values:
+      // The agentless detection module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> agentless_ {};
-      // The AI digitalization feature.
+      // The AI digital human module.
       shared_ptr<int32_t> aiDigital_ {};
       // The anti-ransomware module. Valid values:
       // - **0**: disabled
@@ -198,13 +216,17 @@ namespace Models
       // - **0**: disabled
       // - **1**: enabled
       // 
-      // >Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are in shutdown, this module is in shutdown.
+      // >Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
       shared_ptr<int32_t> basicService_ {};
       // The cloud security configuration check module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> cspm_ {};
-      // The Cloud Threat Detection and Response (CTDR) module. Valid values:
+      // The Agentic cloud security configuration check module. Valid values:
+      // - **0**: disabled
+      // - **1**: enabled
+      shared_ptr<int32_t> cspmInstance_ {};
+      // The threat analysis and response module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> ctdr_ {};
@@ -212,6 +234,10 @@ namespace Models
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> ctdrStorage_ {};
+      // The image scan module. Valid values:
+      // - **0**: disabled
+      // - **1**: enabled
+      shared_ptr<int32_t> imageScan_ {};
       // The host and container security module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
@@ -224,11 +250,11 @@ namespace Models
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> sdk_ {};
-      // The Serverless security module. Valid values:
+      // The serverless security module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> serverless_ {};
-      // The vulnerability remediation module. Valid values:
+      // The vulnerability fixing module. Valid values:
       // - **0**: disabled
       // - **1**: enabled
       shared_ptr<int32_t> vul_ {};
@@ -276,9 +302,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable automatic binding of new assets to EDR. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
       shared_ptr<int32_t> autoBind_ {};
       // The authorized quota for EDR hosts.
       shared_ptr<int64_t> EDR_HOST_USAGE_ {};
@@ -355,17 +379,15 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run on the request. Valid values:
-    // - **true**: Performs a dry run only and does not perform the actual operation.
-    // - **false**: Performs the actual operation.
+    // Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
     shared_ptr<bool> dryRun_ {};
-    // The switch configuration of the EDR module.
+    // The switch configurations for the EDR module.
     shared_ptr<ModifyPostPayModuleSwitchRequest::EdrModuleSwitch> edrModuleSwitch_ {};
-    // Specifies whether to enable the free trial. Default value: false. You cannot modify this parameter.
+    // Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
     shared_ptr<bool> freeTrial_ {};
-    // Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:
+    // Specifies whether to automatically bind new assets to host and container protection. Valid values:
     // 
     // - **0**: disabled
     // - **1**: enabled
@@ -379,28 +401,28 @@ namespace Models
     shared_ptr<int32_t> postPaidHostAutoBindVersion_ {};
     // The pay-as-you-go instance ID. This parameter is required.
     // 
-    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
+    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
     shared_ptr<string> postPayInstanceId_ {};
     // The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
     // - Key:
-    //   - **VUL**: Vulnerability remediation module
-    //   - **CSPM**: Cloud Security Posture Management (CSPM) module
-    //   - **AGENTLESS**: Agentless detection module
-    //   - **SERVERLESS**: Serverless security module
-    //   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
-    //   - **POST_HOST**: Host and container security module
-    //   - **SDK**: Malicious file detection SDK module
-    //   - **RASP**: Application protection module
-    //   - **CTDR_STORAGE**: Log management module
-    //   - **ANTI_RANSOMWARE**: Anti-ransomware module
+    //   - **VUL**: vulnerability fixing module
+    //   - **CSPM**: cloud security posture management module
+    //   - **AGENTLESS**: agentless detection module
+    //   - **SERVERLESS**: serverless security module
+    //   - **CTDR**: threat analysis and response module
+    //   - **POST_HOST**: host and container security module
+    //   - **SDK**: malicious file detection SDK module
+    //   - **RASP**: application protection module
+    //   - **CTDR_STORAGE**: log management module
+    //   - **ANTI_RANSOMWARE**: anti-ransomware management
     // - Value: 0 indicates disabled, and 1 indicates enabled.
     // 
     // > The values of modules that are not specified remain unchanged.
     // 
-    // <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+    // <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<string> postPayModuleSwitch_ {};
-    // The switch status of pay-as-you-go modules.
-    // >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+    // The switches of pay-as-you-go modules.
+    // >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<ModifyPostPayModuleSwitchRequest::PostPayModuleSwitchObj> postPayModuleSwitchObj_ {};
   };
 

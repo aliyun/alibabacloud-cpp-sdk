@@ -77,16 +77,16 @@ namespace Models
   protected:
     // The asset selection identifier.
     shared_ptr<string> assetSelectionType_ {};
-    // The number of days to continue learning after the model is initially created.
+    // The number of days to learn after the model is initially created.
     shared_ptr<int32_t> durationDaysAfterInit_ {};
     // The number of days without new processes before the model stops.
     shared_ptr<int32_t> durationDaysAfterStop_ {};
-    // The Policy Name.
+    // The policy name.
     shared_ptr<string> name_ {};
     // The whitelist mode. Valid values:
     // 
-    // - **hash**: The process hash.
-    // - **path**: The process path.
+    // - **hash**: process hash
+    // - **path**: process path
     shared_ptr<string> studyMode_ {};
   };
 

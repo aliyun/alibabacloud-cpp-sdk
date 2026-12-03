@@ -53,8 +53,7 @@ namespace Models
     // - zh: Chinese
     // - en: English
     shared_ptr<string> lang_ {};
-    // The ID of the management node.
-    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+    // The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};

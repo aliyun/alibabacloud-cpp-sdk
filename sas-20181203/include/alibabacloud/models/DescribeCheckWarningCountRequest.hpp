@@ -13,13 +13,11 @@ namespace Models
   class DescribeCheckWarningCountRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeCheckWarningCountRequest& obj) { 
-      DARABONBA_PTR_TO_JSON(AliUid, aliUid_);
       DARABONBA_PTR_TO_JSON(CheckId, checkId_);
       DARABONBA_PTR_TO_JSON(RiskId, riskId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeCheckWarningCountRequest& obj) { 
-      DARABONBA_PTR_FROM_JSON(AliUid, aliUid_);
       DARABONBA_PTR_FROM_JSON(CheckId, checkId_);
       DARABONBA_PTR_FROM_JSON(RiskId, riskId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -35,15 +33,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->aliUid_ == nullptr
-        && this->checkId_ == nullptr && this->riskId_ == nullptr && this->status_ == nullptr; };
-    // aliUid Field Functions 
-    bool hasAliUid() const { return this->aliUid_ != nullptr;};
-    void deleteAliUid() { this->aliUid_ = nullptr;};
-    inline int64_t getAliUid() const { DARABONBA_PTR_GET_DEFAULT(aliUid_, 0L) };
-    inline DescribeCheckWarningCountRequest& setAliUid(int64_t aliUid) { DARABONBA_PTR_SET_VALUE(aliUid_, aliUid) };
-
-
+    virtual bool empty() const override { return this->checkId_ == nullptr
+        && this->riskId_ == nullptr && this->status_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -66,22 +57,19 @@ namespace Models
 
 
   protected:
-    // The ID of the Alibaba Cloud account.
-    shared_ptr<int64_t> aliUid_ {};
     // The ID of the check item.
     // 
-    // >  You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to query the IDs of check items.
+    // > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the ID of the check item.
     shared_ptr<int64_t> checkId_ {};
     // The ID of the risk item.
     // 
-    // >  You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
+    // > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
     shared_ptr<int64_t> riskId_ {};
-    // The status of the check item. Valid values:
-    // 
-    // *   **1**: failed
-    // *   **2**: verifying
-    // *   **3**: passed
-    // *   **6**: ignored
+    // The status of the check item alert.
+    // - **1**: Failed.
+    // - **2**: Verifying.
+    // - **3**: Passed.
+    // - **6**: Ignored.
     shared_ptr<int32_t> status_ {};
   };
 

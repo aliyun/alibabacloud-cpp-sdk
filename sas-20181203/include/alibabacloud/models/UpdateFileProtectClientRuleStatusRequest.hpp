@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateFileProtectClientRuleStatusRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_TO_JSON(ExcludeIdList, excludeIdList_);
+      DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(IdList, idList_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
@@ -26,6 +27,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, UpdateFileProtectClientRuleStatusRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AlertLevel, alertLevel_);
       DARABONBA_PTR_FROM_JSON(ExcludeIdList, excludeIdList_);
+      DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(IdList, idList_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
-        && this->excludeIdList_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr && this->ruleName_ == nullptr
-        && this->selectAll_ == nullptr && this->status_ == nullptr; };
+        && this->excludeIdList_ == nullptr && this->fileName_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr
+        && this->ruleName_ == nullptr && this->selectAll_ == nullptr && this->status_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -61,6 +63,13 @@ namespace Models
     inline vector<int64_t> getExcludeIdList() { DARABONBA_PTR_GET(excludeIdList_, vector<int64_t>) };
     inline UpdateFileProtectClientRuleStatusRequest& setExcludeIdList(const vector<int64_t> & excludeIdList) { DARABONBA_PTR_SET_VALUE(excludeIdList_, excludeIdList) };
     inline UpdateFileProtectClientRuleStatusRequest& setExcludeIdList(vector<int64_t> && excludeIdList) { DARABONBA_PTR_SET_RVALUE(excludeIdList_, excludeIdList) };
+
+
+    // fileName Field Functions 
+    bool hasFileName() const { return this->fileName_ != nullptr;};
+    void deleteFileName() { this->fileName_ = nullptr;};
+    inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+    inline UpdateFileProtectClientRuleStatusRequest& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
     // idList Field Functions 
@@ -116,18 +125,20 @@ namespace Models
     // 
     // - 2: Suspicious.
     // 
-    // - 3: High-risk.
+    // - 3: High risk.
     shared_ptr<int32_t> alertLevel_ {};
     // The list of excluded rule IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
+    // The name of the file.
+    shared_ptr<string> fileName_ {};
     // The list of rule IDs.
     shared_ptr<vector<int64_t>> idList_ {};
-    // The operating system type. Valid values:
+    // The type of the operating system. Valid values:
     // 
     // - **windows**: Windows.
     // - **linux**: Linux.
     shared_ptr<string> platform_ {};
-    // The rule action. Valid values:
+    // The action of the rule. Valid values:
     // 
     // - **block**: Block.
     // 
@@ -135,9 +146,9 @@ namespace Models
     // 
     // - **pass**: Allow.
     shared_ptr<string> ruleAction_ {};
-    // The rule name.
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
-    // Specifies whether to select all rules.
+    // Specifies whether to select all.
     // 
     // This parameter is required.
     shared_ptr<bool> selectAll_ {};

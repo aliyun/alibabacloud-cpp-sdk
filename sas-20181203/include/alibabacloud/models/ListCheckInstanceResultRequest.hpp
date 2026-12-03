@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(RegionIdKey, regionIdKey_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SortTypes, sortTypes_);
       DARABONBA_PTR_TO_JSON(Statuses, statuses_);
     };
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(RegionIdKey, regionIdKey_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SortTypes, sortTypes_);
       DARABONBA_PTR_FROM_JSON(Statuses, statuses_);
     };
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
         && this->currentPage_ == nullptr && this->instanceIdKey_ == nullptr && this->instanceIds_ == nullptr && this->instanceNameKey_ == nullptr && this->lang_ == nullptr
-        && this->pageSize_ == nullptr && this->regionIdKey_ == nullptr && this->sortTypes_ == nullptr && this->statuses_ == nullptr; };
+        && this->pageSize_ == nullptr && this->regionIdKey_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sortTypes_ == nullptr && this->statuses_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -109,6 +111,13 @@ namespace Models
     inline ListCheckInstanceResultRequest& setRegionIdKey(string regionIdKey) { DARABONBA_PTR_SET_VALUE(regionIdKey_, regionIdKey) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCheckInstanceResultRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sortTypes Field Functions 
     bool hasSortTypes() const { return this->sortTypes_ != nullptr;};
     void deleteSortTypes() { this->sortTypes_ = nullptr;};
@@ -132,22 +141,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
-    // The page number of the current page for a paging query.
+    // The page number of the current page returned for a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The instance ID for the check item.
+    // The instance ID of the check item.
     shared_ptr<string> instanceIdKey_ {};
     // The instance IDs of the cloud services to query.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The instance name for the check item.
+    // The name of the instance for the check item.
     shared_ptr<string> instanceNameKey_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The maximum number of entries to return on each page for a paging query. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the instance.
     shared_ptr<string> regionIdKey_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The sort types for the check items.
     shared_ptr<vector<string>> sortTypes_ {};
     // The statuses of the check items.

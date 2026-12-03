@@ -62,7 +62,7 @@ namespace Models
   protected:
     // The list of alert whitelist rule IDs.
     shared_ptr<vector<int64_t>> ids_ {};
-    // The Alibaba Cloud account ID of the member accounts in the resource folder.
+    // The ID of the Alibaba Cloud account to which the member account in the resource directory belongs.
     // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

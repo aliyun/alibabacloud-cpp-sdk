@@ -114,22 +114,22 @@ namespace Models
     protected:
       // Specifies whether to bind the port. Valid values:
       // 
-      // - **true**: The port is bound.
-      // - **false**: The port is not bound.
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> bindPort_ {};
-      // The end port of the probe listener.
+      // The end port for probe listening.
       shared_ptr<int32_t> endPort_ {};
       // Specifies whether the port is fixed. Valid values:
       // 
-      // - **true**: The port is fixed.
-      // - **false**: The port is not fixed.
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> fixed_ {};
       // The protocol type. Valid values:
       // 
-      // - **tcp**: TCP protocol.
-      // - **udp**: UDP protocol.
+      // - **tcp**: TCP.
+      // - **udp**: UDP.
       shared_ptr<string> proto_ {};
-      // The start port of the probe listener.
+      // The start port for probe listening.
       shared_ptr<int32_t> startPort_ {};
       // The destination port.
       shared_ptr<int32_t> targetPort_ {};
@@ -179,19 +179,19 @@ namespace Models
   protected:
     // The list of port bindings.
     shared_ptr<vector<CreateHoneypotProbeBindRequest::BindPortList>> bindPortList_ {};
-    // The honeypot ID.
-    // > Call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
-    // This parameter is required. If this parameter is not specified, the API returns InternalError (400).
+    // The ID of the honeypot.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
+    // This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
     shared_ptr<string> honeypotId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The probe ID.
-    // >Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
-    // This parameter is required. If this parameter is not specified, the API returns InvalidParam (400).
+    // The ID of the probe.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+    // This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
     shared_ptr<string> probeId_ {};
-    // The list of listener IP addresses.
+    // The list of listening IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};
   };
 
