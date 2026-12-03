@@ -5241,6 +5241,10 @@ SendLogisticsSmsResponse Client::sendLogisticsSms(const SendLogisticsSmsRequest 
 SendRCSResponse Client::sendRCSWithOptions(const SendRCSRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasFallbackStrategy()) {
+    query["FallbackStrategy"] = request.getFallbackStrategy();
+  }
+
   if (!!request.hasOutId()) {
     query["OutId"] = request.getOutId();
   }
