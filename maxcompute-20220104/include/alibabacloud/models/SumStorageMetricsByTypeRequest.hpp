@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+    // The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
     shared_ptr<int64_t> endDate_ {};
-    // The instance name.
+    // The instance names.
     shared_ptr<vector<string>> projectNames_ {};
-    // The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+    // The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
     shared_ptr<int64_t> startDate_ {};
-    // The statistics type. Valid values:
+    // The statistical type. Valid values:
     // - PROJECT: instance.
     // - STORAGE_TYPE: storage type.
     shared_ptr<string> statsType_ {};

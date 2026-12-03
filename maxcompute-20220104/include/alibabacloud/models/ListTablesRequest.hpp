@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // Specifies the marker after which the returned list begins.
+    // Specifies the marker from which results are returned in alphabetical order.
     shared_ptr<string> marker_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of results to return per page.
     shared_ptr<int32_t> maxItem_ {};
-    // The names of the returned resources. The names must start with the value specified by the prefix parameter. If the prefix parameter is set to a, the names of the returned resources must start with a.
+    // Specifies the prefix for the returned resource names. Only resources whose names start with the specified prefix are returned. For example, if the prefix is a, all returned resource names start with a.
     shared_ptr<string> prefix_ {};
-    // The name of the schema.
+    // The schema name.
     shared_ptr<string> schemaName_ {};
-    // The type of the table.
+    // The table type.
     shared_ptr<string> type_ {};
   };
 

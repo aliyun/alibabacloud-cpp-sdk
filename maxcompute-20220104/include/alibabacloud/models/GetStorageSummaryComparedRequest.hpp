@@ -79,10 +79,12 @@ namespace Models
 
   protected:
     // The start date.
+    // The format is YYYYMMDD.
     // 
     // This parameter is required.
     shared_ptr<string> beginDate_ {};
     // The end date.
+    // The format is YYYYMMDD.
     // 
     // This parameter is required.
     shared_ptr<string> endDate_ {};
@@ -90,7 +92,7 @@ namespace Models
     shared_ptr<vector<string>> projects_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The tenant ID. You can log on to the MaxCompute console and choose **Tenant Property** in the navigation pane on the left to view the tenant ID.
+    // The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
     shared_ptr<string> tenantId_ {};
   };
 

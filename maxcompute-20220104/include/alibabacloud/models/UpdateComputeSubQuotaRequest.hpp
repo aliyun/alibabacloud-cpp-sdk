@@ -127,27 +127,25 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable the priority feature.
+        // Specifies whether to enable priority.
         shared_ptr<bool> enablePriority_ {};
-        // Specifies whether the quota is strongly exclusive.
+        // Specifies whether the resources are exclusive.
         shared_ptr<bool> forceReservedMin_ {};
-        // The value of minCU in Reserved CUs.
-        // 
-        // > The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.
+        // The upper limit of reserved CUs.
+        // > - The maxCU value of a secondary quota cannot exceed the maxCU value of the primary quota.
         // 
         // This parameter is required.
         shared_ptr<int64_t> maxCU_ {};
-        // The value of maxCU in Reserved CUs.
-        // 
-        // > - The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.
-        // >
-        // > - The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
+        // The guaranteed reserved CUs.
+        // > 
+        // > - The minCU value of a secondary quota cannot exceed its own maxCU value.
+        // > - The sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.
         // 
         // This parameter is required.
         shared_ptr<int64_t> minCU_ {};
-        // Scheduling policy of the quota.
+        // The scheduling policy.
         shared_ptr<string> schedulerType_ {};
-        // The upper limit for CUs that can be concurrently used by a job scheduled to the quota.
+        // The CU limit for a single job.
         shared_ptr<int64_t> singleJobCULimit_ {};
       };
 
@@ -177,15 +175,13 @@ namespace Models
 
 
     protected:
-      // The nickname of the level-2 quota.
+      // The nickname of the secondary quota. Nicknames in the same request must be unique.
       // 
       // This parameter is required.
       shared_ptr<string> nickName_ {};
-      // The parameters of the level-2 quota.
+      // The compute resource configuration of the secondary quota. The value of minCU cannot be greater than the value of maxCU for the same secondary quota, and the sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.
       shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
-      // The type of quota.
-      // 
-      // > - FUXI_OFFLINE(default) : Quotas of this type are used to run batch jobs.
+      // The quota type.
       shared_ptr<string> type_ {};
     };
 
@@ -200,7 +196,7 @@ namespace Models
 
 
   protected:
-    // The list of level-2 quotas.
+    // The complete list of target secondary quotas. Each item must contain a unique nickName and the compute resource parameter. If you submit an empty list or omit this list, the system processes it as an empty target list.
     shared_ptr<vector<UpdateComputeSubQuotaRequest::SubQuotaInfoList>> subQuotaInfoList_ {};
   };
 

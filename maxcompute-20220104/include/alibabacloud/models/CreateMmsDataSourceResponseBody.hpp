@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<int64_t> dataSourceId_ {};
     };
 

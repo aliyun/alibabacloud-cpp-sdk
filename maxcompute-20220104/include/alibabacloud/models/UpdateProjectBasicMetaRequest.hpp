@@ -111,11 +111,11 @@ namespace Models
 
       protected:
         // The lifecycle type. Valid values:
-        // - **mandatory**: The Lifecycle clause is required. You must configure the lifecycle of a table.
-        // - **optional**: The Lifecycle clause is optional when you create a table. If the lifecycle of a table is not configured, the table is permanently valid.
-        // - **inherit**: If the lifecycle of a table is not configured when you create a table, the lifecycle of the table is set to the value of odps.table.lifecycle.value.
+        // - **mandatory**: The Lifecycle clause is required. You must specify a lifecycle for the table.
+        // - **optional**: The Lifecycle clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.
+        // - **inherit**: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is set to the value of odps.table.lifecycle.value.
         shared_ptr<string> type_ {};
-        // The lifecycle of a table. Unit: days. Valid values: 1 to 37231. Default value: 37231.
+        // The lifecycle of the table. Unit: days. Valid values: 1 to 37231. Default value: 37231.
         shared_ptr<string> value_ {};
       };
 
@@ -166,13 +166,13 @@ namespace Models
 
 
       protected:
-        // The data encryption algorithm. The supported encryption algorithms include AES256, AESCTR, and RC4.
+        // The data encryption algorithm. The encryption algorithms supported by the key include AES256, AESCTR, and RC4.
         shared_ptr<string> algorithm_ {};
-        // Specifies whether to enable data encryption for the project. For more information about data encryption, see
-        // <props="china">[Storage Encryption](https://help.aliyun.com/zh/maxcompute/security-and-compliance/storage-encryption)
-        // <props="intl">[Storage Encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
+        // Specifies whether data encryption is enabled for the project. For more information about data encryption, see
+        // <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
+        // <props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
         shared_ptr<bool> enable_ {};
-        // The type of key used for data encryption, including the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key (MaxCompute Default Key) is a default key created internally by MaxCompute.
+        // The type of key used for data encryption, including the default key (MaxCompute Default Key) and bring your own key (BYOK). A MaxCompute Default Key is a default key created internally by MaxCompute.
         shared_ptr<string> key_ {};
       };
 
@@ -269,42 +269,42 @@ namespace Models
 
 
     protected:
-      // Specifies whether to allow full table scans in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.
+      // Specifies whether full table scans are allowed in the project workspace. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.
       shared_ptr<bool> allowFullScan_ {};
+      // Specifies whether data masking is enabled.
       shared_ptr<bool> enableDataMasking_ {};
-      // Specifies whether to enable the Decimal data type of MaxCompute 2.0 for the project.
+      // Specifies whether the DECIMAL data type of MaxCompute 2.0 is enabled for the project.
       shared_ptr<bool> enableDecimal2_ {};
+      // Specifies whether disaster recovery is enabled.
       shared_ptr<bool> enableDr_ {};
-      // Specifies whether to enable resource group routing for the data transfer service.
-      // - true: The data transfer tasks submitted by this project use the bound data transfer service resource group by default.
-      // - false: The data transfer tasks submitted by this project use the shared data transfer service resource group by default.
+      // Specifies whether EPS resource group routing for the data transfer service is enabled.
+      // - true: Data transfer nodes committed by default for this project use the attached EPS resource group of the data transfer service.
+      // - false: Data transfer nodes committed by default for this project use the shared EPS resource group of the data transfer service.
       shared_ptr<bool> enableTunnelQuotaRoute_ {};
       // The storage encryption properties.
       shared_ptr<Properties::Encryption> encryption_ {};
-      // The number of days to retain backup data. During this period, you can restore the current version to any backed-up data version.
-      // Valid values: [0, 30]. Default value: 1. A value of 0 indicates that the backup feature is disabled.
+      // The number of days to retain backup data. During this period, you can restore the current version to any backed-up data version. Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
       shared_ptr<int64_t> retentionDays_ {};
-      // The maximum threshold for a single SQL statement consumption.
-      // Unit: scan volume (GB) × complexity.
+      // The maximum threshold for single SQL consumption. Unit: scanned data volume (GB) × complexity.
       shared_ptr<string> sqlMeteringMax_ {};
-      // The lifecycle properties of tables.
+      // The lifecycle properties of the table.
       shared_ptr<Properties::TableLifecycle> tableLifecycle_ {};
-      // The time zone of the project, which is the `odps.sql.timezone` property.
+      // The time zone of the project, which is the odps.sql.timezone property.
       shared_ptr<string> timezone_ {};
-      // The <props="china">[Data Transfer Service](https://help.aliyun.com/zh/maxcompute/user-guide/overview-of-dts)
-      // <props="intl">[Data Transfer Service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) resource group bound to the project.
+      // The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
+      // <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
       // 
-      // - Default (shared data transfer service resource group): The project is not allowed to use subscription-based data transfer service resource groups. Regardless of the default data transfer service resource group setting, data transfer tasks submitted by this project automatically use the Default resource group.
+      // - Default (shared EPS resource group of the data transfer service): The project is not allowed to use a data transfer service (subscription) EPS resource group. Regardless of the default data transfer service EPS resource group setting, data transfer nodes committed by default for this project automatically use the Default EPS resource group.
       // 
-      // - Subscription-based data transfer service resource group: The project is allowed to use subscription-based data transfer service resource groups.
+      // - Data transfer service (subscription) EPS resource group: The project is allowed to use a data transfer service (subscription) EPS resource group.
       shared_ptr<string> tunnelQuota_ {};
-      // The data type edition. Valid values:
-      // - **1**: Edition 1.0
-      // - **2**: Edition 2.0
-      // - **hive**: Hive-compatible type
+      // The data type version. Valid values:
+      // - **1**: Version 1.0.
+      // - **2**: Version 2.0.
+      // - **hive**: Hive-compatible type.
       // 
-      // For more information about the differences among the three data type editions, see <props="china">[Data Type Editions](https://help.aliyun.com/zh/maxcompute/user-guide/data-type-editions)
-      // <props="intl">[Data Type Editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
+      // For more information about the differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
+      // <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
       shared_ptr<string> typeSystem_ {};
     };
 
@@ -327,7 +327,7 @@ namespace Models
 
 
   protected:
-    // The project description.
+    // The description of the project.
     shared_ptr<string> comment_ {};
     // The basic properties of the project.
     shared_ptr<UpdateProjectBasicMetaRequest::Properties> properties_ {};

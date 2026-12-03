@@ -167,11 +167,13 @@ namespace Models
             class Parameter : public Darabonba::Model {
             public:
               friend void to_json(Darabonba::Json& j, const Parameter& obj) { 
+                DARABONBA_PTR_TO_JSON(autoScaleCPULimit, autoScaleCPULimit_);
                 DARABONBA_PTR_TO_JSON(elasticReservedCU, elasticReservedCU_);
                 DARABONBA_PTR_TO_JSON(maxCU, maxCU_);
                 DARABONBA_PTR_TO_JSON(minCU, minCU_);
               };
               friend void from_json(const Darabonba::Json& j, Parameter& obj) { 
+                DARABONBA_PTR_FROM_JSON(autoScaleCPULimit, autoScaleCPULimit_);
                 DARABONBA_PTR_FROM_JSON(elasticReservedCU, elasticReservedCU_);
                 DARABONBA_PTR_FROM_JSON(maxCU, maxCU_);
                 DARABONBA_PTR_FROM_JSON(minCU, minCU_);
@@ -187,8 +189,15 @@ namespace Models
               };
               virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
               virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-              virtual bool empty() const override { return this->elasticReservedCU_ == nullptr
-        && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+              virtual bool empty() const override { return this->autoScaleCPULimit_ == nullptr
+        && this->elasticReservedCU_ == nullptr && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+              // autoScaleCPULimit Field Functions 
+              bool hasAutoScaleCPULimit() const { return this->autoScaleCPULimit_ != nullptr;};
+              void deleteAutoScaleCPULimit() { this->autoScaleCPULimit_ = nullptr;};
+              inline int64_t getAutoScaleCPULimit() const { DARABONBA_PTR_GET_DEFAULT(autoScaleCPULimit_, 0L) };
+              inline Parameter& setAutoScaleCPULimit(int64_t autoScaleCPULimit) { DARABONBA_PTR_SET_VALUE(autoScaleCPULimit_, autoScaleCPULimit) };
+
+
               // elasticReservedCU Field Functions 
               bool hasElasticReservedCU() const { return this->elasticReservedCU_ != nullptr;};
               void deleteElasticReservedCU() { this->elasticReservedCU_ = nullptr;};
@@ -211,8 +220,13 @@ namespace Models
 
 
             protected:
+              // The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.
+              shared_ptr<int64_t> autoScaleCPULimit_ {};
+              // The number of elastic reserved CUs.
               shared_ptr<int64_t> elasticReservedCU_ {};
+              // The maximum number of CUs.
               shared_ptr<int64_t> maxCU_ {};
+              // The minimum number of CUs.
               shared_ptr<int64_t> minCU_ {};
             };
 
@@ -309,9 +323,9 @@ namespace Models
           protected:
             // The cluster ID.
             shared_ptr<string> cluster_ {};
-            // The time when the quota was created.
+            // The creation time. The value is a UNIX timestamp in milliseconds.
             shared_ptr<int64_t> createTime_ {};
-            // The creator of the resource. This is the UID of an Alibaba Cloud account.
+            // The UID of the Alibaba Cloud account that created the resource.
             shared_ptr<string> creatorId_ {};
             // The ID of the level-2 quota.
             shared_ptr<string> id_ {};
@@ -336,11 +350,13 @@ namespace Models
           class Parameter : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const Parameter& obj) { 
+              DARABONBA_PTR_TO_JSON(autoScaleCPULimit, autoScaleCPULimit_);
               DARABONBA_PTR_TO_JSON(elasticReservedCU, elasticReservedCU_);
               DARABONBA_PTR_TO_JSON(maxCU, maxCU_);
               DARABONBA_PTR_TO_JSON(minCU, minCU_);
             };
             friend void from_json(const Darabonba::Json& j, Parameter& obj) { 
+              DARABONBA_PTR_FROM_JSON(autoScaleCPULimit, autoScaleCPULimit_);
               DARABONBA_PTR_FROM_JSON(elasticReservedCU, elasticReservedCU_);
               DARABONBA_PTR_FROM_JSON(maxCU, maxCU_);
               DARABONBA_PTR_FROM_JSON(minCU, minCU_);
@@ -356,8 +372,15 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->elasticReservedCU_ == nullptr
-        && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+            virtual bool empty() const override { return this->autoScaleCPULimit_ == nullptr
+        && this->elasticReservedCU_ == nullptr && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+            // autoScaleCPULimit Field Functions 
+            bool hasAutoScaleCPULimit() const { return this->autoScaleCPULimit_ != nullptr;};
+            void deleteAutoScaleCPULimit() { this->autoScaleCPULimit_ = nullptr;};
+            inline int64_t getAutoScaleCPULimit() const { DARABONBA_PTR_GET_DEFAULT(autoScaleCPULimit_, 0L) };
+            inline Parameter& setAutoScaleCPULimit(int64_t autoScaleCPULimit) { DARABONBA_PTR_SET_VALUE(autoScaleCPULimit_, autoScaleCPULimit) };
+
+
             // elasticReservedCU Field Functions 
             bool hasElasticReservedCU() const { return this->elasticReservedCU_ != nullptr;};
             void deleteElasticReservedCU() { this->elasticReservedCU_ = nullptr;};
@@ -380,8 +403,13 @@ namespace Models
 
 
           protected:
+            // The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.
+            shared_ptr<int64_t> autoScaleCPULimit_ {};
+            // The number of elastic reserved CUs.
             shared_ptr<int64_t> elasticReservedCU_ {};
+            // The maximum number of CUs.
             shared_ptr<int64_t> maxCU_ {};
+            // The minimum number of CUs.
             shared_ptr<int64_t> minCU_ {};
           };
 
@@ -487,9 +515,9 @@ namespace Models
         protected:
           // The cluster ID.
           shared_ptr<string> cluster_ {};
-          // The time when the quota was created.
+          // The creation time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
-          // The creator of the resource. This is the UID of an Alibaba Cloud account.
+          // The UID of the Alibaba Cloud account that created the resource.
           shared_ptr<string> creatorId_ {};
           // The ID of the level-1 quota.
           shared_ptr<string> id_ {};
@@ -507,7 +535,7 @@ namespace Models
           shared_ptr<vector<Quota::SubQuotaInfoList>> subQuotaInfoList_ {};
           // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // This corresponds to the resourceSystemType field of the control cluster.
+          // The resourceSystemType field of the corresponding control cluster.
           shared_ptr<string> type_ {};
           // The version.
           shared_ptr<string> version_ {};
@@ -539,7 +567,7 @@ namespace Models
 
 
       protected:
-        // The time when the plan was created.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<string> createTime_ {};
         // The name of the quota plan.
         shared_ptr<string> name_ {};

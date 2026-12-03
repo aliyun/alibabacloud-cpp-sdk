@@ -179,11 +179,11 @@ namespace Models
         shared_ptr<string> comment_ {};
         // The Base64-encoded 128-bit MD5 hash of the HTTP request body.
         shared_ptr<string> contentMD5_ {};
-        // The creation time in ISO 8601 format in the UTC time zone.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> creationTime_ {};
         // The display name.
         shared_ptr<string> displayName_ {};
-        // The last modification time in ISO 8601 format in the UTC time zone.
+        // The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastModifiedTime_ {};
         // The user who last updated the resource.
         shared_ptr<string> lastUpdator_ {};
@@ -193,9 +193,9 @@ namespace Models
         shared_ptr<string> owner_ {};
         // The schema to which the resource belongs.
         shared_ptr<string> schema_ {};
-        // The size of the resource.
+        // The size.
         shared_ptr<int64_t> size_ {};
-        // The resource type.
+        // The type of the resource.
         shared_ptr<string> type_ {};
       };
 
@@ -252,7 +252,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<ListResourcesResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

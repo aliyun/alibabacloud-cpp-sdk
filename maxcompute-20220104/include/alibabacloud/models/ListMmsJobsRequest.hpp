@@ -77,7 +77,7 @@ namespace Models
 
 
     protected:
-      // Sorting by status
+      // Specifies the sort order by status.
       shared_ptr<string> status_ {};
     };
 
@@ -169,21 +169,21 @@ namespace Models
     shared_ptr<string> dstDbName_ {};
     // The destination MaxCompute table.
     shared_ptr<string> dstTableName_ {};
-    // The name of the data source.
+    // The data source name.
     shared_ptr<string> name_ {};
-    // The number of the page to return.
+    // The page number.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of items to return per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the source database.
+    // The source database name.
     shared_ptr<string> srcDbName_ {};
-    // The name of the source table.
+    // The source table name.
     shared_ptr<string> srcTableName_ {};
-    // The status of the migration job.
+    // The migration plan status.
     shared_ptr<string> status_ {};
-    // Indicates whether the job is stopped.
+    // Specifies whether the job is stopped.
     shared_ptr<int64_t> stopped_ {};
-    // The timer ID.
+    // timer id
     shared_ptr<int64_t> timerId_ {};
   };
 

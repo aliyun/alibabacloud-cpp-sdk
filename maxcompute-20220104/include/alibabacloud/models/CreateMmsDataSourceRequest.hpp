@@ -68,7 +68,7 @@ namespace Models
 
 
   protected:
-    // The data source configurations. Call ListMmsDataSourceConfigItems first to retrieve the valid and required configuration items for the target data source type, and then construct this object accordingly.
+    // The data source configurations. Call ListMmsDataSourceConfigItems to obtain valid and required configuration items based on the target data source type before constructing this object.
     Darabonba::Json config_ {};
     // The name of the data source.
     shared_ptr<string> name_ {};

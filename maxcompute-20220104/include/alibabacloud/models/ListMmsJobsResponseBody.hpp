@@ -264,31 +264,31 @@ namespace Models
 
 
         protected:
-          // The mapping from source column names to destination column names.
+          // The mapping between the source column name and the destination column name in the format of {source column name: destination column name}.
           shared_ptr<map<string, string>> columnMapping_ {};
-          // Enable verification. The current method runs SELECT COUNT on both the source and destination and compares the row counts.
+          // Specifies whether to enable verification. Currently, the verification method is to execute the SELECT COUNT statement on the source and destination to compare the number of rows.
           shared_ptr<bool> enableVerification_ {};
-          // Enable incremental migration. Only new or modified partitions are migrated. Modified partitions are re-migrated.
+          // Incremental migration: Only new or changed partitions are migrated. Note that changed partitions are migrated again.
           shared_ptr<bool> increment_ {};
-          // Other configuration settings.
+          // Other configuration information.
           Darabonba::Json others_ {};
-          // The partition filter expression. Specify the partition filter expression for each table.
+          // The partition filter expression. This parameter specifies the partition filter expression for a table.
           shared_ptr<map<string, string>> partitionFilters_ {};
-          // When type is set to Partitions, specify the partition IDs of the tables to migrate.
+          // The list of partition IDs of the tables to be migrated. This parameter is valid when type is set to Partitions.
           shared_ptr<vector<int64_t>> partitions_ {};
-          // Deprecated.
+          // Depcreated
           shared_ptr<bool> schemaOnly_ {};
-          // When type is set to Database, specify the tables to exclude from migration.
+          // The list of tables to be excluded from migration. This parameter is valid when type is set to Database.
           shared_ptr<vector<string>> tableBlackList_ {};
-          // The mapping from source table names to destination table names.
+          // The mapping between the source table name and the destination table name.
           shared_ptr<map<string, string>> tableMapping_ {};
-          // When type is set to Database, specify the tables to migrate. If you do not specify tableWhiteList, all tables in the specified database are migrated.
+          // The list of tables to be migrated. This parameter is valid when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.
           shared_ptr<vector<string>> tableWhiteList_ {};
-          // When type is set to Tables, specify the names of the tables to migrate.
+          // The list of names of the tables to be migrated. This parameter is valid when type is set to Tables.
           shared_ptr<vector<string>> tables_ {};
-          // Deprecated. Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
+          // **[Deprecated]** The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
           shared_ptr<string> taskType_ {};
-          // Deprecated.
+          // Depcreated
           shared_ptr<string> tunnelQuota_ {};
         };
 
@@ -421,7 +421,7 @@ namespace Models
       protected:
         // The configuration of the migration job.
         shared_ptr<ObjectList::Config> config_ {};
-        // Indicates whether the migration job is stopped.
+        // Specifies whether the migration job is stopped.
         shared_ptr<string> createTime_ {};
         // The source database ID.
         shared_ptr<int64_t> dbId_ {};
@@ -429,27 +429,27 @@ namespace Models
         shared_ptr<string> dstDbName_ {};
         // The destination MaxCompute schema.
         shared_ptr<string> dstSchemaName_ {};
-        // The estimated completion time of the migration. A smaller eta value increases the priority of the migration job.
+        // The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
         shared_ptr<string> eta_ {};
         // The migration job ID.
         shared_ptr<int64_t> id_ {};
-        // The name of the migration job.
+        // The migration job name.
         shared_ptr<string> name_ {};
         // The data source ID.
         shared_ptr<int64_t> sourceId_ {};
-        // The name of the data source.
+        // The data source name.
         shared_ptr<string> sourceName_ {};
-        // The name of the source database.
+        // The source database name.
         shared_ptr<string> srcDbName_ {};
-        // The source schema name. This is the schema in a Layer 3 namespace.
+        // The source schema name, which is the schema in the three-level namespace.
         shared_ptr<string> srcSchemaName_ {};
-        // The status of the migration job.
+        // The migration job status.
         shared_ptr<string> status_ {};
-        // Indicates whether the migration job is stopped.
+        // Specifies whether the migration job is stopped.
         shared_ptr<bool> stopped_ {};
         // The number of completed migration tasks.
         shared_ptr<int32_t> taskDone_ {};
-        // The number of migration tasks in the job.
+        // The number of migration tasks included.
         shared_ptr<int32_t> taskNum_ {};
         // The migration scope. Valid values: Database, Tables, and Partitions.
         shared_ptr<string> type_ {};
@@ -492,7 +492,7 @@ namespace Models
       shared_ptr<vector<Data::ObjectList>> objectList_ {};
       // The page number.
       shared_ptr<int32_t> pageNum_ {};
-      // The number of entries returned on each page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of records.
       shared_ptr<int32_t> total_ {};
@@ -517,7 +517,7 @@ namespace Models
 
 
   protected:
-    // The details of the returned data.
+    // The detailed response data.
     shared_ptr<ListMmsJobsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

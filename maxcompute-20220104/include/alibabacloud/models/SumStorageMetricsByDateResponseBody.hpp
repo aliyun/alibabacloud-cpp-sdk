@@ -108,7 +108,7 @@ namespace Models
 
 
       protected:
-        // If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.
+        // The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.
         shared_ptr<string> itemName_ {};
         // The percentage of the storage usage.
         shared_ptr<double> percentage_ {};
@@ -156,21 +156,18 @@ namespace Models
 
 
     protected:
-      // The date of the statistics. The format is yyyyMMdd.
+      // The statistics date. The format is yyyyMMdd.
       shared_ptr<string> dateTime_ {};
-      // The list of storage usage of a specified type.
+      // The list of storage usage for the specified type.
       shared_ptr<vector<Data::ItemStorageMetrics>> itemStorageMetrics_ {};
       // The storage type. Valid values:
-      // 
-      // - Storage: Standard.
-      // 
-      // - LowFreqStorage: Infrequent Access (IA).
-      // 
-      // - ColdStorage: Archive.
+      // - Storage: Standard storage.
+      // - LowFreqStorage: Low-frequency storage.
+      // - ColdStorage: Long-term storage.
       shared_ptr<string> storageType_ {};
-      // The unit of the total storage.
+      // The unit of the total storage usage.
       shared_ptr<string> unit_ {};
-      // The total storage.
+      // The total storage usage.
       shared_ptr<string> usage_ {};
     };
 
@@ -200,19 +197,14 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The returned result.
     shared_ptr<vector<SumStorageMetricsByDateResponseBody::Data>> data_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: Informational. The request is received and the process is continuing.
-    // 
-    // - 2xx: Success. The request is successfully received, understood, and accepted.
-    // 
-    // - 3xx: Redirection. Further action needs to be taken to complete the request.
-    // 
-    // - 4xx: Client Error. The request contains bad syntax or cannot be fulfilled.
-    // 
-    // - 5xx: Server Error. The server fails to fulfill an apparently valid request.
+    // - 1xx: Informational response. The request is received and is being processed.
+    // - 2xx: Success. The request action is successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request is redirected, and further action is required to complete the request.
+    // - 4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error. The server cannot fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

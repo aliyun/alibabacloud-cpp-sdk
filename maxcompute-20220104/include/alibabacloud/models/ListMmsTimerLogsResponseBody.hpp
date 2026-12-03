@@ -135,7 +135,7 @@ namespace Models
         shared_ptr<string> action_ {};
         // The time when the log was created. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
-        // The ID of the asynchronous task created by the scheduled task to create a migration job.
+        // The asynchronous task ID of the migration job created by the scheduled task
         shared_ptr<int64_t> id_ {};
         // The log information of the migration job created by the scheduled task.
         shared_ptr<string> msg_ {};
@@ -207,7 +207,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<ListMmsTimerLogsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -124,9 +124,9 @@ namespace Models
 
 
       protected:
-        // The statistics date. Format: yyyyMMdd.
+        // The statistical date. The format is yyyyMMdd.
         shared_ptr<string> dateTime_ {};
-        // The storage usage percentage.
+        // The percentage of storage usage.
         shared_ptr<double> percentage_ {};
         // The storage type. Valid values:
         // - Storage: standard storage.
@@ -217,14 +217,14 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<vector<SumStorageMetricsByTypeResponseBody::Data>> data_ {};
     // The HTTP status code.
     // - 1xx: Informational response. The request has been received and is being processed.
-    // - 2xx: Success. The request has been successfully received, understood, and accepted by the server.
-    // - 3xx: Redirection. The request is redirected. Further action is required to complete the request.
-    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be fulfilled.
-    // - 5xx: Server error. The server cannot fulfill the request due to other reasons.
+    // - 2xx: Success. The request action has been successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request has been redirected, and further action is required to complete the request.
+    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error. The server is unable to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

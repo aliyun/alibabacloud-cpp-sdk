@@ -69,9 +69,9 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous task. When you test the data source configuration, this ID is used to obtain the test result.
+      // The ID of the asynchronous task. This ID is used to obtain the test result when testing the data source configuration.
       shared_ptr<int64_t> asyncTaskId_ {};
-      // The ID of the data source.
+      // The data source ID.
       shared_ptr<int64_t> sourceId_ {};
     };
 

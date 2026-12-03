@@ -114,7 +114,7 @@ namespace Models
   protected:
     // Specifies whether to sort the results in ascending order.
     shared_ptr<bool> ascOrder_ {};
-    // The statistical date, in the YYYYMMdd format. Data is collected on a daily basis.
+    // The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
     // 
     // This parameter is required.
     shared_ptr<string> date_ {};
@@ -131,7 +131,7 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The prefix of the MaxCompute project name.
     shared_ptr<string> projectPrefix_ {};
-    // The number of days used for comparison.
+    // The number of days for year-over-year comparison.
     shared_ptr<int32_t> recentDays_ {};
     // The region ID.
     shared_ptr<string> region_ {};

@@ -98,13 +98,13 @@ namespace Models
 
 
     protected:
-      // The date for statistics collection, in the YYYYMMdd format.
+      // The statistical date in the YYYYMMdd format.
       shared_ptr<string> date_ {};
-      // The timestamp. This API operation does not return this field.
+      // The timestamp. This API does not return this data.
       shared_ptr<int64_t> timestamp_ {};
-      // The unit of the storage metric. This API operation does not return this field.
+      // The unit of the storage metric. This API does not return this data.
       shared_ptr<map<string, string>> unit_ {};
-      // The storage metrics. Valid values:
+      // The storage metrics, including:
       // - projectAmount
       // - schemaAmount
       // - tableAmount
@@ -154,14 +154,14 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<GetStorageAmountSummaryResponseBody::Data> data_ {};
-    // The business error code, or an empty value.
+    // The business error code or a null value.
     // - If success is false, a business error code is returned.
     //  
-    // - If success is true, an empty value is returned.
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.
+    // Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

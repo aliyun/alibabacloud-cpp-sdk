@@ -124,11 +124,11 @@ namespace Models
       shared_ptr<int64_t> id_ {};
       // The result of the migration task operation.
       shared_ptr<string> msg_ {};
-      // The ID of the data source.
+      // The data source ID.
       shared_ptr<int64_t> sourceId_ {};
-      // The status of the migration task.
+      // The migration task status.
       shared_ptr<string> status_ {};
-      // The ID of the migration task.
+      // The migration task ID.
       shared_ptr<int64_t> taskId_ {};
     };
 

@@ -255,7 +255,7 @@ namespace Models
           shared_ptr<string> placeHolder_ {};
           // Specifies whether the configuration is required.
           shared_ptr<bool> required_ {};
-          // The specific file type when the type is file, such as .keytab.
+          // The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.
           shared_ptr<string> subType_ {};
           // The type of the configuration. Valid values: boolean, int, map, string, password, and file.
           shared_ptr<string> type_ {};
@@ -493,9 +493,9 @@ namespace Models
         // The ID of the metadata synchronization task.
         shared_ptr<int64_t> scanId_ {};
         // The status of the metadata update task. Valid values:
-        // - DOING: The task is running.
-        // - DONE: The task succeeded.
-        // - FAILED: The task failed.
+        // - DOING: Running.
+        // - DONE: Successful.
+        // - FAILED: Failed.
         shared_ptr<string> scanStatus_ {};
         // The status of the data source.
         shared_ptr<string> status_ {};

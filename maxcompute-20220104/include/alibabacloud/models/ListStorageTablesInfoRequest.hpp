@@ -133,29 +133,34 @@ namespace Models
 
 
   protected:
-    // Specifies whether to sort data in ascending order.
+    // Specifies whether to sort the results in ascending order when orderColumn is specified. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.
     shared_ptr<bool> ascOrder_ {};
-    // The date on which the statistics are collected, in days. Set this parameter to a value in the `YYYYMMdd` format.
+    // The statistical snapshot date. The format is yyyyMMdd. The date must be earlier than the current day.
     // 
     // This parameter is required.
     shared_ptr<string> date_ {};
-    // The sorting column.
+    // The field used for sorting. Valid values: totalStorageFileCount, totalStorage, standardStorageFileCount, standardStorage, longTermStorageFileCount, longTermStorage, lowFreqStorageFileCount, lowFreqStorage, totalFrequency, and totalInputAmount. If this parameter is not specified, no sorting is applied.
     shared_ptr<string> orderColumn_ {};
-    // The page number.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. Default value: 10.
+    // The number of entries per page. Default value: 10. Maximum value: 100. If the value exceeds 100, it is processed as 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The number of recent days for comparison.
+    // The number of days to look back for calculating the total storage change rate. The value must be greater than 0. Default value: 1. For example, a value of 7 indicates that the storage usage on the statistical date is compared with the snapshot from 7 days ago.
     shared_ptr<int32_t> recentDays_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The name of the schema.
+    // The name of the schema to query. If this parameter is not specified, the default schema is queried.
     shared_ptr<string> schema_ {};
-    // The name of the table that you want to use for fuzzy match.
+    // The table name prefix used to filter tables by name. For example, sales matches tables whose names start with sales.
     shared_ptr<string> tablePrefix_ {};
-    // The ID of the tenant. You can log on to the MaxCompute console, and choose **Tenants** > **Tenant Property** from the left-side navigation pane to view the tenant ID.
+    // The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
     shared_ptr<string> tenantId_ {};
-    // The storage types.
+    // The storage type filter. Valid values:
+    // - standardStorage: standard storage
+    // - lowFreqStorage: infrequent access storage
+    // - longTermStorage: long-term storage
+    // - mixedStorage: mixed storage
+    // If this parameter is not specified, tables are not filtered by storage type.
     shared_ptr<vector<string>> types_ {};
   };
 

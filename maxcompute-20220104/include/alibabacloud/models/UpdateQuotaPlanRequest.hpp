@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The request body parameters.
+    // The JSON object that contains the plan name and quota configurations. Each item in quota.subQuotaInfoList must include the nickName of the secondary quota. If the request body contains a tenant ID or region ID, it must match the tenant ID and region ID of the current request. Replace the quota and CU values in the example with the current configurations of the target plan.
     shared_ptr<string> body_ {};
-    // The ID of the region.
+    // The region ID.
     shared_ptr<string> region_ {};
-    // The ID of the tenant.
+    // The tenant ID.
     shared_ptr<string> tenantId_ {};
   };
 

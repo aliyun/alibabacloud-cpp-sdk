@@ -139,35 +139,35 @@ namespace Models
 
 
   protected:
-    // Specifies whether to sort the results in ascending order. If you set this parameter to `true`, the results are sorted in ascending order. If you set this to `false` or leave it unspecified, the results are sorted in descending order.
+    // Specifies whether to sort in ascending order.
     shared_ptr<bool> ascOrder_ {};
-    // A list of error codes to filter the results.
+    // The list of error codes.
     shared_ptr<vector<int64_t>> codeList_ {};
-    // The list of grouping dimensions.
+    // The list of grouping criteria.
     shared_ptr<vector<string>> groupList_ {};
-    // The maximum number of entries to return. Default: 10. Maximum: 100.
+    // The maximum number of query results to return. Default value: 10. Maximum value: 100.
     shared_ptr<int64_t> limit_ {};
-    // A list of operation types.
+    // The list of operation types.
     shared_ptr<vector<string>> operationList_ {};
     // The sort column.
     shared_ptr<string> orderColumn_ {};
     // The name of the project.
     shared_ptr<string> project_ {};
-    // The nickname of the level-2 tunnel quota.
+    // The nickname of the Tunnel level-2 quota.
     // 
-    // The nickname for a shared quota is `default`.
+    // The nickname of a shared quota is default.
     // 
-    // For an exclusive quota, the nickname is in the `quotaNickname#subQuotaNickname` format.
+    // The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.
     shared_ptr<string> quotaNickname_ {};
-    // A list of table names.
+    // The list of table names.
     // 
-    // The `project` parameter is required if you specify a list of tables. All tables must belong to the specified project.
+    // Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.
     shared_ptr<vector<string>> tableList_ {};
-    // The end of the query time range. This is a Unix timestamp in seconds.
+    // The end time of the query time range. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The start of the query time range. This is a Unix timestamp in seconds.
+    // The start time of the query time range. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

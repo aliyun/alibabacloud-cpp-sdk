@@ -89,17 +89,17 @@ namespace Models
 
 
   protected:
-    // The name of the database that contains the source tables to be updated.
+    // The name of the database to which the tables to be modified belong.
     shared_ptr<string> dbName_ {};
-    // The destination MaxCompute project.
+    // The name of the destination MaxCompute project.
     shared_ptr<string> dstProjectName_ {};
     // The destination MaxCompute schema.
     shared_ptr<string> dstSchemaName_ {};
     // The migration status.
     shared_ptr<string> status_ {};
-    // The list of source tables to be updated.
+    // The list of names of the tables to be modified.
     shared_ptr<vector<string>> tableNames_ {};
-    // This parameter is deprecated.
+    // Deprecated
     shared_ptr<vector<int64_t>> tables_ {};
   };
 

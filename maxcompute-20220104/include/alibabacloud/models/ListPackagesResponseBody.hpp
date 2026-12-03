@@ -109,11 +109,11 @@ namespace Models
 
 
       protected:
-        // The installation time. The format is ISO 8601 and the time zone is UTC.
+        // The installation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> installTime_ {};
         // The name of the package.
         shared_ptr<string> name_ {};
-        // The project to which the package belongs. This parameter is required if the package is installed.
+        // The project to which the package belongs. If the package is installed, this parameter is required.
         shared_ptr<string> sourceProject_ {};
         // The status.
         shared_ptr<string> status_ {};
@@ -157,7 +157,7 @@ namespace Models
 
 
       protected:
-        // The creation time. The format is ISO 8601 and the time zone is UTC.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The name of the package.
         shared_ptr<string> name_ {};

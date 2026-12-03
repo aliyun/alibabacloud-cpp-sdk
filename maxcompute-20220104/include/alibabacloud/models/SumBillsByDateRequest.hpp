@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The end time of the cost statistics period.
+    // The end time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endDate_ {};
-    // A list of instance names. In this context, an instance is a MaxCompute project.
+    // The list of instance names.
     shared_ptr<vector<string>> projectNames_ {};
-    // The start time of the cost statistics period.
+    // The start time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startDate_ {};
-    // The statistics type. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+    // The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billing item).
     shared_ptr<string> statsType_ {};
-    // The number of top results to return, sorted by cost.
+    // The number of top items to return after sorting by cost.
     shared_ptr<int32_t> topN_ {};
   };
 

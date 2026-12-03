@@ -129,17 +129,17 @@ namespace Models
 
 
       protected:
-        // The time when the table was created.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> creationTime_ {};
-        // The display name of the table.
+        // The display name.
         shared_ptr<string> displayName_ {};
-        // The name of the table.
+        // The table name.
         shared_ptr<string> name_ {};
-        // The owner of the table.
+        // The table owner.
         shared_ptr<string> owner_ {};
         // The schema to which the table belongs.
         shared_ptr<string> schema_ {};
-        // The type of the table.
+        // The table type.
         shared_ptr<string> type_ {};
       };
 
@@ -169,11 +169,11 @@ namespace Models
 
 
     protected:
-      // Indicates the marker after which the returned list begins.
+      // Specifies the marker from which results are returned in alphabetical order.
       shared_ptr<string> marker_ {};
-      // The maximum number of entries returned per page.
+      // The maximum number of results to return per page.
       shared_ptr<int32_t> maxItem_ {};
-      // The information about tables.
+      // The table information.
       shared_ptr<vector<Data::Tables>> tables_ {};
     };
 

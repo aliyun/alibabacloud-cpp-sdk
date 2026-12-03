@@ -233,21 +233,21 @@ namespace Models
 
 
       protected:
-        // The ID of the database that contains the partition. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+        // The ID of the database to which the partition belongs. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         shared_ptr<int64_t> dbId_ {};
-        // The database name. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+        // The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         shared_ptr<string> dbName_ {};
-        // The destination MaxCompute project name.
+        // The name of the destination MaxCompute project.
         shared_ptr<string> dstProjectName_ {};
-        // The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.
+        // The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.
         shared_ptr<string> dstSchemaName_ {};
-        // The destination MaxCompute table name.
+        // The name of the destination MaxCompute table.
         shared_ptr<string> dstTableName_ {};
-        // The destination MaxCompute partition value. By default, this matches the source partition value.
+        // The destination MaxCompute partition value. By default, this value is the same as the source partition value.
         shared_ptr<string> dstValue_ {};
         // The partition ID.
         shared_ptr<int64_t> id_ {};
-        // The time when the DDL was last changed.
+        // lastDdlTime
         shared_ptr<string> lastDdlTime_ {};
         // The number of rows.
         shared_ptr<int64_t> numRows_ {};
@@ -302,11 +302,11 @@ namespace Models
 
 
     protected:
-      // The list of partitions.
+      // The list of returned partitions.
       shared_ptr<vector<Data::ObjectList>> objectList_ {};
       // The page number.
       shared_ptr<int32_t> pageNum_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of partitions.
       shared_ptr<int32_t> total_ {};
@@ -331,7 +331,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The data.
     shared_ptr<ListMmsPartitionsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

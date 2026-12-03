@@ -69,13 +69,15 @@ namespace Models
 
 
   protected:
-    // The end timestamp for the query, in milliseconds.
+    // The end time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
     shared_ptr<int64_t> endDate_ {};
-    // The project names.
+    // The list of instance names.
     shared_ptr<vector<string>> projectNames_ {};
-    // The start timestamp for the query, in milliseconds.
+    // The start time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
     shared_ptr<int64_t> startDate_ {};
-    // The usage type. Valid values: `CU` (CU usage) and `SCAN` (scanned data volume).
+    // The usage type. Valid values:
+    // - CU: CU-hour usage.
+    // - SCAN: Scan-based usage.
     shared_ptr<string> usageType_ {};
   };
 

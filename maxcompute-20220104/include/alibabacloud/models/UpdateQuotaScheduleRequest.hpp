@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The request body parameters.
+    // A JSON array. For daily schedule items, specify type=daily, plan, condition.at, and timezone. Both condition.at and the optional condition.after use the 24-hour HH:mm format. The timezone defaults to UTC+8. To manually trigger an execution, send a separate item with type=once and plan. A maximum of one once item is allowed per request.
     shared_ptr<string> body_ {};
-    // The ID of the region.
+    // The region ID.
     shared_ptr<string> region_ {};
-    // The ID of the tenant.
+    // The tenant ID.
     shared_ptr<string> tenantId_ {};
   };
 

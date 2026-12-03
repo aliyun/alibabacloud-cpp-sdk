@@ -149,7 +149,7 @@ namespace Models
       shared_ptr<string> category_ {};
       // The metric values.
       shared_ptr<vector<Data::Metrics>> metrics_ {};
-      // The name of the observed metric.
+      // The name of the monitoring metric.
       shared_ptr<string> name_ {};
       // The step size of the monitoring data.
       shared_ptr<int64_t> period_ {};
@@ -205,8 +205,8 @@ namespace Models
     // - 1xx: Informational. The request was received and is being processed.
     // - 2xx: Success. The request was successfully received, understood, and accepted by the server.
     // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-    // - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
-    // - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+    // - 4xx: Client error. The request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error. The server cannot fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

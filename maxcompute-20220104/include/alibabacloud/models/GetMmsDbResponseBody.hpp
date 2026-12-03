@@ -271,35 +271,35 @@ namespace Models
 
 
     protected:
-      // The database description.
+      // The description of the database.
       shared_ptr<string> description_ {};
-      // The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.
+      // The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
       shared_ptr<string> dstName_ {};
       // The name of the destination MaxCompute project.
       shared_ptr<string> dstProjectName_ {};
-      // Other information stored in JSON format.
+      // The additional information stored in JSON format.
       shared_ptr<string> extra_ {};
-      // The database ID.
+      // The ID of the database.
       shared_ptr<int64_t> id_ {};
-      // The last DDL time.
+      // last ddl time
       shared_ptr<string> lastDdlTime_ {};
       // The storage location of the database.
       shared_ptr<string> location_ {};
-      // The database name.
+      // The name of the database.
       shared_ptr<string> name_ {};
       // The number of rows in the database.
       shared_ptr<int64_t> numRows_ {};
-      // The database owner.
+      // The owner of the database.
       shared_ptr<string> owner_ {};
       // The number of partitions.
       shared_ptr<int32_t> partitions_ {};
-      // The partitions that are being migrated.
+      // The partitions being migrated.
       shared_ptr<int32_t> partitionsDoing_ {};
-      // The number of partitions whose migration is complete.
+      // The partitions that have been migrated.
       shared_ptr<int32_t> partitionsDone_ {};
-      // The partitions that failed during migration.
+      // The partitions that failed to migrate.
       shared_ptr<int32_t> partitionsFailed_ {};
-      // The size of the database in bytes.
+      // The size of the database data, in bytes.
       shared_ptr<int64_t> size_ {};
       // The ID of the data source.
       shared_ptr<int64_t> sourceId_ {};
@@ -309,15 +309,15 @@ namespace Models
       shared_ptr<string> status_ {};
       // The number of tables.
       shared_ptr<int32_t> tables_ {};
-      // The tables that are being migrated.
+      // The tables being migrated.
       shared_ptr<int32_t> tablesDoing_ {};
-      // Tables for which migration has completed
+      // The tables that have been migrated.
       shared_ptr<int32_t> tablesDone_ {};
       // The tables that failed to migrate.
       shared_ptr<int32_t> tablesFailed_ {};
-      // The tables whose migration is partially complete.
+      // The tables that are partially migrated.
       shared_ptr<int32_t> tablesPartDone_ {};
-      // Indicates whether the metadata is updated.
+      // Indicates whether the metadata has been updated.
       shared_ptr<bool> updated_ {};
     };
 
@@ -340,9 +340,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetMmsDbResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

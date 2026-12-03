@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The data migration ID.
+    // The ID of the data migration.
     shared_ptr<int64_t> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

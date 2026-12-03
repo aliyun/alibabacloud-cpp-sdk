@@ -122,15 +122,15 @@ namespace Models
 
 
       protected:
-        // The ID of the Alibaba Cloud account.
+        // The account ID.
         shared_ptr<string> accountId_ {};
-        // The username of the account.
+        // The account name.
         shared_ptr<string> accountName_ {};
-        // The type of the account.
+        // The account type.
         shared_ptr<string> accountType_ {};
         // The display name.
         shared_ptr<string> displayName_ {};
-        // The ID of the tenant.
+        // The tenant ID.
         shared_ptr<string> tenantId_ {};
       };
 
@@ -167,13 +167,13 @@ namespace Models
 
 
     protected:
-      // The page number of the returned page.
+      // The current page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries returned per page.
+      // The number of entries displayed on each page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of returned entries.
+      // The total number of returned results.
       shared_ptr<int32_t> totalCount_ {};
-      // The users.
+      // The list of users.
       shared_ptr<vector<Data::Users>> users_ {};
     };
 
@@ -198,7 +198,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<ListUsersResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

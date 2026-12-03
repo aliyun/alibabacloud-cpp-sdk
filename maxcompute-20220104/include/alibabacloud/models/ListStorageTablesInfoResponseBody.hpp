@@ -296,71 +296,58 @@ namespace Models
 
 
       protected:
-        // The date on which the statistics are collected. This value is not returned.
+        // The statistical date. This field is not returned. The format is YYYYMMDD.
         shared_ptr<string> date_ {};
         // Indicates whether the table is a partitioned table.
         shared_ptr<bool> isPartitioned_ {};
-        // The time when the table was last accessed. This value is returned when the table is a non-partitioned table.
-        // 
-        // > The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.
+        // The last time the table data was accessed. This field is returned only for non-partitioned tables.
+        // > The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
         shared_ptr<int64_t> lastAccessTime_ {};
-        // The storage usage at the long-term storage tier.
+        // The long-term storage usage.
         shared_ptr<double> longTermStorage_ {};
-        // The number of long-term storage files.
+        // The number of files in long-term storage.
         shared_ptr<int64_t> longTermStorageFileCount_ {};
-        // The unit of the storage usage at the long-term storage tier.
+        // The unit of long-term storage usage.
         shared_ptr<string> longTermStorageUnit_ {};
-        // The storage usage at the low-frequency tier.
+        // The infrequent access storage usage.
         shared_ptr<double> lowFreqStorage_ {};
-        // The number of low-frequency storage files.
+        // The number of files in infrequent access storage.
         shared_ptr<int64_t> lowFreqStorageFileCount_ {};
-        // The unit of the storage usage at the low-frequency storage tier.
+        // The unit of infrequent access storage usage.
         shared_ptr<string> lowFreqStorageUnit_ {};
-        // The project name.
+        // The name of the project.
         shared_ptr<string> projectName_ {};
-        // The change rate of the total storage usage compared with that of the recent {$recentDays} days.
+        // The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.
         shared_ptr<double> rate_ {};
-        // The schema name.
+        // The name of the schema.
         shared_ptr<string> schemaName_ {};
-        // The storage usage at the standard storage tier.
+        // The standard storage usage.
         shared_ptr<double> standardStorage_ {};
-        // The number of standard storage files.
+        // The number of files in standard storage.
         shared_ptr<int64_t> standardStorageFileCount_ {};
-        // The unit of the storage usage at the standard storage tier.
+        // The unit of standard storage usage.
         shared_ptr<string> standardStorageUnit_ {};
-        // The table storage type.
-        // 
-        // - standard
-        // 
-        // - lowfrequency
-        // 
-        // - longterm
-        // 
-        // - unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.
+        // The storage type of the table. Valid values:
+        // - standard: standard storage
+        // - lowfrequency: infrequent access storage
+        // - longterm: long-term storage
+        // - unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.
         shared_ptr<string> storageType_ {};
-        // The table name.
+        // The name of the table.
         shared_ptr<string> tableName_ {};
         // The access frequency.
-        // 
-        // >
-        // 
-        // - Access behaviors include:
-        // 
-        // - The table is used as the input table of an SQL task.
-        // 
-        // - The table is downloaded by Tunnel.
-        // 
-        // - The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.
-        // 
-        // - The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.
+        // > - Access behaviors include:
+        // >> - The table is used as an input table in SQL computing tasks.
+        // >> - The table is downloaded through Tunnel.
+        // >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.
+        // > - The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.
         shared_ptr<int64_t> totalFrequency_ {};
         // The total amount of accessed data.
-        // 
-        // > The amount of data that is read by all access behaviors.
+        // > The total volume of data read by all access behaviors.
         shared_ptr<double> totalInputAmount_ {};
         // The unit of the total amount of accessed data.
         shared_ptr<string> totalInputAmountUnit_ {};
-        // The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.
+        // The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.
         shared_ptr<double> totalStorage_ {};
         // The total number of files.
         shared_ptr<int64_t> totalStorageFileCount_ {};
@@ -408,15 +395,15 @@ namespace Models
 
 
     protected:
-      // The date on which the statistics are collected.
+      // The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.
       shared_ptr<string> date_ {};
       // The page number.
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The table storage information.
+      // The table storage details on the current page. An empty list is returned if no matching results are found.
       shared_ptr<vector<Data::StorageTableInfoList>> storageTableInfoList_ {};
-      // The total number of entries returned.
+      // The total number of returned results.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -460,23 +447,18 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<ListStorageTablesInfoResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: informational response. The request is received and is being processed.
-    // 
-    // - 2xx: success. The request is successfully received, understood, and accepted by the server.
-    // 
-    // - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-    // 
-    // - 4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.
-    // 
-    // - 5xx: server error. The server cannot meet requirements due to other reasons.
+    // - 1xx: Informational. The request was received and is being processed.
+    // - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+    // - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+    // - 5xx: Server error. The server failed to fulfill the request due to an internal error.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

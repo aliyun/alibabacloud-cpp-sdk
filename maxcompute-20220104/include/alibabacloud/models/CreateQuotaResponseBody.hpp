@@ -82,7 +82,7 @@ namespace Models
 
 
   protected:
-    // The response parameters.
+    // The response data.
     shared_ptr<CreateQuotaResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

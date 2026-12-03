@@ -212,18 +212,17 @@ namespace Models
 
 
       protected:
-        // The quota plan that is in effect based on the scheduling plan.
+        // The quota plan that takes effect according to the schedule.
         shared_ptr<string> currPlan_ {};
-        // The time when the currPlan was scheduled.
+        // The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> currTime_ {};
-        // The quota plan that is about to take effect based on the scheduling plan.
+        // The quota plan that will take effect according to the schedule.
         shared_ptr<string> nextPlan_ {};
-        // The time when the next_plan is scheduled.
+        // The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> nextTime_ {};
-        // The quota plan that takes effect immediately.
-        // This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+        // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
         shared_ptr<string> oncePlan_ {};
-        // The time when the immediate-effect plan was triggered.
+        // The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> onceTime_ {};
         // The name of the operator.
         shared_ptr<string> operatorName_ {};
@@ -271,9 +270,9 @@ namespace Models
 
 
       protected:
-        // The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+        // The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
         shared_ptr<vector<string>> resourceIds_ {};
-        // The type of the object. Currently, only quota and project are supported.
+        // The type of the object. Only quota and project are supported.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -361,23 +360,23 @@ namespace Models
 
 
       protected:
-        // The value of elastic reserved CUs.
+        // The number of elastic reserved CUs.
         shared_ptr<int64_t> elasticReservedCU_ {};
-        // Enables the priority feature.
+        // Specifies whether priority is enabled.
         shared_ptr<bool> enablePriority_ {};
-        // Specifies whether to enable exclusive use.
+        // Specifies whether the quota is exclusive.
         shared_ptr<bool> forceReservedMin_ {};
-        // The upper limit of reserved computing units (CUs).
+        // The upper limit of reserved CUs.
         // 
         // This parameter is required.
         shared_ptr<int64_t> maxCU_ {};
-        // The guaranteed reserved CUs.
+        // The guaranteed number of reserved CUs.
         // 
         // This parameter is required.
         shared_ptr<int64_t> minCU_ {};
         // The scheduling policy.
         shared_ptr<string> schedulerType_ {};
-        // The upper limit of CUs for a single job.
+        // The CU limit for a single job.
         shared_ptr<int64_t> singleJobCULimit_ {};
       };
 
@@ -428,13 +427,11 @@ namespace Models
 
 
       protected:
-        // The billing method.
-        // 
-        // - subscription: indicates a subscription quota.
-        // 
-        // - payasyougo: indicates a pay-as-you-go quota.
+        // The billing method. Valid values:
+        // - subscription: Subscription quota.
+        // - payasyougo: Pay-as-you-go quota.
         shared_ptr<string> billingMethod_ {};
-        // The specifications of the order.
+        // The order specification.
         shared_ptr<string> odpsSpecCode_ {};
         // The order ID.
         shared_ptr<string> orderId_ {};
@@ -573,19 +570,19 @@ namespace Models
 
 
     protected:
-      // The order information.
+      // The billing policy information.
       shared_ptr<SubQuotaInfoList::BillingPolicy> billingPolicy_ {};
       // The cluster ID.
       shared_ptr<string> cluster_ {};
-      // The time when the resource was created.
+      // The creation time of the resource. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+      // The creator of the resource. The value is the UID of the Alibaba Cloud account.
       shared_ptr<string> creatorId_ {};
-      // The level-2 quota ID.
+      // The ID of the secondary quota.
       shared_ptr<string> id_ {};
-      // The name of the level-2 quota.
+      // The name of the secondary quota.
       shared_ptr<string> name_ {};
-      // The alias of the level-2 quota.
+      // The alias of the secondary quota.
       shared_ptr<string> nickName_ {};
       // The description of the quota.
       shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
@@ -593,9 +590,9 @@ namespace Models
       shared_ptr<string> parentId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+      // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
       shared_ptr<SubQuotaInfoList::SaleTag> saleTag_ {};
-      // The time-sharing information.
+      // The schedule information.
       shared_ptr<SubQuotaInfoList::ScheduleInfo> scheduleInfo_ {};
       // The resource status.
       shared_ptr<string> status_ {};
@@ -603,7 +600,7 @@ namespace Models
       shared_ptr<string> tag_ {};
       // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // This parameter corresponds to the resourceSystemType field of the control cluster.
+      // The resourceSystemType field of the control cluster.
       shared_ptr<string> type_ {};
       // The version number.
       shared_ptr<string> version_ {};
@@ -702,18 +699,17 @@ namespace Models
 
 
     protected:
-      // The quota plan that is in effect based on the scheduling plan.
+      // The quota plan that takes effect according to the schedule.
       shared_ptr<string> currPlan_ {};
-      // The time when the currPlan was scheduled.
+      // The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
       shared_ptr<string> currTime_ {};
-      // The quota plan that is about to take effect based on the scheduling plan.
+      // The quota plan that will take effect according to the schedule.
       shared_ptr<string> nextPlan_ {};
-      // The time when the next_plan is scheduled.
+      // The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
       shared_ptr<string> nextTime_ {};
-      // The quota plan that takes effect immediately.
-      // This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+      // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
       shared_ptr<string> oncePlan_ {};
-      // The time when the immediate-effect plan was triggered.
+      // The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
       shared_ptr<string> onceTime_ {};
       // The name of the operator.
       shared_ptr<string> operatorName_ {};
@@ -761,9 +757,9 @@ namespace Models
 
 
     protected:
-      // The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+      // The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
       shared_ptr<vector<string>> resourceIds_ {};
-      // The type of the object. Currently, only quota and project are supported.
+      // The type of the object. Only quota and project are supported.
       shared_ptr<string> resourceType_ {};
     };
 
@@ -964,18 +960,17 @@ namespace Models
 
 
         protected:
-          // The quota plan that is in effect based on the scheduling plan.
+          // The quota plan that takes effect according to the schedule.
           shared_ptr<string> currPlan_ {};
-          // The time when the currPlan was scheduled.
+          // The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
           shared_ptr<string> currTime_ {};
-          // The quota plan that is about to take effect based on the scheduling plan.
+          // The quota plan that will take effect according to the schedule.
           shared_ptr<string> nextPlan_ {};
-          // The time when the next_plan is scheduled.
+          // The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
           shared_ptr<string> nextTime_ {};
-          // The quota plan that takes effect immediately.
-          // This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+          // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
           shared_ptr<string> oncePlan_ {};
-          // The time when the immediate-effect plan was triggered.
+          // The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
           shared_ptr<string> onceTime_ {};
           // The name of the operator.
           shared_ptr<string> operatorName_ {};
@@ -1023,9 +1018,9 @@ namespace Models
 
 
         protected:
-          // The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+          // The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
           shared_ptr<vector<string>> resourceIds_ {};
-          // The type of the object. Currently, only quota and project are supported.
+          // The type of the object. Only quota and project are supported.
           shared_ptr<string> resourceType_ {};
         };
 
@@ -1113,23 +1108,23 @@ namespace Models
 
 
         protected:
-          // The value of elastic reserved CUs.
+          // The number of elastic reserved CUs.
           shared_ptr<int64_t> elasticReservedCU_ {};
-          // Enables the priority feature.
+          // Specifies whether priority is enabled.
           shared_ptr<bool> enablePriority_ {};
-          // Specifies whether to enable exclusive use.
+          // Specifies whether the quota is exclusive.
           shared_ptr<bool> forceReservedMin_ {};
-          // The upper limit of reserved computing units (CUs).
+          // The upper limit of reserved CUs.
           // 
           // This parameter is required.
           shared_ptr<int64_t> maxCU_ {};
-          // The guaranteed reserved CUs.
+          // The guaranteed number of reserved CUs.
           // 
           // This parameter is required.
           shared_ptr<int64_t> minCU_ {};
           // The scheduling policy.
           shared_ptr<string> schedulerType_ {};
-          // The upper limit of CUs for a single job.
+          // The CU limit for a single job.
           shared_ptr<int64_t> singleJobCULimit_ {};
         };
 
@@ -1180,13 +1175,11 @@ namespace Models
 
 
         protected:
-          // The billing method.
-          // 
-          // - subscription: indicates a subscription quota.
-          // 
-          // - payasyougo: indicates a pay-as-you-go quota.
+          // The billing method. Valid values:
+          // - subscription: Subscription quota.
+          // - payasyougo: Pay-as-you-go quota.
           shared_ptr<string> billingMethod_ {};
-          // The specifications of the order.
+          // The order specification.
           shared_ptr<string> odpsSpecCode_ {};
           // The order ID.
           shared_ptr<string> orderId_ {};
@@ -1325,19 +1318,19 @@ namespace Models
 
 
       protected:
-        // The order information.
+        // The billing policy information.
         shared_ptr<SubQuotaInfoList::BillingPolicy> billingPolicy_ {};
         // The cluster ID.
         shared_ptr<string> cluster_ {};
-        // The time when the resource was created.
+        // The creation time of the resource. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+        // The creator of the resource. The value is the UID of the Alibaba Cloud account.
         shared_ptr<string> creatorId_ {};
-        // The level-2 quota ID.
+        // The ID of the secondary quota.
         shared_ptr<string> id_ {};
-        // The name of the level-2 quota.
+        // The name of the secondary quota.
         shared_ptr<string> name_ {};
-        // The nickname of the level-2 quota.
+        // The nickname of the secondary quota.
         shared_ptr<string> nickName_ {};
         // The description of the quota.
         shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
@@ -1345,7 +1338,7 @@ namespace Models
         shared_ptr<string> parentId_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+        // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
         shared_ptr<SubQuotaInfoList::SaleTag> saleTag_ {};
         // The time-sharing information.
         shared_ptr<SubQuotaInfoList::ScheduleInfo> scheduleInfo_ {};
@@ -1355,7 +1348,7 @@ namespace Models
         shared_ptr<string> tag_ {};
         // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // This parameter corresponds to the resourceSystemType field of the control cluster.
+        // The resourceSystemType field of the control cluster.
         shared_ptr<string> type_ {};
         // The version number.
         shared_ptr<string> version_ {};
@@ -1454,18 +1447,17 @@ namespace Models
 
 
       protected:
-        // The quota plan that is in effect based on the scheduling plan.
+        // The quota plan that takes effect according to the schedule.
         shared_ptr<string> currPlan_ {};
-        // The time when the currPlan was scheduled.
+        // The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> currTime_ {};
-        // The quota plan that is about to take effect based on the scheduling plan.
+        // The quota plan that will take effect according to the schedule.
         shared_ptr<string> nextPlan_ {};
-        // The time when the next_plan is scheduled.
+        // The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> nextTime_ {};
-        // The quota plan that takes effect immediately.
-        // This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+        // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
         shared_ptr<string> oncePlan_ {};
-        // The time when the immediate-effect plan was triggered.
+        // The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
         shared_ptr<string> onceTime_ {};
         // The name of the operator.
         shared_ptr<string> operatorName_ {};
@@ -1513,9 +1505,9 @@ namespace Models
 
 
       protected:
-        // The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+        // The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
         shared_ptr<vector<string>> resourceIds_ {};
-        // The type of the object. Currently, only quota and project are supported.
+        // The type of the object. Only quota and project are supported.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -1566,13 +1558,11 @@ namespace Models
 
 
       protected:
-        // The billing method.
-        // 
-        // - subscription: indicates a subscription quota.
-        // 
-        // - payasyougo: indicates a pay-as-you-go quota.
+        // The billing method. Valid values:
+        // - subscription: Subscription quota.
+        // - payasyougo: Pay-as-you-go quota.
         shared_ptr<string> billingMethod_ {};
-        // The specifications of the order.
+        // The order specification.
         shared_ptr<string> odpsSpecCode_ {};
         // The order ID.
         shared_ptr<string> orderId_ {};
@@ -1720,19 +1710,19 @@ namespace Models
 
 
     protected:
-      // The order information.
+      // The billing policy information.
       shared_ptr<Data::BillingPolicy> billingPolicy_ {};
       // The cluster ID.
       shared_ptr<string> cluster_ {};
-      // The time when the resource was created.
+      // The creation time of the resource. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+      // The creator of the resource. The value is the UID of the Alibaba Cloud account.
       shared_ptr<string> creatorId_ {};
-      // The quota ID.
+      // quota ID
       shared_ptr<string> id_ {};
       // The quota name.
       shared_ptr<string> name_ {};
-      // The alias of the quota.
+      // The quota alias.
       shared_ptr<string> nickName_ {};
       // The description of the quota.
       Darabonba::Json parameter_ {};
@@ -1740,19 +1730,19 @@ namespace Models
       shared_ptr<string> parentId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+      // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
       shared_ptr<Data::SaleTag> saleTag_ {};
-      // The time-sharing information.
+      // The schedule information.
       shared_ptr<Data::ScheduleInfo> scheduleInfo_ {};
       // The resource status.
       shared_ptr<string> status_ {};
-      // The information about the level-2 quotas.
+      // The secondary quota information.
       shared_ptr<vector<Data::SubQuotaInfoList>> subQuotaInfoList_ {};
       // The resource tag of the quota.
       shared_ptr<string> tag_ {};
       // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // This parameter corresponds to the resourceSystemType field of the control cluster.
+      // The resourceSystemType field of the control cluster.
       shared_ptr<string> type_ {};
       // The version number.
       shared_ptr<string> version_ {};
@@ -1805,13 +1795,11 @@ namespace Models
 
 
     protected:
-      // The billing method.
-      // 
-      // - subscription: indicates a subscription quota.
-      // 
-      // - payasyougo: indicates a pay-as-you-go quota.
+      // The billing method. Valid values:
+      // - subscription: Subscription quota.
+      // - payasyougo: Pay-as-you-go quota.
       shared_ptr<string> billingMethod_ {};
-      // The specifications of the order.
+      // The order specification.
       shared_ptr<string> odpsSpecCode_ {};
       // The order ID.
       shared_ptr<string> orderId_ {};
@@ -1975,21 +1963,21 @@ namespace Models
 
 
   protected:
-    // The order information.
+    // The billing policy information.
     shared_ptr<GetQuotaResponseBody::BillingPolicy> billingPolicy_ {};
     // The cluster ID.
     shared_ptr<string> cluster_ {};
-    // The time when the resource was created.
+    // The creation time of the resource. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+    // The creator of the resource. The value is the UID of the Alibaba Cloud account.
     shared_ptr<string> creatorId_ {};
     // The returned data.
     shared_ptr<GetQuotaResponseBody::Data> data_ {};
-    // The quota ID.
+    // quota ID
     shared_ptr<string> id_ {};
     // The quota name.
     shared_ptr<string> name_ {};
-    // The alias of the quota.
+    // The quota alias.
     shared_ptr<string> nickName_ {};
     // The description of the quota.
     Darabonba::Json parameter_ {};
@@ -1999,19 +1987,19 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+    // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
     shared_ptr<GetQuotaResponseBody::SaleTag> saleTag_ {};
-    // The time-sharing information.
+    // The schedule information.
     shared_ptr<GetQuotaResponseBody::ScheduleInfo> scheduleInfo_ {};
     // The resource status.
     shared_ptr<string> status_ {};
-    // The information about the level-2 quotas.
+    // The secondary quota information.
     shared_ptr<vector<GetQuotaResponseBody::SubQuotaInfoList>> subQuotaInfoList_ {};
     // The resource tag of the quota.
     shared_ptr<string> tag_ {};
     // The tenant ID.
     shared_ptr<string> tenantId_ {};
-    // This parameter corresponds to the resourceSystemType field of the control cluster.
+    // The resourceSystemType field of the control cluster.
     shared_ptr<string> type_ {};
     // The version number.
     shared_ptr<string> version_ {};

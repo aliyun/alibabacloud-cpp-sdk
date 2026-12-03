@@ -106,9 +106,9 @@ namespace Models
 
 
       protected:
-        // The metadata of the metric.
+        // The metadata information of the metric.
         shared_ptr<map<string, string>> metric_ {};
-        // A list of metric values.
+        // The list of metric values.
         shared_ptr<vector<vector<double>>> values_ {};
       };
 
@@ -145,11 +145,11 @@ namespace Models
 
 
     protected:
-      // The category of the metric.
+      // The category to which the observation metric belongs.
       shared_ptr<string> category_ {};
       // The metric values.
       shared_ptr<vector<Data::Metrics>> metrics_ {};
-      // The name of the metric.
+      // The name of the observation metric.
       shared_ptr<string> name_ {};
       // The step size of the monitoring data.
       shared_ptr<int64_t> period_ {};
@@ -201,7 +201,7 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.
+    // Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

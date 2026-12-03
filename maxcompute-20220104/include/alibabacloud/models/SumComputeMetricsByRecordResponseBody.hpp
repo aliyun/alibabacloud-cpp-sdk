@@ -102,11 +102,11 @@ namespace Models
 
 
       protected:
-        // The statistics date. The format is yyyyMMdd.
+        // The statistical date. The format is yyyyMMdd.
         shared_ptr<string> dateTime_ {};
-        // This day\\"s usage as a percentage of the total usage for the specified period. The value does not include a percent sign (%).
+        // The percentage of the usage out of the total current usage. The value does not include the percent sign.
         shared_ptr<double> percentage_ {};
-        // The record count.
+        // The number of records.
         shared_ptr<string> record_ {};
       };
 
@@ -129,9 +129,9 @@ namespace Models
 
 
     protected:
-      // A list of daily usage records.
+      // The list of daily usage records.
       shared_ptr<vector<Data::DailyComputeRecords>> dailyComputeRecords_ {};
-      // The usage type. For example: ComputationSql
+      // The usage type. Example: ComputationSql.
       shared_ptr<string> type_ {};
     };
 
@@ -164,16 +164,11 @@ namespace Models
     // The response data.
     shared_ptr<vector<SumComputeMetricsByRecordResponseBody::Data>> data_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: Informational. The server has received the request and is processing it.
-    // 
-    // - 2xx: Success. The server successfully received, understood, and accepted the request.
-    // 
-    // - 3xx: Redirection. The client must take further action to complete the request.
-    // 
-    // - 4xx: Client-side error. The request contains invalid syntax or parameters and cannot be fulfilled.
-    // 
-    // - 5xx: Server-side error. The server failed to fulfill a valid request.
+    // - 1xx: Informational - The request was received and is being processed.
+    // - 2xx: Success - The request was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection - The request was redirected, and further action is required to complete it.
+    // - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error - The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

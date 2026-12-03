@@ -230,9 +230,9 @@ namespace Models
     // The upstream node IDs.
     shared_ptr<vector<string>> extNodeIdList_ {};
     // The start timestamp.
-    // > This parameter is invalid. The end timestamp specifies the snapshot time to query.
+    // > This parameter is invalid. The end timestamp is the snapshot time that you want to view.
     shared_ptr<int64_t> from_ {};
-    // The job instance Id.
+    // The job instance IDs.
     shared_ptr<vector<string>> instanceIdList_ {};
     // The list of job owners.
     shared_ptr<vector<string>> jobOwnerList_ {};

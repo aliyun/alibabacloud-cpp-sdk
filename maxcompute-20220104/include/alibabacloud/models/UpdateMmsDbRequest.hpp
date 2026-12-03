@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The name of the destination schema in MaxCompute.
+    // The MaxCompute schema that corresponds to the source database.
     shared_ptr<string> dstName_ {};
     // The name of the destination MaxCompute project.
     shared_ptr<string> dstProjectName_ {};

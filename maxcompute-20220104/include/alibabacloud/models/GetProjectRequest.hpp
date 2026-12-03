@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether to include additional information (securityProperties, superAdmins).
+    // Specifies whether to include additional information, such as securityProperties and superAdmins.
     shared_ptr<bool> verbose_ {};
-    // Specifies whether to include additional information (productType).
+    // Specifies whether to include additional information, such as productType.
     shared_ptr<bool> withQuotaProductType_ {};
-    // Specifies whether to include additional information (properties.storageTierInfo).
+    // Specifies whether to include additional information, such as properties.storageTierInfo.
     shared_ptr<bool> withStorageTierInfo_ {};
   };
 

@@ -194,37 +194,37 @@ namespace Models
 
 
   protected:
-    // The mapping between source and destination column names in the {source column name: destination column name} format.
+    // The mapping from the source column name to the destination column name.
     shared_ptr<map<string, string>> columnMapping_ {};
     // Specifies whether to migrate the table data.
     shared_ptr<bool> enableDataMigration_ {};
     // Specifies whether to migrate the table schema.
     shared_ptr<bool> enableSchemaMigration_ {};
-    // Specifies whether to enable verification. Currently, the verification method executes SELECT COUNT on the source and destination to compare the number of rows.
+    // Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination ends and compare the number of rows.
     shared_ptr<bool> enableVerification_ {};
     // The name of the scheduled task.
     shared_ptr<string> name_ {};
     // Other configuration information.
     Darabonba::Json others_ {};
-    // The partition filter expression. Configure the partition filter expression for the specified table.
+    // The partition filter expression. Configure the partition filter expression corresponding to the specified table.
     shared_ptr<map<string, string>> partitionFilters_ {};
-    // The list of partition IDs for the tables to be migrated. Specify this parameter when type is set to Partitions.
+    // When type is set to Partitions, this parameter specifies the list of partition IDs of the tables to be migrated.
     shared_ptr<vector<int64_t>> partitions_ {};
-    // The schedule type of the scheduled task. Valid values: Daily (runs daily) and Hourly (runs hourly).
+    // The schedule type of the scheduled task. Valid values: Daily (scheduled daily) and Hourly (scheduled hourly).
     shared_ptr<string> scheduleType_ {};
-    // The data source ID.
+    // The ID of the data source.
     shared_ptr<int64_t> sourceId_ {};
-    // The name of the source database.
+    // The name of the source database. Note: This parameter is actually required. If it is not provided, the service returns ILLEGAL_ARGUMENT.
     shared_ptr<string> srcDbName_ {};
-    // The list of tables to exclude from migration. Specify this parameter when type is set to Database.
+    // When type is set to Database, this parameter specifies the tables to be excluded from migration by using tableBlackList.
     shared_ptr<vector<string>> tableBlackList_ {};
-    // The mapping between the source table name and the destination table name.
+    // The mapping from the source table name to the destination table name.
     shared_ptr<map<string, string>> tableMapping_ {};
-    // The list of tables to migrate. Specify this parameter when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.
+    // When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables under the corresponding database are migrated.
     shared_ptr<vector<string>> tableWhiteList_ {};
-    // The list of names of the tables to be migrated. Specify this parameter when type is set to Tables.
+    // When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.
     shared_ptr<vector<string>> tables_ {};
-    // The schedule time of the scheduled task. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.
+    // The scheduled execution time. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.
     shared_ptr<string> value_ {};
   };
 

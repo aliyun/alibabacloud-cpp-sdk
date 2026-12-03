@@ -108,13 +108,11 @@ namespace Models
 
 
   protected:
-    // The grouping basis.
-    // 
-    // > Valid values:
-    // > - project: grouping and aggregation by project
-    // > - quota: grouping and aggregation by quota
-    // > - type: grouping and aggregation by job type
-    // > - status: grouping and aggregation by job status
+    // The grouping criterion. Valid values:
+    // - project: grouping and aggregation by project
+    // - quota: grouping and aggregation by quota
+    // - type: grouping and aggregation by job type
+    // - status: grouping and aggregation by job status
     shared_ptr<string> group_ {};
     // The metric information.
     shared_ptr<string> metric_ {};
@@ -122,7 +120,7 @@ namespace Models
     shared_ptr<int64_t> period_ {};
     // The list of MaxCompute project names used for filtering.
     shared_ptr<vector<string>> project_ {};
-    // The list of compute quota nicknames used for filtering.
+    // The list of compute quota nicknames used for filtering jobs.
     shared_ptr<vector<string>> quota_ {};
     // The metric type.
     shared_ptr<string> type_ {};

@@ -241,15 +241,15 @@ namespace Models
         protected:
           // The quota plan that takes effect according to the schedule.
           shared_ptr<string> currPlan_ {};
-          // The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> currTime_ {};
           // The quota plan that will take effect according to the schedule.
           shared_ptr<string> nextPlan_ {};
-          // The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> nextTime_ {};
-          // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+          // The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
           shared_ptr<string> oncePlan_ {};
-          // The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> onceTime_ {};
           // The name of the operator.
           shared_ptr<string> operatorName_ {};
@@ -433,28 +433,33 @@ namespace Models
 
 
         protected:
+          // The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.
           shared_ptr<int64_t> adhocSlot_ {};
+          // The CPU upper limit for automatic scaling.
           shared_ptr<int64_t> autoScaleCPULimit_ {};
           // The number of elastic reserved CUs.
           shared_ptr<int64_t> elasticReservedCU_ {};
-          // Specifies whether priority is enabled.
+          // Specifies whether to enable priority.
           shared_ptr<bool> enablePriority_ {};
-          // Specifies whether the quota is exclusive.
+          // Specifies whether the resources are exclusive.
           shared_ptr<bool> forceReservedMin_ {};
           // The upper limit of reserved CUs.
           // 
           // This parameter is required.
           shared_ptr<int64_t> maxCU_ {};
+          // The upper limit of GPU resources in the secondary compute resource group. Unit: GU.
           shared_ptr<int64_t> maxGu_ {};
-          // The minimum number of reserved CUs.
+          // The guaranteed amount of reserved CUs.
           // 
           // This parameter is required.
           shared_ptr<int64_t> minCU_ {};
+          // The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.
           shared_ptr<int64_t> minGu_ {};
           // The scheduling policy.
           shared_ptr<string> schedulerType_ {};
-          // The CU limit for a single job.
+          // The CU upper limit for a single job.
           shared_ptr<int64_t> singleJobCULimit_ {};
+          // The total number of concurrent slots in the secondary data transfer EPS resource group.
           shared_ptr<int64_t> slotNum_ {};
         };
 
@@ -506,8 +511,8 @@ namespace Models
 
         protected:
           // The billing method. Valid values:
-          // - subscription: subscription quota.
-          // - payasyougo: pay-as-you-go quota.
+          // - subscription: Subscription quota.
+          // - payasyougo: Pay-as-you-go quota.
           shared_ptr<string> billingMethod_ {};
           // The order specification.
           shared_ptr<string> odpsSpecCode_ {};
@@ -656,15 +661,15 @@ namespace Models
         shared_ptr<int64_t> createTime_ {};
         // The UID of the Alibaba Cloud account that created the resource.
         shared_ptr<string> creatorId_ {};
-        // The ID of the secondary quota.
+        // The secondary quota ID.
         shared_ptr<string> id_ {};
-        // The name of the secondary quota.
+        // The secondary quota name.
         shared_ptr<string> name_ {};
-        // The alias of the secondary quota.
+        // The secondary quota alias.
         shared_ptr<string> nickName_ {};
         // The description of the quota.
         shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
-        // The ID of the parent resource.
+        // The parent resource ID.
         shared_ptr<string> parentId_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -678,7 +683,7 @@ namespace Models
         shared_ptr<string> tag_ {};
         // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // Corresponds to the resourceSystemType field of the control cluster.
+        // The resourceSystemType field of the control cluster.
         shared_ptr<string> type_ {};
         // The version.
         shared_ptr<string> version_ {};
@@ -779,15 +784,15 @@ namespace Models
       protected:
         // The quota plan that takes effect according to the schedule.
         shared_ptr<string> currPlan_ {};
-        // The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        // The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         shared_ptr<string> currTime_ {};
         // The quota plan that will take effect according to the schedule.
         shared_ptr<string> nextPlan_ {};
-        // The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        // The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         shared_ptr<string> nextTime_ {};
-        // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+        // The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
         shared_ptr<string> oncePlan_ {};
-        // The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+        // The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
         shared_ptr<string> onceTime_ {};
         // The name of the operator.
         shared_ptr<string> operatorName_ {};
@@ -889,8 +894,8 @@ namespace Models
 
       protected:
         // The billing method. Valid values:
-        // - subscription: subscription quota.
-        // - payasyougo: pay-as-you-go quota.
+        // - subscription: Subscription quota.
+        // - payasyougo: Pay-as-you-go quota.
         shared_ptr<string> billingMethod_ {};
         // The order specification.
         shared_ptr<string> odpsSpecCode_ {};
@@ -1111,7 +1116,7 @@ namespace Models
       shared_ptr<string> nickName_ {};
       // The description of the quota.
       Darabonba::Json parameter_ {};
-      // The ID of the parent resource.
+      // The parent resource ID.
       shared_ptr<string> parentId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -1127,7 +1132,7 @@ namespace Models
       shared_ptr<string> tag_ {};
       // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // Corresponds to the resourceSystemType field of the control cluster.
+      // The resourceSystemType field of the control cluster.
       shared_ptr<string> type_ {};
       // The version.
       shared_ptr<string> version_ {};
@@ -1359,15 +1364,15 @@ namespace Models
           protected:
             // The quota plan that takes effect according to the schedule.
             shared_ptr<string> currPlan_ {};
-            // The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+            // The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
             shared_ptr<string> currTime_ {};
             // The quota plan that will take effect according to the schedule.
             shared_ptr<string> nextPlan_ {};
-            // The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+            // The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
             shared_ptr<string> nextTime_ {};
-            // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+            // The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
             shared_ptr<string> oncePlan_ {};
-            // The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+            // The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
             shared_ptr<string> onceTime_ {};
             // The name of the operator.
             shared_ptr<string> operatorName_ {};
@@ -1551,28 +1556,33 @@ namespace Models
 
 
           protected:
+            // The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.
             shared_ptr<int64_t> adhocSlot_ {};
+            // The CPU upper limit for automatic scaling.
             shared_ptr<int64_t> autoScaleCPULimit_ {};
             // The number of elastic reserved CUs.
             shared_ptr<int64_t> elasticReservedCU_ {};
-            // Specifies whether priority is enabled.
+            // Specifies whether to enable priority.
             shared_ptr<bool> enablePriority_ {};
-            // Specifies whether the quota is exclusive.
+            // Specifies whether the resources are exclusive.
             shared_ptr<bool> forceReservedMin_ {};
             // The upper limit of reserved CUs.
             // 
             // This parameter is required.
             shared_ptr<int64_t> maxCU_ {};
+            // The upper limit of GPU resources for the secondary compute resource group, in GU.
             shared_ptr<int64_t> maxGu_ {};
-            // The minimum number of reserved CUs.
+            // The guaranteed amount of reserved CUs.
             // 
             // This parameter is required.
             shared_ptr<int64_t> minCU_ {};
+            // The guaranteed amount of GPU resources for the secondary compute resource group, in GU.
             shared_ptr<int64_t> minGu_ {};
             // The scheduling policy.
             shared_ptr<string> schedulerType_ {};
-            // The CU limit for a single job.
+            // The CU upper limit for a single job.
             shared_ptr<int64_t> singleJobCULimit_ {};
+            // The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.
             shared_ptr<int64_t> slotNum_ {};
           };
 
@@ -1624,8 +1634,8 @@ namespace Models
 
           protected:
             // The billing method. Valid values:
-            // - subscription: indicates a subscription quota.
-            // - payasyougo: indicates a pay-as-you-go quota.
+            // - subscription: subscription quota
+            // - payasyougo: pay-as-you-go quota
             shared_ptr<string> billingMethod_ {};
             // The order specification.
             shared_ptr<string> odpsSpecCode_ {};
@@ -1770,25 +1780,25 @@ namespace Models
           shared_ptr<SubQuotaInfoList::BillingPolicy> billingPolicy_ {};
           // The cluster ID.
           shared_ptr<string> cluster_ {};
-          // The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+          // The time when the resource was created. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
           // The UID of the Alibaba Cloud account that created the resource.
           shared_ptr<string> creatorId_ {};
-          // The ID of the secondary quota.
+          // The secondary quota ID.
           shared_ptr<string> id_ {};
-          // The name of the secondary quota.
+          // The secondary quota name.
           shared_ptr<string> name_ {};
-          // The nickname of the secondary quota.
+          // The nickname of the sub-quota.
           shared_ptr<string> nickName_ {};
           // The description of the quota.
           shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
-          // The ID of the parent resource.
+          // The parent resource ID.
           shared_ptr<string> parentId_ {};
           // The region ID.
           shared_ptr<string> regionId_ {};
           // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
           shared_ptr<SubQuotaInfoList::SaleTag> saleTag_ {};
-          // The time-sharing information.
+          // The schedule information.
           shared_ptr<SubQuotaInfoList::ScheduleInfo> scheduleInfo_ {};
           // The resource status.
           shared_ptr<string> status_ {};
@@ -1796,7 +1806,7 @@ namespace Models
           shared_ptr<string> tag_ {};
           // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // Corresponds to the resourceSystemType field of the control cluster.
+          // The resourceSystemType field of the control cluster.
           shared_ptr<string> type_ {};
           // The version number.
           shared_ptr<string> version_ {};
@@ -1897,15 +1907,15 @@ namespace Models
         protected:
           // The quota plan that takes effect according to the schedule.
           shared_ptr<string> currPlan_ {};
-          // The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> currTime_ {};
           // The quota plan that will take effect according to the schedule.
           shared_ptr<string> nextPlan_ {};
-          // The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> nextTime_ {};
-          // The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+          // The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
           shared_ptr<string> oncePlan_ {};
-          // The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+          // The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
           shared_ptr<string> onceTime_ {};
           // The name of the operator.
           shared_ptr<string> operatorName_ {};
@@ -2007,8 +2017,8 @@ namespace Models
 
         protected:
           // The billing method. Valid values:
-          // - subscription: subscription quota.
-          // - payasyougo: pay-as-you-go quota.
+          // - subscription: Subscription quota.
+          // - payasyougo: Pay-as-you-go quota.
           shared_ptr<string> billingMethod_ {};
           // The order specification.
           shared_ptr<string> odpsSpecCode_ {};
@@ -2217,7 +2227,7 @@ namespace Models
         shared_ptr<QuotaInfoList::BillingPolicy> billingPolicy_ {};
         // The cluster ID.
         shared_ptr<string> cluster_ {};
-        // The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+        // The time when the resource was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The UID of the Alibaba Cloud account that created the resource.
         shared_ptr<string> creatorId_ {};
@@ -2235,7 +2245,7 @@ namespace Models
         shared_ptr<string> regionId_ {};
         // The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
         shared_ptr<QuotaInfoList::SaleTag> saleTag_ {};
-        // The time-sharing information.
+        // The schedule information.
         shared_ptr<QuotaInfoList::ScheduleInfo> scheduleInfo_ {};
         // The resource status.
         shared_ptr<string> status_ {};
@@ -2245,7 +2255,7 @@ namespace Models
         shared_ptr<string> tag_ {};
         // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // Corresponds to the resourceSystemType field of the control cluster.
+        // The resourceSystemType field of the control cluster.
         shared_ptr<string> type_ {};
         // The version.
         shared_ptr<string> version_ {};
@@ -2284,9 +2294,9 @@ namespace Models
 
 
     protected:
-      // The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+      // The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
       shared_ptr<string> nextToken_ {};
-      // The marker after which the results are returned in alphabetical order.
+      // Specifies the marker after which results are returned in alphabetical order.
       shared_ptr<string> marker_ {};
       // The maximum number of results returned per page.
       shared_ptr<int64_t> maxItem_ {};
@@ -2343,11 +2353,11 @@ namespace Models
 
 
   protected:
-    // The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+    // The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
     shared_ptr<string> nextToken_ {};
     // The returned data.
     shared_ptr<ListQuotasResponseBody::Data> data_ {};
-    // The marker after which the results are returned in alphabetical order.
+    // Specifies the marker after which results are returned in alphabetical order.
     shared_ptr<string> marker_ {};
     // The maximum number of results returned per page.
     shared_ptr<int64_t> maxItem_ {};

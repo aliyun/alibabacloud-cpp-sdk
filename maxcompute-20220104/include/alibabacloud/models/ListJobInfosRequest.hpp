@@ -259,7 +259,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to sort the results in ascending order.
+    // The sort order.
     shared_ptr<bool> ascOrder_ {};
     // The upstream node IDs.
     shared_ptr<vector<string>> extNodeIdList_ {};
@@ -269,9 +269,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> from_ {};
-    // The job instance Id.
+    // The job instance IDs.
     shared_ptr<vector<string>> instanceIdList_ {};
-    // The list of job owners.
+    // The job owners.
     shared_ptr<vector<string>> jobOwnerList_ {};
     // The job priorities.
     shared_ptr<vector<int64_t>> priorityList_ {};
@@ -279,7 +279,7 @@ namespace Models
     shared_ptr<vector<string>> projectList_ {};
     // The quota nickname.
     shared_ptr<string> quotaNickname_ {};
-    // The intelligent diagnostics tags.
+    // The intelligent diagnosis tags.
     shared_ptr<vector<string>> sceneTagList_ {};
     // The job signatures.
     shared_ptr<vector<string>> signatureList_ {};
@@ -301,7 +301,7 @@ namespace Models
     shared_ptr<string> orderColumn_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
     // The region ID.
     shared_ptr<string> region_ {};

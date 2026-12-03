@@ -106,9 +106,9 @@ namespace Models
 
 
       protected:
-        // The metric-related information.
+        // The metric information.
         shared_ptr<map<string, string>> metric_ {};
-        // The metric value information.
+        // The metric values.
         shared_ptr<vector<vector<double>>> values_ {};
       };
 
@@ -195,18 +195,18 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned result.
     shared_ptr<ListJobMetricResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // - 1xx: Informational response. The request was received and is being processed.
-    // - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
-    // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.
-    // - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+    // - 1xx: Informational. The request was received and is being processed.
+    // - 2xx: Success. The request was successfully received, understood, and accepted.
+    // - 3xx: Redirection. Further action is required to complete the request.
+    // - 4xx: Client error. The request contains bad syntax or cannot be fulfilled.
+    // - 5xx: Server error. The server failed to fulfill the request.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

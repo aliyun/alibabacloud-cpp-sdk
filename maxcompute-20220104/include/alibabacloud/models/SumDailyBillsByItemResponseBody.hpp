@@ -169,13 +169,13 @@ namespace Models
 
 
           protected:
-            // The cost of the item.
+            // The cost.
             shared_ptr<string> cost_ {};
-            // The currency of the cost.
+            // The currency.
             shared_ptr<string> currency_ {};
-            // The name of the billable item.
+            // The value is empty.
             shared_ptr<string> itemName_ {};
-            // The item\\"s percentage of the daily total cost.
+            // The percentage of the cost in the current total cost. The value does not include the percent sign.
             shared_ptr<double> percentage_ {};
           };
 
@@ -212,13 +212,13 @@ namespace Models
 
 
         protected:
-          // The cost for the day.
+          // The cost information.
           shared_ptr<string> cost_ {};
-          // The currency of the cost.
+          // The currency.
           shared_ptr<string> currency_ {};
-          // The date. Format: YYYYMMDD.
+          // The statistics date. The format is yyyyMMdd.
           shared_ptr<string> dateTime_ {};
-          // An array of detailed bills for the item on the specified day.
+          // The list of billable items.
           shared_ptr<vector<DailySumBills::ItemBills>> itemBills_ {};
         };
 
@@ -269,17 +269,19 @@ namespace Models
 
 
       protected:
-        // The currency of the cost.
+        // The currency.
         shared_ptr<string> currency_ {};
-        // An array of daily cost summaries for the item.
+        // The summary information of daily bills.
         shared_ptr<vector<ItemSummaryBills::DailySumBills>> dailySumBills_ {};
-        // The name of the billable item.
+        // The item name. If the billable item type is PROJECT, this parameter indicates the instance name. If the billable item type is FEE_ITEM, the value may be DRStorage, ComputationSql, Storage, or others. If the value represents the total sum, the default value $sum is used.
         shared_ptr<string> itemName_ {};
-        // The item\\"s percentage of the total cost.
+        // The percentage of the cost in the current total cost. The value does not include the percent sign.
         shared_ptr<double> percentage_ {};
-        // The specification code of the item.
+        // The specification type. Valid values:
+        // - OdpsStandard: pay-as-you-go Standard Edition
+        // - OdpsPlusStandard: subscription
         shared_ptr<string> specCode_ {};
-        // The total cost of the item.
+        // The total cost of the following billable items.
         shared_ptr<string> totalCost_ {};
       };
 
@@ -316,13 +318,13 @@ namespace Models
 
 
     protected:
-      // An array of item-level cost summaries.
+      // The summary information of billable items.
       shared_ptr<vector<Data::ItemSummaryBills>> itemSummaryBills_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of records per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -352,11 +354,16 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<SumDailyBillsByItemResponseBody::Data> data_ {};
-    // The HTTP status code.
+    // The HTTP status code. Valid values:
+    // - 1xx: informational response. The request was received and is being processed.
+    // - 2xx: success. The request was successfully received, understood, and accepted by the server.
+    // - 3xx: redirection. The request was redirected and further action is required to complete it.
+    // - 4xx: client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+    // - 5xx: server error. The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

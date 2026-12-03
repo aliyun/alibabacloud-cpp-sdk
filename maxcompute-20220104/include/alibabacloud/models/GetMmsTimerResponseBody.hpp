@@ -210,27 +210,27 @@ namespace Models
 
 
       protected:
-        // A map of source column names to destination column names.
+        // The mapping of source column names to destination column names.
         shared_ptr<map<string, string>> columnMapping_ {};
-        // Whether to migrate table data.
+        // Specifies whether to migrate table data.
         shared_ptr<bool> enableDataMigration_ {};
-        // Whether to migrate the table schema.
+        // Specifies whether to migrate the table schema.
         shared_ptr<bool> enableSchemaMigration_ {};
-        // Whether to enable verification. The system performs verification by running a `SELECT COUNT(*)` query on both the source and destination to compare the row count.
+        // Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination to compare the number of rows.
         shared_ptr<bool> enableVerification_ {};
-        // Other configurations.
+        // Other configuration information.
         Darabonba::Json others_ {};
-        // A map of table names to their corresponding partition filter expressions.
+        // The partition filter expression. This parameter configures the partition filter expression for a specified table.
         shared_ptr<map<string, string>> partitionFilters_ {};
-        // If `type` is set to `Partitions`, this parameter specifies a list of partition IDs to migrate.
+        // When type is set to Partitions, this parameter specifies the list of partition IDs for the tables to be migrated.
         shared_ptr<vector<int64_t>> partitions_ {};
-        // If `type` is set to `Database`, this parameter specifies a table deny list. Tables on this list are excluded from the migration.
+        // When type is set to Database, this parameter specifies the tables to be excluded from migration.
         shared_ptr<vector<string>> tableBlackList_ {};
-        // A map of source table names to destination table names.
+        // The mapping from the source table name to the destination table name.
         shared_ptr<map<string, string>> tableMapping_ {};
-        // If `type` is set to `Database`, this parameter specifies a table allowlist. If this parameter is not specified, all tables in the database are migrated.
+        // When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
         shared_ptr<vector<string>> tableWhiteList_ {};
-        // If `type` is set to `Tables`, this parameter specifies a list of table names to migrate.
+        // When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.
         shared_ptr<vector<string>> tables_ {};
       };
 
@@ -327,7 +327,8 @@ namespace Models
     protected:
       // The configuration of the migration job.
       shared_ptr<Data::Config> config_ {};
-      // The creation time of the scheduled task. This is a Unix timestamp in milliseconds.
+      // The time when the task was created.
+      // The value is a UNIX timestamp in milliseconds.
       shared_ptr<string> createTime_ {};
       // The ID of the source database.
       shared_ptr<int64_t> dbId_ {};
@@ -335,19 +336,20 @@ namespace Models
       shared_ptr<int64_t> id_ {};
       // The name of the scheduled task.
       shared_ptr<string> name_ {};
-      // The scheduling type of the scheduled task. Valid values: `Daily` and `Hourly`.
+      // The scheduling type of the scheduled task.
       shared_ptr<string> scheduleType_ {};
       // The ID of the data source.
       shared_ptr<int64_t> sourceId_ {};
       // The name of the source database.
       shared_ptr<string> srcDbName_ {};
-      // Indicates whether the scheduled task is stopped.
+      // Specifies whether the task is stopped.
       shared_ptr<bool> stopped_ {};
-      // The type of the scheduled task.
+      // The type of the migration job, which determines the scope of objects to be migrated when the scheduled task is executed.
       shared_ptr<string> type_ {};
-      // The last update time of the scheduled task, in ISO 8601 format.
+      // The latest update time of the scheduled task.
+      // The time is displayed in ISO 8601 format in UTC, such as YYYY-MM-DDThh:mm:ssZ.
       shared_ptr<string> updateTime_ {};
-      // The scheduling time. If `scheduleType` is `Daily`, the value is in the `HH:MM` format. If `scheduleType` is `Hourly`, the value is in the `MM` format.
+      // The value of the scheduling parameter for the scheduled task. When scheduleType is set to Daily, specify the hour and minute for daily execution in the 24-hour format, such as 09:30. When scheduleType is set to Hourly, specify the minute for hourly execution, with a value ranging from 0 to 59. The matching is performed based on the default time zone of the server JVM.
       shared_ptr<string> value_ {};
     };
 
@@ -370,9 +372,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<GetMmsTimerResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

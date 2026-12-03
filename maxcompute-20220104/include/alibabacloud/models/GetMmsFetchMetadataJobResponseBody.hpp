@@ -124,21 +124,21 @@ namespace Models
 
 
     protected:
-      // The time when metadata synchronization ended.
+      // The time when the metadata synchronization ended. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> endTime_ {};
       // The error message.
       shared_ptr<string> errorMsg_ {};
       // The ID of the asynchronous task.
       shared_ptr<int64_t> id_ {};
-      // The progress of metadata synchronization. Valid values: 1 to 10000.
+      // The metadata synchronization progress. Valid values: 1 to 10000.
       shared_ptr<float> progress_ {};
-      // The result of metadata synchronization.
+      // The metadata synchronization result.
       shared_ptr<string> result_ {};
       // The data source ID.
       shared_ptr<int64_t> sourceId_ {};
-      // The time when metadata synchronization started.
+      // The time when the metadata synchronization started. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> startTime_ {};
-      // The status of the asynchronous task for metadata synchronization.
+      // The status of the asynchronous node for metadata synchronization.
       shared_ptr<string> status_ {};
     };
 

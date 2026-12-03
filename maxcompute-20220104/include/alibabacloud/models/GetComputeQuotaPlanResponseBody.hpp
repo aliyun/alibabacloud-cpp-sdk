@@ -150,6 +150,7 @@ namespace Models
           class Parameter : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const Parameter& obj) { 
+              DARABONBA_PTR_TO_JSON(autoScaleCPULimit, autoScaleCPULimit_);
               DARABONBA_PTR_TO_JSON(elasticReservedCU, elasticReservedCU_);
               DARABONBA_PTR_TO_JSON(enablePriority, enablePriority_);
               DARABONBA_PTR_TO_JSON(forceReservedMin, forceReservedMin_);
@@ -159,6 +160,7 @@ namespace Models
               DARABONBA_PTR_TO_JSON(singleJobCULimit, singleJobCULimit_);
             };
             friend void from_json(const Darabonba::Json& j, Parameter& obj) { 
+              DARABONBA_PTR_FROM_JSON(autoScaleCPULimit, autoScaleCPULimit_);
               DARABONBA_PTR_FROM_JSON(elasticReservedCU, elasticReservedCU_);
               DARABONBA_PTR_FROM_JSON(enablePriority, enablePriority_);
               DARABONBA_PTR_FROM_JSON(forceReservedMin, forceReservedMin_);
@@ -178,9 +180,16 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->elasticReservedCU_ == nullptr
-        && this->enablePriority_ == nullptr && this->forceReservedMin_ == nullptr && this->maxCU_ == nullptr && this->minCU_ == nullptr && this->schedulerType_ == nullptr
-        && this->singleJobCULimit_ == nullptr; };
+            virtual bool empty() const override { return this->autoScaleCPULimit_ == nullptr
+        && this->elasticReservedCU_ == nullptr && this->enablePriority_ == nullptr && this->forceReservedMin_ == nullptr && this->maxCU_ == nullptr && this->minCU_ == nullptr
+        && this->schedulerType_ == nullptr && this->singleJobCULimit_ == nullptr; };
+            // autoScaleCPULimit Field Functions 
+            bool hasAutoScaleCPULimit() const { return this->autoScaleCPULimit_ != nullptr;};
+            void deleteAutoScaleCPULimit() { this->autoScaleCPULimit_ = nullptr;};
+            inline int64_t getAutoScaleCPULimit() const { DARABONBA_PTR_GET_DEFAULT(autoScaleCPULimit_, 0L) };
+            inline Parameter& setAutoScaleCPULimit(int64_t autoScaleCPULimit) { DARABONBA_PTR_SET_VALUE(autoScaleCPULimit_, autoScaleCPULimit) };
+
+
             // elasticReservedCU Field Functions 
             bool hasElasticReservedCU() const { return this->elasticReservedCU_ != nullptr;};
             void deleteElasticReservedCU() { this->elasticReservedCU_ = nullptr;};
@@ -231,19 +240,21 @@ namespace Models
 
 
           protected:
-            // The value of elastic Reserved CUs.
+            // The auto-scaling upper limit for general-purpose CPU compute level-2 quotas, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit of a general-purpose CPU compute level-2 quota cannot be a positive number.
+            shared_ptr<int64_t> autoScaleCPULimit_ {};
+            // The number of elastic reserved CUs.
             shared_ptr<int64_t> elasticReservedCU_ {};
-            // whether to enable the priority feature.
+            // Specifies whether priority is enabled.
             shared_ptr<bool> enablePriority_ {};
-            // Whether it is exclusive.
+            // Specifies whether the quota is exclusive.
             shared_ptr<bool> forceReservedMin_ {};
-            // The value of maxCU in Reserved CUs.
+            // The upper limit of reserved CUs.
             shared_ptr<int64_t> maxCU_ {};
-            // The value of minCU in Reserved CUs.
+            // The minimum number of reserved CUs.
             shared_ptr<int64_t> minCU_ {};
-            // Scheduling policy.
+            // The scheduling policy.
             shared_ptr<string> schedulerType_ {};
-            // The upper limit for CUs that can be concurrently used by a job scheduled to the quota.
+            // The CU upper limit for a single job.
             shared_ptr<int64_t> singleJobCULimit_ {};
           };
 
@@ -338,11 +349,11 @@ namespace Models
 
 
         protected:
-          // Cluster ID.
+          // The cluster ID.
           shared_ptr<string> cluster_ {};
-          // Creation time.
+          // The creation time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
-          // Creator cloud account UID.
+          // The UID of the Alibaba Cloud account that created the quota.
           shared_ptr<string> creatorId_ {};
           // The ID of the level-2 quota.
           shared_ptr<string> id_ {};
@@ -350,28 +361,30 @@ namespace Models
           shared_ptr<string> name_ {};
           // The nickname of the level-2 quota.
           shared_ptr<string> nickName_ {};
-          // The parameters of the level-2 quota.
+          // The CU parameters.
           shared_ptr<SubQuotaInfoList::Parameter> parameter_ {};
-          // Region ID.
+          // The region ID.
           shared_ptr<string> regionId_ {};
-          // Resource status.
+          // The resource status.
           shared_ptr<string> status_ {};
-          // Tenant ID.
+          // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // The type of quota.
+          // The resourceSystemType field of the corresponding control cluster.
           shared_ptr<string> type_ {};
-          // Version number.
+          // The version number.
           shared_ptr<string> version_ {};
         };
 
         class Parameter : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Parameter& obj) { 
+            DARABONBA_PTR_TO_JSON(autoScaleCPULimit, autoScaleCPULimit_);
             DARABONBA_PTR_TO_JSON(elasticReservedCU, elasticReservedCU_);
             DARABONBA_PTR_TO_JSON(maxCU, maxCU_);
             DARABONBA_PTR_TO_JSON(minCU, minCU_);
           };
           friend void from_json(const Darabonba::Json& j, Parameter& obj) { 
+            DARABONBA_PTR_FROM_JSON(autoScaleCPULimit, autoScaleCPULimit_);
             DARABONBA_PTR_FROM_JSON(elasticReservedCU, elasticReservedCU_);
             DARABONBA_PTR_FROM_JSON(maxCU, maxCU_);
             DARABONBA_PTR_FROM_JSON(minCU, minCU_);
@@ -387,8 +400,15 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->elasticReservedCU_ == nullptr
-        && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+          virtual bool empty() const override { return this->autoScaleCPULimit_ == nullptr
+        && this->elasticReservedCU_ == nullptr && this->maxCU_ == nullptr && this->minCU_ == nullptr; };
+          // autoScaleCPULimit Field Functions 
+          bool hasAutoScaleCPULimit() const { return this->autoScaleCPULimit_ != nullptr;};
+          void deleteAutoScaleCPULimit() { this->autoScaleCPULimit_ = nullptr;};
+          inline int64_t getAutoScaleCPULimit() const { DARABONBA_PTR_GET_DEFAULT(autoScaleCPULimit_, 0L) };
+          inline Parameter& setAutoScaleCPULimit(int64_t autoScaleCPULimit) { DARABONBA_PTR_SET_VALUE(autoScaleCPULimit_, autoScaleCPULimit) };
+
+
           // elasticReservedCU Field Functions 
           bool hasElasticReservedCU() const { return this->elasticReservedCU_ != nullptr;};
           void deleteElasticReservedCU() { this->elasticReservedCU_ = nullptr;};
@@ -411,11 +431,13 @@ namespace Models
 
 
         protected:
-          // The value of elastic Reserved CUs.
+          // The auto-scaling upper limit for general-purpose CPU compute level-1 quotas, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit of a general-purpose CPU compute level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all general-purpose CPU compute level-2 quotas that originally had a positive upper limit.
+          shared_ptr<int64_t> autoScaleCPULimit_ {};
+          // The number of elastic reserved CUs.
           shared_ptr<int64_t> elasticReservedCU_ {};
-          // The value of maxCU in Reserved CUs.
+          // The upper limit of reserved CUs.
           shared_ptr<int64_t> maxCU_ {};
-          // The value of minCU in Reserved CUs.
+          // The minimum number of reserved CUs.
           shared_ptr<int64_t> minCU_ {};
         };
 
@@ -519,11 +541,11 @@ namespace Models
 
 
       protected:
-        // Cluster ID.
+        // The cluster ID.
         shared_ptr<string> cluster_ {};
-        // Creation time.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // Creator\\"s cloud account UID.
+        // The UID of the Alibaba Cloud account that created the quota.
         shared_ptr<string> creatorId_ {};
         // The ID of the level-1 quota.
         shared_ptr<string> id_ {};
@@ -531,19 +553,19 @@ namespace Models
         shared_ptr<string> name_ {};
         // The nickname of the level-1 quota.
         shared_ptr<string> nickName_ {};
-        // CU value parameters for the level-1 quota.
+        // The compute unit (CU) parameters of the level-1 quota.
         shared_ptr<Quota::Parameter> parameter_ {};
-        // Region ID.
+        // The region ID.
         shared_ptr<string> regionId_ {};
-        // Resource status.
+        // The resource status.
         shared_ptr<string> status_ {};
         // The list of level-2 quotas.
         shared_ptr<vector<Quota::SubQuotaInfoList>> subQuotaInfoList_ {};
-        // Tenant ID.
+        // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // Corresponds to the `resourceSystemType` field of the control cluster.
+        // The resourceSystemType field of the corresponding control cluster.
         shared_ptr<string> type_ {};
-        // Version number.
+        // The version number.
         shared_ptr<string> version_ {};
       };
 
@@ -580,15 +602,15 @@ namespace Models
 
 
     protected:
-      // The time when the quota plan was created.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<string> createTime_ {};
-      // Whether it is currently effective.
-      // 
-      // > - A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+      // Specifies whether the quota plan is currently in effect.
+      // > 
+      // > - An effective quota plan cannot be deleted, meaning isEffective is true.
       shared_ptr<bool> isEffective_ {};
       // The name of the quota plan.
       shared_ptr<string> name_ {};
-      // The details of the quota.
+      // The quota attributes.
       shared_ptr<Data::Quota> quota_ {};
     };
 
@@ -632,23 +654,18 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetComputeQuotaPlanResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: informational response. The request is received and is being processed.
-    // 
-    // - 2xx: success. The request is successfully received, understood, and accepted by the server.
-    // 
-    // - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-    // 
-    // - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-    // 
-    // - 5xx: server error. The server cannot meet requirements due to other reasons.
+    // - 1xx: Informational - The request has been received and is being processed.
+    // - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
+    // - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error - The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

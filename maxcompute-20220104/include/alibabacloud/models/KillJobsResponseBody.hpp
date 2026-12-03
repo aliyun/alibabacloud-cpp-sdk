@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // Returns success if the operation is successful.
     shared_ptr<string> data_ {};
-    // Indicates whether the operation was successful. If the value is not empty and is not 200, the operation failed.
+    // Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

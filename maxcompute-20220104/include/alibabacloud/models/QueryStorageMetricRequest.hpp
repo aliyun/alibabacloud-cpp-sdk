@@ -71,25 +71,20 @@ namespace Models
 
 
   protected:
-    // The names of the projects.
+    // The project name.
     shared_ptr<vector<string>> projectList_ {};
-    // The storage class. Valid values include the following:
-    // 
+    // The storage type. Valid values:
     // - totalStorage
-    // 
     // - longTermStorage
-    // 
     // - lowFreqStorage
-    // 
     // - standardStorage
-    // 
     // - recycleBinStorage
     shared_ptr<vector<string>> typeList_ {};
-    // The end of the time range to query.
+    // The end time of the query range. The value is a UNIX timestamp in seconds. The value must be later than the start time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The start of the time range to query.
+    // The start time of the query range. The value is a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the end time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

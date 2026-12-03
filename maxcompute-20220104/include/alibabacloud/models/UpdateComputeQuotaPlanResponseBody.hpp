@@ -75,23 +75,18 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned result.
     shared_ptr<string> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: informational response. The request is received and is being processed.
-    // 
-    // - 2xx: success. The request is successfully received, understood, and accepted by the server.
-    // 
-    // - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-    // 
-    // - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-    // 
-    // - 5xx: server error. The server cannot meet requirements due to other reasons.
+    // - 1xx: Informational response. The request was received and is being processed.
+    // - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
+    // - 5xx: Server error. The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

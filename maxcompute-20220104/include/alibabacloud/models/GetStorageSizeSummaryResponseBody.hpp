@@ -98,28 +98,21 @@ namespace Models
 
 
     protected:
-      // The date of statistics.
+      // The statistical date.
+      // The format is YYYYMMDD.
       shared_ptr<string> date_ {};
-      // The timestamp of the last data update.
+      // The timestamp when the data was last updated.
       shared_ptr<int64_t> timestamp_ {};
-      // The unit of the storage metric usage. It includes:
-      // 
+      // The unit of the storage metric usage, including:
       // - lowFreqStorage
-      // 
       // - standardStorage
-      // 
       // - longTermStorage
-      // 
       // - totalStorage
       shared_ptr<map<string, string>> unit_ {};
-      // The storage metrics. It includes:
-      // 
+      // The storage metrics, including:
       // - lowFreqStorage
-      // 
       // - standardStorage
-      // 
       // - longTermStorage
-      // 
       // - totalStorage
       shared_ptr<map<string, double>> value_ {};
     };
@@ -166,15 +159,14 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<GetStorageSizeSummaryResponseBody::Data> data_ {};
-    // The business error code or an empty value.
-    // 
+    // The business error code or a null value.
     // - If success is false, a business error code is returned.
-    // 
-    // - If success is true, an empty value is returned.
+    //  
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
-    // The description of the error.
+    // The error message.
     shared_ptr<string> errorMsg_ {};
-    // Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.
+    // Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

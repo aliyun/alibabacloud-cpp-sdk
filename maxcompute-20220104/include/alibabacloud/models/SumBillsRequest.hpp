@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The end time of the billing cycle.
+    // The end time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
     shared_ptr<int64_t> endDate_ {};
-    // A list of instance names. This parameter is not required if `statsType` is set to `FEE_ITEM`.
+    // The list of instance names. If statsType is set to FEE_ITEM, you do not need to specify this parameter.
     shared_ptr<vector<string>> projectNames_ {};
-    // The start time of the billing cycle.
+    // The start time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
     shared_ptr<int64_t> startDate_ {};
-    // The dimension by which to summarize costs. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+    // The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billable item).
     shared_ptr<string> statsType_ {};
-    // The number of top results to return after sorting by cost.
+    // The number of top items to return after the costs are sorted.
     shared_ptr<int32_t> topN_ {};
   };
 

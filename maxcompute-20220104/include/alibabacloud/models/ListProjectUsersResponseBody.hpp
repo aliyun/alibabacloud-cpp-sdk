@@ -79,7 +79,7 @@ namespace Models
 
 
       protected:
-        // The name of the user.
+        // The username.
         shared_ptr<string> name_ {};
       };
 
@@ -94,7 +94,7 @@ namespace Models
 
 
     protected:
-      // An array that contains users.
+      // The list of users.
       shared_ptr<vector<Data::Users>> users_ {};
     };
 

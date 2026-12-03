@@ -481,13 +481,13 @@ namespace Models
         shared_ptr<double> cuSnapshot_ {};
         // The total CU usage.
         shared_ptr<int64_t> cuUsage_ {};
-        // The end time of the execution. The value is a UNIX timestamp in seconds.
+        // The end time of the job. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> endAtTime_ {};
         // The DataWorks node ID.
         shared_ptr<string> extNodeId_ {};
         // The name of the external scheduling platform that submitted the job.
         shared_ptr<string> extNodeName_ {};
-        // The person in charge of the execution.
+        // The execution owner.
         shared_ptr<string> extNodeOnDuty_ {};
         // The upstream platform.
         shared_ptr<string> extPlantFrom_ {};
@@ -517,9 +517,9 @@ namespace Models
         shared_ptr<string> region_ {};
         // The role assumption used to commit the job.
         shared_ptr<string> roleSessionName_ {};
-        // The start time of the job execution. The value is a UNIX timestamp in seconds.
+        // The start time of the job. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> runningAtTime_ {};
-        // The execution duration. Unit: seconds.
+        // The running time. Unit: seconds.
         shared_ptr<int64_t> runningTime_ {};
         // The intelligent diagnosis results.
         shared_ptr<vector<JobInfoList::SceneResults>> sceneResults_ {};
@@ -537,7 +537,7 @@ namespace Models
         shared_ptr<string> taskName_ {};
         // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // The total execution duration.
+        // The total running time.
         shared_ptr<int64_t> totalTime_ {};
         // The waiting time. Unit: seconds.
         shared_ptr<int64_t> waitingTime_ {};
@@ -582,7 +582,7 @@ namespace Models
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of returned entries.
+      // The total number of returned results.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -614,7 +614,7 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<ListJobInfosResponseBody::Data> data_ {};
-    // Indicates whether the request is successful. If the value is not null and is not 200, the request failed.
+    // Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

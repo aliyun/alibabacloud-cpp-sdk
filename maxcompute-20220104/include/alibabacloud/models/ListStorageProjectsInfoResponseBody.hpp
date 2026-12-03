@@ -213,33 +213,33 @@ namespace Models
 
 
       protected:
-        // The statistical date. Data is collected on a daily basis. Specify the date in the YYYYMMDD format.
+        // The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
         shared_ptr<string> date_ {};
         // The long-term storage usage.
         shared_ptr<double> longTermStorage_ {};
-        // The unit of the long-term storage usage.
+        // The unit of long-term storage usage.
         shared_ptr<string> longTermStorageUnit_ {};
         // The low-frequency storage usage.
         shared_ptr<double> lowFreqStorage_ {};
-        // The unit of the low-frequency storage usage.
+        // The unit of low-frequency storage usage.
         shared_ptr<string> lowFreqStorageUnit_ {};
         // The name of the MaxCompute project.
         shared_ptr<string> projectName_ {};
-        // The rate of change in the total storage usage compared with {$recentDays} days ago.
+        // The year-over-year comparison of the total storage usage over the recent {$recentDays} days.
         shared_ptr<double> rate_ {};
         // The recycle bin storage usage.
         shared_ptr<double> recycleBinStorage_ {};
-        // The unit of the recycle bin storage usage.
+        // The unit of recycle bin storage usage.
         shared_ptr<string> recycleBinStorageUnit_ {};
         // The standard storage usage.
         shared_ptr<double> standardStorage_ {};
-        // The unit of the standard storage usage.
+        // The unit of standard storage usage.
         shared_ptr<string> standardStorageUnit_ {};
-        // The timestamp of the last data update.
+        // The timestamp when the data was last updated.
         shared_ptr<int64_t> timestamp_ {};
         // The total storage usage.
         shared_ptr<double> totalStorage_ {};
-        // The unit of the total storage usage.
+        // The unit of total storage usage.
         shared_ptr<string> totalStorageUnit_ {};
       };
 
@@ -342,11 +342,11 @@ namespace Models
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // - 1xx: Informational. The request was received and is being processed.
-    // - 2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.
-    // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-    // - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
-    // - 5xx: Server error. The server failed to fulfill the request.
+    // - 1xx: Informational responses - The request was received and is being processed.
+    // - 2xx: Success - The request was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection - The request was redirected, and further action is required to complete the request.
+    // - 4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
+    // - 5xx: Server error - The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

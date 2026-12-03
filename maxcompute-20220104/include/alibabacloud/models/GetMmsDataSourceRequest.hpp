@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The language of the description for the configuration items.
+    // Specifies the description language for the configuration items.
     shared_ptr<string> lang_ {};
-    // Specifies whether to obtain the specific configuration items of the data source.
+    // Specifies whether to retrieve the specific configuration items of the data source.
     shared_ptr<bool> withConfig_ {};
   };
 

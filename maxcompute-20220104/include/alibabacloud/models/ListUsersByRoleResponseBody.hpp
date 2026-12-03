@@ -94,7 +94,7 @@ namespace Models
 
 
     protected:
-      // The users.
+      // The list of users.
       shared_ptr<vector<Data::Users>> users_ {};
     };
 
@@ -119,7 +119,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<ListUsersByRoleResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -223,27 +223,27 @@ namespace Models
 
 
       protected:
-        // The description of the configuration.
+        // The configuration description.
         shared_ptr<string> desc_ {};
-        // The enumeration values of the configuration.
+        // The enumerated values of the configuration.
         shared_ptr<vector<string>> enums_ {};
         // The configuration group.
         shared_ptr<string> group_ {};
         // The English identifier of the configuration.
         shared_ptr<string> key_ {};
-        // The name of the configuration.
+        // The configuration name.
         shared_ptr<string> name_ {};
-        // The example value of the configuration.
+        // The placeholder text for the configuration input.
         shared_ptr<string> placeHolder_ {};
         // Specifies whether the configuration is required.
         shared_ptr<bool> required_ {};
-        // Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.
+        // The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.
         Darabonba::Json subItems_ {};
-        // If the type is file, this parameter specifies the file type, such as .keytab.
+        // The specific file type when the type is file, such as .keytab.
         shared_ptr<string> subType_ {};
-        // The type of the configuration. Valid values: boolean, int, map, string, password, and file.
+        // The configuration type. Valid values: boolean, int, map, string, password, and file.
         shared_ptr<string> type_ {};
-        // The value of the configuration.
+        // The configuration value.
         Darabonba::Json value_ {};
       };
 
@@ -426,35 +426,35 @@ namespace Models
 
 
     protected:
-      // Indicates whether the data source instance or its associated agent is started.
+      // Specifies whether the data source instance or the associated agent is online.
       shared_ptr<bool> agentIsOnline_ {};
-      // The configurations of the data source.
+      // The configurations related to the data source.
       shared_ptr<vector<Data::Config>> config_ {};
-      // The time when the data source was created.
+      // The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> createTime_ {};
       // The number of databases in the data source.
       shared_ptr<int32_t> dbNum_ {};
-      // The default MaxCompute destination project name.
+      // The name of the default MaxCompute destination project.
       shared_ptr<string> dstProject_ {};
       // The list of destination MaxCompute projects.
       shared_ptr<vector<string>> dstProjects_ {};
-      // The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.
+      // The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.
       shared_ptr<string> errMsg_ {};
-      // The ID of the data source.
+      // The data source ID.
       shared_ptr<int64_t> id_ {};
-      // The last time when the metadata was synchronized.
+      // The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> lastUpdateTime_ {};
       // The name of the data source.
       shared_ptr<string> name_ {};
-      // The ID of the MaxCompute network connectivity, which is the region ID.
+      // The mapping of the MaxCompute network connectivity ID to the region ID.
       shared_ptr<string> networklink_ {};
       // The number of partitions in the data source.
       shared_ptr<int32_t> partitionNum_ {};
       // The number of partitions being migrated.
       shared_ptr<int32_t> partitionsDoingNum_ {};
-      // The number of partitions that are migrated.
+      // The number of partitions that have been migrated.
       shared_ptr<int32_t> partitionsDoneNum_ {};
-      // The number of partitions that failed to be migrated.
+      // The number of partitions that failed to migrate.
       shared_ptr<int32_t> partitionsFailedNum_ {};
       // The region ID.
       shared_ptr<string> region_ {};
@@ -466,13 +466,13 @@ namespace Models
       shared_ptr<int32_t> tableNum_ {};
       // The number of tables being migrated.
       shared_ptr<int32_t> tablesDoingNum_ {};
-      // The number of tables that are migrated.
+      // The number of tables that have been migrated.
       shared_ptr<int32_t> tablesDoneNum_ {};
-      // The number of tables that failed to be migrated.
+      // The number of tables that failed to migrate.
       shared_ptr<int32_t> tablesFailedNum_ {};
       // The number of tables that are partially migrated.
       shared_ptr<int32_t> tablesPartDoneNum_ {};
-      // The type of the data source.
+      // The data source type.
       shared_ptr<string> type_ {};
     };
 
@@ -495,7 +495,7 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetMmsDataSourceResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -269,7 +269,7 @@ namespace Models
 
 
       protected:
-        // The task creation time. The format is YYYY-MM-DD HH:mm:ss.
+        // The task creation time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
         // The source database ID.
         shared_ptr<int64_t> dbId_ {};
@@ -279,7 +279,7 @@ namespace Models
         shared_ptr<string> dstSchemaName_ {};
         // The destination MaxCompute table.
         shared_ptr<string> dstTableName_ {};
-        // The end time. The format is YYYY-MM-DD HH:mm:ss.
+        // The end time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> endTime_ {};
         // The migration task ID.
         shared_ptr<int64_t> id_ {};
@@ -297,11 +297,11 @@ namespace Models
         shared_ptr<string> sourceName_ {};
         // The source database name.
         shared_ptr<string> srcDbName_ {};
-        // The source schema name. This is the schema in the three-level namespace.
+        // The source schema name in the three-level namespace.
         shared_ptr<string> srcSchemaName_ {};
         // The source table name.
         shared_ptr<string> srcTableName_ {};
-        // The start time. The format is YYYY-MM-DD HH:mm:ss.
+        // The start time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> startTime_ {};
         // The migration task status.
         shared_ptr<string> status_ {};

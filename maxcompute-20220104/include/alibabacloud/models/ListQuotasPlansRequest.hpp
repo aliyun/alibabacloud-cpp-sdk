@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the region.
+    // The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.
     shared_ptr<string> region_ {};
-    // The ID of the tenant.
+    // The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.
     shared_ptr<string> tenantId_ {};
   };
 

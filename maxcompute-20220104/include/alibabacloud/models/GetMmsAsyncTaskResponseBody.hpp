@@ -161,9 +161,9 @@ namespace Models
 
 
     protected:
-      // The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
-      // The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> endTime_ {};
       // The error message.
       shared_ptr<string> errorMsg_ {};
@@ -179,7 +179,7 @@ namespace Models
       shared_ptr<bool> running_ {};
       // The ID of the data source.
       shared_ptr<int64_t> sourceId_ {};
-      // The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> startTime_ {};
       // The status of the asynchronous task.
       shared_ptr<string> status_ {};

@@ -367,18 +367,19 @@ namespace Models
 
 
       protected:
-        // The requested CPU resources of the job at the snapshot time. Unit: Core.
+        // The CPU request of the job at the snapshot time. Unit: Core.
         shared_ptr<int64_t> cpuRequest_ {};
         // The CPU usage of the job at the snapshot time. Unit: Core.
         shared_ptr<int64_t> cpuUsage_ {};
-        // The CPU fulfillment rate of the job at the snapshot time, which is calculated as CPU usage divided by requested CPU resources.
+        // The CPU fulfillment rate of the job at the snapshot time, which is calculated by dividing the CPU usage by the CPU request.
         shared_ptr<double> cpuUsageToRequestRatio_ {};
         // The upstream node IDs.
         shared_ptr<string> extNodeId_ {};
-        // The account ID of the task owner.
+        // The task owner account ID.
         shared_ptr<string> extNodeOnDuty_ {};
         // The upstream platform.
         shared_ptr<string> extPlantFrom_ {};
+        // The identifier of the external platform from which the job was submitted, such as DataWorks.
         shared_ptr<string> extPlatformId_ {};
         // The job ID.
         shared_ptr<string> instanceId_ {};
@@ -390,15 +391,15 @@ namespace Models
         shared_ptr<double> maxCpuPct_ {};
         // Ignore this parameter.
         shared_ptr<double> maxMemoryPct_ {};
-        // The requested memory resources of the job at the snapshot time. Unit: MB.
+        // The memory request of the job at the snapshot time. Unit: MB.
         shared_ptr<int64_t> memoryRequest_ {};
         // The memory usage of the job at the snapshot time. Unit: MB.
         shared_ptr<int64_t> memoryUsage_ {};
-        // The memory fulfillment rate of the job at the snapshot time, which is calculated as memory usage divided by requested memory resources.
+        // The memory fulfillment rate of the job at the snapshot time, which is calculated by dividing the memory usage by the memory request.
         shared_ptr<double> memoryUsageToRequestRatio_ {};
-        // The CPU usage ratio of a subscription job at the snapshot time, which is calculated as CPU usage divided by the sum of reserved CPU and elastic reserved CPU. This parameter is not returned for pay-as-you-go jobs.
+        // The CPU usage ratio of a subscription job at the snapshot time, which is calculated by dividing the CPU usage by the sum of reserved CPU and elastic reserved CPU. This parameter is not available for pay-as-you-go jobs.
         shared_ptr<double> minCpuPct_ {};
-        // The memory usage ratio of a subscription job at the observation time, which is calculated as memory usage divided by the sum of reserved memory and elastic reserved memory. This parameter is not returned for pay-as-you-go jobs.
+        // The memory usage ratio of a subscription job at the observation time, which is calculated by dividing the memory usage by the sum of reserved memory and elastic reserved memory. This parameter is not available for pay-as-you-go jobs.
         shared_ptr<double> minMemoryPct_ {};
         // The job priorities.
         shared_ptr<int64_t> priority_ {};
@@ -410,26 +411,26 @@ namespace Models
         shared_ptr<string> quotaType_ {};
         // The region ID.
         shared_ptr<string> region_ {};
-        // The time when the job started running.
+        // The time when the job started to run.
         // > The time when the job obtained the first compute resource. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> runningAtTime_ {};
-        // The running duration, which is the time from when the job started running to the snapshot time. If the job has not started running, this parameter is empty. Unit: s.
+        // The running duration, which is the time from the start time to the snapshot time. If the job has not started, this parameter is empty. Unit: s.
         shared_ptr<int64_t> runningTime_ {};
         // The SQL job signatures.
         shared_ptr<string> signature_ {};
-        // The snapshot time. The value is a UNIX timestamp, Unit: s.
+        // The snapshot time. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> snapshotTime_ {};
         // The job status.
         // 
-        // > The status of a job in a snapshot is always running.
+        // > The status of a snapshot job is always running.
         shared_ptr<string> status_ {};
-        // The time when the job was submitted. The value is a UNIX timestamp, Unit: s.
+        // The time when the job was submitted. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> submittedAtTime_ {};
         // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // The total duration, which is the time from when the job was submitted to the snapshot time. Unit: s.
+        // The total duration, which is the time from the submission time to the snapshot time. Unit: s.
         shared_ptr<int64_t> totalTime_ {};
-        // The waiting duration, which is the time from when the job was submitted to when it started running. If the job has not started running, the value is the time from when the job was submitted to the snapshot time. Unit: s.
+        // The waiting duration, which is the time from the submission time to the start time of the job. If the job has not started, this is the time from the submission time to the snapshot time. Unit: s.
         shared_ptr<int64_t> waitingTime_ {};
       };
 
@@ -525,9 +526,9 @@ namespace Models
     // The HTTP status code.
     // - 1xx: Informational. The request was received and is being processed.
     // - 2xx: Success. The request was successfully received, understood, and accepted by the server.
-    // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
-    // - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+    // - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+    // - 4xx: Client Error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+    // - 5xx: Server Error. The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

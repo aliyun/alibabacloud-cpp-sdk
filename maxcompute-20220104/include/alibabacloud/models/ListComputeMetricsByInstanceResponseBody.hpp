@@ -182,7 +182,7 @@ namespace Models
         shared_ptr<string> signature_ {};
         // The specification type. Valid values:
         // - OdpsStandard: the pay-as-you-go billing method Standard Edition.
-        // - OdpsSpot: the pay-as-you-go billing method Off-peak Edition.
+        // - OdpsSpot: the pay-as-you-go billing method Spot Edition.
         shared_ptr<string> specCode_ {};
         // The job submit time. This value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> submitTime_ {};
@@ -196,9 +196,9 @@ namespace Models
         // 
         // - MapReduce: metering data of MapReduce jobs.
         // 
-        // - spark: metering data of Spark jobs.
+        // - Spark: metering data of Spark jobs.
         // 
-        // - mars: metering data of Mars jobs.
+        // - Mars: metering data of Mars jobs.
         shared_ptr<string> type_ {};
         // The unit of compute usage.
         shared_ptr<string> unit_ {};

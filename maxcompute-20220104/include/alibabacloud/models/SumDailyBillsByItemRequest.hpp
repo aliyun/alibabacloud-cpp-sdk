@@ -99,12 +99,21 @@ namespace Models
 
 
   protected:
+    // The end time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
     shared_ptr<int64_t> endDate_ {};
+    // The page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries to return on each page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
+    // The list of instance names.
     shared_ptr<vector<string>> projectNames_ {};
+    // The start time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
     shared_ptr<int64_t> startDate_ {};
+    // The statistics type. Valid values:
+    // - PROJECT: instance
+    // - FEE_ITEM: billable item
     shared_ptr<string> statsType_ {};
+    // The list of billable item types.
     shared_ptr<vector<string>> types_ {};
   };
 

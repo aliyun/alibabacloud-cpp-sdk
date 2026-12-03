@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The date for statistics collection. The value is at the day level and must be in the YYYYMMdd format.
+    // The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
     shared_ptr<string> date_ {};
     // The region ID.
     shared_ptr<string> region_ {};

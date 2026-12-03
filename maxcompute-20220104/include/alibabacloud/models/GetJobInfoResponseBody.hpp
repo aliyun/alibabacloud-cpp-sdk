@@ -182,17 +182,17 @@ namespace Models
 
 
       protected:
-        // The intelligent diagnostics result description.
+        // The details of the intelligent diagnostics result.
         shared_ptr<string> description_ {};
-        // Node information for data skew or data expansion diagnostics. Returned only when the scenario is data skew or data expansion.
+        // The node information for data skew and data bloat. This parameter is returned only when the diagnostics scenario is data skew or data bloat.
         shared_ptr<map<string, string>> params_ {};
-        // The intelligent diagnostics scenario.
+        // The scenario of the intelligent diagnostics result.
         shared_ptr<string> scene_ {};
-        // The intelligent diagnostics result tag.
+        // The tag of the intelligent diagnostics result.
         shared_ptr<string> sceneTag_ {};
-        // The intelligent diagnostics result summary.
+        // The brief description of the intelligent diagnostics result.
         shared_ptr<string> summary_ {};
-        // The intelligent diagnostics result type.
+        // The type of the intelligent diagnostics result.
         shared_ptr<string> type_ {};
       };
 
@@ -243,11 +243,11 @@ namespace Models
 
 
       protected:
-        // The substatus code.
+        // The code of the sub-status.
         shared_ptr<int32_t> code_ {};
-        // The description of the substatus.
+        // The description of the sub-status.
         shared_ptr<string> description_ {};
-        // The start time of the substatus.
+        // The start time of the sub-status. The time is displayed in years, months, days, hours, minutes, and seconds, including six decimal places for seconds and a numeric time zone offset relative to UTC, such as +0800.
         shared_ptr<string> startTime_ {};
       };
 
@@ -437,13 +437,13 @@ namespace Models
 
 
     protected:
-      // The resources consumed by the job. Returned only for completed jobs. Unit: 100\\*Core\\*s.
+      // The compute unit (CU) hours consumed by the job. This value is available only for completed jobs.
       shared_ptr<int64_t> cuUsage_ {};
-      // The end time of the job.
+      // The time when the job finished running. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> endAtTime_ {};
-      // The ID of the ancestor node.
+      // The upstream node ID.
       shared_ptr<string> extNodeId_ {};
-      // The Alibaba Cloud account ID of the task owner.
+      // The account ID of the task owner.
       shared_ptr<string> extNodeOnDuty_ {};
       // The upstream platform.
       shared_ptr<string> extPlantFrom_ {};
@@ -453,39 +453,39 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The job owner.
       shared_ptr<string> jobOwner_ {};
-      // The job lifecycle substatuses.
+      // The list of sub-statuses in the job lifecycle.
       shared_ptr<vector<Data::JobSubStatusList>> jobSubStatusList_ {};
       // The job type.
       shared_ptr<string> jobType_ {};
-      // The memory consumed by the job. Returned only for completed jobs. Unit: MB\\*s.
+      // The memory hours consumed by the job. This value is available only for completed jobs.
       shared_ptr<int64_t> memoryUsage_ {};
       // The job priority.
       shared_ptr<int64_t> priority_ {};
       // The project name.
       shared_ptr<string> project_ {};
-      // The nickname of the computing quota used by the job.
+      // The nickname of the compute quota used by the job.
       shared_ptr<string> quotaNickname_ {};
       // The quota type.
       shared_ptr<string> quotaType_ {};
       // The region ID.
       shared_ptr<string> region_ {};
-      // The time when the job received its first computing resources. For short-lived or resource-free jobs (such as DDL jobs), the submission time is used instead.
+      // The time when the job started running, specifically when it obtained the first compute resource. For jobs with a very short running time or those that do not consume compute resources, such as DDL statements, the job submission time is used instead.
       shared_ptr<int64_t> runningAtTime_ {};
-      // The duration from job start to job end.
+      // The running duration from job execution start to completion. Unit: seconds.
       shared_ptr<int64_t> runningTime_ {};
       // The intelligent diagnostics results.
       shared_ptr<vector<Data::SceneResults>> sceneResults_ {};
-      // The SQL job signature. Use this value to locate all instances where an SQL statement was executed.
+      // The SQL job signature. You can use this signature to query the instances of each SQL execution.
       shared_ptr<string> signature_ {};
       // The job status.
       shared_ptr<string> status_ {};
-      // The time when the job was submitted.
+      // The time when the job was submitted. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> submittedAtTime_ {};
       // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // The total duration from job submission to termination.
+      // The total running duration from job submission to completion. Unit: seconds.
       shared_ptr<int64_t> totalTime_ {};
-      // The duration from job submission to execution start.
+      // The waiting duration from job submission to execution start. Unit: seconds.
       shared_ptr<int64_t> waitingTime_ {};
     };
 
@@ -529,23 +529,18 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<GetJobInfoResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: informational. The request is received and being processed.
-    // 
-    // - 2xx: success. The request was received, understood, and accepted.
-    // 
-    // - 3xx: redirection. Further action is required to complete the request.
-    // 
-    // - 4xx: client error. The request contains invalid parameters or syntax, or a precondition cannot be met.
-    // 
-    // - 5xx: server error. The server failed to fulfill the request.
+    // - 1xx: Informational response. The request was received and is being processed.
+    // - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request was redirected and further action is required to complete it.
+    // - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
+    // - 5xx: Server error. The server failed to fulfill the request for other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

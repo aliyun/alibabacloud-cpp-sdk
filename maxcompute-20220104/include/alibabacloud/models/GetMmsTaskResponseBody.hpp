@@ -243,7 +243,7 @@ namespace Models
 
 
     protected:
-      // The creation time of the task.
+      // The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> createTime_ {};
       // The source database ID.
       shared_ptr<int64_t> dbId_ {};
@@ -253,7 +253,7 @@ namespace Models
       shared_ptr<string> dstSchemaName_ {};
       // The destination MaxCompute table.
       shared_ptr<string> dstTableName_ {};
-      // The end time of the task.
+      // The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> endTime_ {};
       // The migration task ID.
       shared_ptr<int64_t> id_ {};
@@ -261,9 +261,9 @@ namespace Models
       shared_ptr<int64_t> jobId_ {};
       // The migration job name.
       shared_ptr<string> jobName_ {};
-      // The number of times the task has been retried.
+      // The number of retries.
       shared_ptr<int32_t> retriedTimes_ {};
-      // Indicates if the task is running.
+      // Indicates whether the task is running.
       shared_ptr<bool> running_ {};
       // The data source ID.
       shared_ptr<int64_t> sourceId_ {};
@@ -271,15 +271,15 @@ namespace Models
       shared_ptr<string> sourceName_ {};
       // The source database name.
       shared_ptr<string> srcDbName_ {};
-      // The name of the source schema. This refers to the schema in a Layer 3 namespace.
+      // The source schema name in the three-level namespace.
       shared_ptr<string> srcSchemaName_ {};
       // The source table name.
       shared_ptr<string> srcTableName_ {};
-      // The start time of the task.
+      // The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
       shared_ptr<string> startTime_ {};
       // The migration task status.
       shared_ptr<string> status_ {};
-      // Indicates if the task is stopped.
+      // Indicates whether the task is stopped.
       shared_ptr<bool> stopped_ {};
       // The source table ID.
       shared_ptr<int64_t> tableId_ {};

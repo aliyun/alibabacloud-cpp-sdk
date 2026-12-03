@@ -145,7 +145,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the table.
+            // The operations on the table.
             shared_ptr<vector<string>> actions_ {};
             // The name of the table.
             shared_ptr<string> name_ {};
@@ -191,7 +191,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the resource.
+            // The operations on the resource.
             shared_ptr<vector<string>> actions_ {};
             // The name of the resource.
             shared_ptr<string> name_ {};
@@ -237,7 +237,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the project.
+            // The operations on the project.
             shared_ptr<vector<string>> actions_ {};
             // The name of the MaxCompute project.
             shared_ptr<string> name_ {};
@@ -283,7 +283,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the package.
+            // The operations on the package.
             shared_ptr<vector<string>> actions_ {};
             // The name of the package.
             shared_ptr<string> name_ {};
@@ -329,7 +329,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the instance.
+            // The operations on the instance.
             shared_ptr<vector<string>> actions_ {};
             // The name of the instance.
             shared_ptr<string> name_ {};
@@ -375,7 +375,7 @@ namespace Models
 
 
           protected:
-            // The operations that were performed on the function.
+            // The operations on the function.
             shared_ptr<vector<string>> actions_ {};
             // The name of the function.
             shared_ptr<string> name_ {};
@@ -438,17 +438,17 @@ namespace Models
 
 
         protected:
-          // The function.
+          // The functions.
           shared_ptr<vector<Acl::Function>> function_ {};
-          // The instance.
+          // The instances.
           shared_ptr<vector<Acl::Instance>> instance_ {};
-          // The package.
+          // Package
           shared_ptr<vector<Acl::Package>> package_ {};
-          // The project.
+          // The projects.
           shared_ptr<vector<Acl::Project>> project_ {};
-          // The resource.
+          // The resources.
           shared_ptr<vector<Acl::Resource>> resource_ {};
-          // The table.
+          // The tables.
           shared_ptr<vector<Acl::Table>> table_ {};
         };
 
@@ -485,11 +485,11 @@ namespace Models
 
 
       protected:
-        // The ACL-based permissions that are granted to the role.
+        // The ACL authorization information of the role.
         shared_ptr<Roles::Acl> acl_ {};
         // The name of the role.
         shared_ptr<string> name_ {};
-        // The policy that is attached to the role.
+        // The policy authorization information of the role.
         shared_ptr<string> policy_ {};
         // The type of the role.
         shared_ptr<string> type_ {};
@@ -506,7 +506,7 @@ namespace Models
 
 
     protected:
-      // The MaxCompute project-level roles.
+      // The list of roles.
       shared_ptr<vector<Data::Roles>> roles_ {};
     };
 
@@ -531,7 +531,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<ListRolesResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

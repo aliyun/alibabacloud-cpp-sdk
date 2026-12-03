@@ -238,11 +238,11 @@ namespace Models
 
 
         protected:
-          // The ID of the cluster.
+          // The cluster ID.
           shared_ptr<string> cluster_ {};
-          // The time when the resource was created.
+          // The creation time. A Unix timestamp in milliseconds is used.
           shared_ptr<int64_t> createTime_ {};
-          // The ID of the Alibaba Cloud account that is used to create the resource.
+          // The ID of the creator.
           shared_ptr<string> creatorId_ {};
           // The ID of the level-2 quota.
           shared_ptr<string> id_ {};
@@ -250,15 +250,15 @@ namespace Models
           shared_ptr<string> name_ {};
           // The nickname of the level-2 quota.
           shared_ptr<string> nickName_ {};
-          // The description of the level-2 quota.
+          // The quota configuration parameters.
           Darabonba::Json parameter_ {};
           // The region ID.
           shared_ptr<string> regionId_ {};
-          // Resource status.
+          // The resource status.
           shared_ptr<string> status_ {};
-          // The ID of the tenant.
+          // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // The type of quota.
+          // The quota type.
           shared_ptr<string> type_ {};
           // The version number.
           shared_ptr<string> version_ {};
@@ -364,11 +364,11 @@ namespace Models
 
 
       protected:
-        // The ID of the cluster.
+        // The cluster ID.
         shared_ptr<string> cluster_ {};
-        // The time when the level-1 quota was created.
+        // The creation time. A Unix timestamp in milliseconds is used.
         shared_ptr<int64_t> createTime_ {};
-        // The ID of the Alibaba Cloud account that is used to create the resource.
+        // The UID of the Alibaba Cloud account of the creator.
         shared_ptr<string> creatorId_ {};
         // The ID of the level-1 quota.
         shared_ptr<string> id_ {};
@@ -376,17 +376,17 @@ namespace Models
         shared_ptr<string> name_ {};
         // The nickname of the level-1 quota.
         shared_ptr<string> nickName_ {};
-        // The description of the level-2 quota.
+        // The compute unit (CU) parameter of the level-1 quota.
         Darabonba::Json parameter_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The status of the resource.
+        // The resource status.
         shared_ptr<string> status_ {};
-        // The list of subquotas.
+        // The list of level-2 quotas.
         shared_ptr<vector<Quota::SubQuotaInfoList>> subQuotaInfoList_ {};
-        // The ID of the tenant.
+        // The tenant ID.
         shared_ptr<string> tenantId_ {};
-        // The type of quota.
+        // The quota type.
         shared_ptr<string> type_ {};
         // The version number.
         shared_ptr<string> version_ {};
@@ -425,15 +425,13 @@ namespace Models
 
 
     protected:
-      // The time when the quota plan was created.
+      // The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.
       shared_ptr<string> createTime_ {};
-      // Whether it is currently effective.
-      // 
-      // > A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+      // Indicates whether the plan is effective.
       shared_ptr<bool> isEffective_ {};
       // The name of the quota plan.
       shared_ptr<string> name_ {};
-      // The details of the quota.
+      // The quota attributes.
       shared_ptr<Data::Quota> quota_ {};
     };
 
@@ -477,25 +475,20 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetComputeEffectivePlanResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // 
-    // - 1xx: informational response. The request is received and is being processed.
-    // 
-    // - 2xx: success. The request is successfully received, understood, and accepted by the server.
-    // 
-    // - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-    // 
-    // - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-    // 
-    // - 5xx: server error. The server cannot meet requirements due to other reasons.
+    // - 1xx: Informational - The request has been received and is being processed.
+    // - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
+    // - 4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.
+    // - 5xx: Server error - The server is unable to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

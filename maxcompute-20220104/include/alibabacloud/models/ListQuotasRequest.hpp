@@ -96,14 +96,19 @@ namespace Models
   protected:
     // The billing method.
     shared_ptr<string> billingType_ {};
-    // The marker after which the results are returned in alphabetical order.
+    // Specifies the marker after which results are returned in alphabetical order.
     shared_ptr<string> marker_ {};
-    // The maximum number of items to return.
+    // The maximum number of results to return.
     shared_ptr<int64_t> maxItem_ {};
+    // The quota type. Default value: odps. Valid values:
+    // - ODPS: compute quota.
+    // - TUNNEL: Data Transfer Service quota.
     shared_ptr<string> productId_ {};
+    // The region ID.
     shared_ptr<string> region_ {};
-    // The billing tags used to filter quota objects. Billing tags are created by users for cloud products.
+    // Filters quotas by billing tags. Billing tags are created by users for cloud resources.
     shared_ptr<string> saleTags_ {};
+    // The tenant ID.
     shared_ptr<string> tenantId_ {};
   };
 

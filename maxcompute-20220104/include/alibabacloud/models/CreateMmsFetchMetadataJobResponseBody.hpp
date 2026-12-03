@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous task that syncs metadata.
+      // The ID of the asynchronous task for synchronizing metadata.
       shared_ptr<int64_t> scanId_ {};
     };
 
@@ -82,9 +82,9 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The returned data.
     shared_ptr<CreateMmsFetchMetadataJobResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

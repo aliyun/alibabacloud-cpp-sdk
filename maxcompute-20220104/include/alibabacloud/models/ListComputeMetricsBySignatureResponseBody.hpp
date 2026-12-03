@@ -133,11 +133,11 @@ namespace Models
 
 
         protected:
-          // The end time of the instance.
+          // The end time of the job execution. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> endTime_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The start time of the instance.
+          // The start time of the job execution. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> startTime_ {};
         };
 
@@ -183,15 +183,15 @@ namespace Models
 
 
       protected:
-        // A list of instances.
+        // The list of instances.
         shared_ptr<vector<SignatureComputeMetrics::Instances>> instances_ {};
-        // A list of project names.
+        // The list of instance names.
         shared_ptr<vector<string>> projectNames_ {};
-        // The signature of the SQL job.
+        // The SQL job signature.
         shared_ptr<string> signature_ {};
         // The unit of compute usage.
         shared_ptr<string> unit_ {};
-        // The compute usage.
+        // The usage.
         shared_ptr<double> usage_ {};
       };
 
@@ -230,11 +230,11 @@ namespace Models
     protected:
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The number of entries on the current page.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // An array containing the compute metrics for each signature.
+      // The list of signature-level statistics.
       shared_ptr<vector<Data::SignatureComputeMetrics>> signatureComputeMetrics_ {};
-      // The total number of entries that match the query.
+      // The total number of returned entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -264,19 +264,14 @@ namespace Models
 
 
   protected:
-    // The data payload of the response.
+    // The response data.
     shared_ptr<ListComputeMetricsBySignatureResponseBody::Data> data_ {};
-    // The HTTP status code.
-    // 
-    // - `1xx`: Informational - The server has received the request and is processing it.
-    // 
-    // - `2xx`: Success - The server successfully received, understood, and accepted the request.
-    // 
-    // - `3xx`: Redirection - Further action is required to complete the request.
-    // 
-    // - `4xx`: Client Error - The request contains invalid syntax or cannot be fulfilled.
-    // 
-    // - `5xx`: Server Error - The server failed to fulfill a valid request.
+    // The HTTP status code. Valid values:
+    // - 1xx: Informational response. The request was received and is being processed.
+    // - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+    // - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
+    // - 5xx: Server error. The server failed to fulfill the request.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

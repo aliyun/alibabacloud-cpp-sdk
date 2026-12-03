@@ -258,17 +258,17 @@ namespace Models
 
 
             protected:
-              // The quota plan that takes effect based on the scheduling plan.
+              // The quota plan that is currently in effect according to the schedule.
               shared_ptr<string> currPlan_ {};
-              // The time when the current quota plan is scheduled.
+              // The scheduling time of the current plan. The time is in the 24-hour format (HH:mm:ss).
               shared_ptr<string> currTime_ {};
-              // The next quota plan that will take effect based on the scheduling plan.
+              // The quota plan that will take effect next according to the schedule.
               shared_ptr<string> nextPlan_ {};
-              // The time when the next quota plan is scheduled.
+              // The scheduling time of the next plan. The time is in the 24-hour format (HH:mm:ss).
               shared_ptr<string> nextTime_ {};
-              // If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+              // The one-time plan. This field is not empty if a user triggers a plan to take effect immediately and the plan is different from the current plan.
               shared_ptr<string> oncePlan_ {};
-              // The time when the quota plan immediately takes effect.
+              // The trigger time of the immediate plan. The time is in the 24-hour format (HH:mm:ss).
               shared_ptr<string> onceTime_ {};
               // The name of the operator.
               shared_ptr<string> operatorName_ {};
@@ -321,15 +321,13 @@ namespace Models
 
 
             protected:
-              // The billing method of the quota. Valid values:
-              // 
-              // - subscription: a subscription quota.
-              // 
-              // - payasyougo: a pay-as-you-go quota.
+              // The billing method. Valid values:
+              // - subscription: The quota is billed on a subscription basis.
+              // - payasyougo: The quota is billed on a pay-as-you-go basis.
               shared_ptr<string> billingMethod_ {};
-              // The specifications of the order.
+              // The order specification.
               shared_ptr<string> odpsSpecCode_ {};
-              // The ID of the order.
+              // The order ID.
               shared_ptr<string> orderId_ {};
             };
 
@@ -456,35 +454,35 @@ namespace Models
 
 
           protected:
-            // The information of the order.
+            // The billing policy.
             shared_ptr<SubQuotaInfoList::BillingPolicy> billingPolicy_ {};
-            // The ID of the cluster.
+            // The cluster ID.
             shared_ptr<string> cluster_ {};
-            // The time when the quota plan was created.
+            // The creation time. The value is a UNIX timestamp in milliseconds.
             shared_ptr<int64_t> createTime_ {};
-            // The ID of the Alibaba Cloud account that is used to create the resource.
+            // The ID of the resource creator, which is the Alibaba Cloud account UID.
             shared_ptr<string> creatorId_ {};
-            // The ID of the level-2 quota.
+            // The sub-quota ID.
             shared_ptr<string> id_ {};
-            // The name of the level-2 quota.
+            // The sub-quota name.
             shared_ptr<string> name_ {};
-            // The nickname of the level-2 quota.
+            // The sub-quota nickname.
             shared_ptr<string> nickName_ {};
             // The description of the quota.
             Darabonba::Json parameter_ {};
-            // The ID of the parent resource.
+            // The parent resource ID.
             shared_ptr<string> parentId_ {};
-            // The ID of the region.
+            // The region ID.
             shared_ptr<string> regionId_ {};
-            // The information of the scheduling plan.
+            // The scheduling information.
             shared_ptr<SubQuotaInfoList::ScheduleInfo> scheduleInfo_ {};
-            // The status of the resource.
+            // The resource status.
             shared_ptr<string> status_ {};
-            // The tag of the resource for the quota.
+            // The resource tags of the quota.
             shared_ptr<string> tag_ {};
-            // The ID of the tenant.
+            // The tenant ID.
             shared_ptr<string> tenantId_ {};
-            // The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+            // The resource system type of the corresponding control cluster.
             shared_ptr<string> type_ {};
             // The version number.
             shared_ptr<string> version_ {};
@@ -574,17 +572,17 @@ namespace Models
 
 
           protected:
-            // The quota plan that takes effect based on the scheduling plan.
+            // The quota plan that is currently in effect according to the schedule.
             shared_ptr<string> currPlan_ {};
-            // The time when the current quota plan is scheduled.
+            // The scheduling time of the current plan. The time is in the 24-hour format (HH:mm:ss).
             shared_ptr<string> currTime_ {};
-            // The next quota plan that will take effect based on the scheduling plan.
+            // The quota plan that will take effect next according to the schedule.
             shared_ptr<string> nextPlan_ {};
-            // The time when the next quota plan is scheduled.
+            // The scheduling time of the next plan. The time is in the 24-hour format (HH:mm:ss).
             shared_ptr<string> nextTime_ {};
-            // If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+            // The one-time plan. This field is not empty if a user triggers a plan to take effect immediately and the plan is different from the current plan.
             shared_ptr<string> oncePlan_ {};
-            // The time when the quota plan immediately takes effect.
+            // The trigger time of the immediate plan. The time is in the 24-hour format (HH:mm:ss).
             shared_ptr<string> onceTime_ {};
             // The name of the operator.
             shared_ptr<string> operatorName_ {};
@@ -637,15 +635,13 @@ namespace Models
 
 
           protected:
-            // The billing method of the quota. Valid values:
-            // 
-            // - subscription: a subscription quota.
-            // 
-            // - payasyougo: a pay-as-you-go quota.
+            // The billing method. Valid values:
+            // - subscription: The quota is billed on a subscription basis.
+            // - payasyougo: The quota is billed on a pay-as-you-go basis.
             shared_ptr<string> billingMethod_ {};
-            // The specifications of the order.
+            // The order specification.
             shared_ptr<string> odpsSpecCode_ {};
-            // The ID of the order.
+            // The order ID.
             shared_ptr<string> orderId_ {};
           };
 
@@ -782,39 +778,39 @@ namespace Models
 
 
         protected:
-          // The information of the order.
+          // The billing policy.
           shared_ptr<Quota::BillingPolicy> billingPolicy_ {};
-          // The ID of the cluster.
+          // The cluster ID.
           shared_ptr<string> cluster_ {};
-          // The time when the quota plan was created.
+          // The creation time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
-          // The ID of the Alibaba Cloud account that is used to create the resource.
+          // The ID of the resource creator, which is the Alibaba Cloud account UID.
           shared_ptr<string> creatorId_ {};
-          // The ID of the quota.
+          // quota ID
           shared_ptr<string> id_ {};
-          // The name of the quota.
+          // The quota name.
           shared_ptr<string> name_ {};
-          // The alias of the quota.
+          // The quota nickname.
           shared_ptr<string> nickName_ {};
           // The description of the quota.
           Darabonba::Json parameter_ {};
-          // The ID of the parent resource.
+          // The parent resource ID.
           shared_ptr<string> parentId_ {};
-          // The ID of the region.
+          // The region ID.
           shared_ptr<string> regionId_ {};
-          // The information of the scheduling plan.
+          // The scheduling information.
           shared_ptr<Quota::ScheduleInfo> scheduleInfo_ {};
-          // The status of the resource.
+          // The resource status.
           shared_ptr<string> status_ {};
-          // The information of the level-2 quota.
+          // The sub-quota information.
           shared_ptr<vector<Quota::SubQuotaInfoList>> subQuotaInfoList_ {};
-          // The tag of the resource for the quota.
+          // The resource tags of the quota.
           shared_ptr<string> tag_ {};
-          // The ID of the tenant.
+          // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+          // The resource system type of the corresponding control cluster.
           shared_ptr<string> type_ {};
-          // The version number.
+          // The version.
           shared_ptr<string> version_ {};
         };
 
@@ -844,11 +840,11 @@ namespace Models
 
 
       protected:
-        // The time when the quota plan was created.
+        // The time when the plan was created. The time is in RFC 3339 format, with the time zone indicated by a trailing Z (UTC) or an offset.
         shared_ptr<string> createTime_ {};
-        // The name of the quota plan.
+        // The plan name that can be used in UpdateQuotaPlan or UpdateQuotaSchedule.
         shared_ptr<string> name_ {};
-        // The details of the quota.
+        // The quota details.
         shared_ptr<PlanList::Quota> quota_ {};
       };
 
@@ -863,7 +859,7 @@ namespace Models
 
 
     protected:
-      // The list of quota plans.
+      // The existing plans under the quota. Each item includes the plan name, creation time, and corresponding quota configuration.
       shared_ptr<vector<Data::PlanList>> planList_ {};
     };
 
@@ -886,9 +882,9 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The list of plans for the specified quota.
     shared_ptr<ListQuotasPlansResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

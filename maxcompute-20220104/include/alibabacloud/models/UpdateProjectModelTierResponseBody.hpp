@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<string> data_ {};
-    // - If the request fails, an error code is returned.
-    // 
-    // - If the request is successful, this parameter is empty.
+    // - The business error code returned when success is false.
+    //  
+    // - An empty value returned when success is true.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.
+    // Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
     shared_ptr<int32_t> httpCode_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

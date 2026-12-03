@@ -331,7 +331,7 @@ namespace Models
         shared_ptr<bool> deleted_ {};
         // The description of the database.
         shared_ptr<string> description_ {};
-        // The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
+        // The MaxCompute schema corresponding to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. The default value is the same as the source database name.
         shared_ptr<string> dstName_ {};
         // The name of the destination MaxCompute project.
         shared_ptr<string> dstProjectName_ {};
@@ -418,7 +418,7 @@ namespace Models
       shared_ptr<vector<Data::ObjectList>> objectList_ {};
       // The page number.
       shared_ptr<int32_t> pageNum_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of records.
       shared_ptr<int32_t> total_ {};

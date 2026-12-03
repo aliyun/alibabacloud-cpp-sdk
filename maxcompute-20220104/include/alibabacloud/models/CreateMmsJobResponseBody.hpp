@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous task that is created for the migration job.
+      // The ID of the asynchronous task for creating the migration job.
       shared_ptr<int64_t> asyncTaskId_ {};
     };
 

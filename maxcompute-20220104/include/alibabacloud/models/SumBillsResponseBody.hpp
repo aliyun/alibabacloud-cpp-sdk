@@ -117,9 +117,9 @@ namespace Models
         shared_ptr<string> cost_ {};
         // The currency.
         shared_ptr<string> currency_ {};
-        // The item name. When the request\\"s `statsType` is `PROJECT`, this is the instance name. When `statsType` is `FEE_ITEM`, this is the billable item type (for example, `DRStorage`, `ComputationSql`, or `Storage`).
+        // The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.
         shared_ptr<string> itemName_ {};
-        // The percentage of the total cost that this item represents. The value does not include a percent sign (%).
+        // The percentage of the cost relative to the total cost. The value does not include the percent sign.
         shared_ptr<double> percentage_ {};
       };
 
@@ -149,11 +149,11 @@ namespace Models
 
 
     protected:
-      // The currency used for all cost values.
+      // The currency. This is a fixed value.
       shared_ptr<string> currency_ {};
-      // A list of billable items.
+      // The list of billable items.
       shared_ptr<vector<Data::ItemBills>> itemBills_ {};
-      // The total cost of all returned billable items.
+      // The total cost of the billable items.
       shared_ptr<string> totalCost_ {};
     };
 
@@ -183,7 +183,7 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The response data.
     shared_ptr<SumBillsResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpCode_ {};

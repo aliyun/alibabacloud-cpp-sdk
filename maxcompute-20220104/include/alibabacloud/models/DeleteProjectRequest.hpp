@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to perform a logical deletion. The default value is true. A value of false indicates a physical deletion.
+    // Specifies whether to logically delete the project. Default value: true. A value of false indicates a physical deletion.
     shared_ptr<bool> isLogical_ {};
   };
 

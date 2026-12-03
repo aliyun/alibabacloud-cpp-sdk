@@ -126,7 +126,7 @@ namespace Models
   protected:
     // Specifies whether to sort the results in ascending order.
     shared_ptr<bool> ascOrder_ {};
-    // The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
+    // The statistical date at the day level. Specify the date in the YYYYMMdd format.
     // 
     // This parameter is required.
     shared_ptr<string> date_ {};
@@ -136,15 +136,15 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries to return on each page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The partition name for fuzzy matching.
+    // The partition name prefix for fuzzy matching.
     shared_ptr<string> partitionPrefix_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The name of the schema.
+    // The schema to which the table belongs.
     shared_ptr<string> schema_ {};
     // The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
     shared_ptr<string> tenantId_ {};
-    // The storage types.
+    // The storage type.
     shared_ptr<vector<string>> types_ {};
   };
 

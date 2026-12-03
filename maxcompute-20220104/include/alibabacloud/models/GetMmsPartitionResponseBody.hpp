@@ -207,21 +207,21 @@ namespace Models
 
 
     protected:
-      // The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+      // The ID of the database where the partition resides. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
       shared_ptr<int64_t> dbId_ {};
-      // The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+      // The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
       shared_ptr<string> dbName_ {};
-      // The name of the destination MaxCompute project.
+      // The destination MaxCompute project name.
       shared_ptr<string> dstProjectName_ {};
-      // The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.
+      // The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.
       shared_ptr<string> dstSchemaName_ {};
-      // The name of the destination MaxCompute table.
+      // The destination MaxCompute table.
       shared_ptr<string> dstTableName_ {};
-      // The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.
+      // The destination MaxCompute partition value. By default, this value is the same as the source partition value.
       shared_ptr<string> dstValue_ {};
       // The partition ID.
       shared_ptr<int64_t> id_ {};
-      // The time of the last DDL operation.
+      // lastDdlTime
       shared_ptr<string> lastDdlTime_ {};
       // The number of rows.
       shared_ptr<int64_t> numRows_ {};
