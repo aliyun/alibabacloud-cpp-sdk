@@ -100,20 +100,20 @@ namespace Models
 
 
     protected:
-      // 支持卡片短信的手机号码。
+      // The mobile phone numbers that support card messages.
       shared_ptr<string> cardPhoneNumbers_ {};
-      // 用于申请卡片短信短链的短信签名，在发送时签名、接收号码、卡片短信短链要一一对应。
+      // The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.
       shared_ptr<string> cardSignNames_ {};
-      // 卡片短信短链。
+      // The short links for the card messages.
       shared_ptr<string> cardSmsLinks_ {};
-      // 卡片短信模板审核状态。取值：
-      // - **0**：审核中。
-      // - **1**：审核通过。
-      // - **2**：审核不通过。
+      // The review status of the card message template. Valid values:
+      // - **0**: Under review.
+      // - **1**: Approved.
+      // - **2**: Rejected.
       // 
-      // > 未审核通过的短信走回落流程。
+      // > Messages that are not approved fall back to standard text messages.
       shared_ptr<int32_t> cardTmpState_ {};
-      // 不支持卡片短信的手机号。
+      // The mobile phone numbers that do not support card messages.
       shared_ptr<string> notMediaMobiles_ {};
     };
 
@@ -150,18 +150,18 @@ namespace Models
 
 
   protected:
-    // 请求状态码。取值：
-    // - OK：代表请求成功。
-    // - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+    // The request status code. Valid values:
+    // - OK: The request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 返回数据。
+    // The returned data.
     shared_ptr<GetCardSmsLinkResponseBody::Data> data_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 接口调用是否成功。取值：
+    // Indicates whether the API call is successful. Valid values:
     // 
-    // - **true**：调用成功。
-    // - **false**：调用失败。
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

@@ -84,16 +84,16 @@ namespace Models
 
 
   protected:
-    // The ID of the authorization letter.
+    // The authorization letter ID.
     shared_ptr<int64_t> authorizationLetterId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the qualification, which is returned when you apply for it. You can also find this ID on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the console for messages to the Chinese mainland.
+    // The qualification ID returned when you applied for the qualification. You can obtain the qualification ID of the current account on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the China SMS section of the console.
     // 
     // This parameter is required.
     shared_ptr<int64_t> qualificationId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The signature.
+    // The SMS signature.
     // 
     // This parameter is required.
     shared_ptr<string> signatureName_ {};

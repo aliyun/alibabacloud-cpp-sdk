@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Remark, remark_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_TO_JSON(SaleSkuCode, saleSkuCode_);
       DARABONBA_PTR_TO_JSON(TemplateCode, templateCode_);
       DARABONBA_PTR_TO_JSON(TemplateContent, templateContent_);
       DARABONBA_PTR_TO_JSON(TemplateName, templateName_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_FROM_JSON(SaleSkuCode, saleSkuCode_);
       DARABONBA_PTR_FROM_JSON(TemplateCode, templateCode_);
       DARABONBA_PTR_FROM_JSON(TemplateContent, templateContent_);
       DARABONBA_PTR_FROM_JSON(TemplateName, templateName_);
@@ -57,8 +59,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->applySceneContent_ == nullptr
         && this->intlType_ == nullptr && this->moreDataShrink_ == nullptr && this->ownerId_ == nullptr && this->relatedSignName_ == nullptr && this->remark_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->templateCode_ == nullptr && this->templateContent_ == nullptr && this->templateName_ == nullptr
-        && this->templateRule_ == nullptr && this->templateType_ == nullptr && this->trafficDriving_ == nullptr; };
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->saleSkuCode_ == nullptr && this->templateCode_ == nullptr && this->templateContent_ == nullptr
+        && this->templateName_ == nullptr && this->templateRule_ == nullptr && this->templateType_ == nullptr && this->trafficDriving_ == nullptr; };
     // applySceneContent Field Functions 
     bool hasApplySceneContent() const { return this->applySceneContent_ != nullptr;};
     void deleteApplySceneContent() { this->applySceneContent_ = nullptr;};
@@ -115,6 +117,13 @@ namespace Models
     inline UpdateSmsTemplateShrinkRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
+    // saleSkuCode Field Functions 
+    bool hasSaleSkuCode() const { return this->saleSkuCode_ != nullptr;};
+    void deleteSaleSkuCode() { this->saleSkuCode_ = nullptr;};
+    inline string getSaleSkuCode() const { DARABONBA_PTR_GET_DEFAULT(saleSkuCode_, "") };
+    inline UpdateSmsTemplateShrinkRequest& setSaleSkuCode(string saleSkuCode) { DARABONBA_PTR_SET_VALUE(saleSkuCode_, saleSkuCode) };
+
+
     // templateCode Field Functions 
     bool hasTemplateCode() const { return this->templateCode_ != nullptr;};
     void deleteTemplateCode() { this->templateCode_ = nullptr;};
@@ -159,113 +168,92 @@ namespace Models
 
   protected:
     // The business scenario.
-    // 
-    // - If the associated SMS signature\\"s business scenario is "Live App", the `ApplySceneContent` parameter must be an app URL starting with `http://` or `https://`.
-    // 
-    // - The `ApplySceneContent` parameter is required if the associated SMS signature\\"s business scenario is "Registered Trademark" or "Name of Enterprise or Public Institution".
+    //  - If the scenario of the SMS signature associated with the template is "Online APP", `ApplySceneContent` must be an app link that starts with `http://` or `https://`.
+    //  - If the scenario of the SMS signature associated with the template is "Registered trademark name" or "Enterprise or public institution name", `ApplySceneContent` is required.
     shared_ptr<string> applySceneContent_ {};
-    // The type of the international/regional template. This parameter is required when the **TemplateType** parameter is set to **3**. Valid values:
-    // 
+    // The international or Chinese Hong Kong, Chinese Macao, or Chinese Taiwan template type. When the **TemplateType** parameter is set to **3**, set this parameter for international or Chinese Hong Kong, Chinese Macao, or Chinese Taiwan templates. Valid values:
     // - **0**: SMS notification.
-    // 
-    // - **1**: promotional SMS.
-    // 
-    // - **2**: verification code.
+    // - **1**: Promotional SMS.
+    // - **2**: Verification code.
     shared_ptr<int32_t> intlType_ {};
-    // Additional materials, such as supporting documents or business screenshots, to help reviewers understand your business. If `TemplateType` is set to `2` (promotional SMS), you must upload proof of user authorization. For more information, see [Upload specifications for user authorization materials](https://help.aliyun.com/document_detail/312341.html).
+    // Additional materials. You can upload supplementary business proof files or business screenshots to help reviewers understand your business details. If the SMS template you are applying for is a promotional SMS (TemplateType is 2), upload user authorization proof materials. For details, see [User authorization proof material upload specifications](https://help.aliyun.com/document_detail/312341.html).
     shared_ptr<string> moreDataShrink_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The SMS signature associated with the template.
+    // The SMS signature associated with the template application.
     shared_ptr<string> relatedSignName_ {};
-    // Describe your business scenario, including a URL if applicable. You must also provide a complete SMS message example with populated variables. Providing this information as required is critical for template approval.
+    // Describe the business scenario in which you use SMS or provide an online link to the business scenario. Provide a complete SMS example with variable content filled in. Complete information helps improve the template review pass rate. If you do not fill in the information as required or leave it empty, the template review may be affected.
     shared_ptr<string> remark_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The code of the rejected SMS template. You can find the template code on the [Messages in Chinese Mainland > Template Management](https://dysms.console.aliyun.com/domestic/text/template) tab in the console or by calling the [QuerySmsTemplateList](~~QuerySmsTemplateList~~) operation.
+    // The Short Message Service specification code. Only verification code type templates support selecting an SMS service specification.
+    shared_ptr<string> saleSkuCode_ {};
+    // The code of the template that failed the review. You can view the codes of templates that failed the review on the [China Mainland Messages > Template Management](https://dysms.console.aliyun.com/domestic/text/template) tab in the console. You can also call the [QuerySmsTemplateList](~~QuerySmsTemplateList~~) operation to query the codes of templates that failed the review.
     // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
-    // The new template content, up to 500 characters long.
+    // The template content. The content can be up to 500 characters in length.
     // 
-    // The template content and its variables must comply with [SMS template specifications](https://help.aliyun.com/document_detail/463161.html) to be approved. To increase the approval rate and efficiency, refer to the common examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. For more information about variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
+    // The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template will fail the review. You can also view common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve the review efficiency and success rate. For variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
     // 
     // This parameter is required.
     shared_ptr<string> templateContent_ {};
-    // The name of the SMS template, up to 30 characters long. You can find the names of rejected templates on the [Messages in Chinese Mainland > Template Management](https://dysms.console.aliyun.com/domestic/text/template) tab in the console or by calling the [QuerySmsTemplateList](~~QuerySmsTemplateList~~) operation.
+    // The template name. The name can be up to 30 characters in length. You can view the names of templates that failed the review on the [China Mainland Messages > Template Management](https://dysms.console.aliyun.com/domestic/text/template) tab in the console. You can also call the [QuerySmsTemplateList](~~QuerySmsTemplateList~~) operation to query the names of SMS templates that failed the review.
     // 
     // This parameter is required.
     shared_ptr<string> templateName_ {};
-    // The rules for the variables in the template. For details on how to define these rules, see the [example document](https://help.aliyun.com/document_detail/2806243.html).
+    // The template variable rules. For information about how to fill in variable rules, see the [example documentation](https://help.aliyun.com/document_detail/2806243.html).
     shared_ptr<string> templateRule_ {};
     // The SMS type. Valid values:
     // 
-    // - **0**: verification code.
-    // 
+    // - **0**: Verification code.
     // - **1**: SMS notification.
+    // - **2**: Promotional SMS.
+    // - **3**: International or Chinese Hong Kong, Chinese Macao, or Chinese Taiwan message.
     // 
-    // - **2**: promotional SMS.
-    // 
-    // - **3**: international/regional message.
-    // 
-    // > Only enterprise-verified users can apply for promotional SMS and international/regional messages. For more information about the differences between personal and enterprise accounts, see [Usage notes](https://help.aliyun.com/zh/sms/user-guide/usage-notes?spm=a2c4g.11186623.0.0.67447f576NJnE8).
+    // > Only enterprise-authenticated users can apply for promotional SMS and international or Chinese Hong Kong, Chinese Macao, or Chinese Taiwan messages. For details about the differences between individual and enterprise user privileges, see [Usage notes](https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes).
     // 
     // This parameter is required.
     shared_ptr<int32_t> templateType_ {};
     // >Warning: 
+    // To manage SMS content security, SMS content that contains traffic-driving information such as phone numbers and links may be blocked by carriers, resulting in delivery failures. Avoid including such information in SMS templates to reduce the risk of delivery failures.
     // 
-    // To manage SMS content security, messages that contain traffic-driving information such as phone numbers and URLs may be blocked by carriers, which can cause delivery failures. We recommend that you avoid including such information in your SMS templates to prevent delivery failures.
+    // The JSON string of the traffic-driving information list.
+    // >Notice: The value is in JSON format. Convert it to a string before passing it in.
     // 
-    // 
-    // 
-    // A JSON string that contains a list of traffic-driving information.
-    // >Notice: The value must be in the JSON format. Convert the value to a string before you pass it in.
-    // 
-    // ### 1. Fields
+    // ### 1. Field description:
     // 
     // {
-    // "trafficDrivingType":"Traffic-driving type",
-    // "trafficDrivingContent":"Traffic-driving content",
-    // "variableName":"variable name",
-    // "companyName":"Name of the enterprise or public institution",
-    // "organizationCode":"Unified Social Credit Code",
-    // "icpNo":"ICP filing/permit number",
-    // "icpPicOssKey":"OSS key of the ICP filing screenshot",
-    // "companyDifferentFromSignQuaReason":"The reason why the name of the enterprise or public institution is different from that in the SMS signature qualification"
+    //     "trafficDrivingType":"Traffic-driving type",
+    //     "trafficDrivingContent":"Traffic-driving content",
+    //     "variableName":"Variable name",
+    //     "companyName":"Enterprise or public institution name",
+    //     "organizationCode":"Unified social credit code",
+    //     "icpNo":"ICP filing/license number",
+    //     "icpPicOssKey":"ICP filing screenshot OssKey",
+    //     "companyDifferentFromSignQuaReason":"Reason why the enterprise or public institution name differs from the signature qualification"
     // }
     // 
-    // ### 2. Notes
+    // ### 2. Precautions:
     // 
-    // - If the content is not a variable, do not pass the `variableName` field.
+    // - If the value is not a variable, do not pass in variableName.
     // 
-    // - If the name of the enterprise or public institution is different from that in the SMS signature qualification, provide the `companyDifferentFromSignQuaReason` field.
+    // - If the enterprise or public institution name differs from the enterprise or public institution name in the signature qualification, pass in companyDifferentFromSignQuaReason.
     // 
-    // - If `trafficDrivingType` is set to `DOMAIN`, you must provide all the fields.
+    // - If trafficDrivingType=DOMAIN, pass in all parameters.
     // 
-    // - For `trafficDrivingType` values other than `DOMAIN`, the `trafficDrivingType`, `trafficDrivingContent`, `companyName`, and `organizationCode` fields are required. The `variableName` and `companyDifferentFromSignQuaReason` fields are optional.
+    // - If trafficDrivingType is set to other values, pass in trafficDrivingType, trafficDrivingContent, variableName (as needed), companyName, organizationCode, and companyDifferentFromSignQuaReason (as needed).
     // 
-    // ### 3. TrafficDrivingType enumeration
+    // ### 3. Enumeration values for trafficDrivingType:
+    // >Warning: Due to regulatory requirements, mobile phone numbers are not supported.
     // 
-    // >Warning: 
-    // 
-    // Due to regulatory requirements, mobile numbers are not supported.
-    // 
-    // 
-    // 
-    // - `DOMAIN`: A domain name.
-    // 
-    // - `FIXED_PHONE`: A fixed-line phone number.
-    // 
-    // - `400_PHONE`: A phone number that starts with 400.
-    // 
-    // - `800_PHONE`: A phone number that starts with 800.
-    // 
-    // - `95_PHONE`: A phone number that starts with 95.
-    // 
-    // - `96_PHONE`: A phone number that starts with 96.
-    // 
-    // - `1_PHONE`: A 3-digit to 8-digit phone number that starts with 1.
-    // 
-    // - `OTHER_PHONE`: Another type of phone number.
+    // - DOMAIN: Domain name link.
+    // - FIXED_PHONE: Landline phone number.
+    // - 400_PHONE: Phone number starting with 400.
+    // - 800_PHONE: Phone number starting with 800.
+    // - 95_PHONE: Phone number starting with 95.
+    // - 96_PHONE: Phone number starting with 96.
+    // - 1_PHONE: Phone number starting with 1, 3 to 8 digits.
+    // - OTHER_PHONE: Other phone numbers.
     shared_ptr<string> trafficDriving_ {};
   };
 

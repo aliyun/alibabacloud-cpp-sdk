@@ -109,21 +109,21 @@ namespace Models
 
 
     protected:
-      // The ID of the card SMS sending task.
+      // The sending ID of the card message.
       shared_ptr<string> bizCardId_ {};
-      // The ID of the digital SMS sending task.
+      // The sending ID of the digital message.
       shared_ptr<string> bizDigitalId_ {};
-      // The ID of the text SMS sending task.
+      // The sending ID of the text message.
       shared_ptr<string> bizSmsId_ {};
-      // The review status of the card SMS template. Valid values:
+      // The review status of the card message template. Valid values:
       // - **0**: Under review.
       // - **1**: Approved.
       // - **2**: Rejected.
-      // > For SMS messages that are rejected, you can configure the fallback process by using the **FallbackType** parameter.
+      // > Messages with rejected templates can be configured with a fallback process by using the **FallbackType** field.
       shared_ptr<int32_t> cardTmpState_ {};
-      // The mobile phone numbers that receive the card SMS messages.
+      // The phone numbers that received card messages.
       shared_ptr<string> mediaMobiles_ {};
-      // The fallback phone numbers.
+      // The phone numbers that fell back.
       shared_ptr<string> notMediaMobiles_ {};
     };
 
@@ -161,18 +161,18 @@ namespace Models
 
   protected:
     // The request status code.
-    // * If **OK** is returned, the request is successful.
-    // * For information about other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
+    // * OK indicates that the request was successful.
+    // * For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<SendBatchCardSmsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - **true**: The call is successful.
+    // - **true**: The call was successful.
     // 
-    // - **false**: The call fails.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

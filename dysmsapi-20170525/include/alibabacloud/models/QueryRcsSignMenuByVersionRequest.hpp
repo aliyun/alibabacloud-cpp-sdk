@@ -48,8 +48,14 @@ namespace Models
 
 
   protected:
+    // The menu version.
+    // 
+    // > You can only query the most recently submitted version, as well as versions that are partially or fully effective.
+    // 
     // This parameter is required.
     shared_ptr<string> rcsMenuVersion_ {};
+    // The name of the text message signature.
+    // 
     // This parameter is required.
     shared_ptr<string> signName_ {};
   };

@@ -121,49 +121,41 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The request status code.
     // 
-    // - OK indicates that the request was successful.
-    // 
-    // - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The time when the template was created.
+    // The time when the SMS template was created.
     shared_ptr<string> createDate_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The review notes for the template.
+    // The template review remark.
     // 
-    // - If the review status is **Approved** or **Reviewing**, the message "No review remarks" is returned.
-    // 
-    // - If the review status is **Rejected**, the reason for the rejection is returned.
+    // - If the review status is **Approved** or **Under review**, Reason returns "No review remark".
+    // - If the review status is **Rejected**, Reason returns the specific cause of the rejection.
     shared_ptr<string> reason_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The template code.
+    // The SMS template code.
     shared_ptr<string> templateCode_ {};
-    // The template content.
+    // The SMS template content.
     shared_ptr<string> templateContent_ {};
-    // The template name.
+    // The SMS template name.
     shared_ptr<string> templateName_ {};
-    // The review status of the template. Valid values:
+    // The template review status. Valid values:
     // 
-    // - **0**: Reviewing.
-    // 
+    // - **0**: Under review.
     // - **1**: Approved.
-    // 
-    // - **2**: Rejected. The reason for the rejection is returned in the response. For more information, see [Suggestions for handling a failed review](https://help.aliyun.com/document_detail/65990.html). You can then call the [ModifySmsTemplate](https://help.aliyun.com/document_detail/419287.html) API or modify the template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
-    // 
-    // - **10**: Canceled.
+    // - **2**: Rejected. The cause of the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [ModifySmsTemplate](https://help.aliyun.com/document_detail/419287.html) API operation, or modify the SMS template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+    // - **10**: Review canceled.
     shared_ptr<int32_t> templateStatus_ {};
-    // The message type. Valid values:
+    // The SMS type. Valid values:
     // 
     // - **0**: Verification code.
-    // 
-    // - **1**: Message notification.
-    // 
+    // - **1**: SMS notification.
     // - **2**: Promotional message.
-    // 
-    // - **3**: International message.
+    // - **3**: International and Hong Kong, Macao, and Taiwan message.
     shared_ptr<int32_t> templateType_ {};
   };
 

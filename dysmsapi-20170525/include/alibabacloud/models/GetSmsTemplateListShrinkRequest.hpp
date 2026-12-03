@@ -140,26 +140,26 @@ namespace Models
 
 
   protected:
-    // 模板审核状态
+    // The template audit status.
     shared_ptr<int64_t> auditStatus_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // 页码, 默认1
+    // The page number. Default value: 1.
     shared_ptr<int64_t> pageIndex_ {};
-    // 每页数量，默认10
+    // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // 签名
+    // The signature name.
     shared_ptr<string> signName_ {};
-    // 模板code
+    // The template code.
     shared_ptr<string> templateCode_ {};
-    // 模板名称
+    // The template name.
     shared_ptr<string> templateName_ {};
-    // 模板标签
+    // The template tag.
     shared_ptr<string> templateTag_ {};
-    // 模板类型
+    // The templatetype.
     shared_ptr<int64_t> templateType_ {};
-    // 模板状态
+    // The template status.
     shared_ptr<string> usableStateListShrink_ {};
   };
 

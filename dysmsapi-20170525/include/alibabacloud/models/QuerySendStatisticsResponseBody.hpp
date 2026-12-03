@@ -122,15 +122,15 @@ namespace Models
 
 
       protected:
-        // The number of messages with no delivery receipts.
+        // The number of messages for which no receipts are received.
         shared_ptr<int64_t> noRespondedCount_ {};
-        // The number of messages with failed delivery receipts.
+        // The number of messages for which failed receipts are received.
         shared_ptr<int64_t> respondedFailCount_ {};
-        // The number of messages with successful delivery receipts.
+        // The number of messages for which successful receipts are received.
         shared_ptr<int64_t> respondedSuccessCount_ {};
-        // The date the messages were sent. Format: yyyyMMdd.
+        // The SMS sending date. Format: yyyyMMdd.
         shared_ptr<string> sendDate_ {};
-        // The number of successfully sent messages (billable message count).
+        // The number of successfully sent messages (billable messages).
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -153,9 +153,9 @@ namespace Models
 
 
     protected:
-      // A list of delivery statistics.
+      // The list of returned data.
       shared_ptr<vector<Data::TargetList>> targetList_ {};
-      // The total number of entries returned.
+      // The total number of returned entries.
       shared_ptr<int64_t> totalSize_ {};
     };
 
@@ -192,13 +192,13 @@ namespace Models
 
 
   protected:
-    // The response code. Valid values:
+    // The request status code. Valid values:
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
-    // - For other values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+    // - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The returned data.
     shared_ptr<QuerySendStatisticsResponseBody::Data> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

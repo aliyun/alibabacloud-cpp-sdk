@@ -84,22 +84,19 @@ namespace Models
 
 
   protected:
-    // The validity period of the short URL, in days. The maximum value is 90.
+    // The validity period of the short URL service. Unit: days. The maximum validity period is 90 days.
     // 
     // This parameter is required.
     shared_ptr<string> effectiveDays_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The name of the short URL. Maximum length: 13 characters.
+    // Service name of the short URL service. Service name can be up to 13 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> shortUrlName_ {};
-    // The URL that you want to shorten. Maximum length: 1,000 characters.
-    // 
-    // >Notice: 
-    // 
-    // Short Message Service does not currently support this API operation.
+    // The original URL. The URL can be up to 1,000 characters in length.
+    // >Notice: Short Message Service (SMS) does not currently support this operation.
     // 
     // This parameter is required.
     shared_ptr<string> sourceUrl_ {};

@@ -147,7 +147,7 @@ namespace Models
       protected:
         // The file path parameter of the additional materials.
         shared_ptr<string> licensePic_ {};
-        // The full URL of the additional materials file.
+        // The full path URL of the additional materials file.
         shared_ptr<string> picUrl_ {};
       };
 
@@ -200,14 +200,14 @@ namespace Models
       protected:
         // The file path parameter of the business license.
         shared_ptr<string> licensePic_ {};
-        // The full URL of the business license file.
+        // The full path URL of the business license file.
         shared_ptr<string> picUrl_ {};
-        // The type of business license. Valid values:
+        // The type of the business license. Valid values:
         // 
-        // - socialCreditLicense: Unified social credit code certificate.
+        // - socialCreditLicense: Social credit code certificate.
         // - businessLicense: Business license.
-        // - signLegalLicense: Legal person certificate of a public institution.
-        // - otherLicense: Other types of license certificates.
+        // - signLegalLicense: Legal representative certificate of a public institution.
+        // - otherLicense: Other types of licenses.
         shared_ptr<string> type_ {};
       };
 
@@ -397,21 +397,21 @@ namespace Models
 
 
     protected:
-      // The validity period of the administrator\\"s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.
+      // The validity period of the administrator\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
       shared_ptr<string> adminIDCardExpDate_ {};
-      // The full URL of the photo of the front side of the administrator\\"s certificate (national emblem side of the ID card).
+      // The full path URL of the front side (the side with the national emblem) photo of the administrator\"s ID card.
       shared_ptr<string> adminIDCardFrontFace_ {};
-      // The certificate number of the administrator.
+      // The ID card number of the administrator.
       shared_ptr<string> adminIDCardNo_ {};
-      // The full URL of the photo of the back side of the administrator\\"s certificate (portrait side of the ID card).
+      // The full path URL of the back side (the side with the portrait) image of the administrator\"s ID card.
       shared_ptr<string> adminIDCardPic_ {};
-      // The type of the administrator\\"s certificate. Valid values:
+      // The type of the administrator\"s ID card. Valid values:
       // 
       // - identityCard: ID card.
       // - passport: Passport.
-      // - homeReturnPermit: Home return permit for Hong Kong and Macao residents.
-      // - TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.
-      // - residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.
+      // - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+      // - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+      // - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
       // - other: Other.
       shared_ptr<string> adminIDCardType_ {};
       // The name of the administrator.
@@ -422,33 +422,33 @@ namespace Models
       shared_ptr<vector<Data::BusinessLicensePics>> businessLicensePics_ {};
       // The industry type.
       shared_ptr<string> businessType_ {};
-      // The name of the enterprise.
+      // The enterprise name.
       shared_ptr<string> companyName_ {};
-      // The type of enterprise. Valid values:
+      // The enterprise type. Valid values:
       // 
       // - COMPANY: Enterprise.
       // - NON_PROFIT_ORGANIZATION: Government agency or public institution.
       shared_ptr<string> companyType_ {};
       // The validity period of the business license. Format: YYYY-MM-DD~YYYY-MM-DD.
       shared_ptr<string> effTimeStr_ {};
-      // The certificate number of the legal representative.
+      // The ID card number of the legal representative.
       shared_ptr<string> legalPersonIDCardNo_ {};
-      // The type of the legal representative\\"s certificate. Valid values:
+      // The type of the legal representative\"s ID card. Valid values:
       // 
       // - identityCard: ID card.
       // - passport: Passport.
-      // - homeReturnPermit: Home return permit for Hong Kong and Macao residents.
-      // - TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.
-      // - residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.
+      // - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+      // - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+      // - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
       // - other: Other.
       shared_ptr<string> legalPersonIDCardType_ {};
-      // The validity period of the legal representative\\"s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.
+      // The validity period of the legal representative\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
       shared_ptr<string> legalPersonIdCardEffTime_ {};
       // The name of the legal representative.
       shared_ptr<string> legalPersonName_ {};
       // The unified social credit code.
       shared_ptr<string> organizationCode_ {};
-      // Additional materials.
+      // The additional materials.
       shared_ptr<vector<Data::OtherFiles>> otherFiles_ {};
       // The qualification ID.
       shared_ptr<int64_t> qualificationGroupId_ {};
@@ -461,19 +461,19 @@ namespace Models
       // - INT: Under review.
       // - FAILED: Review failed.
       // - PASSED: Review passed.
-      // - NOT_FINISH: Materials to be supplemented.
-      // - CANCELED: Cancelled.
+      // - NOT_FINISH: Information to be supplemented.
+      // - CANCELED: Withdrawn.
       // 
-      // > This API does not return review remarks. To query review remarks (`AuditRemark`), use [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~).
+      // > This operation does not return review remarks. To query review remarks (`AuditRemark`), use [Query qualification list](~~QuerySmsQualificationRecord~~).
       shared_ptr<string> state_ {};
       // The purpose of the qualification application. Valid values:
       // 
       // - **true**: For self-use.
-      // - **false**: For other use.
+      // - **false**: For use by others.
       shared_ptr<bool> useBySelf_ {};
-      // Qualification authorization. Indicates whether to allow this qualification to be shared with other cloud communication products (such as Domestic Voice and Domestic Number Privacy Protection). The qualification can be shared and reused only when you apply for a **self-use qualification** and the qualification information **matches the enterprise information authenticated under the current Alibaba Cloud account**. Other cases are invalid. Valid values:
+      // Qualification authorization. Specifies whether you agree to share the qualification with other cloud communication services, such as domestic voice and domestic number privacy protection. The qualification can be shared and reused only when you apply for a **self-use qualification** and the qualification information **matches the certified enterprise information of the current Alibaba Cloud account**. It is invalid in other cases. Valid values:
       // 
-      // - true: Agree. Your qualification information can be invoked in the "qualification authentication step" of other cloud communication products, eliminating duplicate authentication steps.
+      // - true: Agree. Your qualification information can be invoked during the qualification review phase of other cloud communication services, exempting you from repeated review.
       // - false: Disagree.
       shared_ptr<bool> whetherShare_ {};
       // The review ticket ID.
@@ -527,23 +527,23 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This parameter is returned only when the RAM check fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code of the request.
     // 
-    // - The value OK indicates that the request was successful.
-    // - For other error codes, see the error code list in this chapter or the product [error code list](https://help.aliyun.com/document_detail/101346.html).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see the error code list in this topic or the product [error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The details of a single qualification.
+    // The details of the single qualification.
     shared_ptr<QuerySingleSmsQualificationResponseBody::Data> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The ID of this API call request, which is the unique identifier generated by Alibaba Cloud for this request. It can be used to troubleshoot and locate issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

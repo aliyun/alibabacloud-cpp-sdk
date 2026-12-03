@@ -17,6 +17,9 @@
 #include <alibabacloud/models/AddSmsTemplateRequest.hpp>
 #include <alibabacloud/models/AddSmsTemplateResponseBody.hpp>
 #include <alibabacloud/models/AddSmsTemplateResponse.hpp>
+#include <alibabacloud/models/AddTemplateSignRelRequest.hpp>
+#include <alibabacloud/models/AddTemplateSignRelResponseBody.hpp>
+#include <alibabacloud/models/AddTemplateSignRelResponse.hpp>
 #include <alibabacloud/models/ChangeSignatureQualificationRequest.hpp>
 #include <alibabacloud/models/ChangeSignatureQualificationResponseBody.hpp>
 #include <alibabacloud/models/ChangeSignatureQualificationResponse.hpp>
@@ -37,6 +40,9 @@
 #include <alibabacloud/models/CreateDigitalSmsTemplateRequest.hpp>
 #include <alibabacloud/models/CreateDigitalSmsTemplateResponseBody.hpp>
 #include <alibabacloud/models/CreateDigitalSmsTemplateResponse.hpp>
+#include <alibabacloud/models/CreateRCSAssetRequest.hpp>
+#include <alibabacloud/models/CreateRCSAssetResponseBody.hpp>
+#include <alibabacloud/models/CreateRCSAssetResponse.hpp>
 #include <alibabacloud/models/CreateRCSMobileCapableTaskRequest.hpp>
 #include <alibabacloud/models/CreateRCSMobileCapableTaskResponseBody.hpp>
 #include <alibabacloud/models/CreateRCSMobileCapableTaskResponse.hpp>
@@ -67,6 +73,9 @@
 #include <alibabacloud/models/DeleteExtCodeSignRequest.hpp>
 #include <alibabacloud/models/DeleteExtCodeSignResponseBody.hpp>
 #include <alibabacloud/models/DeleteExtCodeSignResponse.hpp>
+#include <alibabacloud/models/DeleteRCSAssetRequest.hpp>
+#include <alibabacloud/models/DeleteRCSAssetResponseBody.hpp>
+#include <alibabacloud/models/DeleteRCSAssetResponse.hpp>
 #include <alibabacloud/models/DeleteShortUrlRequest.hpp>
 #include <alibabacloud/models/DeleteShortUrlResponseBody.hpp>
 #include <alibabacloud/models/DeleteShortUrlResponse.hpp>
@@ -79,6 +88,9 @@
 #include <alibabacloud/models/DeleteSmsTemplateRequest.hpp>
 #include <alibabacloud/models/DeleteSmsTemplateResponseBody.hpp>
 #include <alibabacloud/models/DeleteSmsTemplateResponse.hpp>
+#include <alibabacloud/models/DeleteTemplateSignRelRequest.hpp>
+#include <alibabacloud/models/DeleteTemplateSignRelResponseBody.hpp>
+#include <alibabacloud/models/DeleteTemplateSignRelResponse.hpp>
 #include <alibabacloud/models/GetCardSmsDetailsRequest.hpp>
 #include <alibabacloud/models/GetCardSmsDetailsResponseBody.hpp>
 #include <alibabacloud/models/GetCardSmsDetailsResponse.hpp>
@@ -140,6 +152,12 @@
 #include <alibabacloud/models/QueryPageSmartShortUrlLogRequest.hpp>
 #include <alibabacloud/models/QueryPageSmartShortUrlLogResponseBody.hpp>
 #include <alibabacloud/models/QueryPageSmartShortUrlLogResponse.hpp>
+#include <alibabacloud/models/QueryRCSAssetDetailRequest.hpp>
+#include <alibabacloud/models/QueryRCSAssetDetailResponseBody.hpp>
+#include <alibabacloud/models/QueryRCSAssetDetailResponse.hpp>
+#include <alibabacloud/models/QueryRCSAssetListRequest.hpp>
+#include <alibabacloud/models/QueryRCSAssetListResponseBody.hpp>
+#include <alibabacloud/models/QueryRCSAssetListResponse.hpp>
 #include <alibabacloud/models/QueryRCSMobileCapableRequest.hpp>
 #include <alibabacloud/models/QueryRCSMobileCapableResponseBody.hpp>
 #include <alibabacloud/models/QueryRCSMobileCapableResponse.hpp>
@@ -215,6 +233,9 @@
 #include <alibabacloud/models/SendSmsRequest.hpp>
 #include <alibabacloud/models/SendSmsResponseBody.hpp>
 #include <alibabacloud/models/SendSmsResponse.hpp>
+#include <alibabacloud/models/SendTestVerificationRequest.hpp>
+#include <alibabacloud/models/SendTestVerificationResponseBody.hpp>
+#include <alibabacloud/models/SendTestVerificationResponse.hpp>
 #include <alibabacloud/models/SmsConversionIntlRequest.hpp>
 #include <alibabacloud/models/SmsConversionIntlResponseBody.hpp>
 #include <alibabacloud/models/SmsConversionIntlResponse.hpp>

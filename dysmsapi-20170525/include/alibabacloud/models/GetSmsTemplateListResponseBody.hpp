@@ -140,7 +140,9 @@ namespace Models
 
 
         protected:
+          // The tag key.
           shared_ptr<string> tagKey_ {};
+          // The tag value.
           shared_ptr<string> tagValue_ {};
         };
 
@@ -222,25 +224,25 @@ namespace Models
 
 
       protected:
-        // 模板审核状态
+        // The template audit status.
         shared_ptr<int64_t> auditStatus_ {};
-        // 创建时间
+        // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // 签名
+        // The signature.
         shared_ptr<string> signName_ {};
-        // 模板code
+        // The template code.
         shared_ptr<string> templateCode_ {};
-        // 模板内容
+        // The template content.
         shared_ptr<string> templateContent_ {};
-        // 模板名称
+        // The template name.
         shared_ptr<string> templateName_ {};
-        // 模板标签
+        // The template tag.
         shared_ptr<vector<List::TemplateTag>> templateTag_ {};
-        // 模板类型
+        // The templatetype.
         shared_ptr<int64_t> templateType_ {};
-        // 模板可用状态
+        // The list of template usable statuses.
         shared_ptr<vector<string>> usableStateList_ {};
-        // 工单号
+        // The ticket ID.
         shared_ptr<string> workOrderId_ {};
       };
 
@@ -277,9 +279,13 @@ namespace Models
 
 
     protected:
+      // The list of data that meets the filter conditions.
       shared_ptr<vector<Data::List>> list_ {};
+      // The current page number.
       shared_ptr<int64_t> pageNo_ {};
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -330,11 +336,24 @@ namespace Models
 
 
   protected:
+    // The details about the access denial. This field is returned only when a RAM permission verification fails.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The request status code. Valid values:
+    // 
+    // * OK: The request was successful.
+    // * For other error codes, refer to the **Error codes** section of this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
+    // The returned data.
     shared_ptr<GetSmsTemplateListResponseBody::Data> data_ {};
+    // The error message. This field is returned only when an error occurs.
     shared_ptr<string> message_ {};
+    // The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call was successful. Valid values:
+    // 
+    // - **true**: The call was successful.
+    // 
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

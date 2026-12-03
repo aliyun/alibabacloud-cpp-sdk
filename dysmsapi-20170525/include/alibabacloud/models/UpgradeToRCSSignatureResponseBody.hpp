@@ -77,7 +77,9 @@ namespace Models
 
 
     protected:
+      // The unique identifier of the chatbot.
       shared_ptr<string> chatbotCode_ {};
+      // The unique identifier of the signature.
       shared_ptr<int64_t> signId_ {};
     };
 
@@ -128,11 +130,20 @@ namespace Models
 
 
   protected:
+    // The details returned when access is denied.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The request status code. A return value of OK indicates that the request was successful.
     shared_ptr<string> code_ {};
+    // The returned data.
     shared_ptr<UpgradeToRCSSignatureResponseBody::Data> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the call was successful.
+    // 
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

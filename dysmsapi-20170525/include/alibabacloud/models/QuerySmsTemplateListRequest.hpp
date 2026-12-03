@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_TO_JSON(SkuCode, skuCode_);
     };
     friend void from_json(const Darabonba::Json& j, QuerySmsTemplateListRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_FROM_JSON(SkuCode, skuCode_);
     };
     QuerySmsTemplateListRequest() = default ;
     QuerySmsTemplateListRequest(const QuerySmsTemplateListRequest &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->ownerId_ == nullptr
-        && this->pageIndex_ == nullptr && this->pageSize_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->pageIndex_ == nullptr && this->pageSize_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->skuCode_ == nullptr; };
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
@@ -74,14 +76,23 @@ namespace Models
     inline QuerySmsTemplateListRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
+    // skuCode Field Functions 
+    bool hasSkuCode() const { return this->skuCode_ != nullptr;};
+    void deleteSkuCode() { this->skuCode_ = nullptr;};
+    inline string getSkuCode() const { DARABONBA_PTR_GET_DEFAULT(skuCode_, "") };
+    inline QuerySmsTemplateListRequest& setSkuCode(string skuCode) { DARABONBA_PTR_SET_VALUE(skuCode_, skuCode) };
+
+
   protected:
     shared_ptr<int64_t> ownerId_ {};
     // The current page number. Default value: **1**.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of templates displayed per page. Valid values: **1 to 50**. Default value: **10**.
+    // The number of templates to return on each page. Valid values: **1** to **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // The specification code of Short Message Service, which is used to filter templates.
+    shared_ptr<string> skuCode_ {};
   };
 
   } // namespace Models

@@ -57,10 +57,16 @@ namespace Models
 
 
   protected:
+    // The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.
+    // 
     // This parameter is required.
     shared_ptr<string> phoneNumbers_ {};
+    // The name of the text message signature.
+    // 
     // This parameter is required.
     shared_ptr<string> signName_ {};
+    // The template code.
+    // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
   };

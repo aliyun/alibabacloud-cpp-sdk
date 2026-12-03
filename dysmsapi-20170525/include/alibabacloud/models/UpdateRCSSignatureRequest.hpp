@@ -13,8 +13,6 @@ namespace Models
   class UpdateRCSSignatureRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpdateRCSSignatureRequest& obj) { 
-      DARABONBA_PTR_TO_JSON(BackgroundImage, backgroundImage_);
-      DARABONBA_PTR_TO_JSON(BubbleColor, bubbleColor_);
       DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(Latitude, latitude_);
@@ -28,8 +26,6 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SignName, signName_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateRCSSignatureRequest& obj) { 
-      DARABONBA_PTR_FROM_JSON(BackgroundImage, backgroundImage_);
-      DARABONBA_PTR_FROM_JSON(BubbleColor, bubbleColor_);
       DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(Latitude, latitude_);
@@ -53,24 +49,9 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->backgroundImage_ == nullptr
-        && this->bubbleColor_ == nullptr && this->category_ == nullptr && this->description_ == nullptr && this->latitude_ == nullptr && this->logo_ == nullptr
-        && this->longitude_ == nullptr && this->officeAddress_ == nullptr && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr && this->serviceTerms_ == nullptr
-        && this->serviceWebsite_ == nullptr && this->signName_ == nullptr; };
-    // backgroundImage Field Functions 
-    bool hasBackgroundImage() const { return this->backgroundImage_ != nullptr;};
-    void deleteBackgroundImage() { this->backgroundImage_ = nullptr;};
-    inline string getBackgroundImage() const { DARABONBA_PTR_GET_DEFAULT(backgroundImage_, "") };
-    inline UpdateRCSSignatureRequest& setBackgroundImage(string backgroundImage) { DARABONBA_PTR_SET_VALUE(backgroundImage_, backgroundImage) };
-
-
-    // bubbleColor Field Functions 
-    bool hasBubbleColor() const { return this->bubbleColor_ != nullptr;};
-    void deleteBubbleColor() { this->bubbleColor_ = nullptr;};
-    inline string getBubbleColor() const { DARABONBA_PTR_GET_DEFAULT(bubbleColor_, "") };
-    inline UpdateRCSSignatureRequest& setBubbleColor(string bubbleColor) { DARABONBA_PTR_SET_VALUE(bubbleColor_, bubbleColor) };
-
-
+    virtual bool empty() const override { return this->category_ == nullptr
+        && this->description_ == nullptr && this->latitude_ == nullptr && this->logo_ == nullptr && this->longitude_ == nullptr && this->officeAddress_ == nullptr
+        && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr && this->serviceTerms_ == nullptr && this->serviceWebsite_ == nullptr && this->signName_ == nullptr; };
     // category Field Functions 
     bool hasCategory() const { return this->category_ != nullptr;};
     void deleteCategory() { this->category_ = nullptr;};
@@ -149,31 +130,61 @@ namespace Models
 
 
   protected:
-    // 背景图片ossKey
-    shared_ptr<string> backgroundImage_ {};
-    // 气泡颜色
-    shared_ptr<string> bubbleColor_ {};
-    // 行业类型
+    // The industry type code. Valid values:
+    // 
+    // - 01: Agriculture, forestry, animal husbandry, and fishery.
+    // - 02: Mining.
+    // - 03: Manufacturing.
+    // - 04: Production and supply of electricity, gas, and water.
+    // - 05: Construction.
+    // - 06: Transportation, storage, and postal services.
+    // - 07: Information transmission, software, and information technology services.
+    // - 08: Wholesale and retail.
+    // - 09: Accommodation and catering.
+    // - 10: Finance.
+    // - 11: Real estate.
+    // - 12: Leasing and business services.
+    // - 13: Scientific research and technology services.
+    // - 14: Water conservancy, environment, and public facilities management.
+    // - 15: Residential services, repairs, and other services.
+    // - 16: Education.
+    // - 17: Health, social security, and social welfare.
+    // - 18: Culture, sports, and entertainment.
+    // - 19: Public administration and social organizations.
+    // - 20: International organizations.
+    // - 21: National defense.
+    // 
+    // This parameter is required.
     shared_ptr<int64_t> category_ {};
-    // 描述信息
+    // The description. English double quotation marks, backslashes, and emoji characters are not allowed.
+    // 
+    // This parameter is required.
     shared_ptr<string> description_ {};
-    // 纬度
+    // The latitude of the address location. The value must be in numeric format with up to three decimal places.
     shared_ptr<string> latitude_ {};
-    // logo图片ossKey
+    // The fileKey of the logo image.
+    // 
+    // - Call the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation to retrieve OSS configuration information. Set the BusinessType parameter to fcMediasms, upload the image to OSS, and then obtain the fileKey. For more information, see [Upload files through OSS](https://www.alibabacloud.com/help/en/sms/upload-files-through-oss).
+    // 
+    // - The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
+    // 
+    // This parameter is required.
     shared_ptr<string> logo_ {};
-    // 经度
+    // The longitude of the address location. The value must be in numeric format with up to three decimal places.
     shared_ptr<string> longitude_ {};
-    // 办公地址
+    // The office address. Chinese or English square brackets are not allowed.
     shared_ptr<string> officeAddress_ {};
-    // 服务邮箱
+    // The service email address. Chinese characters are not allowed.
     shared_ptr<string> serviceEmail_ {};
-    // 服务电话
+    // The service phone number. Chinese characters are not allowed.
     shared_ptr<string> servicePhone_ {};
-    // 服务条款URL
+    // The URL of the terms of service. The value must start with http:// or https://.
     shared_ptr<string> serviceTerms_ {};
-    // 服务官网URL
+    // The URL of the service website. The value must start with http:// or https://.
     shared_ptr<string> serviceWebsite_ {};
-    // 签名名称（用于定位5G签名）
+    // The signature name. The signature name cannot be modified. It is used only to locate the 5G signature to edit. The value must be an existing, active text SMS signature.
+    // 
+    // This parameter is required.
     shared_ptr<string> signName_ {};
   };
 

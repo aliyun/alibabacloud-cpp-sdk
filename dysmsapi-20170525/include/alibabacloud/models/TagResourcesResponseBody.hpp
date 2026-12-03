@@ -62,10 +62,10 @@ namespace Models
     // - OK: The request was successful.
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The result of adding the tags. Valid values:
+    // The execution result of adding tags. Valid values:
     // 
-    // - **true**: success.
-    // - **false**: failure.
+    // - **true**: Succeeded.
+    // - **false**: Failed.
     shared_ptr<string> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

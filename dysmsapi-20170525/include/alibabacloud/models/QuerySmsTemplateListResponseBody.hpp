@@ -50,7 +50,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(OrderId, orderId_);
         DARABONBA_PTR_TO_JSON(OuterTemplateType, outerTemplateType_);
         DARABONBA_PTR_TO_JSON(Reason, reason_);
+        DARABONBA_PTR_TO_JSON(SaleSkuCode, saleSkuCode_);
         DARABONBA_PTR_TO_JSON(SignatureName, signatureName_);
+        DARABONBA_PTR_TO_JSON(SkuName, skuName_);
         DARABONBA_PTR_TO_JSON(TemplateCode, templateCode_);
         DARABONBA_PTR_TO_JSON(TemplateContent, templateContent_);
         DARABONBA_PTR_TO_JSON(TemplateName, templateName_);
@@ -63,7 +65,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
         DARABONBA_PTR_FROM_JSON(OuterTemplateType, outerTemplateType_);
         DARABONBA_PTR_FROM_JSON(Reason, reason_);
+        DARABONBA_PTR_FROM_JSON(SaleSkuCode, saleSkuCode_);
         DARABONBA_PTR_FROM_JSON(SignatureName, signatureName_);
+        DARABONBA_PTR_FROM_JSON(SkuName, skuName_);
         DARABONBA_PTR_FROM_JSON(TemplateCode, templateCode_);
         DARABONBA_PTR_FROM_JSON(TemplateContent, templateContent_);
         DARABONBA_PTR_FROM_JSON(TemplateName, templateName_);
@@ -128,17 +132,18 @@ namespace Models
 
 
       protected:
-        // The time when the template was rejected. Format: yyyy-MM-dd HH:mm:ss.
+        // The time when the template was rejected. The time is in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> rejectDate_ {};
-        // The reason why the template was rejected.
+        // The reason for rejection.
         shared_ptr<string> rejectInfo_ {};
-        // The detailed reason why the template was rejected.
+        // The detailed description of the rejection reason.
         shared_ptr<string> rejectSubInfo_ {};
       };
 
       virtual bool empty() const override { return this->auditStatus_ == nullptr
-        && this->createDate_ == nullptr && this->orderId_ == nullptr && this->outerTemplateType_ == nullptr && this->reason_ == nullptr && this->signatureName_ == nullptr
-        && this->templateCode_ == nullptr && this->templateContent_ == nullptr && this->templateName_ == nullptr && this->templateType_ == nullptr && this->trafficDriving_ == nullptr; };
+        && this->createDate_ == nullptr && this->orderId_ == nullptr && this->outerTemplateType_ == nullptr && this->reason_ == nullptr && this->saleSkuCode_ == nullptr
+        && this->signatureName_ == nullptr && this->skuName_ == nullptr && this->templateCode_ == nullptr && this->templateContent_ == nullptr && this->templateName_ == nullptr
+        && this->templateType_ == nullptr && this->trafficDriving_ == nullptr; };
       // auditStatus Field Functions 
       bool hasAuditStatus() const { return this->auditStatus_ != nullptr;};
       void deleteAuditStatus() { this->auditStatus_ = nullptr;};
@@ -176,11 +181,25 @@ namespace Models
       inline SmsTemplateList& setReason(SmsTemplateList::Reason && reason) { DARABONBA_PTR_SET_RVALUE(reason_, reason) };
 
 
+      // saleSkuCode Field Functions 
+      bool hasSaleSkuCode() const { return this->saleSkuCode_ != nullptr;};
+      void deleteSaleSkuCode() { this->saleSkuCode_ = nullptr;};
+      inline string getSaleSkuCode() const { DARABONBA_PTR_GET_DEFAULT(saleSkuCode_, "") };
+      inline SmsTemplateList& setSaleSkuCode(string saleSkuCode) { DARABONBA_PTR_SET_VALUE(saleSkuCode_, saleSkuCode) };
+
+
       // signatureName Field Functions 
       bool hasSignatureName() const { return this->signatureName_ != nullptr;};
       void deleteSignatureName() { this->signatureName_ = nullptr;};
       inline string getSignatureName() const { DARABONBA_PTR_GET_DEFAULT(signatureName_, "") };
       inline SmsTemplateList& setSignatureName(string signatureName) { DARABONBA_PTR_SET_VALUE(signatureName_, signatureName) };
+
+
+      // skuName Field Functions 
+      bool hasSkuName() const { return this->skuName_ != nullptr;};
+      void deleteSkuName() { this->skuName_ = nullptr;};
+      inline string getSkuName() const { DARABONBA_PTR_GET_DEFAULT(skuName_, "") };
+      inline SmsTemplateList& setSkuName(string skuName) { DARABONBA_PTR_SET_VALUE(skuName_, skuName) };
 
 
       // templateCode Field Functions 
@@ -219,43 +238,83 @@ namespace Models
 
 
     protected:
-      // The template approval status. Valid values:
+      // The review status of the template. Valid values:
       // 
-      // - **AUDIT_STATE_INIT**: under review.
-      // - **AUDIT_STATE_PASS**: approved.
-      // - **AUDIT_STATE_NOT_PASS**: rejected. View the rejection reason in the Reason response parameter.
-      // - **AUDIT_SATE_CANCEL**: review canceled.
+      // - **AUDIT_STATE_INIT**: under review
+      // - **AUDIT_STATE_PASS**: approved
+      // - **AUDIT_STATE_NOT_PASS**: The template is rejected. You can view the reason for rejection in the Reason response parameter.
+      // - **AUDIT_SATE_CANCEL**: review canceled
       shared_ptr<string> auditStatus_ {};
-      // The time when the template was created. Format: yyyy-MM-dd HH:mm:ss.
+      // The time when the template was created. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> createDate_ {};
       // The ticket ID.
       // 
-      // Reviewers use this parameter when querying approval information. You must provide this ticket ID when you request expedited approval.
+      // This parameter is used by reviewers when querying the review. You must provide this ticket ID when requesting an expedited review.
       shared_ptr<string> orderId_ {};
-      // The template type (for external use). Valid values:
+      // The templatetype for external use. Valid values:
       // 
-      // - **0**: verification code message.
-      // - **1**: notification message.
-      // - **2**: promotional message.
-      // - **3**: international or Hong Kong, Macao, and Taiwan message.
+      // - **0**: authenticate code message
+      // - **1**: notification message
+      // - **2**: promotional message
+      // - **3**: international message or message to Hong Kong, Macao, or Taiwan
       shared_ptr<int32_t> outerTemplateType_ {};
-      // The approval result.
+      // The review return value.
       shared_ptr<SmsTemplateList::Reason> reason_ {};
+      // The specification code of Short Message Service.
+      shared_ptr<string> saleSkuCode_ {};
       // The name of the associated signature.
       shared_ptr<string> signatureName_ {};
-      // The code of the SMS template.
+      // The specification name of Short Message Service.
+      shared_ptr<string> skuName_ {};
+      // The code of the text message template.
       shared_ptr<string> templateCode_ {};
-      // The template content.
+      // The content of the template.
       shared_ptr<string> templateContent_ {};
-      // The name of the SMS template.
+      // The name of the text message template.
       shared_ptr<string> templateName_ {};
-      // The template type. Valid values:
+      // The templatetype. Valid values:
       // 
-      // - **0**: notification message.
-      // - **1**: promotional message.
-      // - **2**: verification code message.
-      // - **6**: international or Hong Kong, Macao, and Taiwan message.
+      // - **0**: notification message
+      // - **1**: promotional message
+      // - **2**: authenticate code message
+      // - **6**: international message or message to Hong Kong, Macao, or Taiwan
       shared_ptr<int32_t> templateType_ {};
+      // The JSON string of the traffic redirection information list.
+      // >Notice: The data is in JSON format. Convert it to a string before passing it.
+      // 
+      // ### 1. Field descriptions:
+      // 
+      // {
+      //     "trafficDrivingType":"Traffic redirection type",
+      //     "trafficDrivingContent":"Traffic redirection content",
+      //     "variableName":"Variable name",
+      //     "companyName":Enterprise or institution name,
+      //     "organizationCode":Unified social credit code,
+      //     "icpNo":ICP filing or license number,
+      //     "icpPicOssKey":OSS key of the ICP filing screenshot,
+      //     "companyDifferentFromSignQuaReason":"Reason why the enterprise or institution name is different from the signature qualification"
+      // }
+      // 
+      // ### 2. Precautions:
+      // 
+      // - If it is not a variable, do not pass variableName.
+      // 
+      // - If the enterprise or institution name is different from the enterprise or institution name in the associated signature qualification, pass companyDifferentFromSignQuaReason.
+      // 
+      // - If trafficDrivingType is DOMAIN, pass all parameters.
+      // 
+      // - If trafficDrivingType is other values, pass trafficDrivingType, trafficDrivingContent, variableName (optional), companyName, organizationCode, and companyDifferentFromSignQuaReason (optional).
+      // 
+      // ### 3. Enum values for trafficDrivingType:
+      // 
+      // - DOMAIN: domain name link
+      // - FIXED_PHONE: landline
+      // - 400_PHONE: 400-prefixed phone number
+      // - 800_PHONE: 800-prefixed phone number
+      // - 95_PHONE: 95-prefixed phone number
+      // - 96_PHONE: 96-prefixed phone number
+      // - 1_PHONE: 1-prefixed, 3- to 5-digit phone number
+      // - OTHER_PHONE: other number
       shared_ptr<string> trafficDriving_ {};
     };
 
@@ -314,22 +373,22 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code of the request.
     // 
-    // - The value OK indicates that the request was successful.
-    // - For information about other status codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
     // The current page number. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The number of templates displayed per page. Valid values: **1 to 50**.
+    // The number of templates to return on each page. Valid values: **1** to **50**.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request. The unique identifier generated by Alibaba Cloud for the request can be used to troubleshoot and locate issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
     // The result list.
     shared_ptr<vector<QuerySmsTemplateListResponseBody::SmsTemplateList>> smsTemplateList_ {};
-    // The total number of templates returned.
+    // The total number of templates queried.
     shared_ptr<int64_t> totalCount_ {};
   };
 

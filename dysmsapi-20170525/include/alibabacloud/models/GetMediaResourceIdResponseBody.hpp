@@ -73,9 +73,9 @@ namespace Models
 
 
     protected:
-      // 资源下载地址。
+      // The resource download URL.
       shared_ptr<string> resUrlDownload_ {};
-      // 资源ID。
+      // The resource ID.
       shared_ptr<int64_t> resourceId_ {};
     };
 
@@ -112,20 +112,20 @@ namespace Models
 
 
   protected:
-    // 请求状态码。
+    // The request status code.
     // 
-    // - 返回OK代表请求成功。
-    // - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+    // - OK indicates that the request was successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 返回数据。
+    // The returned data.
     shared_ptr<GetMediaResourceIdResponseBody::Data> data_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 调用接口是否成功。取值：
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - **true**：调用成功。
+    // - **true**: The call was successful.
     // 
-    // - **false**：调用失败。
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

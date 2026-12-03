@@ -126,7 +126,7 @@ namespace Models
 
 
       protected:
-        // The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.
+        // The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> rejectDate_ {};
         // The reason for the rejection.
         shared_ptr<string> rejectInfo_ {};
@@ -210,45 +210,45 @@ namespace Models
 
 
     protected:
-      // The APP-ICP filing entity ID.
+      // The ID of the APP-ICP filing entity.
       shared_ptr<int64_t> appIcpRecordId_ {};
-      // The audit status of the signature. Valid values:
+      // The signature approval status. Valid values:
       // 
-      // - **AUDIT_STATE_INIT**: under review.
+      // - **AUDIT_STATE_INIT**: Under review.
       // 
-      // - **AUDIT_STATE_PASS**: approved.
+      // - **AUDIT_STATE_PASS**: Approved.
       // 
-      // - **AUDIT_STATE_NOT_PASS**: rejected. You can view the rejection reason in the Reason response parameter.
+      // - **AUDIT_STATE_NOT_PASS**: Rejected. Check the Reason response parameter for the rejection reason.
       // 
-      // - **AUDIT_STATE_CANCEL**: review canceled.
+      // - **AUDIT_STATE_CANCEL**: Review canceled.
       shared_ptr<string> auditStatus_ {};
-      // The ID of the letter of authorization.
+      // The ID of the authorization letter.
       shared_ptr<int64_t> authorizationLetterId_ {};
-      // The scenario type of the signature. Valid values:
+      // The signature scenario type. Valid values:
       // 
-      // - Verification code.
+      // - Verification code type.
       // 
-      // - General-purpose.
+      // - General type.
       shared_ptr<string> businessType_ {};
-      // The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.
+      // The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> createDate_ {};
-      // The order ID.
+      // The ticket number.
       // 
-      // This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.
+      // Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.
       shared_ptr<string> orderId_ {};
-      // The audit remarks.
+      // The review remarks.
       // 
-      // - If the audit status is **approved** or **under review**, the Reason parameter is displayed as "No audit remarks".
+      // - If the review status is **Approved** or **Under review**, the Reason parameter displays "No review remarks".
       // 
-      // - If the audit status is **rejected**, the Reason parameter displays the specific reason for the rejection.
+      // - If the review status is **Rejected**, the Reason parameter displays the specific reason for rejection.
       shared_ptr<SmsSignList::Reason> reason_ {};
       // The signature name.
       shared_ptr<string> signName_ {};
-      // The trademark entity ID.
+      // The ID of the trademark entity.
       shared_ptr<int64_t> trademarkId_ {};
-      // The audit status of the letter of authorization. Valid values:
-      // - true: approved.
-      // - false: not approved (includes all statuses other than approved).
+      // The review status of the authorization letter. Valid values:
+      // - true: Approved.
+      // - false: Not approved (includes all statuses other than approved).
       shared_ptr<bool> authorizationLetterAuditPass_ {};
     };
 
@@ -307,21 +307,21 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. Valid values:
+    // The request status code. Valid values:
     //  
     // - OK: The request was successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The page number. Default value: **1**.
+    // The current page number. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+    // The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of returned results.
+    // The result list.
     shared_ptr<vector<QuerySmsSignListResponseBody::SmsSignList>> smsSignList_ {};
     // The total number of signatures.
     shared_ptr<int64_t> totalCount_ {};

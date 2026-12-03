@@ -126,13 +126,13 @@ namespace Models
     protected:
       // The applicant name.
       shared_ptr<string> trademarkApplicantName_ {};
-      // The validity period of the trademark.
+      // The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.
       shared_ptr<string> trademarkEffExpDate_ {};
-      // The trademark ID.
+      // The trademark material ID.
       shared_ptr<int64_t> trademarkId_ {};
-      // The name of the trademark.
+      // The trademark name.
       shared_ptr<string> trademarkName_ {};
-      // The Object Storage Service (OSS) file key for the trademark image.
+      // The image fileKey returned by OSS for the trademark screenshot.
       shared_ptr<string> trademarkPic_ {};
       // The URL of the trademark screenshot.
       shared_ptr<string> trademarkPicUrl_ {};
@@ -187,25 +187,23 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code of the request.
+    // The request status code.
     // 
-    // - `OK` indicates that the request was successful.
-    // 
-    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+    // * OK indicates that the request was successful.
+    // * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // A list of trademark details.
+    // The list of trademark details.
     shared_ptr<vector<QuerySmsTrademarkResponseBody::Data>> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - **true**: The request is successful.
-    // 
-    // - **false**: The request fails.
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

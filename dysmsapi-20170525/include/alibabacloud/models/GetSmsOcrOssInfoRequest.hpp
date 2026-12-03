@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The OCR task type. Valid values:
-    // - ICP_DOMAIN: ICP filing screenshot for domain-type links.
+    // - ICP_DOMAIN: ICP filing screenshot for domain name type links.
     shared_ptr<string> taskType_ {};
   };
 

@@ -75,13 +75,21 @@ namespace Models
 
 
   protected:
+    // The external transaction extension field, which is carried in the receipt message.
     shared_ptr<string> outId_ {};
+    // The 11-digit mobile phone number.
+    // 
     // This parameter is required.
     shared_ptr<string> phoneNumbers_ {};
+    // The name of the SMS signature.
+    // 
     // This parameter is required.
     shared_ptr<string> signName_ {};
+    // The template code.
+    // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
+    // The template parameters in JSON format, such as {"username":"Li","account":"1001112"}.
     shared_ptr<string> templateParam_ {};
   };
 

@@ -104,15 +104,15 @@ namespace Models
 
   protected:
     shared_ptr<int64_t> ownerId_ {};
-    // The description of the SMS template application. The description cannot exceed 100 characters in length.
+    // The application description for the SMS template. The description can be up to 100 characters in length.
     // 
-    // This information helps reviewers understand your business scenarios and improves review efficiency. Guidelines:
+    // This is reference information for template review. A complete application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:
     // 
-    // - Provide the use case of your live business.
-    // - Provide SMS examples for real scenarios to reflect your business scenarios.
-    // - Provide variable values and describe in detail the business use case and the reason for choosing the variable attributes.
-    // - Provide the website URL, registered domain name, or application marketplace download link of the actual business.
-    // - For logon scenarios, provide the test account and password.
+    // - You can provide the usage scenarios of your launched business.
+    // - You can provide SMS examples in real scenarios to reflect your business scenarios.
+    // - You can provide the parameter passing content of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.
+    // - You can provide website links, ICP-filed domain names, or app store download links for your actual business.
+    // - For logon scenarios, you can provide a test account and password.
     // 
     // This parameter is required.
     shared_ptr<string> remark_ {};
@@ -120,14 +120,14 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The code of the SMS template that failed the review.
     // 
-    // - Call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to obtain the code of the SMS template that failed the review.
-    // - View the code of the SMS template that failed the review on the [Templates](https://dysms.console.aliyun.com/domestic/text/template) page.
+    // - Call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) API operation to obtain the code of the SMS template that failed the review.
+    // - View the code of the SMS template that failed the review on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
     // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
-    // The template content. The content cannot exceed 500 characters in length.
+    // The template content. The content can be up to 500 characters in length.
     // 
-    // The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template fails the review. You can view common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using sample templates can improve review efficiency and success rate. For variable specifications, see [TemplateContent variable specifications](https://help.aliyun.com/document_detail/2806243.html).
+    // The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template fails the review. You can also view common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve review efficiency and success rate. For variable specifications, see [Variable specifications for the TemplateContent parameter](https://help.aliyun.com/document_detail/2806243.html).
     // 
     // This parameter is required.
     shared_ptr<string> templateContent_ {};
@@ -137,10 +137,10 @@ namespace Models
     shared_ptr<string> templateName_ {};
     // The SMS type. Valid values:
     // 
-    // - **0**: verification code.
+    // - **0**: Verification code.
     // - **1**: SMS notification.
-    // - **2**: promotional message.
-    // - **3**: international or Hong Kong, Macao, and Taiwan message.
+    // - **2**: Promotional SMS.
+    // - **3**: International, Hong Kong, Macao, and Taiwan messages.
     // 
     // This parameter is required.
     shared_ptr<int32_t> templateType_ {};

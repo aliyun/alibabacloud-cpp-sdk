@@ -66,16 +66,16 @@ namespace Models
 
 
   protected:
-    // 请求状态码。
+    // The status code of the request.
     // 
-    // * 返回OK代表请求成功。
-    // * 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+    // * A value of OK indicates that the request is successful.
+    // * For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 状态码的描述。
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // 请求ID。
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // 签名名称。
+    // The name of the signature.
     shared_ptr<string> signName_ {};
   };
 

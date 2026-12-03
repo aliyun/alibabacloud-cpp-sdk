@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // 签名名称
+    // The name of the 5G message signature.
     shared_ptr<string> signName_ {};
   };
 

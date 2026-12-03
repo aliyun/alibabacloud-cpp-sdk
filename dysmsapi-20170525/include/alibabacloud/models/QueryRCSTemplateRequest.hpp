@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The template code. Obtained by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation.
+    // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
   };

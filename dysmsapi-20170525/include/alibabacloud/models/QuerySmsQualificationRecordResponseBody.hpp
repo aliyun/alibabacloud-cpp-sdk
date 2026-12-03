@@ -176,34 +176,34 @@ namespace Models
 
 
       protected:
-        // 审核备注。
+        // The review remark.
         shared_ptr<string> auditRemark_ {};
-        // 审核时间。
+        // The review time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> auditTime_ {};
-        // 企业名称。
+        // The enterprise name.
         shared_ptr<string> companyName_ {};
-        // 资质创建时间。
+        // The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createDate_ {};
-        // 资质ID。
+        // The qualification ID.
         shared_ptr<int64_t> groupId_ {};
-        // 法人姓名。
+        // The name of the legal representative.
         shared_ptr<string> legalPersonName_ {};
-        // 资质名称。
+        // The qualification name.
         shared_ptr<string> qualificationGroupName_ {};
-        // 审核状态。取值：
+        // The review status. Valid values:
         // 
-        // - INIT：审核中。
-        // - NOT_PASS：审核不通过。 
-        // - PASS：审核通过。
-        // - NOT_FINISH：资料待补充。
-        // - CANCEL：已撤回。
+        // - INIT: Under review.
+        // - NOT_PASS: Review failed. 
+        // - PASS: Review passed.
+        // - NOT_FINISH: Information to be supplemented.
+        // - CANCEL: Withdrawn.
         shared_ptr<string> stateName_ {};
-        // 资质申请用途，取值：
+        // The purpose of the qualification application. Valid values:
         // 
-        // - **true**：自用。
-        // - **false**：他用。
+        // - **true**: Self-use.
+        // - **false**: Use by others.
         shared_ptr<string> useBySelf_ {};
-        // 审核工单ID。
+        // The review ticket ID.
         shared_ptr<int64_t> workOrderId_ {};
       };
 
@@ -240,13 +240,13 @@ namespace Models
 
 
     protected:
-      // 满足过滤条件的数据列表。
+      // The list of data that meets the filter conditions.
       shared_ptr<vector<Data::List>> list_ {};
-      // 当前页码。
+      // The current page number.
       shared_ptr<int64_t> pageNo_ {};
-      // 每页数据条数。
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // 总条数。
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -297,23 +297,23 @@ namespace Models
 
 
   protected:
-    // 访问被拒绝详细信息。
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // 请求状态码。
+    // The request status code.
     // 
-    // * 返回OK代表请求成功。
-    // * 其他错误码，请参见本章节的错误码列表或产品[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+    // * A return value of OK indicates that the request is successful.
+    // * For other error codes, see the error code list in this topic or the [API error codes](https://help.aliyun.com/document_detail/101346.html) of the service.
     shared_ptr<string> code_ {};
-    // 资质审核列表
+    // The qualification verification list.
     shared_ptr<QuerySmsQualificationRecordResponseBody::Data> data_ {};
-    // 状态码的描述。
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 调用接口是否成功。取值：
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - **true**：调用成功。
-    // - **false**：调用失败。
+    // - **true**: The operation was successful.
+    // - **false**: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

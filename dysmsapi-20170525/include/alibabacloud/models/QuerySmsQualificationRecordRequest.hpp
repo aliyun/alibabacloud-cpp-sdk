@@ -130,12 +130,12 @@ namespace Models
 
 
   protected:
-    // The company name.
+    // The enterprise name.
     shared_ptr<string> companyName_ {};
     // The name of the legal representative.
     shared_ptr<string> legalPersonName_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page. Valid values: **1 to 50**.
     shared_ptr<int64_t> pageSize_ {};
@@ -146,15 +146,15 @@ namespace Models
     // The review status. Valid values:
     // 
     // - INIT: Under review.
-    // - NOT_PASS: Review rejected. 
-    // - PASS: Review approved.
-    // - NOT_FINISH: Additional information required.
+    // - NOT_PASS: Review failed. 
+    // - PASS: Review passed.
+    // - NOT_FINISH: Information to be supplemented.
     // - CANCEL: Withdrawn.
     shared_ptr<string> state_ {};
     // The purpose of the qualification application. Valid values:
     // 
-    // - **true**: For self-use.
-    // - **false**: For use by others.
+    // - **true**: Self-use.
+    // - **false**: Use by others.
     shared_ptr<bool> useBySelf_ {};
     // The review ticket ID.
     shared_ptr<int64_t> workOrderId_ {};

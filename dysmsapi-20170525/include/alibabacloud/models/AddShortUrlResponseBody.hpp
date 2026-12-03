@@ -82,13 +82,13 @@ namespace Models
 
 
     protected:
-      // The expiration time of the short URL.
+      // The expiration time of the short URL service. Format: YYYY-MM-DD HH:mm:ss.
       // 
-      // > The value of **ExpireDate** is always on the hour.
+      // > The value of **ExpireDate** is a time frame.
       shared_ptr<string> expireDate_ {};
-      // The generated short URL.
+      // The generated short URL service address.
       shared_ptr<string> shortUrl_ {};
-      // The source URL that was shortened.
+      // The original URL.
       shared_ptr<string> sourceUrl_ {};
     };
 
@@ -125,15 +125,14 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The request status code.
     // 
-    // - A value of `OK` indicates that the request was successful.
-    // 
-    // - For other error codes, see [Error Code List](https://help.aliyun.com/document_detail/101346.html).
+    // - OK indicates that the request was successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The details of the short URL.
+    // The short URL details.
     shared_ptr<AddShortUrlResponseBody::Data> data_ {};
-    // The message that describes the status.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

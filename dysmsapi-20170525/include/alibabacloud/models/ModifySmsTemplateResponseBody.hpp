@@ -66,16 +66,16 @@ namespace Models
 
 
   protected:
-    // 请求状态码。
+    // The request status code.
     // 
-    // - 返回OK代表请求成功。
-    // - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+    // - A return value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 状态码的描述。
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 已修改的模板Code。
+    // The code of the modified template.
     shared_ptr<string> templateCode_ {};
   };
 

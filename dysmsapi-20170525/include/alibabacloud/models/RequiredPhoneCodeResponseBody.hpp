@@ -91,17 +91,17 @@ namespace Models
     // - OK indicates that the request was successful.
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // This field is not returned and can be ignored.
+    // No data is returned. You can ignore this parameter.
     shared_ptr<string> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation call is successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - **true**: The call is successful.
+    // - **true**: The call was successful.
     // 
-    // - **false**: The call fails.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

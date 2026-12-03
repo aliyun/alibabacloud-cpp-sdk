@@ -155,11 +155,11 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The product name. Default value: **dysms**.
     shared_ptr<string> prodCode_ {};
-    // The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Endpoints](https://help.aliyun.com/document_detail/419270.html).
+    // The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Service registration](https://help.aliyun.com/document_detail/419270.html).
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The SMS template codes. The number of codes cannot exceed 20.
+    // The SMS template code. You can specify up to 20 template codes.
     shared_ptr<vector<string>> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

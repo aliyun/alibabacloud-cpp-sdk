@@ -75,12 +75,12 @@ namespace Models
 
 
   protected:
-    // The review ticket ID. You can obtain the qualification and its corresponding review ticket ID under the current account by calling the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation, or on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page of Domestic Messages in the console.
+    // The review ticket ID. You can obtain the qualification and its corresponding review ticket ID of the current account by calling the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation or by visiting the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the console.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The qualification ID, which is the ID returned when you [apply for a qualification](~~SubmitSmsQualification~~). You can obtain the qualification ID under the current account by calling the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation, or on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page of Domestic Messages in the console.
+    // The qualification ID, which is the ID returned when you [apply for a qualification](~~SubmitSmsQualification~~). You can obtain the qualification ID of the current account by calling the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation or by visiting the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the console.
     // 
     // This parameter is required.
     shared_ptr<int64_t> qualificationGroupId_ {};

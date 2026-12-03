@@ -170,29 +170,29 @@ namespace Models
 
 
     protected:
-      // The approval date.
+      // The approval date in the YYYY-MM-DD format.
       shared_ptr<string> appApprovalDate_ {};
-      // The icp filing/license number.
+      // The ICP filing number or license number.
       shared_ptr<string> appIcpLicenseNumber_ {};
-      // The ID of the APP-ICP record material.
+      // The app ICP filing material ID.
       shared_ptr<int64_t> appIcpRecordId_ {};
-      // The OSS fileKey for the APP-ICP record screenshot.
+      // The file key of the app ICP filing screenshot returned by OSS.
       shared_ptr<string> appIcpRecordPic_ {};
-      // The URL of the APP-ICP record screenshot.
+      // The URL of the app ICP filing screenshot.
       shared_ptr<string> appIcpRecordPicUrl_ {};
-      // The hosting unit name.
+      // The name of the organizer.
       shared_ptr<string> appPrincipalUnitName_ {};
-      // APP实际运行截图Osskey
+      // The OSS key of the app runtime screenshot.
       shared_ptr<string> appRuntimePic_ {};
-      // APP实际运行截图url地址
+      // The URL of the app runtime screenshot.
       shared_ptr<string> appRuntimePicUrl_ {};
       // The app service name.
       shared_ptr<string> appServiceName_ {};
-      // APP应用商店下载截图Osskey
+      // The OSS key of the app store download screenshot.
       shared_ptr<string> appStoreDownloadPic_ {};
-      // APP应用商店下载截图url地址
+      // The URL of the app store download screenshot.
       shared_ptr<string> appStoreDownloadPicUrl_ {};
-      // The app store link.
+      // The link to the app in the app store.
       shared_ptr<string> domain_ {};
     };
 
@@ -243,25 +243,24 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code of the request.
+    // The request status code.
     // 
-    // - OK indicates a successful request.
-    // 
-    // - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/101346.htm).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.htm).
     shared_ptr<string> code_ {};
-    // A list of APP-ICP record entity details.
+    // The list of app ICP filing entity details.
     shared_ptr<vector<QuerySmsAppIcpRecordResponseBody::Data>> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the API call was successful. Valid values:
+    // Specifies whether the operation is successful. Valid values:
     // 
-    // - **true**: The call was successful.
+    // - **true**: The operation is successful.
     // 
-    // - **false**: The call failed.
+    // - **false**: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

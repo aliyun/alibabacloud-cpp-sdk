@@ -75,10 +75,10 @@ namespace Models
 
 
   protected:
-    // The review ticket ID. You can call the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation to obtain the qualifications and corresponding review ticket IDs under your current account.
+    // The review ticket ID. You can obtain the qualifications and their corresponding review ticket IDs under your current account by calling [Query qualification list](~~QuerySmsQualificationRecord~~).
     shared_ptr<int64_t> orderId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The qualification ID, which is the ID returned when you [apply for a qualification](~~SubmitSmsQualification~~). You can call the [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~) operation to obtain the qualification IDs under your current account.
+    // The qualification ID, which is the ID returned when you [apply for a qualification](~~SubmitSmsQualification~~). You can obtain the qualification IDs under your current account by calling [Query qualification list](~~QuerySmsQualificationRecord~~).
     // 
     // This parameter is required.
     shared_ptr<int64_t> qualificationGroupId_ {};

@@ -57,10 +57,16 @@ namespace Models
 
 
   protected:
+    // The TXT file containing the mobile phone numbers to be queried. You must commit the TXT file by using Base64 encoding. Only 11-digit mobile phone numbers without area codes are supported. The file must not contain a header, and each line must contain only one mobile phone number. A single file can contain up to 100,000 mobile phone numbers.
+    // 
     // This parameter is required.
     shared_ptr<string> phoneNumbersFile_ {};
+    // The name of the SMS signature.
+    // 
     // This parameter is required.
     shared_ptr<string> signName_ {};
+    // The template code.
+    // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
   };

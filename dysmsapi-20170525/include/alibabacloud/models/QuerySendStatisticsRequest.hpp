@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(SignName, signName_);
+      DARABONBA_PTR_TO_JSON(SkuCode, skuCode_);
       DARABONBA_PTR_TO_JSON(StartDate, startDate_);
       DARABONBA_PTR_TO_JSON(TemplateType, templateType_);
     };
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(SignName, signName_);
+      DARABONBA_PTR_FROM_JSON(SkuCode, skuCode_);
       DARABONBA_PTR_FROM_JSON(StartDate, startDate_);
       DARABONBA_PTR_FROM_JSON(TemplateType, templateType_);
     };
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->endDate_ == nullptr
         && this->isGlobe_ == nullptr && this->ownerId_ == nullptr && this->pageIndex_ == nullptr && this->pageSize_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->signName_ == nullptr && this->startDate_ == nullptr && this->templateType_ == nullptr; };
+        && this->resourceOwnerId_ == nullptr && this->signName_ == nullptr && this->skuCode_ == nullptr && this->startDate_ == nullptr && this->templateType_ == nullptr; };
     // endDate Field Functions 
     bool hasEndDate() const { return this->endDate_ != nullptr;};
     void deleteEndDate() { this->endDate_ = nullptr;};
@@ -106,6 +108,13 @@ namespace Models
     inline QuerySendStatisticsRequest& setSignName(string signName) { DARABONBA_PTR_SET_VALUE(signName_, signName) };
 
 
+    // skuCode Field Functions 
+    bool hasSkuCode() const { return this->skuCode_ != nullptr;};
+    void deleteSkuCode() { this->skuCode_ = nullptr;};
+    inline string getSkuCode() const { DARABONBA_PTR_GET_DEFAULT(skuCode_, "") };
+    inline QuerySendStatisticsRequest& setSkuCode(string skuCode) { DARABONBA_PTR_SET_VALUE(skuCode_, skuCode) };
+
+
     // startDate Field Functions 
     bool hasStartDate() const { return this->startDate_ != nullptr;};
     void deleteStartDate() { this->startDate_ = nullptr;};
@@ -121,15 +130,15 @@ namespace Models
 
 
   protected:
-    // The end date. The format is yyyyMMdd.
+    // The end date. Format: yyyyMMdd.
     // 
     // This parameter is required.
     shared_ptr<string> endDate_ {};
-    // The destination scope of the messages. Valid values:
+    // The scope of SMS sending. Valid values:
     // 
-    // - **1**: domestic messages.
+    // - **1**: Domestic SMS sending records.
     // 
-    // - **2**: international messages.
+    // - **2**: International/Hong Kong, Macao, and Taiwan SMS sending records.
     // 
     // This parameter is required.
     shared_ptr<int32_t> isGlobe_ {};
@@ -138,29 +147,31 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageIndex_ {};
-    // The page size. Valid values: **1 to 50**.
+    // The number of entries to return on each page. Valid values: **1** to **50**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The signature.
+    // The signature name.
     shared_ptr<string> signName_ {};
-    // The start date. The format is yyyyMMdd.
+    // The specification code of Short Message Service.
+    shared_ptr<string> skuCode_ {};
+    // The start date. Format: yyyyMMdd.
     // 
     // This parameter is required.
     shared_ptr<string> startDate_ {};
-    // The template type. Valid values:
+    // The templatetype. Valid values:
     // 
-    // - **0**: verification code.
+    // - **0**: Authenticate code.
     // 
-    // - **1**: notification message.
+    // - **1**: Notification message.
     // 
-    // - **2**: promotional message. (Enterprise customers only)
+    // - **2**: Promotional message. Supported only for enterprise customers.
     // 
-    // - **3**: international message. (Enterprise customers only)
+    // - **3**: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.
     // 
-    // - **7**: digital message.
+    // - **7**: Digital message.
     shared_ptr<int32_t> templateType_ {};
   };
 

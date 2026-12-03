@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code of the request.
+    // The request status code.
     // 
-    // * If OK is returned, the request was successful.
+    // * A value of OK indicates that the request is successful.
     // * For other error codes, see the error code list in this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
     // The trademark ID.
@@ -97,11 +97,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
+    // Indicates whether the API operation is successful. Valid values:
     // 
-    // - **true**: The call was successful.
+    // - **true**: The call is successful.
     // 
-    // - **false**: The call failed.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

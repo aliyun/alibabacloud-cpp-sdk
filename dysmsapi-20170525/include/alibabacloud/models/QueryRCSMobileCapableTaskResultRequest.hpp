@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The task ID. It is returned when you call the [CreateRCSMobileCapableTask](~~CreateRCSMobileCapableTask~~) operation to create a task.
+    // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
   };

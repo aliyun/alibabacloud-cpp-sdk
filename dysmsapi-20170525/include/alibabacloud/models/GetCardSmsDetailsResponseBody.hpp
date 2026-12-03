@@ -187,30 +187,30 @@ namespace Models
         shared_ptr<string> errCode_ {};
         // The outId passed by the customer.
         shared_ptr<string> outId_ {};
-        // The phone number that received the SMS.
+        // The phone number that received the SMS message.
         shared_ptr<string> phoneNumber_ {};
-        // The receive time.
+        // The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> receiveDate_ {};
-        // The SMS receive type.
+        // The type of the received SMS message.
         shared_ptr<string> receiveType_ {};
-        // The render time.
+        // The rendering time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> renderDate_ {};
-        // The parsing status. Valid values:
+        // The rendering status. Valid values:
         // 
-        // - 0: not parsed.
-        // - 1: parsed successfully.
-        // - 3: not parsed.
+        // - 0: not rendered.
+        // - 1: rendered.
+        // - 3: not rendered.
         shared_ptr<int64_t> renderStatus_ {};
-        // The SMS sending time.
+        // The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> sendDate_ {};
         // The sending status. Valid values:
         // 
-        // - 1: sending.
-        // - 2: sending failed.
-        // - 3: sending succeeded.
-        // - 4: addressing failed.
+        // - 1: Sending.
+        // - 2: Failed.
+        // - 3: Sent.
+        // - 4: Addressing failed.
         shared_ptr<int64_t> sendStatus_ {};
-        // The SMS content. Only text SMS has a value.
+        // The SMS content. This field has a value only for text SMS messages.
         shared_ptr<string> smsContent_ {};
         // The template code.
         shared_ptr<string> templateCode_ {};
@@ -249,13 +249,13 @@ namespace Models
 
 
     protected:
-      // The page number.
+      // The current page number.
       shared_ptr<int64_t> currentPage_ {};
-      // The number of entries per page.
+      // The number of records per page.
       shared_ptr<int64_t> pageSize_ {};
       // The list of card SMS sending records.
       shared_ptr<vector<CardSendDetailDTO::Records>> records_ {};
-      // The total count.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -299,7 +299,7 @@ namespace Models
 
 
   protected:
-    // The access denied details. This parameter is returned only when the RAM check fails.
+    // The details about the access denial. This field is returned only when a RAM permission verification fails.
     shared_ptr<string> accessDeniedDetail_ {};
     // The card SMS sending result.
     shared_ptr<GetCardSmsDetailsResponseBody::CardSendDetailDTO> cardSendDetailDTO_ {};

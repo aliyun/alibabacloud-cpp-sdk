@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The request status code.
     // 
-    // * OK is returned if the request is successful.
+    // * OK indicates that the request was successful.
     // * For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
     // The description of the status code.

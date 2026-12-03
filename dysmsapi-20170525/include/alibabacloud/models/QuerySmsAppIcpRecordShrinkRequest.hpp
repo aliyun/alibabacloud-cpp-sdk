@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // A list of icp record entity IDs.
+    // The list of ICP filing entity IDs.
     // 
     // This parameter is required.
     shared_ptr<string> appIcpRecordIdListShrink_ {};

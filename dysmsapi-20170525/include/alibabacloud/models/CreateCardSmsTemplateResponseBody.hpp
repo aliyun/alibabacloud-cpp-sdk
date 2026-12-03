@@ -63,9 +63,9 @@ namespace Models
 
 
     protected:
-      // The code for the card SMS template. You can view the **Template Code** on the **Card SMS** > [template management](https://dysms.console.aliyun.com/domestic/card) page in the console.
+      // The code of the card SMS template. You can view the **Template Code** on the [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the **Card SMS** section of the console.
       // 
-      // > The card SMS template must be approved before it can be used.
+      // > The template must be added and approved.
       shared_ptr<string> templateCode_ {};
     };
 
@@ -105,17 +105,15 @@ namespace Models
     // The request status code. Valid values:
     // 
     // - OK: The request was successful.
-    // 
-    // - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // The data returned by the operation.
+    // The response object.
     shared_ptr<CreateCardSmsTemplateResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
     // - **true**: The call was successful.
-    // 
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };

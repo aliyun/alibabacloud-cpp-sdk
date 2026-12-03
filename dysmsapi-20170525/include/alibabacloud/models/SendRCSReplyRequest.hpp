@@ -84,15 +84,25 @@ namespace Models
 
 
   protected:
+    // The target RcsID to reply to. You can only specify the rcs_id of the user\"s upstream message. Do not specify the ID of a downstream message.
+    // 
     // This parameter is required.
     shared_ptr<string> inReplyToRcsID_ {};
+    // The external transaction ID extension field. This field is included in the receipt message.
     shared_ptr<string> outId_ {};
+    // The 11-digit mobile phone number.
+    // 
     // This parameter is required.
     shared_ptr<string> phoneNumbers_ {};
+    // The name of the SMS signature.
+    // 
     // This parameter is required.
     shared_ptr<string> signName_ {};
+    // The template code.
+    // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
+    // The template parameters in JSON format. Example: {"username":"Alice","account":"1001112"}.
     shared_ptr<string> templateParam_ {};
   };
 

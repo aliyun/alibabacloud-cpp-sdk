@@ -43,8 +43,6 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
-        DARABONBA_PTR_TO_JSON(BackgroundImage, backgroundImage_);
-        DARABONBA_PTR_TO_JSON(BubbleColor, bubbleColor_);
         DARABONBA_PTR_TO_JSON(Category, category_);
         DARABONBA_PTR_TO_JSON(ChatbotCode, chatbotCode_);
         DARABONBA_PTR_TO_JSON(ChatbotName, chatbotName_);
@@ -63,8 +61,6 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SignName, signName_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
-        DARABONBA_PTR_FROM_JSON(BackgroundImage, backgroundImage_);
-        DARABONBA_PTR_FROM_JSON(BubbleColor, bubbleColor_);
         DARABONBA_PTR_FROM_JSON(Category, category_);
         DARABONBA_PTR_FROM_JSON(ChatbotCode, chatbotCode_);
         DARABONBA_PTR_FROM_JSON(ChatbotName, chatbotName_);
@@ -158,7 +154,9 @@ namespace Models
 
 
         protected:
+          // The reason code of the listing status.
           shared_ptr<string> reasonCode_ {};
+          // The list of reason descriptions.
           shared_ptr<vector<string>> reasonDescList_ {};
         };
 
@@ -195,9 +193,17 @@ namespace Models
 
 
       protected:
+        // The carrier code.
         shared_ptr<string> operatorCode_ {};
+        // The product type.
         shared_ptr<int64_t> productType_ {};
+        // The listing status. Valid values:
+        // 
+        // - **1**: Listing in progress.
+        // - **2**: Listing succeeded.
+        // - **3**: Listing failed.
         shared_ptr<int64_t> shelfStatus_ {};
+        // The list of listing status reasons.
         shared_ptr<vector<ShelfResultList::ShelfStatusReasons>> shelfStatusReasons_ {};
       };
 
@@ -268,7 +274,9 @@ namespace Models
 
 
         protected:
+          // The reason code of the registration status.
           shared_ptr<string> reasonCode_ {};
+          // The list of reason descriptions.
           shared_ptr<vector<string>> reasonDescList_ {};
         };
 
@@ -312,32 +320,26 @@ namespace Models
 
 
       protected:
+        // The carrier code.
         shared_ptr<string> operatorCode_ {};
+        // The product type.
         shared_ptr<int64_t> productType_ {};
+        // The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> registerCompleteTime_ {};
+        // The registration status. Valid values:
+        // 
+        // - **1**: Registration in progress.
+        // - **2**: Registration failed.
+        // - **3**: Registration succeeded.
         shared_ptr<int64_t> registerStatus_ {};
+        // The list of registration status reasons.
         shared_ptr<vector<RegisterResultList::RegisterStatusReasons>> registerStatusReasons_ {};
       };
 
-      virtual bool empty() const override { return this->backgroundImage_ == nullptr
-        && this->bubbleColor_ == nullptr && this->category_ == nullptr && this->chatbotCode_ == nullptr && this->chatbotName_ == nullptr && this->description_ == nullptr
-        && this->latitude_ == nullptr && this->logo_ == nullptr && this->longitude_ == nullptr && this->officeAddress_ == nullptr && this->registerResultList_ == nullptr
-        && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr && this->serviceTerms_ == nullptr && this->serviceWebsite_ == nullptr && this->shelfResultList_ == nullptr
-        && this->signId_ == nullptr && this->signName_ == nullptr; };
-      // backgroundImage Field Functions 
-      bool hasBackgroundImage() const { return this->backgroundImage_ != nullptr;};
-      void deleteBackgroundImage() { this->backgroundImage_ = nullptr;};
-      inline string getBackgroundImage() const { DARABONBA_PTR_GET_DEFAULT(backgroundImage_, "") };
-      inline Data& setBackgroundImage(string backgroundImage) { DARABONBA_PTR_SET_VALUE(backgroundImage_, backgroundImage) };
-
-
-      // bubbleColor Field Functions 
-      bool hasBubbleColor() const { return this->bubbleColor_ != nullptr;};
-      void deleteBubbleColor() { this->bubbleColor_ = nullptr;};
-      inline string getBubbleColor() const { DARABONBA_PTR_GET_DEFAULT(bubbleColor_, "") };
-      inline Data& setBubbleColor(string bubbleColor) { DARABONBA_PTR_SET_VALUE(bubbleColor_, bubbleColor) };
-
-
+      virtual bool empty() const override { return this->category_ == nullptr
+        && this->chatbotCode_ == nullptr && this->chatbotName_ == nullptr && this->description_ == nullptr && this->latitude_ == nullptr && this->logo_ == nullptr
+        && this->longitude_ == nullptr && this->officeAddress_ == nullptr && this->registerResultList_ == nullptr && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr
+        && this->serviceTerms_ == nullptr && this->serviceWebsite_ == nullptr && this->shelfResultList_ == nullptr && this->signId_ == nullptr && this->signName_ == nullptr; };
       // category Field Functions 
       bool hasCategory() const { return this->category_ != nullptr;};
       void deleteCategory() { this->category_ = nullptr;};
@@ -455,23 +457,37 @@ namespace Models
 
 
     protected:
-      shared_ptr<string> backgroundImage_ {};
-      shared_ptr<string> bubbleColor_ {};
+      // The industry type code.
       shared_ptr<int64_t> category_ {};
+      // The unique identifier of the Chatbot.
       shared_ptr<string> chatbotCode_ {};
+      // The name of the Chatbot.
       shared_ptr<string> chatbotName_ {};
+      // The description.
       shared_ptr<string> description_ {};
+      // The latitude of the address. The value is in numeric format with up to 3 decimal places.
       shared_ptr<string> latitude_ {};
+      // The fileKey of the logo image.
       shared_ptr<string> logo_ {};
+      // The longitude of the address. The value is in numeric format with up to 3 decimal places.
       shared_ptr<string> longitude_ {};
+      // The office address.
       shared_ptr<string> officeAddress_ {};
+      // The list of registration results.
       shared_ptr<vector<Data::RegisterResultList>> registerResultList_ {};
+      // The service email address.
       shared_ptr<string> serviceEmail_ {};
+      // The service phone number.
       shared_ptr<string> servicePhone_ {};
+      // The URL of the terms of service.
       shared_ptr<string> serviceTerms_ {};
+      // The URL of the official service website.
       shared_ptr<string> serviceWebsite_ {};
+      // The list of listing results.
       shared_ptr<vector<Data::ShelfResultList>> shelfResultList_ {};
+      // The unique identifier of the signature.
       shared_ptr<int64_t> signId_ {};
+      // The signature name.
       shared_ptr<string> signName_ {};
     };
 
@@ -522,11 +538,20 @@ namespace Models
 
 
   protected:
+    // The details returned when access is denied.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The request status code. OK indicates that the request was successful.
     shared_ptr<string> code_ {};
+    // The returned data.
     shared_ptr<GetRCSSignatureResponseBody::Data> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the call was successful. Valid values:
+    // 
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

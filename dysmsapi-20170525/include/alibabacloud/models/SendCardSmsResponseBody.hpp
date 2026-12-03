@@ -109,21 +109,21 @@ namespace Models
 
 
     protected:
-      // 卡片短信发送ID。
+      // The sending ID of the card short message.
       shared_ptr<string> bizCardId_ {};
-      // 数字短信发送ID。
+      // The sending ID of the digital short message.
       shared_ptr<string> bizDigitalId_ {};
-      // 文本短信发送ID。
+      // The sending ID of the text short message.
       shared_ptr<string> bizSmsId_ {};
-      // 卡片短信模板审核状态。取值：
-      // - **0**：审核中。
-      // - **1**：审核通过。
-      // - **2**：审核不通过。
-      // >  审核不通过的短信可通过**FallbackType**字段设置回落流程。
+      // The review status of the card short message template. Valid values:
+      // - **0**: Under review.
+      // - **1**: Approved.
+      // - **2**: Rejected.
+      // >  Short messages that fail the review can be configured with a fallback process through the **FallbackType** field.
       shared_ptr<int32_t> cardTmpState_ {};
-      // 接收卡片短信的手机号。
+      // The phone numbers that received the card short message.
       shared_ptr<string> mediaMobiles_ {};
-      // 回落的手机号。
+      // The phone numbers that fell back.
       shared_ptr<string> notMediaMobiles_ {};
     };
 
@@ -160,19 +160,19 @@ namespace Models
 
 
   protected:
-    // 请求状态码。
-    // * 返回OK代表请求成功。
-    // * 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+    // The request status code.
+    // * OK indicates that the request was successful.
+    // * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 返回数据。
+    // The returned data.
     shared_ptr<SendCardSmsResponseBody::Data> data_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 调用接口是否成功。取值：
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - **true**：调用成功。
+    // - **true**: The call was successful.
     // 
-    // - **false**：调用失败。
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

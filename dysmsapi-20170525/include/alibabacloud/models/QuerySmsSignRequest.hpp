@@ -69,7 +69,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The name of an existing SMS signature in your account.
+    // The name of the signature. It must be an SMS signature applied for by using the current account.
     // 
     // This parameter is required.
     shared_ptr<string> signName_ {};

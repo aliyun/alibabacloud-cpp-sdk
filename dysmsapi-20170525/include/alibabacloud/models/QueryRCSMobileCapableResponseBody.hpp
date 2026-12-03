@@ -86,11 +86,20 @@ namespace Models
 
 
   protected:
+    // The detailed information returned when access is denied.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The returned data. For more information, see the Data response data structure section below.
     Darabonba::Json data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the call is successful.
+    // 
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

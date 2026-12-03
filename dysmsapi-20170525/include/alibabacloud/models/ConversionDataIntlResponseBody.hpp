@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // 状态码。取值：
+    // The status code. Valid values:
     // 
-    // - OK：代表请求成功。
+    // - OK: The request was successful.
     // 
-    // - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 状态码的描述。
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

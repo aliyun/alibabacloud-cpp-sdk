@@ -128,21 +128,21 @@ namespace Models
 
 
     protected:
-      // 签名使用的AccessKey ID。
+      // The AccessKey ID used for signing.
       shared_ptr<string> accessKeyId_ {};
-      // 阿里云账号ID。
+      // The Alibaba Cloud account ID.
       shared_ptr<string> aliUid_ {};
-      // OSS文件保存桶名称。
+      // The name of the OSS bucket where files are stored.
       shared_ptr<string> bucket_ {};
-      // 超时时间戳。单位：秒。
+      // The expiration timestamp. Unit: seconds.
       shared_ptr<string> expireTime_ {};
-      // 访问地址。
+      // The access address.
       shared_ptr<string> host_ {};
-      // 签名策略。
+      // The signature policy.
       shared_ptr<string> policy_ {};
-      // 短信签名。
+      // The text message signature.
       shared_ptr<string> signature_ {};
-      // 策略路径。
+      // The start path.
       shared_ptr<string> startPath_ {};
     };
 
@@ -179,20 +179,20 @@ namespace Models
 
 
   protected:
-    // 请求状态码。
+    // The request status code.
     // 
-    // - OK：代表请求成功。
-    // - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+    // - OK: The request is successful.
+    // - For other error codes, refer to [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
-    // 返回数据。
+    // The response data.
     shared_ptr<GetOSSInfoForCardTemplateResponseBody::Data> data_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // 调用接口是否成功。取值：
+    // Indicates whether the API operation was called successfully. Valid values:
     // 
-    // - **true**：调用成功。
+    // - **true**: The call was successful.
     // 
-    // - **false**：调用失败。
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

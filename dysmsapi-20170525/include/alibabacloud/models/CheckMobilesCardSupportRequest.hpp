@@ -51,12 +51,12 @@ namespace Models
 
 
   protected:
-    // The list of phone numbers to be queried.
+    // The list of phone numbers to query.
     // 
     // This parameter is required.
     shared_ptr<vector<Darabonba::Json>> mobiles_ {};
-    // The code of the card SMS template.
-    // Log on to the SMS Service console and go to the [Domestic Card SMS](https://dysms.console.aliyun.com/domestic/card) page. On the **Template Management** tab, you can view the list of card SMS templates.
+    // The code of the card message template.
+    // Log on to the China Short Message Service console and go to the [China Card Messages](https://dysms.console.aliyun.com/domestic/card) page. On the **Template Management** tab, view the list of card message templates.
     // 
     // >The template must be added and approved.
     // 

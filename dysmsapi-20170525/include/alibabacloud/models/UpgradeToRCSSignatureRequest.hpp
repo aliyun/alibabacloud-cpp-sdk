@@ -13,8 +13,6 @@ namespace Models
   class UpgradeToRCSSignatureRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpgradeToRCSSignatureRequest& obj) { 
-      DARABONBA_PTR_TO_JSON(BackgroundImage, backgroundImage_);
-      DARABONBA_PTR_TO_JSON(BubbleColor, bubbleColor_);
       DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(Latitude, latitude_);
@@ -28,8 +26,6 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SignName, signName_);
     };
     friend void from_json(const Darabonba::Json& j, UpgradeToRCSSignatureRequest& obj) { 
-      DARABONBA_PTR_FROM_JSON(BackgroundImage, backgroundImage_);
-      DARABONBA_PTR_FROM_JSON(BubbleColor, bubbleColor_);
       DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(Latitude, latitude_);
@@ -53,24 +49,9 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->backgroundImage_ == nullptr
-        && this->bubbleColor_ == nullptr && this->category_ == nullptr && this->description_ == nullptr && this->latitude_ == nullptr && this->logo_ == nullptr
-        && this->longitude_ == nullptr && this->officeAddress_ == nullptr && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr && this->serviceTerms_ == nullptr
-        && this->serviceWebsite_ == nullptr && this->signName_ == nullptr; };
-    // backgroundImage Field Functions 
-    bool hasBackgroundImage() const { return this->backgroundImage_ != nullptr;};
-    void deleteBackgroundImage() { this->backgroundImage_ = nullptr;};
-    inline string getBackgroundImage() const { DARABONBA_PTR_GET_DEFAULT(backgroundImage_, "") };
-    inline UpgradeToRCSSignatureRequest& setBackgroundImage(string backgroundImage) { DARABONBA_PTR_SET_VALUE(backgroundImage_, backgroundImage) };
-
-
-    // bubbleColor Field Functions 
-    bool hasBubbleColor() const { return this->bubbleColor_ != nullptr;};
-    void deleteBubbleColor() { this->bubbleColor_ = nullptr;};
-    inline string getBubbleColor() const { DARABONBA_PTR_GET_DEFAULT(bubbleColor_, "") };
-    inline UpgradeToRCSSignatureRequest& setBubbleColor(string bubbleColor) { DARABONBA_PTR_SET_VALUE(bubbleColor_, bubbleColor) };
-
-
+    virtual bool empty() const override { return this->category_ == nullptr
+        && this->description_ == nullptr && this->latitude_ == nullptr && this->logo_ == nullptr && this->longitude_ == nullptr && this->officeAddress_ == nullptr
+        && this->serviceEmail_ == nullptr && this->servicePhone_ == nullptr && this->serviceTerms_ == nullptr && this->serviceWebsite_ == nullptr && this->signName_ == nullptr; };
     // category Field Functions 
     bool hasCategory() const { return this->category_ != nullptr;};
     void deleteCategory() { this->category_ = nullptr;};
@@ -149,31 +130,35 @@ namespace Models
 
 
   protected:
-    // 背景图片ossKey
-    shared_ptr<string> backgroundImage_ {};
-    // 气泡颜色
-    shared_ptr<string> bubbleColor_ {};
-    // 行业类型
+    // The industry type number.
+    // 
+    // This parameter is required.
     shared_ptr<int64_t> category_ {};
-    // 描述信息
+    // The description. Must not contain double quotation marks, backslashes, or emoji.
+    // 
+    // This parameter is required.
     shared_ptr<string> description_ {};
-    // 纬度
+    // The latitude of the address location. Must be in numeric format with up to three decimal places.
     shared_ptr<string> latitude_ {};
-    // logo图片ossKey
+    // The fileKey of the logo image. Obtain this value by uploading the image through the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation. The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
+    // 
+    // This parameter is required.
     shared_ptr<string> logo_ {};
-    // 经度
+    // The longitude of the address location. Must be in numeric format with up to three decimal places.
     shared_ptr<string> longitude_ {};
-    // 办公地址
+    // The office address. Must not contain square brackets in Chinese or English.
     shared_ptr<string> officeAddress_ {};
-    // 服务邮箱
+    // The service email address. Must not contain Chinese characters.
     shared_ptr<string> serviceEmail_ {};
-    // 服务电话
+    // The service phone number. Must not contain Chinese characters.
     shared_ptr<string> servicePhone_ {};
-    // 服务条款URL
+    // The URL of the terms of service. Must start with `http://` or `https://`.
     shared_ptr<string> serviceTerms_ {};
-    // 服务官网URL
+    // The URL of the service website. Must start with `http://` or `https://`.
     shared_ptr<string> serviceWebsite_ {};
-    // 签名名称
+    // The signature name. Must be an existing, available SMS signature.
+    // 
+    // This parameter is required.
     shared_ptr<string> signName_ {};
   };
 

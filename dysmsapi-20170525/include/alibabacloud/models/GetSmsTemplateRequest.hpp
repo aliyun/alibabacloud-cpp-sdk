@@ -69,10 +69,10 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The code of the SMS template.
+    // The code of the message template.
     // 
-    // - Obtain the SMS template code from the response parameters of the [CreateSmsTemplate](https://help.aliyun.com/document_detail/2807431.html) operation.
-    // - View the SMS template code on the [Templates](https://dysms.console.aliyun.com/domestic/text/template) page.
+    // - Obtain the template code from the response parameters of the [CreateSmsTemplate](https://help.aliyun.com/document_detail/2807431.html) operation.
+    // - View the template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
     // 
     // This parameter is required.
     shared_ptr<string> templateCode_ {};
