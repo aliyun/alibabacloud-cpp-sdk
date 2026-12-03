@@ -366,7 +366,7 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+ * @summary Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
  *
  * @param request CreateCodeSourceRequest
  * @param headers map
@@ -439,7 +439,7 @@ CreateCodeSourceResponse Client::createCodeSourceWithOptions(const CreateCodeSou
 }
 
 /**
- * @summary Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+ * @summary Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
  *
  * @param request CreateCodeSourceRequest
  * @return CreateCodeSourceResponse
@@ -1116,7 +1116,7 @@ CreateExperimentResponse Client::createExperiment(const CreateExperimentRequest 
 }
 
 /**
- * @summary Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+ * @summary Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
  *
  * @description ## Request description.
  *
@@ -1147,6 +1147,10 @@ CreateImageBuildResponse Client::createImageBuildWithOptions(const CreateImageBu
 
   if (!!request.hasImageBuildJobName()) {
     body["ImageBuildJobName"] = request.getImageBuildJobName();
+  }
+
+  if (!!request.hasImageBuildJobTags()) {
+    body["ImageBuildJobTags"] = request.getImageBuildJobTags();
   }
 
   if (!!request.hasOverwriteImageTag()) {
@@ -1193,7 +1197,7 @@ CreateImageBuildResponse Client::createImageBuildWithOptions(const CreateImageBu
 }
 
 /**
- * @summary Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+ * @summary Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
  *
  * @description ## Request description.
  *
@@ -2117,7 +2121,7 @@ DeleteDatasetFileMetasResponse Client::deleteDatasetFileMetas(const string &Data
 }
 
 /**
- * @summary Deletes a dataset Job.
+ * @summary Deletes a dataset task.
  *
  * @param request DeleteDatasetJobRequest
  * @param headers map
@@ -2144,7 +2148,7 @@ DeleteDatasetJobResponse Client::deleteDatasetJobWithOptions(const string &Datas
 }
 
 /**
- * @summary Deletes a dataset Job.
+ * @summary Deletes a dataset task.
  *
  * @param request DeleteDatasetJobRequest
  * @return DeleteDatasetJobResponse
@@ -2950,7 +2954,7 @@ DeleteWorkspaceRolesResponse Client::deleteWorkspaceRoles(const string &Workspac
 }
 
 /**
- * @summary Retrieves the details of a code source configuration.
+ * @summary Retrieves the details of a code configuration.
  *
  * @param request GetCodeSourceRequest
  * @param headers map
@@ -2977,7 +2981,7 @@ GetCodeSourceResponse Client::getCodeSourceWithOptions(const string &CodeSourceI
 }
 
 /**
- * @summary Retrieves the details of a code source configuration.
+ * @summary Retrieves the details of a code configuration.
  *
  * @param request GetCodeSourceRequest
  * @return GetCodeSourceResponse
@@ -2989,7 +2993,7 @@ GetCodeSourceResponse Client::getCodeSource(const string &CodeSourceId, const Ge
 }
 
 /**
- * @summary Retrieves the workspace configuration.
+ * @summary Retrieves workspace configurations.
  *
  * @param request GetConfigRequest
  * @param headers map
@@ -3030,7 +3034,7 @@ GetConfigResponse Client::getConfigWithOptions(const string &WorkspaceId, const 
 }
 
 /**
- * @summary Retrieves the workspace configuration.
+ * @summary Retrieves workspace configurations.
  *
  * @param request GetConfigRequest
  * @return GetConfigResponse
@@ -3501,6 +3505,45 @@ GetImageResponse Client::getImage(const string &ImageId, const GetImageRequest &
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getImageWithOptions(ImageId, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the details of an image build.
+ *
+ * @param request GetImageBuildRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetImageBuildResponse
+ */
+GetImageBuildResponse Client::getImageBuildWithOptions(const string &ImageBuildId, const GetImageBuildRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetImageBuild"},
+    {"version" , "2021-02-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/imagebuilds/" , Darabonba::Encode::Encoder::percentEncode(ImageBuildId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetImageBuildResponse>();
+}
+
+/**
+ * @summary Retrieves the details of an image build.
+ *
+ * @param request GetImageBuildRequest
+ * @return GetImageBuildResponse
+ */
+GetImageBuildResponse Client::getImageBuild(const string &ImageBuildId, const GetImageBuildRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getImageBuildWithOptions(ImageBuildId, request, headers, runtime);
 }
 
 /**
@@ -4780,7 +4823,7 @@ ListExperimentResponse Client::listExperiment(const ListExperimentRequest &reque
 }
 
 /**
- * @summary Retrieves a list of features.
+ * @summary Lists attributes.
  *
  * @param request ListFeaturesRequest
  * @param headers map
@@ -4813,7 +4856,7 @@ ListFeaturesResponse Client::listFeaturesWithOptions(const ListFeaturesRequest &
 }
 
 /**
- * @summary Retrieves a list of features.
+ * @summary Lists attributes.
  *
  * @param request ListFeaturesRequest
  * @return ListFeaturesResponse
@@ -4825,7 +4868,7 @@ ListFeaturesResponse Client::listFeatures(const ListFeaturesRequest &request) {
 }
 
 /**
- * @summary Queries a list of image labels.
+ * @summary Retrieves a list of image labels.
  *
  * @param request ListImageLabelsRequest
  * @param headers map
@@ -4874,7 +4917,7 @@ ListImageLabelsResponse Client::listImageLabelsWithOptions(const ListImageLabels
 }
 
 /**
- * @summary Queries a list of image labels.
+ * @summary Retrieves a list of image labels.
  *
  * @param request ListImageLabelsRequest
  * @return ListImageLabelsResponse
@@ -5236,7 +5279,7 @@ ListModelsResponse Client::listModels(const ListModelsRequest &request) {
 }
 
 /**
- * @summary Retrieves a list of user permissions in a workspace.
+ * @summary Queries the permissions of a user in a workspace.
  *
  * @param request ListPermissionsRequest
  * @param headers map
@@ -5263,7 +5306,7 @@ ListPermissionsResponse Client::listPermissionsWithOptions(const string &Workspa
 }
 
 /**
- * @summary Retrieves a list of user permissions in a workspace.
+ * @summary Queries the permissions of a user in a workspace.
  *
  * @param request ListPermissionsRequest
  * @return ListPermissionsResponse
@@ -5438,7 +5481,7 @@ ListQuotasResponse Client::listQuotas(const ListQuotasRequest &request) {
 }
 
 /**
- * @summary Lists resources associated with a workspace.
+ * @summary Lists the resources associated with a workspace.
  *
  * @param request ListResourcesRequest
  * @param headers map
@@ -5515,7 +5558,7 @@ ListResourcesResponse Client::listResourcesWithOptions(const ListResourcesReques
 }
 
 /**
- * @summary Lists resources associated with a workspace.
+ * @summary Lists the resources associated with a workspace.
  *
  * @param request ListResourcesRequest
  * @return ListResourcesResponse
@@ -6387,7 +6430,7 @@ StopDatasetJobResponse Client::stopDatasetJob(const string &DatasetId, const str
 }
 
 /**
- * @summary Updates the code configuration.
+ * @summary Updates a code configuration.
  *
  * @param request UpdateCodeSourceRequest
  * @param headers map
@@ -6452,7 +6495,7 @@ UpdateCodeSourceResponse Client::updateCodeSourceWithOptions(const string &CodeS
 }
 
 /**
- * @summary Updates the code configuration.
+ * @summary Updates a code configuration.
  *
  * @param request UpdateCodeSourceRequest
  * @return UpdateCodeSourceResponse
@@ -6753,7 +6796,7 @@ UpdateDatasetFileMetasResponse Client::updateDatasetFileMetas(const string &Data
 }
 
 /**
- * @summary Updates a dataset job.
+ * @summary Updates a dataset task.
  *
  * @param request UpdateDatasetJobRequest
  * @param headers map
@@ -6794,7 +6837,7 @@ UpdateDatasetJobResponse Client::updateDatasetJobWithOptions(const string &Datas
 }
 
 /**
- * @summary Updates a dataset job.
+ * @summary Updates a dataset task.
  *
  * @param request UpdateDatasetJobRequest
  * @return UpdateDatasetJobResponse

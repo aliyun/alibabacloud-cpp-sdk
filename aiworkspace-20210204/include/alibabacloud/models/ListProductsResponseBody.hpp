@@ -154,12 +154,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether the user has permission to purchase the product.
+      // Whether user has permission to purchase
       shared_ptr<bool> hasPermissionToPurchase_ {};
       // Indicates whether the product is purchased.
       shared_ptr<bool> isPurchased_ {};
-      // The product code.
+      // The commodity code.
       shared_ptr<string> productCode_ {};
+      // The product ID.
       shared_ptr<string> productId_ {};
       // The purchase URL.
       shared_ptr<string> purchaseUrl_ {};

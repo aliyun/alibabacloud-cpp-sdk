@@ -223,6 +223,9 @@
 #include <alibabacloud/models/GetImageRequest.hpp>
 #include <alibabacloud/models/GetImageResponseBody.hpp>
 #include <alibabacloud/models/GetImageResponse.hpp>
+#include <alibabacloud/models/GetImageBuildRequest.hpp>
+#include <alibabacloud/models/GetImageBuildResponseBody.hpp>
+#include <alibabacloud/models/GetImageBuildResponse.hpp>
 #include <alibabacloud/models/GetInstanceJobRequest.hpp>
 #include <alibabacloud/models/GetInstanceJobResponseBody.hpp>
 #include <alibabacloud/models/GetInstanceJobResponse.hpp>

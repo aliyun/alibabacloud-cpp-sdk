@@ -301,44 +301,44 @@ namespace Models
 
   protected:
     // The workspace visibility. Valid values:
-    // - PRIVATE: Visible only to the creator and administrators in the workspace. This is the default value.
+    // - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
     // - PUBLIC: Visible to all users in the workspace.
-    // - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility regardless of the specified roles.
+    // - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility under this condition.
     shared_ptr<string> accessibility_ {};
-    // Takes effect only when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
+    // Takes effect when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
     shared_ptr<vector<string>> accessibleRoleIdList_ {};
     // The number of files in the dataset.
     shared_ptr<int64_t> dataCount_ {};
     // The storage space occupied by the dataset files. Unit: bytes.
     shared_ptr<int64_t> dataSize_ {};
     // The data source type. Valid values:
-    // - OSS: Alibaba Cloud Object Storage Service (OSS).
-    // - NAS: Alibaba Cloud File Storage NAS (General-purpose).
-    // - EXTREMENAS: Alibaba Cloud File Storage NAS (Extreme).
-    // - CPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (General-purpose).
-    // - BMCPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (AI-optimized). 
-    // - MAXCOMPUTE: Alibaba Cloud MaxCompute.
-    // - URL: A public HTTP or HTTPS URL.
+    // - OSS: Object Storage Service (OSS).
+    // - NAS: File Storage NAS (General-purpose).
+    // - EXTREMENAS: File Storage NAS (Extreme).
+    // - CPFS: Cloud Paralleled File System (CPFS) (General-purpose).
+    // - BMCPFS: Cloud Paralleled File System (CPFS) (AI-optimized). 
+    // - MAXCOMPUTE: MaxCompute.
+    // - URL: Public HTTP or HTTPS URL.
     // 
     // This parameter is required.
     shared_ptr<string> dataSourceType_ {};
     // The data type of the dataset. Default value: COMMON. Valid values:
-    // - COMMON: Common data.
-    // - PIC: Image data.
-    // - TEXT: Text data.
-    // - VIDEO: Video data.
-    // - AUDIO: Audio data.
+    // - COMMON: Common.
+    // - PIC: Image.
+    // - TEXT: Text.
+    // - VIDEO: Video.
+    // - AUDIO: Audio.
     shared_ptr<string> dataType_ {};
     // DatasetTaskRamRole
     shared_ptr<string> datasetTaskRamRole_ {};
-    // The custom description of the dataset, which is used to distinguish it from other datasets.
+    // The custom description of the dataset to distinguish it from other datasets.
     shared_ptr<string> description_ {};
-    // Specifies whether to perform only a dry run without actually creating the dataset.
+    // Specifies whether to perform a dry run without actually creating the dataset.
     shared_ptr<bool> dryRun_ {};
     // The dataset edition. Default value: BASIC. Valid values:
     // - BASIC: Basic edition. Does not support file metadata management for the dataset.
-    // - ADVANCED: Advanced edition. Only OSS datasets are supported. Each version supports metadata management for up to 1 million files.
-    // - LOGICAL: Logical edition. Only OSS datasets are supported. Each version supports metadata management for up to 3 million files.
+    // - ADVANCED: Advanced edition. Only supported for OSS datasets. Supports file metadata management for up to 1 million files per version.
+    // - LOGICAL: Logical edition. Only supported for OSS datasets. Supports file metadata management for up to 3 million files per version.
     shared_ptr<string> edition_ {};
     // The storage import configuration of the dataset. OSS, NAS, and CPFS are supported.
     // 
@@ -397,7 +397,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The extended fields in JSON string format. When DLC uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
+    // The extended field in JSON string format. When Deep Learning Containers (DLC) uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
     shared_ptr<string> options_ {};
     // The property of the dataset. Valid values:
     // - FILE: File.
@@ -411,14 +411,14 @@ namespace Models
     // - Ecs: Elastic Compute Service (ECS). This is the default value.
     // - Lingjun: Lingjun.
     shared_ptr<string> providerType_ {};
-    // The ID of the source dataset from which the labeled dataset is generated.
+    // The ID of the source dataset for the labeled dataset.
     shared_ptr<string> sourceDatasetId_ {};
-    // The version of the source dataset from which the labeled dataset is generated.
+    // The version of the source dataset for the labeled dataset.
     shared_ptr<string> sourceDatasetVersion_ {};
     // The ID of the data source.
     // - When SourceType is set to USER, SourceId can be customized.
-    // - When SourceType is set to ITAG, which indicates that the dataset is generated from the labeling results of the iTAG module, SourceId is the iTAG task ID.
-    // - When SourceType is set to PAI_PUBLIC_DATASET, which indicates that the dataset is created from a PAI public dataset, SourceId is empty by default.
+    // - When SourceType is set to ITAG, which indicates a dataset generated from iTAG labeling results, SourceId is the iTAG task ID.
+    // - When SourceType is set to PAI_PUBLIC_DATASET, which indicates a dataset created from a PAI public dataset, SourceId is empty by default.
     shared_ptr<string> sourceId_ {};
     // The data source type. Default value: USER.
     shared_ptr<string> sourceType_ {};

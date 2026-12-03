@@ -48,10 +48,9 @@ namespace Models
 
 
   protected:
-    // The member UID. You must specify either UserId or MemberId. You cannot specify both at the same time.
+    // The member ID. You must specify either UserId or MemberId, but not both.
     shared_ptr<string> memberId_ {};
-    // The user UID. For information about how to view the user UID, see [ListWorkspaceUsers](https://help.aliyun.com/document_detail/449133.html).
-    // You must specify either UserId or MemberId. You cannot specify both at the same time.
+    // The user ID. For more information about how to view a user ID, see [ListWorkspaceUsers](https://help.aliyun.com/document_detail/449133.html). You must specify either UserId or MemberId, but not both.
     shared_ptr<string> userId_ {};
   };
 

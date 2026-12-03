@@ -57,10 +57,11 @@ namespace Models
 
 
   protected:
-    // The product codes, separated by commas.
+    // The comma-separated commodity codes.
     shared_ptr<string> productCodes_ {};
-    // The service codes, separated by commas.
+    // The comma-separated service codes.
     shared_ptr<string> serviceCodes_ {};
+    // Specifies whether to return detailed information. Default value: false.
     shared_ptr<bool> verbose_ {};
   };
 

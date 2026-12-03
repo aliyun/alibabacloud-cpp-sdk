@@ -174,14 +174,14 @@ namespace Models
 
     protected:
       // Specifies whether to enable auto-renewal. Valid values:
-      // - true: Auto-renewal is enabled.
-      // - false: Auto-renewal is disabled.
+      // - true: Enables auto-renewal.
+      // - false: Disables auto-renewal.
       shared_ptr<bool> autoRenew_ {};
       // The billing method. Currently, only POSTPAY is supported.
       shared_ptr<string> chargeType_ {};
       // The purchase duration. This parameter is used together with PricingCycle. Currently, only 1 is supported.
       shared_ptr<int64_t> duration_ {};
-      // The list of instance property information.
+      // The list of instance properties.
       // - DataWorks_share:
       // [ {
       // "Code": "region",
@@ -197,7 +197,7 @@ namespace Models
       // {
       // "Code": "ord_time",
       // "Value": "1:Hour",
-      // "Name": "1 hour"
+      // "Name": "1 Hour"
       // }
       // ]
       // - PAI_share: None
@@ -231,14 +231,15 @@ namespace Models
       // The order type. Currently, only BUY is supported.
       shared_ptr<string> orderType_ {};
       // The pricing unit. Valid values:
-      // - Month: Monthly pricing. Only DataWorks_share supports this value.
-      // - Hour: Hourly pricing. Only OSS_share and MaxCompute_share support this value.
+      // - Month: billed by month. Only DataWorks_share supports Month.
+      // - Hour: billed by hour. Only OSS_share and MaxCompute_share support Hour.
       shared_ptr<string> pricingCycle_ {};
       // The product code. Valid values:
-      // - DataWorks_share: Pay-as-you-go DataWorks.
-      // - MaxCompute_share: Pay-as-you-go MaxCompute.
-      // - PAI_share: Pay-as-you-go PAI.
-      // - OSS_share: Pay-as-you-go OSS.
+      // 
+      // - DataWorks_share: pay-as-you-go DataWorks.
+      // - MaxCompute_share: pay-as-you-go MaxCompute.
+      // - PAI_share: pay-as-you-go PAI.
+      // - OSS_share: pay-as-you-go OSS.
       shared_ptr<string> productCode_ {};
     };
 
@@ -261,9 +262,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether automatic payment is applied to all products specified in the Products parameter. Valid values:
-    // - true: automatic payment
-    // - false: no automatic payment
+    // Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
+    // - true: Enables automatic payment.
+    // - false: Disables automatic payment.
     shared_ptr<bool> autoPay_ {};
     // The list of products to purchase, separated by commas.
     shared_ptr<vector<CreateProductOrdersRequest::Products>> products_ {};

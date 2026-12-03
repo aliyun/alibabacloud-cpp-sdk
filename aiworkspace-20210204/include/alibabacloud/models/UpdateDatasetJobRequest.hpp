@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The name of the dataset version.
+    // The dataset version name.
     shared_ptr<string> datasetVersion_ {};
-    // The description of the dataset job.
+    // The description of the dataset task.
     shared_ptr<string> description_ {};
-    // The ID of the workspace. For more information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+    // The workspace ID. You can obtain the workspace ID by calling the [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) operation.
     shared_ptr<string> workspaceId_ {};
   };
 

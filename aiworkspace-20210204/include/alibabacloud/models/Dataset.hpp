@@ -357,7 +357,7 @@ namespace Models
   protected:
     // The visibility of the dataset in the workspace. Valid values:
     // 
-    // - `PRIVATE`: Visible only to the dataset\\"s owner and administrators.
+    // - `PRIVATE`: Visible only to the dataset\"s owner and administrators.
     // 
     // - `PUBLIC`: The dataset is visible to all users in the workspace.
     // 

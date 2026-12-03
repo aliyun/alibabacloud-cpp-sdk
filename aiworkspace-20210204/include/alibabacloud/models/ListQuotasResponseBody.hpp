@@ -112,11 +112,11 @@ namespace Models
 
 
       protected:
-        // The specification name.
+        // The name of the specification.
         shared_ptr<string> name_ {};
-        // The type. This parameter can be empty.
+        // The type. This field can be empty.
         shared_ptr<string> type_ {};
-        // The specification value.
+        // The value of the specification.
         shared_ptr<string> value_ {};
       };
 
@@ -177,25 +177,20 @@ namespace Models
     protected:
       // The alias of the resource quota.
       shared_ptr<string> displayName_ {};
-      // The quota ID.
+      // The ID of the quota.
       shared_ptr<string> id_ {};
-      // The billing method. Valid values:
-      // 
+      // The billing mode. Valid values:
       // - isolate: subscription.
-      // 
       // - share: pay-as-you-go.
       shared_ptr<string> mode_ {};
-      // The quota name.
+      // The name of the quota.
       shared_ptr<string> name_ {};
       // The product name. Valid values:
-      // 
-      // - PAI_isolate: a subscription PAI resource group (PAI CPU).
-      // 
-      // - PAI_share: a pay-as-you-go PAI resource group (PAI GPU).
+      // - PAI_isolate: PAI subscription resource group (PAI CPU).
+      // - PAI_share: PAI pay-as-you-go resource group (PAI GPU).
       shared_ptr<string> productCode_ {};
-      // The type of the resource quota. Valid value:
-      // 
-      // PAI: a GPU resource group cluster of MaxCompute.
+      // The type of the resource quota. Valid values:
+      // - PAI: MaxCompute GPU resource group clusters.
       shared_ptr<string> quotaType_ {};
       // The list of specification descriptions.
       shared_ptr<vector<Quotas::Specs>> specs_ {};
@@ -229,9 +224,9 @@ namespace Models
   protected:
     // The list of resource quotas.
     shared_ptr<vector<ListQuotasResponseBody::Quotas>> quotas_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The number of resource quotas that meet the filter condition.
+    // The number of resource quotas that meet the filter conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

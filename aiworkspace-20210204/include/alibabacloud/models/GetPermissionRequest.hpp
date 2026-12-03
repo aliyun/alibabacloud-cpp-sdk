@@ -128,17 +128,21 @@ namespace Models
     // - PUBLIC: All members of the current workspace can access the instance.
     // - PRIVATE: Only the creator can access the instance.
     shared_ptr<string> accessibility_ {};
+    // The AccessKey ID of the caller.
     shared_ptr<string> callerAccessKeyId_ {};
+    // The security token of the caller.
     shared_ptr<string> callerSecurityToken_ {};
+    // The type of the caller.
     shared_ptr<string> callerType_ {};
+    // The user ID of the caller.
     shared_ptr<string> callerUid_ {};
     // The Alibaba Cloud account UID of the creator of the workspace permission.
     shared_ptr<string> creator_ {};
     // The labels.
     Darabonba::Json labels_ {};
     // The optional configurations. Separate multiple configurations with commas (,). Valid values:
-    // - ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.
-    // - DisableRam: Disables RAM checks.
+    // - ResourceEmpty: The resource is empty. If Resource is not set, it is empty.
+    // - DisableRam: RAM checks are not performed.
     shared_ptr<string> option_ {};
     // The resource.
     shared_ptr<string> resource_ {};

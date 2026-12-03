@@ -205,7 +205,7 @@ namespace Models
       shared_ptr<string> modelType_ {};
       // Specifies whether the model supports deep reasoning and can output the reasoning process as `reasoning_content`.
       shared_ptr<bool> supportReasoning_ {};
-      // Specifies whether the model supports structured output in the OpenAI API\\"s JSON Schema format.
+      // Specifies whether the model supports structured output in the OpenAI API\"s JSON Schema format.
       shared_ptr<bool> supportResponseSchema_ {};
       // Specifies whether the model supports visual understanding.
       shared_ptr<bool> supportVision_ {};

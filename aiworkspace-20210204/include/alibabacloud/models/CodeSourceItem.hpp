@@ -167,23 +167,23 @@ namespace Models
 
 
   protected:
-    // The visibility of the code configuration.
+    // The visibility of the code source configuration.
     shared_ptr<string> accessibility_ {};
     // The clone mode. Valid values:
-    // - 0: Create a subdirectory.
-    // - 1: Tile to the current directory.
+    // - 0: Creates a subdirectory.
+    // - 1: Tiles to the current directory.
     shared_ptr<int32_t> cloneType_ {};
     // The code branch.
     shared_ptr<string> codeBranch_ {};
     // The code commit ID.
     shared_ptr<string> codeCommit_ {};
-    // The address of the code repository.
+    // The URL of the code repository.
     shared_ptr<string> codeRepo_ {};
     // The token used to access code in the repository.
     shared_ptr<string> codeRepoAccessToken_ {};
     // The username used to access code in the repository.
     shared_ptr<string> codeRepoUserName_ {};
-    // The code configuration ID.
+    // The code source configuration ID.
     shared_ptr<string> codeSourceId_ {};
     // The detailed description.
     shared_ptr<string> description_ {};
@@ -191,7 +191,7 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The creation time.
     shared_ptr<string> gmtCreateTime_ {};
-    // The modification time.
+    // The update time.
     shared_ptr<string> gmtModifyTime_ {};
     // The local mount path of the code.
     shared_ptr<string> mountPath_ {};

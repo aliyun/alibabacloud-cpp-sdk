@@ -166,7 +166,7 @@ namespace Models
 
 
     protected:
-      // The model\\"s display name.
+      // The model\"s display name.
       shared_ptr<string> displayName_ {};
       // The model identifier.
       shared_ptr<string> model_ {};

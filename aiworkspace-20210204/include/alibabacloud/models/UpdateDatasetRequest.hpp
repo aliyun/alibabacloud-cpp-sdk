@@ -163,7 +163,7 @@ namespace Models
     // 
     // - To specify roles: ["PAI.AlgoOperator", "role-hiuwpd01ncrokkgp21"]
     // 
-    // - To specify all roles: ["\\*"]
+    // - To specify all roles: ["\*"]
     // 
     // - To specify only the dataset creator: []
     shared_ptr<vector<string>> mountAccessReadWriteRoleIdList_ {};

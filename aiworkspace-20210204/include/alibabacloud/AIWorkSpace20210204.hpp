@@ -121,7 +121,7 @@ namespace AIWorkSpace20210204
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+       * @summary Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
        *
        * @param request CreateCodeSourceRequest
        * @param headers map
@@ -131,7 +131,7 @@ namespace AIWorkSpace20210204
       Models::CreateCodeSourceResponse createCodeSourceWithOptions(const Models::CreateCodeSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+       * @summary Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
        *
        * @param request CreateCodeSourceRequest
        * @return CreateCodeSourceResponse
@@ -313,7 +313,7 @@ namespace AIWorkSpace20210204
       Models::CreateExperimentResponse createExperiment(const Models::CreateExperimentRequest &request);
 
       /**
-       * @summary Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+       * @summary Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
        *
        * @description ## Request description.
        *
@@ -325,7 +325,7 @@ namespace AIWorkSpace20210204
       Models::CreateImageBuildResponse createImageBuildWithOptions(const Models::CreateImageBuildRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+       * @summary Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
        *
        * @description ## Request description.
        *
@@ -627,7 +627,7 @@ namespace AIWorkSpace20210204
       Models::DeleteDatasetFileMetasResponse deleteDatasetFileMetas(const string &DatasetId, const Models::DeleteDatasetFileMetasRequest &request);
 
       /**
-       * @summary Deletes a dataset Job.
+       * @summary Deletes a dataset task.
        *
        * @param request DeleteDatasetJobRequest
        * @param headers map
@@ -637,7 +637,7 @@ namespace AIWorkSpace20210204
       Models::DeleteDatasetJobResponse deleteDatasetJobWithOptions(const string &DatasetId, const string &DatasetJobId, const Models::DeleteDatasetJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a dataset Job.
+       * @summary Deletes a dataset task.
        *
        * @param request DeleteDatasetJobRequest
        * @return DeleteDatasetJobResponse
@@ -977,7 +977,7 @@ namespace AIWorkSpace20210204
       Models::DeleteWorkspaceRolesResponse deleteWorkspaceRoles(const string &WorkspaceId, const Models::DeleteWorkspaceRolesRequest &request);
 
       /**
-       * @summary Retrieves the details of a code source configuration.
+       * @summary Retrieves the details of a code configuration.
        *
        * @param request GetCodeSourceRequest
        * @param headers map
@@ -987,7 +987,7 @@ namespace AIWorkSpace20210204
       Models::GetCodeSourceResponse getCodeSourceWithOptions(const string &CodeSourceId, const Models::GetCodeSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a code source configuration.
+       * @summary Retrieves the details of a code configuration.
        *
        * @param request GetCodeSourceRequest
        * @return GetCodeSourceResponse
@@ -995,7 +995,7 @@ namespace AIWorkSpace20210204
       Models::GetCodeSourceResponse getCodeSource(const string &CodeSourceId, const Models::GetCodeSourceRequest &request);
 
       /**
-       * @summary Retrieves the workspace configuration.
+       * @summary Retrieves workspace configurations.
        *
        * @param request GetConfigRequest
        * @param headers map
@@ -1005,7 +1005,7 @@ namespace AIWorkSpace20210204
       Models::GetConfigResponse getConfigWithOptions(const string &WorkspaceId, const Models::GetConfigRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the workspace configuration.
+       * @summary Retrieves workspace configurations.
        *
        * @param request GetConfigRequest
        * @return GetConfigResponse
@@ -1195,6 +1195,24 @@ namespace AIWorkSpace20210204
        * @return GetImageResponse
        */
       Models::GetImageResponse getImage(const string &ImageId, const Models::GetImageRequest &request);
+
+      /**
+       * @summary Retrieves the details of an image build.
+       *
+       * @param request GetImageBuildRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetImageBuildResponse
+       */
+      Models::GetImageBuildResponse getImageBuildWithOptions(const string &ImageBuildId, const Models::GetImageBuildRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of an image build.
+       *
+       * @param request GetImageBuildRequest
+       * @return GetImageBuildResponse
+       */
+      Models::GetImageBuildResponse getImageBuild(const string &ImageBuildId, const Models::GetImageBuildRequest &request);
 
       /**
        * @summary Retrieves a task.
@@ -1527,7 +1545,7 @@ namespace AIWorkSpace20210204
       Models::ListExperimentResponse listExperiment(const Models::ListExperimentRequest &request);
 
       /**
-       * @summary Retrieves a list of features.
+       * @summary Lists attributes.
        *
        * @param request ListFeaturesRequest
        * @param headers map
@@ -1537,7 +1555,7 @@ namespace AIWorkSpace20210204
       Models::ListFeaturesResponse listFeaturesWithOptions(const Models::ListFeaturesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of features.
+       * @summary Lists attributes.
        *
        * @param request ListFeaturesRequest
        * @return ListFeaturesResponse
@@ -1545,7 +1563,7 @@ namespace AIWorkSpace20210204
       Models::ListFeaturesResponse listFeatures(const Models::ListFeaturesRequest &request);
 
       /**
-       * @summary Queries a list of image labels.
+       * @summary Retrieves a list of image labels.
        *
        * @param request ListImageLabelsRequest
        * @param headers map
@@ -1555,7 +1573,7 @@ namespace AIWorkSpace20210204
       Models::ListImageLabelsResponse listImageLabelsWithOptions(const Models::ListImageLabelsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of image labels.
+       * @summary Retrieves a list of image labels.
        *
        * @param request ListImageLabelsRequest
        * @return ListImageLabelsResponse
@@ -1635,7 +1653,7 @@ namespace AIWorkSpace20210204
       Models::ListModelsResponse listModels(const Models::ListModelsRequest &request);
 
       /**
-       * @summary Retrieves a list of user permissions in a workspace.
+       * @summary Queries the permissions of a user in a workspace.
        *
        * @param request ListPermissionsRequest
        * @param headers map
@@ -1645,7 +1663,7 @@ namespace AIWorkSpace20210204
       Models::ListPermissionsResponse listPermissionsWithOptions(const string &WorkspaceId, const Models::ListPermissionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of user permissions in a workspace.
+       * @summary Queries the permissions of a user in a workspace.
        *
        * @param request ListPermissionsRequest
        * @return ListPermissionsResponse
@@ -1707,7 +1725,7 @@ namespace AIWorkSpace20210204
       Models::ListQuotasResponse listQuotas(const Models::ListQuotasRequest &request);
 
       /**
-       * @summary Lists resources associated with a workspace.
+       * @summary Lists the resources associated with a workspace.
        *
        * @param request ListResourcesRequest
        * @param headers map
@@ -1717,7 +1735,7 @@ namespace AIWorkSpace20210204
       Models::ListResourcesResponse listResourcesWithOptions(const Models::ListResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists resources associated with a workspace.
+       * @summary Lists the resources associated with a workspace.
        *
        * @param request ListResourcesRequest
        * @return ListResourcesResponse
@@ -2033,7 +2051,7 @@ namespace AIWorkSpace20210204
       Models::StopDatasetJobResponse stopDatasetJob(const string &DatasetId, const string &DatasetJobId, const Models::StopDatasetJobRequest &request);
 
       /**
-       * @summary Updates the code configuration.
+       * @summary Updates a code configuration.
        *
        * @param request UpdateCodeSourceRequest
        * @param headers map
@@ -2043,7 +2061,7 @@ namespace AIWorkSpace20210204
       Models::UpdateCodeSourceResponse updateCodeSourceWithOptions(const string &CodeSourceId, const Models::UpdateCodeSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the code configuration.
+       * @summary Updates a code configuration.
        *
        * @param request UpdateCodeSourceRequest
        * @return UpdateCodeSourceResponse
@@ -2141,7 +2159,7 @@ namespace AIWorkSpace20210204
       Models::UpdateDatasetFileMetasResponse updateDatasetFileMetas(const string &DatasetId, const Models::UpdateDatasetFileMetasRequest &request);
 
       /**
-       * @summary Updates a dataset job.
+       * @summary Updates a dataset task.
        *
        * @param request UpdateDatasetJobRequest
        * @param headers map
@@ -2151,7 +2169,7 @@ namespace AIWorkSpace20210204
       Models::UpdateDatasetJobResponse updateDatasetJobWithOptions(const string &DatasetId, const string &DatasetJobId, const Models::UpdateDatasetJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a dataset job.
+       * @summary Updates a dataset task.
        *
        * @param request UpdateDatasetJobRequest
        * @return UpdateDatasetJobResponse

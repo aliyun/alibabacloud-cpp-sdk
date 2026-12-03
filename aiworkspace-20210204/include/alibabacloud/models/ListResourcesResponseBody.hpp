@@ -152,7 +152,7 @@ namespace Models
         protected:
           // The specification name.
           shared_ptr<string> name_ {};
-          // The specification value.
+          // The specification description.
           shared_ptr<string> value_ {};
         };
 
@@ -219,48 +219,34 @@ namespace Models
 
       protected:
         // The card type. Valid values:
-        // 
-        // - `CPU`
-        // 
-        // - `GPU`
+        // - CPU
+        // - GPU
         shared_ptr<string> cardType_ {};
-        // The display name of the quota.
+        // The alias of the resource quota.
         shared_ptr<string> displayName_ {};
-        // The quota ID.
+        // The resource quota ID.
         shared_ptr<string> id_ {};
-        // The billing method. Valid values:
-        // 
-        // - `isolate`: subscription
-        // 
-        // - `share`: pay-as-you-go
+        // The billing mode. Valid values:
+        // - isolate: subscription
+        // - share: pay-as-you-go
         shared_ptr<string> mode_ {};
         // The quota name.
         shared_ptr<string> name_ {};
-        // The product code. Valid values:
-        // 
-        // - `PAI_isolate`: PAI subscription resource group (PAI CPU)
-        // 
-        // - `PAI_share`: PAI pay-as-you-go resource group (PAI GPU)
-        // 
-        // - `MaxCompute_share`: MaxCompute pay-as-you-go resource group
-        // 
-        // - `MaxCompute_isolate`: MaxCompute subscription resource group
-        // 
-        // - `DataWorks_isolate`: DataWorks subscription resource group
-        // 
-        // - `DataWorks_share`: DataWorks pay-as-you-go resource group
-        // 
-        // - `DLC_share`: DLC pay-as-you-go resource group
+        // The product name. Valid values:
+        // - PAI_isolate: subscription resource group for PAI (PAI CPU)
+        // - PAI_share: pay-as-you-go resource group for PAI (PAI GPU)
+        // - MaxCompute_share: pay-as-you-go resource group for MaxCompute
+        // - MaxCompute_isolate: subscription resource group for MaxCompute
+        // - DataWorks_isolate: subscription resource group for DataWorks
+        // - DataWorks_share: pay-as-you-go resource group for DataWorks
+        // - DLC_share: pay-as-you-go resource group for DLC
         shared_ptr<string> productCode_ {};
-        // The quota type. Valid values:
-        // 
-        // - `PAI`
-        // 
-        // - `MaxCompute`
-        // 
-        // - `DLC`
+        // The resource quota type. Valid values:
+        // - PAI
+        // - MaxCompute
+        // - DLC
         shared_ptr<string> quotaType_ {};
-        // The list of specifications.
+        // The list of specification descriptions.
         shared_ptr<vector<Quotas::Specs>> specs_ {};
       };
 
@@ -336,7 +322,7 @@ namespace Models
 
 
       protected:
-        // **Deprecated.** This parameter is no longer used.
+        // **[Deprecated]** This field is invalid and has been deprecated.
         shared_ptr<string> ownerId_ {};
       };
 
@@ -391,7 +377,7 @@ namespace Models
         shared_ptr<string> algorithm_ {};
         // Indicates whether encryption is enabled.
         shared_ptr<bool> enabled_ {};
-        // The encryption key.
+        // The encryption master key.
         shared_ptr<string> key_ {};
       };
 
@@ -508,57 +494,47 @@ namespace Models
 
 
     protected:
-      // The encryption details. This parameter is valid only for MaxCompute resources.
+      // The encryption information. This field is valid only for MaxCompute resources.
       shared_ptr<Resources::Encryption> encryption_ {};
       // The environment type. Valid values:
-      // 
-      // - `dev`: development environment
-      // 
-      // - `prod`: production environment
+      // - dev: development environment
+      // - prod: production environment
       shared_ptr<string> envType_ {};
-      // **Deprecated.** This parameter is no longer used.
+      // **[Deprecated]** This field is invalid and has been deprecated.
       shared_ptr<Resources::Executor> executor_ {};
-      // The time when the resource was created. The time is displayed in UTC and is formatted in ISO 8601.
+      // The creation time in UTC. The time format is ISO 8601.
       shared_ptr<string> gmtCreateTime_ {};
-      // The name of the resource group. The name must be unique within an Alibaba Cloud account.
+      // The resource group name, which is unique within the Alibaba Cloud account.
       shared_ptr<string> groupName_ {};
       // The resource ID.
       shared_ptr<string> id_ {};
-      // Indicates whether the resource is the default resource of its type. Each resource type has only one default resource. Valid values:
-      // 
-      // - `true`: The resource is the default resource.
-      // 
-      // - `false`: The resource is not the default resource.
+      // Indicates whether the resource is the default resource. Each resource type has a default resource. Valid values:
+      // - true: The resource is the default resource.
+      // - false: The resource is not the default resource.
       shared_ptr<bool> isDefault_ {};
-      // The list of labels.
+      // The set of labels.
       shared_ptr<vector<Resources::Labels>> labels_ {};
       // The resource name.
       shared_ptr<string> name_ {};
-      // **Deprecated.** This parameter is deprecated and will be removed in a future release. Use the `ResourceType` parameter instead.
+      // **[Deprecated]** This field is deprecated and will be removed. Use the ResourceType field instead.
       shared_ptr<string> productType_ {};
-      // The list of quotas.
+      // The quotas.
       shared_ptr<vector<Resources::Quotas>> quotas_ {};
-      // The type of the resource. Valid values:
-      // 
-      // - `MaxCompute`: MaxCompute resources
-      // 
-      // - `ECS`: ECS resources
-      // 
-      // - `Lingjun`: Lingjun intelligent computing resources
-      // 
-      // - `ACS`: ACS computing resources
-      // 
-      // - `Flink`: Flink resources
-      // 
-      // - `SelfManagedAckPro`: self-managed cluster resources for AckPro
-      // 
-      // - `SelfManagedAckLingjun`: self-managed cluster resources for AckLingjun
-      // 
-      // - `SelfManagedASI`: self-managed cluster resources for ASI (third-party cloud)
+      // The resource type. Valid values:
+      // - MaxCompute: big data computing EPS resource
+      // - ECS: general-purpose compute resource
+      // - Lingjun: Lingjun AI computing resource
+      // - ACS: ACS compute resource
+      // - FLINK: Flink resource
+      // - SelfManagedAckPro: ACK Pro unified management cluster resource
+      // - SelfManagedAckLingjun: ACK Lingjun unified management cluster resource
+      // - SelfManagedASI: ASI unified management cluster resource (third-party cloud)
       shared_ptr<string> resourceType_ {};
-      // The resource specifications.
+      // The specification description.
+      // 
+      // This example applies to MaxCompute.
       Darabonba::Json spec_ {};
-      // The ID of the workspace to which the resource belongs.
+      // The ID of the workspace.
       shared_ptr<string> workspaceId_ {};
     };
 
@@ -590,9 +566,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of resources.
+    // The resources.
     shared_ptr<vector<ListResourcesResponseBody::Resources>> resources_ {};
-    // The total number of entries that match the filter criteria.
+    // The number of resources that meet the filter conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

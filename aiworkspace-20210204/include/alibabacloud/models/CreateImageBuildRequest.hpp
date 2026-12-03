@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BuildConfig, buildConfig_);
       DARABONBA_PTR_TO_JSON(Image, image_);
       DARABONBA_PTR_TO_JSON(ImageBuildJobName, imageBuildJobName_);
+      DARABONBA_ANY_TO_JSON(ImageBuildJobTags, imageBuildJobTags_);
       DARABONBA_PTR_TO_JSON(OverwriteImageTag, overwriteImageTag_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(Resource, resource_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BuildConfig, buildConfig_);
       DARABONBA_PTR_FROM_JSON(Image, image_);
       DARABONBA_PTR_FROM_JSON(ImageBuildJobName, imageBuildJobName_);
+      DARABONBA_ANY_FROM_JSON(ImageBuildJobTags, imageBuildJobTags_);
       DARABONBA_PTR_FROM_JSON(OverwriteImageTag, overwriteImageTag_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(Resource, resource_);
@@ -117,8 +119,8 @@ namespace Models
 
 
     protected:
-      // The default routing of the network interface controller (NIC). Valid values:
-      // * eth1: Uses the user\\"s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
+      // The default routing.
+      // * eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR blocks.
       // * If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
@@ -128,7 +130,7 @@ namespace Models
       shared_ptr<string> securityGroupId_ {};
       // The vSwitch ID. This parameter is optional.
       shared_ptr<string> switchId_ {};
-      // The VPC ID. When the build task accesses a user\\"s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.
+      // The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -170,9 +172,9 @@ namespace Models
 
 
     protected:
-      // The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.
+      // The image service instance ID. This parameter is required when you use ACR as the image service.
       shared_ptr<string> instanceId_ {};
-      // The registry type. Only Container Registry Enterprise Edition is supported as the target registry.
+      // Only ACR Enterprise Edition is supported as the target image service.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -280,11 +282,11 @@ namespace Models
 
 
     protected:
-      // The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.
+      // The pay-as-you-go resource specification. This parameter is required when you use a public resource group.
       shared_ptr<string> ecsSpec_ {};
       // The resource configuration. This parameter is required when you use subscription resources and must be left empty when you use a public resource group.
       shared_ptr<Resource::ResourceConfig> resourceConfig_ {};
-      // The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.
+      // The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.
       shared_ptr<string> resourceId_ {};
       // The subscription resource type. Only Lingjun resources are supported. This parameter is required when you use subscription resources.
       shared_ptr<string> resourceType_ {};
@@ -396,7 +398,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The image labels.
       shared_ptr<vector<Image::Labels>> labels_ {};
-      // The image name. The naming rules are as follows:
+      // The naming rules are as follows:
       // * The name must be 1 to 50 characters in length.
       // * The name can contain lowercase letters, digits, and hyphens (-), and must start with a letter.
       // * The name must be unique within the same workspace.
@@ -518,9 +520,9 @@ namespace Models
         shared_ptr<string> mountAccess_ {};
         // The mount path. Example: /mnt/data/.
         shared_ptr<string> mountPath_ {};
-        // The mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
+        // The custom mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
         shared_ptr<string> options_ {};
-        // The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
+        // The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
         shared_ptr<string> uri_ {};
       };
 
@@ -578,13 +580,14 @@ namespace Models
       shared_ptr<string> dockerfile_ {};
       // The Dockerfile path, which is a relative path to the mounted context path. Example: docker/Dockerfile. If the mount path is /mnt/data/, the file is located at /mnt/data/docker/Dockerfile.
       shared_ptr<string> dockerfilePath_ {};
-      // The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
+      // The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
       Darabonba::Json registryAuths_ {};
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->accessibility_ == nullptr && this->buildConfig_ == nullptr && this->image_ == nullptr && this->imageBuildJobName_ == nullptr && this->overwriteImageTag_ == nullptr
-        && this->regionId_ == nullptr && this->resource_ == nullptr && this->targetRegistry_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->accessibility_ == nullptr && this->buildConfig_ == nullptr && this->image_ == nullptr && this->imageBuildJobName_ == nullptr && this->imageBuildJobTags_ == nullptr
+        && this->overwriteImageTag_ == nullptr && this->regionId_ == nullptr && this->resource_ == nullptr && this->targetRegistry_ == nullptr && this->userVpc_ == nullptr
+        && this->workspaceId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -622,6 +625,15 @@ namespace Models
     void deleteImageBuildJobName() { this->imageBuildJobName_ = nullptr;};
     inline string getImageBuildJobName() const { DARABONBA_PTR_GET_DEFAULT(imageBuildJobName_, "") };
     inline CreateImageBuildRequest& setImageBuildJobName(string imageBuildJobName) { DARABONBA_PTR_SET_VALUE(imageBuildJobName_, imageBuildJobName) };
+
+
+    // imageBuildJobTags Field Functions 
+    bool hasImageBuildJobTags() const { return this->imageBuildJobTags_ != nullptr;};
+    void deleteImageBuildJobTags() { this->imageBuildJobTags_ = nullptr;};
+    inline     const Darabonba::Json & getImageBuildJobTags() const { DARABONBA_GET(imageBuildJobTags_) };
+    Darabonba::Json & getImageBuildJobTags() { DARABONBA_GET(imageBuildJobTags_) };
+    inline CreateImageBuildRequest& setImageBuildJobTags(const Darabonba::Json & imageBuildJobTags) { DARABONBA_SET_VALUE(imageBuildJobTags_, imageBuildJobTags) };
+    inline CreateImageBuildRequest& setImageBuildJobTags(Darabonba::Json && imageBuildJobTags) { DARABONBA_SET_RVALUE(imageBuildJobTags_, imageBuildJobTags) };
 
 
     // overwriteImageTag Field Functions 
@@ -675,11 +687,11 @@ namespace Models
   protected:
     // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
-    // The visibility. Valid values:
+    // The visibility.
     // - **PUBLIC**: Public.
     // - **PRIVATE**: Private.
     shared_ptr<string> accessibility_ {};
-    // **The build configuration, which specifies the content of the Dockerfile to be built.**
+    // **The build configuration. Specifies the content of the Dockerfile to be built.**
     // 
     // This parameter is required.
     shared_ptr<CreateImageBuildRequest::BuildConfig> buildConfig_ {};
@@ -687,17 +699,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<CreateImageBuildRequest::Image> image_ {};
-    // The name of the image build task.
+    // The name of the image build job.
     shared_ptr<string> imageBuildJobName_ {};
-    // Specifies whether to overwrite the existing image version in the image repository.
+    // The custom tags for the image build job.
+    Darabonba::Json imageBuildJobTags_ {};
+    // Specifies whether to overwrite an existing image version in the image repository.
     shared_ptr<bool> overwriteImageTag_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The resources used to run the task.
+    // The runtime resources for the task.
     // 
     // This parameter is required.
     shared_ptr<CreateImageBuildRequest::Resource> resource_ {};
-    // **The target registry configuration.**
+    // **The target image service configuration.**
     // 
     // This parameter is required.
     shared_ptr<CreateImageBuildRequest::TargetRegistry> targetRegistry_ {};

@@ -176,39 +176,39 @@ namespace Models
 
 
   protected:
-    // The visibility of the code source configuration.
+    // The visibility of the code configuration.
     shared_ptr<string> accessibility_ {};
     // The clone mode. Valid values:
-    // - 0: Create a new subdirectory.
-    // - 1: Tile to the current directory.
+    // - 0: Creates a subdirectory.
+    // - 1: Tiles to the current directory.
     shared_ptr<int32_t> cloneType_ {};
-    // The code repository branch.
+    // The branch of the code repository.
     shared_ptr<string> codeBranch_ {};
-    // The code commit ID.
+    // The commit ID of the code.
     shared_ptr<string> codeCommit_ {};
-    // The code repository URL.
+    // The URL of the code repository.
     shared_ptr<string> codeRepo_ {};
-    // The access code repository token.
+    // The access code for the code repository.
     shared_ptr<string> codeRepoAccessToken_ {};
-    // The username of the code repository.
+    // The username for the code repository.
     shared_ptr<string> codeRepoUserName_ {};
-    // The code source configuration ID.
+    // The ID of the code source configuration.
     shared_ptr<string> codeSourceId_ {};
-    // The detailed description of the code source configuration.
+    // The detailed description of the code configuration.
     shared_ptr<string> description_ {};
-    // The code source configuration name.
+    // The name of the code source configuration.
     shared_ptr<string> displayName_ {};
-    // The creation time of the code source configuration. The time is in ISO 8601 format.
+    // The time when the code configuration was created. The time is in the ISO 8601 format.
     shared_ptr<string> gmtCreateTime_ {};
-    // The modification time of the code source configuration. The time is in ISO 8601 format.
+    // The time when the code configuration was updated. The time is in the ISO 8601 format.
     shared_ptr<string> gmtModifyTime_ {};
     // The local mount directory of the code.
     shared_ptr<string> mountPath_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The creator ID of the code source configuration.
+    // The ID of the user who created the code source configuration.
     shared_ptr<string> userId_ {};
-    // The workspace ID.
+    // The ID of the workspace.
     shared_ptr<string> workspaceId_ {};
   };
 

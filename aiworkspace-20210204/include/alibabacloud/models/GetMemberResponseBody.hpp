@@ -106,11 +106,14 @@ namespace Models
 
 
   protected:
-    // The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.
+    // The account type of the member. Valid values:
+    // - 1: Alibaba Cloud account.
+    // - 5: RAM user.
+    // - 6: RAM role.
     shared_ptr<string> accountType_ {};
     // The display name of the member.
     shared_ptr<string> displayName_ {};
-    // The creation time in UTC, in ISO 8601 format.
+    // The creation time in UTC. The time is in ISO 8601 format.
     shared_ptr<string> gmtCreateTime_ {};
     // The member ID.
     shared_ptr<string> memberId_ {};
@@ -118,7 +121,7 @@ namespace Models
     shared_ptr<string> memberName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of roles.
+    // The roles.
     shared_ptr<vector<string>> roles_ {};
     // The user ID.
     shared_ptr<string> userId_ {};

@@ -151,7 +151,7 @@ namespace Models
       shared_ptr<string> configKey_ {};
       // The configuration value.
       // 
-      // - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\\"Products\\":\\"DLC,DSW,EAS\\",\\"Values\\":\\"value1,value2,value3\\"}"}]. Products specifies which products use the preset tags.
+      // - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\"Products\":\"DLC,DSW,EAS\",\"Values\":\"value1,value2,value3\"}"}]. Products specifies which products use the preset tags.
       shared_ptr<string> configValue_ {};
       // The list of labels for the configuration item.
       shared_ptr<vector<Configs::Labels>> labels_ {};
