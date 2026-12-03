@@ -220,23 +220,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group to which the scaling groups to query belong.
+    // The ID of the resource group to which the scaling groups belong.
     // 
-    // > If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.
+    // > If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IDs of the scaling groups to query.
+    // The IDs of the scaling groups to be queried.
     // 
-    // Invalid scaling group IDs are ignored in the response and no error is returned.
+    // Invalid scaling group IDs are ignored and no error is returned.
     shared_ptr<vector<string>> scalingGroupIds_ {};
     // The name of the scaling group.
     shared_ptr<string> scalingGroupName_ {};
-    // The names of the scaling groups to query.
+    // The names of the scaling groups to be queried.
     // 
-    // Invalid scaling group names are ignored in the response and no error is returned.
+    // Invalid scaling group names are ignored and no error is returned.
     shared_ptr<vector<string>> scalingGroupNames_ {};
-    // The tags of the scaling group.
+    // The tags of the scaling groups.
     shared_ptr<vector<DescribeScalingGroupsRequest::Tags>> tags_ {};
   };
 

@@ -78,9 +78,9 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see Ensure idempotence.
+    // Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
     shared_ptr<string> clientToken_ {};
-    // The expiration time of the zone transfer. After the time expires, the system automatically ends the transfer and restores the related zones. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. The value must be later than the current time and cannot be more than 3 days after the current time.
+    // The expiration time of the zone migration. When the time expires, the system automatically ends the migration and restores the related zones. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. The value must be later than the current time and cannot be more than 3 days after the current time.
     // 
     // This parameter is required.
     shared_ptr<string> expiryTime_ {};
@@ -88,7 +88,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> impairedZoneIds_ {};
-    // The region ID of the scaling group.
+    // The ID of the region to which the scaling group belongs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

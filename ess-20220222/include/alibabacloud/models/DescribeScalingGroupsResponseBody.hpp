@@ -63,6 +63,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(HealthCheckType, healthCheckType_);
         DARABONBA_PTR_TO_JSON(HealthCheckTypes, healthCheckTypes_);
         DARABONBA_PTR_TO_JSON(InitCapacity, initCapacity_);
+        DARABONBA_PTR_TO_JSON(InstanceStartFailurePolicy, instanceStartFailurePolicy_);
         DARABONBA_PTR_TO_JSON(IsElasticStrengthInAlarm, isElasticStrengthInAlarm_);
         DARABONBA_PTR_TO_JSON(LaunchTemplateId, launchTemplateId_);
         DARABONBA_PTR_TO_JSON(LaunchTemplateOverrides, launchTemplateOverrides_);
@@ -133,6 +134,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(HealthCheckType, healthCheckType_);
         DARABONBA_PTR_FROM_JSON(HealthCheckTypes, healthCheckTypes_);
         DARABONBA_PTR_FROM_JSON(InitCapacity, initCapacity_);
+        DARABONBA_PTR_FROM_JSON(InstanceStartFailurePolicy, instanceStartFailurePolicy_);
         DARABONBA_PTR_FROM_JSON(IsElasticStrengthInAlarm, isElasticStrengthInAlarm_);
         DARABONBA_PTR_FROM_JSON(LaunchTemplateId, launchTemplateId_);
         DARABONBA_PTR_FROM_JSON(LaunchTemplateOverrides, launchTemplateOverrides_);
@@ -263,21 +265,18 @@ namespace Models
 
 
         protected:
-          // The health check behavior in impaired zones. Valid values: 
-          // 
+          // The health check behavior in impaired zones. Valid values:
           // - ReplaceUnhealthy: Unhealthy instances in all zones are replaced normally.
           // - IgnoreUnhealthy: Unhealthy instances in impaired zones are not replaced. Healthy zones are not affected.
           shared_ptr<string> impairedZoneHealthCheckBehavior_ {};
-          // Blocks scale-in triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values: 
-          // 
-          // - StepScalingRule: Blocks scale-in triggered by step scaling rules. 
-          // - TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules. 
-          // - None: No blocking.
+          // Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:
+          // - StepScalingRule: Blocks scale-in activities triggered by step scaling rules.
+          // - TargetTrackingScalingRule: Blocks scale-in activities triggered by target tracking scaling rules.
+          // - None: Does not block any scale-in activities.
           shared_ptr<vector<string>> scaleInBlockedRuleTypes_ {};
-          // Specifies whether scale-out creates instances only in healthy zones during the shift. Valid values: 
-          // 
-          // - true: Scale-out creates instances only in healthy zones and skips impaired zones. 
-          // - false: Scale-out is not restricted by zone and can create instances in any zone under the scaling group.
+          // Specifies whether to create instances only in healthy zones during scale-out when the shift is in effect. Valid values:
+          // - true: Instances are created only in healthy zones during scale-out. Impaired zones are skipped.
+          // - false: Zones are not restricted. Instances can be created in any zone under the scaling group during scale-out.
           shared_ptr<bool> scaleOutInHealthyZonesOnly_ {};
         };
 
@@ -370,7 +369,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether instances are returned to the warm pool when the scaling group scales in.
+          // Specifies whether to add instances back to the warm pool during scale-in.
           shared_ptr<bool> reuseOnScaleIn_ {};
         };
 
@@ -412,9 +411,9 @@ namespace Models
 
 
         protected:
-          // The expected number of pre-warmed instances to cover. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
+          // The expected number of instances covered by warming. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
           shared_ptr<int32_t> desiredGroupPreparedCapacity_ {};
-          // The minimum number of instances in the warm pool. The system always retains no less than this number of pre-warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
+          // The minimum number of instances in the warm pool. The system always retains no less than this number of warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
           shared_ptr<int32_t> minCapacity_ {};
         };
 
@@ -458,16 +457,12 @@ namespace Models
         // The instance reuse policy.
         shared_ptr<WarmPoolConfiguration::InstanceReusePolicy> instanceReusePolicy_ {};
         // The state of instances in the warm pool. Valid values:
-        // 
-        // - Running: The instances are in the running state. Scale-out is faster, but you are charged for the full cost of the instances.
-        // 
-        // - Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.
+        // - Running: The instances are running. This state enables faster scale-out, but you are charged for the full cost of the instances.
+        // - Stopped: The instances are in economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail due to insufficient inventory during scale-out.
         shared_ptr<string> poolState_ {};
         // The status of the warm pool. Valid values:
-        // 
-        // - Active: Active.
-        // 
-        // - Deleting: Deleting.
+        // - Active: The warm pool is active.
+        // - Deleting: The warm pool is being deleted.
         shared_ptr<string> status_ {};
       };
 
@@ -541,7 +536,7 @@ namespace Models
         protected:
           // The port number used by the load balancing instance to provide services.
           shared_ptr<int32_t> port_ {};
-          // The attributes of the backend server group.
+          // The property of the backend server group.
           shared_ptr<string> VServerGroupId_ {};
           // The weight of the backend server group.
           shared_ptr<int32_t> weight_ {};
@@ -568,7 +563,7 @@ namespace Models
       protected:
         // The ID of the load balancing instance to which the backend server group belongs.
         shared_ptr<string> loadBalancerId_ {};
-        // The attributes of the backend server group.
+        // The property of the backend server group.
         shared_ptr<vector<VServerGroups::VServerGroupAttributes>> VServerGroupAttributes_ {};
       };
 
@@ -619,10 +614,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether the tag is propagated. Valid values:
-        // - true: Tags on the scaling group are propagated only to newly created instances, but not to existing instances in the scaling group.
+        // Indicates whether the tag is a propagated tag. Valid values:
+        // - true: Tags on the scaling group are propagated only to newly created instances, but not to instances that are already running in the scaling group.
         // - false: Tags on the scaling group are not propagated to instances.
-        // 
         // Default value: false.
         shared_ptr<bool> propagate_ {};
         // The tag key of the scaling group.
@@ -692,9 +686,10 @@ namespace Models
         // The ID of the server group.
         shared_ptr<string> serverGroupId_ {};
         // The type of the server group. Valid values:
-        // - ALB: Application Load Balancer (ALB).
-        // - NLB: Network Load Balancer (NLB).
-        // - GWLB: Gateway Load Balancer (GWLB).
+        // 
+        // - ALB: Application Load Balancer (ALB), which provides load balancing.
+        // - NLB: Network Load Balancer (NLB), which provides load balancing.
+        // - GWLB: Gateway Load Balancer (GWLB), which provides load balancing.
         shared_ptr<string> type_ {};
         // The weight of the ECS instance as a backend server after Auto Scaling adds the ECS instance to the server group.
         shared_ptr<int32_t> weight_ {};
@@ -738,7 +733,7 @@ namespace Models
 
 
       protected:
-        // The ID of the Classic Load Balancer (CLB) instance for load balancing.
+        // The ID of the load balancing CLB (formerly SLB) instance.
         shared_ptr<string> loadBalancerId_ {};
         // The weight of the ECS instance as a backend server after Auto Scaling adds the ECS instance to the SLB server group. A higher weight indicates that more access requests are distributed to the ECS instance. If the weight is 0, the ECS instance does not receive access requests. Valid values: 0 to 100.
         shared_ptr<int32_t> weight_ {};
@@ -793,10 +788,10 @@ namespace Models
       protected:
         // The specified instance type, which overrides the instance type in the launch template.
         shared_ptr<string> instanceType_ {};
-        // The maximum hourly price for the instance type specified in the launch template override (namely LaunchTemplateOverride.InstanceType).
+        // The maximum spot price for the instance type specified by LaunchTemplateOverride.InstanceType that overrides the launch template.
         // > This parameter takes effect only when the LaunchTemplateId parameter is specified.
         shared_ptr<float> spotPriceLimit_ {};
-        // The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A higher weight indicates that fewer instances of this type are required to meet the expected capacity.
+        // The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A greater weight indicates that fewer instances of this type are required to meet the expected capacity.
         shared_ptr<int32_t> weightedCapacity_ {};
       };
 
@@ -853,7 +848,7 @@ namespace Models
         shared_ptr<string> DBInstanceId_ {};
         // The list of security group whitelists added to the database by the scaling group.
         shared_ptr<vector<string>> securityGroupIds_ {};
-        // The type of the database. Valid values:
+        // The database type. Valid values:
         // - RDS
         // - Redis
         // - MongoDB
@@ -925,24 +920,19 @@ namespace Models
 
 
       protected:
-        // Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
-        // 
+        // Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
         // - true: Allowed.
         // - false: Not allowed.
         shared_ptr<bool> compensateWithOnDemand_ {};
-        // The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+        // The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
         shared_ptr<int32_t> onDemandBaseCapacity_ {};
-        // The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+        // The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
         shared_ptr<int32_t> onDemandPercentageAboveBaseCapacity_ {};
-        // The price comparison mode of the cost optimization strategy for the scaling group. Valid values:
-        // - PricePerUnit: Compares prices based on the price per unit of capacity.
-        // 
-        //   The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
-        // 
+        // The price comparison mode of the cost optimization policy for the scaling group. Valid values:
+        // - PricePerUnit: Compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
         // - PricePerVCpu: Compares prices based on the price per vCPU.
         shared_ptr<string> priceComparisonMode_ {};
-        // Specifies whether to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the value of OnDemandPercentageAboveBaseCapacity. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
-        // 
+        // Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
         // - true: Allowed.
         // - false: Not allowed.
         shared_ptr<bool> spotAutoReplaceOnDemand_ {};
@@ -1008,16 +998,16 @@ namespace Models
         && this->balanceMode_ == nullptr && this->capacityOptions_ == nullptr && this->compensateWithOnDemand_ == nullptr && this->creationTime_ == nullptr && this->currentHostName_ == nullptr
         && this->customPolicyARN_ == nullptr && this->DBInstanceIds_ == nullptr && this->DBInstances_ == nullptr && this->defaultCooldown_ == nullptr && this->desiredCapacity_ == nullptr
         && this->enableDesiredCapacity_ == nullptr && this->groupDeletionProtection_ == nullptr && this->groupType_ == nullptr && this->healthCheckType_ == nullptr && this->healthCheckTypes_ == nullptr
-        && this->initCapacity_ == nullptr && this->isElasticStrengthInAlarm_ == nullptr && this->launchTemplateId_ == nullptr && this->launchTemplateOverrides_ == nullptr && this->launchTemplateVersion_ == nullptr
-        && this->lifecycleState_ == nullptr && this->loadBalancerConfigs_ == nullptr && this->loadBalancerIds_ == nullptr && this->maxInstanceLifetime_ == nullptr && this->maxSize_ == nullptr
-        && this->minSize_ == nullptr && this->modificationTime_ == nullptr && this->monitorGroupId_ == nullptr && this->multiAZPolicy_ == nullptr && this->onDemandBaseCapacity_ == nullptr
-        && this->onDemandPercentageAboveBaseCapacity_ == nullptr && this->pendingCapacity_ == nullptr && this->pendingWaitCapacity_ == nullptr && this->protectedCapacity_ == nullptr && this->regionId_ == nullptr
-        && this->removalPolicies_ == nullptr && this->removingCapacity_ == nullptr && this->removingWaitCapacity_ == nullptr && this->resourceGroupId_ == nullptr && this->scalingGroupId_ == nullptr
-        && this->scalingGroupName_ == nullptr && this->scalingPolicy_ == nullptr && this->serverGroups_ == nullptr && this->spotAllocationStrategy_ == nullptr && this->spotCapacity_ == nullptr
-        && this->spotInstancePools_ == nullptr && this->spotInstanceRemedy_ == nullptr && this->standbyCapacity_ == nullptr && this->stopInstanceTimeout_ == nullptr && this->stoppedCapacity_ == nullptr
-        && this->suspendedProcesses_ == nullptr && this->systemSuspended_ == nullptr && this->tags_ == nullptr && this->totalCapacity_ == nullptr && this->totalInstanceCount_ == nullptr
-        && this->VServerGroups_ == nullptr && this->vSwitchId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr && this->warmPoolCapacity_ == nullptr
-        && this->warmPoolConfiguration_ == nullptr && this->zoneShiftOptions_ == nullptr; };
+        && this->initCapacity_ == nullptr && this->instanceStartFailurePolicy_ == nullptr && this->isElasticStrengthInAlarm_ == nullptr && this->launchTemplateId_ == nullptr && this->launchTemplateOverrides_ == nullptr
+        && this->launchTemplateVersion_ == nullptr && this->lifecycleState_ == nullptr && this->loadBalancerConfigs_ == nullptr && this->loadBalancerIds_ == nullptr && this->maxInstanceLifetime_ == nullptr
+        && this->maxSize_ == nullptr && this->minSize_ == nullptr && this->modificationTime_ == nullptr && this->monitorGroupId_ == nullptr && this->multiAZPolicy_ == nullptr
+        && this->onDemandBaseCapacity_ == nullptr && this->onDemandPercentageAboveBaseCapacity_ == nullptr && this->pendingCapacity_ == nullptr && this->pendingWaitCapacity_ == nullptr && this->protectedCapacity_ == nullptr
+        && this->regionId_ == nullptr && this->removalPolicies_ == nullptr && this->removingCapacity_ == nullptr && this->removingWaitCapacity_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->scalingGroupId_ == nullptr && this->scalingGroupName_ == nullptr && this->scalingPolicy_ == nullptr && this->serverGroups_ == nullptr && this->spotAllocationStrategy_ == nullptr
+        && this->spotCapacity_ == nullptr && this->spotInstancePools_ == nullptr && this->spotInstanceRemedy_ == nullptr && this->standbyCapacity_ == nullptr && this->stopInstanceTimeout_ == nullptr
+        && this->stoppedCapacity_ == nullptr && this->suspendedProcesses_ == nullptr && this->systemSuspended_ == nullptr && this->tags_ == nullptr && this->totalCapacity_ == nullptr
+        && this->totalInstanceCount_ == nullptr && this->VServerGroups_ == nullptr && this->vSwitchId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr
+        && this->warmPoolCapacity_ == nullptr && this->warmPoolConfiguration_ == nullptr && this->zoneShiftOptions_ == nullptr; };
       // activeCapacity Field Functions 
       bool hasActiveCapacity() const { return this->activeCapacity_ != nullptr;};
       void deleteActiveCapacity() { this->activeCapacity_ = nullptr;};
@@ -1180,6 +1170,13 @@ namespace Models
       void deleteInitCapacity() { this->initCapacity_ = nullptr;};
       inline int32_t getInitCapacity() const { DARABONBA_PTR_GET_DEFAULT(initCapacity_, 0) };
       inline ScalingGroups& setInitCapacity(int32_t initCapacity) { DARABONBA_PTR_SET_VALUE(initCapacity_, initCapacity) };
+
+
+      // instanceStartFailurePolicy Field Functions 
+      bool hasInstanceStartFailurePolicy() const { return this->instanceStartFailurePolicy_ != nullptr;};
+      void deleteInstanceStartFailurePolicy() { this->instanceStartFailurePolicy_ = nullptr;};
+      inline string getInstanceStartFailurePolicy() const { DARABONBA_PTR_GET_DEFAULT(instanceStartFailurePolicy_, "") };
+      inline ScalingGroups& setInstanceStartFailurePolicy(string instanceStartFailurePolicy) { DARABONBA_PTR_SET_VALUE(instanceStartFailurePolicy_, instanceStartFailurePolicy) };
 
 
       // isElasticStrengthInAlarm Field Functions 
@@ -1527,35 +1524,32 @@ namespace Models
 
 
     protected:
-      // The number of ECS instances that have been added to the scaling group and are running normally.
+      // The number of ECS instances that have been added to the scaling group and are running properly.
       shared_ptr<int32_t> activeCapacity_ {};
       // The ID of the active scaling configuration in the scaling group.
       shared_ptr<string> activeScalingConfigurationId_ {};
       // The collection of information about Application Load Balancer (ALB) server groups.
       shared_ptr<vector<ScalingGroups::AlbServerGroups>> albServerGroups_ {};
-      // The capacity allocation strategy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution strategy applies to both pay-as-you-go and spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-      // 
+      // The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
       // - priority: Creates instances based on the order of the configured instance types.
       // - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
       shared_ptr<string> allocationStrategy_ {};
-      // Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone balance scaling group. Valid values:
-      // - false: Automatic balancing for the scaling group is disabled.
-      // - true: Automatic balancing for the scaling group is enabled. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales in or out to rebalance the capacity across zones.
+      // Indicates whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for zone balancing. Valid values:
+      // - false: Automatic rebalancing is disabled.
+      // - true: Automatic rebalancing is enabled. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.
       shared_ptr<bool> autoRebalance_ {};
-      // Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-      // 
+      // Indicates whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
       // - true: The capacity of the scaling group is evenly distributed across multiple zones.
       // - false: The capacity of the scaling group is not evenly distributed across multiple zones.
       shared_ptr<bool> azBalance_ {};
-      // The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:
-      //  
-      // - BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
-      // 
-      // - BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
+      // The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:
+      // - BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
+      // - BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
       shared_ptr<string> balanceMode_ {};
       // The capacity options.
       shared_ptr<ScalingGroups::CapacityOptions> capacityOptions_ {};
-      // Specifies whether to automatically create pay-as-you-go instances to meet the requirement for the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and spot instances cannot be created due to price or inventory issues. Valid values:
+      // Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and the required number of spot instances cannot be created due to insufficient resources or price limits. Valid values:
+      // 
       // - true: Allowed.
       // - false: Not allowed.
       shared_ptr<bool> compensateWithOnDemand_ {};
@@ -1563,63 +1557,68 @@ namespace Models
       shared_ptr<string> creationTime_ {};
       // > This parameter is not available.
       shared_ptr<string> currentHostName_ {};
-      // The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy in RemovalPolicies is set to CustomPolicy.
+      // The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.
       shared_ptr<string> customPolicyARN_ {};
       // The IDs of the ApsaraDB RDS instances associated with the scaling group.
       shared_ptr<vector<string>> DBInstanceIds_ {};
       // The list of databases associated with the scaling group.
       shared_ptr<vector<ScalingGroups::DBInstances>> DBInstances_ {};
-      // The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter takes effect only for a scaling activity triggered by [CloudMonitor](https://help.aliyun.com/document_detail/35170.html) event-triggered tasks.
+      // The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter applies only to a scaling activity triggered by CloudMonitor event-triggered tasks.
       shared_ptr<int32_t> defaultCooldown_ {};
-      // The expected number of ECS instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
+      // The expected number of instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
       shared_ptr<int32_t> desiredCapacity_ {};
-      // Specifies whether the expected number of instances feature is enabled. Valid values:
+      // Indicates whether the expected number of instances feature is enabled. Valid values:
       // - true: The expected number of instances feature is enabled.
-      // - false: The expected number of instances feature is disabled.
+      // - false: The expected number of instances feature is not enabled.
       shared_ptr<bool> enableDesiredCapacity_ {};
-      // Indicates whether deletion protection is enabled for the scaling group. Valid values:
+      // Specifies whether deletion protection is enabled for the scaling group. Valid values:
+      // 
       // - true: Deletion protection is enabled. The scaling group cannot be deleted.
       // - false: Deletion protection is disabled.
       shared_ptr<bool> groupDeletionProtection_ {};
       // The type of instances managed by the scaling group.
       shared_ptr<string> groupType_ {};
       // The health check mode of the scaling group. Valid values:
-      // - NONE: No health check is performed.
-      // - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
-      // - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing (CLB load balancing is not supported).
-      shared_ptr<string> healthCheckType_ {};
-      // The health check mode of the scaling group. Valid values:
       // 
       // - NONE: No health check is performed.
-      // - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
+      // - ECS: Health checks are performed on instances in the scaling group. This value applies to both ECS and ECI scaling groups.
       // - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
+      shared_ptr<string> healthCheckType_ {};
+      // The health check mode of the scaling group. Valid values:
+      // - NONE: No health check is performed.
+      // - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
+      // - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing. The CLB load balancing type is not supported.
       shared_ptr<vector<string>> healthCheckTypes_ {};
       // The number of instances in the initialization state before scale-out in the scaling group.
       shared_ptr<int32_t> initCapacity_ {};
+      // The handling policy for an instance when it fails to start during scale-out. Valid values:
+      // - release: Releases the instance that failed to start.
+      // - retain: Retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, scale-out will not create new instances and will only attempt to start instances from the stopped state, which may cause continuous scale-out failures.
+      shared_ptr<string> instanceStartFailurePolicy_ {};
       // > This parameter is not available.
       shared_ptr<bool> isElasticStrengthInAlarm_ {};
       // The ID of the launch template used by the scaling group.
       shared_ptr<string> launchTemplateId_ {};
-      // The instance type information that extends the launch template.
+      // The extended instance type information of the launch template.
       shared_ptr<vector<ScalingGroups::LaunchTemplateOverrides>> launchTemplateOverrides_ {};
       // The version of the launch template used by the scaling group.
       shared_ptr<string> launchTemplateVersion_ {};
       // The lifecycle state of the scaling group. Valid values:
+      // 
       // - Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.
-      // - Inactive: The scaling group is inactive. Inactive scaling groups do not receive any requests to execute scaling rules.
-      // - Deleting: The scaling group is being deleted. Scaling groups in the deleting state do not receive any requests to execute scaling rules, and their parameters cannot be modified.
+      // 
+      // - Inactive: The scaling group is inactive. Inactive scaling groups do not accept any requests to execute scaling rules.
+      // 
+      // - Deleting: The scaling group is being deleted. Scaling groups in the Deleting state do not accept any requests to execute scaling rules, and their parameters cannot be modified.
       shared_ptr<string> lifecycleState_ {};
-      // The list of load balancing configurations.
+      // The load balancing configurations.
       shared_ptr<vector<ScalingGroups::LoadBalancerConfigs>> loadBalancerConfigs_ {};
       // The list of IDs of the load balancing instances associated with the scaling group.
       shared_ptr<vector<string>> loadBalancerIds_ {};
       // The maximum lifetime of an instance in the scaling group. Unit: seconds.
-      // 
       // Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared, which means MaxInstanceLifetime is not configured.
-      // 
       // Default value: null.
-      // 
-      // >This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the No Fees for Stopped Instances feature enabled.
+      // > This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the no fees for stopped instances feature enabled.
       shared_ptr<int32_t> maxInstanceLifetime_ {};
       // The maximum number of ECS instances in the scaling group.
       shared_ptr<int32_t> maxSize_ {};
@@ -1630,31 +1629,34 @@ namespace Models
       // The ID of the CloudMonitor application group associated with the scaling group.
       shared_ptr<string> monitorGroupId_ {};
       // The scale-out and scale-in policy for ECS instances in a multi-zone scaling group. Valid values:
-      // - PRIORITY: Scales out and scales in instances based on the vSwitches defined in VSwitchIds. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
-      // - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. When the scaling configuration specifies multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to inventory issues.
-      //     > COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
-      // - BALANCE: Evenly allocates ECS instances across the active zones specified for the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
+      //          
+      // - PRIORITY: Scales instances based on the defined vSwitches (VSwitchIds). If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+      // 
+      // - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. If the scaling configuration specifies multiple instance types that use the preemptible billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient resources.
+      //     > The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+      // 
+      // - BALANCE: Evenly allocates ECS instances across the zones specified by the scaling group. If instances are unevenly distributed across zones due to insufficient resources, you can call the RebalanceInstance operation to balance the resources.
       shared_ptr<string> multiAZPolicy_ {};
       // The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances.
       shared_ptr<int32_t> onDemandBaseCapacity_ {};
-      // The percentage of pay-as-you-go instances to be created when the scaling group exceeds the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+      // The percentage of pay-as-you-go instances to be created when the number of instances exceeds the value of OnDemandBaseCapacity. Valid values: 0 to 100.
       shared_ptr<int32_t> onDemandPercentageAboveBaseCapacity_ {};
-      // The number of ECS instances that are being added to the scaling group but have not completed the related configurations.
+      // The number of ECS instances that are being added to the scaling group but have not been configured.
       shared_ptr<int32_t> pendingCapacity_ {};
-      // The number of ECS instances that are in the pending wait state in the scaling group.
+      // The number of ECS instances that are in the Pending and Wait state in the scaling group.
       shared_ptr<int32_t> pendingWaitCapacity_ {};
-      // The number of ECS instances that are in the protected state in the scaling group.
+      // The number of ECS instances that are in the Protected state in the scaling group.
       shared_ptr<int32_t> protectedCapacity_ {};
       // The ID of the region to which the scaling group belongs.
       shared_ptr<string> regionId_ {};
       // The collection of policies for removing ECS instances from the scaling group. Valid values:
       // - OldestInstance: Removes the ECS instance that was created earliest.
-      // - NewestInstance: Removes the ECS instance that was created latest.
-      // - OldestScalingConfiguration: Removes the ECS instance that was created earliest based on the scaling configuration.
+      // - NewestInstance: Removes the ECS instance that was created most recently.
+      // - OldestScalingConfiguration: Removes the ECS instance that was created earliest by using the scaling configuration.
       shared_ptr<vector<string>> removalPolicies_ {};
       // The number of ECS instances that are being removed from the scaling group.
       shared_ptr<int32_t> removingCapacity_ {};
-      // The number of ECS instances that are in the removing wait state in the scaling group.
+      // The number of ECS instances that are in the Removing and Wait state in the scaling group.
       shared_ptr<int32_t> removingWaitCapacity_ {};
       // The ID of the resource group to which the scaling group belongs.
       shared_ptr<string> resourceGroupId_ {};
@@ -1663,46 +1665,50 @@ namespace Models
       // The name of the scaling group.
       shared_ptr<string> scalingGroupName_ {};
       // The reclaim mode of the scaling group. Valid values:
-      // - recycle: The scaling group uses the shutdown and reclaim mode.
+      //          
+      // - recycle: The scaling group uses the shutdown reclaim mode.
       // - release: The scaling group uses the release mode.
       // - forcerelease: The scaling group uses the force release mode.
+      // 
       // For more information about the actions on removed instances, see [RemoveInstances](https://help.aliyun.com/document_detail/25955.html).
       shared_ptr<string> scalingPolicy_ {};
       // The collection of information about load balancing server groups.
-      // > You can use this parameter to obtain the collection of information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
+      // 
+      // > You can use this parameter to obtain the information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
       // >
       shared_ptr<vector<ScalingGroups::ServerGroups>> serverGroups_ {};
-      // The spot capacity distribution strategy. You can use this parameter to separately specify the distribution strategy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-      // 
+      // The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
       // - priority: Creates instances based on the order of the configured instance types.
       // - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
-      // 
       // Default value: priority.
       shared_ptr<string> spotAllocationStrategy_ {};
       // The number of spot instances in the scaling group.
       shared_ptr<int32_t> spotCapacity_ {};
-      // The number of available instance types specified. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.
+      // The number of available instance types specified. The scaling group creates spot instances evenly across the specified instance types with the lowest cost. Valid values: 0 to 10.
       shared_ptr<int32_t> spotInstancePools_ {};
-      // Indicates whether the spot instance replacement feature is enabled. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
+      // Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
       shared_ptr<bool> spotInstanceRemedy_ {};
-      // The number of instances that are in the standby state in the scaling group.
+      // The number of instances that are in the Standby state in the scaling group.
       shared_ptr<int32_t> standbyCapacity_ {};
       // The timeout period for waiting for an ECS instance to be stopped during the scale-in process. Unit: seconds.
       shared_ptr<int32_t> stopInstanceTimeout_ {};
       // The number of instances in the scaling group that are in the economical mode.
       shared_ptr<int32_t> stoppedCapacity_ {};
       // The suspended processes. If no process is suspended, an empty value is returned. Valid values:
+      // 
       // - ScaleIn: The scale-in process.
       // - ScaleOut: The scale-out process.
       // - HealthCheck: The health check process.
       // - AlarmNotification: The event-triggered task process.
       // - ScheduledAction: The scheduled task process.
       shared_ptr<vector<string>> suspendedProcesses_ {};
-      // Indicates whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
-      // - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to resume the execution of the scaling activity.
+      // Specifies whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
+      // 
+      // - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to recover the execution of the scaling activity.
+      // 
       // - false: Auto Scaling executes the scaling activity in the scaling group.
       shared_ptr<bool> systemSuspended_ {};
-      // The tags of the scaling group.
+      // The tags of the scaling groups.
       shared_ptr<vector<ScalingGroups::Tags>> tags_ {};
       // The total weighted capacity of all ECS instances in the scaling group if instance type weights are configured. Otherwise, this parameter indicates the total number of ECS instances in the scaling group.
       shared_ptr<int32_t> totalCapacity_ {};
@@ -1712,7 +1718,7 @@ namespace Models
       shared_ptr<vector<ScalingGroups::VServerGroups>> VServerGroups_ {};
       // The ID of the vSwitch associated with the scaling group.
       shared_ptr<string> vSwitchId_ {};
-      // The collection of IDs of the vSwitches associated with the scaling group. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored.
+      // The collection of IDs of the vSwitches associated with the scaling group. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored.
       shared_ptr<vector<string>> vSwitchIds_ {};
       // The ID of the VPC to which the scaling group belongs.
       shared_ptr<string> vpcId_ {};
@@ -1770,7 +1776,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The scaling groups.
+    // The collection of scaling group information.
     shared_ptr<vector<DescribeScalingGroupsResponseBody::ScalingGroups>> scalingGroups_ {};
     // The total number of scaling groups.
     shared_ptr<int32_t> totalCount_ {};

@@ -1,3 +1,9 @@
+2026-12-03 Version: 1.3.5
+- Update API CreateScalingGroup: add request parameters InstanceStartFailurePolicy.
+- Update API DescribeScalingGroups: add response parameters Body.ScalingGroups.$.InstanceStartFailurePolicy.
+- Update API ModifyScalingGroup: add request parameters InstanceStartFailurePolicy.
+
+
 2026-11-25 Version: 1.3.4
 - Generated cpp 2022-02-22 for Ess.
 
