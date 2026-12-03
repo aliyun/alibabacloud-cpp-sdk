@@ -128,9 +128,9 @@ namespace Models
 
 
   protected:
-    // The name of the agent workspace.
+    // The name of the agent space.
     shared_ptr<string> agentSpace_ {};
-    // The creation time.
+    // The time when the resource was created, in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> createTime_ {};
@@ -148,7 +148,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The table schema of the dataset.
     shared_ptr<map<string, IndexKey>> schema_ {};
-    // The update time.
+    // The time when the resource was last updated, in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> updateTime_ {};

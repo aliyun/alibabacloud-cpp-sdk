@@ -125,7 +125,7 @@ namespace Models
 
 
         protected:
-          // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.
+          // The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column `agent_trajectory`, and this parameter no longer affects the output.
           shared_ptr<vector<string>> columns_ {};
           // Specifies whether to enable trajectory enrichment.
           shared_ptr<bool> enabled_ {};
@@ -142,7 +142,7 @@ namespace Models
 
 
       protected:
-        // Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        // The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by `trace_id`. When writing to a dataset, it uses the fixed column `agent_trajectory` to carry the data, where the column value is the trajectory JSON content.
         shared_ptr<Trajectory::Enrich> enrich_ {};
       };
 
@@ -197,7 +197,7 @@ namespace Models
         shared_ptr<string> logstore_ {};
         // The name of the SLS project.
         shared_ptr<string> project_ {};
-        // The filtered query statement, which uses the SLS query and analysis syntax.
+        // The filtered query statement (SLS query and analysis syntax).
         shared_ptr<string> query_ {};
       };
 
@@ -239,9 +239,9 @@ namespace Models
 
 
       protected:
-        // The name of the field.
+        // The field name.
         shared_ptr<string> name_ {};
-        // The type of the field. Valid values: text, long, double, and json.
+        // The field type. Valid values: text, long, double, and json.
         shared_ptr<string> type_ {};
       };
 
@@ -250,10 +250,12 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Dataset& obj) { 
           DARABONBA_PTR_TO_JSON(dataset, dataset_);
           DARABONBA_PTR_TO_JSON(filter, filter_);
+          DARABONBA_PTR_TO_JSON(version, version_);
         };
         friend void from_json(const Darabonba::Json& j, Dataset& obj) { 
           DARABONBA_PTR_FROM_JSON(dataset, dataset_);
           DARABONBA_PTR_FROM_JSON(filter, filter_);
+          DARABONBA_PTR_FROM_JSON(version, version_);
         };
         Dataset() = default ;
         Dataset(const Dataset &) = default ;
@@ -267,7 +269,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->dataset_ == nullptr
-        && this->filter_ == nullptr; };
+        && this->filter_ == nullptr && this->version_ == nullptr; };
         // dataset Field Functions 
         bool hasDataset() const { return this->dataset_ != nullptr;};
         void deleteDataset() { this->dataset_ = nullptr;};
@@ -282,11 +284,20 @@ namespace Models
         inline Dataset& setFilter(string filter) { DARABONBA_PTR_SET_VALUE(filter_, filter) };
 
 
+        // version Field Functions 
+        bool hasVersion() const { return this->version_ != nullptr;};
+        void deleteVersion() { this->version_ = nullptr;};
+        inline string getVersion() const { DARABONBA_PTR_GET_DEFAULT(version_, "") };
+        inline Dataset& setVersion(string version) { DARABONBA_PTR_SET_VALUE(version_, version) };
+
+
       protected:
-        // The name of the source dataset.
+        // The name of the source Dataset.
         shared_ptr<string> dataset_ {};
-        // The data filtering conditions for the dataset.
+        // The data filter condition for the Dataset.
         shared_ptr<string> filter_ {};
+        // The version of the source Dataset.
+        shared_ptr<string> version_ {};
       };
 
       virtual bool empty() const override { return this->dataset_ == nullptr
@@ -344,17 +355,17 @@ namespace Models
 
 
     protected:
-      // The datasource config for the dataset in the current AgentSpace.
+      // The Dataset datasource config under the current AgentSpace.
       shared_ptr<Source::Dataset> dataset_ {};
-      // The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.
+      // The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit `source.inputFields`.
       shared_ptr<vector<Source::InputFields>> inputFields_ {};
-      // The datasource config for Simple Log Service (SLS) Logstore.
+      // The SLS Logstore datasource config.
       shared_ptr<Source::Logstore> logstore_ {};
-      // When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+      // The OSS data source configuration. When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
       shared_ptr<PipelineOssSource> oss_ {};
-      // The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+      // The trajectory data configuration. This parameter is optional and takes effect when `type` is `trace`. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
       shared_ptr<Source::Trajectory> trajectory_ {};
-      // The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.
+      // The data source type. Valid values: `logstore`, `dataset`, `trace`, and `oss`. `trace` indicates the trajectory signal-driven processing mode. If `oss` is selected, specify `source.oss`.
       shared_ptr<string> type_ {};
     };
 
@@ -426,11 +437,11 @@ namespace Models
 
 
       protected:
-        // The ID of the node.
+        // The node ID.
         shared_ptr<string> id_ {};
-        // The parameters of the node. This is a key-value structure and varies based on the node type.
+        // The node parameters. This is a key-value structure that varies depending on the node type.
         Darabonba::Json parameters_ {};
-        // The type of the node.
+        // The node type.
         shared_ptr<string> type_ {};
       };
 
@@ -445,7 +456,7 @@ namespace Models
 
 
     protected:
-      // The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.
+      // The node list. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.
       shared_ptr<vector<Pipeline::Nodes>> nodes_ {};
     };
 
@@ -484,13 +495,13 @@ namespace Models
 
 
   protected:
-    // The start time of the preview data window, in UNIX seconds.
+    // The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
     shared_ptr<int64_t> fromTime_ {};
-    // The pipeline configuration, including node orchestration.
+    // The pipeline configuration, which defines the node orchestration.
     shared_ptr<PreviewPipelineRequest::Pipeline> pipeline_ {};
-    // The data source of the pipeline.
+    // The pipeline data source.
     shared_ptr<PreviewPipelineRequest::Source> source_ {};
-    // The end time of the preview data window, in UNIX seconds.
+    // The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
     shared_ptr<int64_t> toTime_ {};
   };
 

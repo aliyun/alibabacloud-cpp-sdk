@@ -134,9 +134,9 @@ namespace Models
 
 
     protected:
-      // The name of the agent workspace.
+      // The name of the AgentSpace.
       shared_ptr<string> agentSpace_ {};
-      // The creation time.
+      // The time when the resource was created. The time follows the RFC 3339 format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> createTime_ {};
@@ -144,13 +144,13 @@ namespace Models
       shared_ptr<string> datasetName_ {};
       // The description of the dataset.
       shared_ptr<string> description_ {};
-      // Indicates whether the dataset is added to favorites.
+      // Indicates whether the dataset is favorited.
       shared_ptr<bool> isFavorite_ {};
       // The labels of the dataset.
       shared_ptr<map<string, vector<string>>> labels_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The update time.
+      // The time when the resource was last updated. The time follows the RFC 3339 format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> updateTime_ {};
@@ -196,13 +196,13 @@ namespace Models
 
 
   protected:
-    // The result set.
+    // The list of datasets on the current page.
     shared_ptr<vector<ListDatasetsResponseBody::Datasets>> datasets_ {};
-    // The maximum number of entries returned for this request.
+    // The maximum number of entries to return for this request.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page of query results.
     // 
-    // If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+    // If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -251,7 +251,7 @@ namespace Models
       shared_ptr<string> aggQuery_ {};
       // meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
       shared_ptr<vector<string>> columnTypes_ {};
-      // The number of matched log entries.
+      // The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
       shared_ptr<int32_t> count_ {};
       // The number of consumed CPU cores.
       shared_ptr<int32_t> cpuCores_ {};
@@ -275,11 +275,11 @@ namespace Models
       shared_ptr<int64_t> processedBytes_ {};
       // The number of processed log rows.
       shared_ptr<int64_t> processedRows_ {};
-      // The SLS query progress. A value of Complete indicates that the query is completed.
+      // The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
       shared_ptr<string> progress_ {};
       // The number of bytes of scanned raw data.
       shared_ptr<int64_t> scanBytes_ {};
-      // The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
+      // The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
       shared_ptr<map<string, MetaSchemaValue>> schema_ {};
       // The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
       shared_ptr<int64_t> skippedRows_ {};
@@ -321,7 +321,7 @@ namespace Models
     shared_ptr<vector<map<string, string>>> data_ {};
     // The query metadata.
     shared_ptr<PreviewPipelineResponseBody::Meta> meta_ {};
-    // The request ID used to locate the request during troubleshooting.
+    // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

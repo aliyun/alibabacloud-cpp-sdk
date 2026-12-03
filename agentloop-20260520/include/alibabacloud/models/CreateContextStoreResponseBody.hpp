@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The request ID, used to locate the request during troubleshooting.
+    // The request ID used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
     // The version number of the currently effective policy (memory type).
     shared_ptr<int32_t> strategyVersion_ {};

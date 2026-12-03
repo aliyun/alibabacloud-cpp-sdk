@@ -70,13 +70,13 @@ namespace Models
 
 
   protected:
-    // The name of the dataset.
+    // Filters datasets by substring of the dataset name. If omitted, no name filtering is applied. Wildcards are treated as literals.
     shared_ptr<string> datasetName_ {};
     // Filters datasets by labels.
     shared_ptr<map<string, vector<string>>> labels_ {};
-    // The maximum number of results to return.
+    // The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The next token. You do not need to set this parameter for the first request. For subsequent requests, pass the nextToken value returned in the previous response.
+    // The pagination token. You do not need to specify this parameter for the first request. For subsequent requests, pass the nextToken returned in the previous response.
     shared_ptr<string> nextToken_ {};
   };
 

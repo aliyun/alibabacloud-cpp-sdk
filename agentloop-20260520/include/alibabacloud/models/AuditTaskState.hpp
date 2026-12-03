@@ -90,7 +90,7 @@ namespace Models
     protected:
       // The error code, such as task_status_query_failed.
       shared_ptr<string> code_ {};
-      // The error description.
+      // The error message.
       shared_ptr<string> message_ {};
       // The ID of the status query request.
       shared_ptr<string> requestId_ {};
@@ -153,19 +153,19 @@ namespace Models
 
 
   protected:
-    // The current expected sharing switch for the task.
+    // The expected sharing toggle of the task.
     shared_ptr<bool> enabled_ {};
-    // The runtime error, which is returned only when runtimeStatus is error.
+    // The runtime error, which is returned only when runtimeStatus is set to error.
     shared_ptr<AuditTaskState::RuntimeError> runtimeError_ {};
-    // The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.
+    // The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.
     shared_ptr<string> runtimeStatus_ {};
-    // The time when the remote status is checked. This field appears together with runtimeStatus.
+    // The time when the remote status was checked. This field is returned together with runtimeStatus.
     shared_ptr<string> runtimeStatusCheckedAt_ {};
-    // The task details in JSON format.
+    // The specific JSON details of the task.
     Darabonba::Json task_ {};
     // The stable ID of the task, which must be equal to task.taskId.
     shared_ptr<string> taskId_ {};
-    // The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.
+    // The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.
     shared_ptr<int64_t> version_ {};
   };
 

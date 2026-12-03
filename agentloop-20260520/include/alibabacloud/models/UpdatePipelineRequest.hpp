@@ -129,7 +129,7 @@ namespace Models
 
 
         protected:
-          // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.
+          // The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
           shared_ptr<vector<string>> columns_ {};
           // Specifies whether to enable trajectory enrichment.
           shared_ptr<bool> enabled_ {};
@@ -146,7 +146,7 @@ namespace Models
 
 
       protected:
-        // The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        // The trajectory enrichment configuration. It mounts trajectory data into the scrubbing results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
         shared_ptr<Trajectory::Enrich> enrich_ {};
       };
 
@@ -254,10 +254,12 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Dataset& obj) { 
           DARABONBA_PTR_TO_JSON(dataset, dataset_);
           DARABONBA_PTR_TO_JSON(filter, filter_);
+          DARABONBA_PTR_TO_JSON(version, version_);
         };
         friend void from_json(const Darabonba::Json& j, Dataset& obj) { 
           DARABONBA_PTR_FROM_JSON(dataset, dataset_);
           DARABONBA_PTR_FROM_JSON(filter, filter_);
+          DARABONBA_PTR_FROM_JSON(version, version_);
         };
         Dataset() = default ;
         Dataset(const Dataset &) = default ;
@@ -271,7 +273,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->dataset_ == nullptr
-        && this->filter_ == nullptr; };
+        && this->filter_ == nullptr && this->version_ == nullptr; };
         // dataset Field Functions 
         bool hasDataset() const { return this->dataset_ != nullptr;};
         void deleteDataset() { this->dataset_ = nullptr;};
@@ -286,11 +288,20 @@ namespace Models
         inline Dataset& setFilter(string filter) { DARABONBA_PTR_SET_VALUE(filter_, filter) };
 
 
+        // version Field Functions 
+        bool hasVersion() const { return this->version_ != nullptr;};
+        void deleteVersion() { this->version_ = nullptr;};
+        inline string getVersion() const { DARABONBA_PTR_GET_DEFAULT(version_, "") };
+        inline Dataset& setVersion(string version) { DARABONBA_PTR_SET_VALUE(version_, version) };
+
+
       protected:
         // The name of the source dataset.
         shared_ptr<string> dataset_ {};
-        // The data filtering conditions for the dataset.
+        // The filter condition for the dataset data.
         shared_ptr<string> filter_ {};
+        // The version of the source dataset.
+        shared_ptr<string> version_ {};
       };
 
       virtual bool empty() const override { return this->dataset_ == nullptr
@@ -348,17 +359,17 @@ namespace Models
 
 
     protected:
-      // The Dataset datasource config under the current AgentSpace.
+      // The datasource config for the dataset in the current AgentSpace.
       shared_ptr<Source::Dataset> dataset_ {};
       // The input fields and their types. For OSS sources, fields are inferred from the file structure. Omit this field for OSS sources.
       shared_ptr<vector<Source::InputFields>> inputFields_ {};
-      // The SLS Logstore datasource config.
+      // The datasource config for Simple Log Service (SLS) Logstore.
       shared_ptr<Source::Logstore> logstore_ {};
-      // The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` fields in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+      // The source can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` parameters in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
       shared_ptr<PipelineOssSource> oss_ {};
-      // The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+      // The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it based on features.
       shared_ptr<Source::Trajectory> trajectory_ {};
-      // The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.
+      // The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the validity of the enum values.
       shared_ptr<string> type_ {};
     };
 
@@ -757,7 +768,7 @@ namespace Models
       shared_ptr<Sink::Condition> condition_ {};
       // The destination dataset configuration.
       shared_ptr<Sink::Dataset> dataset_ {};
-      // The destination type, such as Dataset.
+      // The destination type, such as dataset.
       shared_ptr<string> type_ {};
     };
 
@@ -831,7 +842,7 @@ namespace Models
       protected:
         // The ID of the node.
         shared_ptr<string> id_ {};
-        // The parameters of the node. This is a key-value structure that varies based on the node type.
+        // The parameters of the node. The parameters use a key-value structure and vary based on the node type.
         Darabonba::Json parameters_ {};
         // The type of the node.
         shared_ptr<string> type_ {};
@@ -848,7 +859,7 @@ namespace Models
 
 
     protected:
-      // The list of nodes.
+      // The list of nodes. Only pipelines with a saved OSS source can pass an empty array, and it must match the saved processing chain.
       shared_ptr<vector<Pipeline::Nodes>> nodes_ {};
     };
 
@@ -915,7 +926,7 @@ namespace Models
 
 
       protected:
-        // The start time of scheduling. The value is a UNIX timestamp in milliseconds.
+        // The scheduling start time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> fromTime_ {};
         // The scheduling interval, such as 1h.
         shared_ptr<string> interval_ {};
@@ -993,7 +1004,7 @@ namespace Models
 
 
       protected:
-        // The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+        // The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
         shared_ptr<int64_t> fromTime_ {};
       };
 
@@ -1036,11 +1047,9 @@ namespace Models
     protected:
       // The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
       shared_ptr<ExecutePolicy::Continuous> continuous_ {};
-      // The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.
-      // 
-      // The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
+      // The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
       shared_ptr<string> mode_ {};
-      // The configuration for one-time execution.
+      // The configuration for executing the pipeline only once.
       shared_ptr<ExecutePolicy::RunOnce> runOnce_ {};
       // The timed scheduling configuration.
       shared_ptr<ExecutePolicy::Scheduled> scheduled_ {};
@@ -1101,11 +1110,11 @@ namespace Models
   protected:
     // The description of the pipeline, which helps business users understand its purpose.
     shared_ptr<string> description_ {};
-    // The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
+    // The execution policy is merged with the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
     shared_ptr<UpdatePipelineRequest::ExecutePolicy> executePolicy_ {};
     // The pipeline configuration for node orchestration. If provided, it overwrites the entire existing configuration.
     shared_ptr<UpdatePipelineRequest::Pipeline> pipeline_ {};
-    // The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.
+    // The pipeline destination (data write destination). If specified, the entire destination is overwritten.
     shared_ptr<UpdatePipelineRequest::Sink> sink_ {};
     // The data source of the pipeline. The OSS source is fixed after creation and can be omitted when updating an OSS pipeline. If provided, it must match the saved source. To change the source or processing chain, create a new OSS import.
     shared_ptr<UpdatePipelineRequest::Source> source_ {};

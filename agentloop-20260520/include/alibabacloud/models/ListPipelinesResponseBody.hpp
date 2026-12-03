@@ -307,10 +307,12 @@ namespace Models
           friend void to_json(Darabonba::Json& j, const Dataset& obj) { 
             DARABONBA_PTR_TO_JSON(dataset, dataset_);
             DARABONBA_PTR_TO_JSON(filter, filter_);
+            DARABONBA_PTR_TO_JSON(version, version_);
           };
           friend void from_json(const Darabonba::Json& j, Dataset& obj) { 
             DARABONBA_PTR_FROM_JSON(dataset, dataset_);
             DARABONBA_PTR_FROM_JSON(filter, filter_);
+            DARABONBA_PTR_FROM_JSON(version, version_);
           };
           Dataset() = default ;
           Dataset(const Dataset &) = default ;
@@ -324,7 +326,7 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->dataset_ == nullptr
-        && this->filter_ == nullptr; };
+        && this->filter_ == nullptr && this->version_ == nullptr; };
           // dataset Field Functions 
           bool hasDataset() const { return this->dataset_ != nullptr;};
           void deleteDataset() { this->dataset_ = nullptr;};
@@ -339,11 +341,19 @@ namespace Models
           inline Dataset& setFilter(string filter) { DARABONBA_PTR_SET_VALUE(filter_, filter) };
 
 
+          // version Field Functions 
+          bool hasVersion() const { return this->version_ != nullptr;};
+          void deleteVersion() { this->version_ = nullptr;};
+          inline string getVersion() const { DARABONBA_PTR_GET_DEFAULT(version_, "") };
+          inline Dataset& setVersion(string version) { DARABONBA_PTR_SET_VALUE(version_, version) };
+
+
         protected:
           // The name of the source dataset.
           shared_ptr<string> dataset_ {};
           // The filter conditions for the dataset.
           shared_ptr<string> filter_ {};
+          shared_ptr<string> version_ {};
         };
 
         virtual bool empty() const override { return this->dataset_ == nullptr
