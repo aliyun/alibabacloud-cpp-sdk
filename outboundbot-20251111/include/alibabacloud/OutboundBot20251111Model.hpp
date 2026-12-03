@@ -132,6 +132,10 @@
 #include <alibabacloud/models/ListAsrModelsRequest.hpp>
 #include <alibabacloud/models/ListAsrModelsResponseBody.hpp>
 #include <alibabacloud/models/ListAsrModelsResponse.hpp>
+#include <alibabacloud/models/ListCallDetailRecordsRequest.hpp>
+#include <alibabacloud/models/ListCallDetailRecordsShrinkRequest.hpp>
+#include <alibabacloud/models/ListCallDetailRecordsResponseBody.hpp>
+#include <alibabacloud/models/ListCallDetailRecordsResponse.hpp>
 #include <alibabacloud/models/ListCampaignsRequest.hpp>
 #include <alibabacloud/models/ListCampaignsResponseBody.hpp>
 #include <alibabacloud/models/ListCampaignsResponse.hpp>

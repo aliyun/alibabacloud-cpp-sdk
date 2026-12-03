@@ -814,6 +814,23 @@ namespace OutboundBot20251111
       Models::ListAsrModelsResponse listAsrModels(const Models::ListAsrModelsRequest &request);
 
       /**
+       * @summary Retrieves the details of an instance.
+       *
+       * @param tmpReq ListCallDetailRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListCallDetailRecordsResponse
+       */
+      Models::ListCallDetailRecordsResponse listCallDetailRecordsWithOptions(const Models::ListCallDetailRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of an instance.
+       *
+       * @param request ListCallDetailRecordsRequest
+       * @return ListCallDetailRecordsResponse
+       */
+      Models::ListCallDetailRecordsResponse listCallDetailRecords(const Models::ListCallDetailRecordsRequest &request);
+
+      /**
        * @summary Queries a list of outbound campaigns.
        *
        * @description ****

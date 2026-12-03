@@ -440,20 +440,20 @@ namespace Models
       shared_ptr<string> nlsAccessType_ {};
       // The TTS engine.
       shared_ptr<string> nlsEngine_ {};
-      // The pitch.\\
-      // Valid values: -500 to 500.\\
+      // The pitch.\
+      // Valid values: -500 to 500.\
       // Default value: 0.
       shared_ptr<int32_t> pitchRate_ {};
       // The TTS correction dictionary.
       shared_ptr<vector<SynthesizerConfig::PronRules>> pronRules_ {};
-      // The speech rate.\\
-      // Valid values: -500 to 500.\\
+      // The speech rate.\
+      // Valid values: -500 to 500.\
       // Default value: 0.
       shared_ptr<int32_t> speechRate_ {};
       // The voice.
       shared_ptr<string> voice_ {};
-      // The volume.\\
-      // Valid values: 0 to 100.\\
+      // The volume.\
+      // Valid values: 0 to 100.\
       // Default value: 50.
       shared_ptr<int32_t> volume_ {};
     };
@@ -590,19 +590,19 @@ namespace Models
 
 
       protected:
-        // The ID of the function service.\\
+        // The ID of the function service.\
         // This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         shared_ptr<string> functionId_ {};
-        // The function service name.\\
+        // The function service name.\
         // This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         shared_ptr<string> functionName_ {};
-        // The name of the function trigger.\\
+        // The name of the function trigger.\
         // This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         shared_ptr<string> httpTriggerName_ {};
-        // The URL of the function trigger.\\
+        // The URL of the function trigger.\
         // This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         shared_ptr<string> httpTriggerUrl_ {};
-        // The region where the function service resides.\\
+        // The region where the function service resides.\
         // This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         shared_ptr<string> regionId_ {};
       };
@@ -724,20 +724,20 @@ namespace Models
 
 
     protected:
-      // The AgentKey of the chatbot.\\
+      // The AgentKey of the chatbot.\
       // This parameter is required when NluEngine is set to BEEBOT for the current scenario.
       shared_ptr<string> agentKey_ {};
       // The dialogue agent configuration.
       shared_ptr<ScriptProfile::AgentProfile> agentProfile_ {};
-      // The chatbot type.\\
+      // The chatbot type.\
       // This parameter is required when NluEngine is set to BEEBOT for the current scenario.
       shared_ptr<string> builderType_ {};
-      // The chatbot ID.\\
+      // The chatbot ID.\
       // This parameter is required when NluEngine is set to BEEBOT for the current scenario.
       shared_ptr<string> chatbotId_ {};
       // The Function Compute configuration.
       shared_ptr<ScriptProfile::FunctionMeta> functionMeta_ {};
-      // The dialogue model.\\
+      // The dialogue model.\
       // This parameter is required when NluEngine is set to PROMPTS for the current scenario.
       shared_ptr<string> model_ {};
       // The associated configuration.
@@ -896,7 +896,7 @@ namespace Models
         shared_ptr<string> aiPhrasePrompt_ {};
         // The list of fixed transition phrases.
         shared_ptr<vector<string>> fixedPhraseList_ {};
-        // The method for generating transition phrases.\\ Valid values:\\ aiGenerated: model-generated.\\ fixedPhrase: fixed phrase.
+        // The method for generating transition phrases.\ Valid values:\ aiGenerated: model-generated.\ fixedPhrase: fixed phrase.
         shared_ptr<string> phraseSource_ {};
         // Specifies whether to enable transition phrases.
         shared_ptr<bool> transitionSwitch_ {};
@@ -994,11 +994,11 @@ namespace Models
       protected:
         // The list of operations to execute during continuous silence.
         shared_ptr<vector<SilenceDetectionConfig::FallbackControlParamsList>> fallbackControlParamsList_ {};
-        // The maximum number of continuous silence rounds before hanging up.\\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
+        // The maximum number of continuous silence rounds before hanging up.\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
         shared_ptr<int32_t> maxRepeats_ {};
         // The silence prompt.
         shared_ptr<string> prompt_ {};
-        // The silence timeout period in milliseconds.\\ When the user remains silent beyond the specified value, the silence timeout script is played.\\ Valid values: 2000 to 10000.
+        // The silence timeout period in milliseconds.\ When the user remains silent beyond the specified value, the silence timeout script is played.\ Valid values: 2000 to 10000.
         shared_ptr<int32_t> timeout_ {};
       };
 
@@ -1087,10 +1087,10 @@ namespace Models
           shared_ptr<string> closingStatement_ {};
           // The list of custom interception keywords.
           shared_ptr<vector<string>> keywords_ {};
-          // The trigger type. Valid values:\\
-          // TurnLimit: Maximum number of interaction turns.\\
-          // IntelligentVoiceAssistant: Intelligent voice assistant.\\
-          // InteractiveVoiceResponse: Extension number transfer.\\
+          // The trigger type. Valid values:\
+          // TurnLimit: Maximum number of interaction turns.\
+          // IntelligentVoiceAssistant: Intelligent voice assistant.\
+          // InteractiveVoiceResponse: Extension number transfer.\
           // KeyWords: Custom interception.
           shared_ptr<string> triggerType_ {};
           // The maximum number of interaction turns before the hang-up action is executed. Valid values: 0 to 100. A value of 0 indicates that the hang-up action is not triggered when the turn limit is exceeded.
@@ -1245,7 +1245,7 @@ namespace Models
       shared_ptr<InteractionConfig::BargeInConfig> bargeInConfig_ {};
       // The hang-up configuration.
       shared_ptr<InteractionConfig::EndConversationConfig> endConversationConfig_ {};
-      // The delay before playing the initial greeting after the call is connected.\\
+      // The delay before playing the initial greeting after the call is connected.\
       // Unit: milliseconds.
       shared_ptr<int32_t> initialGreetingDelayMilliseconds_ {};
       // The silence detection configuration.

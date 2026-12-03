@@ -57,16 +57,16 @@ namespace Models
 
 
   protected:
-    // The system configuration name.\\
-    // callableTime: the outbound job window.\\
+    // The system configuration name.\
+    // callableTime: the outbound job window.\
     // calleeDailyAttemptLimit: the maximum number of daily calls to a single callee number.
     shared_ptr<string> name_ {};
-    // The configuration type ID.\\
-    // If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\\
+    // The configuration type ID.\
+    // If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\
     // If ObjectType is set to TENANT, this parameter specifies the tenant ID.
     shared_ptr<string> objectId_ {};
-    // The configuration type.\\
-    // INSTANCE: instance-level.\\
+    // The configuration type.\
+    // INSTANCE: instance-level.\
     // TENANT: tenant-level.
     shared_ptr<string> objectType_ {};
   };

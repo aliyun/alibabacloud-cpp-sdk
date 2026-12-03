@@ -877,8 +877,8 @@ namespace Models
         shared_ptr<string> aiPhrasePrompt_ {};
         // The list of fixed transition phrases.
         shared_ptr<vector<string>> fixedPhraseList_ {};
-        // The method for generating transition phrases. Valid values:\\
-        // - aiGenerated: AI-generated.\\
+        // The method for generating transition phrases. Valid values:\
+        // - aiGenerated: AI-generated.\
         // - fixedPhrase: Fixed phrase.
         shared_ptr<string> phraseSource_ {};
         // Specifies whether to enable transition phrases.
@@ -981,8 +981,8 @@ namespace Models
         shared_ptr<int32_t> maxRepeats_ {};
         // The silence prompt.
         shared_ptr<string> prompt_ {};
-        // The silence timeout in milliseconds.\\
-        // If the user remains silent beyond this value, the silence timeout prompt is played.\\
+        // The silence timeout in milliseconds.\
+        // If the user remains silent beyond this value, the silence timeout prompt is played.\
         // Valid values: 2000 to 10000.
         shared_ptr<int32_t> timeout_ {};
       };
@@ -1072,10 +1072,10 @@ namespace Models
           shared_ptr<string> closingStatement_ {};
           // The list of custom interception keywords.
           shared_ptr<vector<string>> keywords_ {};
-          // The trigger type. Valid values:\\
-          // - TurnLimit: Maximum interaction turns.\\
-          // - IntelligentVoiceAssistant: Intelligent voice assistant.\\
-          // - InteractiveVoiceResponse: Extension transfer.\\
+          // The trigger type. Valid values:\
+          // - TurnLimit: Maximum interaction turns.\
+          // - IntelligentVoiceAssistant: Intelligent voice assistant.\
+          // - InteractiveVoiceResponse: Extension transfer.\
           // - KeyWords: Custom interception.
           shared_ptr<string> triggerType_ {};
           // The maximum number of interaction turns before hanging up. Valid values: 0 to 100. A value of 0 indicates that the turn limit is disabled.

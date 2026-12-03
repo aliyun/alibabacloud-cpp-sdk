@@ -2461,6 +2461,146 @@ ListAsrModelsResponse Client::listAsrModels(const ListAsrModelsRequest &request)
 }
 
 /**
+ * @summary Retrieves the details of an instance.
+ *
+ * @param tmpReq ListCallDetailRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCallDetailRecordsResponse
+ */
+ListCallDetailRecordsResponse Client::listCallDetailRecordsWithOptions(const ListCallDetailRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListCallDetailRecordsShrinkRequest request = ListCallDetailRecordsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDispositionCodes()) {
+    request.setDispositionCodesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDispositionCodes(), "DispositionCodes", "json"));
+  }
+
+  if (!!tmpReq.hasDispositionReasons()) {
+    request.setDispositionReasonsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDispositionReasons(), "DispositionReasons", "json"));
+  }
+
+  if (!!tmpReq.hasLabelSearch()) {
+    request.setLabelSearchShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLabelSearch(), "LabelSearch", "json"));
+  }
+
+  if (!!tmpReq.hasSessionIds()) {
+    request.setSessionIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSessionIds(), "SessionIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessChannelId()) {
+    query["AccessChannelId"] = request.getAccessChannelId();
+  }
+
+  if (!!request.hasAccessChannelType()) {
+    query["AccessChannelType"] = request.getAccessChannelType();
+  }
+
+  if (!!request.hasCallee()) {
+    query["Callee"] = request.getCallee();
+  }
+
+  if (!!request.hasCaller()) {
+    query["Caller"] = request.getCaller();
+  }
+
+  if (!!request.hasCaseId()) {
+    query["CaseId"] = request.getCaseId();
+  }
+
+  if (!!request.hasDispositionCodesShrink()) {
+    query["DispositionCodes"] = request.getDispositionCodesShrink();
+  }
+
+  if (!!request.hasDispositionReasonsShrink()) {
+    query["DispositionReasons"] = request.getDispositionReasonsShrink();
+  }
+
+  if (!!request.hasDraftVersion()) {
+    query["DraftVersion"] = request.getDraftVersion();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasIncludeTranscripts()) {
+    query["IncludeTranscripts"] = request.getIncludeTranscripts();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasLabelSearchShrink()) {
+    query["LabelSearch"] = request.getLabelSearchShrink();
+  }
+
+  if (!!request.hasMaxTalkTurns()) {
+    query["MaxTalkTurns"] = request.getMaxTalkTurns();
+  }
+
+  if (!!request.hasMinTalkTurns()) {
+    query["MinTalkTurns"] = request.getMinTalkTurns();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProductCode()) {
+    query["ProductCode"] = request.getProductCode();
+  }
+
+  if (!!request.hasScriptId()) {
+    query["ScriptId"] = request.getScriptId();
+  }
+
+  if (!!request.hasSessionIdsShrink()) {
+    query["SessionIds"] = request.getSessionIdsShrink();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasTaskCompleted()) {
+    query["TaskCompleted"] = request.getTaskCompleted();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListCallDetailRecords"},
+    {"version" , "2025-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCallDetailRecordsResponse>();
+}
+
+/**
+ * @summary Retrieves the details of an instance.
+ *
+ * @param request ListCallDetailRecordsRequest
+ * @return ListCallDetailRecordsResponse
+ */
+ListCallDetailRecordsResponse Client::listCallDetailRecords(const ListCallDetailRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCallDetailRecordsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries a list of outbound campaigns.
  *
  * @description ****
