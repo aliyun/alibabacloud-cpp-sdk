@@ -117,11 +117,11 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> phoneNumber_ {};
     // The pre-validated phone number.
-    // > This parameter is deprecated.
+    // > **[Deprecated]**
     shared_ptr<string> preValidateId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The display name of the phone number.
+    // The name of the phone number.
     // 
     // This parameter is required.
     shared_ptr<string> verifiedName_ {};

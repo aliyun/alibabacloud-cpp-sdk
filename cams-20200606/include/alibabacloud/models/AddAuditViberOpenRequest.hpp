@@ -153,9 +153,9 @@ namespace Models
 
 
       protected:
-        // The company phone number.
+        // The company telephone number.
         shared_ptr<string> companyTelNumber_ {};
-        // The title of the company phone number.
+        // The title of the company telephone.
         shared_ptr<string> companyTelTitle_ {};
       };
 
@@ -430,7 +430,7 @@ namespace Models
       shared_ptr<string> businessAccountName_ {};
       // The registration number of the business license.
       shared_ptr<string> businessLicenseRegistrationNumber_ {};
-      // A list of company addresses.
+      // The list of company addresses.
       shared_ptr<vector<AuditRecord::CompanyAddress>> companyAddress_ {};
       // The English name of the company.
       shared_ptr<string> companyEnglishName_ {};
@@ -442,45 +442,45 @@ namespace Models
       shared_ptr<string> companyProfile_ {};
       // The country where the company is registered.
       shared_ptr<string> companyRegisteredCountry_ {};
-      // A list of company phone number objects.
+      // The list of company telephone objects.
       shared_ptr<vector<AuditRecord::CompanyTel>> companyTel_ {};
       // The complete address of the headquarters.
       shared_ptr<string> completeAddressOfHeadquarters_ {};
-      // The email address of the contact person.
+      // The email address of the contact.
       shared_ptr<string> contactEmail_ {};
       // The email address.
       shared_ptr<string> contactMail_ {};
-      // The name of the contact person.
+      // The name of the contact.
       shared_ptr<string> contactName_ {};
-      // The phone number of the contact person.
+      // The phone number of the contact.
       shared_ptr<string> contactPhone_ {};
-      // The position of the contact person.
+      // The position of the contact.
       shared_ptr<string> contactPosition_ {};
-      // Specifies whether to enable auto-reply.
+      // Specifies whether auto-reply is enabled.
       shared_ptr<string> enableAutoReply_ {};
-      // A description of the industry.
+      // The industry description.
       shared_ptr<string> industryDescription_ {};
       // The industry involved.
       shared_ptr<string> industryInvolved_ {};
       // The letter of guarantee.
       shared_ptr<string> letterGuarantee_ {};
-      // A list of logos.
+      // The list of logos.
       shared_ptr<vector<string>> logo_ {};
-      // A list of destination countries/regions for messages.
+      // The list of message destination countries.
       shared_ptr<vector<string>> messageDestinationCountry_ {};
-      // A list of destination countries/regions for international messages.
+      // The list of international destination countries for messages.
       shared_ptr<vector<string>> messageDestinationInternationalCountry_ {};
-      // The introduction in the message dialog box.
+      // The introduction to the message dialog box.
       shared_ptr<string> messageDialogueIntroduction_ {};
-      // The date when messaging is enabled.
+      // The message activation date in the YYYY-MM-DD format.
       shared_ptr<string> messageEnableDate_ {};
       // The name of the message session.
       shared_ptr<string> messageSessionName_ {};
-      // Other letters of guarantee.
+      // The other letter of guarantee.
       shared_ptr<string> otherLetterGuarantee_ {};
-      // The content of the reply.
+      // The reply content.
       shared_ptr<string> replyContent_ {};
-      // The website address.
+      // The web address.
       shared_ptr<string> webAddress_ {};
     };
 
@@ -535,7 +535,7 @@ namespace Models
     shared_ptr<AddAuditViberOpenRequest::AuditRecord> auditRecord_ {};
     // The audit result.
     shared_ptr<string> auditResult_ {};
-    // The Space ID of the ISV sub-customer.
+    // The space ID of the ISV sub-customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};

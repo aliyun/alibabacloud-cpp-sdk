@@ -172,9 +172,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> adAccountId_ {};
-    // Indicates whether this is the last batch of data.
+    // The flag that indicates whether this is the last batch.
     shared_ptr<bool> batchLastFlag_ {};
-    // The space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+    // The SpaceId of the ISV sub-customer.
+    // 
+    // - The instance ID of the direct customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
@@ -182,16 +184,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> customAudienceId_ {};
-    // The estimated total number of users.
+    // The estimated number of phone numbers.
     shared_ptr<int64_t> estimatedNumTotal_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The Page ID for Messenger.
+    // The PageId of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // A list of users.
+    // The list of users.
     // 
     // This parameter is required.
     shared_ptr<vector<AddCustomAudienceUserRequest::Users>> users_ {};

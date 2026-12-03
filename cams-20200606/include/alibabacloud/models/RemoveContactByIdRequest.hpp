@@ -79,7 +79,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> contactId_ {};
-    // The contact group ID.
+    // The group ID.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};

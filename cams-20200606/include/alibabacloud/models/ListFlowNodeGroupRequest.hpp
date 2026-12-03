@@ -80,7 +80,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of records per page.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int64_t> pageSize_ {};

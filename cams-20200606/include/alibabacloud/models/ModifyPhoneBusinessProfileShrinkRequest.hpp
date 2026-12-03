@@ -157,11 +157,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> phoneNumber_ {};
-    // The profile picture URL.
+    // The URL of the profile picture.
     shared_ptr<string> profilePictureUrl_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The industry vertical.
+    // The industry.
     shared_ptr<string> vertical_ {};
     // The websites.
     shared_ptr<string> websitesShrink_ {};

@@ -100,7 +100,7 @@ namespace Models
       shared_ptr<string> accountId_ {};
       // The connection status.
       shared_ptr<string> connectionStatus_ {};
-      // The current page ID.
+      // The page ID.
       shared_ptr<string> pageId_ {};
       // The page name.
       shared_ptr<string> pageName_ {};
@@ -153,7 +153,7 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -163,7 +163,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Indicates whether the call was successful.
     // - **true**: The call was successful.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};

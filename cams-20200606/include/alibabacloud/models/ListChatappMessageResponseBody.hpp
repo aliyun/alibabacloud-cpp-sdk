@@ -298,29 +298,29 @@ namespace Models
 
 
     protected:
-      // The business phone number.
+      // The business number.
       shared_ptr<string> businessNumber_ {};
       // The channel type.
       shared_ptr<string> channelType_ {};
-      // The name of the message receiving status.
+      // The name of the message reception status.
       shared_ptr<string> clientAcceptStatusName_ {};
       // The message read status.
       shared_ptr<string> clientReadStatus_ {};
-      // The message read status name.
+      // The name of the message read status.
       shared_ptr<string> clientReadStatusName_ {};
       // The conversation ID.
       shared_ptr<string> conversationId_ {};
-      // The inbound or outbound message type.
+      // The upstream or downstream message type.
       shared_ptr<string> eventAction_ {};
-      // The name of the inbound or outbound message type. Valid values:
+      // The name of the upstream or downstream message. Valid values:
       // 
-      // - DOWN: outbound message.
+      // - DOWN: downstream message.
       // 
-      // - UP: inbound message.
+      // - UP: upstream message.
       shared_ptr<string> eventActionName_ {};
       // The fallback content.
       shared_ptr<string> failBackContent_ {};
-      // Indicates whether the message falls back to SMS. Valid values:
+      // Specifies whether the message falls back to SMS. Valid values:
       // 
       // - Y: Yes.
       // 
@@ -338,15 +338,15 @@ namespace Models
       shared_ptr<string> messageSource_ {};
       // The message status.
       shared_ptr<string> messageStatus_ {};
-      // The message status name.
+      // The name of the message status.
       shared_ptr<string> messageStatusName_ {};
       // The message type.
       shared_ptr<string> messageType_ {};
-      // The message type name.
+      // The name of the message type.
       shared_ptr<string> messageTypeName_ {};
       // The month of the message.
       shared_ptr<string> month_ {};
-      // The sending time.
+      // The sending time in ISO 8601 format, including the time zone offset.
       shared_ptr<string> sendTime_ {};
       // The template code.
       shared_ptr<string> templateCode_ {};
@@ -409,9 +409,9 @@ namespace Models
   protected:
     // The access denied details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
+    // The request status code.
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -421,9 +421,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

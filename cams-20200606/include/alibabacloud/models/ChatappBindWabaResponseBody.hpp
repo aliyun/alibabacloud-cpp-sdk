@@ -79,7 +79,7 @@ namespace Models
     protected:
       // The customer space ID.
       shared_ptr<string> custSpaceId_ {};
-      // waba Id。
+      // The WABA ID.
       shared_ptr<string> wabaId_ {};
     };
 
@@ -130,11 +130,11 @@ namespace Models
 
 
   protected:
-    // The access denied detail.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};

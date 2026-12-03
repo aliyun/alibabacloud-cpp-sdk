@@ -157,26 +157,26 @@ namespace Models
     // 
     // - **auditing**: Under review.
     // 
-    // - **unaudit**: Review suspended.
+    // - **unaudit**: Review paused.
     shared_ptr<string> auditStatus_ {};
     // The category of the template.
     shared_ptr<string> category_ {};
     // The code of the template.
     shared_ptr<string> code_ {};
-    // The space ID of the ISV sub-customer, or the instance ID of a direct customer.
+    // The space ID of the ISV sub-customer or the instance ID of the direct customer.
     shared_ptr<string> custSpaceId_ {};
-    // The WabaId of the ISV customer.
+    // The WABA ID of the ISV customer.
     // 
-    // > This is a deprecated parameter. Use CustSpaceId instead.
+    // > **[Deprecated]** This parameter is deprecated. Use CustSpaceId instead.
     shared_ptr<string> custWabaId_ {};
-    // The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
+    // The verification code of the ISV, which is used to verify whether the RAM user is authorized by the ISV.
     shared_ptr<string> isvCode_ {};
     // The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
     shared_ptr<string> language_ {};
     // The name of the template.
     shared_ptr<string> name_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pagination settings.
+    // The pagination parameters.
     shared_ptr<string> pageShrink_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

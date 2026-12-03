@@ -123,7 +123,7 @@ namespace Models
   protected:
     // The Meta ad account ID.
     shared_ptr<string> adAccountId_ {};
-    // The Space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of the direct customers. This is the channel ID. Find the ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+    // The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
@@ -132,11 +132,11 @@ namespace Models
     // The name of the custom audience.
     shared_ptr<string> customAudienceName_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pagination settings.
+    // The pagination information.
     // 
     // This parameter is required.
     shared_ptr<string> pageShrink_ {};
-    // The Page ID for Messenger.
+    // The Page ID of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the
+    // The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the
     // <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)
     // <props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList)
     // page.
@@ -94,9 +94,9 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> encryptionPublicKey_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The phone number. You can view the phone number on the
+    // The phone number. You can view the phone number on the **Management** > **WABA Management** > **Phone Number Management** page in the
     // <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)
-    // <props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList)> **Manage** > **WABA Management** > **Number Management** page.
+    // <props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) console.
     // 
     // This parameter is required.
     shared_ptr<string> phoneNumber_ {};

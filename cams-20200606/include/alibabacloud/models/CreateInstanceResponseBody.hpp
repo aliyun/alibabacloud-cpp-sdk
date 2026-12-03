@@ -115,15 +115,15 @@ namespace Models
     protected:
       // The channel type.
       shared_ptr<string> channelType_ {};
-      // The description of the instance.
+      // The instance description.
       shared_ptr<string> instanceDescription_ {};
-      // The ID of the instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The name of the instance.
+      // The instance name.
       shared_ptr<int64_t> instanceName_ {};
-      // The ID of the region where the resource is located.
+      // The region to which the resource belongs.
       shared_ptr<string> resourceRegionId_ {};
-      // The time when the request was submitted.
+      // The submission time.
       shared_ptr<string> submitTime_ {};
     };
 
@@ -174,17 +174,19 @@ namespace Models
 
 
   protected:
-    // Details of the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code. A value of `OK` indicates that the request was successful.
+    // The status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned data object.
+    // The returned data.
     shared_ptr<CreateInstanceResponseBody::Data> data_ {};
-    // The error message returned if the request fails.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. A value of `true` indicates success and `false` indicates failure.
+    // Specifies whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

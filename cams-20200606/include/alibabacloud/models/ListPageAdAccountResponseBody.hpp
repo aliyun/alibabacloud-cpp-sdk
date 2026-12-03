@@ -102,7 +102,7 @@ namespace Models
       shared_ptr<string> adAccountName_ {};
       // The currency.
       shared_ptr<string> currency_ {};
-      // The PageId of Messenger.
+      // The Page ID of Messenger.
       shared_ptr<string> pageId_ {};
     };
 
@@ -153,13 +153,13 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
-    // - For other error codes, refer to [Error codes](https://help.aliyun.com/document_detail/196974.html).
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
     // The returned data object.
     shared_ptr<vector<ListPageAdAccountResponseBody::Data>> data_ {};
@@ -167,7 +167,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
     // - true: Successful.
     // 

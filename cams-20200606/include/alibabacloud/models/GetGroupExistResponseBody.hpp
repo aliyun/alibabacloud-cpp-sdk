@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
     shared_ptr<string> code_ {};

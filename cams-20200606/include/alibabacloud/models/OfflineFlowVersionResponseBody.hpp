@@ -94,9 +94,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The response content.
+    // The returned data.
     Darabonba::Json response_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Specifies whether the operation is successful. Valid values:
     // 
     // - true: Successful.
     // 

@@ -89,7 +89,7 @@ namespace Models
 
 
       protected:
-        // The group member number.
+        // The group member.
         shared_ptr<string> participantNumber_ {};
       };
 
@@ -165,11 +165,11 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code. Valid values:
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};

@@ -107,14 +107,14 @@ namespace Models
     shared_ptr<string> bizCode_ {};
     // The business extension information. Default value: an empty collection.
     shared_ptr<string> bizExtendShrink_ {};
-    // The imported flow DSL data, which is a JSON-formatted string. You can arrange flow components on the canvas in the flow orchestration console in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export a JSON data file for viewing.
+    // The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export and view it as a JSON data file.
     shared_ptr<string> flowViewModel_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The flow remarks.
+    // The remark of the flow.
     shared_ptr<string> remark_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The flow title.
+    // The title of the flow.
     shared_ptr<string> title_ {};
   };
 

@@ -98,16 +98,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> adAccountId_ {};
-    // The campaign ID.
+    // The budget ID.
     // 
     // This parameter is required.
     shared_ptr<string> campaignId_ {};
-    // The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+    // The Space ID of the ISV sub-customer or the instance ID of the direct customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The Page ID of Messenger.
+    // The Messenger Page ID.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

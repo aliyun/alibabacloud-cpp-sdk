@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The details of the permission verification failure.
+    // The details of the permission check failure.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The result. OK indicates success.
+    // The result code. A value of OK indicates a successful response.
     shared_ptr<string> code_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

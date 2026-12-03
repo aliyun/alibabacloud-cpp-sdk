@@ -112,28 +112,29 @@ namespace Models
 
 
   protected:
-    // The phone number associated with the business account.
+    // The mobile phone number.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
-    // The channel type. Valid value:
+    // The channel type. Valid values:
     // 
     // - **WHATSAPP**
     // 
-    // > Currently, only the WhatsApp channel type is supported.
+    // 
+    // > Currently, only WhatsApp channel messages are supported.
     shared_ptr<string> channelType_ {};
-    // The SpaceId or instance ID of the ISV sub-customer, which is the channel ID. Find it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
-    // The group description.
+    // The description of the group.
     shared_ptr<string> description_ {};
-    // The link to the WhatsApp group.
+    // The Telegram group link.
     shared_ptr<string> groupLink_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The group title.
+    // The title of the group.
     shared_ptr<string> subject_ {};
   };
 

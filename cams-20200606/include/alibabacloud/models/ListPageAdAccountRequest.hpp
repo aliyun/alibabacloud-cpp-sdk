@@ -80,7 +80,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The PageId of Messenger.
+    // The Page ID of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

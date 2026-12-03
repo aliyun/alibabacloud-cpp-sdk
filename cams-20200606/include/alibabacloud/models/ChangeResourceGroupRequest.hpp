@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The target resource group.
+    // The destination resource group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};

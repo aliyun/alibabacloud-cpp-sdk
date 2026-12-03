@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_ANY_TO_JSON(AuthInternationalRateEligibility, authInternationalRateEligibility_);
         DARABONBA_PTR_TO_JSON(BusinessId, businessId_);
         DARABONBA_PTR_TO_JSON(BusinessName, businessName_);
+        DARABONBA_PTR_TO_JSON(CanSyncTemplate, canSyncTemplate_);
         DARABONBA_PTR_TO_JSON(Currency, currency_);
         DARABONBA_PTR_TO_JSON(Id, id_);
         DARABONBA_PTR_TO_JSON(IsOnBizApp, isOnBizApp_);
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_ANY_FROM_JSON(AuthInternationalRateEligibility, authInternationalRateEligibility_);
         DARABONBA_PTR_FROM_JSON(BusinessId, businessId_);
         DARABONBA_PTR_FROM_JSON(BusinessName, businessName_);
+        DARABONBA_PTR_FROM_JSON(CanSyncTemplate, canSyncTemplate_);
         DARABONBA_PTR_FROM_JSON(Currency, currency_);
         DARABONBA_PTR_FROM_JSON(Id, id_);
         DARABONBA_PTR_FROM_JSON(IsOnBizApp, isOnBizApp_);
@@ -79,8 +81,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->accountReviewStatus_ == nullptr
-        && this->authInternationalRateEligibility_ == nullptr && this->businessId_ == nullptr && this->businessName_ == nullptr && this->currency_ == nullptr && this->id_ == nullptr
-        && this->isOnBizApp_ == nullptr && this->marketingMessageLiteStatus_ == nullptr && this->messageTemplateNamespace_ == nullptr && this->name_ == nullptr && this->primaryBusinessLocation_ == nullptr; };
+        && this->authInternationalRateEligibility_ == nullptr && this->businessId_ == nullptr && this->businessName_ == nullptr && this->canSyncTemplate_ == nullptr && this->currency_ == nullptr
+        && this->id_ == nullptr && this->isOnBizApp_ == nullptr && this->marketingMessageLiteStatus_ == nullptr && this->messageTemplateNamespace_ == nullptr && this->name_ == nullptr
+        && this->primaryBusinessLocation_ == nullptr; };
       // accountReviewStatus Field Functions 
       bool hasAccountReviewStatus() const { return this->accountReviewStatus_ != nullptr;};
       void deleteAccountReviewStatus() { this->accountReviewStatus_ = nullptr;};
@@ -109,6 +112,13 @@ namespace Models
       void deleteBusinessName() { this->businessName_ = nullptr;};
       inline string getBusinessName() const { DARABONBA_PTR_GET_DEFAULT(businessName_, "") };
       inline Data& setBusinessName(string businessName) { DARABONBA_PTR_SET_VALUE(businessName_, businessName) };
+
+
+      // canSyncTemplate Field Functions 
+      bool hasCanSyncTemplate() const { return this->canSyncTemplate_ != nullptr;};
+      void deleteCanSyncTemplate() { this->canSyncTemplate_ = nullptr;};
+      inline bool getCanSyncTemplate() const { DARABONBA_PTR_GET_DEFAULT(canSyncTemplate_, false) };
+      inline Data& setCanSyncTemplate(bool canSyncTemplate) { DARABONBA_PTR_SET_VALUE(canSyncTemplate_, canSyncTemplate) };
 
 
       // currency Field Functions 
@@ -161,26 +171,25 @@ namespace Models
 
 
     protected:
-      // The account review status. Valid values:
-      // 
-      // - `PENDING`: The account is under review.
-      // 
-      // - `APPROVED`: The account is approved.
-      // 
-      // - `REJECTED`: The account is rejected.
-      // 
-      // - `DISABLED`: The account is disabled.
+      // The WABA review status. Valid values:
+      // - PENDING: Pending review.
+      // - APPROVED: Approved.
+      // - REJECTED: Rejected.
+      // - DISABLED: Disabled.
       shared_ptr<string> accountReviewStatus_ {};
-      // Details about the WABA account.
+      // The WABA-related information.
       Darabonba::Json authInternationalRateEligibility_ {};
-      // The Business platform ID.
+      // The ID of the Business platform.
       shared_ptr<string> businessId_ {};
-      // The Business platform name.
+      // The name of the Business platform.
       shared_ptr<string> businessName_ {};
+      // Indicates whether templates can be synchronized.
+      shared_ptr<bool> canSyncTemplate_ {};
       // The currency.
       shared_ptr<string> currency_ {};
       // The WABA account ID.
       shared_ptr<string> id_ {};
+      // Indicates whether the phone number is being used in the WhatsApp Business app.
       shared_ptr<string> isOnBizApp_ {};
       // The MML status.
       shared_ptr<string> marketingMessageLiteStatus_ {};
@@ -188,7 +197,7 @@ namespace Models
       shared_ptr<string> messageTemplateNamespace_ {};
       // The WABA account name.
       shared_ptr<string> name_ {};
-      // The international rate capability qualification.
+      // The international rate capability eligibility.
       shared_ptr<string> primaryBusinessLocation_ {};
     };
 
@@ -239,25 +248,23 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - A value of `OK` indicates the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<QueryChatappBindWabaResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful:
-    // 
-    // - `true`: The request was successful.
-    // 
-    // - `false`: The request failed.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

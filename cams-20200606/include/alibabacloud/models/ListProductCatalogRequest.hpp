@@ -116,14 +116,13 @@ namespace Models
     shared_ptr<string> after_ {};
     // The end position of the previous page for pagination.
     shared_ptr<string> before_ {};
-    // The ID of the business platform where the WABA is located. You can view the business platform ID in the Chat App Message Service console after WABA registration is complete.
+    // The ID of the business platform where the WhatsApp Business Account (WABA) is located. You can view the business platform ID in the Chat App Message Service console after the WABA registration is completed.
     // 
     // This parameter is required.
     shared_ptr<int64_t> businessId_ {};
     // The space ID of the ISV sub-customer.
     shared_ptr<string> custSpaceId_ {};
-    // The list of fields, separated by commas (,).
-    // For specific fields, see [Catalog fields](https://help.aliyun.com/document_detail/2579419.html).
+    // The list of fields. Separate multiple fields with commas (,). For specific fields, refer to [Catalog fields](https://help.aliyun.com/document_detail/2579419.html).
     shared_ptr<string> fields_ {};
     // The number of entries to query. Valid values: 1 to 1000.
     shared_ptr<int64_t> limit_ {};

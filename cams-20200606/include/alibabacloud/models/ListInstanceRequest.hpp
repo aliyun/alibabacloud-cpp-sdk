@@ -121,6 +121,7 @@ namespace Models
 
 
   protected:
+    // The binding ID.
     shared_ptr<string> bindId_ {};
     // The channel type. Valid values:
     // 
@@ -131,20 +132,21 @@ namespace Models
     // 
     // <props="intl">- **viber**
     shared_ptr<string> channelType_ {};
-    // The filter condition.
+    // The filter conditions.
     shared_ptr<string> filterStr_ {};
     // The instance ID. Only non-Alibaba Cloud hosts are supported.
     shared_ptr<string> instanceId_ {};
     // The instance name.
     shared_ptr<string> instanceName_ {};
+    // Specifies whether the instance is bound.
     shared_ptr<bool> isBind_ {};
     // The page number.
     shared_ptr<int64_t> pageIndex_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the enterprise resource group to which the instance belongs.
+    // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The submit time.
+    // The submission time. The format is YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> submitTime_ {};
   };
 

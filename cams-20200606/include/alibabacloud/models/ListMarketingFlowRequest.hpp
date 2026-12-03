@@ -142,20 +142,20 @@ namespace Models
 
 
   protected:
-    // The campaign code. You can use the system code or modify it to use a custom code.
+    // The operational activity code. You can use the system-generated code or modify it to use a custom code.
     shared_ptr<string> activityCode_ {};
     // The name of the node task instance.
     shared_ptr<string> activityName_ {};
-    // The campaign status.
+    // The operational activity status.
     shared_ptr<string> activityStatus_ {};
     // The business tenant code. Default value: ALICOM_OPAAS.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: "{}".
+    // The business extension information. Default value: {}.
     Darabonba::Json bizExtend_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number.
     shared_ptr<string> pageIndex_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<string> pageSize_ {};
     // The ID of the associated flow.
     shared_ptr<string> relatedFlowCode_ {};

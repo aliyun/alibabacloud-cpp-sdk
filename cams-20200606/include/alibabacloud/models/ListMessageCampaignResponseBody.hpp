@@ -135,21 +135,21 @@ namespace Models
 
 
     protected:
-      // The ID of the Meta ad account.
+      // The Meta ad account ID.
       shared_ptr<string> adAccountId_ {};
       // The budget.
       shared_ptr<int64_t> budget_ {};
       // The budget type.
       shared_ptr<string> budgetType_ {};
-      // The campaign ID.
+      // The budget ID.
       shared_ptr<string> campaignId_ {};
-      // The name of the campaign.
+      // The budget name.
       shared_ptr<string> campaignName_ {};
-      // The time when the campaign was created.
+      // The creation time.
       shared_ptr<int64_t> createTime_ {};
-      // The Page ID for Messenger.
+      // The Page ID of Messenger.
       shared_ptr<string> pageId_ {};
-      // The status of the campaign.
+      // The budget status.
       shared_ptr<string> status_ {};
     };
 
@@ -208,11 +208,11 @@ namespace Models
 
 
   protected:
-    // Details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - A value of OK indicates that the request was successful.
+    // - OK: The request was successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -224,11 +224,11 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: successful.
+    // - true: The operation was successful.
     // 
-    // - false: failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> total_ {};
   };
 

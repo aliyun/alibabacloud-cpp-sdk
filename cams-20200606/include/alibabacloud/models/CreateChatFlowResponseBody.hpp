@@ -98,7 +98,7 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -110,7 +110,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The response data.
     Darabonba::Json response_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
     // - true: Successful.
     // 

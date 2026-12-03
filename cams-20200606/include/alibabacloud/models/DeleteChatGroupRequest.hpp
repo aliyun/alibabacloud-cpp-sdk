@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The business phone number.
+    // The business number.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
@@ -102,9 +102,9 @@ namespace Models
     // 
     // - **WHATSAPP**
     // 
-    // > Only the WhatsApp channel type is supported.
+    // > Currently, only WhatsApp channel messages are supported.
     shared_ptr<string> channelType_ {};
-    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};

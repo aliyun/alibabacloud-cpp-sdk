@@ -84,9 +84,9 @@ namespace Models
 
 
   protected:
-    // The flow code. You can view the flow code in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+    // The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
     shared_ptr<string> flowCode_ {};
-    // The unique ID of the setting. You can obtain this ID by calling the [ReadChatFlowLogSetting](https://help.aliyun.com/document_detail/2937212.html) operation.
+    // The unique ID of the settings. You can obtain the unique ID by calling the [ReadChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/ReadChatFlowLogSetting) operation.
     shared_ptr<int64_t> id_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
@@ -94,9 +94,9 @@ namespace Models
     // The log enabling status. Valid values:
     // - ENABLED: Enables log writing.
     // 
-    // - DISABLED: Disables log writing but retains the Simple Log Service log instance.
+    // - DISABLED: Disables log writing and retains the Simple Log Service instance.
     // 
-    // - DELETED: Disables log writing and deletes the Simple Log Service log instance.
+    // - DELETED: Disables log writing and deletes the Simple Log Service instance.
     shared_ptr<string> status_ {};
   };
 

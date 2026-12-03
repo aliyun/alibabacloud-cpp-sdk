@@ -139,13 +139,13 @@ namespace Models
   protected:
     // The business tenant code. Default value: ALICOM_OPAAS.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: "{}".
+    // The business extension information. Default value: {}.
     Darabonba::Json bizExtend_ {};
     // The query conditions.
     shared_ptr<string> condition_ {};
     // The country names.
     shared_ptr<vector<string>> countryNames_ {};
-    // The end time.
+    // The end time in the YYYY-MM-DD format.
     shared_ptr<string> endDate_ {};
     // The group ID.
     shared_ptr<string> groupId_ {};
@@ -154,7 +154,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time.
+    // The start time in the YYYY-MM-DD format.
     shared_ptr<string> startDate_ {};
   };
 

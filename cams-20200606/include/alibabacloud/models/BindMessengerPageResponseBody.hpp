@@ -89,7 +89,7 @@ namespace Models
     protected:
       // The connection status.
       shared_ptr<string> connectionStatus_ {};
-      // The current page ID.
+      // The current page number.
       shared_ptr<string> pageId_ {};
       // The page name.
       shared_ptr<string> pageName_ {};
@@ -142,7 +142,7 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     shared_ptr<string> code_ {};

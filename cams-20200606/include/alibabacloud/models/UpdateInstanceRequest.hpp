@@ -112,17 +112,17 @@ namespace Models
 
 
   protected:
-    // The contact email address.
+    // The email address of the contact.
     shared_ptr<string> contactMail_ {};
-    // The country code.
+    // The country code ID.
     // 
-    // > For a list of country codes, see [Country Codes](https://help.aliyun.com/document_detail/608210.html).
+    // > For detailed country codes, refer to [Country codes](https://help.aliyun.com/document_detail/608210.html).
     shared_ptr<string> countryId_ {};
-    // The Facebook Business Manager ID.
+    // fb bmId
     shared_ptr<string> facebookBmId_ {};
     // The description of the instance.
     shared_ptr<string> instanceDescription_ {};
-    // The ID of the instance.
+    // The instance ID, which uniquely identifies the instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -130,11 +130,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceName_ {};
-    // Specifies whether to enable automatic audit confirmation.
+    // Specifies whether to automatically confirm.
     shared_ptr<string> isConfirmAudit_ {};
-    // The URL of the Independent Software Vendor (ISV) agreement file.
+    // The ISV/client agreement file name.
     shared_ptr<string> isvTerms_ {};
-    // The company address.
+    // The enterprise address.
     shared_ptr<string> officeAddress_ {};
   };
 

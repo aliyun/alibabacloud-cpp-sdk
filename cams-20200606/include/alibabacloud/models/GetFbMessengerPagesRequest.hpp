@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The token of the Meta public page.
+    // The token for the Meta public page.
     // 
     // This parameter is required.
     shared_ptr<string> accessToken_ {};

@@ -80,7 +80,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The phone number.
+    // The mobile phone number.
     // 
     // This parameter is required.
     shared_ptr<string> phoneNumber_ {};

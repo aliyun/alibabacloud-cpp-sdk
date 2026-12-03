@@ -149,52 +149,55 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow Facebook to automatically change the template category (to improve the template approval rate). This property is valid only when TemplateType is set to WHATSAPP.
-    // >Notice: This property has been deprecated. WhatsApp no longer supports this property.</notice>
+    // Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.
     shared_ptr<bool> allowCategoryChange_ {};
-    // WhatsApp template category. Valid values:
+    // The template category.
+    // <details>
+    // <summary>Valid values for WHATSAPP</summary>
+    //  
+    // - AUTHENTICATION
     // 
-    // - **UTILITY**: transaction-related.
+    // > The body must contain a verificationCode variable.
+    // - UTILITY
+    // - MARKETING
     // 
-    // - **MARKETING**: marketing.
+    // </details>
+    // <details>
+    // <summary>Valid values for VIBER</summary>
+    //  
+    // - AUTHENTICATION
     // 
-    // - **AUTHENTICATION**: identity verification.
+    // > The body must contain a pin variable.
+    // - UTILITY
+    // - MARKETING
     // 
-    // Viber template category. Valid values:
-    // 
-    // - **UTILITY**: transaction-related.
-    // 
-    // - **MARKETING**: marketing.
-    // 
-    // - **AUTHENTICATION**: identity verification.
+    // </details>
     // 
     // This parameter is required.
     shared_ptr<string> category_ {};
-    // Specifies whether to pause template sending when a Utility template is changed to Marketing type. This property is valid only for WhatsApp templates.
+    // Specifies whether to pause sending the template when a utility template is changed to a marketing template.
     shared_ptr<bool> categoryChangePaused_ {};
-    // The list of message template components.
-    // 
-    // > When Category=AUTHENTICATION, Components cannot contain nodes with Type=HEADER. When Type=BODY or FOOTER, the Text content must be empty.
+    // The template content.
     // 
     // This parameter is required.
     shared_ptr<string> componentsShrink_ {};
-    // The SpaceId of the ISV sub-customer or the direct customer instance ID.
+    // The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
     shared_ptr<string> custSpaceId_ {};
-    // The ISV customer WabaId.
-    // 
-    // > Deprecated parameter. Use CustSpaceId instead.
+    // The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.
     shared_ptr<string> custWabaId_ {};
-    // The example for creating the template.
+    // The variables in key-value format.
     shared_ptr<string> exampleShrink_ {};
-    // The ISV verification code, used to verify whether the sub-account is authorized by the ISV.
+    // The ISV verification code used to verify whether the RAM user is authorized by the ISV.
     shared_ptr<string> isvCode_ {};
-    // The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+    // The language.
     // 
     // This parameter is required.
     shared_ptr<string> language_ {};
-    // The time-to-live (TTL) for template messages in WhatsApp.
-    // - AUTHENTICATION: valid values range from 30 to 900. 
-    // - UTILITY: valid values range from 30 to 43200.
+    // The validity period of the template message sent in WhatsApp.
+    // > Valid values:
+    // > - AUTHENTICATION: 30 to 900
+    // > - UTILITY: 30 to 43200
+    // > - MARKETING: 43200 to 2592000
     shared_ptr<int32_t> messageSendTtlSeconds_ {};
     // The template name.
     // 
@@ -202,11 +205,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // productSetId
     shared_ptr<string> productSetId_ {};
-    // The templatetype. Valid values:
-    // 
-    // - **WHATSAPP**
-    // 
-    // - **VIBER**
+    // The templatetype.
     // 
     // This parameter is required.
     shared_ptr<string> templateType_ {};

@@ -143,11 +143,11 @@ namespace Models
     protected:
       // The business account name.
       shared_ptr<string> businessAccountName_ {};
-      // The destination country or region ID.
+      // The ID of the destination country or region.
       shared_ptr<vector<string>> destinationCountryId_ {};
-      // The destination country or region ID.
+      // The ID of the destination country or region.
       shared_ptr<vector<string>> destinationInternationalCountryId_ {};
-      // The industry involved.
+      // The involved industry.
       shared_ptr<string> industryInvolved_ {};
       // The collection of destination countries or regions.
       shared_ptr<vector<string>> messageDestinationCountry_ {};
@@ -206,11 +206,11 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -218,9 +218,9 @@ namespace Models
     shared_ptr<vector<ListViberServiceMessageResponseBody::Data>> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The request ID. This is used for troubleshooting when an error occurs.
+    // The request ID. You can use this ID to troubleshoot issues when errors occur.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
     // - true: Successful.
     // 

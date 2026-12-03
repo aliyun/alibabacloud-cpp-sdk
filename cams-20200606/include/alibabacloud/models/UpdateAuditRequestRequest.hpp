@@ -161,9 +161,9 @@ namespace Models
 
 
       protected:
-        // Company phone number.
+        // The company telephone number.
         shared_ptr<string> companyTelNumber_ {};
-        // Phone number title.
+        // The telephone number title.
         shared_ptr<string> companyTelTitle_ {};
       };
 
@@ -205,9 +205,9 @@ namespace Models
 
 
       protected:
-        // Company address.
+        // The company address.
         shared_ptr<string> companyAddress_ {};
-        // Company address title.
+        // The company address title.
         shared_ptr<string> companyAddressTitle_ {};
       };
 
@@ -454,69 +454,69 @@ namespace Models
 
 
     protected:
-      // Age limit.
+      // The age limit.
       shared_ptr<string> ageLimit_ {};
-      // Application reason.
+      // The reason for the application.
       shared_ptr<string> applyReason_ {};
-      // Business account name.
+      // The business account name.
       shared_ptr<string> businessAccountName_ {};
-      // Business license registration number.
+      // The business license registration number.
       shared_ptr<string> businessLicenseRegistrationNumber_ {};
-      // Company addresses.
+      // The company address.
       shared_ptr<vector<AuditRecord::CompanyAddress>> companyAddress_ {};
-      // Company English name.
+      // The English name of the company.
       shared_ptr<string> companyEnglishName_ {};
-      // Company legal name.
+      // The legal name of the company.
       shared_ptr<string> companyLegalName_ {};
-      // Company legal person name.
+      // The name of the legal representative of the company.
       shared_ptr<string> companyLegalPerson_ {};
-      // Company profile.
+      // The company profile.
       shared_ptr<string> companyProfile_ {};
-      // Company registered country or region.
+      // The country or region where the company is registered.
       shared_ptr<string> companyRegisteredCountry_ {};
-      // Company phone numbers.
+      // The company telephone number.
       shared_ptr<vector<AuditRecord::CompanyTel>> companyTel_ {};
-      // Complete address of headquarters.
+      // The complete address of the headquarters.
       shared_ptr<string> completeAddressOfHeadquarters_ {};
-      // Contact mailbox.
+      // The email address of the contact.
       shared_ptr<string> contactEmail_ {};
-      // Contact mailbox.
+      // The contact email address.
       shared_ptr<string> contactMail_ {};
-      // Contact name.
+      // The name of the contact.
       shared_ptr<string> contactName_ {};
-      // Contact phone number.
+      // The phone number of the contact.
       shared_ptr<string> contactPhone_ {};
-      // Contact position.
+      // The position of the contact.
       shared_ptr<string> contactPosition_ {};
-      // Enable auto-reply (this field is deprecated).
+      // Specifies whether to enable auto-reply. This field is deprecated.
       shared_ptr<string> enableAutoReply_ {};
-      // Industry description.
+      // The industry description.
       shared_ptr<string> industryDescription_ {};
-      // Industry involved.
+      // The industry to which the company belongs.
       shared_ptr<string> industryInvolved_ {};
-      // Letter of guarantee (download address).
+      // The letter of guarantee (download URL).
       shared_ptr<string> letterGuarantee_ {};
-      // Logo
+      // logo
       shared_ptr<vector<string>> logo_ {};
-      // Local destination countries or regions.
+      // The local destination countries or regions.
       shared_ptr<vector<string>> messageDestinationCountry_ {};
-      // International destination countries and regions.
+      // The international destination countries and regions.
       shared_ptr<vector<string>> messageDestinationInternationalCountry_ {};
-      // Commercial message dialogue introduction.
+      // The introduction to the business message dialogue.
       shared_ptr<string> messageDialogueIntroduction_ {};
-      // Commercial message enable date (GMT).
+      // The date on which business messaging is enabled (GMT time zone).
       shared_ptr<string> messageEnableDate_ {};
-      // Commercial message dialogue name.
+      // The business message session name.
       shared_ptr<string> messageSessionName_ {};
-      // Supplementary material address.
+      // The URL of the supplementary document.
       shared_ptr<string> otherLetterGuarantee_ {};
-      // Recovery date.
+      // The recovery date, in YYYY-MM-DD format.
       shared_ptr<string> recoveryDate_ {};
-      // Reply content (deprecated).
+      // The reply content. This field is deprecated.
       shared_ptr<string> replyContent_ {};
-      // Deprecated.
+      // This field is deprecated.
       shared_ptr<string> suspensionDate_ {};
-      // Company website.
+      // The company web address.
       shared_ptr<string> webAddress_ {};
     };
 
@@ -575,18 +575,18 @@ namespace Models
 
 
   protected:
-    // Viber audit items.
+    // The Viber audit items.
     // 
     // This parameter is required.
     shared_ptr<UpdateAuditRequestRequest::AuditRecord> auditRecord_ {};
     // The audit result.
     shared_ptr<string> auditResult_ {};
-    // The Space ID of the ISV sub-customer or the instance ID. View it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The request number.
+    // The request number to update.
     // 
     // This parameter is required.
     shared_ptr<string> requestNo_ {};

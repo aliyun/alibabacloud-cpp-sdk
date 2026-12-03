@@ -114,11 +114,11 @@ namespace Models
   protected:
     // The business code.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The extended business information. Default value: an empty set.
     shared_ptr<string> bizExtendShrink_ {};
     // The contact details.
     shared_ptr<string> contactDetails_ {};
-    // The contact name.
+    // The name of the contact.
     shared_ptr<string> contactName_ {};
     // The country.
     shared_ptr<string> country_ {};

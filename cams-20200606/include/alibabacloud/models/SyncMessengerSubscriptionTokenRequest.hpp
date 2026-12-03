@@ -101,7 +101,7 @@ namespace Models
     // The custom audience ID.
     shared_ptr<string> customAudienceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The PageId of Messenger.
+    // The page ID of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

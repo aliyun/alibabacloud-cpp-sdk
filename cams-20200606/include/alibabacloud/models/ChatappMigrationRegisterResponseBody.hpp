@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A return value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};

@@ -100,14 +100,14 @@ namespace Models
     protected:
       // The account name.
       shared_ptr<string> accountName_ {};
-      // The time when the account was created.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The ID of the email address.
       shared_ptr<string> mailAddressId_ {};
       // The type of the sender address. Valid values:
       // 
-      // - batch: batch emails
-      // - trigger: triggered emails
+      // - batch: batch email
+      // - trigger: triggered email
       shared_ptr<string> sendtype_ {};
     };
 
@@ -168,9 +168,9 @@ namespace Models
   protected:
     // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response status code. Valid values:
+    // The status code of the request. Valid values:
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -180,13 +180,13 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation is successful.
     // 
-    // - false: Failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> total_ {};
   };
 

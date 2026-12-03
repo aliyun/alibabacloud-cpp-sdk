@@ -114,13 +114,13 @@ namespace Models
   protected:
     // Specifies whether sending is allowed.
     shared_ptr<bool> allowSend_ {};
-    // Specifies whether to block sending after the Utility template category is changed.
+    // Specifies whether sending is blocked for utility templates after a category change.
     shared_ptr<bool> categoryChangePaused_ {};
     // The space ID of the ISV sub-customer or the instance ID of the direct customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
-    // The template language. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+    // The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
     // 
     // This parameter is required.
     shared_ptr<string> language_ {};

@@ -268,9 +268,15 @@
 #include <alibabacloud/models/GetGroupExistShrinkRequest.hpp>
 #include <alibabacloud/models/GetGroupExistResponseBody.hpp>
 #include <alibabacloud/models/GetGroupExistResponse.hpp>
+#include <alibabacloud/models/GetInstagramUserInfoRequest.hpp>
+#include <alibabacloud/models/GetInstagramUserInfoResponseBody.hpp>
+#include <alibabacloud/models/GetInstagramUserInfoResponse.hpp>
 #include <alibabacloud/models/GetMessageCampaignInsightsRequest.hpp>
 #include <alibabacloud/models/GetMessageCampaignInsightsResponseBody.hpp>
 #include <alibabacloud/models/GetMessageCampaignInsightsResponse.hpp>
+#include <alibabacloud/models/GetMessengerUserInfoRequest.hpp>
+#include <alibabacloud/models/GetMessengerUserInfoResponseBody.hpp>
+#include <alibabacloud/models/GetMessengerUserInfoResponse.hpp>
 #include <alibabacloud/models/GetMigrationVerifyCodeRequest.hpp>
 #include <alibabacloud/models/GetMigrationVerifyCodeResponseBody.hpp>
 #include <alibabacloud/models/GetMigrationVerifyCodeResponse.hpp>

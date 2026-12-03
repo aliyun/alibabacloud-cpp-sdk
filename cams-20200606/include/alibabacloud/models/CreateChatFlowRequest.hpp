@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CreateFromFlowVersion, createFromFlowVersion_);
       DARABONBA_PTR_TO_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_TO_JSON(LifeCycleExtendData, lifeCycleExtendData_);
+      DARABONBA_ANY_TO_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CreateFromFlowVersion, createFromFlowVersion_);
       DARABONBA_PTR_FROM_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_FROM_JSON(LifeCycleExtendData, lifeCycleExtendData_);
+      DARABONBA_ANY_FROM_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -52,7 +54,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizCode_ == nullptr
         && this->bizExtend_ == nullptr && this->createFromFlowCode_ == nullptr && this->createFromFlowVersion_ == nullptr && this->flowTriggerType_ == nullptr && this->lifeCycleExtendData_ == nullptr
-        && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->title_ == nullptr; };
+        && this->lifeCycleExtendDataV2_ == nullptr && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->title_ == nullptr; };
     // bizCode Field Functions 
     bool hasBizCode() const { return this->bizCode_ != nullptr;};
     void deleteBizCode() { this->bizCode_ = nullptr;};
@@ -99,6 +102,15 @@ namespace Models
     inline CreateChatFlowRequest& setLifeCycleExtendData(map<string, string> && lifeCycleExtendData) { DARABONBA_PTR_SET_RVALUE(lifeCycleExtendData_, lifeCycleExtendData) };
 
 
+    // lifeCycleExtendDataV2 Field Functions 
+    bool hasLifeCycleExtendDataV2() const { return this->lifeCycleExtendDataV2_ != nullptr;};
+    void deleteLifeCycleExtendDataV2() { this->lifeCycleExtendDataV2_ = nullptr;};
+    inline     const Darabonba::Json & getLifeCycleExtendDataV2() const { DARABONBA_GET(lifeCycleExtendDataV2_) };
+    Darabonba::Json & getLifeCycleExtendDataV2() { DARABONBA_GET(lifeCycleExtendDataV2_) };
+    inline CreateChatFlowRequest& setLifeCycleExtendDataV2(const Darabonba::Json & lifeCycleExtendDataV2) { DARABONBA_SET_VALUE(lifeCycleExtendDataV2_, lifeCycleExtendDataV2) };
+    inline CreateChatFlowRequest& setLifeCycleExtendDataV2(Darabonba::Json && lifeCycleExtendDataV2) { DARABONBA_SET_RVALUE(lifeCycleExtendDataV2_, lifeCycleExtendDataV2) };
+
+
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
@@ -139,9 +151,9 @@ namespace Models
     shared_ptr<string> bizCode_ {};
     // The business extension information. Default value: an empty collection.
     Darabonba::Json bizExtend_ {};
-    // The source flowCode for creation.
+    // The source flow code.
     shared_ptr<string> createFromFlowCode_ {};
-    // The source flowVersion for creation.
+    // The source flow version.
     shared_ptr<string> createFromFlowVersion_ {};
     // The flow trigger type. Valid values:
     //  - TriggeredManually
@@ -152,8 +164,10 @@ namespace Models
     shared_ptr<string> flowTriggerType_ {};
     // The lifecycle extension input parameters.
     shared_ptr<map<string, string>> lifeCycleExtendData_ {};
+    // The lifecycle extension input parameters.
+    Darabonba::Json lifeCycleExtendDataV2_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The flow remarks.
+    // The flow remark.
     shared_ptr<string> remark_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

@@ -86,7 +86,7 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code. For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -96,11 +96,11 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The response data.
     Darabonba::Json response_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: Successful.
     // 
-    // - false: The operation failed.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -99,7 +99,7 @@ namespace Models
     protected:
       // The channel code.
       shared_ptr<string> channelCode_ {};
-      // The list of phone numbers.
+      // The phone number list.
       shared_ptr<vector<string>> phoneNumbers_ {};
       // wabaId
       shared_ptr<string> wabaId_ {};
@@ -183,7 +183,7 @@ namespace Models
 
 
   protected:
-    // The message channel code, which is the channel ID. You can view the channel ID in the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) console.
+    // The message channel code, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     shared_ptr<string> channelCode_ {};
     // The message channel type. Valid values:
     // 
@@ -197,24 +197,24 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> channelType_ {};
-    // The flow code. You can view this in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+    // The flow code. You can view it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
     // 
     // This parameter is required.
     shared_ptr<string> flowCode_ {};
-    // The flow version. In the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console, click the flow name to open the flow editor canvas and view the flow version.
+    // The flow version. You can view the flow version by clicking the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page.
     shared_ptr<string> flowVersion_ {};
-    // The multi-WABA binding configurations.
+    // The multi-WABA binding.
     shared_ptr<vector<FlowRebindPhoneRequest::MultiWabaPhoneNumbers>> multiWabaPhoneNumbers_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The list of phone numbers, PageIds, or AccountIds<props="intl">, or ServiceIds under the channel instance.
+    // The list of phone numbers, PageIds, AccountIds<props="intl">, or ServiceIds under the channel instance.
     shared_ptr<vector<string>> phoneNumbers_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The WABA account ID, PageId, or AccountId<props="intl">, or ServiceId.
+    // The WABA account ID, PageId, AccountId<props="intl">, or ServiceId.
     // 
-    // - If ChannelType is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID in Channel Management > Manage > WABA Management.
+    // - When the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID on the Channel Management > Management > WABA Management page.
     // 
-    // - If ChannelType is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
+    // - When the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
     shared_ptr<string> wabaId_ {};
   };
 

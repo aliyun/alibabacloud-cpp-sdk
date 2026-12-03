@@ -88,7 +88,7 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request succeeded.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -98,8 +98,8 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
-    // - **true**: The call was successful.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call succeeded.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };

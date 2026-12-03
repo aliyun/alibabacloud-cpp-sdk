@@ -110,20 +110,20 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> adAccountIds_ {};
-    // The authorization code obtained after the embedded authorization is completed.
+    // The authorization code obtained after the embedding process is completed.
     // 
     // This parameter is required.
     shared_ptr<string> authenticationCode_ {};
-    // The Business platform ID.
+    // The ID of the Business platform.
     // 
     // This parameter is required.
     shared_ptr<string> businessId_ {};
-    // The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+    // The space ID of the ISV sub-customer or the instance ID of the direct customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The PageId of the messenger.
+    // The Page ID of the Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

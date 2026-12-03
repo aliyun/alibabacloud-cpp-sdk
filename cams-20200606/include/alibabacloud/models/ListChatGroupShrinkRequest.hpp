@@ -130,15 +130,15 @@ namespace Models
 
 
   protected:
-    // The business phone number.
+    // The business number.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
     // The channel type. Valid values: **WHATSAPP**.
     // 
-    // > Only the WhatsApp channel type is supported.
+    // > Currently, only messages of the WhatsApp channel type are supported.
     shared_ptr<string> channelType_ {};
-    // The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
@@ -146,17 +146,17 @@ namespace Models
     shared_ptr<string> groupLink_ {};
     // The group status. Valid values:
     // 
-    // - ACTIVE: In use.
+    // - ACTIVE: The group is in use.
     // 
-    // - INACTIVE: Not activated.
+    // - INACTIVE: The group is inactive.
     // 
-    // - SUSPENDED: Suspended.
+    // - SUSPENDED: The group is suspended.
     // 
-    // - CREATING: Being created.
+    // - CREATING: The group is being created.
     // 
-    // - DELETING: Being deleted.
+    // - DELETING: The group is being deleted.
     // 
-    // - UPDATING: Being updated.
+    // - UPDATING: The group is being updated.
     shared_ptr<string> groupStatus_ {};
     // The Telegram group type.
     shared_ptr<string> groupType_ {};

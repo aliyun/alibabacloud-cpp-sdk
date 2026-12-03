@@ -75,20 +75,20 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denied error.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The request status code.
+    // The status code of the request.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The prompt message. A value is returned when an exception occurs.
+    // The message. This parameter has a value when an exception is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
+    // Indicates whether the call is successful.
+    // - **true**: The call is successful.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };

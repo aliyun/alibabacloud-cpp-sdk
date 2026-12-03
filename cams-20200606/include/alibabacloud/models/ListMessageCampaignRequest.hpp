@@ -89,7 +89,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int64_t> index_ {};
-      // The number of entries to return on each page.
+      // The number of entries per page.
       // 
       // This parameter is required.
       shared_ptr<int64_t> size_ {};
@@ -171,28 +171,28 @@ namespace Models
 
 
   protected:
-    // The ID of the Meta ad account.
+    // The Meta ad account ID.
     shared_ptr<string> adAccountId_ {};
-    // The ID of the budget.
+    // The budget ID.
     shared_ptr<string> campaignId_ {};
-    // The name of the campaign.
+    // The budget name.
     shared_ptr<string> campaignName_ {};
-    // The Space ID of the ISV sub-customer or the instance ID of the direct customer. You can view this ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pagination parameters.
+    // The pagination parameter object.
     // 
     // This parameter is required.
     shared_ptr<ListMessageCampaignRequest::Page> page_ {};
-    // The Page ID for Messenger.
+    // The Page ID of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The status of the budget.
+    // The budget status.
     shared_ptr<string> status_ {};
   };
 

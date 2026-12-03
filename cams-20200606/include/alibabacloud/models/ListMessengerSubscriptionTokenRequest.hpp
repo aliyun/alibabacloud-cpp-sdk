@@ -112,16 +112,16 @@ namespace Models
 
 
   protected:
-    // The space ID of the ISV sub-customer or the instance ID. View the ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     // The custom audience ID.
     shared_ptr<string> customAudienceId_ {};
-    // The number of entries to return. Valid values: 1 to 1000.
+    // The number of entries to query. Valid values: 1 to 1000.
     shared_ptr<int64_t> limit_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page ID for Messenger.
+    // The Page ID of Messenger.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

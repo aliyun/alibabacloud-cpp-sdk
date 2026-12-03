@@ -114,22 +114,22 @@ namespace Models
   protected:
     // The business tenant code. Default value: ALICOM_OPAAS.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The business extension information. Default value: an empty set.
     shared_ptr<string> bizExtendShrink_ {};
-    // The flow code. You can query the flow code on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+    // The flow code. You can query the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
     shared_ptr<string> flowCode_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of records per page.
+    // The number of entries to return on each page.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The flow version status. Valid values:
-    // - DRAFT: draft.
-    // - DELETED: deleted.
-    // - ONLINE: online.
-    // - OFFLINE: offline.
+    // The status of the flow version. Valid values:
+    // - DRAFT: Draft.
+    // - DELETED: Deleted.
+    // - ONLINE: Online.
+    // - OFFLINE: Offline.
     shared_ptr<string> status_ {};
   };
 

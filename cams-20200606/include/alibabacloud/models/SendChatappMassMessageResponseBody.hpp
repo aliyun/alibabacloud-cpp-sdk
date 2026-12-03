@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - OK indicates that the request was successful.
+    // - A return value of OK indicates that the request was successful.
     // 
-    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+    // - For other error codes, see [Error code list](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
     // The batch message ID.
     shared_ptr<string> groupMessageId_ {};

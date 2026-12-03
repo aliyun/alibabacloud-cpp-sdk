@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> messageId_ {};
-    // The verification result.
+    // The backfill result.
     // 
     // This parameter is required.
     shared_ptr<bool> result_ {};

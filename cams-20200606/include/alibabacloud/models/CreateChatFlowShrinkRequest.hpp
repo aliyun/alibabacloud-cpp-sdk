@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CreateFromFlowVersion, createFromFlowVersion_);
       DARABONBA_PTR_TO_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_TO_JSON(LifeCycleExtendData, lifeCycleExtendDataShrink_);
+      DARABONBA_PTR_TO_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2Shrink_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CreateFromFlowVersion, createFromFlowVersion_);
       DARABONBA_PTR_FROM_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_FROM_JSON(LifeCycleExtendData, lifeCycleExtendDataShrink_);
+      DARABONBA_PTR_FROM_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2Shrink_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizCode_ == nullptr
         && this->bizExtendShrink_ == nullptr && this->createFromFlowCode_ == nullptr && this->createFromFlowVersion_ == nullptr && this->flowTriggerType_ == nullptr && this->lifeCycleExtendDataShrink_ == nullptr
-        && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->title_ == nullptr; };
+        && this->lifeCycleExtendDataV2Shrink_ == nullptr && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->title_ == nullptr; };
     // bizCode Field Functions 
     bool hasBizCode() const { return this->bizCode_ != nullptr;};
     void deleteBizCode() { this->bizCode_ = nullptr;};
@@ -94,6 +97,13 @@ namespace Models
     inline CreateChatFlowShrinkRequest& setLifeCycleExtendDataShrink(string lifeCycleExtendDataShrink) { DARABONBA_PTR_SET_VALUE(lifeCycleExtendDataShrink_, lifeCycleExtendDataShrink) };
 
 
+    // lifeCycleExtendDataV2Shrink Field Functions 
+    bool hasLifeCycleExtendDataV2Shrink() const { return this->lifeCycleExtendDataV2Shrink_ != nullptr;};
+    void deleteLifeCycleExtendDataV2Shrink() { this->lifeCycleExtendDataV2Shrink_ = nullptr;};
+    inline string getLifeCycleExtendDataV2Shrink() const { DARABONBA_PTR_GET_DEFAULT(lifeCycleExtendDataV2Shrink_, "") };
+    inline CreateChatFlowShrinkRequest& setLifeCycleExtendDataV2Shrink(string lifeCycleExtendDataV2Shrink) { DARABONBA_PTR_SET_VALUE(lifeCycleExtendDataV2Shrink_, lifeCycleExtendDataV2Shrink) };
+
+
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
@@ -134,9 +144,9 @@ namespace Models
     shared_ptr<string> bizCode_ {};
     // The business extension information. Default value: an empty collection.
     shared_ptr<string> bizExtendShrink_ {};
-    // The source flowCode for creation.
+    // The source flow code.
     shared_ptr<string> createFromFlowCode_ {};
-    // The source flowVersion for creation.
+    // The source flow version.
     shared_ptr<string> createFromFlowVersion_ {};
     // The flow trigger type. Valid values:
     //  - TriggeredManually
@@ -147,8 +157,10 @@ namespace Models
     shared_ptr<string> flowTriggerType_ {};
     // The lifecycle extension input parameters.
     shared_ptr<string> lifeCycleExtendDataShrink_ {};
+    // The lifecycle extension input parameters.
+    shared_ptr<string> lifeCycleExtendDataV2Shrink_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The flow remarks.
+    // The flow remark.
     shared_ptr<string> remark_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

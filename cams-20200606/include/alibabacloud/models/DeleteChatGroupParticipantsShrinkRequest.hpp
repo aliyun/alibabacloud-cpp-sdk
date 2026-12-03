@@ -103,25 +103,25 @@ namespace Models
 
 
   protected:
-    // The business number. You can obtain the business number by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+    // The business number. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to view the business number.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
-    // The channel type. Valid value:
+    // The channel type. Valid values:
     // 
     // - **WHATSAPP**
     // 
-    // > Currently, only the WhatsApp channel is supported.
+    // > Currently, only WhatsApp channel messages are supported.
     shared_ptr<string> channelType_ {};
-    // The space ID of the ISV sub-customer or the instance ID. This ID is also the channel ID. You can find the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
-    // The group ID. You can obtain the group ID by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+    // The group ID. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to obtain the group ID.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // A list of group members to remove.
+    // The list of group members.
     shared_ptr<string> listShrink_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

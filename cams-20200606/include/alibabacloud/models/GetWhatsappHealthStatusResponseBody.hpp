@@ -143,9 +143,9 @@ namespace Models
         protected:
           // The error code.
           shared_ptr<string> errorCode_ {};
-          // The description of the error.
+          // The error description.
           shared_ptr<string> errorDescription_ {};
-          // The possible solution to the error.
+          // The possible solutions.
           shared_ptr<string> possibleSolution_ {};
         };
 
@@ -211,21 +211,21 @@ namespace Models
 
 
       protected:
-        // The Business Manager ID.
+        // The business platform ID.
         shared_ptr<string> businessId_ {};
-        // Indicates whether the messages can be sent.
+        // Specifies whether messages can be sent.
         shared_ptr<string> canSendMessage_ {};
         // The entity type.
         shared_ptr<string> entityType_ {};
-        // The reasons why the messages failed to be sent.
+        // The list of errors.
         shared_ptr<vector<Entities::Errors>> errors_ {};
         // The template language.
         shared_ptr<string> language_ {};
-        // The phone number to which the messages are sent.
+        // The sender phone number.
         shared_ptr<string> phoneNumber_ {};
-        // The template code. This parameter is returned when the NodeType parameter is set to **template**.
+        // The template code. This field is required when NodeType is set to **template**.
         shared_ptr<string> templateCode_ {};
-        // The WABA ID. You can view the WABA ID in the Chat App Message Service console after you create the WABA.
+        // The WABA account ID. You can view the WABA ID in the [Chat App Message Service console](https://cams.console.aliyun.com/) after WABA registration is completed.
         shared_ptr<string> wabaId_ {};
       };
 
@@ -248,9 +248,9 @@ namespace Models
 
 
     protected:
-      // Indicates whether the messages can be sent.
+      // Specifies whether messages can be sent.
       shared_ptr<string> canSendMessage_ {};
-      // The queried entities.
+      // The retrieved entity data.
       shared_ptr<vector<Data::Entities>> entities_ {};
     };
 
@@ -301,25 +301,23 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
+    // The request status code.
     // 
-    // - The value OK indicates that the request was successful.
+    // - A return value of OK indicates that the request is successful.
     // 
-    // - For more information about other response codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+    // - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<GetWhatsappHealthStatusResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // 
-    // - **true**
-    // 
-    // - **false**
+    // Indicates whether the call is successful.
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

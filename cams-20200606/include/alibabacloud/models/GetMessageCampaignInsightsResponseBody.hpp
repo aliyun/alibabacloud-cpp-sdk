@@ -151,25 +151,25 @@ namespace Models
 
 
     protected:
-      // The start time.
+      // The start date in YYYY-MM-DD format.
       shared_ptr<string> dateStart_ {};
-      // The end time.
+      // The end date in YYYY-MM-DD format.
       shared_ptr<string> dateStop_ {};
       // The average cost per delivered message.
       shared_ptr<string> marketingMessagesCostPerDelivered_ {};
       // The average cost per message link click. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
       shared_ptr<string> marketingMessagesCostPerLinkBtnClick_ {};
-      // The number of messages that are sent by the business and successfully delivered to users. Some messages may fail to deliver if a user\\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric is an estimate. The value may differ from the data on your bill due to minor discrepancies during data processing.
+      // The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.
       shared_ptr<string> marketingMessagesDelivered_ {};
       // The message delivery rate.
       shared_ptr<string> marketingMessagesDeliveryRate_ {};
-      // The number of times users click or tap a marketing message that take users to an on-Meta or off-Meta destination, as specified by the advertiser. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
+      // The number of times users clicked or tapped links in marketing messages that directed them to on-platform or off-platform destinations specified by the advertiser. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
       shared_ptr<string> marketingMessagesLinkBtnClick_ {};
-      // The percentage of delivered messages that received a link click. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
+      // The percentage of delivered messages that received link clicks out of the total number of delivered messages. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
       shared_ptr<string> marketingMessagesLinkBtnClickRate_ {};
-      // The number of read messages divided by the number of delivered messages. The read status of some messages may not be captured if a customer disables read receipts. This metric excludes messages sent to Europe and Japan.
+      // The number of read messages divided by the number of delivered messages. The system may not capture the read status of some messages, such as when customers turn off read receipts. This metric excludes messages sent to Europe and Japan.
       shared_ptr<string> marketingMessagesReadRate_ {};
-      // The total amount spent on a campaign, message group, or message during over its lifetime.
+      // The total amount spent on message campaigns, message sets, or messages over the entire delivery period.
       shared_ptr<string> marketingMessagesSpend_ {};
     };
 
@@ -220,25 +220,25 @@ namespace Models
 
 
   protected:
-    // Details about the access denial.
+    // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code. Valid values:
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The returned data object.
     shared_ptr<vector<GetMessageCampaignInsightsResponseBody::Data>> data_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: successful.
+    // - true: Successful.
     // 
-    // - false: failed.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

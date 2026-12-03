@@ -205,8 +205,11 @@ namespace Models
 
 
             protected:
+              // The closing time in the HHmm format.
               shared_ptr<string> closeTime_ {};
+              // The day of the week.
               shared_ptr<string> dayOfWeek_ {};
+              // The opening time in the HHmm format.
               shared_ptr<string> openTime_ {};
             };
 
@@ -257,8 +260,11 @@ namespace Models
 
 
             protected:
+              // The date in the YYYY-MM-DD format.
               shared_ptr<string> date_ {};
+              // The end time in the HHmm format.
               shared_ptr<string> endTime_ {};
+              // The start time in the HHmm format.
               shared_ptr<string> startTime_ {};
             };
 
@@ -297,9 +303,13 @@ namespace Models
 
 
           protected:
+            // The calling schedule for holidays.
             shared_ptr<vector<CallHours::HolidaySchedule>> holidaySchedule_ {};
+            // The status of the calling hours configuration.
             shared_ptr<string> status_ {};
+            // The time zone ID, such as Asia/Shanghai.
             shared_ptr<string> timezoneId_ {};
+            // The weekly operating hours schedule.
             shared_ptr<vector<CallHours::WeeklyOperatingHours>> weeklyOperatingHours_ {};
           };
 
@@ -336,9 +346,13 @@ namespace Models
 
 
         protected:
+          // The calling hours configuration.
           shared_ptr<Calling::CallHours> callHours_ {};
+          // The visibility of the call icon.
           shared_ptr<string> callIconVisibility_ {};
+          // The callback permission status.
           shared_ptr<string> callbackPermissionStatus_ {};
+          // The status of the calling feature.
           shared_ptr<string> status_ {};
         };
 
@@ -368,8 +382,11 @@ namespace Models
 
 
       protected:
+        // The calling feature configuration.
         shared_ptr<CallingConfigure::Calling> calling_ {};
+        // The calling callback URL.
         shared_ptr<string> callingCallbackUrl_ {};
+        // The maximum talk time.
         shared_ptr<int64_t> maxTalkTime_ {};
       };
 
@@ -478,19 +495,15 @@ namespace Models
 
 
     protected:
+      // The calling configuration.
       shared_ptr<PhoneNumbers::CallingConfigure> callingConfigure_ {};
-      // The verification status. Valid values:
-      // 
-      // - REVOKED: The verification request is revoked.
-      // - MORE_INFORMATION_REQUESTED: More information is required.
-      // - VERIFIED: The verification is passed.
-      // - REJECTED: The verification is rejected.
+      // The verification status.
       shared_ptr<string> codeVerificationStatus_ {};
-      // Indicates whether the phone number is OBA-certified.
+      // Specifies whether the phone number is OBA certified.
       shared_ptr<string> isOfficial_ {};
       // The messaging limit tier of the phone number.
       shared_ptr<string> messagingLimitTier_ {};
-      // The name review status.
+      // The review status of the name.
       shared_ptr<string> nameStatus_ {};
       // The review status of the new name.
       shared_ptr<string> newNameStatus_ {};
@@ -500,11 +513,11 @@ namespace Models
       shared_ptr<string> qualityRating_ {};
       // The status of the phone number.
       shared_ptr<string> status_ {};
-      // The callback URL for status reports.
+      // The URL for status report notifications.
       shared_ptr<string> statusCallbackUrl_ {};
       // The status report queue.
       shared_ptr<string> statusQueue_ {};
-      // The callback URL for upstream messages.
+      // The URL for upstream message notifications.
       shared_ptr<string> upCallbackUrl_ {};
       // The upstream MSMQ.
       shared_ptr<string> upQueue_ {};
@@ -561,7 +574,7 @@ namespace Models
   protected:
     // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
+    // The request status code.
     // 
     // - A value of OK indicates that the request is successful.
     // 
@@ -573,9 +586,9 @@ namespace Models
     shared_ptr<vector<ChatappSyncPhoneNumberResponseBody::PhoneNumbers>> phoneNumbers_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
+    // Specifies whether the call is successful.
     // - **true**: The call is successful.
-    // - **false**: The call failed.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

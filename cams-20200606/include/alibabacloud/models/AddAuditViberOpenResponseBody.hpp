@@ -86,25 +86,23 @@ namespace Models
 
 
   protected:
-    // Detailed information about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response status code.
+    // The request status code.
     // 
-    // - `OK`: The request succeeded.
+    // - OK indicates that the request succeeded.
     // 
-    // - For other values, see [Error Codes](https://help.aliyun.com/document_detail/196974.html).
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     Darabonba::Json data_ {};
-    // A message describing the result of the request.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Whether the request succeeded.
-    // 
-    // - **true**: The request succeeded.
-    // 
-    // - **false**: The request failed.
+    // Indicates whether the call was successful.
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

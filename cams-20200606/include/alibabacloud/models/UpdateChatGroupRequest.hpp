@@ -121,33 +121,33 @@ namespace Models
 
 
   protected:
-    // The business phone number. You can view the business phone number by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+    // The business phone number. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to query the business phone number.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
     // The channel type. Valid values:
     // 
-    // - **WHATSAPP**.
+    // - **WHATSAPP**
     // 
-    // > Only the WhatsApp channel type is supported.
+    // > Currently, only the WhatsApp channel is supported.
     shared_ptr<string> channelType_ {};
-    // The space ID of the ISV sub-customer, which is also the instance ID. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     // The group description.
     shared_ptr<string> description_ {};
-    // The group ID. You can view the group ID by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+    // The group ID. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to query the group ID.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The group profile picture.
     // 
-    // > Image restrictions:
-    // > - Supported MIME type: image/jpeg
-    // > - Maximum image size: 5 MB
-    // > - The image must be square with a minimum dimension of 192 × 192 pixels.
+    // > Image limits:
+    // > - Supported MIME type: image/jpeg.
+    // > - Maximum image size: 5 MB.
+    // > - The image must be square, with a minimum width and height of 192 × 192 pixels.
     shared_ptr<string> profilePictureFile_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

@@ -122,6 +122,7 @@ namespace Models
 
   protected:
     // The channel type.
+    // >Notice: The Singapore site supports all channels. The Germany site currently supports only WhatsApp.</notice>
     // 
     // This parameter is required.
     shared_ptr<string> channelType_ {};
@@ -129,21 +130,21 @@ namespace Models
     shared_ptr<string> contactMail_ {};
     // The country code.
     shared_ptr<string> countryId_ {};
-    // The ID of the Facebook Business Manager (BM).
+    // FacebookBmId
     shared_ptr<string> facebookBmId_ {};
-    // The description of the instance.
+    // The instance description.
     shared_ptr<string> instanceDescription_ {};
-    // The name of the instance.
+    // The instance name.
     // 
     // This parameter is required.
     shared_ptr<string> instanceName_ {};
-    // Specifies whether to confirm the audit.
+    // Specifies whether the audit is confirmed.
     shared_ptr<string> isConfirmAudit_ {};
-    // The URL of the ISV terms file.
+    // The name of the ISV/Client agreement file.
     shared_ptr<string> isvTerms_ {};
-    // The office address of the business.
+    // The enterprise address.
     shared_ptr<string> officeAddress_ {};
-    // The ID of the resource group that contains the instance.
+    // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
   };
 

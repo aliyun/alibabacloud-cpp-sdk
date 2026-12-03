@@ -75,12 +75,12 @@ namespace Models
 
 
   protected:
-    // The ID of the Meta ad account.
+    // The Meta ad account ID.
     // 
     // This parameter is required.
     shared_ptr<string> adAccountId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the Messenger page.
+    // The Messenger page ID.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

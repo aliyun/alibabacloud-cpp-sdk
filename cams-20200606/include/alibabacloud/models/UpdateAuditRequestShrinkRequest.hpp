@@ -94,18 +94,18 @@ namespace Models
 
 
   protected:
-    // Viber audit items.
+    // The Viber audit items.
     // 
     // This parameter is required.
     shared_ptr<string> auditRecordShrink_ {};
     // The audit result.
     shared_ptr<string> auditResult_ {};
-    // The Space ID of the ISV sub-customer or the instance ID. View it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+    // The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The request number.
+    // The request number to update.
     // 
     // This parameter is required.
     shared_ptr<string> requestNo_ {};

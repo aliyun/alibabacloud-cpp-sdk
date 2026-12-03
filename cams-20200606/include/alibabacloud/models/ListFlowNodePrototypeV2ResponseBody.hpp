@@ -115,11 +115,11 @@ namespace Models
 
 
       protected:
-        // The component prototype code.
+        // The code of the component prototype.
         shared_ptr<string> code_ {};
-        // The component group code.
+        // The code of the component group.
         shared_ptr<string> groupCode_ {};
-        // The public extension information. This is used by the frontend to display extended information of flow components. The value is a JSON string. The first parameter in the string represents the flow component title. The following section describes the other fields:
+        // The public extension information. This information is used to display the extension information of the flow component on the frontend. It is a string in JSON format. The first parameter in the string represents the title of the flow component. The other fields are described as follows:
         // 
         // - en: the English information of the flow component.
         // 
@@ -133,13 +133,13 @@ namespace Models
         // 
         // - style: the style of the flow component.
         // 
-        // - svg: the icon URL of the flow component.
+        // - svg: the URL of the flow component icon.
         // 
         // - icon: a deprecated field.
         // 
         // - bgcolor: the background color of the icon.
         shared_ptr<string> publicExtend_ {};
-        // The component prototype status. Default value: NORMAL.
+        // The status of the component prototype. Default value: NORMAL (normal).
         shared_ptr<string> status_ {};
       };
 
@@ -154,7 +154,7 @@ namespace Models
 
 
     protected:
-      // The list of request result data.
+      // The list of result data.
       shared_ptr<vector<Data::Model>> model_ {};
     };
 
@@ -205,7 +205,7 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code. For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<int64_t> code_ {};
@@ -213,13 +213,13 @@ namespace Models
     shared_ptr<ListFlowNodePrototypeV2ResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: successful
     // 
-    // - false: The operation failed.
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

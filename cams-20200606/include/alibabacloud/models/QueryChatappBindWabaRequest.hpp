@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The space ID of the ISV sub-customer.
     shared_ptr<string> custSpaceId_ {};
-    // The ISV verification code, used to verify that the sub-account is authorized.
+    // The ISV verification code used to verify whether the sub-account is authorized by the ISV.
     shared_ptr<string> isvCode_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

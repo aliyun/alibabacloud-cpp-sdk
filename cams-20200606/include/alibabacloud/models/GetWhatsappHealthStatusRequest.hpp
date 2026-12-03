@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The space ID of the RAM user within the independent software vendor (ISV) account or the instance ID of the customer of Alibaba Cloud.
+    // The space ID of the ISV sub-customer or the instance ID of the direct customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
@@ -120,24 +120,16 @@ namespace Models
     shared_ptr<string> language_ {};
     // The node type.
     // 
-    // Valid values:
-    // 
-    // - template: message template
-    // 
-    // - phone: phone number
-    // 
-    // - waba: WhatsApp Business Account (WABA)
-    // 
     // This parameter is required.
     shared_ptr<string> nodeType_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The phone number of the enterprise.
+    // The merchant phone number.
     shared_ptr<string> phoneNumber_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The template code.
     shared_ptr<string> templateCode_ {};
-    // WabaId
+    // The WABA ID.
     shared_ptr<string> wabaId_ {};
   };
 

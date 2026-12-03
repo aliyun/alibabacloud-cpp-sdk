@@ -88,7 +88,7 @@ namespace Models
   protected:
     // The business tenant code. Default value: ALICOM_OPAAS.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: "{}".
+    // The business extension information. Default value: {}.
     Darabonba::Json bizExtend_ {};
     // The group name.
     // 

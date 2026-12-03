@@ -151,7 +151,7 @@ namespace Models
   protected:
     // The business code.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The business extension information. Default value: an empty set.
     shared_ptr<string> bizExtendShrink_ {};
     // The description of the contact.
     shared_ptr<string> contactDetails_ {};
@@ -167,8 +167,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groups_ {};
-    // Indicates whether the back-to-origin IP address whitelist needs to be updated. This parameter returns true when the current back-to-origin IP address whitelist differs from the latest back-to-origin IP address whitelist.
-    // 
+    // Specifies whether the whitelist for back-to-origin IP addresses needs to be updated. If the whitelist for back-to-origin IP addresses in use differs from the latest whitelist for back-to-origin IP addresses, it needs to be updated and this parameter returns true. Valid values:
     // - true: The whitelist needs to be updated.
     // - false: The whitelist does not need to be updated.
     // 

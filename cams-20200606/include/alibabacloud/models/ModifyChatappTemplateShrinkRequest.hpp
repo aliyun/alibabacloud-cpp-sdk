@@ -149,43 +149,43 @@ namespace Models
 
 
   protected:
-    // The templatetype cannot be modified.
+    // The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.
     shared_ptr<string> category_ {};
-    // When a Utility template is changed to Marketing type, the template is paused for sending.
+    // Specifies whether to pause sending the template when a utility template is changed to a marketing template.
     shared_ptr<bool> categoryChangePaused_ {};
     // The list of message template components.
     // 
-    // > When Category is AUTHENTICATION, Components cannot contain a node with Type set to HEADER. When Type is BODY/FOOTER, the Text content is empty and is automatically generated.
+    // > When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.
     // 
     // This parameter is required.
     shared_ptr<string> componentsShrink_ {};
-    // The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+    // The SpaceId of the ISV sub-customer or the instanceId of the direct customer.
     shared_ptr<string> custSpaceId_ {};
-    // The ISV customer WabaId.
-    // 
-    // > This parameter is deprecated. Use CustSpaceId instead.
+    // The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.
     shared_ptr<string> custWabaId_ {};
-    // The example for creating a template.
+    // The variables in a key-value structure.
     shared_ptr<string> exampleShrink_ {};
-    // The ISV verification code used to verify whether the sub-account is authorized by the ISV.
+    // The ISV verification code used to verify whether the RAM user is authorized by the ISV.
     shared_ptr<string> isvCode_ {};
-    // The template language. For language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+    // The language.
     // 
     // This parameter is required.
     shared_ptr<string> language_ {};
-    // The validity period for sending template messages in WhatsApp.
-    // - AUTHENTICATION: valid values range from 30 to 900. 
-    // - UTILITY: valid values range from 30 to 43200.
+    // The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:
+    // - AUTHENTICATION: 30 to 900.
+    // - UTILITY: 30 to 43200.
+    // - MARKETING: 43200 to 2592000.
     shared_ptr<int32_t> messageSendTtlSeconds_ {};
     // productSetId
     shared_ptr<string> productSetId_ {};
-    // The message template code.
+    // The code of the message template.
     shared_ptr<string> templateCode_ {};
-    // The template name.
+    // The name of the template.
     shared_ptr<string> templateName_ {};
-    // The templatetype.
-    // 
-    // - **WHATSAPP**
+    // The templatetype to be modified. Valid values:
+    // - WHATSAPP
+    // - VIBER
+    // Default value: WHATSAPP.
     shared_ptr<string> templateType_ {};
   };
 

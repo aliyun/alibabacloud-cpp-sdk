@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The SpaceId of the ISV sub-customer.
+    // The space ID of the ISV sub-customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
@@ -135,9 +135,9 @@ namespace Models
     shared_ptr<string> queueFlag_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The callback URL for the HTTP-based status report.
+    // The callback URL for the status report API over HTTP.
     shared_ptr<string> statusCallbackUrl_ {};
-    // The callback URL for the HTTP-based upstream message.
+    // The callback URL for the upstream message API over HTTP.
     shared_ptr<string> upCallbackUrl_ {};
   };
 

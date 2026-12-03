@@ -111,13 +111,13 @@ namespace Models
     protected:
       // The reason for the application.
       shared_ptr<string> applyReason_ {};
-      // The list of destination countries for messages.
+      // The list of countries for the message destination.
       shared_ptr<vector<string>> messageDestinationCountry_ {};
-      // The list of international destination countries for messages.
+      // The list of international countries for the message destination.
       shared_ptr<vector<string>> messageDestinationInternationalCountry_ {};
-      // The recovery date.
+      // The recovery date in YYYY-MM-DD format.
       shared_ptr<string> recoveryDate_ {};
-      // The suspension date.
+      // The suspension date in YYYY-MM-DD format.
       shared_ptr<string> suspensionDate_ {};
     };
 

@@ -88,7 +88,7 @@ namespace Models
     shared_ptr<string> auditRecordShrink_ {};
     // The audit result.
     shared_ptr<string> auditResult_ {};
-    // The Space ID of the ISV sub-customer.
+    // The space ID of the ISV sub-customer.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};

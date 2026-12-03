@@ -77,9 +77,9 @@ namespace Models
 
 
     protected:
-      // The template code.
+      // The code of the template.
       shared_ptr<string> templateCode_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> templateName_ {};
     };
 
@@ -130,20 +130,19 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
-    // 
-    // - OK indicates that the request was successful.
-    // 
+    // The status code of the request.
+    // - A value of OK indicates that the request is successful.
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ModifyChatappTemplateResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

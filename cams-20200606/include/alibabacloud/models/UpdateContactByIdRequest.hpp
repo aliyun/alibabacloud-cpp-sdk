@@ -134,7 +134,7 @@ namespace Models
   protected:
     // The business code.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The extended business information. Default value: an empty set.
     Darabonba::Json bizExtend_ {};
     // The description of the contact.
     // 

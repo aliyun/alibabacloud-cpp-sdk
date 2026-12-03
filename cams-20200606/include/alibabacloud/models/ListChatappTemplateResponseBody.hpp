@@ -143,29 +143,29 @@ namespace Models
       // 
       // - **auditing**: Under review.
       // 
-      // - **unaudit**: Review suspended.
+      // - **unaudit**: Review paused.
       shared_ptr<string> auditStatus_ {};
-      // The WhatsApp template category. Valid values:
+      // The categorization of the WhatsApp template. Valid values:
       // 
-      // - **UTILITY**: Transaction-related.
+      // - **UTILITY**: Transactional.
       // 
-      // - **MARKETING**: Marketing template.
+      // - **MARKETING**: Marketing.
       // 
-      // - **AUTHENTICATION**: Identity verification.
+      // - **AUTHENTICATION**: authenticate.
       // 
-      // Viber template category. Valid values:
+      // The categorization of Viber templates. Valid values:
       // 
-      // - **UTILITY**: Transaction-related.
+      // - **UTILITY**: Transactional.
       // 
-      // - **MARKETING**: Marketing template.
+      // - **MARKETING**: Marketing.
       // 
-      // - **AUTHENTICATION**: Identity verification.
+      // - **AUTHENTICATION**: authenticate.
       shared_ptr<string> category_ {};
       // The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
       shared_ptr<string> language_ {};
-      // The time when the template was last updated.
+      // The last modification time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastUpdateTime_ {};
-      // The reason why the template was rejected during review.
+      // The reason why the template was rejected.
       shared_ptr<string> reason_ {};
       // The code of the template.
       shared_ptr<string> templateCode_ {};
@@ -230,11 +230,11 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
+    // The status code of the request.
     // 
-    // - A value of OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -244,9 +244,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int32_t> total_ {};

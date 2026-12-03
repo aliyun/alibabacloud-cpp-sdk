@@ -112,11 +112,11 @@ namespace Models
     // Specifies whether to enable the welcome message.
     shared_ptr<bool> enableWelcomeMessage_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The business phone number.
+    // The merchant phone number.
     // 
     // This parameter is required.
     shared_ptr<string> phoneNumber_ {};
-    // The list of conversation starters.
+    // The list of prompts.
     shared_ptr<string> promptsShrink_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

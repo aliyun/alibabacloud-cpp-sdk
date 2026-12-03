@@ -169,7 +169,7 @@ namespace Models
   protected:
     // The business tenant code. Default value: ALICOM_OPAAS.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The business extension information. Default value: an empty set.
     shared_ptr<string> bizExtendShrink_ {};
     // flowCode
     shared_ptr<string> flowCode_ {};
@@ -182,7 +182,7 @@ namespace Models
     // - TriggeredByViber
     // - TriggeredByMessenger
     shared_ptr<string> flowTriggerType_ {};
-    // The search keyword. This parameter is used for fuzzy match of flow names.
+    // The search keyword. This parameter is used to perform a fuzzy match on flow names.
     shared_ptr<string> keyword_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number.

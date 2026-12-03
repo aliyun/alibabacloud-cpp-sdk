@@ -98,15 +98,15 @@ namespace Models
     shared_ptr<string> custSpaceId_ {};
     // The WabaId of the ISV customer.
     // 
-    // > Deprecated parameter. Use CustSpaceId instead.
+    // > This parameter is deprecated. Use CustSpaceId instead.
     shared_ptr<string> custWabaId_ {};
-    // The ISV verification code, which is used to verify whether the sub-account is authorized by the ISV.
+    // The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
     shared_ptr<string> isvCode_ {};
-    // The language of the template. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+    // The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
     // 
     // This parameter is required.
     shared_ptr<string> language_ {};
-    // The code of the template.
+    // The template code.
     shared_ptr<string> templateCode_ {};
     // The name of the template.
     shared_ptr<string> templateName_ {};

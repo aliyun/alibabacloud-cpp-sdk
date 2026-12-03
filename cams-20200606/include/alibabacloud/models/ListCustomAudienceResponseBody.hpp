@@ -164,7 +164,7 @@ namespace Models
     protected:
       // The Meta ad account ID.
       shared_ptr<string> adAccountId_ {};
-      // The time when the audience was created.
+      // The creation time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createTime_ {};
       // The ID of the custom audience.
       shared_ptr<string> customAudienceId_ {};
@@ -172,7 +172,7 @@ namespace Models
       shared_ptr<string> customAudienceName_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The Page ID for Messenger.
+      // The Page ID of Messenger.
       shared_ptr<string> pageId_ {};
       // The status.
       shared_ptr<string> status_ {};
@@ -180,9 +180,9 @@ namespace Models
       shared_ptr<int64_t> tokenTotal_ {};
       // The token type.
       shared_ptr<string> tokenType_ {};
-      // The time when the audience was last updated.
+      // The update time.
       shared_ptr<int64_t> updateTime_ {};
-      // The upload type.
+      // The user upload type.
       shared_ptr<string> uploadType_ {};
     };
 
@@ -241,11 +241,11 @@ namespace Models
 
 
   protected:
-    // Details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
-    // - A value of OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -255,11 +255,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful.
-    // 
-    // - **true**: successful.
-    // 
-    // - **false**: failed.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int64_t> total_ {};

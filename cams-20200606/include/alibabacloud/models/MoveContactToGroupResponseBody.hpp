@@ -86,22 +86,22 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This field is returned only when RAM authentication fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The request status code.
+    // The status code of the request.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
     // The returned object.
     Darabonba::Json data_ {};
-    // The message returned with the result.
+    // The message returned in the response.
     shared_ptr<string> message_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
-    // - **true**: The call was successful.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };

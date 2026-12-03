@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CallId, callId_);
       DARABONBA_PTR_TO_JSON(CustSpaceId, custSpaceId_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
+      DARABONBA_PTR_TO_JSON(RecipientType, recipientType_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(Session, session_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CallId, callId_);
       DARABONBA_PTR_FROM_JSON(CustSpaceId, custSpaceId_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
+      DARABONBA_PTR_FROM_JSON(RecipientType, recipientType_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(Session, session_);
@@ -90,8 +92,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->businessNumber_ == nullptr
-        && this->callAction_ == nullptr && this->callId_ == nullptr && this->custSpaceId_ == nullptr && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->session_ == nullptr && this->userNumber_ == nullptr; };
+        && this->callAction_ == nullptr && this->callId_ == nullptr && this->custSpaceId_ == nullptr && this->ownerId_ == nullptr && this->recipientType_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->session_ == nullptr && this->userNumber_ == nullptr; };
     // businessNumber Field Functions 
     bool hasBusinessNumber() const { return this->businessNumber_ != nullptr;};
     void deleteBusinessNumber() { this->businessNumber_ = nullptr;};
@@ -125,6 +127,13 @@ namespace Models
     void deleteOwnerId() { this->ownerId_ = nullptr;};
     inline int64_t getOwnerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
     inline WhatsappCallRequest& setOwnerId(int64_t ownerId) { DARABONBA_PTR_SET_VALUE(ownerId_, ownerId) };
+
+
+    // recipientType Field Functions 
+    bool hasRecipientType() const { return this->recipientType_ != nullptr;};
+    void deleteRecipientType() { this->recipientType_ = nullptr;};
+    inline string getRecipientType() const { DARABONBA_PTR_GET_DEFAULT(recipientType_, "") };
+    inline WhatsappCallRequest& setRecipientType(string recipientType) { DARABONBA_PTR_SET_VALUE(recipientType_, recipientType) };
 
 
     // resourceOwnerAccount Field Functions 
@@ -168,11 +177,13 @@ namespace Models
     shared_ptr<string> callAction_ {};
     // The call ID.
     shared_ptr<string> callId_ {};
-    // The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+    // The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
+    // The recipient type.
+    shared_ptr<string> recipientType_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The call negotiation information.

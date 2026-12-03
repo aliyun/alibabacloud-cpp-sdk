@@ -13,12 +13,14 @@ namespace Models
   class ChatappBindWabaRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ChatappBindWabaRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(Currency, currency_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(WabaId, wabaId_);
     };
     friend void from_json(const Darabonba::Json& j, ChatappBindWabaRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(Currency, currency_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
@@ -35,8 +37,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->ownerId_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->wabaId_ == nullptr; };
+    virtual bool empty() const override { return this->currency_ == nullptr
+        && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->wabaId_ == nullptr; };
+    // currency Field Functions 
+    bool hasCurrency() const { return this->currency_ != nullptr;};
+    void deleteCurrency() { this->currency_ = nullptr;};
+    inline string getCurrency() const { DARABONBA_PTR_GET_DEFAULT(currency_, "") };
+    inline ChatappBindWabaRequest& setCurrency(string currency) { DARABONBA_PTR_SET_VALUE(currency_, currency) };
+
+
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
@@ -66,10 +75,12 @@ namespace Models
 
 
   protected:
+    // The currency type.
+    shared_ptr<string> currency_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // waba Id。
+    // The WABA ID.
     // 
     // This parameter is required.
     shared_ptr<string> wabaId_ {};

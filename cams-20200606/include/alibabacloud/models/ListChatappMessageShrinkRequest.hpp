@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndTimeStr, endTimeStr_);
       DARABONBA_PTR_TO_JSON(EventAction, eventAction_);
       DARABONBA_PTR_TO_JSON(GroupMessageId, groupMessageId_);
+      DARABONBA_PTR_TO_JSON(MessageItem, messageItem_);
       DARABONBA_PTR_TO_JSON(MessageStatus, messageStatus_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(Page, pageShrink_);
@@ -40,6 +41,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndTimeStr, endTimeStr_);
       DARABONBA_PTR_FROM_JSON(EventAction, eventAction_);
       DARABONBA_PTR_FROM_JSON(GroupMessageId, groupMessageId_);
+      DARABONBA_PTR_FROM_JSON(MessageItem, messageItem_);
       DARABONBA_PTR_FROM_JSON(MessageStatus, messageStatus_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(Page, pageShrink_);
@@ -63,9 +65,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->businessNumber_ == nullptr
         && this->channelType_ == nullptr && this->clientAcceptStatus_ == nullptr && this->custSpaceId_ == nullptr && this->endTime_ == nullptr && this->endTimeStr_ == nullptr
-        && this->eventAction_ == nullptr && this->groupMessageId_ == nullptr && this->messageStatus_ == nullptr && this->ownerId_ == nullptr && this->pageShrink_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->startTime_ == nullptr && this->startTimeStr_ == nullptr && this->templateCode_ == nullptr
-        && this->userNumber_ == nullptr; };
+        && this->eventAction_ == nullptr && this->groupMessageId_ == nullptr && this->messageItem_ == nullptr && this->messageStatus_ == nullptr && this->ownerId_ == nullptr
+        && this->pageShrink_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->startTime_ == nullptr && this->startTimeStr_ == nullptr
+        && this->templateCode_ == nullptr && this->userNumber_ == nullptr; };
     // businessNumber Field Functions 
     bool hasBusinessNumber() const { return this->businessNumber_ != nullptr;};
     void deleteBusinessNumber() { this->businessNumber_ = nullptr;};
@@ -120,6 +122,13 @@ namespace Models
     void deleteGroupMessageId() { this->groupMessageId_ = nullptr;};
     inline string getGroupMessageId() const { DARABONBA_PTR_GET_DEFAULT(groupMessageId_, "") };
     inline ListChatappMessageShrinkRequest& setGroupMessageId(string groupMessageId) { DARABONBA_PTR_SET_VALUE(groupMessageId_, groupMessageId) };
+
+
+    // messageItem Field Functions 
+    bool hasMessageItem() const { return this->messageItem_ != nullptr;};
+    void deleteMessageItem() { this->messageItem_ = nullptr;};
+    inline string getMessageItem() const { DARABONBA_PTR_GET_DEFAULT(messageItem_, "") };
+    inline ListChatappMessageShrinkRequest& setMessageItem(string messageItem) { DARABONBA_PTR_SET_VALUE(messageItem_, messageItem) };
 
 
     // messageStatus Field Functions 
@@ -186,11 +195,11 @@ namespace Models
 
 
   protected:
-    // The business phone number.
+    // The business number.
     // 
-    // - For WhatsApp channels, view the business phone number in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Phone Number Management** console.
+    // - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
     // 
-    // <props="intl">- For Viber channels, view the Service ID in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** console.
+    // <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** page.
     // 
     // This parameter is required.
     shared_ptr<string> businessNumber_ {};
@@ -202,36 +211,39 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> channelType_ {};
-    // The message receiving status of the user.
+    // The user reception status.
     shared_ptr<string> clientAcceptStatus_ {};
-    // The space ID of the ISV sub-customer or the instance ID of the direct customer. View the Space ID in the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) console.
+    // The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) page.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
-    // The end time. This value is a UNIX timestamp in milliseconds.
+    // The end time. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
+    // The end time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> endTimeStr_ {};
     // The message type. Valid values:
-    // - DOWN: outbound message.
-    // - UP: inbound message.
+    // - DOWN: downstream message.
+    // - UP: upstream message.
     shared_ptr<string> eventAction_ {};
-    // The bulk message ID. View the bulk message ID in the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Bulk Sending List** console.
+    // The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Sending List** page.
     shared_ptr<string> groupMessageId_ {};
+    shared_ptr<string> messageItem_ {};
     // The message status.
     shared_ptr<string> messageStatus_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The pagination object.
+    // The pagination parameter object.
     // 
     // This parameter is required.
     shared_ptr<string> pageShrink_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time. This value is a UNIX timestamp in milliseconds.
+    // The start time. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
+    // The start time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> startTimeStr_ {};
-    // The template code. View the template code in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** console.
+    // The template code. You can view the template code on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** page.
     shared_ptr<string> templateCode_ {};
-    // The user phone number. This is the phone number that you imported when sending messages in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** console.
+    // The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** page.
     shared_ptr<string> userNumber_ {};
   };
 

@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // Details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The campaign ID.
+    // The budget ID.
     shared_ptr<string> campaignId_ {};
     // The request status code.
     // 
-    // - A value of OK indicates that the request was successful.
+    // - OK indicates that the request was successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
@@ -98,10 +98,8 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful:
-    // 
+    // Indicates whether the call was successful. Valid values:
     // - **true**: The call was successful.
-    // 
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };

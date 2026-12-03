@@ -88,9 +88,9 @@ namespace Models
       shared_ptr<string> encryptionPublicKey_ {};
       // The validity status of the public key. Valid values:
       // 
-      // - MISMATCH: invalid.
+      // - MISMATCH: Invalid.
       // 
-      // - VALID: valid.
+      // - VALID: Valid.
       shared_ptr<string> encryptionPublicKeyStatus_ {};
       // The phone number.
       shared_ptr<string> phoneNumber_ {};
@@ -136,7 +136,7 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code. For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};

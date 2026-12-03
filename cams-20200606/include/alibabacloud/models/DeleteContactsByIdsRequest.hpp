@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The list of contact codes, separated by commas (,).
+    // The list of contact codes, separated by commas.
     // 
     // This parameter is required.
     shared_ptr<string> contacts_ {};

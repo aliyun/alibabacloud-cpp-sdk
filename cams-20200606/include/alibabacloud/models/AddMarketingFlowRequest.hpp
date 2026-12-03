@@ -182,21 +182,21 @@ namespace Models
   protected:
     // The description of the campaign.
     shared_ptr<string> activityDesc_ {};
-    // The name of the node instance.
+    // The name of the node task instance.
     // 
     // This parameter is required.
     shared_ptr<string> activityName_ {};
     // The business code.
     shared_ptr<string> bizCode_ {};
-    // The business extension information. Default value: an empty collection.
+    // The business extension information. Default value: an empty set.
     Darabonba::Json bizExtend_ {};
     // The cron expression.
     shared_ptr<string> cronExpression_ {};
-    // The end time.
+    // The end time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> endDate_ {};
-    // The trigger method of the baseline scan. Valid values:
+    // The trigger method for baseline scans. Valid values:
     // 
-    // - **Schedule**: Triggered by a periodic configuration task.
+    // - **Schedule**: Triggered by a scheduled task.
     // - **Manual**: Manually triggered.
     // 
     // This parameter is required.
@@ -214,7 +214,7 @@ namespace Models
     shared_ptr<int64_t> relatedGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time.
+    // The start time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> startDate_ {};
   };
 

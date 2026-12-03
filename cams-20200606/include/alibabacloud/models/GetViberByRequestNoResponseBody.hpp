@@ -208,7 +208,7 @@ namespace Models
         protected:
           // The company telephone number.
           shared_ptr<string> companyTelNumber_ {};
-          // The title for the telephone number.
+          // The title.
           shared_ptr<string> companyTelTitle_ {};
         };
 
@@ -506,69 +506,69 @@ namespace Models
 
 
       protected:
-        // The age restriction.
+        // The age limit.
         shared_ptr<string> ageLimit_ {};
-        // The reason for the application.
+        // The application reason.
         shared_ptr<string> applyReason_ {};
-        // The name of the business account.
+        // The business account name.
         shared_ptr<string> businessAccountName_ {};
         // The business license registration number.
         shared_ptr<string> businessLicenseRegistrationNumber_ {};
-        // The company addresses.
+        // The company address.
         shared_ptr<vector<AuditRecord::CompanyAddress>> companyAddress_ {};
         // The English name of the company.
         shared_ptr<string> companyEnglishName_ {};
         // The legal name of the company.
         shared_ptr<string> companyLegalName_ {};
-        // The name of the company\\"s legal representative.
+        // The name of the legal representative of the company.
         shared_ptr<string> companyLegalPerson_ {};
         // The company profile.
         shared_ptr<string> companyProfile_ {};
         // The country or region where the company is registered.
         shared_ptr<string> companyRegisteredCountry_ {};
-        // The company telephone numbers.
+        // The company telephone number.
         shared_ptr<vector<AuditRecord::CompanyTel>> companyTel_ {};
-        // The complete address of the company\\"s headquarters.
+        // The complete address of the headquarters.
         shared_ptr<string> completeAddressOfHeadquarters_ {};
-        // The contact person\\"s email address.
+        // The email address of the contact.
         shared_ptr<string> contactEmail_ {};
         // The contact email address.
         shared_ptr<string> contactMail_ {};
-        // The contact person\\"s name.
+        // The name of the contact.
         shared_ptr<string> contactName_ {};
-        // The contact person\\"s phone number.
+        // The phone number of the contact.
         shared_ptr<string> contactPhone_ {};
-        // The contact person\\"s position.
+        // The position of the contact.
         shared_ptr<string> contactPosition_ {};
-        // Indicates whether auto-reply is enabled.
+        // Specifies whether auto-reply is enabled.
         shared_ptr<string> enableAutoReply_ {};
-        // A description of the industry.
+        // The industry description.
         shared_ptr<string> industryDescription_ {};
-        // The company\\"s industry.
+        // The industry.
         shared_ptr<string> industryInvolved_ {};
         // The URL of the letter of guarantee.
         shared_ptr<string> letterGuarantee_ {};
-        // The logo URLs.
+        // The logo URL.
         shared_ptr<vector<string>> logo_ {};
-        // The local destination countries or regions.
+        // The local destination country or region.
         shared_ptr<vector<string>> messageDestinationCountry_ {};
-        // The international destination countries or regions.
+        // The international destination country or region.
         shared_ptr<vector<string>> messageDestinationInternationalCountry_ {};
-        // A brief introduction to the business messaging conversation.
+        // The business message conversation introduction.
         shared_ptr<string> messageDialogueIntroduction_ {};
-        // The date business messaging is enabled.
+        // The activation date of business messages. The format is YYYY-MM-DD.
         shared_ptr<string> messageEnableDate_ {};
-        // The name of the business messaging conversation.
+        // The business message conversation name.
         shared_ptr<string> messageSessionName_ {};
-        // The recovery status.
+        // The recovery.
         shared_ptr<string> nowRecovery_ {};
-        // The URL for supplementary information.
+        // The supplementary information address.
         shared_ptr<string> otherLetterGuarantee_ {};
-        // The date of recovery.
+        // The recovery date. The format is YYYY-MM-DD.
         shared_ptr<string> recoveryDate_ {};
-        // The content of the auto-reply message.
+        // The auto-reply content.
         shared_ptr<string> replyContent_ {};
-        // The suspension date.
+        // SuspensionDate
         shared_ptr<string> suspensionDate_ {};
         // The company website.
         shared_ptr<string> webAddress_ {};
@@ -679,31 +679,31 @@ namespace Models
 
 
     protected:
-      // The audit record details.
+      // The review content.
       shared_ptr<Data::AuditRecord> auditRecord_ {};
       // The audit result.
       shared_ptr<string> auditResult_ {};
       // The audit time.
       shared_ptr<string> auditTime_ {};
-      // The creator of the resource.
+      // The creator.
       shared_ptr<string> creator_ {};
-      // The creation time.
+      // The creation time. It is a UNIX timestamp in milliseconds.
       shared_ptr<string> gmtCreate_ {};
-      // The modification time.
+      // The update time.
       shared_ptr<string> gmtModifier_ {};
-      // The ID of the resource.
+      // The ID.
       shared_ptr<string> id_ {};
-      // The Viber service ID.
+      // The Viber service number.
       shared_ptr<string> maapServiceNo_ {};
-      // The user who last modified the resource.
+      // The modifier.
       shared_ptr<string> modifier_ {};
-      // The audit comment.
+      // The review comments.
       shared_ptr<string> reason_ {};
-      // The unique number for the application request.
+      // The unique request number.
       shared_ptr<string> requestNo_ {};
-      // The type of the request.
+      // The request type.
       shared_ptr<string> requestType_ {};
-      // The status of the request.
+      // The status.
       shared_ptr<string> state_ {};
       // The subscriber code.
       shared_ptr<string> subscriberCode_ {};
@@ -756,25 +756,25 @@ namespace Models
 
 
   protected:
-    // Access denial details.
+    // The access denied details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code of the request.
+    // The request status code.
     // 
-    // - `OK`: The request was successful.
+    // - A return value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<GetViberByRequestNoResponseBody::Data> data_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
-    // The unique ID for the request. You can use this Aliyun-generated ID for troubleshooting.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates if the request was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - `true`: The request was successful.
+    // - true: Successful.
     // 
-    // - `false`: The request failed.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -86,13 +86,13 @@ namespace Models
   protected:
     // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code. Valid values:
+    // The status code of the request. Valid values:
     // 
-    // - OK: The request was successful.
+    // - OK: The request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
-    // The invite link.
+    // The invitation link.
     shared_ptr<string> inviteLink_ {};
     // The error message.
     shared_ptr<string> message_ {};

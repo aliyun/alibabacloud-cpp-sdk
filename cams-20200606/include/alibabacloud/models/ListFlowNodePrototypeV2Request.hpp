@@ -107,17 +107,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bizCode_ {};
-    // The component group code. Valid values:
+    // The code of the component group. Valid values:
     // 
-    // - Messaging: messaging components.
+    // - Messaging: messaging components
     // 
-    // - Core: core components.
+    // - Core: core components
     // 
-    // - Intelligence: intelligent components.
+    // - Intelligence: intelligent components
     // 
-    // - Contact: contact management components.
+    // - Contact: contact management components
     shared_ptr<string> groupCode_ {};
-    // The search keyword. This parameter is used for fuzzy match based on the flow component name.
+    // The search keyword. This parameter is used to perform a fuzzy match based on the flow component name.
     shared_ptr<string> keyword_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number.

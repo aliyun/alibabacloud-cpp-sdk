@@ -84,12 +84,12 @@ namespace Models
 
 
   protected:
-    // The space ID or instance ID of the customer.
+    // The customer Space ID or instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> custSpaceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The PageId of Meta.
+    // The Meta Page ID.
     // 
     // This parameter is required.
     shared_ptr<string> pageId_ {};

@@ -107,12 +107,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bizCode_ {};
-    // The search keyword. Used for fuzzy match of template names.
+    // The search keyword. This parameter is used to fuzzy match template names.
     shared_ptr<string> keyword_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

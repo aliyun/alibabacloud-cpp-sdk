@@ -178,26 +178,26 @@ namespace Models
 
 
   protected:
-    // The code of the campaign to modify.
+    // The code of the campaign to be updated.
     shared_ptr<string> activityCode_ {};
-    // The campaign description.
+    // The description of the campaign.
     shared_ptr<string> activityDesc_ {};
-    // The ID of the campaign to modify.
+    // The ID of the campaign to be updated.
     shared_ptr<string> activityId_ {};
-    // The campaign name.
+    // The name of the campaign.
     shared_ptr<string> activityName_ {};
-    // The cron expression for timed scheduling.
+    // The cron expression for periodic scheduling.
     shared_ptr<string> cronExpression_ {};
-    // The end time.
+    // The end time in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> endDate_ {};
-    // The execution method. Set this parameter to 1 (cron).
+    // The execution method. Set the value to 1, which indicates cron.
     // 
     // This parameter is required.
     shared_ptr<string> executionType_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Specifies whether to use custom pass-through parameters.
+    // Specifies whether to pass custom parameters.
     shared_ptr<string> paramFlag_ {};
-    // The custom pass-through parameters.
+    // The custom parameters.
     Darabonba::Json params_ {};
     // The code of the associated flow.
     shared_ptr<string> relatedFlowCode_ {};
@@ -207,7 +207,7 @@ namespace Models
     shared_ptr<int64_t> relatedGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time.
+    // The start time in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> startDate_ {};
   };
 

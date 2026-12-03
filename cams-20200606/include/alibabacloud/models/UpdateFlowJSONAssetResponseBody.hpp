@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // Flow ID。
+      // The flow ID.
       shared_ptr<string> flowId_ {};
     };
 
@@ -111,7 +111,7 @@ namespace Models
   protected:
     // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code. OK indicates success.
+    // The response code. A value of OK indicates a successful call.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<UpdateFlowJSONAssetResponseBody::Data> data_ {};

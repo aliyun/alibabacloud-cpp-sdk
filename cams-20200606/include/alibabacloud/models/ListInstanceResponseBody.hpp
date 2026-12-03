@@ -206,7 +206,7 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The instance name.
       shared_ptr<string> instanceName_ {};
-      // The ISV/Client agreement file name.
+      // The name of the ISV or client agreement file.
       shared_ptr<string> isvTerms_ {};
       // The enterprise address.
       shared_ptr<string> officeAddress_ {};
@@ -216,7 +216,7 @@ namespace Models
       shared_ptr<string> resourceRegionId_ {};
       // The status.
       shared_ptr<string> state_ {};
-      // The submit time.
+      // The submission time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> submitTime_ {};
     };
 
@@ -275,25 +275,25 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response code.
+    // The status code of the request.
     // 
-    // - OK indicates that the request was successful.
+    // - A value of OK indicates that the request is successful.
     // 
     // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<ListInstanceResponseBody::Data>> data_ {};
-    // The response message.
+    // The message returned by the operation.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
-    // The total number of records that meet the conditions.
+    // The total number of entries that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 
