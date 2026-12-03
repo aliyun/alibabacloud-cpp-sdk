@@ -134,33 +134,33 @@ namespace Models
 
     protected:
       // The billable methods of the plan. Valid values:
-      // - dps_month95: monthly 95th percentile billing method.
+      // - dps_month95: Monthly 95th percentile billing.
       shared_ptr<string> billingMethod_ {};
       // The payment type. Valid values:
       // 
-      // - PREPAY: subscription.
-      // - POSTPAY: pay-as-you-go.
+      // - PREPAY: Subscription.
+      // - POSTPAY: Pay-as-you-go.
       shared_ptr<string> billingMode_ {};
-      // The acceleration regions to which sites can be added under the plan. Multiple values are separated by commas (,). Valid values:
+      // The acceleration regions for sites that can be added to the plan. Separate multiple values with commas (,). Valid values:
       // 
-      // - domestic: the Chinese mainland.
-      // - overseas: global (excluding the Chinese mainland).
-      // - global: global (including the Chinese mainland).
+      // - domestic: The Chinese mainland.
+      // - overseas: Global (excluding the Chinese mainland).
+      // - global: Global (including the Chinese mainland).
       shared_ptr<string> coverages_ {};
-      // The name of the plan, which serves as a unique identifier in English.
+      // The name of the plan, which is uniquely identified in English.
       shared_ptr<string> planName_ {};
-      // The plan description.
+      // The description of the plan.
       shared_ptr<string> planNameCn_ {};
       // The plan type of the plan instance. Valid values:
-      // - normal: fixed edition plan.
-      // - enterprise: enterprise edition plan.
+      // - normal: Fixed plan.
+      // - enterprise: Enterprise plan.
       shared_ptr<string> planType_ {};
-      // The sale status of the plan. Valid values for enterprise edition plans:
+      // The sales status of the plan. For Enterprise plans, valid values are:
       // 
-      // - saled: sold.
-      // - upgrading: specification change in progress.
+      // - saled: Sold.
+      // - upgrading: Upgrading or downgrading.
       shared_ptr<string> saleStatus_ {};
-      // The site quantity quota.
+      // The quota for the number of sites.
       shared_ptr<string> siteQuota_ {};
     };
 
@@ -213,9 +213,9 @@ namespace Models
   protected:
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
+    // The number of entries per page. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
     shared_ptr<int32_t> pageSize_ {};
-    // The pay-as-you-go plan details.
+    // The details of the pay-as-you-go plan.
     shared_ptr<vector<ListPostpaidSitePlansResponseBody::PlanInfo>> planInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

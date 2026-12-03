@@ -173,7 +173,7 @@ namespace Models
         // - **pending**: The site is pending configuration.
         // - **active**: The site is activated.
         // - **offline**: The site is offline.
-        // - **moved**: The site has been replaced.
+        // - **moved**: The site is replaced.
         shared_ptr<string> siteStatus_ {};
       };
 
@@ -402,43 +402,44 @@ namespace Models
       // - **PREPAY**: Subscription.
       // - **POSTPAY**: Pay-as-you-go.
       shared_ptr<string> billingMode_ {};
-      // If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
+      // The level of the bot protection instance. If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
       // 
       // - enterprise_bot: Web edition.
       // - enterprise_bot_with_app: App edition.
       shared_ptr<string> botInstanceLevel_ {};
-      // The prepaid number of bot requests in the plan. Unit: 10,000 requests.
+      // The prepaid bot requests in the plan. Unit: 10,000 requests.
       shared_ptr<string> botRequest_ {};
-      // The acceleration regions where the site can be bound. Multiple regions are separated by commas (,). Valid values:
+      // The acceleration areas where sites can be attached to this plan instance. Multiple areas are separated by commas (,). Valid values:
       // 
-      // - **domestic**: The Chinese mainland.
-      // - **overseas**: Global (excluding the Chinese mainland).
-      // - **global**: Global (including the Chinese mainland).
+      // - **domestic**: China or the Chinese mainland.
+      // - **overseas**: Global (excluding China or the Chinese mainland).
+      // - **global**: Global (including China or the Chinese mainland).
       shared_ptr<string> coverages_ {};
-      // The creation time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The creation time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
       // The prepaid China network acceleration traffic in the plan. Unit: GB.
       shared_ptr<string> crossborderTraffic_ {};
-      // The specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
+      // The burstable protection specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
       shared_ptr<string> ddosBurstableDomesticProtection_ {};
-      // The specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
+      // The burstable protection specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
       shared_ptr<string> ddosBurstableOverseasProtection_ {};
-      // If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
+      // The level of the Anti-DDoS instance. If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
       shared_ptr<string> ddosInstanceLevel_ {};
       // The subscription duration of the plan instance. Unit: months.
       shared_ptr<int32_t> duration_ {};
-      // The prepaid number of Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
+      // The prepaid Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
       shared_ptr<string> edgeRoutineRquest_ {};
-      // The prepaid number of WAF requests in the plan. Unit: 10,000 requests.
+      // The prepaid WAF requests in the plan. Unit: 10,000 requests.
       shared_ptr<string> edgeWafRequest_ {};
-      // The expiration time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The expiration time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> expireTime_ {};
-      // The instance ID of the plan.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The prepaid Layer 4 proxy traffic in the plan for the Chinese mainland. Unit: GB.
       shared_ptr<string> layer4Traffic_ {};
       // The prepaid Layer 4 proxy traffic in the plan for regions outside the Chinese mainland. Unit: GB.
       shared_ptr<string> layer4TrafficIntl_ {};
+      // The ID of the resource ownership.
       shared_ptr<string> ownerId_ {};
       // The name of the plan corresponding to the plan instance.
       shared_ptr<string> planName_ {};
@@ -456,29 +457,35 @@ namespace Models
       // - auto_renewal: Auto-renewal.
       // - not_renewal: Non-renewal.
       shared_ptr<string> renewalStatus_ {};
+      // The account ID of the owner of the site plan. If the plan instance is shared by another account to the current account, the account ID of the sharing party is returned. Otherwise, this parameter is empty.
       shared_ptr<int64_t> resourceOwner_ {};
+      // The sharing type. Valid values:
+      // 
+      // - `sharing`: The current account has shared the plan instance with other accounts.
+      // - `shared`: Another account has shared the plan instance with the current account.
+      // - Empty: No sharing relationship.
       shared_ptr<string> shareType_ {};
-      // The site quota under the plan instance.
+      // The site quota of the plan instance.
       shared_ptr<string> siteQuota_ {};
       // The list of sites bound to the current plan instance.
       shared_ptr<vector<InstanceInfo::Sites>> sites_ {};
-      // The prepaid number of smart routing requests in the plan. Unit: 10,000 requests.
+      // The prepaid smart routing requests in the plan. Unit: 10,000 requests.
       shared_ptr<string> smartRoutingRequest_ {};
-      // The prepaid number of HTTP requests in the plan. Unit: 10,000 requests.
+      // The prepaid HTTP requests in the plan. Unit: 10,000 requests.
       shared_ptr<string> staticRequest_ {};
-      // The instance status of the plan. Valid values:
-      // - **online**: The normal service status.
-      // - **offline**: The instance has expired but not overdue, and is in an inactive state.
-      // - **disable**: The released status.
+      // The instance status. Valid values:
+      // - **online**: The instance is in normal service.
+      // - **offline**: The instance is expired but not overdue and is inactive.
+      // - **disable**: The instance is released.
       shared_ptr<string> status_ {};
       // The subscription type of the plan. Valid values:
       // 
-      // - entranceplan: Free Edition (Chinese mainland).
-      // - entranceplan_intl: Free Edition (International).
-      // - basicplan: Basic Edition.
-      // - standardplan: Standard Edition.
-      // - advancedplan: Advanced Edition.
-      // - enterpriseplan: Enterprise Edition.
+      // - entranceplan: Free Edition (Chinese mainland)
+      // - entranceplan_intl: Free Edition (International)
+      // - basicplan: Basic Edition
+      // - standardplan: Standard Edition
+      // - advancedplan: Advanced Edition
+      // - enterpriseplan: Enterprise Edition
       shared_ptr<string> subscribeType_ {};
     };
 
@@ -529,7 +536,7 @@ namespace Models
 
 
   protected:
-    // The plan instances that meet the conditions under the user.
+    // The plan instances that meet the query conditions under the user.
     shared_ptr<vector<ListUserRatePlanInstancesResponseBody::InstanceInfo>> instanceInfo_ {};
     // The current page number, which is the same as the PageNumber request parameter.
     shared_ptr<int32_t> pageNumber_ {};

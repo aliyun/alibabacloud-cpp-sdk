@@ -210,25 +210,25 @@ namespace Models
     protected:
       // The common name of the certificate.
       shared_ptr<string> commonName_ {};
-      // The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+      // The creation time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
       shared_ptr<string> createTime_ {};
       // The SHA-256 fingerprint of the certificate.
       shared_ptr<string> fingerprintSha256_ {};
-      // The list of associated domain names.
+      // The list of bound domain names.
       shared_ptr<vector<string>> hostnames_ {};
       // The certificate ID.
       shared_ptr<string> id_ {};
-      // The certificate issue authority.
+      // The certificate issuer.
       shared_ptr<string> issuer_ {};
       // The certificate name.
       shared_ptr<string> name_ {};
-      // The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+      // The end time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
       shared_ptr<string> notAfter_ {};
-      // The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+      // The start time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
       shared_ptr<string> notBefore_ {};
       // The public key algorithm of the certificate.
       shared_ptr<string> pubkeyAlgorithm_ {};
-      // The Subject Alternative Name (SAN) of the certificate.
+      // The subject alternative name (SAN) of the certificate.
       shared_ptr<string> SAN_ {};
       // The certificate serial number.
       shared_ptr<string> serialNumber_ {};
@@ -238,7 +238,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The certificate type.
       shared_ptr<string> type_ {};
-      // The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+      // The update time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -295,7 +295,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The certificate information.
     shared_ptr<GetOriginClientCertificateResponseBody::Result> result_ {};
-    // The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
     shared_ptr<int64_t> siteId_ {};
     // The site name.
     shared_ptr<string> siteName_ {};

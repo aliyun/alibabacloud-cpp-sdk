@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The target plan name. You can obtain this value from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+    // The name of the target plan. You can obtain it by calling the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
     shared_ptr<string> instanceId_ {};
-    // The specification change type. Valid values:
-    // - DOWNGRADE: downgrade.
-    // - UPGRADE: upgrade.
+    // The type of the specification change. Valid values:
+    // - DOWNGRADE: Downgrade.
+    // - UPGRADE: Upgrade.
     shared_ptr<string> orderType_ {};
     // The code of the target plan for the specification change.
     shared_ptr<string> targetPlanCode_ {};

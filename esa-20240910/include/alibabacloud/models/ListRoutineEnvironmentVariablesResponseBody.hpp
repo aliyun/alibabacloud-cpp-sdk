@@ -90,11 +90,11 @@ namespace Models
   protected:
     // The number of environment variables.
     shared_ptr<int64_t> count_ {};
-    // The environment variable dictionary.
+    // The dictionary of environment variables.
     shared_ptr<map<string, EnvironmentVariablesValue>> environmentVariables_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

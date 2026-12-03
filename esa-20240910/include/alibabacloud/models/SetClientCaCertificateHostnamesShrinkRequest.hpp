@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // A list of hostnames.
+    // The domain names.
     // 
     // This parameter is required.
     shared_ptr<string> hostnamesShrink_ {};

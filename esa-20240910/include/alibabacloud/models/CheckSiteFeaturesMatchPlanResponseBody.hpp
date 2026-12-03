@@ -117,9 +117,9 @@ namespace Models
   protected:
     // Indicates whether the features of the current site are compatible with the target instance.
     shared_ptr<bool> isPassed_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about site quotas that do not meet the requirements.
+    // The site quota information for incompatible quotas.
     shared_ptr<vector<CheckSiteFeaturesMatchPlanResponseBody::UnPassedSiteQuotas>> unPassedSiteQuotas_ {};
   };
 

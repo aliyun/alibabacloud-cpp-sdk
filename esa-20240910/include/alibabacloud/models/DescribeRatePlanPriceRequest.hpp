@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The number of plans.
     shared_ptr<int32_t> amount_ {};
-    // The purchase duration, in months.
+    // The subscription period, in months.
     shared_ptr<int32_t> period_ {};
-    // The plan name.
+    // The name of the plan.
     shared_ptr<string> planName_ {};
   };
 

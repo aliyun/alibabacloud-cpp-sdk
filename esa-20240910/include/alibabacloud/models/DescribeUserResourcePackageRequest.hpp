@@ -98,17 +98,17 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Default value: 20.
+    // The number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> securityToken_ {};
     // The sorting field. Valid values:
-    // - startTime: the effective period of the instance.
-    // - endTime: the expiration time of the instance.
-    // - StartTime: the effective period of the instance.
-    // - EndTime: the expiration time of the instance.
-    // - default: no sorting field.
+    // - startTime: the effective period of the instance
+    // - endTime: the expiration time of the instance
+    // - StartTime: the effective period of the instance
+    // - EndTime: the expiration time of the instance
+    // - default: no sorting field
     shared_ptr<string> sortField_ {};
-    // The sorting rule. Default value: desc. Valid values:
+    // The sorting collation. Default value: desc. Valid values:
     // - asc
     // - desc
     shared_ptr<string> sortRule_ {};

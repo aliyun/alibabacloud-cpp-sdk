@@ -350,7 +350,7 @@ namespace Models
     shared_ptr<string> cacheReserveEligibility_ {};
     // Specifies cookies whose presence is checked when generating a cache key. If a specified cookie exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
     // 
-    // - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+    // - Symbols: ! # $ % & \" \* + - . ^ _ | \~
     // 
     // - Digits: 0-9
     // 
@@ -358,7 +358,7 @@ namespace Models
     shared_ptr<string> checkPresenceCookie_ {};
     // Specifies headers whose presence is checked when generating a cache key. If a specified header exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple header names with spaces. Header names can contain the following characters:
     // 
-    // - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+    // - Symbols: ! # $ % & \" \* + - . ^ _ | \~
     // 
     // - Digits: 0-9
     // 
@@ -374,15 +374,15 @@ namespace Models
     shared_ptr<string> configType_ {};
     // The edge cache mode. Valid values:
     // 
-    // - `follow_origin`: Uses the origin server\\"s cache policy. If none is provided, the default policy applies.
+    // - `follow_origin`: Uses the origin server\"s cache policy. If none is provided, the default policy applies.
     // 
     // - `no_cache`: Does not cache content.
     // 
     // - `override_origin`: Overrides the origin cache policy.
     // 
-    // - `follow_origin_bypass`: Uses the origin server\\"s cache policy. If none is provided, content is not cached.
+    // - `follow_origin_bypass`: Uses the origin server\"s cache policy. If none is provided, content is not cached.
     // 
-    // - `follow_origin_override`: Uses the origin server\\"s cache policy. If none is provided, a custom cache TTL applies.
+    // - `follow_origin_override`: Uses the origin server\"s cache policy. If none is provided, a custom cache TTL applies.
     shared_ptr<string> edgeCacheMode_ {};
     // The edge cache TTL, in seconds.
     shared_ptr<string> edgeCacheTtl_ {};
@@ -396,7 +396,7 @@ namespace Models
     shared_ptr<string> edgeStatusCodeCacheTtl_ {};
     // Specifies the cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are added to the key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
     // 
-    // - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+    // - Symbols: ! # $ % & \" \* + - . ^ _ | \~
     // 
     // - Digits: 0-9
     // 
@@ -404,7 +404,7 @@ namespace Models
     shared_ptr<string> includeCookie_ {};
     // Specifies the headers to include in the cache key. Both the header names (case-insensitive) and their values are added to the key. Separate multiple header names with spaces. Header names can contain the following characters:
     // 
-    // - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+    // - Symbols: ! # $ % & \" \* + - . ^ _ | \~
     // 
     // - Digits: 0-9
     // 
@@ -464,19 +464,19 @@ namespace Models
     // 
     // - `off`: Disabled.
     shared_ptr<string> sortQueryStringForCache_ {};
-    // Specifies whether to include the client\\"s device type in the cache key. Valid values:
+    // Specifies whether to include the client\"s device type in the cache key. Valid values:
     // 
     // - `on`: Enabled.
     // 
     // - `off`: Disabled.
     shared_ptr<string> userDeviceType_ {};
-    // Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+    // Specifies whether to include the client\"s geographic location in the cache key. Valid values:
     // 
     // - `on`: Enabled.
     // 
     // - `off`: Disabled.
     shared_ptr<string> userGeo_ {};
-    // Specifies whether to include the client\\"s language in the cache key. Valid values:
+    // Specifies whether to include the client\"s language in the cache key. Valid values:
     // 
     // - `on`: Enabled.
     // 

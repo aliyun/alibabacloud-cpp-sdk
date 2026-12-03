@@ -98,8 +98,8 @@ namespace Models
     shared_ptr<int64_t> configId_ {};
     // The configuration type. You can use this parameter to query global or rule configurations. Valid values:
     // 
-    // - global: Global configurations.
-    // - rule: Rule configurations.
+    // - global: Queries global configurations.
+    // - rule: Queries rule configurations.
     shared_ptr<string> configType_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
@@ -107,7 +107,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The rule name.
     shared_ptr<string> ruleName_ {};
-    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+    // The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

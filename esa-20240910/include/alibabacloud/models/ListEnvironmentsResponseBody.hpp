@@ -134,9 +134,9 @@ namespace Models
 
 
     protected:
-      // The time when the environment was created. The time follows the ISO 8601 standard and is in UTC. Example: 2024-08-15T08:15:30Z.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2024-08-15T08:15:30Z.
       shared_ptr<string> createTime_ {};
-      // The name of the environment.
+      // The environment name.
       shared_ptr<string> environmentName_ {};
       // Indicates whether the environment is the default environment.
       shared_ptr<bool> isDefault_ {};
@@ -148,9 +148,9 @@ namespace Models
       shared_ptr<bool> readOnly_ {};
       // The environment rule.
       shared_ptr<string> rule_ {};
-      // The version number of the site.
+      // The site version number.
       shared_ptr<int32_t> siteVersion_ {};
-      // The time when the environment was updated. The time follows the ISO 8601 standard and is in UTC. Example: 2023-09-15T08:16:04Z.
+      // The update time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2023-09-15T08:16:04Z.
       shared_ptr<string> updateTime_ {};
     };
 

@@ -111,11 +111,11 @@ namespace Models
     protected:
       // The aggregation method.
       shared_ptr<string> aggMethod_ {};
-      // The summarized dimension name.
+      // The queried summary dimension.
       shared_ptr<string> dimensionName_ {};
-      // The summarized dimension value.
+      // The value of the queried summary dimension.
       shared_ptr<string> dimensionValue_ {};
-      // The summarized metric name.
+      // The value of the queried summary metric.
       shared_ptr<string> fieldName_ {};
       // The aggregated value.
       Darabonba::Json value_ {};
@@ -188,7 +188,7 @@ namespace Models
       protected:
         // The start time of the time slice.
         // 
-        // The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+        // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         shared_ptr<string> timeStamp_ {};
         // The value.
         Darabonba::Json value_ {};
@@ -229,11 +229,11 @@ namespace Models
     protected:
       // The returned data.
       shared_ptr<vector<Data::DetailData>> detailData_ {};
-      // The query dimensions.
+      // The query dimension.
       shared_ptr<string> dimensionName_ {};
-      // The dimension value.
+      // The value of the query dimension.
       shared_ptr<string> dimensionValue_ {};
-      // The metric name.
+      // The value of the query metric.
       shared_ptr<string> fieldName_ {};
     };
 
@@ -296,21 +296,21 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<vector<DescribeSiteWafTimeSeriesDataResponseBody::Data>> data_ {};
-    // The end of the time range for the returned data.
+    // The end time of the data to retrieve.
     // 
-    // The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> endTime_ {};
-    // The data granularity. Unit: seconds.
+    // The data granularity, in seconds.
     shared_ptr<int64_t> interval_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The sampling rate. Unit: %.
+    // The sampling rate, in percentage.
     shared_ptr<float> samplingRate_ {};
-    // The beginning of the time range to query.
+    // The start time of the data to retrieve.
     // 
-    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
-    // The summarized data.
+    // The queried summary data.
     shared_ptr<vector<DescribeSiteWafTimeSeriesDataResponseBody::SummarizedData>> summarizedData_ {};
   };
 

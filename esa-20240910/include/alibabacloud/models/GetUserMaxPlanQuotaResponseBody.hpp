@@ -74,7 +74,7 @@ namespace Models
     // - Free Edition: entranceplan
     // - Basic Edition: basic
     // - Standard Edition: medium
-    // - Advanced Edition: high
+    // - Pro Edition: high
     // 
     // 
     // <props="intl">

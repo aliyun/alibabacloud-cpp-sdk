@@ -90,7 +90,7 @@ namespace Models
     protected:
       // Rule content, using conditional expressions to match user requests. This parameter does not need to be set when adding global configuration. There are two usage scenarios:
       // - Match all incoming requests: set the value to true
-      // - Match specific requests: set the value to a custom expression, e.g., (http.host eq \\"video.example.com\\")
+      // - Match specific requests: set the value to a custom expression, e.g., (http.host eq \"video.example.com\")
       shared_ptr<string> rule_ {};
       // Rule switch. This parameter does not need to be set when adding global configuration. Value range:
       // - on: enabled.

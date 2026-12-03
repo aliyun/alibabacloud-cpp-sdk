@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DDoSBurstableDomesticProtection_ {};
-    // The instance specifications for outside China.
+    // The instance specifications for regions outside China.
     // 
     // This parameter is required.
     shared_ptr<string> DDoSBurstableOverseasProtection_ {};

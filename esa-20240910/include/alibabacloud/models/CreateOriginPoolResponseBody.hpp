@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The origin pool ID.
+    // The ID of the newly created origin pool.
     shared_ptr<int64_t> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

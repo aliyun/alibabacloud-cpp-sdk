@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to retrieve the application ID.
+    // The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to obtain the application ID.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> password_ {};
-    // The address of the image registry.
+    // The image registry address.
     // 
     // This parameter is required.
     shared_ptr<string> registry_ {};

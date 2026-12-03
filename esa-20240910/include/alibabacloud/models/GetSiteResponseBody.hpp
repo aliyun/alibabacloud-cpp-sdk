@@ -279,7 +279,7 @@ namespace Models
       Darabonba::Json tags_ {};
       // The time (in UTC) when the site was last updated, formatted in ISO 8601 (`yyyy-MM-ddTHH:mm:ssZ`).
       shared_ptr<string> updateTime_ {};
-      // Each key is a custom name server, and its value is a comma-separated list of the server\\"s IP addresses.
+      // Each key is a custom name server, and its value is a comma-separated list of the server\"s IP addresses.
       shared_ptr<map<string, string>> vanityNSList_ {};
       // For sites onboarded via CNAME, you must configure this code as a TXT record.
       shared_ptr<string> verifyCode_ {};

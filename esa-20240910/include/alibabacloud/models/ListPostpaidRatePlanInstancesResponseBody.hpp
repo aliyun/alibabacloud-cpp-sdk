@@ -141,7 +141,7 @@ namespace Models
         // - pending: The site is pending configuration.
         // - active: The site is activated.
         // - offline: The site is offline.
-        // - moved: The site is replaced.
+        // - moved: The site has been replaced.
         shared_ptr<string> siteStatus_ {};
       };
 
@@ -251,33 +251,39 @@ namespace Models
 
     protected:
       // The billing method. Valid values:
-      // - dps_month95: Monthly 95th percentile billing.
+      // - dps_month95: Monthly 95th Percentile.
       shared_ptr<string> billingMethod_ {};
       // The billing mode. Valid values:
       // 
-      // - POSTPAY: Pay-as-you-go.
+      // * POSTPAY: Pay-as-you-go.
       shared_ptr<string> billingMode_ {};
-      // The acceleration regions for sites that can be bound to the instance. Multiple values are separated by commas (,). Valid values:
+      // The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:
       // 
       // - domestic: The Chinese mainland.
       // - overseas: Global (excluding the Chinese mainland).
       // - global: Global (including the Chinese mainland).
       shared_ptr<string> coverages_ {};
-      // The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+      // The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The scheduled time for the specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+      // The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> expectedUpdateTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
+      // The resource ownership owner ID.
       shared_ptr<string> ownerId_ {};
       // The English name of the plan.
       shared_ptr<string> planName_ {};
       // The Chinese name of the plan.
       shared_ptr<string> planNameCn_ {};
-      // The plan type of the instance. Valid values:
-      // - normal: Standard plan.
+      // The plan type corresponding to the plan instance. Valid values:
+      // - normal: Fixed plan.
       // - enterprise: Enterprise plan.
       shared_ptr<string> planType_ {};
+      // The sharing type. Valid values:
+      // 
+      // - sharing: The current account has shared the plan instance with other accounts.
+      // - shared: Another account has shared the plan instance with the current account.
+      // - Empty: No sharing relationship.
       shared_ptr<string> shareType_ {};
       // The site quota.
       shared_ptr<string> siteQuota_ {};
@@ -342,7 +348,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPage_ {};

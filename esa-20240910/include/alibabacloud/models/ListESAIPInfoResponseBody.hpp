@@ -103,7 +103,7 @@ namespace Models
     shared_ptr<vector<ListESAIPInfoResponseBody::Content>> content_ {};
     // The request ID.
     // 
-    // Example D03F9502-6653-127C-8A5F-0647197\\*\\*\\*\\*\\*
+    // Example D03F9502-6653-127C-8A5F-0647197\*\*\*\*\*
     shared_ptr<string> requestId_ {};
   };
 

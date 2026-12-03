@@ -118,32 +118,33 @@ namespace Models
     // 
     // - false: Does not filter by this condition.
     shared_ptr<string> checkRemainingSiteQuota_ {};
-    // The instance ID, which is used to precisely query a single instance.
+    // The instance ID, used to precisely query a single instance.
     shared_ptr<string> instanceId_ {};
-    // The page number for paging. The value must be greater than or equal to 1.
+    // The page number for a paged query. The value must be greater than or equal to 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size for paging. Valid values: 1 to 500.
+    // The number of entries per page for a paged query. Valid values: 1 to 500.
     shared_ptr<int32_t> pageSize_ {};
+    // The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.
     shared_ptr<int64_t> resourceOwner_ {};
-    // The field by which to sort the results. Valid values:
+    // Specifies the field by which to sort the results. Valid values:
     // 
     // - CreateTime: Sorts by creation time.
     shared_ptr<string> sortBy_ {};
     // The sort order. Valid values:
     // 
-    // - asc: Ascending order.
+    // * asc: Ascending order.
     // 
-    // - desc: Descending order.
+    // * desc: Descending order.
     shared_ptr<string> sortOrder_ {};
     // The instance status. Valid values:
     // 
-    // - online: Normal.
+    // * online: Normal.
     // 
-    // - overdue: Overdue payment.
+    // * overdue: Overdue payment.
     // 
-    // - disable: Released.
+    // * disable: Released.
     shared_ptr<string> status_ {};
-    // Specifies whether the instance has the Bot Management or Anti-DDoS add-on.
+    // Specifies whether Bot or DDoS protection is added to the instance.
     shared_ptr<string> unrelatedType_ {};
   };
 

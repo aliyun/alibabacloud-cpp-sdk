@@ -69,15 +69,15 @@ namespace Models
     // Specifies whether the origin address pool is enabled. Valid values:
     // 
     // - true: Enabled.
-    // - false: Not enabled.
+    // - false: Disabled.
     shared_ptr<bool> enabled_ {};
-    // The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+    // The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+    // The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
     shared_ptr<string> originsShrink_ {};
-    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+    // The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

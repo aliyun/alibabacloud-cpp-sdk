@@ -126,7 +126,7 @@ namespace Models
         shared_ptr<string> productionBranch_ {};
         // The repository name.
         shared_ptr<string> repository_ {};
-        // The ER routine name.
+        // The ER name.
         shared_ptr<string> routineName_ {};
       };
 
@@ -177,18 +177,17 @@ namespace Models
 
 
       protected:
-        // The creation time, in ISO 8601 format (UTC), formatted as yyyy-MM-ddTHH:mm:ssZ.
+        // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         shared_ptr<string> createTime_ {};
-        // The ER routine name.
+        // The ER name.
         shared_ptr<string> routineName_ {};
         // The status of the build task. Valid values:
-        // 
-        // - int: Init.
-        // - pending: Pending.
-        // - building: Building.
-        // - succeed: Succeeded.
-        // - failed: Failed.
-        // - canceled: Canceled.
+        // - int: initialized
+        // - pending: preparing
+        // - building: building
+        // - succeed: succeeded
+        // - failed: failed
+        // - canceled: canceled
         shared_ptr<string> status_ {};
       };
 
@@ -213,7 +212,7 @@ namespace Models
 
 
     protected:
-      // The latest ER build task information.
+      // The ER build task information.
       shared_ptr<RoutineBuildConfigurations::LatestRoutineBuildTask> latestRoutineBuildTask_ {};
       // The ER build configuration information.
       shared_ptr<RoutineBuildConfigurations::RoutineBuildConfiguration> routineBuildConfiguration_ {};

@@ -219,7 +219,7 @@ ActivateVersionManagementResponse Client::activateVersionManagement(const Activa
 }
 
 /**
- * @summary Creates a user opportunity ticket.
+ * @summary Creates a user business opportunity ticket.
  *
  * @param request AddUserBusinessFormRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -274,7 +274,7 @@ AddUserBusinessFormResponse Client::addUserBusinessFormWithOptions(const AddUser
 }
 
 /**
- * @summary Creates a user opportunity ticket.
+ * @summary Creates a user business opportunity ticket.
  *
  * @param request AddUserBusinessFormRequest
  * @return AddUserBusinessFormResponse
@@ -341,6 +341,9 @@ ApplyCertificateResponse Client::applyCertificate(const ApplyCertificateRequest 
 /**
  * @summary Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
  *
+ * @description Reapplies for a free certificate for a SaaS domain name.
+ * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+ *
  * @param request ApplyCustomHostnameCertificateRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ApplyCustomHostnameCertificateResponse
@@ -372,6 +375,9 @@ ApplyCustomHostnameCertificateResponse Client::applyCustomHostnameCertificateWit
 /**
  * @summary Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
  *
+ * @description Reapplies for a free certificate for a SaaS domain name.
+ * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+ *
  * @param request ApplyCustomHostnameCertificateRequest
  * @return ApplyCustomHostnameCertificateResponse
  */
@@ -381,10 +387,9 @@ ApplyCustomHostnameCertificateResponse Client::applyCustomHostnameCertificate(co
 }
 
 /**
- * @summary Adds DNS records in batches and supports multiple record types.
+ * @summary Creates multiple DNS records in batches and supports various record types.
  *
- * @description This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
- * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+ * @description This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
  *
  * @param tmpReq BatchCreateRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -425,10 +430,9 @@ BatchCreateRecordsResponse Client::batchCreateRecordsWithOptions(const BatchCrea
 }
 
 /**
- * @summary Adds DNS records in batches and supports multiple record types.
+ * @summary Creates multiple DNS records in batches and supports various record types.
  *
- * @description This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
- * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+ * @description This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
  *
  * @param request BatchCreateRecordsRequest
  * @return BatchCreateRecordsResponse
@@ -760,7 +764,7 @@ BatchDeleteKvWithHighCapacityResponse Client::batchDeleteKvWithHighCapacityAdvan
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -768,7 +772,7 @@ BatchDeleteKvWithHighCapacityResponse Client::batchDeleteKvWithHighCapacityAdvan
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     batchDeleteKvWithHighCapacityReq.setUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1106,7 +1110,7 @@ BatchPutKvWithHighCapacityResponse Client::batchPutKvWithHighCapacityAdvance(con
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1114,7 +1118,7 @@ BatchPutKvWithHighCapacityResponse Client::batchPutKvWithHighCapacityAdvance(con
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     batchPutKvWithHighCapacityReq.setUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -2195,7 +2199,10 @@ CreateEdgeContainerAppImageSecretResponse Client::createEdgeContainerAppImageSec
 }
 
 /**
- * @summary Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+ * @summary Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+ *
+ * @description Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+ * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
  *
  * @param request CreateEdgeContainerAppRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2234,7 +2241,10 @@ CreateEdgeContainerAppRecordResponse Client::createEdgeContainerAppRecordWithOpt
 }
 
 /**
- * @summary Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+ * @summary Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+ *
+ * @description Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+ * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
  *
  * @param request CreateEdgeContainerAppRecordRequest
  * @return CreateEdgeContainerAppRecordResponse
@@ -2313,7 +2323,10 @@ CreateEdgeContainerAppVersionResponse Client::createEdgeContainerAppVersion(cons
 }
 
 /**
- * @summary Creates a site environment.
+ * @summary Creates a new site environment.
+ *
+ * @description Creates a new site environment.
+ * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
  *
  * @param request CreateEnvironmentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2356,7 +2369,10 @@ CreateEnvironmentResponse Client::createEnvironmentWithOptions(const CreateEnvir
 }
 
 /**
- * @summary Creates a site environment.
+ * @summary Creates a new site environment.
+ *
+ * @description Creates a new site environment.
+ * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
  *
  * @param request CreateEnvironmentRequest
  * @return CreateEnvironmentResponse
@@ -2367,7 +2383,7 @@ CreateEnvironmentResponse Client::createEnvironment(const CreateEnvironmentReque
 }
 
 /**
- * @summary Creates an error code redirect rule.
+ * @summary Creates an error code redirection rule.
  *
  * @param tmpReq CreateErrorPagesRedirectRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2428,7 +2444,7 @@ CreateErrorPagesRedirectRuleResponse Client::createErrorPagesRedirectRuleWithOpt
 }
 
 /**
- * @summary Creates an error code redirect rule.
+ * @summary Creates an error code redirection rule.
  *
  * @param request CreateErrorPagesRedirectRuleRequest
  * @return CreateErrorPagesRedirectRuleResponse
@@ -2841,9 +2857,9 @@ CreateHttpsApplicationConfigurationResponse Client::createHttpsApplicationConfig
 }
 
 /**
- * @summary Create HTTPS basic configuration for a site.
+ * @summary Creates the basic HTTPS configuration for a site.
  *
- * @description A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+ * @description A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
  *
  * @param request CreateHttpsBasicConfigurationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2930,9 +2946,9 @@ CreateHttpsBasicConfigurationResponse Client::createHttpsBasicConfigurationWithO
 }
 
 /**
- * @summary Create HTTPS basic configuration for a site.
+ * @summary Creates the basic HTTPS configuration for a site.
  *
- * @description A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+ * @description A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
  *
  * @param request CreateHttpsBasicConfigurationRequest
  * @return CreateHttpsBasicConfigurationResponse
@@ -3251,7 +3267,8 @@ CreateLoadBalancerResponse Client::createLoadBalancer(const CreateLoadBalancerRe
 /**
  * @summary Creates a network optimization configuration for a site.
  *
- * @description The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+ * @description The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+ * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
  *
  * @param request CreateNetworkOptimizationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3324,7 +3341,8 @@ CreateNetworkOptimizationResponse Client::createNetworkOptimizationWithOptions(c
 /**
  * @summary Creates a network optimization configuration for a site.
  *
- * @description The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+ * @description The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+ * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
  *
  * @param request CreateNetworkOptimizationRequest
  * @return CreateNetworkOptimizationResponse
@@ -3335,9 +3353,9 @@ CreateNetworkOptimizationResponse Client::createNetworkOptimization(const Create
 }
 
 /**
- * @summary Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+ * @summary Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
  *
- * @description You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+ * @description You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
  *
  * @param tmpReq CreateOriginPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3386,9 +3404,9 @@ CreateOriginPoolResponse Client::createOriginPoolWithOptions(const CreateOriginP
 }
 
 /**
- * @summary Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+ * @summary Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
  *
- * @description You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+ * @description You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
  *
  * @param request CreateOriginPoolRequest
  * @return CreateOriginPoolResponse
@@ -3635,7 +3653,9 @@ CreatePageResponse Client::createPage(const CreatePageRequest &request) {
 }
 
 /**
- * @summary Creates a DNS record under a site.
+ * @summary Creates a DNS record for a site.
+ *
+ * @description Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
  *
  * @param tmpReq CreateRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3724,7 +3744,9 @@ CreateRecordResponse Client::createRecordWithOptions(const CreateRecordRequest &
 }
 
 /**
- * @summary Creates a DNS record under a site.
+ * @summary Creates a DNS record for a site.
+ *
+ * @description Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
  *
  * @param request CreateRecordRequest
  * @return CreateRecordResponse
@@ -3991,7 +4013,7 @@ CreateRoutineBuildResponse Client::createRoutineBuild(const CreateRoutineBuildRe
 }
 
 /**
- * @summary Creates an Edge Routine (ER) build configuration.
+ * @summary Creates an Edge Routine build configuration.
  *
  * @param tmpReq CreateRoutineBuildConfigurationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4084,7 +4106,7 @@ CreateRoutineBuildConfigurationResponse Client::createRoutineBuildConfigurationW
 }
 
 /**
- * @summary Creates an Edge Routine (ER) build configuration.
+ * @summary Creates an Edge Routine build configuration.
  *
  * @param request CreateRoutineBuildConfigurationRequest
  * @return CreateRoutineBuildConfigurationResponse
@@ -4469,9 +4491,9 @@ CreateScheduledPreloadJobResponse Client::createScheduledPreloadJob(const Create
 /**
  * @summary Creates a site.
  *
- * @description - Before you create a site, you must have an available plan instance.
- * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
- * - Each user can call this API operation up to 100 times per hour.
+ * @description - You must have an available plan instance before you create a site.
+ * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+ * - You can call this operation up to 100 times per hour.
  *
  * @param request CreateSiteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4524,9 +4546,9 @@ CreateSiteResponse Client::createSiteWithOptions(const CreateSiteRequest &reques
 /**
  * @summary Creates a site.
  *
- * @description - Before you create a site, you must have an available plan instance.
- * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
- * - Each user can call this API operation up to 100 times per hour.
+ * @description - You must have an available plan instance before you create a site.
+ * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+ * - You can call this operation up to 100 times per hour.
  *
  * @param request CreateSiteRequest
  * @return CreateSiteResponse
@@ -4909,6 +4931,82 @@ CreateTransportLayerApplicationResponse Client::createTransportLayerApplication(
 }
 
 /**
+ * @summary Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+ *
+ * @description Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+ *
+ * @param tmpReq CreateTunnelRouteRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateTunnelRouteResponse
+ */
+CreateTunnelRouteResponse Client::createTunnelRouteWithOptions(const CreateTunnelRouteRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateTunnelRouteShrinkRequest request = CreateTunnelRouteShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasVSwitchIds()) {
+    request.setVSwitchIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getVSwitchIds(), "VSwitchIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEndpoint()) {
+    query["Endpoint"] = request.getEndpoint();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  if (!!request.hasVSwitchIdsShrink()) {
+    query["VSwitchIds"] = request.getVSwitchIdsShrink();
+  }
+
+  if (!!request.hasVpcId()) {
+    query["VpcId"] = request.getVpcId();
+  }
+
+  if (!!request.hasVpcTunnelId()) {
+    query["VpcTunnelId"] = request.getVpcTunnelId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateTunnelRoute"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateTunnelRouteResponse>();
+}
+
+/**
+ * @summary Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+ *
+ * @description Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+ *
+ * @param request CreateTunnelRouteRequest
+ * @return CreateTunnelRouteResponse
+ */
+CreateTunnelRouteResponse Client::createTunnelRoute(const CreateTunnelRouteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createTunnelRouteWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a web monitoring configuration.
  *
  * @param request CreateUrlObservationRequest
@@ -5276,6 +5374,66 @@ CreateVideoProcessingResponse Client::createVideoProcessingWithOptions(const Cre
 CreateVideoProcessingResponse Client::createVideoProcessing(const CreateVideoProcessingRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createVideoProcessingWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+ *
+ * @description A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+ *
+ * @param tmpReq CreateVpcTunnelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateVpcTunnelResponse
+ */
+CreateVpcTunnelResponse Client::createVpcTunnelWithOptions(const CreateVpcTunnelRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateVpcTunnelShrinkRequest request = CreateVpcTunnelShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasRoutes()) {
+    request.setRoutesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRoutes(), "Routes", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasRoutesShrink()) {
+    query["Routes"] = request.getRoutesShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateVpcTunnel"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateVpcTunnelResponse>();
+}
+
+/**
+ * @summary Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+ *
+ * @description A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+ *
+ * @param request CreateVpcTunnelRequest
+ * @return CreateVpcTunnelResponse
+ */
+CreateVpcTunnelResponse Client::createVpcTunnel(const CreateVpcTunnelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createVpcTunnelWithOptions(request, runtime);
 }
 
 /**
@@ -7073,7 +7231,7 @@ DeleteOriginClientCertificateResponse Client::deleteOriginClientCertificate(cons
 }
 
 /**
- * @summary Delete Origin Address Pool
+ * @summary Deletes a specified origin pool.
  *
  * @param request DeleteOriginPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7108,7 +7266,7 @@ DeleteOriginPoolResponse Client::deleteOriginPoolWithOptions(const DeleteOriginP
 }
 
 /**
- * @summary Delete Origin Address Pool
+ * @summary Deletes a specified origin pool.
  *
  * @param request DeleteOriginPoolRequest
  * @return DeleteOriginPoolResponse
@@ -7249,7 +7407,7 @@ DeletePageResponse Client::deletePage(const DeletePageRequest &request) {
 }
 
 /**
- * @summary Deletes a DNS record based on its RecordId.
+ * @summary Deletes a single DNS record for a site based on the record ID.
  *
  * @param request DeleteRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7284,7 +7442,7 @@ DeleteRecordResponse Client::deleteRecordWithOptions(const DeleteRecordRequest &
 }
 
 /**
- * @summary Deletes a DNS record based on its RecordId.
+ * @summary Deletes a single DNS record for a site based on the record ID.
  *
  * @param request DeleteRecordRequest
  * @return DeleteRecordResponse
@@ -7520,8 +7678,8 @@ DeleteRoutineCodeVersionResponse Client::deleteRoutineCodeVersion(const DeleteRo
  * @summary Deletes the environment variables of a routine.
  *
  * @description ## Request description
- * - When you create a deployment for a routine code version, the `Env` parameter only supports `staging` for the staging environment and `production` for the production environment.
- * - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.
+ * - When you deploy a routine code version, the `Env` parameter only supports the test environment `staging` or the production environment `production`.
+ * - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.
  *
  * @param tmpReq DeleteRoutineEnvironmentVariablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7569,8 +7727,8 @@ DeleteRoutineEnvironmentVariablesResponse Client::deleteRoutineEnvironmentVariab
  * @summary Deletes the environment variables of a routine.
  *
  * @description ## Request description
- * - When you create a deployment for a routine code version, the `Env` parameter only supports `staging` for the staging environment and `production` for the production environment.
- * - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.
+ * - When you deploy a routine code version, the `Env` parameter only supports the test environment `staging` or the production environment `production`.
+ * - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.
  *
  * @param request DeleteRoutineEnvironmentVariablesRequest
  * @return DeleteRoutineEnvironmentVariablesResponse
@@ -7985,6 +8143,52 @@ DeleteTransportLayerApplicationResponse Client::deleteTransportLayerApplication(
 }
 
 /**
+ * @summary Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+ *
+ * @description Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+ *
+ * @param request DeleteTunnelRouteRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteTunnelRouteResponse
+ */
+DeleteTunnelRouteResponse Client::deleteTunnelRouteWithOptions(const DeleteTunnelRouteRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTunnelRouteId()) {
+    query["TunnelRouteId"] = request.getTunnelRouteId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteTunnelRoute"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteTunnelRouteResponse>();
+}
+
+/**
+ * @summary Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+ *
+ * @description Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+ *
+ * @param request DeleteTunnelRouteRequest
+ * @return DeleteTunnelRouteResponse
+ */
+DeleteTunnelRouteResponse Client::deleteTunnelRoute(const DeleteTunnelRouteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteTunnelRouteWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes page monitoring configurations.
  *
  * @param request DeleteUrlObservationRequest
@@ -8139,7 +8343,7 @@ DeleteUserWafRulesetResponse Client::deleteUserWafRuleset(const DeleteUserWafRul
 }
 
 /**
- * @summary Deletes a version of a site. Version 0 cannot be deleted.
+ * @summary Deletes a site version. Version 0 cannot be deleted.
  *
  * @param request DeleteVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8174,7 +8378,7 @@ DeleteVersionResponse Client::deleteVersionWithOptions(const DeleteVersionReques
 }
 
 /**
- * @summary Deletes a version of a site. Version 0 cannot be deleted.
+ * @summary Deletes a site version. Version 0 cannot be deleted.
  *
  * @param request DeleteVersionRequest
  * @return DeleteVersionResponse
@@ -8228,6 +8432,52 @@ DeleteVideoProcessingResponse Client::deleteVideoProcessingWithOptions(const Del
 DeleteVideoProcessingResponse Client::deleteVideoProcessing(const DeleteVideoProcessingRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteVideoProcessingWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+ *
+ * @description Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+ *
+ * @param request DeleteVpcTunnelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteVpcTunnelResponse
+ */
+DeleteVpcTunnelResponse Client::deleteVpcTunnelWithOptions(const DeleteVpcTunnelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasVpcTunnelId()) {
+    query["VpcTunnelId"] = request.getVpcTunnelId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteVpcTunnel"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteVpcTunnelResponse>();
+}
+
+/**
+ * @summary Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+ *
+ * @description Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+ *
+ * @param request DeleteVpcTunnelRequest
+ * @return DeleteVpcTunnelResponse
+ */
+DeleteVpcTunnelResponse Client::deleteVpcTunnel(const DeleteVpcTunnelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteVpcTunnelWithOptions(request, runtime);
 }
 
 /**
@@ -8473,7 +8723,7 @@ DeleteWaitingRoomRuleResponse Client::deleteWaitingRoomRule(const DeleteWaitingR
 }
 
 /**
- * @summary Queries the price of a bot instance.
+ * @summary Queries the pricing of a bot instance.
  *
  * @param request DescribeBotPriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8504,7 +8754,7 @@ DescribeBotPriceResponse Client::describeBotPriceWithOptions(const DescribeBotPr
 }
 
 /**
- * @summary Queries the price of a bot instance.
+ * @summary Queries the pricing of a bot instance.
  *
  * @param request DescribeBotPriceRequest
  * @return DescribeBotPriceResponse
@@ -8515,7 +8765,7 @@ DescribeBotPriceResponse Client::describeBotPrice(const DescribeBotPriceRequest 
 }
 
 /**
- * @summary Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.
+ * @summary Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.
  *
  * @param request DescribeCacheReservePriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8554,7 +8804,7 @@ DescribeCacheReservePriceResponse Client::describeCacheReservePriceWithOptions(c
 }
 
 /**
- * @summary Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.
+ * @summary Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.
  *
  * @param request DescribeCacheReservePriceRequest
  * @return DescribeCacheReservePriceResponse
@@ -8565,7 +8815,7 @@ DescribeCacheReservePriceResponse Client::describeCacheReservePrice(const Descri
 }
 
 /**
- * @summary Queries the price for a cache-retained specification change.
+ * @summary Queries the price for a cache retention specification change.
  *
  * @param request DescribeCacheReservePriceGapRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8600,7 +8850,7 @@ DescribeCacheReservePriceGapResponse Client::describeCacheReservePriceGapWithOpt
 }
 
 /**
- * @summary Queries the price for a cache-retained specification change.
+ * @summary Queries the price for a cache retention specification change.
  *
  * @param request DescribeCacheReservePriceGapRequest
  * @return DescribeCacheReservePriceGapResponse
@@ -8799,7 +9049,7 @@ DescribeDDoSBpsListResponse Client::describeDDoSBpsList(const DescribeDDoSBpsLis
 }
 
 /**
- * @summary Queries the peak BPS and PPS data of DDoS network-layer attacks.
+ * @summary Queries the peak BPS and PPS data for network-layer DDoS attacks.
  *
  * @param request DescribeDDoSBpsMaxRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8826,7 +9076,7 @@ DescribeDDoSBpsMaxResponse Client::describeDDoSBpsMaxWithOptions(const DescribeD
 }
 
 /**
- * @summary Queries the peak BPS and PPS data of DDoS network-layer attacks.
+ * @summary Queries the peak BPS and PPS data for network-layer DDoS attacks.
  *
  * @param request DescribeDDoSBpsMaxRequest
  * @return DescribeDDoSBpsMaxResponse
@@ -8837,7 +9087,7 @@ DescribeDDoSBpsMaxResponse Client::describeDDoSBpsMax(const DescribeDDoSBpsMaxRe
 }
 
 /**
- * @summary Queries the peak values of DDoS attack events within a specified time range.
+ * @summary Queries the peak data of DDoS attack events within a specified time range.
  *
  * @param request DescribeDDoSEventMaxRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8876,7 +9126,7 @@ DescribeDDoSEventMaxResponse Client::describeDDoSEventMaxWithOptions(const Descr
 }
 
 /**
- * @summary Queries the peak values of DDoS attack events within a specified time range.
+ * @summary Queries the peak data of DDoS attack events within a specified time range.
  *
  * @param request DescribeDDoSEventMaxRequest
  * @return DescribeDDoSEventMaxResponse
@@ -8945,7 +9195,7 @@ DescribeDDoSL7QpsListResponse Client::describeDDoSL7QpsList(const DescribeDDoSL7
 }
 
 /**
- * @summary Queries the number of DDoS attacks outside China.
+ * @summary Queries the number of DDoS attacks from outside China.
  *
  * @param request DescribeDDoSOverseasAttackCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8972,7 +9222,7 @@ DescribeDDoSOverseasAttackCountResponse Client::describeDDoSOverseasAttackCountW
 }
 
 /**
- * @summary Queries the number of DDoS attacks outside China.
+ * @summary Queries the number of DDoS attacks from outside China.
  *
  * @param request DescribeDDoSOverseasAttackCountRequest
  * @return DescribeDDoSOverseasAttackCountResponse
@@ -8983,7 +9233,7 @@ DescribeDDoSOverseasAttackCountResponse Client::describeDDoSOverseasAttackCount(
 }
 
 /**
- * @summary Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Queries the pricing of a DDoS instance.
  *
  * @param request DescribeDDoSPriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9022,7 +9272,7 @@ DescribeDDoSPriceResponse Client::describeDDoSPriceWithOptions(const DescribeDDo
 }
 
 /**
- * @summary Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Queries the pricing of a DDoS instance.
  *
  * @param request DescribeDDoSPriceRequest
  * @return DescribeDDoSPriceResponse
@@ -9243,7 +9493,7 @@ DescribeHttpDDoSAttackRulesResponse Client::describeHttpDDoSAttackRules(const De
 }
 
 /**
- * @summary Queries the accurate access control rules delivered by deep learning and mitigation.
+ * @summary Queries the accurate access control rules delivered by deep learning and protection.
  *
  * @param request DescribeHttpDDoSIntelligentAclRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9286,7 +9536,7 @@ DescribeHttpDDoSIntelligentAclRulesResponse Client::describeHttpDDoSIntelligentA
 }
 
 /**
- * @summary Queries the accurate access control rules delivered by deep learning and mitigation.
+ * @summary Queries the accurate access control rules delivered by deep learning and protection.
  *
  * @param request DescribeHttpDDoSIntelligentAclRulesRequest
  * @return DescribeHttpDDoSIntelligentAclRulesResponse
@@ -9509,9 +9759,9 @@ DescribeRatePlanInstanceStatusResponse Client::describeRatePlanInstanceStatus(co
 }
 
 /**
- * @summary Queries the price of a plan, including its type and status.
+ * @summary Queries the pricing of plans, including information such as the plan type and plan status.
  *
- * @description The purchase period is measured in months.
+ * @description The subscription period is measured in months.
  *
  * @param request DescribeRatePlanPriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9550,9 +9800,9 @@ DescribeRatePlanPriceResponse Client::describeRatePlanPriceWithOptions(const Des
 }
 
 /**
- * @summary Queries the price of a plan, including its type and status.
+ * @summary Queries the pricing of plans, including information such as the plan type and plan status.
  *
- * @description The purchase period is measured in months.
+ * @description The subscription period is measured in months.
  *
  * @param request DescribeRatePlanPriceRequest
  * @return DescribeRatePlanPriceResponse
@@ -9563,9 +9813,9 @@ DescribeRatePlanPriceResponse Client::describeRatePlanPrice(const DescribeRatePl
 }
 
 /**
- * @summary Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.
+ * @summary Queries the price difference for a plan specification change.
  *
- * @description The plan name and plan code can be obtained from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+ * @description You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
  *
  * @param request DescribeRatePlanPriceGapRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9608,9 +9858,9 @@ DescribeRatePlanPriceGapResponse Client::describeRatePlanPriceGapWithOptions(con
 }
 
 /**
- * @summary Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.
+ * @summary Queries the price difference for a plan specification change.
  *
- * @description The plan name and plan code can be obtained from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+ * @description You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
  *
  * @param request DescribeRatePlanPriceGapRequest
  * @return DescribeRatePlanPriceGapResponse
@@ -9621,7 +9871,7 @@ DescribeRatePlanPriceGapResponse Client::describeRatePlanPriceGap(const Describe
 }
 
 /**
- * @summary Retrieves metadata related to the rules engine.
+ * @summary Retrieves metadata related to the rule engine.
  *
  * @param request DescribeRuleMetadataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9648,7 +9898,7 @@ DescribeRuleMetadataResponse Client::describeRuleMetadataWithOptions(const Descr
 }
 
 /**
- * @summary Retrieves metadata related to the rules engine.
+ * @summary Retrieves metadata related to the rule engine.
  *
  * @param request DescribeRuleMetadataRequest
  * @return DescribeRuleMetadataResponse
@@ -9883,16 +10133,16 @@ DescribeSiteTopDataResponse Client::describeSiteTopData(const DescribeSiteTopDat
 }
 
 /**
- * @summary Retrieves time series data for WAF event analysis of a site.
+ * @summary Retrieves the time series data for WAF event analysis of a site.
  *
- * @description - If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
- * - The time granularity of the returned data varies based on the time span between StartTime and EndTime.
- *   * Less than or equal to 3 hours: returns data at 1-minute granularity.
- *   * Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.
- *   * Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.
- *   * Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.
- *   * Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.
- * - Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.
+ * @description - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+ * - Returns data with different time granularities based on the time span between StartTime and EndTime.
+ *   * If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.
+ *   * If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.
+ *   * If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.
+ *   * If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.
+ *   * If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.
+ * - Because the number of accesses in the queried time range is large, data analytics may involve sampling.
  *
  * @param tmpReq DescribeSiteWafTimeSeriesDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9945,16 +10195,16 @@ DescribeSiteWafTimeSeriesDataResponse Client::describeSiteWafTimeSeriesDataWithO
 }
 
 /**
- * @summary Retrieves time series data for WAF event analysis of a site.
+ * @summary Retrieves the time series data for WAF event analysis of a site.
  *
- * @description - If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
- * - The time granularity of the returned data varies based on the time span between StartTime and EndTime.
- *   * Less than or equal to 3 hours: returns data at 1-minute granularity.
- *   * Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.
- *   * Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.
- *   * Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.
- *   * Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.
- * - Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.
+ * @description - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+ * - Returns data with different time granularities based on the time span between StartTime and EndTime.
+ *   * If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.
+ *   * If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.
+ *   * If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.
+ *   * If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.
+ *   * If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.
+ * - Because the number of accesses in the queried time range is large, data analytics may involve sampling.
  *
  * @param request DescribeSiteWafTimeSeriesDataRequest
  * @return DescribeSiteWafTimeSeriesDataResponse
@@ -9965,10 +10215,10 @@ DescribeSiteWafTimeSeriesDataResponse Client::describeSiteWafTimeSeriesData(cons
 }
 
 /**
- * @summary Retrieves the top data from WAF event analysis for a website.
+ * @summary Retrieves the top WAF event analysis data for a site.
  *
- * @description - If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
- * - Because of the high number of access requests during the query time range, data analytics may involve sampling.
+ * @description - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+ * - Due to the high volume of access requests in the queried time range, data analytics may involve sampling.
  *
  * @param tmpReq DescribeSiteWafTopDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10025,10 +10275,10 @@ DescribeSiteWafTopDataResponse Client::describeSiteWafTopDataWithOptions(const D
 }
 
 /**
- * @summary Retrieves the top data from WAF event analysis for a website.
+ * @summary Retrieves the top WAF event analysis data for a site.
  *
- * @description - If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
- * - Because of the high number of access requests during the query time range, data analytics may involve sampling.
+ * @description - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+ * - Due to the high volume of access requests in the queried time range, data analytics may involve sampling.
  *
  * @param request DescribeSiteWafTopDataRequest
  * @return DescribeSiteWafTopDataResponse
@@ -10039,9 +10289,44 @@ DescribeSiteWafTopDataResponse Client::describeSiteWafTopData(const DescribeSite
 }
 
 /**
- * @summary Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+ * @summary Queries the pricing of a static IP instance.
  *
- * @description >Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+ * @param request DescribeStaticIPPriceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeStaticIPPriceResponse
+ */
+DescribeStaticIPPriceResponse Client::describeStaticIPPriceWithOptions(const DescribeStaticIPPriceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "DescribeStaticIPPrice"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeStaticIPPriceResponse>();
+}
+
+/**
+ * @summary Queries the pricing of a static IP instance.
+ *
+ * @param request DescribeStaticIPPriceRequest
+ * @return DescribeStaticIPPriceResponse
+ */
+DescribeStaticIPPriceResponse Client::describeStaticIPPrice(const DescribeStaticIPPriceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeStaticIPPriceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
+ *
+ * @description >Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
  *
  * @param request DescribeTraceDiagnoseReportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10076,9 +10361,9 @@ DescribeTraceDiagnoseReportResponse Client::describeTraceDiagnoseReportWithOptio
 }
 
 /**
- * @summary Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+ * @summary Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
  *
- * @description >Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+ * @description >Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
  *
  * @param request DescribeTraceDiagnoseReportRequest
  * @return DescribeTraceDiagnoseReportResponse
@@ -10155,7 +10440,7 @@ DescribeUrlObservationDataResponse Client::describeUrlObservationData(const Desc
 }
 
 /**
- * @summary Queries the resource plan information of the current user.
+ * @summary Queries the current resource plan information of a user.
  *
  * @param request DescribeUserResourcePackageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10210,7 +10495,7 @@ DescribeUserResourcePackageResponse Client::describeUserResourcePackageWithOptio
 }
 
 /**
- * @summary Queries the resource plan information of the current user.
+ * @summary Queries the current resource plan information of a user.
  *
  * @param request DescribeUserResourcePackageRequest
  * @return DescribeUserResourcePackageResponse
@@ -10221,12 +10506,12 @@ DescribeUserResourcePackageResponse Client::describeUserResourcePackage(const De
 }
 
 /**
- * @summary Queries the usage data of WAF by calling DescribeWafUsageData.
+ * @summary Queries the usage data of WAF.
  *
- * @description * Maximum storage duration: 93 days.
- * * Maximum query time range: 31 days.
- * * Default time range: 24 hours.
- * All times are expressed in UTC+0.
+ * @description * Maximum data storage duration: 93 days
+ * * Maximum allowed query time span: 31 days
+ * * Default time span: 24 hours
+ * All times are expressed in UTC.
  *
  * @param request DescribeWafUsageDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10277,12 +10562,12 @@ DescribeWafUsageDataResponse Client::describeWafUsageDataWithOptions(const Descr
 }
 
 /**
- * @summary Queries the usage data of WAF by calling DescribeWafUsageData.
+ * @summary Queries the usage data of WAF.
  *
- * @description * Maximum storage duration: 93 days.
- * * Maximum query time range: 31 days.
- * * Default time range: 24 hours.
- * All times are expressed in UTC+0.
+ * @description * Maximum data storage duration: 93 days
+ * * Maximum allowed query time span: 31 days
+ * * Default time span: 24 hours
+ * All times are expressed in UTC.
  *
  * @param request DescribeWafUsageDataRequest
  * @return DescribeWafUsageDataResponse
@@ -10435,7 +10720,7 @@ EnableCustomScenePolicyResponse Client::enableCustomScenePolicy(const EnableCust
 }
 
 /**
- * @summary Exports the CNAME values of all records for the current site. When you switch the site access mode to CNAME access, you can call this operation to retrieve pre-configured CNAME values and prevent service interruptions.
+ * @summary Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.
  *
  * @param request ExportRecordCnamesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10462,7 +10747,7 @@ ExportRecordCnamesResponse Client::exportRecordCnamesWithOptions(const ExportRec
 }
 
 /**
- * @summary Exports the CNAME values of all records for the current site. When you switch the site access mode to CNAME access, you can call this operation to retrieve pre-configured CNAME values and prevent service interruptions.
+ * @summary Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.
  *
  * @param request ExportRecordCnamesRequest
  * @return ExportRecordCnamesResponse
@@ -10917,7 +11202,7 @@ GetClientCaCertificateResponse Client::getClientCaCertificate(const GetClientCaC
 }
 
 /**
- * @summary Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.
+ * @summary Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.
  *
  * @param request GetClientCaCertificateHostnamesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10952,7 +11237,7 @@ GetClientCaCertificateHostnamesResponse Client::getClientCaCertificateHostnamesW
 }
 
 /**
- * @summary Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.
+ * @summary Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.
  *
  * @param request GetClientCaCertificateHostnamesRequest
  * @return GetClientCaCertificateHostnamesResponse
@@ -11615,7 +11900,7 @@ GetEdgeContainerAppStatusResponse Client::getEdgeContainerAppStatus(const GetEdg
 }
 
 /**
- * @summary Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.
+ * @summary Retrieves the version information of an edge container application to select a version for release.
  *
  * @param request GetEdgeContainerAppVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11642,7 +11927,7 @@ GetEdgeContainerAppVersionResponse Client::getEdgeContainerAppVersionWithOptions
 }
 
 /**
- * @summary Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.
+ * @summary Retrieves the version information of an edge container application to select a version for release.
  *
  * @param request GetEdgeContainerAppVersionRequest
  * @return GetEdgeContainerAppVersionResponse
@@ -11893,7 +12178,7 @@ GetErrorPagesRedirectRuleResponse Client::getErrorPagesRedirectRule(const GetErr
 }
 
 /**
- * @summary Downloads the failed file for a specified upload task.
+ * @summary Retrieves the download link for failed files.
  *
  * @param request GetFailFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11920,7 +12205,7 @@ GetFailFileResponse Client::getFailFileWithOptions(const GetFailFileRequest &req
 }
 
 /**
- * @summary Downloads the failed file for a specified upload task.
+ * @summary Retrieves the download link for failed files.
  *
  * @param request GetFailFileRequest
  * @return GetFailFileResponse
@@ -12595,9 +12880,10 @@ GetManagedTransformResponse Client::getManagedTransform(const GetManagedTransfor
 }
 
 /**
- * @summary Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is www.test.example.com and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.
+ * @summary Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
  *
  * @description Used with the Edge Routine (ER) feature to automatically match an active site.
+ * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
  *
  * @param request GetMatchSiteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12624,9 +12910,10 @@ GetMatchSiteResponse Client::getMatchSiteWithOptions(const GetMatchSiteRequest &
 }
 
 /**
- * @summary Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is www.test.example.com and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.
+ * @summary Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
  *
  * @description Used with the Edge Routine (ER) feature to automatically match an active site.
+ * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
  *
  * @param request GetMatchSiteRequest
  * @return GetMatchSiteResponse
@@ -12713,7 +13000,7 @@ GetOriginCaCertificateResponse Client::getOriginCaCertificate(const GetOriginCaC
 }
 
 /**
- * @summary Retrieves the back-to-origin client certificate information at the domain name granularity.
+ * @summary Retrieves the origin client certificate information at the domain name level.
  *
  * @param request GetOriginClientCertificateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12740,7 +13027,7 @@ GetOriginClientCertificateResponse Client::getOriginClientCertificateWithOptions
 }
 
 /**
- * @summary Retrieves the back-to-origin client certificate information at the domain name granularity.
+ * @summary Retrieves the origin client certificate information at the domain name level.
  *
  * @param request GetOriginClientCertificateRequest
  * @return GetOriginClientCertificateResponse
@@ -12789,7 +13076,9 @@ GetOriginClientCertificateHostnamesResponse Client::getOriginClientCertificateHo
 }
 
 /**
- * @summary Retrieves a specific source address pool by its source address pool ID.
+ * @summary Retrieves the information of a single origin address pool by origin address pool ID.
+ *
+ * @description Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
  *
  * @param request GetOriginPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12816,7 +13105,9 @@ GetOriginPoolResponse Client::getOriginPoolWithOptions(const GetOriginPoolReques
 }
 
 /**
- * @summary Retrieves a specific source address pool by its source address pool ID.
+ * @summary Retrieves the information of a single origin address pool by origin address pool ID.
+ *
+ * @description Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
  *
  * @param request GetOriginPoolRequest
  * @return GetOriginPoolResponse
@@ -13119,6 +13410,8 @@ GetRealtimeDeliveryFieldResponse Client::getRealtimeDeliveryField(const GetRealt
 /**
  * @summary Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
  *
+ * @description Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
+ *
  * @param request GetRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetRecordResponse
@@ -13145,6 +13438,8 @@ GetRecordResponse Client::getRecordWithOptions(const GetRecordRequest &request, 
 
 /**
  * @summary Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
+ *
+ * @description Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
  *
  * @param request GetRecordRequest
  * @return GetRecordResponse
@@ -13487,10 +13782,10 @@ GetRoutineCodeVersionResponse Client::getRoutineCodeVersion(const GetRoutineCode
 }
 
 /**
- * @summary Queries the status and other information of a specific code version of a specified Routine.
+ * @summary Queries the status and other information of a specific code version of a specified routine.
  *
- * @description ## Operation description
- * By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.
+ * @description ## Request description
+ * Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.
  *
  * @param request GetRoutineCodeVersionInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13525,10 +13820,10 @@ GetRoutineCodeVersionInfoResponse Client::getRoutineCodeVersionInfoWithOptions(c
 }
 
 /**
- * @summary Queries the status and other information of a specific code version of a specified Routine.
+ * @summary Queries the status and other information of a specific code version of a specified routine.
  *
- * @description ## Operation description
- * By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.
+ * @description ## Request description
+ * Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.
  *
  * @param request GetRoutineCodeVersionInfoRequest
  * @return GetRoutineCodeVersionInfoResponse
@@ -14027,7 +14322,7 @@ GetSiteNameExclusiveResponse Client::getSiteNameExclusive(const GetSiteNameExclu
 }
 
 /**
- * @summary Retrieves the back-to-origin client certificate information at the site level.
+ * @summary Retrieves the site-level origin client certificate information.
  *
  * @param request GetSiteOriginClientCertificateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14054,7 +14349,7 @@ GetSiteOriginClientCertificateResponse Client::getSiteOriginClientCertificateWit
 }
 
 /**
- * @summary Retrieves the back-to-origin client certificate information at the site level.
+ * @summary Retrieves the site-level origin client certificate information.
  *
  * @param request GetSiteOriginClientCertificateRequest
  * @return GetSiteOriginClientCertificateResponse
@@ -14313,6 +14608,52 @@ GetTransportLayerApplicationResponse Client::getTransportLayerApplication(const 
 }
 
 /**
+ * @summary Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+ *
+ * @description Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+ *
+ * @param request GetTunnelRouteRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetTunnelRouteResponse
+ */
+GetTunnelRouteResponse Client::getTunnelRouteWithOptions(const GetTunnelRouteRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTunnelRouteId()) {
+    query["TunnelRouteId"] = request.getTunnelRouteId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetTunnelRoute"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetTunnelRouteResponse>();
+}
+
+/**
+ * @summary Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+ *
+ * @description Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+ *
+ * @param request GetTunnelRouteRequest
+ * @return GetTunnelRouteResponse
+ */
+GetTunnelRouteResponse Client::getTunnelRoute(const GetTunnelRouteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getTunnelRouteWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the execution status and runtime information of a file upload task by task ID.
  *
  * @param request GetUploadTaskRequest
@@ -14437,7 +14778,7 @@ GetUserLogDeliveryQuotaResponse Client::getUserLogDeliveryQuota(const GetUserLog
 }
 
 /**
- * @summary Queries the maximum value of a numeric quota across all plans under a user.
+ * @summary Queries the maximum value of a numeric quota across all plans of the user.
  *
  * @description This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
  *
@@ -14470,7 +14811,7 @@ GetUserMaxPlanQuotaResponse Client::getUserMaxPlanQuotaWithOptions(const GetUser
 }
 
 /**
- * @summary Queries the maximum value of a numeric quota across all plans under a user.
+ * @summary Queries the maximum value of a numeric quota across all plans of the user.
  *
  * @description This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
  *
@@ -14581,6 +14922,52 @@ GetVideoProcessingResponse Client::getVideoProcessing(const GetVideoProcessingRe
 }
 
 /**
+ * @summary Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+ *
+ * @description Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+ *
+ * @param request GetVpcTunnelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetVpcTunnelResponse
+ */
+GetVpcTunnelResponse Client::getVpcTunnelWithOptions(const GetVpcTunnelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasVpcTunnelId()) {
+    query["VpcTunnelId"] = request.getVpcTunnelId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetVpcTunnel"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetVpcTunnelResponse>();
+}
+
+/**
+ * @summary Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+ *
+ * @description Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+ *
+ * @param request GetVpcTunnelRequest
+ * @return GetVpcTunnelResponse
+ */
+GetVpcTunnelResponse Client::getVpcTunnel(const GetVpcTunnelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getVpcTunnelWithOptions(request, runtime);
+}
+
+/**
  * @summary This interface is used to obtain the application key (AppKey) for the BOT behavior detection feature in the site\\"s Web Application Firewall (WAF). The key is typically used for authentication and data exchange with the WAF service.
  *
  * @param runtime runtime options for this request RuntimeOptions
@@ -14667,7 +15054,7 @@ GetWafFilterResponse Client::getWafFilter(const GetWafFilterRequest &request) {
 }
 
 /**
- * @summary Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+ * @summary Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
  *
  * @param request GetWafQuotaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14698,7 +15085,7 @@ GetWafQuotaResponse Client::getWafQuotaWithOptions(const GetWafQuotaRequest &req
 }
 
 /**
- * @summary Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+ * @summary Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
  *
  * @param request GetWafQuotaRequest
  * @return GetWafQuotaResponse
@@ -14805,7 +15192,7 @@ GetWafRulesetResponse Client::getWafRuleset(const GetWafRulesetRequest &request)
 }
 
 /**
- * @summary Queries the preview page URL of a waiting room.
+ * @summary Queries the preview page URL for a waiting room.
  *
  * @param request GetWaitingRoomPreviewPageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14832,7 +15219,7 @@ GetWaitingRoomPreviewPageResponse Client::getWaitingRoomPreviewPageWithOptions(c
 }
 
 /**
- * @summary Queries the preview page URL of a waiting room.
+ * @summary Queries the preview page URL for a waiting room.
  *
  * @param request GetWaitingRoomPreviewPageRequest
  * @return GetWaitingRoomPreviewPageResponse
@@ -14919,7 +15306,7 @@ ListAsyncTasksResponse Client::listAsyncTasks(const ListAsyncTasksRequest &reque
 }
 
 /**
- * @summary Queries bot security instances.
+ * @summary Queries Bot security instances.
  *
  * @param request ListBotInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14970,7 +15357,7 @@ ListBotInstancesResponse Client::listBotInstancesWithOptions(const ListBotInstan
 }
 
 /**
- * @summary Queries bot security instances.
+ * @summary Queries Bot security instances.
  *
  * @param request ListBotInstancesRequest
  * @return ListBotInstancesResponse
@@ -15057,7 +15444,7 @@ ListCacheRulesResponse Client::listCacheRules(const ListCacheRulesRequest &reque
 }
 
 /**
- * @summary Queries the list of China Shield certificates.
+ * @summary Queries the list of SSL certificates.
  *
  * @param request ListCasCertificatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15100,7 +15487,7 @@ ListCasCertificatesResponse Client::listCasCertificatesWithOptions(const ListCas
 }
 
 /**
- * @summary Queries the list of China Shield certificates.
+ * @summary Queries the list of SSL certificates.
  *
  * @param request ListCasCertificatesRequest
  * @return ListCasCertificatesResponse
@@ -16549,13 +16936,14 @@ ListListsResponse Client::listLists(const ListListsRequest &request) {
 }
 
 /**
- * @summary Query the status of origins in load balancers
+ * @summary Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
  *
- * @description Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
- * - Healthy(healthy): The probe result is available.
- * - Unhealthy(unhealthy): The probe result is unavailable.
- * - Unknown(unknown): Unknown, the monitor has not yet probed.
- * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+ * @description Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+ * - healthy: The probe result indicates that the origin server is active.
+ * - unhealthy: The probe result indicates that the origin server is unavailable.
+ * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+ * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+ * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
  *
  * @param request ListLoadBalancerOriginStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16582,13 +16970,14 @@ ListLoadBalancerOriginStatusResponse Client::listLoadBalancerOriginStatusWithOpt
 }
 
 /**
- * @summary Query the status of origins in load balancers
+ * @summary Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
  *
- * @description Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
- * - Healthy(healthy): The probe result is available.
- * - Unhealthy(unhealthy): The probe result is unavailable.
- * - Unknown(unknown): Unknown, the monitor has not yet probed.
- * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+ * @description Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+ * - healthy: The probe result indicates that the origin server is active.
+ * - unhealthy: The probe result indicates that the origin server is unavailable.
+ * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+ * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+ * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
  *
  * @param request ListLoadBalancerOriginStatusRequest
  * @return ListLoadBalancerOriginStatusResponse
@@ -16839,7 +17228,9 @@ ListOriginClientCertificatesResponse Client::listOriginClientCertificates(const 
 }
 
 /**
- * @summary Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+ * @summary Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+ *
+ * @description Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
  *
  * @param request ListOriginPoolsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16866,7 +17257,9 @@ ListOriginPoolsResponse Client::listOriginPoolsWithOptions(const ListOriginPools
 }
 
 /**
- * @summary Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+ * @summary Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+ *
+ * @description Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
  *
  * @param request ListOriginPoolsRequest
  * @return ListOriginPoolsResponse
@@ -16971,9 +17364,9 @@ ListPagesResponse Client::listPages(const ListPagesRequest &request) {
 }
 
 /**
- * @summary Queries the pay-as-you-go plan instances.
+ * @summary Queries a list of pay-as-you-go plan instances.
  *
- * @description Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.
+ * @description This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
  *
  * @param request ListPostpaidRatePlanInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17000,9 +17393,9 @@ ListPostpaidRatePlanInstancesResponse Client::listPostpaidRatePlanInstancesWithO
 }
 
 /**
- * @summary Queries the pay-as-you-go plan instances.
+ * @summary Queries a list of pay-as-you-go plan instances.
  *
- * @description Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.
+ * @description This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
  *
  * @param request ListPostpaidRatePlanInstancesRequest
  * @return ListPostpaidRatePlanInstancesResponse
@@ -17013,9 +17406,9 @@ ListPostpaidRatePlanInstancesResponse Client::listPostpaidRatePlanInstances(cons
 }
 
 /**
- * @summary Queries the list of pay-as-you-go site plans available for purchase by a user.
+ * @summary Queries the pay-as-you-go site plans available for purchase.
  *
- * @description By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.
+ * @description This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.
  *
  * @param request ListPostpaidSitePlansRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17039,9 +17432,9 @@ ListPostpaidSitePlansResponse Client::listPostpaidSitePlansWithOptions(const Lis
 }
 
 /**
- * @summary Queries the list of pay-as-you-go site plans available for purchase by a user.
+ * @summary Queries the pay-as-you-go site plans available for purchase.
  *
- * @description By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.
+ * @description This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.
  *
  * @param request ListPostpaidSitePlansRequest
  * @return ListPostpaidSitePlansResponse
@@ -17052,7 +17445,7 @@ ListPostpaidSitePlansResponse Client::listPostpaidSitePlans(const ListPostpaidSi
 }
 
 /**
- * @summary Queries the minimum required plan version for site plan quotas, indicating the lowest plan version to which you must upgrade to use a quota.
+ * @summary Queries the minimum plan version required for a site plan quota to take effect.
  *
  * @param request ListQuotasMinEffectPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17079,7 +17472,7 @@ ListQuotasMinEffectPlanResponse Client::listQuotasMinEffectPlanWithOptions(const
 }
 
 /**
- * @summary Queries the minimum required plan version for site plan quotas, indicating the lowest plan version to which you must upgrade to use a quota.
+ * @summary Queries the minimum plan version required for a site plan quota to take effect.
  *
  * @param request ListQuotasMinEffectPlanRequest
  * @return ListQuotasMinEffectPlanResponse
@@ -17092,7 +17485,7 @@ ListQuotasMinEffectPlanResponse Client::listQuotasMinEffectPlan(const ListQuotas
 /**
  * @summary Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
  *
- * @description DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+ * @description DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
  *
  * @param request ListRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17121,7 +17514,7 @@ ListRecordsResponse Client::listRecordsWithOptions(const ListRecordsRequest &req
 /**
  * @summary Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
  *
- * @description DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+ * @description DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
  *
  * @param request ListRecordsRequest
  * @return ListRecordsResponse
@@ -17208,7 +17601,7 @@ ListRewriteUrlRulesResponse Client::listRewriteUrlRules(const ListRewriteUrlRule
 }
 
 /**
- * @summary Lists the build configurations for multiple routines by name.
+ * @summary Queries the build configurations of one or more routines.
  *
  * @param request ListRoutineBuildConfigurationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17239,7 +17632,7 @@ ListRoutineBuildConfigurationsResponse Client::listRoutineBuildConfigurationsWit
 }
 
 /**
- * @summary Lists the build configurations for multiple routines by name.
+ * @summary Queries the build configurations of one or more routines.
  *
  * @param request ListRoutineBuildConfigurationsRequest
  * @return ListRoutineBuildConfigurationsResponse
@@ -17250,7 +17643,7 @@ ListRoutineBuildConfigurationsResponse Client::listRoutineBuildConfigurations(co
 }
 
 /**
- * @summary Queries the list of Edge Routine (ER) build tasks.
+ * @summary Retrieves a list of ER build tasks.
  *
  * @param request ListRoutineBuildsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17301,7 +17694,7 @@ ListRoutineBuildsResponse Client::listRoutineBuildsWithOptions(const ListRoutine
 }
 
 /**
- * @summary Queries the list of Edge Routine (ER) build tasks.
+ * @summary Retrieves a list of ER build tasks.
  *
  * @param request ListRoutineBuildsRequest
  * @return ListRoutineBuildsResponse
@@ -17404,9 +17797,9 @@ ListRoutineCodeVersionsResponse Client::listRoutineCodeVersions(const ListRoutin
 }
 
 /**
- * @summary Queries the environment variables of a Routine.
+ * @summary Queries the environment variables of an Edge Routine.
  *
- * @description This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Routine names.
+ * @description This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Edge Routine names.
  *
  * @param request ListRoutineEnvironmentVariablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17453,9 +17846,9 @@ ListRoutineEnvironmentVariablesResponse Client::listRoutineEnvironmentVariablesW
 }
 
 /**
- * @summary Queries the environment variables of a Routine.
+ * @summary Queries the environment variables of an Edge Routine.
  *
- * @description This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Routine names.
+ * @description This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Edge Routine names.
  *
  * @param request ListRoutineEnvironmentVariablesRequest
  * @return ListRoutineEnvironmentVariablesResponse
@@ -18104,6 +18497,80 @@ ListTransportLayerApplicationsResponse Client::listTransportLayerApplications(co
 }
 
 /**
+ * @summary Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+ *
+ * @description Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+ *
+ * @param request ListTunnelRoutesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTunnelRoutesResponse
+ */
+ListTunnelRoutesResponse Client::listTunnelRoutesWithOptions(const ListTunnelRoutesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  if (!!request.hasVpcTunnelId()) {
+    query["VpcTunnelId"] = request.getVpcTunnelId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTunnelRoutes"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTunnelRoutesResponse>();
+}
+
+/**
+ * @summary Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+ *
+ * @description Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+ *
+ * @param request ListTunnelRoutesRequest
+ * @return ListTunnelRoutesResponse
+ */
+ListTunnelRoutesResponse Client::listTunnelRoutes(const ListTunnelRoutesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTunnelRoutesWithOptions(request, runtime);
+}
+
+/**
  * @summary Lists the execution status and runtime information of file upload tasks by time and type.
  *
  * @param request ListUploadTasksRequest
@@ -18234,7 +18701,7 @@ ListUserDeliveryTasksResponse Client::listUserDeliveryTasks(const ListUserDelive
 }
 
 /**
- * @summary Queries the details of the plan instances purchased by the user.
+ * @summary Queries the plan instances purchased by the user and their details.
  *
  * @param request ListUserRatePlanInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18261,7 +18728,7 @@ ListUserRatePlanInstancesResponse Client::listUserRatePlanInstancesWithOptions(c
 }
 
 /**
- * @summary Queries the details of the plan instances purchased by the user.
+ * @summary Queries the plan instances purchased by the user and their details.
  *
  * @param request ListUserRatePlanInstancesRequest
  * @return ListUserRatePlanInstancesResponse
@@ -18508,7 +18975,73 @@ ListVideoProcessingsResponse Client::listVideoProcessings(const ListVideoProcess
 }
 
 /**
- * @summary Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+ * @summary Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+ *
+ * @description Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+ *
+ * @param request ListVpcTunnelsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListVpcTunnelsResponse
+ */
+ListVpcTunnelsResponse Client::listVpcTunnelsWithOptions(const ListVpcTunnelsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListVpcTunnels"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListVpcTunnelsResponse>();
+}
+
+/**
+ * @summary Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+ *
+ * @description Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+ *
+ * @param request ListVpcTunnelsRequest
+ * @return ListVpcTunnelsResponse
+ */
+ListVpcTunnelsResponse Client::listVpcTunnels(const ListVpcTunnelsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listVpcTunnelsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
  *
  * @param tmpReq ListWafManagedRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18585,7 +19118,7 @@ ListWafManagedRulesResponse Client::listWafManagedRulesWithOptions(const ListWaf
 }
 
 /**
- * @summary Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+ * @summary Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
  *
  * @param request ListWafManagedRulesRequest
  * @return ListWafManagedRulesResponse
@@ -19070,7 +19603,7 @@ ModifyInstanceFeaturesResponse Client::modifyInstanceFeatures(const ModifyInstan
 }
 
 /**
- * @summary Disables plan-related configurations with one click when changing the plan for a site.
+ * @summary Disables plan-related configurations when a site changes its plan.
  *
  * @param request ModifySiteFeaturesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19109,7 +19642,7 @@ ModifySiteFeaturesResponse Client::modifySiteFeaturesWithOptions(const ModifySit
 }
 
 /**
- * @summary Disables plan-related configurations with one click when changing the plan for a site.
+ * @summary Disables plan-related configurations when a site changes its plan.
  *
  * @param request ModifySiteFeaturesRequest
  * @return ModifySiteFeaturesResponse
@@ -19120,7 +19653,7 @@ ModifySiteFeaturesResponse Client::modifySiteFeatures(const ModifySiteFeaturesRe
 }
 
 /**
- * @summary Activates the edge container service.
+ * @summary Activates Edge Container Service.
  *
  * @param request OpenEdgeContainerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19151,7 +19684,7 @@ OpenEdgeContainerResponse Client::openEdgeContainerWithOptions(const OpenEdgeCon
 }
 
 /**
- * @summary Activates the edge container service.
+ * @summary Activates Edge Container Service.
  *
  * @param request OpenEdgeContainerRequest
  * @return OpenEdgeContainerResponse
@@ -19350,7 +19883,7 @@ PublishEdgeContainerAppVersionResponse Client::publishEdgeContainerAppVersion(co
 }
 
 /**
- * @summary Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.
+ * @summary Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.
  *
  * @param request PublishRoutineCodeVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19389,7 +19922,7 @@ PublishRoutineCodeVersionResponse Client::publishRoutineCodeVersionWithOptions(c
 }
 
 /**
- * @summary Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.
+ * @summary Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.
  *
  * @param request PublishRoutineCodeVersionRequest
  * @return PublishRoutineCodeVersionResponse
@@ -19400,7 +19933,7 @@ PublishRoutineCodeVersionResponse Client::publishRoutineCodeVersion(const Publis
 }
 
 /**
- * @summary Purchases a new bot instance.
+ * @summary Purchases a bot instance.
  *
  * @param request PurchaseBotInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19435,7 +19968,7 @@ PurchaseBotInstanceResponse Client::purchaseBotInstanceWithOptions(const Purchas
 }
 
 /**
- * @summary Purchases a new bot instance.
+ * @summary Purchases a bot instance.
  *
  * @param request PurchaseBotInstanceRequest
  * @return PurchaseBotInstanceResponse
@@ -19508,7 +20041,7 @@ PurchaseCacheReserveResponse Client::purchaseCacheReserve(const PurchaseCacheRes
 }
 
 /**
- * @summary Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Purchases a DDoS instance.
  *
  * @param request PurchaseDDoSInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19551,7 +20084,7 @@ PurchaseDDoSInstanceResponse Client::purchaseDDoSInstanceWithOptions(const Purch
 }
 
 /**
- * @summary Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.
+ * @summary Purchases a DDoS instance.
  *
  * @param request PurchaseDDoSInstanceRequest
  * @return PurchaseDDoSInstanceResponse
@@ -19562,10 +20095,10 @@ PurchaseDDoSInstanceResponse Client::purchaseDDoSInstance(const PurchaseDDoSInst
 }
 
 /**
- * @summary Calls the PurchaseRatePlan operation to purchase a plan.
+ * @summary Purchases a plan.
  *
- * @description 1. You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
- * 2. If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.
+ * @description 1. Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
+ * 2. If the acceleration region is not overseas, the site must have a valid ICP filing.
  *
  * @param request PurchaseRatePlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19640,10 +20173,10 @@ PurchaseRatePlanResponse Client::purchaseRatePlanWithOptions(const PurchaseRateP
 }
 
 /**
- * @summary Calls the PurchaseRatePlan operation to purchase a plan.
+ * @summary Purchases a plan.
  *
- * @description 1. You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
- * 2. If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.
+ * @description 1. Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
+ * 2. If the acceleration region is not overseas, the site must have a valid ICP filing.
  *
  * @param request PurchaseRatePlanRequest
  * @return PurchaseRatePlanResponse
@@ -19651,6 +20184,48 @@ PurchaseRatePlanResponse Client::purchaseRatePlanWithOptions(const PurchaseRateP
 PurchaseRatePlanResponse Client::purchaseRatePlan(const PurchaseRatePlanRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return purchaseRatePlanWithOptions(request, runtime);
+}
+
+/**
+ * @summary Purchases a static IP instance.
+ *
+ * @param request PurchaseStaticIPInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PurchaseStaticIPInstanceResponse
+ */
+PurchaseStaticIPInstanceResponse Client::purchaseStaticIPInstanceWithOptions(const PurchaseStaticIPInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSiteInstanceId()) {
+    query["SiteInstanceId"] = request.getSiteInstanceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "PurchaseStaticIPInstance"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PurchaseStaticIPInstanceResponse>();
+}
+
+/**
+ * @summary Purchases a static IP instance.
+ *
+ * @param request PurchaseStaticIPInstanceRequest
+ * @return PurchaseStaticIPInstanceResponse
+ */
+PurchaseStaticIPInstanceResponse Client::purchaseStaticIPInstance(const PurchaseStaticIPInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return purchaseStaticIPInstanceWithOptions(request, runtime);
 }
 
 /**
@@ -19977,7 +20552,7 @@ PutKvWithHighCapacityResponse Client::putKvWithHighCapacityAdvance(const PutKvWi
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -19985,7 +20560,7 @@ PutKvWithHighCapacityResponse Client::putKvWithHighCapacityAdvance(const PutKvWi
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     putKvWithHighCapacityReq.setUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -19994,7 +20569,7 @@ PutKvWithHighCapacityResponse Client::putKvWithHighCapacityAdvance(const PutKvWi
 }
 
 /**
- * @summary Retries a routine replication task.
+ * @summary Retries task replication.
  *
  * @param request ReDoRoutineBuildRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20025,7 +20600,7 @@ ReDoRoutineBuildResponse Client::reDoRoutineBuildWithOptions(const ReDoRoutineBu
 }
 
 /**
- * @summary Retries a routine replication task.
+ * @summary Retries task replication.
  *
  * @param request ReDoRoutineBuildRequest
  * @return ReDoRoutineBuildResponse
@@ -20078,7 +20653,7 @@ RebuildEdgeContainerAppStagingEnvResponse Client::rebuildEdgeContainerAppStaging
 }
 
 /**
- * @summary Restores the status of a site that has been deactivated.
+ * @summary Restores a disabled site.
  *
  * @param request RecoverSiteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20109,7 +20684,7 @@ RecoverSiteResponse Client::recoverSiteWithOptions(const RecoverSiteRequest &req
 }
 
 /**
- * @summary Restores the status of a site that has been deactivated.
+ * @summary Restores a disabled site.
  *
  * @param request RecoverSiteRequest
  * @return RecoverSiteResponse
@@ -20304,6 +20879,9 @@ RollbackEdgeContainerAppVersionResponse Client::rollbackEdgeContainerAppVersion(
 /**
  * @summary Rolls back the deployment version of an environment.
  *
+ * @description 回滚环境的部署版本。
+ * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
+ *
  * @param request RollbackEnvironmentVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return RollbackEnvironmentVersionResponse
@@ -20338,6 +20916,9 @@ RollbackEnvironmentVersionResponse Client::rollbackEnvironmentVersionWithOptions
 
 /**
  * @summary Rolls back the deployment version of an environment.
+ *
+ * @description 回滚环境的部署版本。
+ * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
  *
  * @param request RollbackEnvironmentVersionRequest
  * @return RollbackEnvironmentVersionResponse
@@ -20486,7 +21067,7 @@ SetCertificateResponse Client::setCertificate(const SetCertificateRequest &reque
 }
 
 /**
- * @summary Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.
+ * @summary Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.
  *
  * @param tmpReq SetClientCaCertificateHostnamesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20533,7 +21114,7 @@ SetClientCaCertificateHostnamesResponse Client::setClientCaCertificateHostnamesW
 }
 
 /**
- * @summary Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.
+ * @summary Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.
  *
  * @param request SetClientCaCertificateHostnamesRequest
  * @return SetClientCaCertificateHostnamesResponse
@@ -20650,6 +21231,9 @@ SetDdosMaxBurstGbpsResponse Client::setDdosMaxBurstGbps(const SetDdosMaxBurstGbp
 /**
  * @summary Configures HTTP DDoS deep learning and protection settings.
  *
+ * @description 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+ * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
+ *
  * @param request SetHttpDDoSAttackIntelligentProtectionRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return SetHttpDDoSAttackIntelligentProtectionResponse
@@ -20688,6 +21272,9 @@ SetHttpDDoSAttackIntelligentProtectionResponse Client::setHttpDDoSAttackIntellig
 
 /**
  * @summary Configures HTTP DDoS deep learning and protection settings.
+ *
+ * @description 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+ * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
  *
  * @param request SetHttpDDoSAttackIntelligentProtectionRequest
  * @return SetHttpDDoSAttackIntelligentProtectionResponse
@@ -20794,7 +21381,9 @@ SetHttpDDoSAttackRuleActionResponse Client::setHttpDDoSAttackRuleAction(const Se
 }
 
 /**
- * @summary Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+ * @summary Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+ *
+ * @description Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
  *
  * @param request SetHttpDDoSAttackRuleStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20833,7 +21422,9 @@ SetHttpDDoSAttackRuleStatusResponse Client::setHttpDDoSAttackRuleStatusWithOptio
 }
 
 /**
- * @summary Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+ * @summary Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+ *
+ * @description Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
  *
  * @param request SetHttpDDoSAttackRuleStatusRequest
  * @return SetHttpDDoSAttackRuleStatusResponse
@@ -21216,7 +21807,7 @@ StopSiteResponse Client::stopSite(const StopSiteRequest &request) {
 }
 
 /**
- * @summary Starts a cache purge or prefetch task after the file is uploaded successfully.
+ * @summary Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.
  *
  * @param request SubmitUploadTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21243,7 +21834,7 @@ SubmitUploadTaskResponse Client::submitUploadTaskWithOptions(const SubmitUploadT
 }
 
 /**
- * @summary Starts a cache purge or prefetch task after the file is uploaded successfully.
+ * @summary Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.
  *
  * @param request SubmitUploadTaskRequest
  * @return SubmitUploadTaskResponse
@@ -21316,9 +21907,9 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.
+ * @summary Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.
  *
- * @description >Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.
+ * @description <notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice>
  *
  * @param tmpReq TraceSiteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21391,9 +21982,9 @@ TraceSiteResponse Client::traceSiteWithOptions(const TraceSiteRequest &tmpReq, c
 }
 
 /**
- * @summary Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.
+ * @summary Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.
  *
- * @description >Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.
+ * @description <notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice>
  *
  * @param request TraceSiteRequest
  * @return TraceSiteResponse
@@ -21512,7 +22103,7 @@ UpdateBotSpecResponse Client::updateBotSpec(const UpdateBotSpecRequest &request)
 }
 
 /**
- * @summary Modifies the cache reserve configuration of a site.
+ * @summary Modifies the cache reserve configuration for a site.
  *
  * @param request UpdateCacheReserveRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21551,7 +22142,7 @@ UpdateCacheReserveResponse Client::updateCacheReserveWithOptions(const UpdateCac
 }
 
 /**
- * @summary Modifies the cache reserve configuration of a site.
+ * @summary Modifies the cache reserve configuration for a site.
  *
  * @param request UpdateCacheReserveRequest
  * @return UpdateCacheReserveResponse
@@ -21946,7 +22537,7 @@ UpdateCompressionRuleResponse Client::updateCompressionRule(const UpdateCompress
 /**
  * @summary Modifies the priority of a single rule configuration.
  *
- * @description You can only modify the priority of a rule configuration. You cannot modify global configurations.
+ * @description You can only modify the priority of a rule configuration, not global configurations.
  *
  * @param request UpdateConfigSequenceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21987,7 +22578,7 @@ UpdateConfigSequenceResponse Client::updateConfigSequenceWithOptions(const Updat
 /**
  * @summary Modifies the priority of a single rule configuration.
  *
- * @description You can only modify the priority of a rule configuration. You cannot modify global configurations.
+ * @description You can only modify the priority of a rule configuration, not global configurations.
  *
  * @param request UpdateConfigSequenceRequest
  * @return UpdateConfigSequenceResponse
@@ -22256,11 +22847,11 @@ UpdateCustomScenePolicyResponse Client::updateCustomScenePolicy(const UpdateCust
 /**
  * @summary Modifies the specifications of a DDoS instance.
  *
- * @description - Call `PurchaseDDoSInstance` to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.
- * - Call `ListDDoSInstances` to query the list of DDoS instances.
- * - Specification changes are not allowed within 31 days of purchase.
- * - You can change specifications once per calendar month (from the 1st to the 31st of each month).
- * - After a successful specification change, billing starts immediately on the same day based on the new instance specifications.
+ * @description - Use `PurchaseDDoSInstance` to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.
+ * - Use `ListDDoSInstances` to query the list of DDoS instances.
+ * - You cannot modify the specifications within 31 days of the initial purchase.
+ * - You can modify the specifications once per calendar month (from the 1st to the 31st).
+ * - After the specifications are modified, billing is based on the new instance specifications starting from the same day.
  *
  * @param request UpdateDDoSSpecRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22305,11 +22896,11 @@ UpdateDDoSSpecResponse Client::updateDDoSSpecWithOptions(const UpdateDDoSSpecReq
 /**
  * @summary Modifies the specifications of a DDoS instance.
  *
- * @description - Call `PurchaseDDoSInstance` to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.
- * - Call `ListDDoSInstances` to query the list of DDoS instances.
- * - Specification changes are not allowed within 31 days of purchase.
- * - You can change specifications once per calendar month (from the 1st to the 31st of each month).
- * - After a successful specification change, billing starts immediately on the same day based on the new instance specifications.
+ * @description - Use `PurchaseDDoSInstance` to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.
+ * - Use `ListDDoSInstances` to query the list of DDoS instances.
+ * - You cannot modify the specifications within 31 days of the initial purchase.
+ * - You can modify the specifications once per calendar month (from the 1st to the 31st).
+ * - After the specifications are modified, billing is based on the new instance specifications starting from the same day.
  *
  * @param request UpdateDDoSSpecRequest
  * @return UpdateDDoSSpecResponse
@@ -22542,7 +23133,7 @@ UpdateEnvironmentResponse Client::updateEnvironment(const UpdateEnvironmentReque
 }
 
 /**
- * @summary Modifies the deployment version of an environment.
+ * @summary Updates the deployment version of an environment.
  *
  * @param request UpdateEnvironmentVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22581,7 +23172,7 @@ UpdateEnvironmentVersionResponse Client::updateEnvironmentVersionWithOptions(con
 }
 
 /**
- * @summary Modifies the deployment version of an environment.
+ * @summary Updates the deployment version of an environment.
  *
  * @param request UpdateEnvironmentVersionRequest
  * @return UpdateEnvironmentVersionResponse
@@ -23352,9 +23943,11 @@ UpdateListResponse Client::updateList(const UpdateListRequest &request) {
 }
 
 /**
- * @summary Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+ * @summary Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
  *
- * @description This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+ * @description This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+ * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+ * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
  *
  * @param tmpReq UpdateLoadBalancerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23463,9 +24056,11 @@ UpdateLoadBalancerResponse Client::updateLoadBalancerWithOptions(const UpdateLoa
 }
 
 /**
- * @summary Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+ * @summary Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
  *
- * @description This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+ * @description This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+ * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+ * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
  *
  * @param request UpdateLoadBalancerRequest
  * @return UpdateLoadBalancerResponse
@@ -23616,7 +24211,9 @@ UpdateNetworkOptimizationResponse Client::updateNetworkOptimization(const Update
 }
 
 /**
- * @summary Modifies a single origin address pool specified by the origin address pool ID.
+ * @summary Modifies a single origin address pool by specifying the origin address pool ID.
+ *
+ * @description Modifies the enabled status and the list of origin servers for an origin address pool.
  *
  * @param tmpReq UpdateOriginPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23665,7 +24262,9 @@ UpdateOriginPoolResponse Client::updateOriginPoolWithOptions(const UpdateOriginP
 }
 
 /**
- * @summary Modifies a single origin address pool specified by the origin address pool ID.
+ * @summary Modifies a single origin address pool by specifying the origin address pool ID.
+ *
+ * @description Modifies the enabled status and the list of origin servers for an origin address pool.
  *
  * @param request UpdateOriginPoolRequest
  * @return UpdateOriginPoolResponse
@@ -24070,9 +24669,9 @@ UpdateRatePlanSpecResponse Client::updateRatePlanSpec(const UpdateRatePlanSpecRe
 }
 
 /**
- * @summary Updates a DNS record and supports multiple record types and origin server authentication configurations.
+ * @summary Updates a DNS record, supporting multiple record types and origin authentication configurations.
  *
- * @description This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+ * @description This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
  * ### Precautions
  * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
  * - You must specify the priority for certain record types, such as MX and SRV.
@@ -24163,9 +24762,9 @@ UpdateRecordResponse Client::updateRecordWithOptions(const UpdateRecordRequest &
 }
 
 /**
- * @summary Updates a DNS record and supports multiple record types and origin server authentication configurations.
+ * @summary Updates a DNS record, supporting multiple record types and origin authentication configurations.
  *
- * @description This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+ * @description This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
  * ### Precautions
  * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
  * - You must specify the priority for certain record types, such as MX and SRV.
@@ -24936,7 +25535,7 @@ UpdateSiteDeliveryTaskStatusResponse Client::updateSiteDeliveryTaskStatus(const 
 }
 
 /**
- * @summary Replaces the plan instance for a site.
+ * @summary Changes the plan instance for a site.
  *
  * @param request UpdateSiteInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -24975,7 +25574,7 @@ UpdateSiteInstanceResponse Client::updateSiteInstanceWithOptions(const UpdateSit
 }
 
 /**
- * @summary Replaces the plan instance for a site.
+ * @summary Changes the plan instance for a site.
  *
  * @param request UpdateSiteInstanceRequest
  * @return UpdateSiteInstanceResponse
@@ -25082,9 +25681,9 @@ UpdateSitePauseResponse Client::updateSitePause(const UpdateSitePauseRequest &re
 }
 
 /**
- * @summary Modifies the custom NS names for a single site.
+ * @summary Modifies the custom name server names for a single site.
  *
- * @description The custom NS feature is available only for sites on the Enterprise edition plan.
+ * @description The custom name server feature is available only for sites on the Enterprise plan.
  *
  * @param request UpdateSiteVanityNSRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25119,9 +25718,9 @@ UpdateSiteVanityNSResponse Client::updateSiteVanityNSWithOptions(const UpdateSit
 }
 
 /**
- * @summary Modifies the custom NS names for a single site.
+ * @summary Modifies the custom name server names for a single site.
  *
- * @description The custom NS feature is available only for sites on the Enterprise edition plan.
+ * @description The custom name server feature is available only for sites on the Enterprise plan.
  *
  * @param request UpdateSiteVanityNSRequest
  * @return UpdateSiteVanityNSResponse
@@ -25332,6 +25931,56 @@ UpdateTransportLayerApplicationResponse Client::updateTransportLayerApplication(
 }
 
 /**
+ * @summary Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+ *
+ * @description Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+ *
+ * @param request UpdateTunnelRouteRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateTunnelRouteResponse
+ */
+UpdateTunnelRouteResponse Client::updateTunnelRouteWithOptions(const UpdateTunnelRouteRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasTunnelRouteId()) {
+    query["TunnelRouteId"] = request.getTunnelRouteId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateTunnelRoute"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateTunnelRouteResponse>();
+}
+
+/**
+ * @summary Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+ *
+ * @description Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+ *
+ * @param request UpdateTunnelRouteRequest
+ * @return UpdateTunnelRouteResponse
+ */
+UpdateTunnelRouteResponse Client::updateTunnelRoute(const UpdateTunnelRouteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateTunnelRouteWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates the URL observation configuration.
  *
  * @param request UpdateUrlObservationRequest
@@ -25450,7 +26099,8 @@ UpdateUserDeliveryTaskResponse Client::updateUserDeliveryTask(const UpdateUserDe
 /**
  * @summary Enables or disables a user task delivery.
  *
- * @description This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+ * @description This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+ * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
  *
  * @param request UpdateUserDeliveryTaskStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25479,7 +26129,8 @@ UpdateUserDeliveryTaskStatusResponse Client::updateUserDeliveryTaskStatusWithOpt
 /**
  * @summary Enables or disables a user task delivery.
  *
- * @description This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+ * @description This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+ * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
  *
  * @param request UpdateUserDeliveryTaskStatusRequest
  * @return UpdateUserDeliveryTaskStatusResponse
@@ -25719,6 +26370,56 @@ UpdateVideoProcessingResponse Client::updateVideoProcessingWithOptions(const Upd
 UpdateVideoProcessingResponse Client::updateVideoProcessing(const UpdateVideoProcessingRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateVideoProcessingWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+ *
+ * @description Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+ *
+ * @param request UpdateVpcTunnelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateVpcTunnelResponse
+ */
+UpdateVpcTunnelResponse Client::updateVpcTunnelWithOptions(const UpdateVpcTunnelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasVpcTunnelId()) {
+    query["VpcTunnelId"] = request.getVpcTunnelId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateVpcTunnel"},
+    {"version" , "2024-09-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateVpcTunnelResponse>();
+}
+
+/**
+ * @summary Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+ *
+ * @description Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+ *
+ * @param request UpdateVpcTunnelRequest
+ * @return UpdateVpcTunnelResponse
+ */
+UpdateVpcTunnelResponse Client::updateVpcTunnel(const UpdateVpcTunnelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateVpcTunnelWithOptions(request, runtime);
 }
 
 /**
@@ -26146,6 +26847,9 @@ UpdateWaitingRoomRuleResponse Client::updateWaitingRoomRule(const UpdateWaitingR
 /**
  * @summary Upgrades the deployment version of an environment.
  *
+ * @description Upgrades the deployment version of an environment.
+ * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
+ *
  * @param request UpgradeEnvironmentVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpgradeEnvironmentVersionResponse
@@ -26180,6 +26884,9 @@ UpgradeEnvironmentVersionResponse Client::upgradeEnvironmentVersionWithOptions(c
 
 /**
  * @summary Upgrades the deployment version of an environment.
+ *
+ * @description Upgrades the deployment version of an environment.
+ * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
  *
  * @param request UpgradeEnvironmentVersionRequest
  * @return UpgradeEnvironmentVersionResponse
@@ -26242,7 +26949,7 @@ UploadClientCaCertificateResponse Client::uploadClientCaCertificate(const Upload
 }
 
 /**
- * @summary Uploads a refresh or prefetch file to improve access speed.
+ * @summary Uploads a file for refresh or prefetching to improve access speed.
  *
  * @description > 
  * > - The maximum file size is 10 MB.
@@ -26288,7 +26995,7 @@ UploadFileResponse Client::uploadFileWithOptions(const UploadFileRequest &reques
 }
 
 /**
- * @summary Uploads a refresh or prefetch file to improve access speed.
+ * @summary Uploads a file for refresh or prefetching to improve access speed.
  *
  * @description > 
  * > - The maximum file size is 10 MB.
@@ -26371,7 +27078,7 @@ UploadFileResponse Client::uploadFileAdvance(const UploadFileAdvanceRequest &req
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -26379,7 +27086,7 @@ UploadFileResponse Client::uploadFileAdvance(const UploadFileAdvanceRequest &req
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     uploadFileReq.setUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -26641,6 +27348,16 @@ VerifySiteResponse Client::verifySiteWithOptions(const VerifySiteRequest &reques
 VerifySiteResponse Client::verifySite(const VerifySiteRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return verifySiteWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace ESA20240910

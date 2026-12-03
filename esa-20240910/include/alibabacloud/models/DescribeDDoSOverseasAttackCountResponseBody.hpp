@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The total number of attacks supported by the plan.
     shared_ptr<int32_t> totalCount_ {};
-    // The number of attacks that have been used.
+    // The number of attacks used.
     shared_ptr<int32_t> usedCount_ {};
   };
 

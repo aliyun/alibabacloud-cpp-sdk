@@ -123,8 +123,8 @@ namespace Models
           // The configuration ID.
           shared_ptr<int64_t> configId_ {};
           // The configuration type. Valid values:
-          // - global: global configuration.
-          // - rule: rule configuration.
+          // - global: global configuration
+          // - rule: rule configuration
           shared_ptr<string> configType_ {};
         };
 
@@ -154,15 +154,15 @@ namespace Models
 
 
       protected:
-        // The list of configurations for the site feature associated with the traffic sequence.
+        // The list of configurations for the site feature corresponding to the traffic sequence.
         // 
         // This parameter is required.
         shared_ptr<vector<FunctionList::Configs>> configs_ {};
-        // The feature name.
+        // The name of the feature.
         shared_ptr<string> functionName_ {};
-        // Indicates whether the site has a corresponding configuration. Valid values:
-        // - true: The site has a corresponding configuration.
-        // - false: The site does not have a corresponding configuration.
+        // Specifies whether the site has the corresponding configuration. Valid values:
+        // - true: The site has the corresponding configuration.
+        // - false: The site does not have the corresponding configuration.
         shared_ptr<bool> hasConfig_ {};
       };
 
@@ -206,15 +206,15 @@ namespace Models
 
 
     protected:
-      // The list of site features associated with the traffic sequence.
+      // The list of site features corresponding to the traffic sequence.
       shared_ptr<vector<TrafficSequences::FunctionList>> functionList_ {};
-      // The order of the current sequence in the entire traffic sequence.
+      // The order of the current sequence among all traffic sequences.
       shared_ptr<string> order_ {};
-      // The traffic sequence routing.
+      // The route of the traffic sequence.
       shared_ptr<string> router_ {};
       // The sequence code.
       shared_ptr<string> sequenceCode_ {};
-      // The sequence name.
+      // The name of the sequence.
       shared_ptr<string> sequenceName_ {};
     };
 

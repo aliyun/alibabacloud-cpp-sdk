@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The site feature configurations that failed to be modified.
+    // The site features that failed to be modified.
     shared_ptr<string> failedFeatures_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

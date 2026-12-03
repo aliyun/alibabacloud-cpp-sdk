@@ -241,6 +241,10 @@
 #include <alibabacloud/models/CreateTransportLayerApplicationShrinkRequest.hpp>
 #include <alibabacloud/models/CreateTransportLayerApplicationResponseBody.hpp>
 #include <alibabacloud/models/CreateTransportLayerApplicationResponse.hpp>
+#include <alibabacloud/models/CreateTunnelRouteRequest.hpp>
+#include <alibabacloud/models/CreateTunnelRouteShrinkRequest.hpp>
+#include <alibabacloud/models/CreateTunnelRouteResponseBody.hpp>
+#include <alibabacloud/models/CreateTunnelRouteResponse.hpp>
 #include <alibabacloud/models/CreateUrlObservationRequest.hpp>
 #include <alibabacloud/models/CreateUrlObservationResponseBody.hpp>
 #include <alibabacloud/models/CreateUrlObservationResponse.hpp>
@@ -255,6 +259,10 @@
 #include <alibabacloud/models/CreateVideoProcessingRequest.hpp>
 #include <alibabacloud/models/CreateVideoProcessingResponseBody.hpp>
 #include <alibabacloud/models/CreateVideoProcessingResponse.hpp>
+#include <alibabacloud/models/CreateVpcTunnelRequest.hpp>
+#include <alibabacloud/models/CreateVpcTunnelShrinkRequest.hpp>
+#include <alibabacloud/models/CreateVpcTunnelResponseBody.hpp>
+#include <alibabacloud/models/CreateVpcTunnelResponse.hpp>
 #include <alibabacloud/models/CreateWafRuleRequest.hpp>
 #include <alibabacloud/models/CreateWafRuleShrinkRequest.hpp>
 #include <alibabacloud/models/CreateWafRuleResponseBody.hpp>
@@ -426,6 +434,9 @@
 #include <alibabacloud/models/DeleteTransportLayerApplicationRequest.hpp>
 #include <alibabacloud/models/DeleteTransportLayerApplicationResponseBody.hpp>
 #include <alibabacloud/models/DeleteTransportLayerApplicationResponse.hpp>
+#include <alibabacloud/models/DeleteTunnelRouteRequest.hpp>
+#include <alibabacloud/models/DeleteTunnelRouteResponseBody.hpp>
+#include <alibabacloud/models/DeleteTunnelRouteResponse.hpp>
 #include <alibabacloud/models/DeleteUrlObservationRequest.hpp>
 #include <alibabacloud/models/DeleteUrlObservationResponseBody.hpp>
 #include <alibabacloud/models/DeleteUrlObservationResponse.hpp>
@@ -441,6 +452,9 @@
 #include <alibabacloud/models/DeleteVideoProcessingRequest.hpp>
 #include <alibabacloud/models/DeleteVideoProcessingResponseBody.hpp>
 #include <alibabacloud/models/DeleteVideoProcessingResponse.hpp>
+#include <alibabacloud/models/DeleteVpcTunnelRequest.hpp>
+#include <alibabacloud/models/DeleteVpcTunnelResponseBody.hpp>
+#include <alibabacloud/models/DeleteVpcTunnelResponse.hpp>
 #include <alibabacloud/models/DeleteWafRuleRequest.hpp>
 #include <alibabacloud/models/DeleteWafRuleResponseBody.hpp>
 #include <alibabacloud/models/DeleteWafRuleResponse.hpp>
@@ -552,6 +566,9 @@
 #include <alibabacloud/models/DescribeSiteWafTopDataShrinkRequest.hpp>
 #include <alibabacloud/models/DescribeSiteWafTopDataResponseBody.hpp>
 #include <alibabacloud/models/DescribeSiteWafTopDataResponse.hpp>
+#include <alibabacloud/models/DescribeStaticIPPriceRequest.hpp>
+#include <alibabacloud/models/DescribeStaticIPPriceResponseBody.hpp>
+#include <alibabacloud/models/DescribeStaticIPPriceResponse.hpp>
 #include <alibabacloud/models/DescribeTraceDiagnoseReportRequest.hpp>
 #include <alibabacloud/models/DescribeTraceDiagnoseReportResponseBody.hpp>
 #include <alibabacloud/models/DescribeTraceDiagnoseReportResponse.hpp>
@@ -858,6 +875,9 @@
 #include <alibabacloud/models/GetTransportLayerApplicationRequest.hpp>
 #include <alibabacloud/models/GetTransportLayerApplicationResponseBody.hpp>
 #include <alibabacloud/models/GetTransportLayerApplicationResponse.hpp>
+#include <alibabacloud/models/GetTunnelRouteRequest.hpp>
+#include <alibabacloud/models/GetTunnelRouteResponseBody.hpp>
+#include <alibabacloud/models/GetTunnelRouteResponse.hpp>
 #include <alibabacloud/models/GetUploadTaskRequest.hpp>
 #include <alibabacloud/models/GetUploadTaskResponseBody.hpp>
 #include <alibabacloud/models/GetUploadTaskResponse.hpp>
@@ -876,6 +896,9 @@
 #include <alibabacloud/models/GetVideoProcessingRequest.hpp>
 #include <alibabacloud/models/GetVideoProcessingResponseBody.hpp>
 #include <alibabacloud/models/GetVideoProcessingResponse.hpp>
+#include <alibabacloud/models/GetVpcTunnelRequest.hpp>
+#include <alibabacloud/models/GetVpcTunnelResponseBody.hpp>
+#include <alibabacloud/models/GetVpcTunnelResponse.hpp>
 #include <alibabacloud/models/GetWafBotAppKeyResponseBody.hpp>
 #include <alibabacloud/models/GetWafBotAppKeyResponse.hpp>
 #include <alibabacloud/models/GetWafFilterRequest.hpp>
@@ -1111,6 +1134,9 @@
 #include <alibabacloud/models/ListTransportLayerApplicationsRequest.hpp>
 #include <alibabacloud/models/ListTransportLayerApplicationsResponseBody.hpp>
 #include <alibabacloud/models/ListTransportLayerApplicationsResponse.hpp>
+#include <alibabacloud/models/ListTunnelRoutesRequest.hpp>
+#include <alibabacloud/models/ListTunnelRoutesResponseBody.hpp>
+#include <alibabacloud/models/ListTunnelRoutesResponse.hpp>
 #include <alibabacloud/models/ListUploadTasksRequest.hpp>
 #include <alibabacloud/models/ListUploadTasksResponseBody.hpp>
 #include <alibabacloud/models/ListUploadTasksResponse.hpp>
@@ -1136,6 +1162,9 @@
 #include <alibabacloud/models/ListVideoProcessingsRequest.hpp>
 #include <alibabacloud/models/ListVideoProcessingsResponseBody.hpp>
 #include <alibabacloud/models/ListVideoProcessingsResponse.hpp>
+#include <alibabacloud/models/ListVpcTunnelsRequest.hpp>
+#include <alibabacloud/models/ListVpcTunnelsResponseBody.hpp>
+#include <alibabacloud/models/ListVpcTunnelsResponse.hpp>
 #include <alibabacloud/models/ListWafManagedRulesRequest.hpp>
 #include <alibabacloud/models/ListWafManagedRulesShrinkRequest.hpp>
 #include <alibabacloud/models/ListWafManagedRulesResponseBody.hpp>
@@ -1203,6 +1232,9 @@
 #include <alibabacloud/models/PurchaseRatePlanRequest.hpp>
 #include <alibabacloud/models/PurchaseRatePlanResponseBody.hpp>
 #include <alibabacloud/models/PurchaseRatePlanResponse.hpp>
+#include <alibabacloud/models/PurchaseStaticIPInstanceRequest.hpp>
+#include <alibabacloud/models/PurchaseStaticIPInstanceResponseBody.hpp>
+#include <alibabacloud/models/PurchaseStaticIPInstanceResponse.hpp>
 #include <alibabacloud/models/PurgeCachesRequest.hpp>
 #include <alibabacloud/models/PurgeCachesShrinkRequest.hpp>
 #include <alibabacloud/models/PurgeCachesResponseBody.hpp>
@@ -1492,6 +1524,9 @@
 #include <alibabacloud/models/UpdateTransportLayerApplicationShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateTransportLayerApplicationResponseBody.hpp>
 #include <alibabacloud/models/UpdateTransportLayerApplicationResponse.hpp>
+#include <alibabacloud/models/UpdateTunnelRouteRequest.hpp>
+#include <alibabacloud/models/UpdateTunnelRouteResponseBody.hpp>
+#include <alibabacloud/models/UpdateTunnelRouteResponse.hpp>
 #include <alibabacloud/models/UpdateUrlObservationRequest.hpp>
 #include <alibabacloud/models/UpdateUrlObservationResponseBody.hpp>
 #include <alibabacloud/models/UpdateUrlObservationResponse.hpp>
@@ -1511,6 +1546,9 @@
 #include <alibabacloud/models/UpdateVideoProcessingRequest.hpp>
 #include <alibabacloud/models/UpdateVideoProcessingResponseBody.hpp>
 #include <alibabacloud/models/UpdateVideoProcessingResponse.hpp>
+#include <alibabacloud/models/UpdateVpcTunnelRequest.hpp>
+#include <alibabacloud/models/UpdateVpcTunnelResponseBody.hpp>
+#include <alibabacloud/models/UpdateVpcTunnelResponse.hpp>
 #include <alibabacloud/models/UpdateWafRuleRequest.hpp>
 #include <alibabacloud/models/UpdateWafRuleShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateWafRuleResponseBody.hpp>

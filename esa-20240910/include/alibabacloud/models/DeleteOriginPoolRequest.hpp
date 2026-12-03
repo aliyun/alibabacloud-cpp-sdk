@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the origin address pool, which can be obtained by calling the [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html) API.
+    // The ID of the origin pool. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) API.
+    // The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

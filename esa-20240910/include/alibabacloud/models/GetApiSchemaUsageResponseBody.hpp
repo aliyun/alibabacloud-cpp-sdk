@@ -124,7 +124,7 @@ namespace Models
 
 
   protected:
-    // The plan\\"s instance ID.
+    // The plan\"s instance ID.
     shared_ptr<string> instanceId_ {};
     // The total count of API schema files uploaded to the plan instance.
     shared_ptr<int32_t> instanceUsage_ {};

@@ -504,7 +504,7 @@ namespace Models
   protected:
     // The pricing information.
     shared_ptr<DescribeRatePlanPriceResponseBody::PriceModel> priceModel_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

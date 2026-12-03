@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
+    // The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

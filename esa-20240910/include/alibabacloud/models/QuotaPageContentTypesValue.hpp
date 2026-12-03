@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the corresponding Content-Type for custom response pages is enabled.
+    // The switch for the corresponding custom response page Content-Type.
     shared_ptr<bool> enable_ {};
-    // The content length quota for the corresponding Content-Type in custom response pages.
+    // The content length quota for the corresponding custom response page Content-Type.
     shared_ptr<WafQuotaInteger> contentLength_ {};
   };
 

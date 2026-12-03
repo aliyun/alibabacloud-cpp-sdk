@@ -216,13 +216,13 @@ namespace Models
 
 
       protected:
-        // The action to perform.
+        // The action performed.
         shared_ptr<string> action_ {};
         // The configuration type.
         shared_ptr<string> configType_ {};
-        // The mitigation capability (China).
+        // The mitigation capability in the Chinese mainland.
         shared_ptr<string> ddosLevelDomestic_ {};
-        // The mitigation capability (global, excluding China).
+        // The mitigation capability outside the Chinese mainland.
         shared_ptr<string> ddosLevelOversea_ {};
         // The environment.
         shared_ptr<string> envName_ {};
@@ -242,9 +242,9 @@ namespace Models
         shared_ptr<string> ruleName_ {};
         // The version.
         shared_ptr<int32_t> siteVersion_ {};
-        // The security-related rule type.
+        // The type of the security-related rule.
         shared_ptr<string> type_ {};
-        // The value specified in the IP access rule.
+        // The value configured for the IP access rule.
         shared_ptr<string> value_ {};
       };
 
@@ -274,11 +274,11 @@ namespace Models
 
 
     protected:
-      // Indicates whether the module is matched. Valid values: true and false.
+      // Indicates whether the module is matched.
       shared_ptr<bool> matched_ {};
       // The feature module.
       shared_ptr<string> stepModuleName_ {};
-      // The matching results of rules in the feature module.
+      // The matching result of rules in the feature module.
       shared_ptr<vector<Trace::TraceItem>> trace_ {};
     };
 
@@ -319,7 +319,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> statusCode_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The trace information of the call chain.
     shared_ptr<vector<TraceSiteResponseBody::Trace>> trace_ {};

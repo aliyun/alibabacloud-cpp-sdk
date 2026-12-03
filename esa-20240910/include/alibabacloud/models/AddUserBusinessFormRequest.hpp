@@ -110,7 +110,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> position_ {};
-    // Additional remarks.
+    // The additional remarks.
     shared_ptr<string> remark_ {};
     // The username.
     // 

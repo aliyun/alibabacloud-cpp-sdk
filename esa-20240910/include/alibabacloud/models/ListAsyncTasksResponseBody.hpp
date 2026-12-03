@@ -180,7 +180,6 @@ namespace Models
       // The custom identifier set to associate with the task.
       shared_ptr<string> taskKey_ {};
       // The current status of the task. Valid values:
-      // 
       // - in_progress: The task is in progress.
       // - success: The task is completed.
       // - fail: The task failed.

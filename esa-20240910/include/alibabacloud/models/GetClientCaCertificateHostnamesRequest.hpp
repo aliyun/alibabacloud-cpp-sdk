@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The client CA certificate ID.
+    // The ID of the client CA certificate.
     shared_ptr<string> id_ {};
-    // The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+    // The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

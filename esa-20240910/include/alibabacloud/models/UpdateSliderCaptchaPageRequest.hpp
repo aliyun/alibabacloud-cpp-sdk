@@ -125,7 +125,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<bool> showRequestId_ {};
-        // The color of the slider.
+        // The slider color.
         // 
         // This parameter is required.
         shared_ptr<string> sliderColor_ {};
@@ -199,7 +199,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<bool> showRequestId_ {};
-        // The color of the slider.
+        // The slider color.
         // 
         // This parameter is required.
         shared_ptr<string> sliderColor_ {};
@@ -297,7 +297,7 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // The name of the custom slider page.
     shared_ptr<string> name_ {};
-    // The list of bound site IDs.
+    // The IDs of the bound sites.
     shared_ptr<vector<int64_t>> siteIds_ {};
   };
 

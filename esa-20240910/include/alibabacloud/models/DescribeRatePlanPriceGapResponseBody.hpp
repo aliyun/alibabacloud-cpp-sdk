@@ -194,20 +194,20 @@ namespace Models
 
     protected:
       // The currency. Valid values:
-      // - JPY: Japanese Yen.
-      // - USD: US Dollar.
-      // - CNY: Chinese Yuan.
+      // - JPY: Japanese yen.
+      // - USD: US dollar.
+      // - CNY: Chinese yuan.
       shared_ptr<string> currency_ {};
       // The discount amount of the order.
       shared_ptr<float> discountPrice_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The final order price, which is the actual transaction price.
+      // The final price of the order, which is the actual transaction price.
       shared_ptr<float> price_ {};
       shared_ptr<PriceModel::Rule> rule_ {};
-      // The target plan code.
+      // The code of the target plan.
       shared_ptr<string> targetPlanCode_ {};
-      // The original order price. Original order price = actual transaction price + discount amount.
+      // The original price of the order, which is the sum of the actual transaction price and the discount amount.
       shared_ptr<float> totalPrice_ {};
     };
 
@@ -230,7 +230,7 @@ namespace Models
 
 
   protected:
-    // The price information.
+    // The pricing information.
     shared_ptr<DescribeRatePlanPriceGapResponseBody::PriceModel> priceModel_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

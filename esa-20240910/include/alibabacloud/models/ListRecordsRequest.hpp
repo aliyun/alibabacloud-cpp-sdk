@@ -122,14 +122,14 @@ namespace Models
 
   protected:
     // The business scenario for record acceleration. This parameter is used as a filter condition for the query. Valid values:
-    // - **image_video**: images and videos
-    // - **api**: APIs
-    // - **web**: web pages
+    // - **image_video**: video and image
+    // - **api**: API
+    // - **web**: web page
     shared_ptr<string> bizName_ {};
-    // Specifies whether a custom port is enabled for the record. Valid values:
+    // Specifies whether custom ports are enabled for the record. Valid values:
     // 
-    // - on: enabled
-    // - off: disabled
+    // - **on**: Custom ports are enabled.
+    // - **off**: Custom ports are disabled.
     shared_ptr<string> customPort_ {};
     // The page number for paging. The value must be greater than or equal to 1. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
@@ -140,7 +140,7 @@ namespace Models
     // - **true**: Proxy acceleration is enabled.
     // - **false**: Proxy acceleration is disabled.
     shared_ptr<bool> proxied_ {};
-    // The search match mode for the record name. Default value: exact. Valid values:
+    // The search match mode for the record name. Default value: **exact**. Valid values:
     // 
     // - **prefix**: prefix match
     // - **suffix**: suffix match
@@ -157,8 +157,9 @@ namespace Models
     // - **OSS**: OSS origin server
     // - **S3**: S3 origin server
     // - **LB**: load balancing origin server
-    // - **OP**: IPAM pool origin server
-    // - **Domain**: regular domain name origin server
+    // - **OP**: origin IPAM pool
+    // - **Domain**: common domain name origin server
+    // - **tunnel_route**: tunnel routing origin server
     shared_ptr<string> sourceType_ {};
     // The DNS record type of the record. This parameter is used as a filter condition for the query.
     shared_ptr<string> type_ {};

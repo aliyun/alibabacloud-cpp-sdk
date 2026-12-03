@@ -134,7 +134,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The expiration time of the certificate.
       shared_ptr<string> notAfter_ {};
-      // The region where the certificate resides. Supported values: **cn-hangzhou** and **ap-southeast-1**.
+      // The region where the certificate is located. Valid values: **cn-hangzhou** and **ap-southeast-1**.
       shared_ptr<string> region_ {};
     };
 
@@ -178,15 +178,15 @@ namespace Models
 
 
   protected:
-    // The certificate list.
+    // The list of certificates.
     shared_ptr<vector<ListCasCertificatesResponseBody::Certificates>> certificates_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

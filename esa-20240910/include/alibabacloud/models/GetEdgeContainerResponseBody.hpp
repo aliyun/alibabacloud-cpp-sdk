@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The billing mode.
+    // The billing method.
     shared_ptr<string> billingMode_ {};
-    // The plan instance ID.
+    // The ID of the plan instance.
     shared_ptr<string> instanceId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The plan instance status.
+    // The instance status.
     shared_ptr<string> status_ {};
   };
 

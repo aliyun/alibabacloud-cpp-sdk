@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The cache reserve region.
+    // The cache reservation region. Valid values:
     // 
     // - HK: Hong Kong (China)
     // 
-    // - CN: the Chinese mainland.
+    // - CN: the Chinese mainland
     shared_ptr<string> crRegion_ {};
-    // The purchase period. Unit: months.
+    // The subscription period. Unit: months.
     shared_ptr<int32_t> period_ {};
-    // The cache reserve specification. Unit: GB.
+    // The cache reservation capacity. Unit: GB.
     shared_ptr<int64_t> quotaGb_ {};
   };
 

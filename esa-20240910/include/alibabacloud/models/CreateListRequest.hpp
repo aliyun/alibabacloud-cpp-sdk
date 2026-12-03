@@ -77,7 +77,7 @@ namespace Models
     shared_ptr<string> kind_ {};
     // The name of the custom list.
     // 
-    // **Naming rules**: Only letters, digits, and underscores are supported. The value must match the regular expression `^\\w{1,64}$` and be 1 to 64 characters in length.
+    // **Naming rules**: Only letters, digits, and underscores are supported. The value must match the regular expression `^\w{1,64}$` and be 1 to 64 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

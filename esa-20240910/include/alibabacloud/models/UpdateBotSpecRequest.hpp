@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The bot instance specifications.
+    // The specifications of the bot instance.
     // 
     // This parameter is required.
     shared_ptr<string> botInstanceLevel_ {};

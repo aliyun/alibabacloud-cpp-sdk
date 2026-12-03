@@ -76,10 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The certificate type. Valid values:
-    // - lets_encrypt: Let\\"s Encrypt certificate
-    // - digicert_single: DigiCert single-domain certificate
-    // - digicert_wildcard: DigiCert wildcard certificate
+    // The certificate type. Valid values: lets_encrypt: Let\"s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.
     shared_ptr<string> type_ {};
   };
 

@@ -176,18 +176,18 @@ namespace Models
     protected:
       // The currency. Valid values:
       // 
-      // - JPY: Japanese Yen.
+      // - JPY: Japanese yen.
       // 
-      // - USD: US Dollar.
+      // - USD: US dollar.
       // 
-      // - CNY: Chinese Yuan.
+      // - CNY: Chinese yuan.
       shared_ptr<string> currency_ {};
-      // The discount amount of the order.
+      // The discount amount for the order.
       shared_ptr<float> discountPrice_ {};
-      // The final price of the order, which is the actual transaction price.
+      // The final order price, which is the actual transaction price.
       shared_ptr<float> price_ {};
       shared_ptr<PriceModel::Rule> rule_ {};
-      // The original price of the order. Original price = actual transaction price + discount amount.
+      // The original order price, which equals the actual transaction price plus the discount amount.
       shared_ptr<float> totalPrice_ {};
     };
 
@@ -210,7 +210,7 @@ namespace Models
 
 
   protected:
-    // The price information.
+    // The pricing information.
     shared_ptr<DescribeBotPriceResponseBody::PriceModel> priceModel_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

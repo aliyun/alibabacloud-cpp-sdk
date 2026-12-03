@@ -68,12 +68,12 @@ namespace Models
   protected:
     // Indicates whether the project name can be added. Valid values:
     // 
-    // - **true**: The name can be added.
-    // - **false**: The name cannot be added.
+    // - **true**: The project name can be added.
+    // - **false**: The project name cannot be added.
     shared_ptr<bool> check_ {};
     // The description of the result.
     shared_ptr<string> description_ {};
-    // The name of the real-time log project.
+    // The project name of the real-time log task.
     shared_ptr<string> projectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

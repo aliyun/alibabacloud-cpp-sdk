@@ -61,11 +61,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> newInstanceId_ {};
-    // The site feature information to be cleared.
+    // The information about the site features to be cleared.
     // 
     // This parameter is required.
     shared_ptr<string> siteFeatures_ {};
-    // The site ID. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+    // The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

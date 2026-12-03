@@ -80,7 +80,7 @@ namespace Models
 
 
     protected:
-      // The response status code used by the node when responding to the client with a redirect address. Valid values:
+      // The response status code used when the node responds to the client with a redirection address. Valid values:
       // - 400
       // - 403
       // - 404
@@ -156,27 +156,27 @@ namespace Models
 
 
   protected:
-    // The error code redirect configuration.
+    // The error code redirection.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateErrorPagesRedirectRuleRequest::ErrorPagesRedirect>> errorPagesRedirect_ {};
-    // The rule content, which uses conditional expressions to match user requests. You do not need to specify this parameter when adding a global configuration. Two scenarios are supported:
+    // The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
     // - Match all incoming requests: Set the value to true.
-    // - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+    // - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
     shared_ptr<string> rule_ {};
-    // Specifies whether to enable the rule. You do not need to specify this parameter when adding a global configuration. Valid values:
+    // The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
     // - on: Enabled.
     // - off: Disabled.
     shared_ptr<string> ruleEnable_ {};
-    // The name of the rule. You do not need to specify this parameter when adding a global configuration.
+    // The rule name. You do not need to set this parameter when adding a global configuration.
     shared_ptr<string> ruleName_ {};
     // The execution sequence of the rule. A smaller value indicates a higher priority.
     shared_ptr<int32_t> sequence_ {};
-    // The ID of the site. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
+    // The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The version number of the site configuration. For sites with configuration version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
+    // The version number of the site configuration. For sites with configuration version management enabled, you can use this parameter to specify the site version for which the configuration takes effect. Default value: 0.
     shared_ptr<int32_t> siteVersion_ {};
   };
 

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The download link for the failed task file.
+    // The download link for the files of the failed task.
     shared_ptr<string> downloadLink_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

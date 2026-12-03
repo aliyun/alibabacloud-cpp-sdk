@@ -96,7 +96,7 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // The name of the custom slider page.
     shared_ptr<string> name_ {};
-    // The list of bound site IDs.
+    // The IDs of the bound sites.
     shared_ptr<string> siteIdsShrink_ {};
   };
 

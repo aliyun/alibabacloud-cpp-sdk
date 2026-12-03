@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CommitMessage, commitMessage_);
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
       DARABONBA_PTR_TO_JSON(EnvironmentVariables, environmentVariables_);
+      DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(GitAccountId, gitAccountId_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(InstallCommand, installCommand_);
@@ -46,6 +47,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CommitMessage, commitMessage_);
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
       DARABONBA_PTR_FROM_JSON(EnvironmentVariables, environmentVariables_);
+      DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(GitAccountId, gitAccountId_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(InstallCommand, installCommand_);
@@ -76,10 +78,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->assetsDirectory_ == nullptr
         && this->branch_ == nullptr && this->buildCommand_ == nullptr && this->commitId_ == nullptr && this->commitMessage_ == nullptr && this->createTime_ == nullptr
-        && this->environmentVariables_ == nullptr && this->gitAccountId_ == nullptr && this->id_ == nullptr && this->installCommand_ == nullptr && this->isPrivate_ == nullptr
-        && this->nodeVersion_ == nullptr && this->pipelineId_ == nullptr && this->pipelineRunId_ == nullptr && this->productionBranch_ == nullptr && this->repository_ == nullptr
-        && this->requestId_ == nullptr && this->rootDirectory_ == nullptr && this->routineEntry_ == nullptr && this->routineName_ == nullptr && this->status_ == nullptr
-        && this->templateName_ == nullptr && this->updateTime_ == nullptr; };
+        && this->environmentVariables_ == nullptr && this->fileName_ == nullptr && this->gitAccountId_ == nullptr && this->id_ == nullptr && this->installCommand_ == nullptr
+        && this->isPrivate_ == nullptr && this->nodeVersion_ == nullptr && this->pipelineId_ == nullptr && this->pipelineRunId_ == nullptr && this->productionBranch_ == nullptr
+        && this->repository_ == nullptr && this->requestId_ == nullptr && this->rootDirectory_ == nullptr && this->routineEntry_ == nullptr && this->routineName_ == nullptr
+        && this->status_ == nullptr && this->templateName_ == nullptr && this->updateTime_ == nullptr; };
     // assetsDirectory Field Functions 
     bool hasAssetsDirectory() const { return this->assetsDirectory_ != nullptr;};
     void deleteAssetsDirectory() { this->assetsDirectory_ = nullptr;};
@@ -129,6 +131,13 @@ namespace Models
     inline map<string, string> getEnvironmentVariables() { DARABONBA_PTR_GET(environmentVariables_, map<string, string>) };
     inline GetRoutineBuildResponseBody& setEnvironmentVariables(const map<string, string> & environmentVariables) { DARABONBA_PTR_SET_VALUE(environmentVariables_, environmentVariables) };
     inline GetRoutineBuildResponseBody& setEnvironmentVariables(map<string, string> && environmentVariables) { DARABONBA_PTR_SET_RVALUE(environmentVariables_, environmentVariables) };
+
+
+    // fileName Field Functions 
+    bool hasFileName() const { return this->fileName_ != nullptr;};
+    void deleteFileName() { this->fileName_ = nullptr;};
+    inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+    inline GetRoutineBuildResponseBody& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
     // gitAccountId Field Functions 
@@ -244,38 +253,39 @@ namespace Models
 
 
   protected:
-    // The static resource directory.
+    // The static assets directory.
     shared_ptr<string> assetsDirectory_ {};
-    // The branch used for the build.
+    // The build branch.
     shared_ptr<string> branch_ {};
     // The build command.
     shared_ptr<string> buildCommand_ {};
-    // The commit ID.
+    // The ID of the commit.
     shared_ptr<string> commitId_ {};
     // The commit message.
     shared_ptr<string> commitMessage_ {};
-    // The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
     // The environment variables.
     shared_ptr<map<string, string>> environmentVariables_ {};
+    // The name of the file uploaded for the build task.
+    shared_ptr<string> fileName_ {};
     // The Git account ID.
     shared_ptr<int64_t> gitAccountId_ {};
     // The ID of the ER build task.
     shared_ptr<int64_t> id_ {};
     // The install command.
     shared_ptr<string> installCommand_ {};
-    // Indicates whether the repository is private. Valid values:
-    // 
-    // - true: The repository is private.
-    // - false: The repository is not private.
+    // Specifies whether the repository is private. Valid values:
+    // - true: Yes.
+    // - false: No.
     shared_ptr<bool> isPrivate_ {};
-    // The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+    // The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
     shared_ptr<string> nodeVersion_ {};
-    // The pipeline ID in Yunxiao.
+    // The ID of the Yunxiao pipeline.
     shared_ptr<int64_t> pipelineId_ {};
-    // The build task ID in Yunxiao.
+    // The ID of the Yunxiao build task.
     shared_ptr<int64_t> pipelineRunId_ {};
-    // The production branch name.
+    // The name of the production branch.
     shared_ptr<string> productionBranch_ {};
     // The repository name.
     shared_ptr<string> repository_ {};
@@ -283,22 +293,21 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The root directory.
     shared_ptr<string> rootDirectory_ {};
-    // The ER entry file path.
+    // The path to the ER entry file.
     shared_ptr<string> routineEntry_ {};
-    // The ER name.
+    // The name of the ER.
     shared_ptr<string> routineName_ {};
     // The status of the build task. Valid values:
-    // 
-    // - int: init
-    // - pending: preparing
-    // - building: building
-    // - succeed: build succeeded
-    // - failed: build failed
-    // - canceled: canceled
+    // - int: Initialized.
+    // - pending: Preparing.
+    // - building: Building.
+    // - succeed: Succeeded.
+    // - failed: Failed.
+    // - canceled: Canceled.
     shared_ptr<string> status_ {};
     // The template name.
     shared_ptr<string> templateName_ {};
-    // The modification time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> updateTime_ {};
   };
 

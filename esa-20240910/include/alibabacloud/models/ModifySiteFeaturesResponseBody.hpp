@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The site feature information that failed to be cleared.
+    // The information about the site features that failed to be cleared.
     shared_ptr<string> failedFeatures_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

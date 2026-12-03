@@ -82,6 +82,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Priority, priority_);
           DARABONBA_PTR_TO_JSON(Selector, selector_);
           DARABONBA_PTR_TO_JSON(Tag, tag_);
+          DARABONBA_PTR_TO_JSON(TunnelRouteId, tunnelRouteId_);
           DARABONBA_PTR_TO_JSON(Type, type_);
           DARABONBA_PTR_TO_JSON(Usage, usage_);
           DARABONBA_PTR_TO_JSON(Value, value_);
@@ -98,6 +99,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Priority, priority_);
           DARABONBA_PTR_FROM_JSON(Selector, selector_);
           DARABONBA_PTR_FROM_JSON(Tag, tag_);
+          DARABONBA_PTR_FROM_JSON(TunnelRouteId, tunnelRouteId_);
           DARABONBA_PTR_FROM_JSON(Type, type_);
           DARABONBA_PTR_FROM_JSON(Usage, usage_);
           DARABONBA_PTR_FROM_JSON(Value, value_);
@@ -116,8 +118,8 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->algorithm_ == nullptr
         && this->certificate_ == nullptr && this->fingerprint_ == nullptr && this->flag_ == nullptr && this->keyTag_ == nullptr && this->matchingType_ == nullptr
-        && this->port_ == nullptr && this->priority_ == nullptr && this->selector_ == nullptr && this->tag_ == nullptr && this->type_ == nullptr
-        && this->usage_ == nullptr && this->value_ == nullptr && this->weight_ == nullptr; };
+        && this->port_ == nullptr && this->priority_ == nullptr && this->selector_ == nullptr && this->tag_ == nullptr && this->tunnelRouteId_ == nullptr
+        && this->type_ == nullptr && this->usage_ == nullptr && this->value_ == nullptr && this->weight_ == nullptr; };
         // algorithm Field Functions 
         bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
         void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -188,6 +190,13 @@ namespace Models
         inline Data& setTag(string tag) { DARABONBA_PTR_SET_VALUE(tag_, tag) };
 
 
+        // tunnelRouteId Field Functions 
+        bool hasTunnelRouteId() const { return this->tunnelRouteId_ != nullptr;};
+        void deleteTunnelRouteId() { this->tunnelRouteId_ = nullptr;};
+        inline int64_t getTunnelRouteId() const { DARABONBA_PTR_GET_DEFAULT(tunnelRouteId_, 0L) };
+        inline Data& setTunnelRouteId(int64_t tunnelRouteId) { DARABONBA_PTR_SET_VALUE(tunnelRouteId_, tunnelRouteId) };
+
+
         // type Field Functions 
         bool hasType() const { return this->type_ != nullptr;};
         void deleteType() { this->type_ = nullptr;};
@@ -223,11 +232,11 @@ namespace Models
         shared_ptr<string> certificate_ {};
         // The public key fingerprint of the record. This parameter applies to SSHFP records.
         shared_ptr<string> fingerprint_ {};
-        // The flag of the CAA record, which indicates its priority and processing method. Valid values: **0** to **255**.
+        // The flag of a CAA record, which indicates its priority and processing method. Valid values: **0** to **255**.
         shared_ptr<int32_t> flag_ {};
         // The public key identifier of the record. Valid values: **0** to **65535**. This parameter applies to CERT records.
         shared_ptr<int32_t> keyTag_ {};
-        // The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+        // The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         shared_ptr<int32_t> matchingType_ {};
         // The port of the record. Valid values: **0** to **65535**. This parameter applies only to SRV records.
         shared_ptr<int32_t> port_ {};
@@ -235,20 +244,24 @@ namespace Models
         shared_ptr<int32_t> priority_ {};
         // The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         shared_ptr<int32_t> selector_ {};
-        // The tag of the CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
+        // The tag of a CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
         shared_ptr<string> tag_ {};
-        // The certificate type for CERT records or the public key type for SSHFP records.
+        // The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME and Proxied must be set to true.
+        shared_ptr<int64_t> tunnelRouteId_ {};
+        // The certificate type for a CERT record or the public key type for an SSHFP record.
         shared_ptr<int32_t> type_ {};
         // The usage identifier of the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         shared_ptr<int32_t> usage_ {};
         // The record value or partial content.
-        // - **A/AAAA**: the IP address.
+        // - **A/AAAA**: an IP address.
         // - **CNAME**: the target domain name.
-        // - **MX**: the valid target mail server domain name.
-        // - **TXT**: the valid character string.
-        // - **CAA**: the valid domain name of the certification authority to issue certificates.
-        // - **SRV**: the valid target host domain name.
-        // - **URI**: the valid URI string.
+        // - **MX**: a valid target mail server domain name.
+        // - **TXT**: a valid text character string.
+        // - **CAA**: a valid certification authority domain name to issue certificates.
+        // - **SRV**: a valid target host domain name.
+        // - **URI**: a valid URI string.
+        // 
+        // This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel for padding.
         shared_ptr<string> value_ {};
         // The weight of the record. Valid values: **0** to **65535**. This parameter applies to SRV and URI records.
         shared_ptr<int32_t> weight_ {};
@@ -321,17 +334,17 @@ namespace Models
       protected:
         // The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin server authentication type is private cross-account read, or when the origin server type is S3 and the origin server authentication type is private read.
         shared_ptr<string> accessKey_ {};
-        // The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, this parameter is required. Valid values:
-        // - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server is publicly readable.
-        // - **private**: private read. Select this value when the origin server type is S3 and the origin server is privately readable.
-        // - **private_same_account**: private same-account read. Select this value when the origin server type is OSS, the origin server is under the same Alibaba Cloud account, and the origin server is privately readable.
-        // - **private_cross_account**: private cross-account read. Select this value when the origin server type is OSS, the origin server is under a different Alibaba Cloud account, and the origin server is privately readable.
+        // The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:
+        // - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
+        // - **private**: private read. Select this value when the origin server type is S3 and the origin server allows private read access.
+        // - **private_same_account**: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
+        // - **private_cross_account**: private read across accounts. Select this value when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
         shared_ptr<string> authType_ {};
-        // The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
+        // The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region from the official website of S3.
         shared_ptr<string> region_ {};
         // The SecretKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin server authentication type is private cross-account read, or when the origin server type is S3 and the origin server authentication type is private read.
         shared_ptr<string> secretKey_ {};
-        // The signature algorithm version. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
+        // The version of the signature algorithm. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
         // - **v2**
         // - **v4**
         // 
@@ -417,10 +430,10 @@ namespace Models
 
 
     protected:
-      // The origin server authentication information for the CNAME record.
+      // The origin server authentication information for a CNAME record.
       shared_ptr<RecordList::AuthConf> authConf_ {};
       // The business scenario for record acceleration. Valid values:
-      // - **image_video**: images and videos.
+      // - **image_video**: videos and images.
       // - **api**: API operations.
       // - **web**: web pages.
       shared_ptr<string> bizName_ {};
@@ -432,31 +445,30 @@ namespace Models
       shared_ptr<string> httpPorts_ {};
       // The HTTPS port. By default, port 443 is supported.
       shared_ptr<string> httpsPorts_ {};
-      // Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+      // Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
       // - **true**: enables proxy acceleration.
       // - **false**: disables proxy acceleration.
-      // 
-      // This parameter is required.
       shared_ptr<bool> proxied_ {};
-      // The record name.
+      // The name of the record.
       // 
       // This parameter is required.
       shared_ptr<string> recordName_ {};
-      // The origin server type for the CNAME record. This parameter is required when you add a CNAME record. Valid values:
+      // The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:
       // 
       // - **OSS**: an OSS origin server.
       // - **S3**: an S3 origin server.
       // - **LB**: a load balancing origin server.
-      // - **OP**: an IPAM pool origin server.
+      // - **OP**: an origin IPAM pool origin server.
       // - **Domain**: a common domain name origin server.
+      // - **tunnel_route**: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.
       // 
-      // If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server type.
+      // If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
       shared_ptr<string> sourceType_ {};
       // The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
       // 
       // This parameter is required.
       shared_ptr<int32_t> ttl_ {};
-      // The DNS record type.
+      // The DNS type of the record.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};

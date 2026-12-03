@@ -134,9 +134,9 @@ namespace Models
 
 
         protected:
-          // The load balancing instance ID.
+          // The ID of the load balancer.
           shared_ptr<int64_t> id_ {};
-          // The name of the load balancing instance.
+          // The name of the load balancer.
           shared_ptr<string> name_ {};
         };
 
@@ -178,9 +178,9 @@ namespace Models
 
 
         protected:
-          // The record ID.
+          // The ID of the record.
           shared_ptr<int64_t> id_ {};
-          // The record name.
+          // The name of the record.
           shared_ptr<string> name_ {};
         };
 
@@ -222,9 +222,9 @@ namespace Models
 
 
         protected:
-          // The record ID.
+          // The ID of the record.
           shared_ptr<int64_t> id_ {};
-          // The record name.
+          // The name of the record.
           shared_ptr<string> name_ {};
         };
 
@@ -258,11 +258,11 @@ namespace Models
 
 
       protected:
-        // The list of Layer 7 records that use this origin address pool as the origin server.
+        // The list of Layer 7 records that use this origin address pool as the origin.
         shared_ptr<vector<References::DnsRecords>> dnsRecords_ {};
-        // The list of Layer 4 records that use this origin address pool as the origin server.
+        // The list of Layer 4 records that use this origin address pool as the origin.
         shared_ptr<vector<References::IPARecords>> IPARecords_ {};
-        // The list of load balancing instances that use this origin IPAM pool.
+        // The list of load balancers that use this origin address pool.
         shared_ptr<vector<References::LoadBalancers>> loadBalancers_ {};
       };
 
@@ -274,8 +274,10 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Enabled, enabled_);
           DARABONBA_ANY_TO_JSON(Header, header_);
           DARABONBA_PTR_TO_JSON(Id, id_);
+          DARABONBA_PTR_TO_JSON(InnerType, innerType_);
           DARABONBA_PTR_TO_JSON(IpVersionPolicy, ipVersionPolicy_);
           DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(SourceInfo, sourceInfo_);
           DARABONBA_PTR_TO_JSON(Type, type_);
           DARABONBA_PTR_TO_JSON(Weight, weight_);
         };
@@ -285,8 +287,10 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
           DARABONBA_ANY_FROM_JSON(Header, header_);
           DARABONBA_PTR_FROM_JSON(Id, id_);
+          DARABONBA_PTR_FROM_JSON(InnerType, innerType_);
           DARABONBA_PTR_FROM_JSON(IpVersionPolicy, ipVersionPolicy_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(SourceInfo, sourceInfo_);
           DARABONBA_PTR_FROM_JSON(Type, type_);
           DARABONBA_PTR_FROM_JSON(Weight, weight_);
         };
@@ -301,6 +305,108 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class SourceInfo : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const SourceInfo& obj) { 
+            DARABONBA_PTR_TO_JSON(Endpoint, endpoint_);
+            DARABONBA_PTR_TO_JSON(Region, region_);
+            DARABONBA_PTR_TO_JSON(TunnelRouteId, tunnelRouteId_);
+            DARABONBA_PTR_TO_JSON(Type, type_);
+            DARABONBA_PTR_TO_JSON(VSwitchIds, vSwitchIds_);
+            DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
+            DARABONBA_PTR_TO_JSON(VpcTunnelId, vpcTunnelId_);
+          };
+          friend void from_json(const Darabonba::Json& j, SourceInfo& obj) { 
+            DARABONBA_PTR_FROM_JSON(Endpoint, endpoint_);
+            DARABONBA_PTR_FROM_JSON(Region, region_);
+            DARABONBA_PTR_FROM_JSON(TunnelRouteId, tunnelRouteId_);
+            DARABONBA_PTR_FROM_JSON(Type, type_);
+            DARABONBA_PTR_FROM_JSON(VSwitchIds, vSwitchIds_);
+            DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
+            DARABONBA_PTR_FROM_JSON(VpcTunnelId, vpcTunnelId_);
+          };
+          SourceInfo() = default ;
+          SourceInfo(const SourceInfo &) = default ;
+          SourceInfo(SourceInfo &&) = default ;
+          SourceInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~SourceInfo() = default ;
+          SourceInfo& operator=(const SourceInfo &) = default ;
+          SourceInfo& operator=(SourceInfo &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->endpoint_ == nullptr
+        && this->region_ == nullptr && this->tunnelRouteId_ == nullptr && this->type_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr
+        && this->vpcTunnelId_ == nullptr; };
+          // endpoint Field Functions 
+          bool hasEndpoint() const { return this->endpoint_ != nullptr;};
+          void deleteEndpoint() { this->endpoint_ = nullptr;};
+          inline string getEndpoint() const { DARABONBA_PTR_GET_DEFAULT(endpoint_, "") };
+          inline SourceInfo& setEndpoint(string endpoint) { DARABONBA_PTR_SET_VALUE(endpoint_, endpoint) };
+
+
+          // region Field Functions 
+          bool hasRegion() const { return this->region_ != nullptr;};
+          void deleteRegion() { this->region_ = nullptr;};
+          inline string getRegion() const { DARABONBA_PTR_GET_DEFAULT(region_, "") };
+          inline SourceInfo& setRegion(string region) { DARABONBA_PTR_SET_VALUE(region_, region) };
+
+
+          // tunnelRouteId Field Functions 
+          bool hasTunnelRouteId() const { return this->tunnelRouteId_ != nullptr;};
+          void deleteTunnelRouteId() { this->tunnelRouteId_ = nullptr;};
+          inline int64_t getTunnelRouteId() const { DARABONBA_PTR_GET_DEFAULT(tunnelRouteId_, 0L) };
+          inline SourceInfo& setTunnelRouteId(int64_t tunnelRouteId) { DARABONBA_PTR_SET_VALUE(tunnelRouteId_, tunnelRouteId) };
+
+
+          // type Field Functions 
+          bool hasType() const { return this->type_ != nullptr;};
+          void deleteType() { this->type_ = nullptr;};
+          inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+          inline SourceInfo& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+          // vSwitchIds Field Functions 
+          bool hasVSwitchIds() const { return this->vSwitchIds_ != nullptr;};
+          void deleteVSwitchIds() { this->vSwitchIds_ = nullptr;};
+          inline const vector<string> & getVSwitchIds() const { DARABONBA_PTR_GET_CONST(vSwitchIds_, vector<string>) };
+          inline vector<string> getVSwitchIds() { DARABONBA_PTR_GET(vSwitchIds_, vector<string>) };
+          inline SourceInfo& setVSwitchIds(const vector<string> & vSwitchIds) { DARABONBA_PTR_SET_VALUE(vSwitchIds_, vSwitchIds) };
+          inline SourceInfo& setVSwitchIds(vector<string> && vSwitchIds) { DARABONBA_PTR_SET_RVALUE(vSwitchIds_, vSwitchIds) };
+
+
+          // vpcId Field Functions 
+          bool hasVpcId() const { return this->vpcId_ != nullptr;};
+          void deleteVpcId() { this->vpcId_ = nullptr;};
+          inline string getVpcId() const { DARABONBA_PTR_GET_DEFAULT(vpcId_, "") };
+          inline SourceInfo& setVpcId(string vpcId) { DARABONBA_PTR_SET_VALUE(vpcId_, vpcId) };
+
+
+          // vpcTunnelId Field Functions 
+          bool hasVpcTunnelId() const { return this->vpcTunnelId_ != nullptr;};
+          void deleteVpcTunnelId() { this->vpcTunnelId_ = nullptr;};
+          inline int64_t getVpcTunnelId() const { DARABONBA_PTR_GET_DEFAULT(vpcTunnelId_, 0L) };
+          inline SourceInfo& setVpcTunnelId(int64_t vpcTunnelId) { DARABONBA_PTR_SET_VALUE(vpcTunnelId_, vpcTunnelId) };
+
+
+        protected:
+          // The identifier of the cloud resource for the tunnel route, such as the instance ID, bucket name, IP address, or domain name.
+          shared_ptr<string> endpoint_ {};
+          // The region where the cloud resource of the tunnel route is located.
+          shared_ptr<string> region_ {};
+          // The ID of the referenced tunnel route.
+          shared_ptr<int64_t> tunnelRouteId_ {};
+          // The cloud resource type of the tunnel route, such as ECS or NLB. This value is different from the tunnel_route value of the origin Type.
+          shared_ptr<string> type_ {};
+          // The list of vSwitch IDs specified for the tunnel route. This field is empty if no vSwitch is specified.
+          shared_ptr<vector<string>> vSwitchIds_ {};
+          // The ID of the VPC instance specified for the tunnel route. This parameter is empty if no VPC instance is specified.
+          shared_ptr<string> vpcId_ {};
+          // The ID of the VPC tunnel to which the tunnel route belongs.
+          shared_ptr<int64_t> vpcTunnelId_ {};
+        };
+
         class AuthConf : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const AuthConf& obj) { 
@@ -369,22 +475,22 @@ namespace Models
           // The AccessKey required for private authentication.
           shared_ptr<string> accessKey_ {};
           // The authentication type. Valid values:
-          // - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write permissions.
-          // - private_same_account: private within the same account. Used when the origin server is an OSS origin server and the authentication type is private authentication within the same account.
-          // - private_cross_account: private across accounts. Used when the origin server is an OSS origin server and the authentication type is private authentication across accounts.
-          // - private: private. Used when the origin server is an S3 origin server and the authentication type is private.
+          // - public: Public read/write. Used when the origin is an OSS or S3 origin with public read/write permissions.
+          // - private_same_account: Private same-account. Used when the origin is an OSS origin and the authentication type is same-account private authentication.
+          // - private_cross_account: Private cross-account. Used when the origin is an OSS origin and the authentication type is cross-account private authentication.
+          // - private: Private. Used when the origin is an S3 origin and the authentication type is private.
           shared_ptr<string> authType_ {};
-          // The region of the origin server required when the origin server is an AWS S3 origin server.
+          // The region of the origin required when the origin is an AWS S3 origin.
           shared_ptr<string> region_ {};
           // The SecretKey required for private authentication.
           shared_ptr<string> secretKey_ {};
-          // The signature version required when the origin server is an AWS S3 origin server.
+          // The signature version required when the origin is an AWS S3 origin.
           shared_ptr<string> version_ {};
         };
 
         virtual bool empty() const override { return this->address_ == nullptr
-        && this->authConf_ == nullptr && this->enabled_ == nullptr && this->header_ == nullptr && this->id_ == nullptr && this->ipVersionPolicy_ == nullptr
-        && this->name_ == nullptr && this->type_ == nullptr && this->weight_ == nullptr; };
+        && this->authConf_ == nullptr && this->enabled_ == nullptr && this->header_ == nullptr && this->id_ == nullptr && this->innerType_ == nullptr
+        && this->ipVersionPolicy_ == nullptr && this->name_ == nullptr && this->sourceInfo_ == nullptr && this->type_ == nullptr && this->weight_ == nullptr; };
         // address Field Functions 
         bool hasAddress() const { return this->address_ != nullptr;};
         void deleteAddress() { this->address_ = nullptr;};
@@ -424,6 +530,13 @@ namespace Models
         inline Origins& setId(int64_t id) { DARABONBA_PTR_SET_VALUE(id_, id) };
 
 
+        // innerType Field Functions 
+        bool hasInnerType() const { return this->innerType_ != nullptr;};
+        void deleteInnerType() { this->innerType_ = nullptr;};
+        inline string getInnerType() const { DARABONBA_PTR_GET_DEFAULT(innerType_, "") };
+        inline Origins& setInnerType(string innerType) { DARABONBA_PTR_SET_VALUE(innerType_, innerType) };
+
+
         // ipVersionPolicy Field Functions 
         bool hasIpVersionPolicy() const { return this->ipVersionPolicy_ != nullptr;};
         void deleteIpVersionPolicy() { this->ipVersionPolicy_ = nullptr;};
@@ -436,6 +549,15 @@ namespace Models
         void deleteName() { this->name_ = nullptr;};
         inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
         inline Origins& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // sourceInfo Field Functions 
+        bool hasSourceInfo() const { return this->sourceInfo_ != nullptr;};
+        void deleteSourceInfo() { this->sourceInfo_ = nullptr;};
+        inline const Origins::SourceInfo & getSourceInfo() const { DARABONBA_PTR_GET_CONST(sourceInfo_, Origins::SourceInfo) };
+        inline Origins::SourceInfo getSourceInfo() { DARABONBA_PTR_GET(sourceInfo_, Origins::SourceInfo) };
+        inline Origins& setSourceInfo(const Origins::SourceInfo & sourceInfo) { DARABONBA_PTR_SET_VALUE(sourceInfo_, sourceInfo) };
+        inline Origins& setSourceInfo(Origins::SourceInfo && sourceInfo) { DARABONBA_PTR_SET_RVALUE(sourceInfo_, sourceInfo) };
 
 
         // type Field Functions 
@@ -453,30 +575,35 @@ namespace Models
 
 
       protected:
-        // The addresses of the origin server, such as www.example.com.
+        // The address of the origin server, such as www.example.com. If Type is set to tunnel_route, this parameter indicates the ID of the referenced tunnel route.
         shared_ptr<string> address_ {};
-        // The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must provide the authentication configuration information.
+        // The authentication information. If the origin is an OSS or S3 origin that requires authentication, you must provide the authentication configuration.
         shared_ptr<Origins::AuthConf> authConf_ {};
-        // Indicates whether the origin server is enabled. Valid values:
-        // - true: enabled.
-        // - false: disabled.
+        // Indicates whether the origin is enabled. Valid values:
+        // - true: Enabled.
+        // - false: Disabled.
         shared_ptr<bool> enabled_ {};
         // The request header included in back-to-origin requests. Only the Host header is supported.
         Darabonba::Json header_ {};
-        // The origin server ID.
+        // The ID of the origin.
         shared_ptr<int64_t> id_ {};
+        // The internal type of the origin. This field is read-only and generated by the server. If Type is set to tunnel_route, tunnel_route is returned.
+        shared_ptr<string> innerType_ {};
         // The IP protocol version used for back-to-origin requests. Valid values:
-        // - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
-        // - ipv4_first: prioritizes IPv4 origin servers.
-        // - ipv6_first: prioritizes IPv6 origin servers.
-        // - follow: prioritizes the IP version used by the client.
+        // - round_robin: The default policy. Randomly polls IPv4 or IPv6 origins.
+        // - ipv4_first: Prioritizes IPv4 origins.
+        // - ipv6_first: Prioritizes IPv6 origins.
+        // - follow: Prioritizes the IP version used by the client.
         shared_ptr<string> ipVersionPolicy_ {};
-        // The origin server name.
+        // The name of the origin.
         shared_ptr<string> name_ {};
-        // The origin server type. Valid values:
-        // - ip_domain: an origin server that uses an IP address or a domain name.
-        // - OSS: an OSS origin server.
-        // - S3: an AWS S3 origin server.
+        // The source information of the origin. This field is read-only. If Type is set to tunnel_route, the server queries and populates this field based on the tunnel route ID in Address. You do not need to specify this field when creating or updating an origin.
+        shared_ptr<Origins::SourceInfo> sourceInfo_ {};
+        // The type of the origin. Valid values:
+        // - ip_domain: An origin that uses an IP address or a domain name.
+        // - OSS: An OSS origin.
+        // - S3: An AWS S3 origin.
+        // - tunnel_route: A tunnel route origin. For the actual cloud resource type, see SourceInfo.Type.
         shared_ptr<string> type_ {};
         // The weight. The value must be an integer from 0 to 100.
         shared_ptr<int32_t> weight_ {};
@@ -547,20 +674,20 @@ namespace Models
 
     protected:
       // Indicates whether the origin address pool is enabled. Valid values:
-      // - true: enabled.
-      // - false: disabled.
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> enabled_ {};
-      // The origin address pool ID.
+      // The ID of the origin address pool.
       shared_ptr<int64_t> id_ {};
       // The name of the origin address pool. The name must be unique within a site.
       shared_ptr<string> name_ {};
-      // The origin server information added to the origin address pool.
+      // The information about the origins added to the origin address pool.
       shared_ptr<vector<OriginPools::Origins>> origins_ {};
-      // The domain name allocated to the origin IPAM pool. It can be used as the addresses of the origin server for records under the site.
+      // The domain name allocated to the origin address pool. This domain name can be used as the origin address for records under the site.
       shared_ptr<string> recordName_ {};
-      // The number of load balancing instances that reference this origin IPAM pool.
+      // The number of load balancers that reference the origin address pool.
       shared_ptr<int32_t> referenceLBCount_ {};
-      // The reference information of the origin IPAM pool. An origin IPAM pool is considered referenced when it is configured for load balancing or configured as an origin server in a record.
+      // The reference information of the origin address pool. An origin address pool is considered referenced when it is configured in a load balancer or configured as an origin for a record.
       shared_ptr<OriginPools::References> references_ {};
       // The ID of the site to which the origin address pool belongs.
       shared_ptr<int64_t> siteId_ {};

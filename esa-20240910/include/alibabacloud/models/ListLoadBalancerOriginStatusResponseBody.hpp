@@ -106,21 +106,21 @@ namespace Models
 
 
     protected:
-      // ID of the load balancer.
+      // The ID of the load balancing instance.
       shared_ptr<int64_t> loadBalancerId_ {};
-      // ID of the origin.
+      // The origin server ID.
       shared_ptr<int64_t> originId_ {};
-      // ID of the source address pool.
+      // The origin address pool ID.
       shared_ptr<int64_t> poolId_ {};
-      // The origin pool to which the source belongs, under this load balancer. Only \\"default_pool\\" (default address pool) will be displayed; other types will return an empty string.
+      // The type of the origin IPAM pool to which the origin server belongs under the load balancing instance. Only default_pool (default IPAM pool) is displayed. For other types, an empty string is returned.
       shared_ptr<string> poolType_ {};
-      // Reason for the probe failure.
+      // The reason for the probe failure.
       shared_ptr<string> reason_ {};
-      // Status of the origin:
-      // - Healthy(healthy): The probe result is available.
-      // - Unhealthy(unhealthy): The probe result is unavailable.
-      // - Unknown(unknown): Unknown, the monitor has not yet probed.
-      // - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+      // The origin server status. Valid values:
+      // - healthy: The probe result indicates that the origin server is active.
+      // - unhealthy: The probe result indicates that the origin server is unavailable.
+      // - unknown: The status is unknown because the monitor has not probed the origin server yet.
+      // - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
       shared_ptr<string> status_ {};
     };
 
@@ -143,9 +143,9 @@ namespace Models
 
 
   protected:
-    // List of origin statuses under the load balancer.
+    // The list of origin server statuses under the load balancing instance.
     shared_ptr<vector<ListLoadBalancerOriginStatusResponseBody::OriginStatus>> originStatus_ {};
-    // Request ID, used for tracking the request.
+    // The request ID, which is used to track the request.
     shared_ptr<string> requestId_ {};
   };
 

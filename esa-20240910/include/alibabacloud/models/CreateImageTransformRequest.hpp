@@ -126,7 +126,7 @@ namespace Models
     shared_ptr<string> enable_ {};
     // The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
     // - Match all incoming requests: Set the value to true.
-    // - Match specified requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+    // - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
     shared_ptr<string> rule_ {};
     // Specifies whether to enable the rule. This parameter is not required when you add a global configuration. Valid values:
     // - on: Enabled.

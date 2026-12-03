@@ -178,7 +178,7 @@ namespace Models
     protected:
       // The browser.
       shared_ptr<string> browserInfo_ {};
-      // The operating system name.
+      // The name of the operating system.
       shared_ptr<string> os_ {};
       // The version.
       shared_ptr<string> uaString_ {};
@@ -324,46 +324,46 @@ namespace Models
     shared_ptr<string> clientAddr_ {};
     // The client information.
     shared_ptr<DescribeTraceDiagnoseReportResponseBody::ClientInfo> clientInfo_ {};
-    // The client IP address.
+    // The IP address of the client.
     shared_ptr<string> clientIp_ {};
-    // The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.
+    // The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.
     shared_ptr<string> createTime_ {};
     // The diagnostic ID.
     shared_ptr<string> diagnoseId_ {};
-    // The diagnostic report link.
+    // The link to the diagnostic report.
     shared_ptr<string> diagnoseReportLink_ {};
     // The diagnostic link.
     shared_ptr<string> diagnoseUrl_ {};
     // The diagnosed domain name.
     shared_ptr<string> domain_ {};
-    // The expiration time. The value is a UNIX timestamp. Unit: seconds.
+    // The expiration time. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> expireTime_ {};
-    // The remaining number of available diagnostic attempts.
+    // The number of remaining available diagnoses.
     shared_ptr<int64_t> remainDiagnoseTimes_ {};
-    // The diagnostic report details.
+    // The details of the diagnostic report.
     shared_ptr<DescribeTraceDiagnoseReportResponseBody::Report> report_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The report generation status.
+    // The report generation status. Valid values:
     // 
-    // 0: succeeded.
-    // 1: failed.
-    // 2: timed out.
-    // 3: running.
-    // 4: waiting.
+    // - 0: Succeeded.
+    // - 1: Failed.
+    // - 2: Timed out.
+    // - 3: Running.
+    // - 4: Pending.
     shared_ptr<string> state_ {};
-    // The status of the diagnostic link.
+    // The status of the diagnostic link. Valid values:
     // 
-    // 1: active.
-    // 0: expired.
+    // - 1: Active.
+    // - 0: Expired.
     shared_ptr<int64_t> status_ {};
     // The task ID.
     shared_ptr<string> taskId_ {};
-    // The time consumed to generate the report. Unit: seconds.
+    // The time consumed to generate the report, in seconds.
     shared_ptr<int64_t> timeConsuming_ {};
     // The trace display link.
     shared_ptr<string> traceDisplayLink_ {};
-    // The diagnostic trace ID.
+    // The ID of the diagnostic trace.
     shared_ptr<string> traceId_ {};
   };
 

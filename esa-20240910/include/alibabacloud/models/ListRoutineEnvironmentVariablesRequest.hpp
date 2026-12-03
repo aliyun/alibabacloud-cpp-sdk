@@ -75,17 +75,16 @@ namespace Models
 
 
   protected:
-    // The environment name.
-    // 
+    // The name of the environment.
     // Valid values:
-    // - `production`: production environment
-    // - `staging`: staging environment
+    // - `production`: Production environment.
+    // - `staging`: Staging environment.
     // 
     // This parameter is required.
     shared_ptr<string> env_ {};
-    // The keyword used to perform a case-insensitive fuzzy search on environment variable keys.
+    // The keyword used to perform a case-insensitive fuzzy search for environment variable keys and values.
     shared_ptr<string> keyWord_ {};
-    // The function name.
+    // The name of the function.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

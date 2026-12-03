@@ -70,6 +70,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SiteNameExclusive, siteNameExclusive_);
         DARABONBA_PTR_TO_JSON(SitePause, sitePause_);
         DARABONBA_PTR_TO_JSON(TieredCache, tieredCache_);
+        DARABONBA_PTR_TO_JSON(URLAuthRules, URLAuthRules_);
         DARABONBA_PTR_TO_JSON(VideoProcessing, videoProcessing_);
       };
       friend void from_json(const Darabonba::Json& j, Configs& obj) { 
@@ -100,6 +101,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SiteNameExclusive, siteNameExclusive_);
         DARABONBA_PTR_FROM_JSON(SitePause, sitePause_);
         DARABONBA_PTR_FROM_JSON(TieredCache, tieredCache_);
+        DARABONBA_PTR_FROM_JSON(URLAuthRules, URLAuthRules_);
         DARABONBA_PTR_FROM_JSON(VideoProcessing, videoProcessing_);
       };
       Configs() = default ;
@@ -240,8 +242,8 @@ namespace Models
         // The custom start parameter for FLV seeking.
         shared_ptr<string> flvSeekStart_ {};
         // The FLV video seeking mode. Valid values:
-        // - by_byte: Seeks by byte.
-        // - by_time: Seeks by time.
+        // - by_byte: Seek by byte.
+        // - by_time: Seek by time.
         shared_ptr<string> flvVideoSeekMode_ {};
         // The custom end parameter for MP4 seeking.
         shared_ptr<string> mp4SeekEnd_ {};
@@ -258,9 +260,155 @@ namespace Models
         // The execution sequence of the rule.
         shared_ptr<string> sequence_ {};
         // Specifies whether to enable the video seeking feature. Valid values:
+        // 
         // - on: Enabled.
+        // 
         // - off: Disabled.
         shared_ptr<string> videoSeekEnable_ {};
+      };
+
+      class URLAuthRules : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const URLAuthRules& obj) { 
+          DARABONBA_PTR_TO_JSON(AuthType, authType_);
+          DARABONBA_PTR_TO_JSON(BackupKey, backupKey_);
+          DARABONBA_PTR_TO_JSON(ConfigId, configId_);
+          DARABONBA_PTR_TO_JSON(ExpirationTime, expirationTime_);
+          DARABONBA_PTR_TO_JSON(MainKey, mainKey_);
+          DARABONBA_PTR_TO_JSON(Rule, rule_);
+          DARABONBA_PTR_TO_JSON(RuleEnable, ruleEnable_);
+          DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
+          DARABONBA_PTR_TO_JSON(Sequence, sequence_);
+          DARABONBA_PTR_TO_JSON(TimestampFormat, timestampFormat_);
+          DARABONBA_PTR_TO_JSON(TimestampName, timestampName_);
+          DARABONBA_PTR_TO_JSON(TokenName, tokenName_);
+        };
+        friend void from_json(const Darabonba::Json& j, URLAuthRules& obj) { 
+          DARABONBA_PTR_FROM_JSON(AuthType, authType_);
+          DARABONBA_PTR_FROM_JSON(BackupKey, backupKey_);
+          DARABONBA_PTR_FROM_JSON(ConfigId, configId_);
+          DARABONBA_PTR_FROM_JSON(ExpirationTime, expirationTime_);
+          DARABONBA_PTR_FROM_JSON(MainKey, mainKey_);
+          DARABONBA_PTR_FROM_JSON(Rule, rule_);
+          DARABONBA_PTR_FROM_JSON(RuleEnable, ruleEnable_);
+          DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
+          DARABONBA_PTR_FROM_JSON(Sequence, sequence_);
+          DARABONBA_PTR_FROM_JSON(TimestampFormat, timestampFormat_);
+          DARABONBA_PTR_FROM_JSON(TimestampName, timestampName_);
+          DARABONBA_PTR_FROM_JSON(TokenName, tokenName_);
+        };
+        URLAuthRules() = default ;
+        URLAuthRules(const URLAuthRules &) = default ;
+        URLAuthRules(URLAuthRules &&) = default ;
+        URLAuthRules(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~URLAuthRules() = default ;
+        URLAuthRules& operator=(const URLAuthRules &) = default ;
+        URLAuthRules& operator=(URLAuthRules &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->authType_ == nullptr
+        && this->backupKey_ == nullptr && this->configId_ == nullptr && this->expirationTime_ == nullptr && this->mainKey_ == nullptr && this->rule_ == nullptr
+        && this->ruleEnable_ == nullptr && this->ruleName_ == nullptr && this->sequence_ == nullptr && this->timestampFormat_ == nullptr && this->timestampName_ == nullptr
+        && this->tokenName_ == nullptr; };
+        // authType Field Functions 
+        bool hasAuthType() const { return this->authType_ != nullptr;};
+        void deleteAuthType() { this->authType_ = nullptr;};
+        inline string getAuthType() const { DARABONBA_PTR_GET_DEFAULT(authType_, "") };
+        inline URLAuthRules& setAuthType(string authType) { DARABONBA_PTR_SET_VALUE(authType_, authType) };
+
+
+        // backupKey Field Functions 
+        bool hasBackupKey() const { return this->backupKey_ != nullptr;};
+        void deleteBackupKey() { this->backupKey_ = nullptr;};
+        inline string getBackupKey() const { DARABONBA_PTR_GET_DEFAULT(backupKey_, "") };
+        inline URLAuthRules& setBackupKey(string backupKey) { DARABONBA_PTR_SET_VALUE(backupKey_, backupKey) };
+
+
+        // configId Field Functions 
+        bool hasConfigId() const { return this->configId_ != nullptr;};
+        void deleteConfigId() { this->configId_ = nullptr;};
+        inline int64_t getConfigId() const { DARABONBA_PTR_GET_DEFAULT(configId_, 0L) };
+        inline URLAuthRules& setConfigId(int64_t configId) { DARABONBA_PTR_SET_VALUE(configId_, configId) };
+
+
+        // expirationTime Field Functions 
+        bool hasExpirationTime() const { return this->expirationTime_ != nullptr;};
+        void deleteExpirationTime() { this->expirationTime_ = nullptr;};
+        inline string getExpirationTime() const { DARABONBA_PTR_GET_DEFAULT(expirationTime_, "") };
+        inline URLAuthRules& setExpirationTime(string expirationTime) { DARABONBA_PTR_SET_VALUE(expirationTime_, expirationTime) };
+
+
+        // mainKey Field Functions 
+        bool hasMainKey() const { return this->mainKey_ != nullptr;};
+        void deleteMainKey() { this->mainKey_ = nullptr;};
+        inline string getMainKey() const { DARABONBA_PTR_GET_DEFAULT(mainKey_, "") };
+        inline URLAuthRules& setMainKey(string mainKey) { DARABONBA_PTR_SET_VALUE(mainKey_, mainKey) };
+
+
+        // rule Field Functions 
+        bool hasRule() const { return this->rule_ != nullptr;};
+        void deleteRule() { this->rule_ = nullptr;};
+        inline string getRule() const { DARABONBA_PTR_GET_DEFAULT(rule_, "") };
+        inline URLAuthRules& setRule(string rule) { DARABONBA_PTR_SET_VALUE(rule_, rule) };
+
+
+        // ruleEnable Field Functions 
+        bool hasRuleEnable() const { return this->ruleEnable_ != nullptr;};
+        void deleteRuleEnable() { this->ruleEnable_ = nullptr;};
+        inline string getRuleEnable() const { DARABONBA_PTR_GET_DEFAULT(ruleEnable_, "") };
+        inline URLAuthRules& setRuleEnable(string ruleEnable) { DARABONBA_PTR_SET_VALUE(ruleEnable_, ruleEnable) };
+
+
+        // ruleName Field Functions 
+        bool hasRuleName() const { return this->ruleName_ != nullptr;};
+        void deleteRuleName() { this->ruleName_ = nullptr;};
+        inline string getRuleName() const { DARABONBA_PTR_GET_DEFAULT(ruleName_, "") };
+        inline URLAuthRules& setRuleName(string ruleName) { DARABONBA_PTR_SET_VALUE(ruleName_, ruleName) };
+
+
+        // sequence Field Functions 
+        bool hasSequence() const { return this->sequence_ != nullptr;};
+        void deleteSequence() { this->sequence_ = nullptr;};
+        inline string getSequence() const { DARABONBA_PTR_GET_DEFAULT(sequence_, "") };
+        inline URLAuthRules& setSequence(string sequence) { DARABONBA_PTR_SET_VALUE(sequence_, sequence) };
+
+
+        // timestampFormat Field Functions 
+        bool hasTimestampFormat() const { return this->timestampFormat_ != nullptr;};
+        void deleteTimestampFormat() { this->timestampFormat_ = nullptr;};
+        inline string getTimestampFormat() const { DARABONBA_PTR_GET_DEFAULT(timestampFormat_, "") };
+        inline URLAuthRules& setTimestampFormat(string timestampFormat) { DARABONBA_PTR_SET_VALUE(timestampFormat_, timestampFormat) };
+
+
+        // timestampName Field Functions 
+        bool hasTimestampName() const { return this->timestampName_ != nullptr;};
+        void deleteTimestampName() { this->timestampName_ = nullptr;};
+        inline string getTimestampName() const { DARABONBA_PTR_GET_DEFAULT(timestampName_, "") };
+        inline URLAuthRules& setTimestampName(string timestampName) { DARABONBA_PTR_SET_VALUE(timestampName_, timestampName) };
+
+
+        // tokenName Field Functions 
+        bool hasTokenName() const { return this->tokenName_ != nullptr;};
+        void deleteTokenName() { this->tokenName_ = nullptr;};
+        inline string getTokenName() const { DARABONBA_PTR_GET_DEFAULT(tokenName_, "") };
+        inline URLAuthRules& setTokenName(string tokenName) { DARABONBA_PTR_SET_VALUE(tokenName_, tokenName) };
+
+
+      protected:
+        shared_ptr<string> authType_ {};
+        shared_ptr<string> backupKey_ {};
+        shared_ptr<int64_t> configId_ {};
+        shared_ptr<string> expirationTime_ {};
+        shared_ptr<string> mainKey_ {};
+        shared_ptr<string> rule_ {};
+        shared_ptr<string> ruleEnable_ {};
+        shared_ptr<string> ruleName_ {};
+        shared_ptr<string> sequence_ {};
+        shared_ptr<string> timestampFormat_ {};
+        shared_ptr<string> timestampName_ {};
+        shared_ptr<string> tokenName_ {};
       };
 
       class TieredCache : public Darabonba::Model {
@@ -371,9 +519,9 @@ namespace Models
       protected:
         // The configuration ID.
         shared_ptr<int64_t> configId_ {};
-        // Specifies whether the proxy acceleration feature for the entire site is temporarily paused. When this feature is enabled, all DNS records directly return record values to clients. Valid values:
-        // - true: The site acceleration is paused.
-        // - false: The site acceleration is running normally.
+        // Specifies whether to temporarily pause the proxy acceleration feature for the entire site. After this feature is enabled, all DNS records directly return record values to clients. Valid values:
+        // - true: Site acceleration is paused.
+        // - false: Site acceleration is running normally.
         shared_ptr<string> paused_ {};
         // The execution sequence of the rule.
         shared_ptr<string> sequence_ {};
@@ -744,7 +892,7 @@ namespace Models
         // - 307
         // - 308
         shared_ptr<string> statusCode_ {};
-        // The target URL for the redirect.
+        // The target URL after redirection.
         shared_ptr<string> targetUrl_ {};
         // The redirect type. Valid values:
         // - static: Static mode.
@@ -919,26 +1067,26 @@ namespace Models
       protected:
         // The configuration ID.
         shared_ptr<int64_t> configId_ {};
-        // The DNS record rewritten for the back-to-origin request.
+        // The DNS record rewritten for back-to-origin requests.
         shared_ptr<string> dnsRecord_ {};
-        // The Host header carried in the back-to-origin request.
+        // The Host header in the back-to-origin request.
         shared_ptr<string> originHost_ {};
         // The origin server port accessed when using the HTTP protocol for back-to-origin requests.
         shared_ptr<string> originHttpPort_ {};
         // The origin server port accessed when using the HTTPS protocol for back-to-origin requests.
         shared_ptr<string> originHttpsPort_ {};
-        // Specifies whether to enable mTLS for back-to-origin requests. Valid values:
+        // Specifies whether to enable mutual TLS (mTLS) for back-to-origin requests. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> originMtls_ {};
-        // The origin read timeout, in seconds.
+        // The origin read timeout in seconds.
         shared_ptr<string> originReadTimeout_ {};
         // The protocol used for back-to-origin requests. Valid values:
         // - http: Uses the HTTP protocol.
         // - https: Uses the HTTPS protocol.
         // - follow: Follows the client protocol.
         shared_ptr<string> originScheme_ {};
-        // The SNI carried in the back-to-origin request.
+        // The Server Name Indication (SNI) carried in the back-to-origin request.
         shared_ptr<string> originSni_ {};
         // Specifies whether to enable origin server certificate verification. Valid values:
         // - on: Enabled.
@@ -1085,6 +1233,7 @@ namespace Models
         // - off: Disabled.
         shared_ptr<string> grpc_ {};
         // Specifies whether to enable HTTP/2 back-to-origin routing. Default value: off. Valid values:
+        // 
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> http2Origin_ {};
@@ -1186,11 +1335,11 @@ namespace Models
       protected:
         // The configuration ID.
         shared_ptr<int64_t> configId_ {};
-        // Specifies whether to enable the feature. Valid values: on (enabled) and off (disabled).
+        // Specifies whether to enable the feature. Valid values: on and off.
         shared_ptr<string> enable_ {};
-        // The content of the rule, which uses a conditional expression to match requests.
+        // The content of the rule. A conditional expression is used to match requests.
         shared_ptr<string> rule_ {};
-        // Specifies whether to enable the rule. Valid values: on (enabled) and off (disabled).
+        // Specifies whether to enable the rule. Valid values: on and off.
         shared_ptr<string> ruleEnable_ {};
         // The name of the rule.
         shared_ptr<string> ruleName_ {};
@@ -1258,7 +1407,7 @@ namespace Models
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> addClientGeolocationHeaders_ {};
-        // Specifies whether to add the "ali-real-client-ip" header that contains the real client IP address. Valid values:
+        // Specifies whether to add the "ali-real-client-ip" header that contains the originating IP address of the client. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> addRealClientIpHeader_ {};
@@ -1828,13 +1977,11 @@ namespace Models
         // Specifies whether to enable HSTS. Default value: off. Valid values:
         // 
         // - on: Enabled.
-        // 
         // - off: Disabled.
         shared_ptr<string> hsts_ {};
         // Specifies whether to include subdomains in HSTS. Default value: off. Valid values:
         // 
         // - on: Enabled.
-        // 
         // - off: Disabled.
         shared_ptr<string> hstsIncludeSubdomains_ {};
         // The expiration time of HSTS, in seconds.
@@ -1842,7 +1989,6 @@ namespace Models
         // Specifies whether to enable HSTS preload. Default value: off. Valid values:
         // 
         // - on: Enabled.
-        // 
         // - off: Disabled.
         shared_ptr<string> hstsPreload_ {};
         // Specifies whether to force HTTPS. Default value: off. Valid values:
@@ -1948,9 +2094,9 @@ namespace Models
           // The name of the response header.
           shared_ptr<string> name_ {};
           // The operation type. Valid values:
-          // - add: Add.
-          // - del: Delete.
-          // - modify: Modify.
+          // - add: Adds a header.
+          // - del: Deletes a header.
+          // - modify: Modifies a header.
           shared_ptr<string> operation_ {};
           // The value of the response header.
           shared_ptr<string> value_ {};
@@ -2098,9 +2244,9 @@ namespace Models
           // The name of the request header.
           shared_ptr<string> name_ {};
           // The operation type. Valid values:
-          // - add: Add.
-          // - del: Delete.
-          // - modify: Modify.
+          // - add: Adds a header.
+          // - del: Deletes a header.
+          // - modify: Modifies a header.
           shared_ptr<string> operation_ {};
           // The value of the request header.
           shared_ptr<string> value_ {};
@@ -2248,9 +2394,9 @@ namespace Models
           // The name of the response header.
           shared_ptr<string> name_ {};
           // The operation type. Valid values:
-          // - add: Add.
-          // - del: Delete.
-          // - modify: Modify.
+          // - add: Adds a header.
+          // - del: Deletes a header.
+          // - modify: Modifies a header.
           shared_ptr<string> operation_ {};
           // The value of the response header.
           shared_ptr<string> value_ {};
@@ -2398,9 +2544,9 @@ namespace Models
           // The name of the request header.
           shared_ptr<string> name_ {};
           // The operation type. Valid values:
-          // - add: Add.
-          // - del: Delete.
-          // - modify: Modify.
+          // - add: Adds a header.
+          // - del: Deletes a header.
+          // - modify: Modifies a header.
           shared_ptr<string> operation_ {};
           // The value of the request header.
           shared_ptr<string> value_ {};
@@ -2536,7 +2682,7 @@ namespace Models
 
 
         protected:
-          // The HTTP status code used by the edge node to respond to the client with a redirect address. Valid values:
+          // The HTTP status code used by the edge node to respond to the client with a redirect URL. Valid values:
           // - 400
           // - 403
           // - 404
@@ -2549,7 +2695,7 @@ namespace Models
           // - 503
           // - 504
           shared_ptr<string> statusCode_ {};
-          // The destination URL after the redirect.
+          // The destination URL after redirection.
           shared_ptr<string> targetURL_ {};
         };
 
@@ -2602,17 +2748,17 @@ namespace Models
       protected:
         // The configuration ID.
         shared_ptr<int64_t> configId_ {};
-        // The error code redirect configurations.
+        // The error code redirection configurations.
         shared_ptr<vector<ErrorPagesRedirects::ErrorPagesRedirect>> errorPagesRedirect_ {};
-        // The content of the rule, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+        // The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:
         // - Match all incoming requests: Set the value to true.
         // - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
         shared_ptr<string> rule_ {};
-        // Specifies whether to enable the rule. This parameter is not required when you add a global configuration. Valid values:
+        // Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> ruleEnable_ {};
-        // The name of the rule. This parameter is not required when you add a global configuration.
+        // The name of the rule. You do not need to specify this parameter when you add a global configuration.
         shared_ptr<string> ruleName_ {};
         // The execution sequence of the rule. A smaller value indicates a higher priority.
         shared_ptr<string> sequence_ {};
@@ -2765,15 +2911,16 @@ namespace Models
         shared_ptr<string> pageId_ {};
         // The response code.
         shared_ptr<string> returnCode_ {};
-        // The content of the rule, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+        // The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:
         // - Match all incoming requests: Set the value to true.
         // - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
         shared_ptr<string> rule_ {};
-        // Specifies whether to enable the rule. This parameter is not required when you add a global configuration. Valid values:
+        // Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:
+        // 
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> ruleEnable_ {};
-        // The name of the rule. This parameter is not required when you add a global configuration.
+        // The name of the rule. You do not need to specify this parameter when you add a global configuration.
         shared_ptr<string> ruleName_ {};
         // The execution sequence of the rule. A smaller value indicates a higher priority.
         shared_ptr<string> sequence_ {};
@@ -3357,16 +3504,16 @@ namespace Models
 
 
       protected:
-        // The additional ports on which caching is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.
+        // The specified ports on which the caching feature is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.
         shared_ptr<string> additionalCacheablePorts_ {};
         // The browser cache mode. Valid values:
         // - no_cache: No caching.
-        // - follow_origin: Follow the origin server cache policy.
-        // - override_origin: Override the origin server cache policy.
+        // - follow_origin: Follows the origin server cache policy.
+        // - override_origin: Overrides the origin server cache policy.
         shared_ptr<string> browserCacheMode_ {};
         // The browser cache expiration time, in seconds.
         shared_ptr<string> browserCacheTtl_ {};
-        // Specifies the bypass cache mode. Valid values:
+        // The bypass cache mode. Valid values:
         // - cache_all: All requests are cached.
         // - bypass_all: All requests bypass the cache.
         shared_ptr<string> bypassCache_ {};
@@ -3374,43 +3521,43 @@ namespace Models
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> cacheDeceptionArmor_ {};
-        // The cache reserve eligibility. This parameter controls whether user requests bypass the cache reserve node when being routed to the origin server. Valid values:
+        // The cache reserve eligibility. This parameter controls whether user requests bypass cache reserve nodes when rerouted to the origin server. Valid values:
         // - bypass_cache_reserve: Requests bypass cache reserve.
         // - eligible_for_cache_reserve: Requests are eligible for cache reserve.
         shared_ptr<string> cacheReserveEligibility_ {};
-        // The cookies to check for presence when generating a cache key. If a cookie exists, its name is added to the cache key. Cookie names are case-insensitive. You can specify multiple cookie names separated by spaces.
+        // The cookie names to check for presence when generating cache keys. If a cookie exists, its name is added to the cache key. Cookie names are case-insensitive. You can specify multiple cookie names separated by spaces.
         shared_ptr<string> checkPresenceCookie_ {};
-        // The headers to check for presence when generating a cache key. If a header exists, its name is added to the cache key. Header names are case-insensitive. You can specify multiple header names separated by spaces.
+        // The header names to check for presence when generating cache keys. If a header exists, its name is added to the cache key. Header names are case-insensitive. You can specify multiple header names separated by spaces.
         shared_ptr<string> checkPresenceHeader_ {};
         // The configuration ID.
         shared_ptr<int64_t> configId_ {};
         // The edge node cache mode. Valid values:
-        // - follow_origin: Follow the origin server cache policy if it exists. Otherwise, use the default cache policy.
+        // - follow_origin: Follows the origin server cache policy if it exists. Otherwise, the default cache policy is used.
         // - no_cache: No caching.
-        // - override_origin: Override the origin server cache policy.
-        // - follow_origin_bypass: Follow the origin server cache policy if it exists. Otherwise, do not cache.
+        // - override_origin: Overrides the origin server cache policy.
+        // - follow_origin_bypass: Follows the origin server cache policy if it exists. Otherwise, no caching is performed.
         shared_ptr<string> edgeCacheMode_ {};
         // The edge node cache expiration time, in seconds.
         shared_ptr<string> edgeCacheTtl_ {};
         // The status code cache expiration time, in seconds.
         shared_ptr<string> edgeStatusCodeCacheTtl_ {};
-        // The cookies and their values to be included when generating a cache key. You can specify multiple values separated by spaces.
+        // The specified cookie names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.
         shared_ptr<string> includeCookie_ {};
-        // The headers and their values to be included when generating a cache key. You can specify multiple values separated by spaces.
+        // The specified header names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.
         shared_ptr<string> includeHeader_ {};
-        // The cache key processing mode.
+        // The processing mode for cache keys.
         shared_ptr<string> postBodyCacheKey_ {};
-        // The request body size limit, in KB. The value must be a number. Supported body sizes range from 1 KB to 8 KB. If this parameter is left empty, the default value of 8 KB is used.
+        // The body size limit, in KB. Valid values are 1 to 8. If this parameter is left empty, the default value 8 is used.
         shared_ptr<string> postBodySizeLimit_ {};
         // Specifies whether the POST cache feature is enabled.
         shared_ptr<string> postCache_ {};
-        // The query strings to be retained or excluded. You can specify multiple values separated by spaces.
+        // The query strings to be reserved or excluded. You can specify multiple values separated by spaces.
         shared_ptr<string> queryString_ {};
-        // The query string processing mode when generating a cache key. Valid values:
-        // - ignore_all: Ignore all query strings.
-        // - exclude_query_string: Exclude specified query strings.
-        // - reserve_all: Reserve all query strings. This is the default value.
-        // - include_query_string: Include specified query strings.
+        // The processing mode for query strings when generating cache keys. Valid values:
+        // - ignore_all: Ignores all query strings.
+        // - exclude_query_string: Excludes specified query strings.
+        // - reserve_all: Reserves all query strings. This is the default value.
+        // - include_query_string: Includes specified query strings.
         shared_ptr<string> queryStringMode_ {};
         // The content of the rule.
         shared_ptr<string> rule_ {};
@@ -3422,7 +3569,7 @@ namespace Models
         shared_ptr<string> ruleName_ {};
         // The execution sequence of the rule.
         shared_ptr<string> sequence_ {};
-        // Specifies whether to serve stale content. When enabled, edge nodes can respond to user requests with stale cached files if the origin server is unavailable. Valid values:
+        // Specifies whether to serve stale cache. When enabled, edge nodes can use cached stale files to respond to user requests if the origin server is unavailable. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> serveStale_ {};
@@ -3430,15 +3577,15 @@ namespace Models
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> sortQueryStringForCache_ {};
-        // Specifies whether to include the type of the client when generating a cache key. Valid values:
+        // Specifies whether to include the type of the client when generating cache keys. Valid values:
         // - on: Enabled.
         // - off: shutdown.
         shared_ptr<string> userDeviceType_ {};
-        // Specifies whether to include the client geographic location when generating a cache key. Valid values:
+        // Specifies whether to include the client geographic location when generating cache keys. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> userGeo_ {};
-        // Specifies whether to include the client language type when generating a cache key. Valid values:
+        // Specifies whether to include the client language type when generating cache keys. Valid values:
         // - on: Enabled.
         // - off: Disabled.
         shared_ptr<string> userLanguage_ {};
@@ -3507,7 +3654,7 @@ namespace Models
         && this->httpRequestHeaderModificationRules_ == nullptr && this->httpResponseHeaderModificationRules_ == nullptr && this->httpsApplicationConfiguration_ == nullptr && this->httpsBasicConfiguration_ == nullptr && this->imageTransform_ == nullptr
         && this->ipv6_ == nullptr && this->managedTransforms_ == nullptr && this->markdownForAgent_ == nullptr && this->networkOptimization_ == nullptr && this->originRules_ == nullptr
         && this->redirectRules_ == nullptr && this->rewriteUrlRules_ == nullptr && this->seoBypass_ == nullptr && this->siteNameExclusive_ == nullptr && this->sitePause_ == nullptr
-        && this->tieredCache_ == nullptr && this->videoProcessing_ == nullptr; };
+        && this->tieredCache_ == nullptr && this->URLAuthRules_ == nullptr && this->videoProcessing_ == nullptr; };
       // cacheReserve Field Functions 
       bool hasCacheReserve() const { return this->cacheReserve_ != nullptr;};
       void deleteCacheReserve() { this->cacheReserve_ = nullptr;};
@@ -3751,6 +3898,15 @@ namespace Models
       inline Configs& setTieredCache(vector<Configs::TieredCache> && tieredCache) { DARABONBA_PTR_SET_RVALUE(tieredCache_, tieredCache) };
 
 
+      // URLAuthRules Field Functions 
+      bool hasURLAuthRules() const { return this->URLAuthRules_ != nullptr;};
+      void deleteURLAuthRules() { this->URLAuthRules_ = nullptr;};
+      inline const vector<Configs::URLAuthRules> & getURLAuthRules() const { DARABONBA_PTR_GET_CONST(URLAuthRules_, vector<Configs::URLAuthRules>) };
+      inline vector<Configs::URLAuthRules> getURLAuthRules() { DARABONBA_PTR_GET(URLAuthRules_, vector<Configs::URLAuthRules>) };
+      inline Configs& setURLAuthRules(const vector<Configs::URLAuthRules> & uRLAuthRules) { DARABONBA_PTR_SET_VALUE(URLAuthRules_, uRLAuthRules) };
+      inline Configs& setURLAuthRules(vector<Configs::URLAuthRules> && uRLAuthRules) { DARABONBA_PTR_SET_RVALUE(URLAuthRules_, uRLAuthRules) };
+
+
       // videoProcessing Field Functions 
       bool hasVideoProcessing() const { return this->videoProcessing_ != nullptr;};
       void deleteVideoProcessing() { this->videoProcessing_ = nullptr;};
@@ -3761,7 +3917,7 @@ namespace Models
 
 
     protected:
-      // The cache reserve configuration.
+      // The cache reserve.
       shared_ptr<vector<Configs::CacheReserve>> cacheReserve_ {};
       // The cache rules.
       shared_ptr<vector<Configs::CacheRules>> cacheRules_ {};
@@ -3777,7 +3933,7 @@ namespace Models
       shared_ptr<vector<Configs::CustomResponseCode>> customResponseCode_ {};
       // The development mode configuration.
       shared_ptr<vector<Configs::DevelopmentMode>> developmentMode_ {};
-      // The error code redirect rules.
+      // The error code redirection rules.
       shared_ptr<vector<Configs::ErrorPagesRedirects>> errorPagesRedirects_ {};
       // The HTTP incoming request header modification rules.
       shared_ptr<vector<Configs::HttpIncomingRequestHeaderModificationRules>> httpIncomingRequestHeaderModificationRules_ {};
@@ -3797,7 +3953,7 @@ namespace Models
       shared_ptr<vector<Configs::Ipv6>> ipv6_ {};
       // The managed transforms.
       shared_ptr<vector<Configs::ManagedTransforms>> managedTransforms_ {};
-      // The list of Markdown for Agent feature configurations.
+      // The Markdown for Agent feature configurations.
       shared_ptr<vector<Configs::MarkdownForAgent>> markdownForAgent_ {};
       // The network optimization configuration.
       shared_ptr<vector<Configs::NetworkOptimization>> networkOptimization_ {};
@@ -3807,14 +3963,15 @@ namespace Models
       shared_ptr<vector<Configs::RedirectRules>> redirectRules_ {};
       // The URL rewrite rules.
       shared_ptr<vector<Configs::RewriteUrlRules>> rewriteUrlRules_ {};
-      // The search engine (index and DPI engine) crawler bypass configuration.
+      // The search engine crawler bypass configuration.
       shared_ptr<vector<Configs::SeoBypass>> seoBypass_ {};
-      // The site name exclusivity configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.
+      // The exclusive site name configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.
       shared_ptr<vector<Configs::SiteNameExclusive>> siteNameExclusive_ {};
-      // The site pause configuration. It temporarily pauses the proxy acceleration feature for the entire site. After this feature is enabled, all DNS records directly return record values to clients.
+      // The site pause configuration. It is used to temporarily pause the proxy acceleration feature for the entire site. After it is enabled, all DNS records directly return record values to clients.
       shared_ptr<vector<Configs::SitePause>> sitePause_ {};
-      // The tiered cache configuration.
+      // The tiered cache.
       shared_ptr<vector<Configs::TieredCache>> tieredCache_ {};
+      shared_ptr<vector<Configs::URLAuthRules>> URLAuthRules_ {};
       // The video processing configurations.
       shared_ptr<vector<Configs::VideoProcessing>> videoProcessing_ {};
     };

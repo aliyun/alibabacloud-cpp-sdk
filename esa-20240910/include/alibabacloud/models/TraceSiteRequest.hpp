@@ -80,9 +80,9 @@ namespace Models
 
 
     protected:
-      // The HTTP request header name.
+      // The name of the HTTP request header.
       shared_ptr<string> name_ {};
-      // The HTTP request header value.
+      // The value of the HTTP request header.
       shared_ptr<string> value_ {};
     };
 
@@ -124,9 +124,9 @@ namespace Models
 
 
     protected:
-      // The cookie name.
+      // The name of the cookie.
       shared_ptr<string> name_ {};
-      // The cookie value.
+      // The value of the cookie.
       shared_ptr<string> value_ {};
     };
 
@@ -198,11 +198,11 @@ namespace Models
 
 
       protected:
-        // The country/region code.
+        // The country or region code.
         shared_ptr<string> countryCode_ {};
-        // The Internet service provider (ISP) code. This parameter is valid only when the country or region is the Chinese mainland.
+        // The ISP code. Valid only when the country or region is the Chinese mainland.
         shared_ptr<string> ispCode_ {};
-        // The region or province code. This parameter is valid only when the country or region is the Chinese mainland.
+        // The region or province code. Valid only when the country or region is the Chinese mainland.
         shared_ptr<string> regionCode_ {};
       };
 
@@ -225,7 +225,7 @@ namespace Models
 
 
     protected:
-      // The simulated geolocation information.
+      // The simulated geographic location information.
       shared_ptr<Context::GeoLocation> geoLocation_ {};
       // Specifies whether to skip the security challenge test.
       shared_ptr<bool> skipChallenge_ {};
@@ -271,7 +271,7 @@ namespace Models
 
 
     protected:
-      // The content in JSON format. If both JSON format content and plain text content are specified, the JSON format content takes precedence.
+      // The JSON-formatted content. If both JSON-formatted content and plain text content are specified, the JSON-formatted content takes precedence.
       Darabonba::Json json_ {};
       // The plain text content.
       shared_ptr<string> plainText_ {};
@@ -340,7 +340,7 @@ namespace Models
   protected:
     // The HTTP request body.
     shared_ptr<TraceSiteRequest::Body> body_ {};
-    // The environment context. This parameter is optional.
+    // The context information. This parameter is optional.
     shared_ptr<TraceSiteRequest::Context> context_ {};
     // The cookie parameters.
     shared_ptr<vector<TraceSiteRequest::Cookies>> cookies_ {};
@@ -350,7 +350,7 @@ namespace Models
     shared_ptr<string> method_ {};
     // The HTTP protocol.
     shared_ptr<string> protocol_ {};
-    // The URL of the request.
+    // The request URL.
     // 
     // This parameter is required.
     shared_ptr<string> url_ {};

@@ -51,6 +51,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CommitMessage, commitMessage_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(EnvironmentVariables, environmentVariables_);
+        DARABONBA_PTR_TO_JSON(FileName, fileName_);
         DARABONBA_PTR_TO_JSON(GitAccountId, gitAccountId_);
         DARABONBA_PTR_TO_JSON(GitAccountName, gitAccountName_);
         DARABONBA_PTR_TO_JSON(InstallCommand, installCommand_);
@@ -77,6 +78,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CommitMessage, commitMessage_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(EnvironmentVariables, environmentVariables_);
+        DARABONBA_PTR_FROM_JSON(FileName, fileName_);
         DARABONBA_PTR_FROM_JSON(GitAccountId, gitAccountId_);
         DARABONBA_PTR_FROM_JSON(GitAccountName, gitAccountName_);
         DARABONBA_PTR_FROM_JSON(InstallCommand, installCommand_);
@@ -108,10 +110,10 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->assetsDirectory_ == nullptr
         && this->branch_ == nullptr && this->buildCommand_ == nullptr && this->commitId_ == nullptr && this->commitMessage_ == nullptr && this->createTime_ == nullptr
-        && this->environmentVariables_ == nullptr && this->gitAccountId_ == nullptr && this->gitAccountName_ == nullptr && this->installCommand_ == nullptr && this->isPrivate_ == nullptr
-        && this->nodeVersion_ == nullptr && this->pipelineId_ == nullptr && this->pipelineRunId_ == nullptr && this->productionBranch_ == nullptr && this->repository_ == nullptr
-        && this->rootDirectory_ == nullptr && this->routineBuildId_ == nullptr && this->routineEntry_ == nullptr && this->routineName_ == nullptr && this->status_ == nullptr
-        && this->templateName_ == nullptr && this->updateTime_ == nullptr && this->userId_ == nullptr; };
+        && this->environmentVariables_ == nullptr && this->fileName_ == nullptr && this->gitAccountId_ == nullptr && this->gitAccountName_ == nullptr && this->installCommand_ == nullptr
+        && this->isPrivate_ == nullptr && this->nodeVersion_ == nullptr && this->pipelineId_ == nullptr && this->pipelineRunId_ == nullptr && this->productionBranch_ == nullptr
+        && this->repository_ == nullptr && this->rootDirectory_ == nullptr && this->routineBuildId_ == nullptr && this->routineEntry_ == nullptr && this->routineName_ == nullptr
+        && this->status_ == nullptr && this->templateName_ == nullptr && this->updateTime_ == nullptr && this->userId_ == nullptr; };
       // assetsDirectory Field Functions 
       bool hasAssetsDirectory() const { return this->assetsDirectory_ != nullptr;};
       void deleteAssetsDirectory() { this->assetsDirectory_ = nullptr;};
@@ -161,6 +163,13 @@ namespace Models
       inline map<string, string> getEnvironmentVariables() { DARABONBA_PTR_GET(environmentVariables_, map<string, string>) };
       inline Data& setEnvironmentVariables(const map<string, string> & environmentVariables) { DARABONBA_PTR_SET_VALUE(environmentVariables_, environmentVariables) };
       inline Data& setEnvironmentVariables(map<string, string> && environmentVariables) { DARABONBA_PTR_SET_RVALUE(environmentVariables_, environmentVariables) };
+
+
+      // fileName Field Functions 
+      bool hasFileName() const { return this->fileName_ != nullptr;};
+      void deleteFileName() { this->fileName_ = nullptr;};
+      inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+      inline Data& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
       // gitAccountId Field Functions 
@@ -283,9 +292,9 @@ namespace Models
 
 
     protected:
-      // The directory of static resources.
+      // The static resource directory.
       shared_ptr<string> assetsDirectory_ {};
-      // The branch used for the build.
+      // The build branch.
       shared_ptr<string> branch_ {};
       // The build command.
       shared_ptr<string> buildCommand_ {};
@@ -297,11 +306,13 @@ namespace Models
       shared_ptr<string> createTime_ {};
       // The environment variables.
       shared_ptr<map<string, string>> environmentVariables_ {};
-      // The ID of the Git account.
+      // The name of the file uploaded for the build task.
+      shared_ptr<string> fileName_ {};
+      // The Git account ID.
       shared_ptr<int64_t> gitAccountId_ {};
-      // The name of the Git account.
+      // The Git account name.
       shared_ptr<string> gitAccountName_ {};
-      // The installation command.
+      // The install command.
       shared_ptr<string> installCommand_ {};
       // Specifies whether the repository is private. Valid values:
       // 
@@ -339,7 +350,7 @@ namespace Models
       shared_ptr<string> templateName_ {};
       // The update time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> updateTime_ {};
-      // The ID of the user.
+      // The user ID.
       shared_ptr<int64_t> userId_ {};
     };
 

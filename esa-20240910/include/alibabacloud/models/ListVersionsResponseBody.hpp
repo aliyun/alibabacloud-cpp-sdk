@@ -127,11 +127,11 @@ namespace Models
 
 
     protected:
-      // The creation time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+      // The creation time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
       shared_ptr<string> createTime_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The list of environments for the site version. No environment is configured, or one or more environments are configured, such as the default environment and Environment 2.
+      // The list of environments for the site version. The list can be empty or contain one or more environments, such as the default environment and Environment 2.
       shared_ptr<vector<string>> environmentNameList_ {};
       // The parent version of the site version.
       shared_ptr<int32_t> parentSiteVersion_ {};
@@ -147,7 +147,7 @@ namespace Models
       // 
       // - **configure_faild**: Configuration failed.
       shared_ptr<string> status_ {};
-      // The update time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+      // The update time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -172,7 +172,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of versions for the site.
+    // The list of site versions.
     shared_ptr<vector<ListVersionsResponseBody::SiteVersionList>> siteVersionList_ {};
   };
 

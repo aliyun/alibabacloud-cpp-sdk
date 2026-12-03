@@ -142,37 +142,36 @@ namespace Models
   protected:
     // The number of plans to purchase.
     shared_ptr<int32_t> amount_ {};
-    // Specifies whether to enable automatic payment. Set this parameter to true when you directly call this operation.
+    // Specifies whether to enable automatic payment. Set this parameter to true when you directly call the operation.
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal. Valid values:
-    // - true: Auto-renewal is enabled.
-    // - false: Auto-renewal is disabled.
+    // - true: Enables auto-renewal.
+    // - false: Disables auto-renewal.
     shared_ptr<bool> autoRenew_ {};
     // The channel field.
     shared_ptr<string> channel_ {};
     // The billing method. Valid values:
-    // - PREPAY: subscription.
-    // - POSTPAY: pay-as-you-go.
-    // 
-    // Set this parameter to PREPAY when you directly call this operation.
+    // - PREPAY: Subscription.
+    // - POSTPAY: Pay-as-you-go.
+    // Set this parameter to PREPAY when you directly call the operation.
     shared_ptr<string> chargeType_ {};
     // The acceleration region. Valid values:
-    // - domestic: the Chinese mainland only.
-    // - global: global.
-    // - overseas: global (excluding the Chinese mainland).
+    // - domestic: The Chinese mainland only.
+    // - global: Global.
+    // - overseas: Global, excluding the Chinese mainland.
     shared_ptr<string> coverage_ {};
     // The overage policy.
     shared_ptr<string> overagePolicy_ {};
-    // The purchase period, in months. This parameter is required when you directly call this operation.
+    // The subscription period. Unit: months. This parameter is required when you directly call the operation.
     shared_ptr<int32_t> period_ {};
-    // The plan code.
+    // The code of the plan.
     // 
     // China site
     // 
     // - Free Edition: entranceplan
-    // - Basic: basicplan
-    // - Standard: standardplan
-    // - Advanced: advancedplan
+    // - Basic Edition: basicplan
+    // - Standard Edition: standardplan
+    // - Advanced Edition: advancedplan
     // 
     // International site
     // 
@@ -180,14 +179,14 @@ namespace Models
     // - Pro: standardplan
     // - Premium: advancedpla
     shared_ptr<string> planCode_ {};
-    // The plan name.
+    // The name of the plan.
     // 
     // China site
     // 
     // - Free Edition: entranceplan
-    // - Basic: basic
-    // - Standard: medium
-    // - Advanced: high
+    // - Basic Edition: basic
+    // - Standard Edition: medium
+    // - Advanced Edition: high
     // 
     // International site
     // 
@@ -195,9 +194,9 @@ namespace Models
     // - Pro: basicplan_intl
     // - Premium: vipplan_intl
     // 
-    // Note: For Enterprise Edition plans, the plan name is provided after backend configuration.
+    // Note: For Enterprise Edition plans, the plan name must be configured in the backend and then provided to the customer.
     shared_ptr<string> planName_ {};
-    // The site name.
+    // The name of the site.
     shared_ptr<string> siteName_ {};
     // The site access type. Valid values:
     // - NS: NS access.

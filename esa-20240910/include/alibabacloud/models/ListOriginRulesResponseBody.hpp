@@ -328,7 +328,7 @@ namespace Models
       shared_ptr<string> rangeChunkSize_ {};
       // The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. There are two usage scenarios:
       // - Match all incoming requests: Set the value to true.
-      // - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+      // - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
       shared_ptr<string> rule_ {};
       // The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
       // - on: Enable.

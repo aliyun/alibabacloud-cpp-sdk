@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The requested cache size. Unit: GB.
+    // The requested cache size in GB.
     shared_ptr<int64_t> targetQuotaGb_ {};
   };
 

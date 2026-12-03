@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The environment variable type.
-    // 
-    // Valid values:
-    // - `plain_text`: plain text
-    // - `secret_text`: encrypted text
+    // The type of the environment variable. Valid values:
+    // - `plain_text`: Plain text.
+    // - `secret_text`: Encrypted text.
     shared_ptr<string> type_ {};
-    // The environment variable value.
+    // The value of the environment variable.
     shared_ptr<string> value_ {};
   };
 

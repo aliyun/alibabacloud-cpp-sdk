@@ -52,7 +52,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The list of custom NS names. You can specify 2 to 5 custom NS names. Separate multiple names with commas (,).
+    // The list of custom name server names. You can specify 2 to 5 custom name server names. Separate multiple names with commas (,).
+    // 
+    // > Each name must be a fully qualified domain name that ends with a period, such as ns1.example.com.
     shared_ptr<string> vanityNSList_ {};
   };
 

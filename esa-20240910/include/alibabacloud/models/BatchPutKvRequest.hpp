@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\\*1000\\*1000).
+    // The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\*1000\*1000).
     // 
     // This parameter is required.
     shared_ptr<vector<BatchPutKvRequest::KvList>> kvList_ {};

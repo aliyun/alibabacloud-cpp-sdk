@@ -135,7 +135,7 @@ namespace Models
     shared_ptr<string> rewriteUriType_ {};
     // The rule content, which uses conditional expressions to match user requests. This parameter does not need to be set when adding global configurations. There are two usage scenarios:
     // - Match all incoming requests: Set the value to true.
-    // - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\").
+    // - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\").
     shared_ptr<string> rule_ {};
     // The rule switch. This parameter does not need to be set when adding global configurations. Valid values:
     // - on: enabled.

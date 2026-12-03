@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DDoSBillingMode_ {};
-    // The instance specification for Chinese mainland.
+    // The instance specifications in the Chinese mainland.
     // 
     // This parameter is required.
     shared_ptr<string> DDoSBurstableDomesticProtection_ {};
-    // The instance specification for regions outside Chinese mainland.
+    // The instance specifications outside the Chinese mainland.
     // 
     // This parameter is required.
     shared_ptr<string> DDoSBurstableOverseasProtection_ {};

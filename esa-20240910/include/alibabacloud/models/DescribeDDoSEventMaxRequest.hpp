@@ -57,19 +57,13 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query.
-    // 
-    // The date is in ISO 8601 format. The time is displayed in UTC. The format is yyyy-MM-ddTHH:mm:ssZ. The maximum time span between the start time and end time is 31 days.
-    // 
-    // If you do not set this parameter, the current time is used as the end time.
+    // The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The time span between the start time and the end time cannot exceed 31 days. If you do not specify this parameter, the current time is used as the end time.
     shared_ptr<string> endTime_ {};
-    // The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+    // The ID of the site. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The beginning of the time range to query.
-    // 
-    // The date is in ISO 8601 format. The time is displayed in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
+    // The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

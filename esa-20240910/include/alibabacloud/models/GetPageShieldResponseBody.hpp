@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The switch status. Valid values:
+    // Indicates whether the feature is enabled. Valid values:
     // - on: Enabled.
     // - off: Disabled.
     shared_ptr<string> enable_ {};
@@ -74,7 +74,7 @@ namespace Models
     shared_ptr<string> reportUri_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.
+    // The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
     shared_ptr<int32_t> siteVersion_ {};
   };
 

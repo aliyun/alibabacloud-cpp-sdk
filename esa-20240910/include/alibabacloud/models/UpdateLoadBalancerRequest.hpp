@@ -213,13 +213,13 @@ namespace Models
 
 
     protected:
-      // The specified content to return in the response after a rule is matched.
+      // The specified content to be returned in the response after a rule is matched.
       shared_ptr<Rules::FixedResponse> fixedResponse_ {};
-      // The load balancing configuration to modify for request rewriting after a rule is matched. The configured fields overwrite the corresponding fields in the load balancing instance configuration.
+      // The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.
       Darabonba::Json overrides_ {};
-      // The rule content. This parameter uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+      // The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:
       // - Match all incoming requests: Set the value to true.
-      // - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+      // - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
       shared_ptr<string> rule_ {};
       // The rule switch. This parameter is not required when you add a global configuration. Valid values:
       // - on: Enabled.
@@ -227,9 +227,9 @@ namespace Models
       shared_ptr<string> ruleEnable_ {};
       // The rule name. This parameter is not required when you add a global configuration.
       shared_ptr<string> ruleName_ {};
-      // The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they appear in the list. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
+      // The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
       shared_ptr<int32_t> sequence_ {};
-      // Specifies whether to stop executing subsequent rules.
+      // Specifies whether to stop executing subsequent rules. Valid values:
       // - true: Yes.
       // - false: No. This is the default value.
       shared_ptr<bool> terminates_ {};
@@ -275,7 +275,7 @@ namespace Models
 
 
     protected:
-      // The default round-robin weight for all pools that do not have a specific weight configured. Valid values: integers from 0 to 100.
+      // The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.
       shared_ptr<int32_t> defaultWeight_ {};
       // The weight configuration for each backend server pool. The key is the pool ID and the value is the weight coefficient. The weight coefficient indicates the proportion of relative traffic distribution.
       shared_ptr<map<string, int32_t>> poolWeights_ {};
@@ -413,22 +413,22 @@ namespace Models
 
 
     protected:
-      // The number of consecutive failed probes required to consider the target unhealthy, such as 5.
+      // The number of consecutive failed probes required to determine a failed health check, such as 5.
       shared_ptr<int32_t> consecutiveDown_ {};
-      // The number of consecutive successful probes required to consider the target healthy, such as 3.
+      // The number of consecutive successful probes required to determine a successful health check, such as 3.
       shared_ptr<int32_t> consecutiveUp_ {};
-      // The expected status codes for a successful HTTP response, such as 200 and 202.
+      // The expected status codes, such as 200 and 202, which indicate successful HTTP responses.
       shared_ptr<string> expectedCodes_ {};
-      // Specifies whether to follow redirects.
+      // Specifies whether to follow redirects. Valid values:
       // 
       // - true: Yes.
       // - false: No.
       shared_ptr<bool> followRedirects_ {};
       // The monitor request header configuration.
       Darabonba::Json header_ {};
-      // The monitor interval, such as 60 seconds. This parameter specifies the check frequency.
+      // The monitor interval, such as 60 seconds, which specifies the check frequency.
       shared_ptr<int32_t> interval_ {};
-      // The monitor request method, such as GET in the HTTP protocol.
+      // The monitor request method, such as GET, which is an HTTP method.
       shared_ptr<string> method_ {};
       // The region where the probe nodes are located. Default value: Global. Valid values:
       // 
@@ -436,13 +436,21 @@ namespace Models
       // - ChineseMainland: The Chinese mainland.
       // - OutsideChineseMainland: Global (excluding the Chinese mainland).
       shared_ptr<string> monitoringRegion_ {};
-      // The health check path of the monitor, such as /healthcheck, which is the URI of the request.
+      // The monitor health check path, such as /healthcheck, which is the URI of the request.
       shared_ptr<string> path_ {};
       // The origin server port.
       shared_ptr<int32_t> port_ {};
       // The health check timeout period, in seconds. Valid values: 1 to 10.
       shared_ptr<int32_t> timeout_ {};
-      // The monitor protocol type for health checks, such as HTTP. A value of off indicates that health checks are disabled.
+      // The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:
+      // 
+      // - TCP
+      // - UDP
+      // - SMTP
+      // - HTTPS
+      // - HTTP
+      // - ICMP Ping
+      // - off
       shared_ptr<string> type_ {};
     };
 
@@ -484,11 +492,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable cross-pool back-to-origin routing.
+      // Specifies whether to route back-to-origin traffic across origin pools. Valid values:
       // 
       // - true: Yes.
       // - false: No.
       shared_ptr<bool> failoverAcrossPools_ {};
+      // Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.
       shared_ptr<bool> originLevelRetry_ {};
     };
 
@@ -616,43 +625,48 @@ namespace Models
 
 
   protected:
-    // The cross-pool back-to-origin configuration.
+    // The back-to-origin configuration across origin address pools.
     shared_ptr<UpdateLoadBalancerRequest::AdaptiveRouting> adaptiveRouting_ {};
-    // The list of default pool IDs.
+    // The list of default address pool IDs.
     shared_ptr<vector<int64_t>> defaultPools_ {};
-    // The detailed description of the load balancing instance. This description facilitates management and identification.
+    // The detailed description of the load balancer, which facilitates management and identification.
     shared_ptr<string> description_ {};
-    // Specifies whether the load balancing instance is enabled.
+    // Specifies whether the load balancer is enabled. Valid values:
     // 
     // - true: Enabled.
     // - false: Disabled.
     shared_ptr<bool> enabled_ {};
-    // The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+    // The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
     shared_ptr<int64_t> fallbackPool_ {};
-    // The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+    // The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The monitor configuration for health checks.
+    // The monitor configuration, which is used for health checks.
     shared_ptr<UpdateLoadBalancerRequest::Monitor> monitor_ {};
-    // The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+    // The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
     shared_ptr<UpdateLoadBalancerRequest::RandomSteering> randomSteering_ {};
-    // The pools that correspond to the primary regions.
+    // The address pools corresponding to the primary regions.
     Darabonba::Json regionPools_ {};
-    // The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+    // The list of rule configurations, which is used to define behavior overrides under specific conditions.
     shared_ptr<vector<UpdateLoadBalancerRequest::Rules>> rules_ {};
-    // The session persistence policy. Valid values:
+    // The session persistence configuration. Valid values:
     // - off: Disabled.
     // - ip: Session persistence based on IP address.
     // - cookie: Session persistence based on cookie.
+    // - http_header: Session persistence based on HTTP header.
     shared_ptr<string> sessionAffinity_ {};
     // The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The load balancing policy.
+    // The load balancing policy. Valid values:
+    // 
+    // - geo: Geographic routing policy.
+    // - random: Weighted round-robin policy.
+    // - order: Active/standby policy.
     shared_ptr<string> steeringPolicy_ {};
-    // The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+    // The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
     Darabonba::Json subRegionPools_ {};
     // The time-to-live (TTL) value of the DNS record. Default value: 30. Valid values: 10 to 600.
     shared_ptr<int32_t> ttl_ {};

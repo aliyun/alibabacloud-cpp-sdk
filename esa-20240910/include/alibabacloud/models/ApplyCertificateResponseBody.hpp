@@ -83,7 +83,7 @@ namespace Models
 
 
     protected:
-      // The domain name of the certificate.
+      // The certificate domain name.
       shared_ptr<string> domain_ {};
       // The certificate ID.
       shared_ptr<string> id_ {};
@@ -126,11 +126,11 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of details for the free certificate applications.
+    // The list of free certificate application details.
     shared_ptr<vector<ApplyCertificateResponseBody::Result>> result_ {};
     // The site name.
     shared_ptr<string> siteName_ {};
-    // The number of certificates applied for, which is the same as the number of specified domain names.
+    // The number of certificates applied for, which is equal to the number of domain names specified.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -84,22 +84,21 @@ namespace Models
 
 
   protected:
-    // The match type for name-based queries. Valid values:
-    // - fuzzy: fuzzy search.
-    // - exact: exact search.
-    // Default value: exact.
+    // The match type for name-based queries. Default value: exact. Valid values:
+    // - fuzzy: Fuzzy search.
+    // - exact: Exact search.
     shared_ptr<string> matchType_ {};
     // The name of the origin address pool.
     shared_ptr<string> name_ {};
-    // The sort order. Supports ascending or descending order by ID. The ID is positively correlated with the creation time. Default value: descending order by ID. Valid values:
-    // - id: descending order by ID.
-    // - id: ascending order by ID.
+    // The sort order. Supports ascending or descending order by ID. Default value: descending order by ID. The ID is positively correlated with the creation time. Valid values:
+    // - id: Descending order by ID.
+    // - id: Ascending order by ID.
     shared_ptr<string> orderBy_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. The value must be a positive integer. Maximum value: 500. If the value exceeds 500, it is reset to 500.
     shared_ptr<int32_t> pageSize_ {};
-    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+    // The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

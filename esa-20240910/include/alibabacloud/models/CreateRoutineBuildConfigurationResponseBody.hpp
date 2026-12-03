@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ER build configuration ID.
+    // The ID of the Edge Routine build configuration.
     shared_ptr<int64_t> routineBuildConfigurationId_ {};
   };
 

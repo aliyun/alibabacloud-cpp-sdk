@@ -58,16 +58,16 @@ namespace Models
 
   protected:
     // The environment name. Valid values:
-    // - `staging`: the staging environment.
+    // - `staging`: the test environment.
     // - `production`: the production environment.
     // 
     // This parameter is required.
     shared_ptr<string> env_ {};
-    // The keys of the environment variables to delete.
+    // The list of environment variable keys to delete.
     // 
     // This parameter is required.
     shared_ptr<string> environmentVariableKeysShrink_ {};
-    // The name of the routine.
+    // The name of the routine function.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

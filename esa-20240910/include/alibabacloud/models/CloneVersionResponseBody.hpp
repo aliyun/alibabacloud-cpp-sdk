@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The version number of the cloned version.
     shared_ptr<int32_t> cloneVersion_ {};
-    // The version number that was cloned.
+    // The version number of the source version.
     shared_ptr<int32_t> originVersion_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

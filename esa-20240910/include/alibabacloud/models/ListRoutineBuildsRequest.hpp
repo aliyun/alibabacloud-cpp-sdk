@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The page number Settings for paging in a paged query. The value must be greater than or equal to 1.
+    // The page number Settings for paging. Minimum value: 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // The number of entries per page for paging in a paged query. Valid values: 1 to 500.
+    // The number of entries to return on each page for paging. Valid values: 1 to 500.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the Edge Routine (ER).
+    // The name of the ER.
     shared_ptr<string> routineName_ {};
     // The field used for sorting. By default, tasks are sorted by creation time. Valid values:
     // 

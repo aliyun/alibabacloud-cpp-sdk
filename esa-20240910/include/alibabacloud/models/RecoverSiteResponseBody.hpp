@@ -169,30 +169,30 @@ namespace Models
   protected:
     // The access type. Valid values:
     // 
-    // - **NS**: access through NS hosting.
+    // - **NS**: NS hosting.
     // 
-    // - **CNAME**: access through CNAME.
+    // - **CNAME**: CNAME access.
     shared_ptr<string> accessType_ {};
-    // The CNAME suffix of the site. For sites that are accessed through CNAME, this field indicates the CNAME suffix that needs to be configured for records.
+    // The CNAME suffix of the site. For sites accessed through CNAME, this field records the CNAME suffix that needs to be configured.
     shared_ptr<string> cnameZone_ {};
     // The acceleration region of the site. Valid values:
-    // - **domestic**: the Chinese mainland only.
-    // - **global**: global.
-    // - **overseas**: global (excluding the Chinese mainland).
+    // - **domestic**: The Chinese mainland only.
+    // - **global**: Global.
+    // - **overseas**: Global (excluding the Chinese mainland).
     shared_ptr<string> coverage_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
     // The plan instance ID.
     shared_ptr<string> instanceId_ {};
-    // The list of name servers assigned to the site, separated by commas (,). When the site uses NS access, this field contains values. You need to change the DNS servers of the site to these name servers. Then you can verify the site ownership and activate the site.
+    // The list of name servers assigned to the site, separated by commas (,). This field has a value when the site is accessed through NS. You must change the DNS servers of the site to these name servers. Then, you can verify the ownership of the site and activate it.
     shared_ptr<string> nameServerList_ {};
-    // The reason why the site was deactivated. Valid values:
+    // The reason why the site is disabled. Valid values:
     // 
-    // - **expiration_arrears**: The subscription plan expired or the account has an overdue payment.
-    // - **internally_disabled**: The site was disabled by the system.
-    // - **missing_icp**: The domain name does not have an ICP filing.
+    // - **expiration_ arrears**: The subscription plan has expired or the account has an overdue payment.
+    // - **internally_disabled**: Disabled internally by the system.
+    // - **missing_icp**: The domain name lacks an ICP filing.
     // - **content_violation**: Content violation.
-    // - **proactively_disabled**: You proactively disabled the site or the site was disabled because the usage cap you configured was reached.
+    // - **proactively_disabled**: Manually disabled by you or disabled due to a usage cap set by you.
     shared_ptr<string> offlineReason_ {};
     // The plan name.
     shared_ptr<string> planName_ {};
@@ -209,11 +209,11 @@ namespace Models
     // - **pending**: The site is pending configuration.
     // - **active**: The site is activated.
     // - **offline**: The site is offline.
-    // - **moved**: The site has been replaced.
+    // - **moved**: The site has been moved.
     shared_ptr<string> status_ {};
-    // The modification time.
+    // The update time.
     shared_ptr<string> updateTime_ {};
-    // The site ownership verification code. When the site is accessed through CNAME, this is the TXT verification code that needs to be configured.
+    // The verification code for site ownership. When a site is accessed through CNAME, this is the TXT verification code that needs to be configured.
     shared_ptr<string> verifyCode_ {};
   };
 

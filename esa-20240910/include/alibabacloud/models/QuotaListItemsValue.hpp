@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the corresponding custom list item type is enabled.
+    // The switch for the corresponding custom list item type.
     shared_ptr<bool> enable_ {};
-    // The format restriction for the corresponding item type in custom lists.
+    // The format limits for the corresponding custom list item type.
     shared_ptr<WafQuotaString> value_ {};
   };
 

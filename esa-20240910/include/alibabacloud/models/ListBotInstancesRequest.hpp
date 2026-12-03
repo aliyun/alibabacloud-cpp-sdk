@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The instance ID. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+    // The instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the instance ID.
     shared_ptr<string> instanceId_ {};
     // The page number Settings for paging in a paged query. Default value: 1. Valid values: 1 to 100000.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page for paging in a paged query. Valid values: 1 to 500.
     shared_ptr<int32_t> pageSize_ {};
-    // The sort field. By default, instances are sorted by creation time. Valid values:
+    // The field used for sorting. By default, instances are sorted by creation time. Valid values:
     // 
     // - **CreateTime**: creation time.
     // - **ExpireTime**: expiration time.

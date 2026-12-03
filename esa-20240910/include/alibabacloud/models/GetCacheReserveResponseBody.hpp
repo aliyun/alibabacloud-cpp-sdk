@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The cache reserve instance ID.
     shared_ptr<string> cacheReserveInstanceId_ {};
-    // The switch status. Valid values:
+    // Specifies whether the cache reserve feature is enabled. Valid values:
     // 
     // - **on**: Enabled.
     // - **off**: Disabled.

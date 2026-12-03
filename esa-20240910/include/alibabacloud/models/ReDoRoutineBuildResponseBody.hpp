@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PipeLineRunId, pipeLineRunId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(RoutineBuildId, routineBuildId_);
+      DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ReDoRoutineBuildResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(PipeLineRunId, pipeLineRunId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(RoutineBuildId, routineBuildId_);
+      DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     ReDoRoutineBuildResponseBody() = default ;
     ReDoRoutineBuildResponseBody(const ReDoRoutineBuildResponseBody &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->pipeLineRunId_ == nullptr
-        && this->requestId_ == nullptr && this->routineBuildId_ == nullptr; };
+        && this->requestId_ == nullptr && this->routineBuildId_ == nullptr && this->status_ == nullptr; };
     // pipeLineRunId Field Functions 
     bool hasPipeLineRunId() const { return this->pipeLineRunId_ != nullptr;};
     void deletePipeLineRunId() { this->pipeLineRunId_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     inline ReDoRoutineBuildResponseBody& setRoutineBuildId(int64_t routineBuildId) { DARABONBA_PTR_SET_VALUE(routineBuildId_, routineBuildId) };
 
 
+    // status Field Functions 
+    bool hasStatus() const { return this->status_ != nullptr;};
+    void deleteStatus() { this->status_ = nullptr;};
+    inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+    inline ReDoRoutineBuildResponseBody& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
   protected:
     // The ID of the build task in Yunxiao.
     shared_ptr<int64_t> pipeLineRunId_ {};
@@ -63,6 +72,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The ID of the ER build task.
     shared_ptr<int64_t> routineBuildId_ {};
+    // The status of the build task.
+    shared_ptr<string> status_ {};
   };
 
   } // namespace Models

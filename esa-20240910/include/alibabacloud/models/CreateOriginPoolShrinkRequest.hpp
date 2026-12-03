@@ -66,19 +66,18 @@ namespace Models
 
 
   protected:
-    // Specifies whether the origin pool is enabled.
+    // Specifies whether the origin pool is enabled. Valid values:
     // 
-    // - `true`: enabled
-    // 
-    // - `false`: disabled
+    // - true: Enabled.
+    // - false: Disabled.
     shared_ptr<bool> enabled_ {};
     // The name of the origin pool. The name must be unique within a site.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The list of origins to add to the origin pool. Use an array to specify multiple origins.
+    // The origin servers added to the origin pool. Specify multiple origin servers as an array.
     shared_ptr<string> originsShrink_ {};
-    // The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+    // The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

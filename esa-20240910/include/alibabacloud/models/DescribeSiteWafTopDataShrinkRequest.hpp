@@ -84,9 +84,9 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query.
+    // The end time of the data to retrieve.
     // 
-    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     // 
     // > The end time must be later than the start time.
     shared_ptr<string> endTime_ {};
@@ -94,17 +94,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fieldsShrink_ {};
-    // The time granularity for querying data. Unit: seconds.
+    // The time granularity of the queried data, in seconds.
     shared_ptr<string> interval_ {};
     // The number of top data entries to query.
     shared_ptr<string> limit_ {};
     // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
     // 
-    // If this parameter is left empty, user-level data is queried.
+    // If this parameter is empty, user-level data is queried.
     shared_ptr<string> siteId_ {};
-    // The beginning of the time range to query.
+    // The start time of the data to retrieve.
     // 
-    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
   };
 

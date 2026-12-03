@@ -122,19 +122,19 @@ namespace Models
 
 
     protected:
-      // The mitigation action.
+      // The protection action.
       shared_ptr<string> action_ {};
-      // The trigger condition of the rule.
+      // The rule trigger condition.
       shared_ptr<string> condition_ {};
-      // The ID of the mitigation rule used for log records.
+      // The protection rule ID used for log records.
       shared_ptr<int64_t> logRuleId_ {};
-      // The punishment duration. Unit: seconds.
+      // The block duration. Unit: seconds.
       shared_ptr<int64_t> punishTime_ {};
-      // The name of the record.
+      // The record name.
       shared_ptr<string> recordName_ {};
-      // The ID of the rule.
+      // The rule ID.
       shared_ptr<int64_t> ruleId_ {};
-      // The name of the rule.
+      // The rule name.
       shared_ptr<string> ruleName_ {};
     };
 

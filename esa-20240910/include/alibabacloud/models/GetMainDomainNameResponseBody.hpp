@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The level of the input domain name.
+    // The level of the specified domain name.
     shared_ptr<int32_t> domainLevel_ {};
     // The primary domain name.
     shared_ptr<string> mainDomainName_ {};

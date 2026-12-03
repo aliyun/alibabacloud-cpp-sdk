@@ -91,6 +91,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Data& obj) { 
           DARABONBA_PTR_TO_JSON(Algorithm, algorithm_);
           DARABONBA_PTR_TO_JSON(Certificate, certificate_);
+          DARABONBA_PTR_TO_JSON(Endpoint, endpoint_);
           DARABONBA_PTR_TO_JSON(Fingerprint, fingerprint_);
           DARABONBA_PTR_TO_JSON(Flag, flag_);
           DARABONBA_PTR_TO_JSON(KeyTag, keyTag_);
@@ -100,14 +101,17 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Selector, selector_);
           DARABONBA_PTR_TO_JSON(Tag, tag_);
           DARABONBA_ANY_TO_JSON(Tags, tags_);
+          DARABONBA_PTR_TO_JSON(TunnelRouteId, tunnelRouteId_);
           DARABONBA_PTR_TO_JSON(Type, type_);
           DARABONBA_PTR_TO_JSON(Usage, usage_);
           DARABONBA_PTR_TO_JSON(Value, value_);
+          DARABONBA_PTR_TO_JSON(VpcTunnelId, vpcTunnelId_);
           DARABONBA_PTR_TO_JSON(Weight, weight_);
         };
         friend void from_json(const Darabonba::Json& j, Data& obj) { 
           DARABONBA_PTR_FROM_JSON(Algorithm, algorithm_);
           DARABONBA_PTR_FROM_JSON(Certificate, certificate_);
+          DARABONBA_PTR_FROM_JSON(Endpoint, endpoint_);
           DARABONBA_PTR_FROM_JSON(Fingerprint, fingerprint_);
           DARABONBA_PTR_FROM_JSON(Flag, flag_);
           DARABONBA_PTR_FROM_JSON(KeyTag, keyTag_);
@@ -117,9 +121,11 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Selector, selector_);
           DARABONBA_PTR_FROM_JSON(Tag, tag_);
           DARABONBA_ANY_FROM_JSON(Tags, tags_);
+          DARABONBA_PTR_FROM_JSON(TunnelRouteId, tunnelRouteId_);
           DARABONBA_PTR_FROM_JSON(Type, type_);
           DARABONBA_PTR_FROM_JSON(Usage, usage_);
           DARABONBA_PTR_FROM_JSON(Value, value_);
+          DARABONBA_PTR_FROM_JSON(VpcTunnelId, vpcTunnelId_);
           DARABONBA_PTR_FROM_JSON(Weight, weight_);
         };
         Data() = default ;
@@ -134,9 +140,10 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->algorithm_ == nullptr
-        && this->certificate_ == nullptr && this->fingerprint_ == nullptr && this->flag_ == nullptr && this->keyTag_ == nullptr && this->matchingType_ == nullptr
-        && this->port_ == nullptr && this->priority_ == nullptr && this->selector_ == nullptr && this->tag_ == nullptr && this->tags_ == nullptr
-        && this->type_ == nullptr && this->usage_ == nullptr && this->value_ == nullptr && this->weight_ == nullptr; };
+        && this->certificate_ == nullptr && this->endpoint_ == nullptr && this->fingerprint_ == nullptr && this->flag_ == nullptr && this->keyTag_ == nullptr
+        && this->matchingType_ == nullptr && this->port_ == nullptr && this->priority_ == nullptr && this->selector_ == nullptr && this->tag_ == nullptr
+        && this->tags_ == nullptr && this->tunnelRouteId_ == nullptr && this->type_ == nullptr && this->usage_ == nullptr && this->value_ == nullptr
+        && this->vpcTunnelId_ == nullptr && this->weight_ == nullptr; };
         // algorithm Field Functions 
         bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
         void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -149,6 +156,13 @@ namespace Models
         void deleteCertificate() { this->certificate_ = nullptr;};
         inline string getCertificate() const { DARABONBA_PTR_GET_DEFAULT(certificate_, "") };
         inline Data& setCertificate(string certificate) { DARABONBA_PTR_SET_VALUE(certificate_, certificate) };
+
+
+        // endpoint Field Functions 
+        bool hasEndpoint() const { return this->endpoint_ != nullptr;};
+        void deleteEndpoint() { this->endpoint_ = nullptr;};
+        inline string getEndpoint() const { DARABONBA_PTR_GET_DEFAULT(endpoint_, "") };
+        inline Data& setEndpoint(string endpoint) { DARABONBA_PTR_SET_VALUE(endpoint_, endpoint) };
 
 
         // fingerprint Field Functions 
@@ -216,6 +230,13 @@ namespace Models
         inline Data& setTags(Darabonba::Json && tags) { DARABONBA_SET_RVALUE(tags_, tags) };
 
 
+        // tunnelRouteId Field Functions 
+        bool hasTunnelRouteId() const { return this->tunnelRouteId_ != nullptr;};
+        void deleteTunnelRouteId() { this->tunnelRouteId_ = nullptr;};
+        inline int64_t getTunnelRouteId() const { DARABONBA_PTR_GET_DEFAULT(tunnelRouteId_, 0L) };
+        inline Data& setTunnelRouteId(int64_t tunnelRouteId) { DARABONBA_PTR_SET_VALUE(tunnelRouteId_, tunnelRouteId) };
+
+
         // type Field Functions 
         bool hasType() const { return this->type_ != nullptr;};
         void deleteType() { this->type_ = nullptr;};
@@ -237,6 +258,13 @@ namespace Models
         inline Data& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
 
 
+        // vpcTunnelId Field Functions 
+        bool hasVpcTunnelId() const { return this->vpcTunnelId_ != nullptr;};
+        void deleteVpcTunnelId() { this->vpcTunnelId_ = nullptr;};
+        inline int64_t getVpcTunnelId() const { DARABONBA_PTR_GET_DEFAULT(vpcTunnelId_, 0L) };
+        inline Data& setVpcTunnelId(int64_t vpcTunnelId) { DARABONBA_PTR_SET_VALUE(vpcTunnelId_, vpcTunnelId) };
+
+
         // weight Field Functions 
         bool hasWeight() const { return this->weight_ != nullptr;};
         void deleteWeight() { this->weight_ = nullptr;};
@@ -249,6 +277,8 @@ namespace Models
         shared_ptr<int32_t> algorithm_ {};
         // The public key certificate information of the record.
         shared_ptr<string> certificate_ {};
+        // The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+        shared_ptr<string> endpoint_ {};
         // The public key fingerprint of the record.
         shared_ptr<string> fingerprint_ {};
         // The flag of the record. For a CAA record, the flag indicates its priority and processing method. Valid values: **0** to **255**.
@@ -267,21 +297,25 @@ namespace Models
         shared_ptr<string> tag_ {};
         // The tags of the record.
         Darabonba::Json tags_ {};
+        // The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+        shared_ptr<int64_t> tunnelRouteId_ {};
         // The certificate type for a CERT record, or the public key type for an SSHFP record.
         shared_ptr<int32_t> type_ {};
         // The usage identifier of the record. Valid values: **0** to **255**.
         shared_ptr<int32_t> usage_ {};
-        // The record value or partial content. This field indicates different meanings for different record types:
+        // The record value or partial content. This field has different meanings for different record types:
         // 
-        // - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
+        // - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.
         // - **CNAME**: The destination domain name.
         // - **NS**: The name server of the domain name.
-        // - **MX**: The domain name of the destination mail server.
-        // - **TXT**: The text string.
-        // - **CAA**: The domain name of the certification authority (CA).
-        // - **SRV**: The domain name of the destination host.
-        // - **URI**: The URI string.
+        // - **MX**: The domain name of a valid destination mail server.
+        // - **TXT**: A valid text character string.
+        // - **CAA**: The domain name of a valid certification authority that issues certificates.
+        // - **SRV**: The domain name of a valid destination host.
+        // - **URI**: A valid URI character string.
         shared_ptr<string> value_ {};
+        // The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+        shared_ptr<int64_t> vpcTunnelId_ {};
         // The weight of the record. Valid values: **0** to **65535**.
         shared_ptr<int32_t> weight_ {};
       };
@@ -351,7 +385,7 @@ namespace Models
 
 
       protected:
-        // The AccessKey of the account to which the origin server belongs.
+        // The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
         shared_ptr<string> accessKey_ {};
         // The origin server authentication type. Valid values:
         // - **public**: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
@@ -361,13 +395,13 @@ namespace Models
         shared_ptr<string> authType_ {};
         // The region to which the origin server belongs. You can obtain the region information from the official website of S3.
         shared_ptr<string> region_ {};
-        // The AccessKey of the account to which the origin server belongs.
+        // The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
         shared_ptr<string> secretKey_ {};
         // The version of the signature algorithm. Valid values:
         // - **v2**
         // - **v4**
         // 
-        // If this parameter is not specified, the default value is **v4**.
+        // If this parameter is not specified, the default value is v4.
         shared_ptr<string> version_ {};
       };
 
@@ -526,10 +560,10 @@ namespace Models
       shared_ptr<string> comment_ {};
       // The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // Indicates whether a custom port is enabled for the record. Valid values:
+      // Specifies whether a custom port is enabled for the record. Valid values:
       // 
-      // - **on**: Enabled.
-      // - **off**: Disabled.
+      // - on: Enabled.
+      // - off: Disabled.
       shared_ptr<string> customPort_ {};
       // The DNS information of the record. The content returned by this field varies based on the record type.
       shared_ptr<RecordModel::Data> data_ {};
@@ -542,34 +576,35 @@ namespace Models
       shared_ptr<string> httpPorts_ {};
       // The HTTPS port. By default, port 443 is supported.
       shared_ptr<string> httpsPorts_ {};
-      // Indicates whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
+      // Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
       // 
       // - **true**: Proxy acceleration is enabled.
       // - **false**: Proxy acceleration is disabled.
       shared_ptr<bool> proxied_ {};
       // The CNAME of the record.
       shared_ptr<string> recordCname_ {};
-      // The ID of the record.
+      // The record ID.
       shared_ptr<int64_t> recordId_ {};
-      // The name of the record.
+      // The record name.
       shared_ptr<string> recordName_ {};
       // The origin server type of the CNAME record. Valid values:
       // 
-      // - **OSS**: An OSS origin server.
-      // - **S3**: An S3 origin server.
-      // - **LB**: A load balancing origin server.
-      // - **OP**: An IPAM pool origin server.
-      // - **Domain**: A common domain name origin server.
+      // - **OSS**: OSS origin server.
+      // - **S3**: S3 origin server.
+      // - **LB**: Load balancing origin server.
+      // - **OP**: IPAM pool origin server.
+      // - **Domain**: Common domain name origin server.
+      // - **tunnel_route**: Tunnel routing origin server.
       // 
-      // If this parameter is not specified or is left empty, the default value is **Domain**, which indicates a common domain name origin server.
+      // If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
       shared_ptr<string> recordSourceType_ {};
       // The DNS record type, such as **A**, **AAAA**, **CNAME**, or **TXT**.
       shared_ptr<string> recordType_ {};
-      // The ID of the site.
+      // The site ID.
       shared_ptr<int64_t> siteId_ {};
-      // The name of the site.
+      // The site name.
       shared_ptr<string> siteName_ {};
-      // The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
+      // The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.
       shared_ptr<int32_t> ttl_ {};
       // The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> updateTime_ {};

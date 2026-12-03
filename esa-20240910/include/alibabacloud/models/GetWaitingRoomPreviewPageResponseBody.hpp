@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The waiting room preview page URL.
+    // The URL of the waiting room preview page.
     shared_ptr<string> pageUrl_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -209,19 +209,19 @@ namespace Models
   protected:
     // The static assets directory.
     shared_ptr<string> assetsDirectory_ {};
-    // The branches that trigger builds. A value of * indicates all branches. Multiple specific branches are separated by commas.
+    // The branches that trigger the build. An asterisk (*) indicates all branches. Multiple specific branches are separated by commas.
     shared_ptr<string> buildBranches_ {};
     // The build command.
     shared_ptr<string> buildCommand_ {};
-    // The creation time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
     // The environment variables.
     shared_ptr<map<string, string>> environmentVariables_ {};
     // The Git account ID.
     shared_ptr<int64_t> gitAccountId_ {};
     // The Git account type. Valid values:
-    // - User: individual account.
-    // - Organization: organization account.
+    // - User: Individual account.
+    // - Organization: Organization account.
     shared_ptr<string> gitAccountType_ {};
     // The Git platform.
     shared_ptr<string> gitPlatform_ {};
@@ -242,13 +242,13 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The root directory.
     shared_ptr<string> rootDirectory_ {};
-    // The ER build configuration ID.
+    // The ID of the ER build configuration.
     shared_ptr<int64_t> routineBuildConfigurationId_ {};
-    // The ER entry file path.
+    // The path to the ER entry file.
     shared_ptr<string> routineEntry_ {};
     // The ER name.
     shared_ptr<string> routineName_ {};
-    // The modification time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> updateTime_ {};
   };
 

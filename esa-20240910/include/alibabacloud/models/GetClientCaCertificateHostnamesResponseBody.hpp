@@ -80,13 +80,13 @@ namespace Models
   protected:
     // The domain names.
     shared_ptr<vector<string>> hostnames_ {};
-    // The client CA certificate ID.
+    // The ID of the client CA certificate.
     shared_ptr<string> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+    // The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
     shared_ptr<int64_t> siteId_ {};
-    // The site name.
+    // The name of the site.
     shared_ptr<string> siteName_ {};
   };
 

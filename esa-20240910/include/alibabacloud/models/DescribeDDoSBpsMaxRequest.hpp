@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The protection region. If this parameter is not specified, the default value global is used. Valid values:
+    // The protection region. If you do not specify this parameter, the default value global is used. Valid values:
     // 
     // - domestic: the Chinese mainland.
     // 
@@ -74,15 +74,15 @@ namespace Models
     // 
     // - global: global.
     shared_ptr<string> coverage_ {};
-    // The end of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+    // The end time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     // 
     // >The end time must be later than the start time.
     shared_ptr<string> endTime_ {};
-    // The site ID, which can be obtained by calling the [ListSites](url) operation.
+    // The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The beginning of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+    // The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

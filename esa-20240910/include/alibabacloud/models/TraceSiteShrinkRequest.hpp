@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The HTTP request body.
     shared_ptr<string> bodyShrink_ {};
-    // The environment context. This parameter is optional.
+    // The context information. This parameter is optional.
     shared_ptr<string> contextShrink_ {};
     // The cookie parameters.
     shared_ptr<string> cookiesShrink_ {};
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<string> method_ {};
     // The HTTP protocol.
     shared_ptr<string> protocol_ {};
-    // The URL of the request.
+    // The request URL.
     // 
     // This parameter is required.
     shared_ptr<string> url_ {};

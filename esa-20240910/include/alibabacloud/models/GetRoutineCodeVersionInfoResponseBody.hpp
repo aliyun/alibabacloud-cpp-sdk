@@ -146,7 +146,7 @@ namespace Models
 
 
   protected:
-    // The build ID of the code.
+    // The ID of the code build.
     shared_ptr<int64_t> buildId_ {};
     // The description of the code version.
     shared_ptr<string> codeDescription_ {};
@@ -154,13 +154,13 @@ namespace Models
     shared_ptr<string> codeVersion_ {};
     // The list of configuration items for the code version.
     shared_ptr<GetRoutineCodeVersionInfoResponseBody::ConfOptions> confOptions_ {};
-    // The time when the code version was created. The time follows the RFC 3339 standard in the UTC time zone.
+    // The creation time of the code version. The time follows the RFC 3339 standard and is displayed in UTC.
     shared_ptr<string> createTime_ {};
-    // The extra information of the code version. The value is in JSON string format.
+    // The additional information about the code version. The value is a JSON string.
     shared_ptr<string> extraInfo_ {};
-    // Indicates whether the code version contains Assets files.
+    // Indicates whether the code version contains asset files.
     shared_ptr<bool> hasAssets_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The status of the code version.
     shared_ptr<string> status_ {};

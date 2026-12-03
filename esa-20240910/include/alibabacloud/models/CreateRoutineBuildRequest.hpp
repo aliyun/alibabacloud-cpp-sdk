@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The OSS object URL. This parameter is required in upload mode but is not required in git mode.
+    // The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.
     shared_ptr<string> artifactUrl_ {};
-    // The name of the branch to build. This parameter is not required in upload mode but is required in git mode.
+    // The name of the branch to build. This parameter is required in Git mode and not required in upload mode.
     shared_ptr<string> branch_ {};
-    // The ER name.
+    // The name of the ER.
     // 
     // This parameter is required.
     shared_ptr<string> routineName_ {};

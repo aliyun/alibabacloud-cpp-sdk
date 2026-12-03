@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The version number of the code to publish.
     shared_ptr<string> codeVersion_ {};
-    // The environment name.
+    // The name of the environment.
     // 
     // This parameter is required.
     shared_ptr<string> env_ {};

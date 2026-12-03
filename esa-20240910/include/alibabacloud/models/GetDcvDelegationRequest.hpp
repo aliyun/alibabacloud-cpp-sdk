@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+    // The site ID. You can obtain it by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) API operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

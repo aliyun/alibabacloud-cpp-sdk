@@ -232,7 +232,7 @@ namespace Models
 
 
         protected:
-          // The probe execution command.
+          // The command to run the probe.
           shared_ptr<string> command_ {};
           // The number of consecutive failed health checks for the container.
           shared_ptr<int32_t> failureThreshold_ {};
@@ -252,7 +252,7 @@ namespace Models
           shared_ptr<string> scheme_ {};
           // The number of consecutive successful health checks.
           shared_ptr<int32_t> successThreshold_ {};
-          // The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout of 5 seconds.
+          // The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout period of 5 seconds.
           shared_ptr<int32_t> timeoutSeconds_ {};
         };
 
@@ -358,15 +358,15 @@ namespace Models
 
 
         protected:
-          // The ACR image domain name.
+          // The domain name of the ACR image.
           shared_ptr<string> domain_ {};
-          // The ACR site instance ID.
+          // The instance ID of the ACR site.
           shared_ptr<string> instanceId_ {};
-          // Indicates whether the image is an enterprise-level image.
+          // Specifies whether the image is an enterprise-level image.
           shared_ptr<bool> isEnterpriseRegistry_ {};
           // The region ID.
           shared_ptr<string> regionId_ {};
-          // The image repository ID.
+          // The ID of the image repository.
           shared_ptr<string> repoId_ {};
           // The name of the image repository.
           shared_ptr<string> repoName_ {};
@@ -374,7 +374,7 @@ namespace Models
           shared_ptr<string> repoNamespace_ {};
           // The tag value.
           shared_ptr<string> tag_ {};
-          // The ACR image tag URL.
+          // The URL of the ACR image tag.
           shared_ptr<string> tagUrl_ {};
         };
 
@@ -480,7 +480,7 @@ namespace Models
       protected:
         // The ACR image information.
         shared_ptr<Containers::ACRImageInfo> ACRImageInfo_ {};
-        // The startup arguments.
+        // The startup parameters.
         shared_ptr<string> args_ {};
         // The container startup command.
         shared_ptr<string> command_ {};
@@ -488,7 +488,7 @@ namespace Models
         shared_ptr<string> envVariables_ {};
         // The image address.
         shared_ptr<string> image_ {};
-        // Indicates whether the image is an ACR image.
+        // Specifies whether the image is an ACR image.
         shared_ptr<bool> isACRImage_ {};
         // The version name.
         shared_ptr<string> name_ {};
@@ -502,7 +502,7 @@ namespace Models
         shared_ptr<string> probeType_ {};
         // The specifications.
         shared_ptr<string> spec_ {};
-        // The container storage specifications.
+        // The storage specifications of the container.
         shared_ptr<string> storage_ {};
       };
 
@@ -584,25 +584,25 @@ namespace Models
     protected:
       // The application ID.
       shared_ptr<string> appId_ {};
-      // The list of images to be deployed for this version.
+      // The list of images to be deployed for the version.
       shared_ptr<vector<Version::Containers>> containers_ {};
-      // The creation time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The creation time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The last publish time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The last release time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> lastPublishTime_ {};
       // The version name.
       shared_ptr<string> name_ {};
-      // The publish time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The release time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> publishTime_ {};
       // The remarks.
       shared_ptr<string> remarks_ {};
       // The status of the current version. Valid values:
       // 
-      // - **created**: Created.
-      // - **failed**: Creation failed.
-      // - **creating**: Being created.
+      // - **created**: The version is created.
+      // - **failed**: The version fails to be created.
+      // - **creating**: The version is being created.
       shared_ptr<string> status_ {};
-      // The last modification time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The last modification time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> updateTime_ {};
       // The ID of the created version.
       shared_ptr<string> versionId_ {};

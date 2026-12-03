@@ -114,17 +114,17 @@ namespace Models
 
 
     protected:
-      // The bot protection edition. If this parameter is empty, no bot protection instance is purchased in the plan. If a value is returned, a bot protection instance is purchased in the plan. Valid values:
+      // The Bot management instance level. If this parameter is empty, no Bot management instance is purchased in the plan. If a value is returned, a Bot management instance is purchased in the plan. Valid values:
       // 
       // - enterprise_bot: Web edition.
       // 
       // - enterprise_bot_with_app: App edition.
       shared_ptr<string> botInstanceLevel_ {};
-      // The creation time of the instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The creation time of the instance. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.
       shared_ptr<string> createTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The scheduled release time. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The scheduled release time. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.
       shared_ptr<string> reserveReleaseTime_ {};
       // The ID of the associated site plan instance.
       shared_ptr<string> siteInstanceId_ {};
@@ -183,7 +183,7 @@ namespace Models
 
 
   protected:
-    // The instances that meet the query conditions for the user.
+    // The instances that meet the specified conditions.
     shared_ptr<vector<ListBotInstancesResponseBody::InstanceInfo>> instanceInfo_ {};
     // The current page number, which is the same as the PageNumber request parameter.
     shared_ptr<int32_t> pageNumber_ {};

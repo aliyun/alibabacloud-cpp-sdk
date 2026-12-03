@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+    // The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};
-    // The site version number to be cloned.
+    // The version number of the source site version.
     // 
     // This parameter is required.
     shared_ptr<int32_t> siteVersion_ {};

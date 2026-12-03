@@ -170,41 +170,41 @@ namespace Models
 
 
   protected:
-    // The static resource directory.
+    // The static asset directory.
     shared_ptr<string> assetsDirectory_ {};
-    // The branches that trigger a build. Set this parameter to * for all branches. To specify multiple branches, separate branch names with commas.
+    // The branches that trigger a build. Specify an asterisk (*) to include all branches, or separate multiple specific branch names with commas.
     shared_ptr<string> buildBranches_ {};
     // The build command.
     shared_ptr<string> buildCommand_ {};
     // The environment variables.
     shared_ptr<map<string, string>> environmentVariables_ {};
-    // The Git account ID.
+    // The ID of the Git account.
     shared_ptr<int64_t> gitAccountId_ {};
     // The Git platform. Valid values: github, gitee, and upload.
     shared_ptr<string> gitPlatform_ {};
-    // The install command.
+    // The installation command.
     shared_ptr<string> installCommand_ {};
     // Specifies whether the repository is private. Valid values:
-    // - true: The repository is private.
-    // - false: The repository is not private.
+    // - true: Yes.
+    // - false: No.
     shared_ptr<bool> isPrivate_ {};
-    // The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+    // The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
     // 
     // This parameter is required.
     shared_ptr<string> nodeVersion_ {};
-    // The production branch name.
+    // The name of the production branch.
     shared_ptr<string> productionBranch_ {};
-    // The repository name.
+    // The name of the repository.
     shared_ptr<string> repository_ {};
     // The root directory.
     shared_ptr<string> rootDirectory_ {};
-    // The ER entry file path.
+    // The path to the Edge Routine entry file.
     shared_ptr<string> routineEntry_ {};
-    // The ER name.
+    // The name of the Edge Routine.
     // 
     // This parameter is required.
     shared_ptr<string> routineName_ {};
-    // The build template name.
+    // The name of the build template.
     shared_ptr<string> templateName_ {};
   };
 

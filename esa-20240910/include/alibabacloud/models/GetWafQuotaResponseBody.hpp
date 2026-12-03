@@ -104,7 +104,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether slider CAPTCHA pages are enabled.
+        // The switch for slider CAPTCHA pages.
         shared_ptr<bool> enable_ {};
         // The quantity quota for slider CAPTCHA pages.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
@@ -152,7 +152,7 @@ namespace Models
       protected:
         // Indicates whether the scenario-specific protection feature is enabled.
         shared_ptr<bool> enable_ {};
-        // The total quantity quota for scenario-specific protection rules.
+        // The total quantity quota of allowed scenario-specific protection rules.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
       };
 
@@ -207,11 +207,11 @@ namespace Models
 
 
       protected:
-        // The object that contains quota information for each Content-Type in custom response pages.
+        // The object that contains the quota information for each Content-Type in custom response pages.
         shared_ptr<map<string, QuotaPageContentTypesValue>> contentTypes_ {};
         // Indicates whether custom response pages are enabled.
         shared_ptr<bool> enable_ {};
-        // The total quantity quota for custom response pages.
+        // The total quantity quota of allowed custom response pages.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
       };
 
@@ -257,7 +257,7 @@ namespace Models
       protected:
         // Indicates whether WAF managed rule groups are enabled.
         shared_ptr<bool> enable_ {};
-        // The total quantity quota for WAF managed rule groups.
+        // The total quantity quota of allowed WAF managed rule groups.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
       };
 
@@ -336,13 +336,13 @@ namespace Models
       protected:
         // Indicates whether custom lists are enabled.
         shared_ptr<bool> enable_ {};
-        // The object that contains quota information for each item type in custom lists.
+        // The object that contains the quota information for each item type in custom lists.
         shared_ptr<map<string, QuotaListItemsValue>> items_ {};
-        // The quantity quota for items in each custom list.
+        // The quantity quota of allowed items in each custom list.
         shared_ptr<WafQuotaInteger> numberItemsPerList_ {};
-        // The total quantity quota for items across all custom lists.
+        // The total quantity quota of allowed items across all custom lists.
         shared_ptr<WafQuotaInteger> numberItemsTotal_ {};
-        // The total quantity quota for custom lists.
+        // The total quantity quota of allowed custom lists.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
       };
 
@@ -388,7 +388,7 @@ namespace Models
       protected:
         // Indicates whether CAPTCHA rules are enabled.
         shared_ptr<bool> enable_ {};
-        // The total quantity quota for CAPTCHA rules.
+        // The total quantity quota of allowed CAPTCHA rules.
         shared_ptr<WafQuotaInteger> numberTotal_ {};
       };
 
@@ -457,7 +457,7 @@ namespace Models
       shared_ptr<Quota::ManagedRulesGroup> managedRulesGroup_ {};
       // The quota information for custom response pages.
       shared_ptr<Quota::Page> page_ {};
-      // The quota information for scenario-specific protection rules.
+      // The quota information for scenario-specific protection.
       shared_ptr<Quota::ScenePolicy> scenePolicy_ {};
       // The quota information for slider CAPTCHA pages.
       shared_ptr<Quota::SliderCaptchaPage> sliderCaptchaPage_ {};

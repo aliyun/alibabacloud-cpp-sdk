@@ -109,9 +109,9 @@ namespace Models
     // - global: Queries global configurations.
     // - rule: Queries rule configurations.
     // 
-    // This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the FunctionName parameter is specified.
+    // This parameter is optional. If you do not specify this parameter, the system does not distinguish between global and rule configurations. This parameter takes effect only when the FunctionName parameter is specified.
     shared_ptr<string> configType_ {};
-    // The name of the feature function.
+    // The name of the function.
     shared_ptr<string> functionName_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
@@ -119,7 +119,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The rule name. You can use this parameter to query the rule whose name matches the specified value. This parameter takes effect only when the FunctionName parameter is specified.
     shared_ptr<string> ruleName_ {};
-    // The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+    // The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> siteId_ {};

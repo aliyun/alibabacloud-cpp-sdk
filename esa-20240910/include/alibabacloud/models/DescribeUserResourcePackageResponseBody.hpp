@@ -207,30 +207,30 @@ namespace Models
       // The commodity code of the resource plan.
       shared_ptr<string> commodityCode_ {};
       // The current remaining capacity of the instance.
-      // - Unit for traffic plans: Byte.
+      // - Unit for data transfer plans: bytes.
       // 
-      // - Unit for request plans: count.
+      // - Unit for request plans: requests.
       shared_ptr<string> currCapacity_ {};
-      // The base unit of the current remaining capacity of the instance.
+      // The unit of the current remaining capacity of the instance.
       shared_ptr<string> currCapacityBaseUnit_ {};
-      // The display unit of the current remaining capacity of the instance.
+      // The unit of the current displayed remaining capacity of the instance.
       shared_ptr<string> currCapacityShowUnit_ {};
-      // The display value of the current remaining capacity of the instance.
+      // The current displayed remaining capacity of the instance.
       shared_ptr<string> currCapacityShowValue_ {};
       // The name of the resource plan.
       shared_ptr<string> displayName_ {};
-      // The expiration time in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
+      // The expiration time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
       shared_ptr<string> endTime_ {};
       // The total capacity of the resource plan.
-      // - Unit for traffic plans: Byte.
+      // - Unit for data transfer plans: bytes.
       // 
-      // - Unit for request plans: count.
+      // - Unit for request plans: requests.
       shared_ptr<string> initCapacity_ {};
-      // The base unit of the total capacity of the resource plan.
+      // The unit of the total capacity of the resource plan.
       shared_ptr<string> initCapacityBaseUnit_ {};
-      // The display unit of the total capacity of the resource plan.
+      // The unit of the displayed total capacity of the resource plan.
       shared_ptr<string> initCapacityShowUnit_ {};
-      // The display value of the total capacity of the resource plan.
+      // The displayed total capacity of the resource plan.
       shared_ptr<string> initCapacityShowValue_ {};
       // The instance ID of the resource plan.
       shared_ptr<string> instanceId_ {};
@@ -240,7 +240,7 @@ namespace Models
       shared_ptr<string> startTime_ {};
       // The status of the resource plan.
       shared_ptr<string> status_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> templateName_ {};
     };
 

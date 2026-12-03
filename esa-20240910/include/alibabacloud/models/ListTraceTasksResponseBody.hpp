@@ -192,36 +192,34 @@ namespace Models
       shared_ptr<string> clientAddr_ {};
       // The client IP address.
       shared_ptr<string> clientIp_ {};
-      // The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.
+      // The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.
       shared_ptr<string> createTime_ {};
-      // The diagnose ID.
+      // The diagnostic ID.
       shared_ptr<string> diagnoseId_ {};
-      // The diagnose URL.
+      // The diagnostic URL.
       shared_ptr<string> diagnoseUrl_ {};
       // The domain name to be diagnosed.
       shared_ptr<string> domain_ {};
-      // The expiration time. The value is a UNIX timestamp. Unit: seconds.
+      // The expiration time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> expireTime_ {};
-      // The remaining number of available diagnostic attempts.
+      // The remaining diagnostic quota.
       shared_ptr<int64_t> remainDiagnoseTimes_ {};
       // The report generation status. Valid values:
-      // 
       // - 0: Succeeded.
       // - 1: Failed.
       // - 2: Timed out.
       // - 3: Running.
-      // - 4: Waiting.
+      // - 4: Pending.
       shared_ptr<string> state_ {};
-      // The status of the diagnose URL. Valid values:
-      // 
+      // The status of the diagnostic URL. Valid values:
       // - 1: Active.
-      // - 0: Expired.
+      // - 0: Invalid.
       shared_ptr<int64_t> status_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
-      // The time consumed to generate the report.
+      // The report generation duration.
       shared_ptr<int64_t> timeConsuming_ {};
-      // The trace ID of the diagnostic task.
+      // The diagnostic trace ID.
       shared_ptr<string> traceId_ {};
     };
 
@@ -265,13 +263,13 @@ namespace Models
 
 
   protected:
-    // The number of pages.
+    // The total number of pages.
     shared_ptr<int64_t> count_ {};
     // The returned list information.
     shared_ptr<vector<ListTraceTasksResponseBody::List>> list_ {};
     // The page number, starting from 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. Valid values: any integer from 1 to 1000.
+    // The number of entries per page. Valid values: an integer from 1 to 1000.
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

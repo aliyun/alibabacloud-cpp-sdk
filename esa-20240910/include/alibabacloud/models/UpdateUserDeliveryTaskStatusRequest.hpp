@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The method. Valid values: online and offline.
+    // The operation method. Only the Method parameter can be modified. Valid values: online and offline.
     // 
     // This parameter is required.
     shared_ptr<string> method_ {};
