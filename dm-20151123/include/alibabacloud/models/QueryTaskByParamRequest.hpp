@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The keyword for the query. If you leave this blank, all tasks are returned.
+    // The keyword. Default value: all.
     shared_ptr<string> keyWord_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: 1.
@@ -103,7 +103,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The task status. If you leave this blank, tasks in all states are returned.
+    // The status. Default value: all.
     shared_ptr<int32_t> status_ {};
   };
 

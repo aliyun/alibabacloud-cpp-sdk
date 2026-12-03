@@ -314,72 +314,84 @@ namespace Models
 
 
   protected:
-    // The CNAME verification status. Valid values: `0` (Success), `1` (Failure).
+    // The CNAME verification status. Valid values:
+    // - 0: Successful.
+    // - 1: Failed.
     shared_ptr<string> cnameAuthStatus_ {};
-    // Indicates if the CNAME host record has been modified. A value of `1` indicates a change, including reverting to the original value. A value of `0` indicates no change.
+    // Indicates whether the host record of the CNAME record is modified. Valid values:
+    // - 1: Modified. Changing the value back to the original value is also considered a modification.
+    // - 0: Not modified.
     shared_ptr<string> cnameConfirmStatus_ {};
-    // The CNAME host record.
+    // The custom part of the CNAME host record.
     shared_ptr<string> cnameRecord_ {};
-    // The time the domain name was created.
+    // The creation time in ISO 8601 UTC format, accurate to the minute.
     shared_ptr<string> createTime_ {};
-    // Indicates if this is the default domain name.
+    // Indicates whether the domain name is the default domain name. Valid values:
     // 
-    // This parameter is deprecated and always returns `0` (No).
+    // - 0: No. **[Deprecated]**
     shared_ptr<string> defaultDomain_ {};
-    // The DKIM verification status. Valid values: `0` (Verified), `1` (Not verified).
+    // The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:
+    // - 0: Passed.
+    // - 1: Failed.
     shared_ptr<string> dkimAuthStatus_ {};
-    // The public key for the DKIM record.
+    // The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.
     shared_ptr<string> dkimPublicKey_ {};
-    // The DKIM host record.
+    // The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.
     shared_ptr<string> dkimRR_ {};
-    // The length of the DKIM RSA key, such as `1024` or `2048`.
+    // The length of the RSA key used for DKIM, such as 1024 or 2048.
     shared_ptr<int32_t> dkimRsaLength_ {};
-    // The DMARC verification status. Valid values: `0` (Verified), `1` (Not verified).
+    // The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:
+    // - 0: Passed.
+    // - 1: Failed.
     shared_ptr<int32_t> dmarcAuthStatus_ {};
-    // The DMARC host record.
+    // The DMARC host record value.
     shared_ptr<string> dmarcHostRecord_ {};
     // The DMARC record value.
     shared_ptr<string> dmarcRecord_ {};
-    // The DMARC record value resolved from public DNS.
+    // The DMARC record value resolved through the public domain name.
     shared_ptr<string> dnsDmarc_ {};
-    // The MX record value resolved from public DNS.
+    // The MX record value resolved through the public domain name.
     shared_ptr<string> dnsMx_ {};
-    // The SPF record value resolved from public DNS.
+    // The SPF record value resolved through the public domain name.
     shared_ptr<string> dnsSpf_ {};
-    // The ownership record value resolved from public DNS.
+    // The ownership record value resolved through the public domain name.
     shared_ptr<string> dnsTxt_ {};
-    // The domain ID.
+    // The domain name ID.
     shared_ptr<string> domainId_ {};
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The verification status of the domain name. Valid values:
+    // The domain name status, which indicates whether the verification is successful. Valid values:
     // 
-    // - **0**: Available. The domain name is verified.
-    // 
-    // - **1**: Unavailable. The domain name failed verification.
+    // - **0**: Available. The verification is successful.
+    // - **1**: Unavailable. The verification fails.
     shared_ptr<string> domainStatus_ {};
-    // The required value for the domain ownership verification record, from the Direct Mail console.
+    // The ownership record provided by the DirectMail console.
     shared_ptr<string> domainType_ {};
+    // The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.
     shared_ptr<int32_t> domainVersion_ {};
-    // The host record for domain ownership verification.
+    // The host record.
     shared_ptr<string> hostRecord_ {};
-    // The ICP filing status. **1** indicates the filing is complete. **0** indicates no filing is found.
+    // The ICP filing status. A value of **1** indicates that the domain name is filed. A value of **0** indicates that the domain name is not filed.
     shared_ptr<string> icpStatus_ {};
-    // The MX verification status. Valid values: `0` (Success), `1` (Failure).
+    // The MX verification status. Valid values:
+    // - 0: Successful.
+    // - 1: Failed.
     shared_ptr<string> mxAuthStatus_ {};
-    // The MX record value from the Direct Mail console.
+    // The MX record value provided by the DirectMail console.
     shared_ptr<string> mxRecord_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The SPF verification status. Valid values: `0` (Success), `1` (Failure).
+    // The SPF verification status. Valid values:
+    // - 0: Successful.
+    // - 1: Failed.
     shared_ptr<string> spfAuthStatus_ {};
-    // The SPF record value from the Direct Mail console.
+    // The SPF record value provided by the DirectMail console.
     shared_ptr<string> spfRecord_ {};
-    // The complete SPF record. This parameter replaces `SpfRecord`. You can directly use the value of `SpfRecordV2` without constructing it from the value of `SpfRecord`.
+    // The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.
     shared_ptr<string> spfRecordV2_ {};
-    // The root domain.
+    // The primary domain name.
     shared_ptr<string> tlDomainName_ {};
-    // The CNAME record value from the Direct Mail console.
+    // The CNAME record value provided by the DirectMail console.
     shared_ptr<string> tracefRecord_ {};
   };
 

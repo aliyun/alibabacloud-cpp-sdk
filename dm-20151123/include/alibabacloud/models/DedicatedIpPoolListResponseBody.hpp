@@ -114,11 +114,11 @@ namespace Models
 
 
       protected:
-        // The ID of the IP address instance.
+        // The instance ID.
         shared_ptr<string> id_ {};
         // The IP address.
         shared_ptr<string> ip_ {};
-        // The ID of the Availability Zone.
+        // The zone ID.
         shared_ptr<string> zoneId_ {};
       };
 
@@ -162,13 +162,13 @@ namespace Models
 
 
     protected:
-      // The time when the IP pool was created.
+      // The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.
       shared_ptr<string> createTime_ {};
       // The ID of the IP pool.
       shared_ptr<string> id_ {};
-      // The number of source IP addresses in the IP pool.
+      // The number of source IP addresses.
       shared_ptr<int32_t> ipCount_ {};
-      // A list of IP addresses.
+      // The list of IP addresses.
       shared_ptr<vector<IpPools::Ips>> ips_ {};
       // The name of the IP pool.
       shared_ptr<string> name_ {};
@@ -223,15 +223,15 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<string> currentPage_ {};
-    // Indicates whether more results are available.
+    // Indicates whether more pages are available.
     shared_ptr<bool> hasMore_ {};
-    // A list of IP pools.
+    // The list of IP pools.
     shared_ptr<vector<DedicatedIpPoolListResponseBody::IpPools>> ipPools_ {};
-    // The number of entries on the current page.
+    // The number of entries per page.
     shared_ptr<string> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query.
+    // The total number of entries that match the query conditions.
     shared_ptr<int32_t> totalCounts_ {};
   };
 

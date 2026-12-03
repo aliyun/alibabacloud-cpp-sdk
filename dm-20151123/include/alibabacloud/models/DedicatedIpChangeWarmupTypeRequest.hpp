@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the dedicated IP address.
+    // The ID of the independent IP address, which is the same as the ID of the purchased instance.
     shared_ptr<string> id_ {};
-    // The prefetch method.
+    // The warm-up method.
     shared_ptr<string> warmupType_ {};
   };
 

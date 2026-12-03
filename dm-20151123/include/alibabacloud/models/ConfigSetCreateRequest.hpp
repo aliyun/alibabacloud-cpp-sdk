@@ -89,8 +89,14 @@ namespace Models
 
 
     protected:
+      // Specifies whether to enable the email address validation feature.
+      // 
+      // - true: Enables the feature. This is equivalent to the BASIC_ONLY mode of the ValidateEmail operation.
+      // - false: Disables the feature.
       shared_ptr<bool> enabled_ {};
+      // The list of primary validation statuses for recipient addresses to block. The system pre-validates recipient addresses before sending emails. Emails with a primary validation status in this list are rejected.
       shared_ptr<vector<string>> forbiddenStatusList_ {};
+      // The list of sub-validation statuses for recipient addresses to block. This list provides finer-grained blocking control than the primary status list. It takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any value in either list.
       shared_ptr<vector<string>> forbiddenSubStatusList_ {};
     };
 
@@ -134,13 +140,18 @@ namespace Models
 
 
   protected:
-    // The description. The description can be up to 50 characters in length.
+    // The description of the configuration set. The description can be up to 50 characters in length.
     shared_ptr<string> description_ {};
     // The ID of the associated IP pool. This parameter is optional.
     shared_ptr<string> ipPoolId_ {};
+    // Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.
+    // 
+    // - true: Falls back to the public channel. During each delivery attempt, the system excludes dedicated IPs that are throttled or blacklisted by the target mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the mailbox provider, the system automatically uses the public channel to ensure the delivery success rate. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.
+    // - false: Does not fall back to the public channel. The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blacklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.
     shared_ptr<bool> isPublicChannelBackoff_ {};
-    // The configuration name. This parameter is required. The name can be up to 50 characters in length and must be unique.
+    // The name of the configuration set. This parameter is required. The name can be up to 50 characters in length and must be unique.
     shared_ptr<string> name_ {};
+    // The options for the email address validation feature.
     shared_ptr<ConfigSetCreateRequest::ValidationOption> validationOption_ {};
   };
 

@@ -79,7 +79,7 @@ namespace Models
 
 
     protected:
-      // The ID of the purchased instance.
+      // The instance ID of the purchased instance.
       shared_ptr<string> id_ {};
       // The IP address.
       shared_ptr<string> ip_ {};
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The IP addresses that are not added to an IP pool.
+    // The information about the IP addresses that are not added to the IP pool.
     shared_ptr<vector<DedicatedIpNonePoolListResponseBody::Ips>> ips_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

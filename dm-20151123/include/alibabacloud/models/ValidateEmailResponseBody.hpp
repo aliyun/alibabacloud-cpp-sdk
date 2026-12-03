@@ -94,21 +94,21 @@ namespace Models
 
 
   protected:
-    // The domain part of the email address parsed from syntax validation (converted to lowercase).
+    // The domain part of the email address parsed through syntax validation. The value is converted to lowercase.
     shared_ptr<string> domainPart_ {};
-    // Indicates whether the address is a free mailbox.
+    // Indicates whether the address is a free email address.
     shared_ptr<bool> isFreeMail_ {};
-    // The local part of the email address parsed from syntax validation (converted to lowercase with the plus-sign portion removed).
+    // The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.
     shared_ptr<string> localPart_ {};
-    // The email provider classification of the address.
+    // The email provider category of the address.
     shared_ptr<string> provider_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The email address status obtained from validation.
+    // The status of the validated email address.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};
-    // The email address sub-status obtained from validation, which provides a detailed description of the status.
+    // The substatus of the validated email address, which provides a detailed description of the status.
     // 
     // This parameter is required.
     shared_ptr<string> subStatus_ {};

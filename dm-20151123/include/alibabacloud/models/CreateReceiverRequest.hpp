@@ -84,14 +84,14 @@ namespace Models
 
 
   protected:
-    // List description.
+    // The description of the list.
     shared_ptr<string> desc_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // List alias, an email address less than 30 characters long.
+    // The alias of the list. The alias must be an email address less than 30 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> receiversAlias_ {};
-    // List name, must be unique, with a length of 1-30 characters.
+    // The name of the list. The name must be unique and 1 to 30 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> receiversName_ {};

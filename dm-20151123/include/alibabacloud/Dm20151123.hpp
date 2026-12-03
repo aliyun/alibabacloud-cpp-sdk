@@ -23,7 +23,7 @@ namespace Dm20151123
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Add IP Protection Information
+       * @summary Adds an IP address whitelist.
        *
        * @param request AddIpfilterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -32,7 +32,7 @@ namespace Dm20151123
       Models::AddIpfilterResponse addIpfilterWithOptions(const Models::AddIpfilterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Add IP Protection Information
+       * @summary Adds an IP address whitelist.
        *
        * @param request AddIpfilterRequest
        * @return AddIpfilterResponse
@@ -40,7 +40,7 @@ namespace Dm20151123
       Models::AddIpfilterResponse addIpfilter(const Models::AddIpfilterRequest &request);
 
       /**
-       * @summary Verify Reply Address
+       * @summary Verifies a reply-to address.
        *
        * @param request ApproveReplyMailAddressRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -49,7 +49,7 @@ namespace Dm20151123
       Models::ApproveReplyMailAddressResponse approveReplyMailAddressWithOptions(const Models::ApproveReplyMailAddressRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Verify Reply Address
+       * @summary Verifies a reply-to address.
        *
        * @param request ApproveReplyMailAddressRequest
        * @return ApproveReplyMailAddressResponse
@@ -57,7 +57,7 @@ namespace Dm20151123
       Models::ApproveReplyMailAddressResponse approveReplyMailAddress(const Models::ApproveReplyMailAddressRequest &request);
 
       /**
-       * @summary Sends emails in batches.
+       * @summary Sends bulk emails.
        *
        * @param tmpReq BatchSendMailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -66,7 +66,7 @@ namespace Dm20151123
       Models::BatchSendMailResponse batchSendMailWithOptions(const Models::BatchSendMailRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sends emails in batches.
+       * @summary Sends bulk emails.
        *
        * @param request BatchSendMailRequest
        * @return BatchSendMailResponse
@@ -108,7 +108,7 @@ namespace Dm20151123
       Models::CheckDisposableResponse checkDisposable(const Models::CheckDisposableRequest &request);
 
       /**
-       * @summary Check Domain Status
+       * @summary Verifies a domain name.
        *
        * @param request CheckDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -117,7 +117,7 @@ namespace Dm20151123
       Models::CheckDomainResponse checkDomainWithOptions(const Models::CheckDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Check Domain Status
+       * @summary Verifies a domain name.
        *
        * @param request CheckDomainRequest
        * @return CheckDomainResponse
@@ -125,7 +125,9 @@ namespace Dm20151123
       Models::CheckDomainResponse checkDomain(const Models::CheckDomainRequest &request);
 
       /**
-       * @summary Validate Reply-To Address
+       * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
+       *
+       * @summary Verifies a reply-to address by sending an email.
        *
        * @param request CheckReplyToMailAddressRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -134,7 +136,9 @@ namespace Dm20151123
       Models::CheckReplyToMailAddressResponse checkReplyToMailAddressWithOptions(const Models::CheckReplyToMailAddressRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Validate Reply-To Address
+       * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
+       *
+       * @summary Verifies a reply-to address by sending an email.
        *
        * @param request CheckReplyToMailAddressRequest
        * @return CheckReplyToMailAddressResponse
@@ -142,7 +146,7 @@ namespace Dm20151123
       Models::CheckReplyToMailAddressResponse checkReplyToMailAddress(const Models::CheckReplyToMailAddressRequest &request);
 
       /**
-       * @summary Disassociates a sender address from a configuration set.
+       * @summary Dissociates a sender address from a configuration set.
        *
        * @param request ConfigSetCancelRelationFromAddressRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -151,7 +155,7 @@ namespace Dm20151123
       Models::ConfigSetCancelRelationFromAddressResponse configSetCancelRelationFromAddressWithOptions(const Models::ConfigSetCancelRelationFromAddressRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disassociates a sender address from a configuration set.
+       * @summary Dissociates a sender address from a configuration set.
        *
        * @param request ConfigSetCancelRelationFromAddressRequest
        * @return ConfigSetCancelRelationFromAddressResponse
@@ -159,7 +163,7 @@ namespace Dm20151123
       Models::ConfigSetCancelRelationFromAddressResponse configSetCancelRelationFromAddress(const Models::ConfigSetCancelRelationFromAddressRequest &request);
 
       /**
-       * @summary Creates a configuration set. A maximum of 100 configuration sets can be created.
+       * @summary Creates a configuration set. The maximum number of configuration sets is 100.
        *
        * @param tmpReq ConfigSetCreateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -168,7 +172,7 @@ namespace Dm20151123
       Models::ConfigSetCreateResponse configSetCreateWithOptions(const Models::ConfigSetCreateRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a configuration set. A maximum of 100 configuration sets can be created.
+       * @summary Creates a configuration set. The maximum number of configuration sets is 100.
        *
        * @param request ConfigSetCreateRequest
        * @return ConfigSetCreateResponse
@@ -176,7 +180,7 @@ namespace Dm20151123
       Models::ConfigSetCreateResponse configSetCreate(const Models::ConfigSetCreateRequest &request);
 
       /**
-       * @summary Deletes configuration sets.
+       * @summary Deletes one or more configuration sets.
        *
        * @param request ConfigSetDeleteRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -185,7 +189,7 @@ namespace Dm20151123
       Models::ConfigSetDeleteResponse configSetDeleteWithOptions(const Models::ConfigSetDeleteRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes configuration sets.
+       * @summary Deletes one or more configuration sets.
        *
        * @param request ConfigSetDeleteRequest
        * @return ConfigSetDeleteResponse
@@ -210,7 +214,7 @@ namespace Dm20151123
       Models::ConfigSetDetailResponse configSetDetail(const Models::ConfigSetDetailRequest &request);
 
       /**
-       * @summary Lists configuration sets.
+       * @summary Lists the configuration sets.
        *
        * @param request ConfigSetListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -219,7 +223,7 @@ namespace Dm20151123
       Models::ConfigSetListResponse configSetListWithOptions(const Models::ConfigSetListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists configuration sets.
+       * @summary Lists the configuration sets.
        *
        * @param request ConfigSetListRequest
        * @return ConfigSetListResponse
@@ -261,7 +265,7 @@ namespace Dm20151123
       Models::ConfigSetUpdateResponse configSetUpdate(const Models::ConfigSetUpdateRequest &request);
 
       /**
-       * @summary Create Domain
+       * @summary Creates a domain name.
        *
        * @param request CreateDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -270,7 +274,7 @@ namespace Dm20151123
       Models::CreateDomainResponse createDomainWithOptions(const Models::CreateDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create Domain
+       * @summary Creates a domain name.
        *
        * @param request CreateDomainRequest
        * @return CreateDomainResponse
@@ -295,7 +299,7 @@ namespace Dm20151123
       Models::CreateMailAddressResponse createMailAddress(const Models::CreateMailAddressRequest &request);
 
       /**
-       * @summary Create Receiver List
+       * @summary Creates a recipient list.
        *
        * @param request CreateReceiverRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -304,7 +308,7 @@ namespace Dm20151123
       Models::CreateReceiverResponse createReceiverWithOptions(const Models::CreateReceiverRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create Receiver List
+       * @summary Creates a recipient list.
        *
        * @param request CreateReceiverRequest
        * @return CreateReceiverResponse
@@ -329,13 +333,13 @@ namespace Dm20151123
       Models::CreateTagResponse createTag(const Models::CreateTagRequest &request);
 
       /**
-       * @summary Creates a new mail template in DirectMail.
+       * @summary Creates a new email template in DirectMail.
        *
-       * @description ## Description
-       * - Set the **templateType** parameter to `0` to create a mail template.
-       * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-       * - The template name (`templateName`) must be unique within an account.
-       * - Newly created templates have a default status of `pending approval`.
+       * @description ## Request description
+       * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+       * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+       * - The template name (`templateName`) must be unique within the same account.
+       * - The default status of a newly created template is Pending Review.
        *
        * @param request CreateTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -344,13 +348,13 @@ namespace Dm20151123
       Models::CreateTemplateResponse createTemplateWithOptions(const Models::CreateTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a new mail template in DirectMail.
+       * @summary Creates a new email template in DirectMail.
        *
-       * @description ## Description
-       * - Set the **templateType** parameter to `0` to create a mail template.
-       * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-       * - The template name (`templateName`) must be unique within an account.
-       * - Newly created templates have a default status of `pending approval`.
+       * @description ## Request description
+       * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+       * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+       * - The template name (`templateName`) must be unique within the same account.
+       * - The default status of a newly created template is Pending Review.
        *
        * @param request CreateTemplateRequest
        * @return CreateTemplateResponse
@@ -375,7 +379,7 @@ namespace Dm20151123
       Models::CreateUserSuppressionResponse createUserSuppression(const Models::CreateUserSuppressionRequest &request);
 
       /**
-       * @summary Sets auto-renewal for a dedicated IP address.
+       * @summary Configures auto-renewal for an IP address.
        *
        * @param request DedicatedIpAutoRenewalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -384,7 +388,7 @@ namespace Dm20151123
       Models::DedicatedIpAutoRenewalResponse dedicatedIpAutoRenewalWithOptions(const Models::DedicatedIpAutoRenewalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets auto-renewal for a dedicated IP address.
+       * @summary Configures auto-renewal for an IP address.
        *
        * @param request DedicatedIpAutoRenewalRequest
        * @return DedicatedIpAutoRenewalResponse
@@ -392,7 +396,7 @@ namespace Dm20151123
       Models::DedicatedIpAutoRenewalResponse dedicatedIpAutoRenewal(const Models::DedicatedIpAutoRenewalRequest &request);
 
       /**
-       * @summary Updates the prefetch method for a dedicated IP address.
+       * @summary Updates the warm-up method for a purchased IP address.
        *
        * @param request DedicatedIpChangeWarmupTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -401,7 +405,7 @@ namespace Dm20151123
       Models::DedicatedIpChangeWarmupTypeResponse dedicatedIpChangeWarmupTypeWithOptions(const Models::DedicatedIpChangeWarmupTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the prefetch method for a dedicated IP address.
+       * @summary Updates the warm-up method for a purchased IP address.
        *
        * @param request DedicatedIpChangeWarmupTypeRequest
        * @return DedicatedIpChangeWarmupTypeResponse
@@ -409,7 +413,7 @@ namespace Dm20151123
       Models::DedicatedIpChangeWarmupTypeResponse dedicatedIpChangeWarmupType(const Models::DedicatedIpChangeWarmupTypeRequest &request);
 
       /**
-       * @summary Lists purchased IPs.
+       * @summary Lists the purchased IP addresses.
        *
        * @param request DedicatedIpListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -418,7 +422,7 @@ namespace Dm20151123
       Models::DedicatedIpListResponse dedicatedIpListWithOptions(const Models::DedicatedIpListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists purchased IPs.
+       * @summary Lists the purchased IP addresses.
        *
        * @param request DedicatedIpListRequest
        * @return DedicatedIpListResponse
@@ -426,7 +430,7 @@ namespace Dm20151123
       Models::DedicatedIpListResponse dedicatedIpList(const Models::DedicatedIpListRequest &request);
 
       /**
-       * @summary Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+       * @summary Lists the IP addresses that are not added to the IP pool for IP pool configuration.
        *
        * @param runtime runtime options for this request RuntimeOptions
        * @return DedicatedIpNonePoolListResponse
@@ -434,14 +438,14 @@ namespace Dm20151123
       Models::DedicatedIpNonePoolListResponse dedicatedIpNonePoolListWithOptions(const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+       * @summary Lists the IP addresses that are not added to the IP pool for IP pool configuration.
        *
        * @return DedicatedIpNonePoolListResponse
        */
       Models::DedicatedIpNonePoolListResponse dedicatedIpNonePoolList();
 
       /**
-       * @summary Creates a dedicated IP pool.
+       * @summary Creates an IP address pool.
        *
        * @param request DedicatedIpPoolCreateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -450,7 +454,7 @@ namespace Dm20151123
       Models::DedicatedIpPoolCreateResponse dedicatedIpPoolCreateWithOptions(const Models::DedicatedIpPoolCreateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a dedicated IP pool.
+       * @summary Creates an IP address pool.
        *
        * @param request DedicatedIpPoolCreateRequest
        * @return DedicatedIpPoolCreateResponse
@@ -458,7 +462,7 @@ namespace Dm20151123
       Models::DedicatedIpPoolCreateResponse dedicatedIpPoolCreate(const Models::DedicatedIpPoolCreateRequest &request);
 
       /**
-       * @summary Deletes a dedicated IP pool.
+       * @summary Deletes an IP pool.
        *
        * @param request DedicatedIpPoolDeleteRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -467,7 +471,7 @@ namespace Dm20151123
       Models::DedicatedIpPoolDeleteResponse dedicatedIpPoolDeleteWithOptions(const Models::DedicatedIpPoolDeleteRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a dedicated IP pool.
+       * @summary Deletes an IP pool.
        *
        * @param request DedicatedIpPoolDeleteRequest
        * @return DedicatedIpPoolDeleteResponse
@@ -492,7 +496,7 @@ namespace Dm20151123
       Models::DedicatedIpPoolListResponse dedicatedIpPoolList(const Models::DedicatedIpPoolListRequest &request);
 
       /**
-       * @summary Updates an IP pool.
+       * @summary Updates an IP address pool.
        *
        * @param request DedicatedIpPoolUpdateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -501,7 +505,7 @@ namespace Dm20151123
       Models::DedicatedIpPoolUpdateResponse dedicatedIpPoolUpdateWithOptions(const Models::DedicatedIpPoolUpdateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates an IP pool.
+       * @summary Updates an IP address pool.
        *
        * @param request DedicatedIpPoolUpdateRequest
        * @return DedicatedIpPoolUpdateResponse
@@ -543,7 +547,7 @@ namespace Dm20151123
       Models::DeleteInvalidAddressResponse deleteInvalidAddress(const Models::DeleteInvalidAddressRequest &request);
 
       /**
-       * @summary Delete IP Protection Information
+       * @summary Deletes IP protection information.
        *
        * @param request DeleteIpfilterByEdmIdRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -552,7 +556,7 @@ namespace Dm20151123
       Models::DeleteIpfilterByEdmIdResponse deleteIpfilterByEdmIdWithOptions(const Models::DeleteIpfilterByEdmIdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Delete IP Protection Information
+       * @summary Deletes IP protection information.
        *
        * @param request DeleteIpfilterByEdmIdRequest
        * @return DeleteIpfilterByEdmIdResponse
@@ -645,7 +649,7 @@ namespace Dm20151123
       Models::DeleteTemplateResponse deleteTemplate(const Models::DeleteTemplateRequest &request);
 
       /**
-       * @summary Deletes the verification file after the verification process is complete.
+       * @summary Deletes the check file after the check is complete.
        *
        * @param request DeleteValidateFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -654,7 +658,7 @@ namespace Dm20151123
       Models::DeleteValidateFileResponse deleteValidateFileWithOptions(const Models::DeleteValidateFileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the verification file after the verification process is complete.
+       * @summary Deletes the check file after the check is complete.
        *
        * @param request DeleteValidateFileRequest
        * @return DeleteValidateFileResponse
@@ -679,7 +683,7 @@ namespace Dm20151123
       Models::DescAccountSummaryResponse descAccountSummary(const Models::DescAccountSummaryRequest &request);
 
       /**
-       * @summary Configure the domain name.
+       * @summary Configures a domain name.
        *
        * @param request DescDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -688,7 +692,7 @@ namespace Dm20151123
       Models::DescDomainResponse descDomainWithOptions(const Models::DescDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configure the domain name.
+       * @summary Configures a domain name.
        *
        * @param request DescDomainRequest
        * @return DescDomainResponse
@@ -832,7 +836,7 @@ namespace Dm20151123
       Models::GetSuppressionListLevelResponse getSuppressionListLevel(const Models::GetSuppressionListLevelRequest &request);
 
       /**
-       * @summary Email Tracking retrieves data on sent emails.
+       * @summary Retrieves sending data for email tracking.
        *
        * @param request GetTrackListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -841,7 +845,7 @@ namespace Dm20151123
       Models::GetTrackListResponse getTrackListWithOptions(const Models::GetTrackListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Email Tracking retrieves data on sent emails.
+       * @summary Retrieves sending data for email tracking.
        *
        * @param request GetTrackListRequest
        * @return GetTrackListResponse
@@ -849,7 +853,7 @@ namespace Dm20151123
       Models::GetTrackListResponse getTrackList(const Models::GetTrackListRequest &request);
 
       /**
-       * @summary Retrieves email tracking data that meets specified conditions.
+       * @summary Retrieves the sending data for email tracking under specified conditions.
        *
        * @param request GetTrackListByMailFromAndTagNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -858,7 +862,7 @@ namespace Dm20151123
       Models::GetTrackListByMailFromAndTagNameResponse getTrackListByMailFromAndTagNameWithOptions(const Models::GetTrackListByMailFromAndTagNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves email tracking data that meets specified conditions.
+       * @summary Retrieves the sending data for email tracking under specified conditions.
        *
        * @param request GetTrackListByMailFromAndTagNameRequest
        * @return GetTrackListByMailFromAndTagNameResponse
@@ -1085,9 +1089,9 @@ namespace Dm20151123
       Models::QueryDomainByParamResponse queryDomainByParam(const Models::QueryDomainByParamRequest &request);
 
       /**
-       * @summary NextStart changed to string
+       * @summary Retrieves invalid address information.
        *
-       * @description Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+       * @description Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
        *
        * @param request QueryInvalidAddressRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1096,9 +1100,9 @@ namespace Dm20151123
       Models::QueryInvalidAddressResponse queryInvalidAddressWithOptions(const Models::QueryInvalidAddressRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary NextStart changed to string
+       * @summary Retrieves invalid address information.
        *
-       * @description Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+       * @description Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
        *
        * @param request QueryInvalidAddressRequest
        * @return QueryInvalidAddressResponse
@@ -1157,7 +1161,7 @@ namespace Dm20151123
       Models::QueryReceiverDetailResponse queryReceiverDetail(const Models::QueryReceiverDetailRequest &request);
 
       /**
-       * @summary Call QueryTagByParam to retrieve tags.
+       * @summary Retrieves tags.
        *
        * @param request QueryTagByParamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1166,7 +1170,7 @@ namespace Dm20151123
       Models::QueryTagByParamResponse queryTagByParamWithOptions(const Models::QueryTagByParamRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call QueryTagByParam to retrieve tags.
+       * @summary Retrieves tags.
        *
        * @param request QueryTagByParamRequest
        * @return QueryTagByParamResponse
@@ -1174,7 +1178,7 @@ namespace Dm20151123
       Models::QueryTagByParamResponse queryTagByParam(const Models::QueryTagByParamRequest &request);
 
       /**
-       * @summary Queries tasks based on specified parameters.
+       * @summary Queries tasks.
        *
        * @param request QueryTaskByParamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1183,7 +1187,7 @@ namespace Dm20151123
       Models::QueryTaskByParamResponse queryTaskByParamWithOptions(const Models::QueryTaskByParamRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries tasks based on specified parameters.
+       * @summary Queries tasks.
        *
        * @param request QueryTaskByParamRequest
        * @return QueryTaskByParamResponse
@@ -1191,9 +1195,9 @@ namespace Dm20151123
       Models::QueryTaskByParamResponse queryTaskByParam(const Models::QueryTaskByParamRequest &request);
 
       /**
-       * @summary Queries template list information by paging.
+       * @summary Queries the template list information by using paging.
        *
-       * @description Queries template list information by paging.
+       * @description Queries the template list information by using paging.
        *
        * @param request QueryTemplateByParamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1202,9 +1206,9 @@ namespace Dm20151123
       Models::QueryTemplateByParamResponse queryTemplateByParamWithOptions(const Models::QueryTemplateByParamRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries template list information by paging.
+       * @summary Queries the template list information by using paging.
        *
-       * @description Queries template list information by paging.
+       * @description Queries the template list information by using paging.
        *
        * @param request QueryTemplateByParamRequest
        * @return QueryTemplateByParamResponse
@@ -1212,7 +1216,7 @@ namespace Dm20151123
       Models::QueryTemplateByParamResponse queryTemplateByParam(const Models::QueryTemplateByParamRequest &request);
 
       /**
-       * @summary Deletes system-identified and manually added addresses from the user-level suppression list.
+       * @summary Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
        *
        * @param request RemoveUserSuppressionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1221,7 +1225,7 @@ namespace Dm20151123
       Models::RemoveUserSuppressionResponse removeUserSuppressionWithOptions(const Models::RemoveUserSuppressionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes system-identified and manually added addresses from the user-level suppression list.
+       * @summary Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
        *
        * @param request RemoveUserSuppressionRequest
        * @return RemoveUserSuppressionResponse
@@ -1229,7 +1233,7 @@ namespace Dm20151123
       Models::RemoveUserSuppressionResponse removeUserSuppression(const Models::RemoveUserSuppressionRequest &request);
 
       /**
-       * @summary Create a single recipient.
+       * @summary Creates a single recipient.
        *
        * @param request SaveReceiverDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1238,7 +1242,7 @@ namespace Dm20151123
       Models::SaveReceiverDetailResponse saveReceiverDetailWithOptions(const Models::SaveReceiverDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create a single recipient.
+       * @summary Creates a single recipient.
        *
        * @param request SaveReceiverDetailRequest
        * @return SaveReceiverDetailResponse
@@ -1299,7 +1303,7 @@ namespace Dm20151123
       Models::SenderStatisticsByTagNameAndBatchIDResponse senderStatisticsByTagNameAndBatchID(const Models::SenderStatisticsByTagNameAndBatchIDRequest &request);
 
       /**
-       * @summary Queries sending details.
+       * @summary Retrieves email sending details.
        *
        * @param request SenderStatisticsDetailByParamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1308,7 +1312,7 @@ namespace Dm20151123
       Models::SenderStatisticsDetailByParamResponse senderStatisticsDetailByParamWithOptions(const Models::SenderStatisticsDetailByParamRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries sending details.
+       * @summary Retrieves email sending details.
        *
        * @param request SenderStatisticsDetailByParamRequest
        * @return SenderStatisticsDetailByParamResponse
@@ -1418,6 +1422,8 @@ namespace Dm20151123
        * @return ValidateEmailResponse
        */
       Models::ValidateEmailResponse validateEmail(const Models::ValidateEmailRequest &request);
+
+      Darabonba::Json _uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime);
   };
 } // namespace AlibabaCloud
 } // namespace Dm20151123

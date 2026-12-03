@@ -197,57 +197,49 @@ namespace Models
   protected:
     // The sender address.
     // 
-    // > If you omit this parameter, the query returns data for all sender addresses. This parameter is required if you specify the `TagName` parameter.
+    // > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
     shared_ptr<string> accountName_ {};
-    // The ID of the configuration set.
+    // The configuration set ID.
     shared_ptr<string> configSetId_ {};
-    // The dedicated IP address to query.
-    // 
-    // If this parameter is omitted, data for all dedicated IPs is returned.
+    // The dedicated IP address. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP addresses is queried by default.
     shared_ptr<string> dedicatedIp_ {};
-    // The ID of the dedicated IP pool to query.
-    // 
-    // If this parameter is omitted, data for all IP pools is returned.
+    // The ID of the dedicated IP address pool. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP address pools is queried by default.
     shared_ptr<string> dedicatedIpPoolId_ {};
+    // The sender domain name.
     shared_ptr<string> domain_ {};
-    // The end date of the query. The duration between the StartTime and EndTime cannot exceed 7 days. The format is `yyyy-MM-dd`.
+    // The end time. The time span between the start time and the end time cannot exceed 7 days. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The Email Service Provider (ESP) to query. Valid values are:
-    // 
+    // The Email Service Provider (ESP). This parameter is applicable to users with dedicated IP addresses. Valid values:
     // - gmail.com
-    // 
     // - yahoo.com
-    // 
     // - outlook.com
-    // 
     // - icloud.com
+    // - others: other ESPs not listed above.
     // 
-    // - Others: Any ESP not listed above.
-    // 
-    // If you omit this parameter, the query returns data for all ESPs.
+    // If you do not specify this parameter, data of all ESPs is queried by default.
     shared_ptr<string> esp_ {};
-    // Set this to 0 for the first query. For subsequent queries, set it to 1 to perform a paged query in chronological order. (This field is deprecated)
+    // **[Deprecated]** Set to 0 for the first query and 1 for subsequent queries. A value of 1 indicates paging in chronological order.
     shared_ptr<string> offset_ {};
-    // Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the `OffsetCreateTime` value returned in the previous response. (This field is deprecated)
+    // **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
     shared_ptr<string> offsetCreateTime_ {};
-    // (This field is deprecated)
+    // **[Deprecated]**
     shared_ptr<string> offsetCreateTimeDesc_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number to return.
+    // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<string> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start date of the query. The date must be within the last 30 days. The format is `yyyy-MM-dd`.
+    // The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
     // The tag name.
     shared_ptr<string> tagName_ {};
-    // (This field is deprecated)
+    // **[Deprecated]**
     shared_ptr<string> total_ {};
   };
 

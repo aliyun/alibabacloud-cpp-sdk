@@ -84,12 +84,12 @@ namespace Models
 
 
   protected:
-    // Tag name, length 1-50, defaults to all tags if not specified.
+    // The tag name. The length must be 1 to 50 characters. Default value: all tags.
     shared_ptr<string> keyWord_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Page number
+    // The page number.
     shared_ptr<int32_t> pageNo_ {};
-    // Page size
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

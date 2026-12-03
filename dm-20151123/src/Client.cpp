@@ -2,6 +2,7 @@
 #include <alibabacloud/Dm20151123.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/policy/Retry.hpp>
@@ -16,6 +17,7 @@ using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
 using namespace Darabonba::Http;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Dm20151123::Models;
 using namespace AlibabaCloud::OpenApi::Exceptions;
@@ -28,13 +30,12 @@ namespace Dm20151123
 {
 
 AlibabaCloud::Dm20151123::Client::Client(AlibabaCloud::OpenApi::Utils::Models::Config &config): OpenApiClient(config){
+  this->_productId = "Dm";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
-    {"ap-southeast-1" , "dm.ap-southeast-1.aliyuncs.com"},
-    {"ap-southeast-2" , "dm.ap-southeast-2.aliyuncs.com"},
-    {"cn-hangzhou" , "dm.aliyuncs.com"},
-    {"us-east-1" , "dm.us-east-1.aliyuncs.com"},
-    {"eu-central-1" , "dm.eu-central-1.aliyuncs.com"}
+    {"cn-hangzhou" , "dm.aliyuncs.com"}
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("dm", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -135,7 +136,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Add IP Protection Information
+ * @summary Adds an IP address whitelist.
  *
  * @param request AddIpfilterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -178,7 +179,7 @@ AddIpfilterResponse Client::addIpfilterWithOptions(const AddIpfilterRequest &req
 }
 
 /**
- * @summary Add IP Protection Information
+ * @summary Adds an IP address whitelist.
  *
  * @param request AddIpfilterRequest
  * @return AddIpfilterResponse
@@ -189,7 +190,7 @@ AddIpfilterResponse Client::addIpfilter(const AddIpfilterRequest &request) {
 }
 
 /**
- * @summary Verify Reply Address
+ * @summary Verifies a reply-to address.
  *
  * @param request ApproveReplyMailAddressRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -232,7 +233,7 @@ ApproveReplyMailAddressResponse Client::approveReplyMailAddressWithOptions(const
 }
 
 /**
- * @summary Verify Reply Address
+ * @summary Verifies a reply-to address.
  *
  * @param request ApproveReplyMailAddressRequest
  * @return ApproveReplyMailAddressResponse
@@ -243,7 +244,7 @@ ApproveReplyMailAddressResponse Client::approveReplyMailAddress(const ApproveRep
 }
 
 /**
- * @summary Sends emails in batches.
+ * @summary Sends bulk emails.
  *
  * @param tmpReq BatchSendMailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -354,7 +355,7 @@ BatchSendMailResponse Client::batchSendMailWithOptions(const BatchSendMailReques
 }
 
 /**
- * @summary Sends emails in batches.
+ * @summary Sends bulk emails.
  *
  * @param request BatchSendMailRequest
  * @return BatchSendMailResponse
@@ -436,6 +437,10 @@ CheckDisposableResponse Client::checkDisposableWithOptions(const CheckDisposable
     query["Email"] = request.getEmail();
   }
 
+  if (!!request.hasTimeout()) {
+    query["Timeout"] = request.getTimeout();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -465,7 +470,7 @@ CheckDisposableResponse Client::checkDisposable(const CheckDisposableRequest &re
 }
 
 /**
- * @summary Check Domain Status
+ * @summary Verifies a domain name.
  *
  * @param request CheckDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -508,7 +513,7 @@ CheckDomainResponse Client::checkDomainWithOptions(const CheckDomainRequest &req
 }
 
 /**
- * @summary Check Domain Status
+ * @summary Verifies a domain name.
  *
  * @param request CheckDomainRequest
  * @return CheckDomainResponse
@@ -519,7 +524,9 @@ CheckDomainResponse Client::checkDomain(const CheckDomainRequest &request) {
 }
 
 /**
- * @summary Validate Reply-To Address
+ * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
+ *
+ * @summary Verifies a reply-to address by sending an email.
  *
  * @param request CheckReplyToMailAddressRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -570,7 +577,9 @@ CheckReplyToMailAddressResponse Client::checkReplyToMailAddressWithOptions(const
 }
 
 /**
- * @summary Validate Reply-To Address
+ * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
+ *
+ * @summary Verifies a reply-to address by sending an email.
  *
  * @param request CheckReplyToMailAddressRequest
  * @return CheckReplyToMailAddressResponse
@@ -581,7 +590,7 @@ CheckReplyToMailAddressResponse Client::checkReplyToMailAddress(const CheckReply
 }
 
 /**
- * @summary Disassociates a sender address from a configuration set.
+ * @summary Dissociates a sender address from a configuration set.
  *
  * @param request ConfigSetCancelRelationFromAddressRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -616,7 +625,7 @@ ConfigSetCancelRelationFromAddressResponse Client::configSetCancelRelationFromAd
 }
 
 /**
- * @summary Disassociates a sender address from a configuration set.
+ * @summary Dissociates a sender address from a configuration set.
  *
  * @param request ConfigSetCancelRelationFromAddressRequest
  * @return ConfigSetCancelRelationFromAddressResponse
@@ -627,7 +636,7 @@ ConfigSetCancelRelationFromAddressResponse Client::configSetCancelRelationFromAd
 }
 
 /**
- * @summary Creates a configuration set. A maximum of 100 configuration sets can be created.
+ * @summary Creates a configuration set. The maximum number of configuration sets is 100.
  *
  * @param tmpReq ConfigSetCreateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -680,7 +689,7 @@ ConfigSetCreateResponse Client::configSetCreateWithOptions(const ConfigSetCreate
 }
 
 /**
- * @summary Creates a configuration set. A maximum of 100 configuration sets can be created.
+ * @summary Creates a configuration set. The maximum number of configuration sets is 100.
  *
  * @param request ConfigSetCreateRequest
  * @return ConfigSetCreateResponse
@@ -691,7 +700,7 @@ ConfigSetCreateResponse Client::configSetCreate(const ConfigSetCreateRequest &re
 }
 
 /**
- * @summary Deletes configuration sets.
+ * @summary Deletes one or more configuration sets.
  *
  * @param request ConfigSetDeleteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -726,7 +735,7 @@ ConfigSetDeleteResponse Client::configSetDeleteWithOptions(const ConfigSetDelete
 }
 
 /**
- * @summary Deletes configuration sets.
+ * @summary Deletes one or more configuration sets.
  *
  * @param request ConfigSetDeleteRequest
  * @return ConfigSetDeleteResponse
@@ -779,7 +788,7 @@ ConfigSetDetailResponse Client::configSetDetail(const ConfigSetDetailRequest &re
 }
 
 /**
- * @summary Lists configuration sets.
+ * @summary Lists the configuration sets.
  *
  * @param request ConfigSetListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -822,7 +831,7 @@ ConfigSetListResponse Client::configSetListWithOptions(const ConfigSetListReques
 }
 
 /**
- * @summary Lists configuration sets.
+ * @summary Lists the configuration sets.
  *
  * @param request ConfigSetListRequest
  * @return ConfigSetListResponse
@@ -947,7 +956,7 @@ ConfigSetUpdateResponse Client::configSetUpdate(const ConfigSetUpdateRequest &re
 }
 
 /**
- * @summary Create Domain
+ * @summary Creates a domain name.
  *
  * @param request CreateDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -994,7 +1003,7 @@ CreateDomainResponse Client::createDomainWithOptions(const CreateDomainRequest &
 }
 
 /**
- * @summary Create Domain
+ * @summary Creates a domain name.
  *
  * @param request CreateDomainRequest
  * @return CreateDomainResponse
@@ -1071,7 +1080,7 @@ CreateMailAddressResponse Client::createMailAddress(const CreateMailAddressReque
 }
 
 /**
- * @summary Create Receiver List
+ * @summary Creates a recipient list.
  *
  * @param request CreateReceiverRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1122,7 +1131,7 @@ CreateReceiverResponse Client::createReceiverWithOptions(const CreateReceiverReq
 }
 
 /**
- * @summary Create Receiver List
+ * @summary Creates a recipient list.
  *
  * @param request CreateReceiverRequest
  * @return CreateReceiverResponse
@@ -1191,13 +1200,13 @@ CreateTagResponse Client::createTag(const CreateTagRequest &request) {
 }
 
 /**
- * @summary Creates a new mail template in DirectMail.
+ * @summary Creates a new email template in DirectMail.
  *
- * @description ## Description
- * - Set the **templateType** parameter to `0` to create a mail template.
- * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
- * - The template name (`templateName`) must be unique within an account.
- * - Newly created templates have a default status of `pending approval`.
+ * @description ## Request description
+ * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+ * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+ * - The template name (`templateName`) must be unique within the same account.
+ * - The default status of a newly created template is Pending Review.
  *
  * @param request CreateTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1272,13 +1281,13 @@ CreateTemplateResponse Client::createTemplateWithOptions(const CreateTemplateReq
 }
 
 /**
- * @summary Creates a new mail template in DirectMail.
+ * @summary Creates a new email template in DirectMail.
  *
- * @description ## Description
- * - Set the **templateType** parameter to `0` to create a mail template.
- * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
- * - The template name (`templateName`) must be unique within an account.
- * - Newly created templates have a default status of `pending approval`.
+ * @description ## Request description
+ * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+ * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+ * - The template name (`templateName`) must be unique within the same account.
+ * - The default status of a newly created template is Pending Review.
  *
  * @param request CreateTemplateRequest
  * @return CreateTemplateResponse
@@ -1343,7 +1352,7 @@ CreateUserSuppressionResponse Client::createUserSuppression(const CreateUserSupp
 }
 
 /**
- * @summary Sets auto-renewal for a dedicated IP address.
+ * @summary Configures auto-renewal for an IP address.
  *
  * @param request DedicatedIpAutoRenewalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1378,7 +1387,7 @@ DedicatedIpAutoRenewalResponse Client::dedicatedIpAutoRenewalWithOptions(const D
 }
 
 /**
- * @summary Sets auto-renewal for a dedicated IP address.
+ * @summary Configures auto-renewal for an IP address.
  *
  * @param request DedicatedIpAutoRenewalRequest
  * @return DedicatedIpAutoRenewalResponse
@@ -1389,7 +1398,7 @@ DedicatedIpAutoRenewalResponse Client::dedicatedIpAutoRenewal(const DedicatedIpA
 }
 
 /**
- * @summary Updates the prefetch method for a dedicated IP address.
+ * @summary Updates the warm-up method for a purchased IP address.
  *
  * @param request DedicatedIpChangeWarmupTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1424,7 +1433,7 @@ DedicatedIpChangeWarmupTypeResponse Client::dedicatedIpChangeWarmupTypeWithOptio
 }
 
 /**
- * @summary Updates the prefetch method for a dedicated IP address.
+ * @summary Updates the warm-up method for a purchased IP address.
  *
  * @param request DedicatedIpChangeWarmupTypeRequest
  * @return DedicatedIpChangeWarmupTypeResponse
@@ -1435,7 +1444,7 @@ DedicatedIpChangeWarmupTypeResponse Client::dedicatedIpChangeWarmupType(const De
 }
 
 /**
- * @summary Lists purchased IPs.
+ * @summary Lists the purchased IP addresses.
  *
  * @param request DedicatedIpListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1474,7 +1483,7 @@ DedicatedIpListResponse Client::dedicatedIpListWithOptions(const DedicatedIpList
 }
 
 /**
- * @summary Lists purchased IPs.
+ * @summary Lists the purchased IP addresses.
  *
  * @param request DedicatedIpListRequest
  * @return DedicatedIpListResponse
@@ -1485,7 +1494,7 @@ DedicatedIpListResponse Client::dedicatedIpList(const DedicatedIpListRequest &re
 }
 
 /**
- * @summary Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+ * @summary Lists the IP addresses that are not added to the IP pool for IP pool configuration.
  *
  * @param runtime runtime options for this request RuntimeOptions
  * @return DedicatedIpNonePoolListResponse
@@ -1507,7 +1516,7 @@ DedicatedIpNonePoolListResponse Client::dedicatedIpNonePoolListWithOptions(const
 }
 
 /**
- * @summary Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+ * @summary Lists the IP addresses that are not added to the IP pool for IP pool configuration.
  *
  * @return DedicatedIpNonePoolListResponse
  */
@@ -1517,7 +1526,7 @@ DedicatedIpNonePoolListResponse Client::dedicatedIpNonePoolList() {
 }
 
 /**
- * @summary Creates a dedicated IP pool.
+ * @summary Creates an IP address pool.
  *
  * @param request DedicatedIpPoolCreateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1552,7 +1561,7 @@ DedicatedIpPoolCreateResponse Client::dedicatedIpPoolCreateWithOptions(const Ded
 }
 
 /**
- * @summary Creates a dedicated IP pool.
+ * @summary Creates an IP address pool.
  *
  * @param request DedicatedIpPoolCreateRequest
  * @return DedicatedIpPoolCreateResponse
@@ -1563,7 +1572,7 @@ DedicatedIpPoolCreateResponse Client::dedicatedIpPoolCreate(const DedicatedIpPoo
 }
 
 /**
- * @summary Deletes a dedicated IP pool.
+ * @summary Deletes an IP pool.
  *
  * @param request DedicatedIpPoolDeleteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1594,7 +1603,7 @@ DedicatedIpPoolDeleteResponse Client::dedicatedIpPoolDeleteWithOptions(const Ded
 }
 
 /**
- * @summary Deletes a dedicated IP pool.
+ * @summary Deletes an IP pool.
  *
  * @param request DedicatedIpPoolDeleteRequest
  * @return DedicatedIpPoolDeleteResponse
@@ -1663,7 +1672,7 @@ DedicatedIpPoolListResponse Client::dedicatedIpPoolList(const DedicatedIpPoolLis
 }
 
 /**
- * @summary Updates an IP pool.
+ * @summary Updates an IP address pool.
  *
  * @param request DedicatedIpPoolUpdateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1702,7 +1711,7 @@ DedicatedIpPoolUpdateResponse Client::dedicatedIpPoolUpdateWithOptions(const Ded
 }
 
 /**
- * @summary Updates an IP pool.
+ * @summary Updates an IP address pool.
  *
  * @param request DedicatedIpPoolUpdateRequest
  * @return DedicatedIpPoolUpdateResponse
@@ -1821,7 +1830,7 @@ DeleteInvalidAddressResponse Client::deleteInvalidAddress(const DeleteInvalidAdd
 }
 
 /**
- * @summary Delete IP Protection Information
+ * @summary Deletes IP protection information.
  *
  * @param request DeleteIpfilterByEdmIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1868,7 +1877,7 @@ DeleteIpfilterByEdmIdResponse Client::deleteIpfilterByEdmIdWithOptions(const Del
 }
 
 /**
- * @summary Delete IP Protection Information
+ * @summary Deletes IP protection information.
  *
  * @param request DeleteIpfilterByEdmIdRequest
  * @return DeleteIpfilterByEdmIdResponse
@@ -2157,7 +2166,7 @@ DeleteTemplateResponse Client::deleteTemplate(const DeleteTemplateRequest &reque
 }
 
 /**
- * @summary Deletes the verification file after the verification process is complete.
+ * @summary Deletes the check file after the check is complete.
  *
  * @param request DeleteValidateFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2188,7 +2197,7 @@ DeleteValidateFileResponse Client::deleteValidateFileWithOptions(const DeleteVal
 }
 
 /**
- * @summary Deletes the verification file after the verification process is complete.
+ * @summary Deletes the check file after the check is complete.
  *
  * @param request DeleteValidateFileRequest
  * @return DeleteValidateFileResponse
@@ -2249,7 +2258,7 @@ DescAccountSummaryResponse Client::descAccountSummary(const DescAccountSummaryRe
 }
 
 /**
- * @summary Configure the domain name.
+ * @summary Configures a domain name.
  *
  * @param request DescDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2296,7 +2305,7 @@ DescDomainResponse Client::descDomainWithOptions(const DescDomainRequest &reques
 }
 
 /**
- * @summary Configure the domain name.
+ * @summary Configures a domain name.
  *
  * @param request DescDomainRequest
  * @return DescDomainResponse
@@ -2679,7 +2688,7 @@ GetSuppressionListLevelResponse Client::getSuppressionListLevel(const GetSuppres
 }
 
 /**
- * @summary Email Tracking retrieves data on sent emails.
+ * @summary Retrieves sending data for email tracking.
  *
  * @param request GetTrackListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2778,7 +2787,7 @@ GetTrackListResponse Client::getTrackListWithOptions(const GetTrackListRequest &
 }
 
 /**
- * @summary Email Tracking retrieves data on sent emails.
+ * @summary Retrieves sending data for email tracking.
  *
  * @param request GetTrackListRequest
  * @return GetTrackListResponse
@@ -2789,7 +2798,7 @@ GetTrackListResponse Client::getTrackList(const GetTrackListRequest &request) {
 }
 
 /**
- * @summary Retrieves email tracking data that meets specified conditions.
+ * @summary Retrieves the sending data for email tracking under specified conditions.
  *
  * @param request GetTrackListByMailFromAndTagNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2884,7 +2893,7 @@ GetTrackListByMailFromAndTagNameResponse Client::getTrackListByMailFromAndTagNam
 }
 
 /**
- * @summary Retrieves email tracking data that meets specified conditions.
+ * @summary Retrieves the sending data for email tracking under specified conditions.
  *
  * @param request GetTrackListByMailFromAndTagNameRequest
  * @return GetTrackListByMailFromAndTagNameResponse
@@ -3615,9 +3624,9 @@ QueryDomainByParamResponse Client::queryDomainByParam(const QueryDomainByParamRe
 }
 
 /**
- * @summary NextStart changed to string
+ * @summary Retrieves invalid address information.
  *
- * @description Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+ * @description Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
  *
  * @param request QueryInvalidAddressRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3676,9 +3685,9 @@ QueryInvalidAddressResponse Client::queryInvalidAddressWithOptions(const QueryIn
 }
 
 /**
- * @summary NextStart changed to string
+ * @summary Retrieves invalid address information.
  *
- * @description Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+ * @description Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
  *
  * @param request QueryInvalidAddressRequest
  * @return QueryInvalidAddressResponse
@@ -3887,7 +3896,7 @@ QueryReceiverDetailResponse Client::queryReceiverDetail(const QueryReceiverDetai
 }
 
 /**
- * @summary Call QueryTagByParam to retrieve tags.
+ * @summary Retrieves tags.
  *
  * @param request QueryTagByParamRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3938,7 +3947,7 @@ QueryTagByParamResponse Client::queryTagByParamWithOptions(const QueryTagByParam
 }
 
 /**
- * @summary Call QueryTagByParam to retrieve tags.
+ * @summary Retrieves tags.
  *
  * @param request QueryTagByParamRequest
  * @return QueryTagByParamResponse
@@ -3949,7 +3958,7 @@ QueryTagByParamResponse Client::queryTagByParam(const QueryTagByParamRequest &re
 }
 
 /**
- * @summary Queries tasks based on specified parameters.
+ * @summary Queries tasks.
  *
  * @param request QueryTaskByParamRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4004,7 +4013,7 @@ QueryTaskByParamResponse Client::queryTaskByParamWithOptions(const QueryTaskByPa
 }
 
 /**
- * @summary Queries tasks based on specified parameters.
+ * @summary Queries tasks.
  *
  * @param request QueryTaskByParamRequest
  * @return QueryTaskByParamResponse
@@ -4015,9 +4024,9 @@ QueryTaskByParamResponse Client::queryTaskByParam(const QueryTaskByParamRequest 
 }
 
 /**
- * @summary Queries template list information by paging.
+ * @summary Queries the template list information by using paging.
  *
- * @description Queries template list information by paging.
+ * @description Queries the template list information by using paging.
  *
  * @param request QueryTemplateByParamRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4076,9 +4085,9 @@ QueryTemplateByParamResponse Client::queryTemplateByParamWithOptions(const Query
 }
 
 /**
- * @summary Queries template list information by paging.
+ * @summary Queries the template list information by using paging.
  *
- * @description Queries template list information by paging.
+ * @description Queries the template list information by using paging.
  *
  * @param request QueryTemplateByParamRequest
  * @return QueryTemplateByParamResponse
@@ -4089,7 +4098,7 @@ QueryTemplateByParamResponse Client::queryTemplateByParam(const QueryTemplateByP
 }
 
 /**
- * @summary Deletes system-identified and manually added addresses from the user-level suppression list.
+ * @summary Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
  *
  * @param request RemoveUserSuppressionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4132,7 +4141,7 @@ RemoveUserSuppressionResponse Client::removeUserSuppressionWithOptions(const Rem
 }
 
 /**
- * @summary Deletes system-identified and manually added addresses from the user-level suppression list.
+ * @summary Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
  *
  * @param request RemoveUserSuppressionRequest
  * @return RemoveUserSuppressionResponse
@@ -4143,7 +4152,7 @@ RemoveUserSuppressionResponse Client::removeUserSuppression(const RemoveUserSupp
 }
 
 /**
- * @summary Create a single recipient.
+ * @summary Creates a single recipient.
  *
  * @param request SaveReceiverDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4194,7 +4203,7 @@ SaveReceiverDetailResponse Client::saveReceiverDetailWithOptions(const SaveRecei
 }
 
 /**
- * @summary Create a single recipient.
+ * @summary Creates a single recipient.
  *
  * @param request SaveReceiverDetailRequest
  * @return SaveReceiverDetailResponse
@@ -4418,7 +4427,7 @@ SendValidateFileResponse Client::sendValidateFileAdvance(const SendValidateFileA
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -4426,7 +4435,7 @@ SendValidateFileResponse Client::sendValidateFileAdvance(const SendValidateFileA
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     sendValidateFileReq.setFileUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -4517,7 +4526,7 @@ SenderStatisticsByTagNameAndBatchIDResponse Client::senderStatisticsByTagNameAnd
 }
 
 /**
- * @summary Queries sending details.
+ * @summary Retrieves email sending details.
  *
  * @param request SenderStatisticsDetailByParamRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4596,7 +4605,7 @@ SenderStatisticsDetailByParamResponse Client::senderStatisticsDetailByParamWithO
 }
 
 /**
- * @summary Queries sending details.
+ * @summary Retrieves email sending details.
  *
  * @param request SenderStatisticsDetailByParamRequest
  * @return SenderStatisticsDetailByParamResponse
@@ -4871,7 +4880,7 @@ SingleSendMailResponse Client::singleSendMailAdvance(const SingleSendMailAdvance
           {"contentType" , ""}
         }));
         ossHeader = json({
-          {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+          {"host" , authResponseBody.at("Endpoint")},
           {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
           {"policy" , authResponseBody.at("EncodedPolicy")},
           {"Signature" , authResponseBody.at("Signature")},
@@ -4879,7 +4888,7 @@ SingleSendMailResponse Client::singleSendMailAdvance(const SingleSendMailAdvance
           {"file" , fileObj},
           {"success_action_status" , "201"}
         });
-        _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+        _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
         SingleSendMailRequestAttachments tmpObj = singleSendMailReq.getAttachments().at(i0);
         tmpObj.setAttachmentUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
         i0++;
@@ -5096,6 +5105,16 @@ ValidateEmailResponse Client::validateEmailWithOptions(const ValidateEmailReques
 ValidateEmailResponse Client::validateEmail(const ValidateEmailRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return validateEmailWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Dm20151123

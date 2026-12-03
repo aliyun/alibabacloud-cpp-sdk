@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The search keyword for IP addresses.
+    // The keyword used to search for IP addresses.
     shared_ptr<string> keyword_ {};
-    // The page index, starting from 1.
+    // The page number. Pages start from 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

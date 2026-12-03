@@ -103,9 +103,9 @@ namespace Models
 
 
   protected:
-    // Deprecated. Retained for backward compatibility.
+    // **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
     shared_ptr<int32_t> fromType_ {};
-    // The keyword of the template name. By default, a paging query is performed on all templates.
+    // Specifies the keyword for the template name. By default, a paging query is performed for all templates.
     shared_ptr<string> keyWord_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number. Default value: 1.
@@ -114,7 +114,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // Deprecated. Retained for backward compatibility.
+    // **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
     shared_ptr<int32_t> status_ {};
   };
 

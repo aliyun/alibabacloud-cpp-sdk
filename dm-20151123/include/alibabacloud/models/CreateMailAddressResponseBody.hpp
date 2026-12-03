@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the sender address.
+    // The sender address ID.
     shared_ptr<string> mailAddressId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

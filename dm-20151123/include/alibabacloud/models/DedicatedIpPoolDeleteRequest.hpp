@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The IP pool ID.
+    // The ID of the IP pool.
     shared_ptr<string> id_ {};
   };
 

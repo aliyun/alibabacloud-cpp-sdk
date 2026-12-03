@@ -112,8 +112,14 @@ namespace Models
 
 
       protected:
+        // Specifies whether the address validation feature is enabled.
+        // 
+        // - true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.
+        // - false: Disabled.
         shared_ptr<bool> enabled_ {};
+        // The list of primary recipient address validation statuses to block. Before sending an email, the system pre-validates the recipient address. Emails whose primary validation status matches a status in this list are rejected.
         shared_ptr<vector<string>> forbiddenStatusList_ {};
+        // The list of secondary recipient address validation statuses to block. This list provides more fine-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any status in either list.
         shared_ptr<vector<string>> forbiddenSubStatusList_ {};
       };
 
@@ -155,9 +161,9 @@ namespace Models
 
 
       protected:
-        // The associated IP pool ID.
+        // The ID of the associated IP pool.
         shared_ptr<string> ipPoolId_ {};
-        // The associated IP pool name.
+        // The name of the associated IP pool.
         shared_ptr<string> ipPoolName_ {};
       };
 
@@ -212,13 +218,18 @@ namespace Models
     protected:
       // The description.
       shared_ptr<string> description_ {};
-      // The configuration set ID.
+      // The ID of the configuration set.
       shared_ptr<string> id_ {};
       // The associated IP pool.
       shared_ptr<Detail::IpPool> ipPool_ {};
+      // Specifies whether to fall back to the public channel for sending when an issue occurs with the associated dedicated IP pool.
+      // 
+      // - true (Fallback): During each delivery, the system excludes dedicated IPs that are throttled or blacklisted by the destination mailbox provider, and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.
+      // - false (No fallback): The system uses only the associated dedicated IP pool for sending. If IPs in the pool are throttled or blacklisted, the system continues to use them for delivery, which may cause delivery failures or delays, but ensures that the sending IP is always your dedicated IP.
       shared_ptr<bool> isPublicChannelBackoff_ {};
-      // The configuration set name.
+      // The name of the configuration set.
       shared_ptr<string> name_ {};
+      // The address validation feature options.
       shared_ptr<Detail::ValidationOption> validationOption_ {};
     };
 
@@ -243,7 +254,7 @@ namespace Models
   protected:
     // The configuration set information.
     shared_ptr<ConfigSetDetailResponseBody::Detail> detail_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

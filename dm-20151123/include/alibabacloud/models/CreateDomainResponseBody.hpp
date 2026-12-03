@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Domain ID
+    // The domain name ID.
     shared_ptr<string> domainId_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

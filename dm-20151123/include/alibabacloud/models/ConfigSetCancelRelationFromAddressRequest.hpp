@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The sender address. This parameter is required.
+    // The sender address. Required.
     shared_ptr<string> fromAddress_ {};
-    // The ID of the configuration set. This parameter is required.
+    // The ID of the configuration set. Required.
     shared_ptr<string> id_ {};
   };
 

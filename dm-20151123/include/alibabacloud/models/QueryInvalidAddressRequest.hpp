@@ -103,18 +103,18 @@ namespace Models
 
 
   protected:
-    // End time, with a span from the start time that cannot exceed 30 days, in the format yyyy-MM-dd.
+    // The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd.
     shared_ptr<string> endTime_ {};
-    // Keyword. If not provided, it represents all invalid addresses.
+    // The keyword. If left empty, all invalid addresses are returned.
     shared_ptr<string> keyWord_ {};
-    // Number of items per request.
+    // The number of items to return per request.
     shared_ptr<int32_t> length_ {};
-    // Request starting position.
+    // The starting position of the request.
     shared_ptr<string> nextStart_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // Start time, which cannot be earlier than 30 days ago, in the format yyyy-MM-dd.
+    // The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
     shared_ptr<string> startTime_ {};
   };
 

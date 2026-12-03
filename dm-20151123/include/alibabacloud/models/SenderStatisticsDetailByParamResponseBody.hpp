@@ -237,9 +237,9 @@ namespace Models
 
 
   protected:
-    // Used for paging. If more results are available, set the \\`NextStart\\` parameter in your next request to this return value.
+    // The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.
     shared_ptr<string> nextStart_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     shared_ptr<SenderStatisticsDetailByParamResponseBody::Data> data_ {};
   };

@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // Deprecated, kept for historical compatibility.
+    // **[Deprecated]** Retained for backward compatibility.
     shared_ptr<int32_t> fromType_ {};
-    // Record ID
+    // The record ID.
     shared_ptr<string> id_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

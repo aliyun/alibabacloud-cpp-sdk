@@ -75,12 +75,12 @@ namespace Models
 
 
   protected:
-    // The domain ID. Call `QueryDomainByParam` to obtain it.
+    // The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<int32_t> domainId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Specifies whether to perform real-time DNS resolution.
+    // Specifies whether real-time DNS resolution is required.
     shared_ptr<bool> requireRealTimeDnsRecords_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

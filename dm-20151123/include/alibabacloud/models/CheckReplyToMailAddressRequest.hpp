@@ -84,16 +84,20 @@ namespace Models
 
 
   protected:
-    // Language.
+    // The language.
     // 
-    // en is English, and any other value or an empty value defaults to Chinese.
+    // Valid values:
+    // - en: English.
+    // - Empty or other values: Chinese.
     shared_ptr<string> lang_ {};
-    // Sender Address ID
+    // The ID of the sender address.
     // 
     // This parameter is required.
     shared_ptr<int32_t> mailAddressId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Region
+    // The region ID.
+    // 
+    // For more information about other regions, see [service registration endpoints](https://help.aliyun.com/document_detail/2862356.html).
     shared_ptr<string> region_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Receiver list ID
+    // The ID of the recipient list.
     shared_ptr<string> receiverId_ {};
-    // Request ID
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

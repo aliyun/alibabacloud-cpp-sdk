@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // Domain status. Indicates whether the verification was successful, with values as follows:
-    // 
-    // - **0**: Available, verified successfully
-    // 
-    // - **1**: Unavailable, verification failed
+    // The domain name status. Indicates whether the verification is successful. Valid values:
+    // - **1**: Unavailable. The verification failed.
+    // - **Other than 1**: Available. The verification succeeded. For historical reasons, the actual returned value may be 0, 2, 3, or 4. Any value other than 1 indicates that the verification succeeded.
     shared_ptr<int32_t> domainStatus_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

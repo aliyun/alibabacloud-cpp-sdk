@@ -262,17 +262,17 @@ namespace Models
 
 
   protected:
-    // Used for pagination. Do not set this parameter for the first request. For subsequent requests, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated.)
+    // **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
     shared_ptr<string> offsetCreateTime_ {};
-    // (This field is deprecated.)
+    // **[Deprecated]**
     shared_ptr<string> offsetCreateTimeDesc_ {};
     // The current page number.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique identifier for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of matching records.
+    // The total number of entries.
     shared_ptr<int32_t> total_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

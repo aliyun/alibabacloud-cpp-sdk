@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The tag ID.
+    // The ID of the tag.
     shared_ptr<string> tagId_ {};
   };
 

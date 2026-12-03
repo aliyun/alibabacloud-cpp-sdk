@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // ID corresponding to the IP
+    // The ID of the IP filter.
     shared_ptr<string> ipFilterId_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

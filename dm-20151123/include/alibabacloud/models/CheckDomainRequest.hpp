@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // Domain ID.
+    // The domain name ID.
     // 
     // This parameter is required.
     shared_ptr<int32_t> domainId_ {};

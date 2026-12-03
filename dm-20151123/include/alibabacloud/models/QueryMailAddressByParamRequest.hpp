@@ -94,10 +94,10 @@ namespace Models
 
 
   protected:
-    // The email address. The value is 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
+    // The email address. The value must be 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
     shared_ptr<string> keyWord_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The current page number. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
@@ -105,8 +105,8 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The type of the sender address. Valid values:
     // 
-    // - batch: batch email
-    // - trigger: triggered email
+    // - batch: bulk email.
+    // - trigger: triggered email.
     shared_ptr<string> sendtype_ {};
   };
 

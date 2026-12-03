@@ -154,11 +154,11 @@ namespace Models
 
 
   protected:
-    // Next request starting position.
+    // The starting position for the next request.
     shared_ptr<string> nextStart_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total count.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
     shared_ptr<QueryInvalidAddressResponseBody::Data> data_ {};
   };

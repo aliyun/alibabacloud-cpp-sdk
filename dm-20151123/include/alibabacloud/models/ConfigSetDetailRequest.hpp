@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The configuration set ID. This parameter is required.
+    // The ID of the configuration set. This parameter is required.
     shared_ptr<string> id_ {};
   };
 

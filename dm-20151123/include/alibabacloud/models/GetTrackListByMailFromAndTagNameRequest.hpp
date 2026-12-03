@@ -188,41 +188,36 @@ namespace Models
   protected:
     // The sender address.
     // 
-    // > If you leave this parameter empty, data for all addresses is returned. This parameter is required if you specify TagName.
+    // > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
     shared_ptr<string> accountName_ {};
-    // The configuration set ID.
+    // The ID of the configuration set.
     shared_ptr<string> configSetId_ {};
-    // The dedicated IP address. This parameter is available only for users of dedicated IPs.
+    // The dedicated IP address. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP address.
     // 
-    // If you do not specify this parameter, data for all IPs is returned.
+    // If you do not specify this parameter, all data is queried by default.
     shared_ptr<string> dedicatedIp_ {};
-    // The ID of the dedicated IP pool. This parameter is available only for users of dedicated IPs.
+    // The ID of the dedicated IP pool. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP pool.
     // 
-    // If you do not specify this parameter, data for all IP pools is returned.
+    // If you do not specify this parameter, all data is queried by default.
     shared_ptr<string> dedicatedIpPoolId_ {};
-    // The end time. The time span between the start time and end time cannot exceed 15 days. The format is yyyy-MM-dd.
+    // The end time. The time span between the start time and the end time cannot exceed 15 days. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The Email Service Provider (ESP). This parameter is available only for users of dedicated IPs. Valid values:
-    // 
+    // The Email Service Provider (ESP). For users with dedicated IP addresses, this parameter is used to query data for a specific ESP. Valid values:
     // - gmail.com
-    // 
     // - yahoo.com
-    // 
     // - outlook.com
-    // 
     // - icloud.com
+    // - others: Data of ESPs other than the preceding ones.
     // 
-    // - others (data for ESPs other than the ones listed above)
-    // 
-    // If you do not specify this parameter, data for all ESPs is returned.
+    // If you do not specify this parameter, all data is queried by default.
     shared_ptr<string> esp_ {};
-    // The value is 0 for the first query and 1 for subsequent queries. A value of 1 indicates a paged query in chronological order. (This field is deprecated)
+    // **[Deprecated]** The value is 0 for the first query and fixed to 1 for subsequent queries. A value of 1 indicates a paging query in chronological order.
     shared_ptr<string> offset_ {};
-    // Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+    // **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
     shared_ptr<string> offsetCreateTime_ {};
-    // (This field is deprecated)
+    // **[Deprecated]**
     shared_ptr<string> offsetCreateTimeDesc_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number.
@@ -231,13 +226,13 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time. The time cannot be earlier than 30 days ago. The format is yyyy-MM-dd.
+    // The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The email tag. If you leave this parameter empty, data for all tags is returned.
+    // The email tag. If you do not specify this parameter, all tags are queried.
     shared_ptr<string> tagName_ {};
-    // (This field is deprecated)
+    // **[Deprecated]**
     shared_ptr<string> total_ {};
   };
 

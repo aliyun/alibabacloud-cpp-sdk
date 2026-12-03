@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> autoRenewal_ {};
-    // The IDs of the purchased instances. Separate multiple IDs with commas.
+    // The purchased instance IDs. Separate multiple instance IDs with commas.
     // 
     // This parameter is required.
     shared_ptr<string> buyResourceIds_ {};

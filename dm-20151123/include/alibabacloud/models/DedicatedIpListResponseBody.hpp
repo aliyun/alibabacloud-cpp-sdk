@@ -128,9 +128,9 @@ namespace Models
       protected:
         // Indicates whether auto-renewal is enabled.
         shared_ptr<bool> autoRenewal_ {};
-        // Indicates whether an email has been sent.
+        // Indicates whether emails have been sent.
         shared_ptr<bool> hasSendMail_ {};
-        // The last time the warm-up status changed.
+        // The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.
         shared_ptr<string> lastWarmUpTypeChangedTime_ {};
       };
 
@@ -217,42 +217,35 @@ namespace Models
 
 
     protected:
-      // The expiration time.
+      // The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.
       shared_ptr<string> expiredTime_ {};
-      // The ID of the IP address, which is the same as the ID of the purchased instance.
+      // The IP address ID, which is the same as the purchased instance ID.
       shared_ptr<string> id_ {};
-      // The ID of the purchased instance.
+      // The purchased instance ID.
       shared_ptr<string> instanceId_ {};
-      // The IP address.
+      // IP
       shared_ptr<string> ip_ {};
-      // Extended properties.
+      // The extended information.
       shared_ptr<Ips::IpExt> ipExt_ {};
-      // The name of the IP pool to which the IP belongs.
+      // The name of the IP pool to which the IP address belongs.
       shared_ptr<string> ipPoolName_ {};
-      // The time when the IP was purchased.
+      // The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.
       shared_ptr<string> startTime_ {};
-      // The status of the IP.
+      // The status of the IP address.
       shared_ptr<string> status_ {};
       // The warm-up status.
       shared_ptr<string> warmupStatus_ {};
       // The warm-up method.
       shared_ptr<string> warmupType_ {};
-      // The ID of the zone where the IP address is located.
+      // The zone ID of the IP address.
       // 
       // - ap-southeast-1a
-      // 
       // - ap-southeast-1b
-      // 
       // - cn-hangzhou-k
-      // 
       // - cn-shanghai-l
-      // 
       // - eu-central-1a
-      // 
       // - eu-central-1b
-      // 
       // - us-east-1a
-      // 
       // - us-east-1b
       shared_ptr<string> zoneId_ {};
     };
@@ -306,15 +299,15 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
-    // Indicates whether another page of results is available.
+    // Indicates whether more pages are available.
     shared_ptr<bool> hasMore_ {};
-    // The list of IPs.
+    // The list of IP addresses.
     shared_ptr<vector<DedicatedIpListResponseBody::Ips>> ips_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of purchased IPs.
+    // The total number of purchased IP addresses.
     shared_ptr<int32_t> totalCounts_ {};
   };
 

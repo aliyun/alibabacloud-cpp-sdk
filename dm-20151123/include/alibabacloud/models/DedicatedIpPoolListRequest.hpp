@@ -75,14 +75,15 @@ namespace Models
 
 
   protected:
-    // Specifies whether to return all entries.
+    // Specifies whether to query all data.
     shared_ptr<bool> all_ {};
-    // The keyword to search for IP pools by name.
+    // The keyword used to search by name.
     shared_ptr<string> keyword_ {};
-    // The page number to return, starting from 1.
+    // The page number, starting from 1.
     shared_ptr<int32_t> pageIndex_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the IP pool.
     shared_ptr<string> poolId_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the file that is returned after the task is submitted.
+    // The file ID returned by the submitted task.
     shared_ptr<string> fileId_ {};
   };
 

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // idoftherequest
     shared_ptr<string> requestId_ {};
     // The template ID.
     shared_ptr<int32_t> templateId_ {};

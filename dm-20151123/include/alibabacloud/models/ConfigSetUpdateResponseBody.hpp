@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The configuration set ID.
+    // The ID of the configuration set.
     shared_ptr<string> id_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

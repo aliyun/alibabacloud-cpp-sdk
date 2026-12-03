@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The IDs of the purchased IP instances. Separate multiple IDs with commas. Obtain these IDs from the response of the DedicatedIpNonePoolList operation.
+    // Instance IDs of the purchased IP instances. Separate multiple IDs with commas. Instance IDs are returned by the DedicatedIpNonePoolList operation.
     shared_ptr<string> buyResourceIds_ {};
-    // The ID of the IP pool.
+    // The ID of the IP address pool.
     shared_ptr<string> id_ {};
-    // Specifies whether to change the associated IP addresses. Set this parameter to true.
+    // Specifies whether to update the associated IP addresses. Set the value to true.
     shared_ptr<bool> updateResource_ {};
   };
 

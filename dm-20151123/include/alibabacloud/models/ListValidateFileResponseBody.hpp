@@ -190,17 +190,17 @@ namespace Models
 
 
     protected:
-      // The number of addresses with the validation result \\"CatchAll\\".
+      // The number of addresses with the validation result \"CatchAll\".
       shared_ptr<string> catchAllNum_ {};
       // The time when the task was completed.
       shared_ptr<string> completeTime_ {};
-      // The number of addresses with the validation result \\"DoNotMail\\".
+      // The number of addresses with the validation result \"DoNotMail\".
       shared_ptr<string> doNotMailNum_ {};
       // The file ID.
       shared_ptr<string> fileId_ {};
       // The file name.
       shared_ptr<string> fileName_ {};
-      // The number of addresses with the validation result \\"Invalid\\".
+      // The number of addresses with the validation result \"Invalid\".
       shared_ptr<string> invalidNum_ {};
       // Indicates whether the result can be downloaded.
       shared_ptr<bool> isDownloadable_ {};
@@ -212,11 +212,11 @@ namespace Models
       shared_ptr<string> status_ {};
       // The number of addresses to validate in the task.
       shared_ptr<string> totalNum_ {};
-      // The number of addresses with the validation result \\"Unknown\\".
+      // The number of addresses with the validation result \"Unknown\".
       shared_ptr<string> unknownNum_ {};
       // The time when the file was submitted.
       shared_ptr<string> uploadTime_ {};
-      // The number of addresses with the validation result \\"Valid\\".
+      // The number of addresses with the validation result \"Valid\".
       shared_ptr<string> validNum_ {};
     };
 
