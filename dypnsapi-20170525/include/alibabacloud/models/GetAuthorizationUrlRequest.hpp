@@ -39,64 +39,64 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->endDate_ != nullptr
-        && this->ownerId_ != nullptr && this->phoneNo_ != nullptr && this->resourceOwnerAccount_ != nullptr && this->resourceOwnerId_ != nullptr && this->schemeId_ != nullptr; };
+    virtual bool empty() const override { return this->endDate_ == nullptr
+        && this->ownerId_ == nullptr && this->phoneNo_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->schemeId_ == nullptr; };
     // endDate Field Functions 
     bool hasEndDate() const { return this->endDate_ != nullptr;};
     void deleteEndDate() { this->endDate_ = nullptr;};
-    inline string endDate() const { DARABONBA_PTR_GET_DEFAULT(endDate_, "") };
+    inline string getEndDate() const { DARABONBA_PTR_GET_DEFAULT(endDate_, "") };
     inline GetAuthorizationUrlRequest& setEndDate(string endDate) { DARABONBA_PTR_SET_VALUE(endDate_, endDate) };
 
 
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
-    inline int64_t ownerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
+    inline int64_t getOwnerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
     inline GetAuthorizationUrlRequest& setOwnerId(int64_t ownerId) { DARABONBA_PTR_SET_VALUE(ownerId_, ownerId) };
 
 
     // phoneNo Field Functions 
     bool hasPhoneNo() const { return this->phoneNo_ != nullptr;};
     void deletePhoneNo() { this->phoneNo_ = nullptr;};
-    inline string phoneNo() const { DARABONBA_PTR_GET_DEFAULT(phoneNo_, "") };
+    inline string getPhoneNo() const { DARABONBA_PTR_GET_DEFAULT(phoneNo_, "") };
     inline GetAuthorizationUrlRequest& setPhoneNo(string phoneNo) { DARABONBA_PTR_SET_VALUE(phoneNo_, phoneNo) };
 
 
     // resourceOwnerAccount Field Functions 
     bool hasResourceOwnerAccount() const { return this->resourceOwnerAccount_ != nullptr;};
     void deleteResourceOwnerAccount() { this->resourceOwnerAccount_ = nullptr;};
-    inline string resourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
+    inline string getResourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
     inline GetAuthorizationUrlRequest& setResourceOwnerAccount(string resourceOwnerAccount) { DARABONBA_PTR_SET_VALUE(resourceOwnerAccount_, resourceOwnerAccount) };
 
 
     // resourceOwnerId Field Functions 
     bool hasResourceOwnerId() const { return this->resourceOwnerId_ != nullptr;};
     void deleteResourceOwnerId() { this->resourceOwnerId_ = nullptr;};
-    inline int64_t resourceOwnerId() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerId_, 0L) };
+    inline int64_t getResourceOwnerId() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerId_, 0L) };
     inline GetAuthorizationUrlRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
     // schemeId Field Functions 
     bool hasSchemeId() const { return this->schemeId_ != nullptr;};
     void deleteSchemeId() { this->schemeId_ = nullptr;};
-    inline int64_t schemeId() const { DARABONBA_PTR_GET_DEFAULT(schemeId_, 0L) };
+    inline int64_t getSchemeId() const { DARABONBA_PTR_GET_DEFAULT(schemeId_, 0L) };
     inline GetAuthorizationUrlRequest& setSchemeId(int64_t schemeId) { DARABONBA_PTR_SET_VALUE(schemeId_, schemeId) };
 
 
   protected:
-    // The authorization end date, which is in the yyyy-MM-dd format. This parameter is required for services of contract type.
-    std::shared_ptr<string> endDate_ = nullptr;
-    std::shared_ptr<int64_t> ownerId_ = nullptr;
+    // The end date of the authorization. This parameter is required for contract-based schemes. Format: yyyy-MM-dd.
+    shared_ptr<string> endDate_ {};
+    shared_ptr<int64_t> ownerId_ {};
     // The phone number.
     // 
     // This parameter is required.
-    std::shared_ptr<string> phoneNo_ = nullptr;
-    std::shared_ptr<string> resourceOwnerAccount_ = nullptr;
-    std::shared_ptr<int64_t> resourceOwnerId_ = nullptr;
-    // The ID of the authorization scenario. You can view the ID of the authorization scenario on the **Authorization Scenario Management** page in the **Phone Number Verification Service console**.
+    shared_ptr<string> phoneNo_ {};
+    shared_ptr<string> resourceOwnerAccount_ {};
+    shared_ptr<int64_t> resourceOwnerId_ {};
+    // The ID of the authorization scenario. You can view the authorization scenario ID on the **Authorization Scenario Management** page in the **Phone  Number Verification Service** console.
     // 
     // This parameter is required.
-    std::shared_ptr<int64_t> schemeId_ = nullptr;
+    shared_ptr<int64_t> schemeId_ {};
   };
 
   } // namespace Models

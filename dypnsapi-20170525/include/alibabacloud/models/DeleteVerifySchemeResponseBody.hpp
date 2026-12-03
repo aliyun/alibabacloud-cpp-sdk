@@ -35,48 +35,52 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->code_ != nullptr
-        && this->message_ != nullptr && this->requestId_ != nullptr && this->result_ != nullptr; };
+    virtual bool empty() const override { return this->code_ == nullptr
+        && this->message_ == nullptr && this->requestId_ == nullptr && this->result_ == nullptr; };
     // code Field Functions 
     bool hasCode() const { return this->code_ != nullptr;};
     void deleteCode() { this->code_ = nullptr;};
-    inline string code() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+    inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
     inline DeleteVerifySchemeResponseBody& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
 
 
     // message Field Functions 
     bool hasMessage() const { return this->message_ != nullptr;};
     void deleteMessage() { this->message_ = nullptr;};
-    inline string message() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+    inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
     inline DeleteVerifySchemeResponseBody& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
 
 
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
-    inline string requestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline DeleteVerifySchemeResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
     // result Field Functions 
     bool hasResult() const { return this->result_ != nullptr;};
     void deleteResult() { this->result_ = nullptr;};
-    inline bool result() const { DARABONBA_PTR_GET_DEFAULT(result_, false) };
+    inline bool getResult() const { DARABONBA_PTR_GET_DEFAULT(result_, false) };
     inline DeleteVerifySchemeResponseBody& setResult(bool result) { DARABONBA_PTR_SET_VALUE(result_, result) };
 
 
   protected:
-    // The request is successful. For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
-    std::shared_ptr<string> code_ = nullptr;
-    // The returned message.
-    std::shared_ptr<string> message_ = nullptr;
-    // The request ID.
-    std::shared_ptr<string> requestId_ = nullptr;
-    // The result of the operation. Valid values:
+    // The status code.
     // 
-    // *   **true**: The verification service is deleted.
-    // *   **false**: The verification service failed to be deleted.
-    std::shared_ptr<bool> result_ = nullptr;
+    // - A value of OK indicates that the request is successful.
+    // 
+    // - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
+    shared_ptr<string> code_ {};
+    // The description of the status code.
+    shared_ptr<string> message_ {};
+    // The request ID.
+    shared_ptr<string> requestId_ {};
+    // The result. Valid values:
+    // 
+    // - **true**: The scheme is deleted.
+    // - **false**: The scheme fails to be deleted.
+    shared_ptr<bool> result_ {};
   };
 
   } // namespace Models

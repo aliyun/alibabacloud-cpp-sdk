@@ -41,9 +41,6 @@
 #include <alibabacloud/models/QueryGateVerifyStatisticPublicRequest.hpp>
 #include <alibabacloud/models/QueryGateVerifyStatisticPublicResponseBody.hpp>
 #include <alibabacloud/models/QueryGateVerifyStatisticPublicResponse.hpp>
-#include <alibabacloud/models/QuerySendDetailsRequest.hpp>
-#include <alibabacloud/models/QuerySendDetailsResponseBody.hpp>
-#include <alibabacloud/models/QuerySendDetailsResponse.hpp>
 #include <alibabacloud/models/SendSmsVerifyCodeRequest.hpp>
 #include <alibabacloud/models/SendSmsVerifyCodeResponseBody.hpp>
 #include <alibabacloud/models/SendSmsVerifyCodeResponse.hpp>
@@ -59,23 +56,5 @@
 #include <alibabacloud/models/VerifyWithFusionAuthTokenRequest.hpp>
 #include <alibabacloud/models/VerifyWithFusionAuthTokenResponseBody.hpp>
 #include <alibabacloud/models/VerifyWithFusionAuthTokenResponse.hpp>
-#include <alibabacloud/models/CheckSmsVerifyCodeResponseBodyModel.hpp>
-#include <alibabacloud/models/CreateSchemeConfigResponseBodyModel.hpp>
-#include <alibabacloud/models/CreateVerifySchemeResponseBodyGateVerifySchemeDto.hpp>
-#include <alibabacloud/models/DescribeVerifySchemeResponseBodySchemeQueryResultDto.hpp>
-#include <alibabacloud/models/GetAuthTokenResponseBodyTokenInfo.hpp>
-#include <alibabacloud/models/GetAuthorizationUrlResponseBodyData.hpp>
-#include <alibabacloud/models/GetMobileResponseBodyGetMobileResultDto.hpp>
-#include <alibabacloud/models/GetPhoneWithTokenResponseBodyData.hpp>
-#include <alibabacloud/models/GetSmsAuthTokensResponseBodyData.hpp>
-#include <alibabacloud/models/QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList.hpp>
-#include <alibabacloud/models/QueryGateVerifyBillingPublicResponseBodyData.hpp>
-#include <alibabacloud/models/QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic.hpp>
-#include <alibabacloud/models/QueryGateVerifyStatisticPublicResponseBodyData.hpp>
-#include <alibabacloud/models/QuerySendDetailsResponseBodyModel.hpp>
-#include <alibabacloud/models/SendSmsVerifyCodeResponseBodyModel.hpp>
-#include <alibabacloud/models/VerifyMobileResponseBodyGateVerifyResultDto.hpp>
-#include <alibabacloud/models/VerifyPhoneWithTokenResponseBodyGateVerify.hpp>
-#include <alibabacloud/models/VerifyWithFusionAuthTokenResponseBodyModel.hpp>
 
 #endif

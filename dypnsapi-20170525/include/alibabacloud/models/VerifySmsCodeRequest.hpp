@@ -33,42 +33,43 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->phoneNumber_ != nullptr
-        && this->smsCode_ != nullptr && this->smsToken_ != nullptr; };
+    virtual bool empty() const override { return this->phoneNumber_ == nullptr
+        && this->smsCode_ == nullptr && this->smsToken_ == nullptr; };
     // phoneNumber Field Functions 
     bool hasPhoneNumber() const { return this->phoneNumber_ != nullptr;};
     void deletePhoneNumber() { this->phoneNumber_ = nullptr;};
-    inline string phoneNumber() const { DARABONBA_PTR_GET_DEFAULT(phoneNumber_, "") };
+    inline string getPhoneNumber() const { DARABONBA_PTR_GET_DEFAULT(phoneNumber_, "") };
     inline VerifySmsCodeRequest& setPhoneNumber(string phoneNumber) { DARABONBA_PTR_SET_VALUE(phoneNumber_, phoneNumber) };
 
 
     // smsCode Field Functions 
     bool hasSmsCode() const { return this->smsCode_ != nullptr;};
     void deleteSmsCode() { this->smsCode_ = nullptr;};
-    inline string smsCode() const { DARABONBA_PTR_GET_DEFAULT(smsCode_, "") };
+    inline string getSmsCode() const { DARABONBA_PTR_GET_DEFAULT(smsCode_, "") };
     inline VerifySmsCodeRequest& setSmsCode(string smsCode) { DARABONBA_PTR_SET_VALUE(smsCode_, smsCode) };
 
 
     // smsToken Field Functions 
     bool hasSmsToken() const { return this->smsToken_ != nullptr;};
     void deleteSmsToken() { this->smsToken_ = nullptr;};
-    inline string smsToken() const { DARABONBA_PTR_GET_DEFAULT(smsToken_, "") };
+    inline string getSmsToken() const { DARABONBA_PTR_GET_DEFAULT(smsToken_, "") };
     inline VerifySmsCodeRequest& setSmsToken(string smsToken) { DARABONBA_PTR_SET_VALUE(smsToken_, smsToken) };
 
 
   protected:
-    // The phone number, which is used to receive SMS verification codes.
+    // The mobile phone number. This parameter is returned when the SMS verification code is obtained.
     // 
     // This parameter is required.
-    std::shared_ptr<string> phoneNumber_ = nullptr;
-    // The SMS verification code.
+    shared_ptr<string> phoneNumber_ {};
+    // The verification code.
     // 
     // This parameter is required.
-    std::shared_ptr<string> smsCode_ = nullptr;
-    // The text message verification code. After you successfully call the corresponding API operation to send the SMS verification code, the end users receive the SMS verification code. SmsToken is returned by the SDK for SMS verification for you to verify the text message verification code. For an Android client, sendVerifyCode is called to send the verification code. For an iOS client, sendVerifyCodeWithTimeout is called to send the verification code. For more information, see [Overview](https://help.aliyun.com/document_detail/400434.html).
+    shared_ptr<string> smsCode_ {};
+    // The SMS token.
+    // When you successfully call the operation for sending verification codes in the SMS verification code SDK, the end user receives an SMS verification code, and the SDK returns an SmsToken for SMS verification code validation. For Android clients, call the sendVerifyCode operation to send the verification code. For iOS clients, call the sendVerifyCodeWithTimeout operation to send the verification code. For more information, see [Integration overview](https://help.aliyun.com/document_detail/400434.html).
     // 
     // This parameter is required.
-    std::shared_ptr<string> smsToken_ = nullptr;
+    shared_ptr<string> smsToken_ {};
   };
 
   } // namespace Models
