@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The memory fragment content.
+    // The content of the memory snippet.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};

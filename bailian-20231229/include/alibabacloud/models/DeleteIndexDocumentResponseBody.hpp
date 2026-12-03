@@ -70,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The list of successfully deleted file IDs.
+      // The list of IDs of the files that were successfully deleted.
       shared_ptr<vector<string>> deletedDocument_ {};
     };
 
@@ -123,7 +123,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The business data field returned by the operation.
+    // The business data field.
     shared_ptr<DeleteIndexDocumentResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -131,9 +131,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
-    // - true: The operation was successful.
-    // - false: The operation failed.
+    // Indicates whether the call was successful. Valid values:
+    // - true: The call was successful.
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

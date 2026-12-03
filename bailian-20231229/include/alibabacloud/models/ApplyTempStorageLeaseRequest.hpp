@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The file name, including the file extension.
+    // The name of the file, which must include the file name extension.
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};

@@ -170,39 +170,39 @@ namespace Models
 
 
     protected:
-      // The sub-account ID (ignored by the API).
+      // The ID of the sub-account. This field is ignored by the API.
       shared_ptr<string> accountId_ {};
-      // The payment details (ignored by the API).
+      // The payment details. This field is ignored by the API.
       shared_ptr<string> alipayOrderDetail_ {};
-      // The Alipay order ID.
+      // The ID of the Alipay order.
       shared_ptr<string> alipayOrderId_ {};
-      // The code associated with the tipping.
+      // The code corresponding to the tipping.
       shared_ptr<string> code_ {};
-      // The creator (ignored by the API).
+      // The creator. This field is ignored by the API.
       shared_ptr<string> creator_ {};
-      // The primary account ID (ignored by the API).
+      // The ID of the primary account. This field is ignored by the API.
       shared_ptr<string> mainAccountId_ {};
-      // The modifier (ignored by the API).
+      // The modifier. This field is ignored by the API.
       shared_ptr<string> modifier_ {};
-      // The tipping link (ignored by the API).
+      // The tipping link. This field is ignored by the API.
       shared_ptr<string> qrURL_ {};
-      // The ownership status of the tipping application.
+      // The ownership status of the tipped application.
       shared_ptr<string> scope_ {};
       // The tipping status. Valid values:
-      // - 1: Succeeded.
+      // - 1: Success.
       // - 0: Deleted.
-      // - 2: Pending tipping.
+      // - 2: Pending.
       // - 3: Canceled.
       // - 4: Refunded.
       // - 5: Closed.
       // - 6: Failed.
       // - 7: Disputed or abnormal.
       shared_ptr<int64_t> status_ {};
-      // The transfer title.
+      // The title of the transfer.
       shared_ptr<string> title_ {};
-      // The total order amount. Unit: CNY.
+      // The total amount of the order, in CNY.
       shared_ptr<string> transAmount_ {};
-      // The Alipay product wallet code.
+      // The code of the Alipay commodity wallet.
       shared_ptr<string> walletItemCode_ {};
     };
 

@@ -109,11 +109,13 @@ namespace Models
 
 
       protected:
-        // K-V fields to be included in the Header; both Key and Value are strings.
+        // The key-value pairs to be included in the HTTP header. Both keys and values are strings.
         Darabonba::Json headers_ {};
-        // HTTP method for the call. Valid values: PUT POST
+        // The HTTP method. Valid values:
+        // - PUT
+        // - POST
         shared_ptr<string> method_ {};
-        // Authorized URL for the file upload.
+        // The authorized URL for uploading the file.
         shared_ptr<string> url_ {};
       };
 
@@ -136,9 +138,9 @@ namespace Models
 
 
     protected:
-      // HTTP parameters used for uploading the file.
+      // The HTTP parameters used to upload the file.
       shared_ptr<Data::Param> param_ {};
-      // Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.
+      // The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.
       shared_ptr<string> tempStorageLeaseId_ {};
     };
 
@@ -189,17 +191,17 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The error status code.
     shared_ptr<string> code_ {};
-    // The returned data fields.
+    // The business data field.
     shared_ptr<ApplyTempStorageLeaseResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The HTTP status code returned.
+    // The status code returned by the API operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the API operation is successful.
     shared_ptr<bool> success_ {};
   };
 

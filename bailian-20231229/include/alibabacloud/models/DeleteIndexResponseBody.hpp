@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The error code.
+    // The error status code.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -83,9 +83,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
-    // - true: The call was successful.
-    // - false: The call failed.
+    // Indicates whether the operation is successful. Valid values:
+    // - true: The operation is successful.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

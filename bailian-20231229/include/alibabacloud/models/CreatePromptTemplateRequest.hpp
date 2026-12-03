@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Prompt template content.
+    // The prompt template content.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};
-    // Template name.
+    // The template name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

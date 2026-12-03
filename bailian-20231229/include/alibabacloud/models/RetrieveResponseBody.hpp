@@ -112,22 +112,22 @@ namespace Models
         // 
         // The metadata map of the text chunk.
         // 
-        // > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+        // > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
         // 
-        // > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+        // > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
         // 
-        // > When you retrieve an audio and video search knowledge base, if a chunk contains audio, the audio is returned in the audio_url field of the metadata map, along with an expiration time.
+        // > When retrieving an audio and video search knowledge base, if a chunk contains audio, the audio is exposed through the `audio_url` field in the metadata map, along with an expiration time.
         // 
-        // > When you retrieve an audio and video search knowledge base, if a chunk contains a video, the video is returned in the video_url field of the metadata map, along with an expiration time.
+        // > When retrieving an audio and video search knowledge base, if a chunk contains a video, the video is exposed through the `video_url` field in the metadata map, along with an expiration time.
         // 
         // 
         // <props="intl">
         // 
         // The metadata map of the text chunk.
         // 
-        // > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+        // > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
         // 
-        // > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+        // > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
         Darabonba::Json metadata_ {};
         // The similarity score of the text chunk. Valid values: 0 to 1.
         shared_ptr<double> score_ {};
@@ -197,19 +197,19 @@ namespace Models
 
 
   protected:
-    // The error code.
+    // The error status code.
     shared_ptr<string> code_ {};
-    // The business data field returned by the operation.
+    // The business data field of the operation.
     shared_ptr<RetrieveResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The status code returned.
+    // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
-    // - true: The operation was successful.
-    // - false: The operation failed.
+    // Indicates whether the operation call was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

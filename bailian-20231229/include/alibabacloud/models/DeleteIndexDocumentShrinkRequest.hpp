@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> documentIdsShrink_ {};
-    // The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+    // The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
     // 
     // This parameter is required.
     shared_ptr<string> indexId_ {};

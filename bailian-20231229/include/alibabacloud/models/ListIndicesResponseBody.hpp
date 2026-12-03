@@ -406,7 +406,7 @@ namespace Models
         // - gte-rerank: gte-rerank reranking.
         shared_ptr<string> rerankModelName_ {};
         // The sentence separator. If multiple separators are used, they are separated by |. Valid values:
-        // - \\
+        // - \
         // : line break
         // - ，: Chinese comma
         // - ,: English comma

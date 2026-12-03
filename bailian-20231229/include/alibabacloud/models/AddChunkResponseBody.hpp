@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The error status code.
     shared_ptr<string> code_ {};
-    // The business data returned upon a successful request.
+    // The business data returned when the request is successful.
     shared_ptr<bool> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

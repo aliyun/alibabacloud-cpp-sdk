@@ -152,21 +152,19 @@ namespace Models
 
 
   protected:
-    // The result code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The business data field.
     shared_ptr<GetConnectorResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The status code of the response.
+    // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful. The valid values are:
-    // 
-    // - `true`: The call was successful.
-    // 
-    // - `false`: The call failed.
+    // Indicates whether the call was successful. Valid values:
+    // - true: Successful. 
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

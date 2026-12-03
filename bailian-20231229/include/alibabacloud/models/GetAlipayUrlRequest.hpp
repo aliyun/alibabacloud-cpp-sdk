@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the Bailian application.
+    // The ID of the Model Studio application.
     shared_ptr<string> appId_ {};
-    // The ID of the Bailian workspace.
+    // The ID of the Model Studio workspace.
     shared_ptr<string> workspaceId_ {};
   };
 

@@ -76,9 +76,9 @@ namespace Models
 
 
     protected:
-      // The content of the memory node.
+      // The content of the memory fragment.
       shared_ptr<string> content_ {};
-      // The memory node ID.
+      // The memory fragment ID.
       shared_ptr<string> memoryNodeId_ {};
     };
 
@@ -122,15 +122,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of results returned.
+    // The maximum number of results requested.
     shared_ptr<int32_t> maxResults_ {};
-    // The array of memory nodes.
+    // The array of memory fragments.
     shared_ptr<vector<ListMemoryNodesResponseBody::MemoryNodes>> memoryNodes_ {};
     // The token used for token-based pagination.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of memory nodes.
+    // The total number of memory fragments.
     shared_ptr<int32_t> totalCount_ {};
   };
 

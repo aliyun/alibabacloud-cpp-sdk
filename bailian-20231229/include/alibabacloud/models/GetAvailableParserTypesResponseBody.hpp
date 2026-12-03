@@ -102,10 +102,10 @@ namespace Models
         // The display name of the parsing method.
         shared_ptr<string> displayName_ {};
         // The parser code. Valid values:
-        // - DOCMIND: Intelligent Document Parsing.
-        // - DOCMIND_DIGITAL: Electronic Document Parsing.
-        // - DOCMIND_LLM_VERSION: LLM-based Document Parsing.
-        // - DASH_QWEN_VL_PARSER: Qwen-VL Parsing.
+        // - DOCMIND: Intelligent document parsing.
+        // - DOCMIND_DIGITAL: Electronic document parsing.
+        // - DOCMIND_LLM_VERSION: LLM-based document parsing.
+        // - DASH_QWEN_VL_PARSER: Qwen-VL parsing.
         shared_ptr<string> parser_ {};
       };
 
@@ -130,7 +130,7 @@ namespace Models
     protected:
       // The file type, which is the same as the FileType input parameter.
       shared_ptr<string> fileType_ {};
-      // The list of parsers supported for the specified file type.
+      // The list of parsers supported by the current file type.
       shared_ptr<vector<Data::ParserList>> parserList_ {};
     };
 
@@ -183,7 +183,7 @@ namespace Models
   protected:
     // The error code returned.
     shared_ptr<string> code_ {};
-    // The business data returned upon a successful request.
+    // The business data returned when the request succeeds.
     shared_ptr<GetAvailableParserTypesResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};

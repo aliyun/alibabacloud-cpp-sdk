@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The file type (extension) for which to retrieve supported parsers. Valid values: 
+    // The file type (extension) used to retrieve the parsers that support this file type. Valid values: 
     // - doc
     // - docx
     // - ppt

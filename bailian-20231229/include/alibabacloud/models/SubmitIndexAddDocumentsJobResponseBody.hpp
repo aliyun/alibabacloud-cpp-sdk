@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The task ID, also known as `JobId`.
+      // The task ID, also known as JobId.
       shared_ptr<string> id_ {};
     };
 
@@ -120,18 +120,18 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The business data returned by the operation.
+    // The business fields returned in the response.
     shared_ptr<SubmitIndexAddDocumentsJobResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The status code returned by the operation.
+    // The status code returned in the response.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: Successful.
-    // - false: Failed.
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

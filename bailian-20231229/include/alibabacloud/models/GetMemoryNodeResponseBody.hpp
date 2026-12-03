@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The content of the memory fragment.
+    // The memory fragment content.
     shared_ptr<string> content_ {};
     // The long-term memory ID.
     shared_ptr<string> memoryId_ {};

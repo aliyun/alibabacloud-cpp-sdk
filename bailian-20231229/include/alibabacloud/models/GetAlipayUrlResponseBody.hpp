@@ -71,7 +71,7 @@ namespace Models
     protected:
       // The tipping code used to query the tipping status.
       shared_ptr<string> code_ {};
-      // The generated tipping URL.
+      // The generated tipping link.
       shared_ptr<string> qrUrl_ {};
     };
 

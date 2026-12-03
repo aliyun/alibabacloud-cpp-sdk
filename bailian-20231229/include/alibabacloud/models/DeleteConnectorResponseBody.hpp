@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The connector ID.
+      // The ID of the connector.
       shared_ptr<string> connectorId_ {};
     };
 
@@ -118,9 +118,9 @@ namespace Models
 
 
   protected:
-    // The error status code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The business data field of the operation.
+    // The business data field of the API.
     shared_ptr<DeleteConnectorResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -128,9 +128,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
-    // - true: Succeeded.
-    // - false: Failed.
+    // Specifies whether the operation was successful. Valid values:
+    // - true: The operation was successful.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

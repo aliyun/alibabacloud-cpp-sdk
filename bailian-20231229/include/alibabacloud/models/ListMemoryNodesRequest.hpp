@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token returned from a previous request. If specified, the query results are paginated based on the previous request.
+    // The pagination token returned by the previous request. If you specify this parameter, the current query results are paginated based on the results of the previous request.
     shared_ptr<string> nextToken_ {};
   };
 

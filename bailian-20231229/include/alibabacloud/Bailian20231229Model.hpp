@@ -137,6 +137,9 @@
 #include <alibabacloud/models/ListChunksRequest.hpp>
 #include <alibabacloud/models/ListChunksResponseBody.hpp>
 #include <alibabacloud/models/ListChunksResponse.hpp>
+#include <alibabacloud/models/ListConnector2InstanceRequest.hpp>
+#include <alibabacloud/models/ListConnector2InstanceResponseBody.hpp>
+#include <alibabacloud/models/ListConnector2InstanceResponse.hpp>
 #include <alibabacloud/models/ListFileRequest.hpp>
 #include <alibabacloud/models/ListFileShrinkRequest.hpp>
 #include <alibabacloud/models/ListFileResponseBody.hpp>
