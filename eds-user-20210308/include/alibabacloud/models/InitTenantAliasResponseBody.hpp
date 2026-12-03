@@ -95,7 +95,7 @@ namespace Models
       shared_ptr<bool> aliasEditable_ {};
       // The source of the organization ID.
       shared_ptr<string> aliasSourceType_ {};
-      // The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.
+      // The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> nextModifyTime_ {};
     };
 

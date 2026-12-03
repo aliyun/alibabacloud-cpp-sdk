@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The channel.
+    // The business channel.
     shared_ptr<string> businessChannel_ {};
     // The policy name.
     shared_ptr<string> name_ {};

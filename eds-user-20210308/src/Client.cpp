@@ -41,6 +41,91 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Associates the specified user groups with the specified logon policy.
+ *
+ * @param request AttachUserLoginPolicyUserGroupsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AttachUserLoginPolicyUserGroupsResponse
+ */
+AttachUserLoginPolicyUserGroupsResponse Client::attachUserLoginPolicyUserGroupsWithOptions(const AttachUserLoginPolicyUserGroupsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasPolicyId()) {
+    query["PolicyId"] = request.getPolicyId();
+  }
+
+  if (!!request.hasUserGroupIds()) {
+    query["UserGroupIds"] = request.getUserGroupIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AttachUserLoginPolicyUserGroups"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AttachUserLoginPolicyUserGroupsResponse>();
+}
+
+/**
+ * @summary Associates the specified user groups with the specified logon policy.
+ *
+ * @param request AttachUserLoginPolicyUserGroupsRequest
+ * @return AttachUserLoginPolicyUserGroupsResponse
+ */
+AttachUserLoginPolicyUserGroupsResponse Client::attachUserLoginPolicyUserGroups(const AttachUserLoginPolicyUserGroupsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return attachUserLoginPolicyUserGroupsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Grants SASE service authorization.
+ *
+ * @param request AuthorizeSaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AuthorizeSaseResponse
+ */
+AuthorizeSaseResponse Client::authorizeSaseWithOptions(const AuthorizeSaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "AuthorizeSase"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AuthorizeSaseResponse>();
+}
+
+/**
+ * @summary Grants SASE service authorization.
+ *
+ * @param request AuthorizeSaseRequest
+ * @return AuthorizeSaseResponse
+ */
+AuthorizeSaseResponse Client::authorizeSase(const AuthorizeSaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return authorizeSaseWithOptions(request, runtime);
+}
+
+/**
  * @summary Grants or revokes local administrator permissions on a cloud desktop for a convenience account.
  *
  * @description A convenience account with local administrator permissions can install software or modify specific system settings on the cloud desktop.
@@ -142,6 +227,41 @@ ChangeUserPasswordResponse Client::changeUserPasswordWithOptions(const ChangeUse
 ChangeUserPasswordResponse Client::changeUserPassword(const ChangeUserPasswordRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return changeUserPasswordWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries whether the current caller has SASE service authorization.
+ *
+ * @param request CheckSasePermissionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CheckSasePermissionResponse
+ */
+CheckSasePermissionResponse Client::checkSasePermissionWithOptions(const CheckSasePermissionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "CheckSasePermission"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CheckSasePermissionResponse>();
+}
+
+/**
+ * @summary Queries whether the current caller has SASE service authorization.
+ *
+ * @param request CheckSasePermissionRequest
+ * @return CheckSasePermissionResponse
+ */
+CheckSasePermissionResponse Client::checkSasePermission(const CheckSasePermissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return checkSasePermissionWithOptions(request, runtime);
 }
 
 /**
@@ -603,6 +723,52 @@ DeleteResourceGroupResponse Client::deleteResourceGroup(const DeleteResourceGrou
 }
 
 /**
+ * @summary 初始化TenantAlias
+ *
+ * @param request DeleteSamlIdpMetadataRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSamlIdpMetadataResponse
+ */
+DeleteSamlIdpMetadataResponse Client::deleteSamlIdpMetadataWithOptions(const DeleteSamlIdpMetadataRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasBusinessChannel()) {
+    body["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasIdpId()) {
+    body["IdpId"] = request.getIdpId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteSamlIdpMetadata"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSamlIdpMetadataResponse>();
+}
+
+/**
+ * @summary 初始化TenantAlias
+ *
+ * @param request DeleteSamlIdpMetadataRequest
+ * @return DeleteSamlIdpMetadataResponse
+ */
+DeleteSamlIdpMetadataResponse Client::deleteSamlIdpMetadata(const DeleteSamlIdpMetadataRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteSamlIdpMetadataWithOptions(request, runtime);
+}
+
+/**
  * @summary Dissociates a user from a user property.
  *
  * @param request DeleteUserPropertyValueRequest
@@ -654,6 +820,48 @@ DeleteUserPropertyValueResponse Client::deleteUserPropertyValueWithOptions(const
 DeleteUserPropertyValueResponse Client::deleteUserPropertyValue(const DeleteUserPropertyValueRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteUserPropertyValueWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of bound RAM user IDs.
+ *
+ * @param request DescribeBoundRamUsersRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeBoundRamUsersResponse
+ */
+DescribeBoundRamUsersResponse Client::describeBoundRamUsersWithOptions(const DescribeBoundRamUsersRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeBoundRamUsers"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeBoundRamUsersResponse>();
+}
+
+/**
+ * @summary Queries the list of bound RAM user IDs.
+ *
+ * @param request DescribeBoundRamUsersRequest
+ * @return DescribeBoundRamUsersResponse
+ */
+DescribeBoundRamUsersResponse Client::describeBoundRamUsers(const DescribeBoundRamUsersRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeBoundRamUsersWithOptions(request, runtime);
 }
 
 /**
@@ -1079,6 +1287,64 @@ DescribeResourceGroupsResponse Client::describeResourceGroups(const DescribeReso
 }
 
 /**
+ * @summary Queries applications.
+ *
+ * @param request DescribeThirdAppsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeThirdAppsResponse
+ */
+DescribeThirdAppsResponse Client::describeThirdAppsWithOptions(const DescribeThirdAppsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppKeys()) {
+    query["AppKeys"] = request.getAppKeys();
+  }
+
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeThirdApps"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeThirdAppsResponse>();
+}
+
+/**
+ * @summary Queries applications.
+ *
+ * @param request DescribeThirdAppsRequest
+ * @return DescribeThirdAppsResponse
+ */
+DescribeThirdAppsResponse Client::describeThirdApps(const DescribeThirdAppsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeThirdAppsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the basic information of a user.
  *
  * @param request DescribeUserRequest
@@ -1305,7 +1571,53 @@ DescribeUsersResponse Client::describeUsers(const DescribeUsersRequest &request)
 }
 
 /**
- * @summary Queries convenience account information by using a filtered query based on user property.
+ * @summary Dissociates the specified user groups from the logon policy.
+ *
+ * @param request DetachUserLoginPolicyUserGroupsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DetachUserLoginPolicyUserGroupsResponse
+ */
+DetachUserLoginPolicyUserGroupsResponse Client::detachUserLoginPolicyUserGroupsWithOptions(const DetachUserLoginPolicyUserGroupsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasUserGroupIds()) {
+    query["UserGroupIds"] = request.getUserGroupIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DetachUserLoginPolicyUserGroups"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DetachUserLoginPolicyUserGroupsResponse>();
+}
+
+/**
+ * @summary Dissociates the specified user groups from the logon policy.
+ *
+ * @param request DetachUserLoginPolicyUserGroupsRequest
+ * @return DetachUserLoginPolicyUserGroupsResponse
+ */
+DetachUserLoginPolicyUserGroupsResponse Client::detachUserLoginPolicyUserGroups(const DetachUserLoginPolicyUserGroupsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return detachUserLoginPolicyUserGroupsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries convenience account information filtered by user property.
  *
  * @param tmpReq FilterUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1418,7 +1730,7 @@ FilterUsersResponse Client::filterUsersWithOptions(const FilterUsersRequest &tmp
 }
 
 /**
- * @summary Queries convenience account information by using a filtered query based on user property.
+ * @summary Queries convenience account information filtered by user property.
  *
  * @param request FilterUsersRequest
  * @return FilterUsersResponse
@@ -1432,7 +1744,7 @@ FilterUsersResponse Client::filterUsers(const FilterUsersRequest &request) {
  * @summary Retrieves the number of Active Directory (AD) users.
  *
  * @description For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.
- * > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the `Status` value in the returned data is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
+ * > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the returned `Status` value is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
  *
  * @param request GetAdUsersCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1476,7 +1788,7 @@ GetAdUsersCountResponse Client::getAdUsersCountWithOptions(const GetAdUsersCount
  * @summary Retrieves the number of Active Directory (AD) users.
  *
  * @description For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.
- * > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the `Status` value in the returned data is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
+ * > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the returned `Status` value is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
  *
  * @param request GetAdUsersCountRequest
  * @return GetAdUsersCountResponse
@@ -1487,7 +1799,7 @@ GetAdUsersCountResponse Client::getAdUsersCount(const GetAdUsersCountRequest &re
 }
 
 /**
- * @summary Retrieves the information about the currently logged-on administrator based on the authorization code.
+ * @summary Retrieves the information of the currently logged-on administrator based on the authorization code.
  *
  * @param request GetManagerInfoByAuthCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1518,7 +1830,7 @@ GetManagerInfoByAuthCodeResponse Client::getManagerInfoByAuthCodeWithOptions(con
 }
 
 /**
- * @summary Retrieves the information about the currently logged-on administrator based on the authorization code.
+ * @summary Retrieves the information of the currently logged-on administrator based on the authorization code.
  *
  * @param request GetManagerInfoByAuthCodeRequest
  * @return GetManagerInfoByAuthCodeResponse
@@ -1526,6 +1838,48 @@ GetManagerInfoByAuthCodeResponse Client::getManagerInfoByAuthCodeWithOptions(con
 GetManagerInfoByAuthCodeResponse Client::getManagerInfoByAuthCode(const GetManagerInfoByAuthCodeRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getManagerInfoByAuthCodeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the password configuration of a tenant.
+ *
+ * @param request GetTenantPasswordStrategyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetTenantPasswordStrategyResponse
+ */
+GetTenantPasswordStrategyResponse Client::getTenantPasswordStrategyWithOptions(const GetTenantPasswordStrategyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetTenantPasswordStrategy"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetTenantPasswordStrategyResponse>();
+}
+
+/**
+ * @summary Queries the password configuration of a tenant.
+ *
+ * @param request GetTenantPasswordStrategyRequest
+ * @return GetTenantPasswordStrategyResponse
+ */
+GetTenantPasswordStrategyResponse Client::getTenantPasswordStrategy(const GetTenantPasswordStrategyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getTenantPasswordStrategyWithOptions(request, runtime);
 }
 
 /**
@@ -1829,7 +2183,7 @@ LockUsersResponse Client::lockUsers(const LockUsersRequest &request) {
 }
 
 /**
- * @summary Modifies the name and description of a user group.
+ * @summary Updates the name and description of a user group.
  *
  * @param request ModifyGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1872,7 +2226,7 @@ ModifyGroupResponse Client::modifyGroupWithOptions(const ModifyGroupRequest &req
 }
 
 /**
- * @summary Modifies the name and description of a user group.
+ * @summary Updates the name and description of a user group.
  *
  * @param request ModifyGroupRequest
  * @return ModifyGroupResponse
@@ -1880,6 +2234,106 @@ ModifyGroupResponse Client::modifyGroupWithOptions(const ModifyGroupRequest &req
 ModifyGroupResponse Client::modifyGroup(const ModifyGroupRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyGroupWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the status of an identity source.
+ *
+ * @param request ModifyIdpStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyIdpStatusResponse
+ */
+ModifyIdpStatusResponse Client::modifyIdpStatusWithOptions(const ModifyIdpStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasIdpId()) {
+    query["IdpId"] = request.getIdpId();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyIdpStatus"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyIdpStatusResponse>();
+}
+
+/**
+ * @summary Modifies the status of an identity source.
+ *
+ * @param request ModifyIdpStatusRequest
+ * @return ModifyIdpStatusResponse
+ */
+ModifyIdpStatusResponse Client::modifyIdpStatus(const ModifyIdpStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyIdpStatusWithOptions(request, runtime);
+}
+
+/**
+ * @summary Enables or disables the logon method associated with a specified identity source.
+ *
+ * @param request ModifyLoginMethodStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyLoginMethodStatusResponse
+ */
+ModifyLoginMethodStatusResponse Client::modifyLoginMethodStatusWithOptions(const ModifyLoginMethodStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasEnable()) {
+    query["Enable"] = request.getEnable();
+  }
+
+  if (!!request.hasIdpId()) {
+    query["IdpId"] = request.getIdpId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyLoginMethodStatus"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyLoginMethodStatusResponse>();
+}
+
+/**
+ * @summary Enables or disables the logon method associated with a specified identity source.
+ *
+ * @param request ModifyLoginMethodStatusRequest
+ * @return ModifyLoginMethodStatusResponse
+ */
+ModifyLoginMethodStatusResponse Client::modifyLoginMethodStatus(const ModifyLoginMethodStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyLoginMethodStatusWithOptions(request, runtime);
 }
 
 /**
@@ -1984,6 +2438,114 @@ ModifyUserResponse Client::modifyUserWithOptions(const ModifyUserRequest &reques
 ModifyUserResponse Client::modifyUser(const ModifyUserRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the basic information of a user.
+ *
+ * @param request ModifyUserBasicInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyUserBasicInfoResponse
+ */
+ModifyUserBasicInfoResponse Client::modifyUserBasicInfoWithOptions(const ModifyUserBasicInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasEmail()) {
+    query["Email"] = request.getEmail();
+  }
+
+  if (!!request.hasEndUserId()) {
+    query["EndUserId"] = request.getEndUserId();
+  }
+
+  if (!!request.hasPhone()) {
+    query["Phone"] = request.getPhone();
+  }
+
+  if (!!request.hasRealNickName()) {
+    query["RealNickName"] = request.getRealNickName();
+  }
+
+  if (!!request.hasRemark()) {
+    query["Remark"] = request.getRemark();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyUserBasicInfo"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyUserBasicInfoResponse>();
+}
+
+/**
+ * @summary Updates the basic information of a user.
+ *
+ * @param request ModifyUserBasicInfoRequest
+ * @return ModifyUserBasicInfoResponse
+ */
+ModifyUserBasicInfoResponse Client::modifyUserBasicInfo(const ModifyUserBasicInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyUserBasicInfoWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+ *
+ * @param request ModifyUserLoginPolicyOrderRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyUserLoginPolicyOrderResponse
+ */
+ModifyUserLoginPolicyOrderResponse Client::modifyUserLoginPolicyOrderWithOptions(const ModifyUserLoginPolicyOrderRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasPolicyIds()) {
+    query["PolicyIds"] = request.getPolicyIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyUserLoginPolicyOrder"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyUserLoginPolicyOrderResponse>();
+}
+
+/**
+ * @summary Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+ *
+ * @param request ModifyUserLoginPolicyOrderRequest
+ * @return ModifyUserLoginPolicyOrderResponse
+ */
+ModifyUserLoginPolicyOrderResponse Client::modifyUserLoginPolicyOrder(const ModifyUserLoginPolicyOrderRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyUserLoginPolicyOrderWithOptions(request, runtime);
 }
 
 /**
@@ -2329,6 +2891,52 @@ RemoveOrgResponse Client::removeOrg(const RemoveOrgRequest &request) {
 }
 
 /**
+ * @summary Removes an organization and its child organizations.
+ *
+ * @param request RemoveOrgChildrenRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveOrgChildrenResponse
+ */
+RemoveOrgChildrenResponse Client::removeOrgChildrenWithOptions(const RemoveOrgChildrenRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasBusinessChannel()) {
+    body["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasOrgId()) {
+    body["OrgId"] = request.getOrgId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "RemoveOrgChildren"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveOrgChildrenResponse>();
+}
+
+/**
+ * @summary Removes an organization and its child organizations.
+ *
+ * @param request RemoveOrgChildrenRequest
+ * @return RemoveOrgChildrenResponse
+ */
+RemoveOrgChildrenResponse Client::removeOrgChildren(const RemoveOrgChildrenRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return removeOrgChildrenWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a set of user properties.
  *
  * @param request RemovePropertyRequest
@@ -2374,6 +2982,52 @@ RemovePropertyResponse Client::removePropertyWithOptions(const RemovePropertyReq
 RemovePropertyResponse Client::removeProperty(const RemovePropertyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return removePropertyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes an application.
+ *
+ * @param request RemoveThirdAppsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveThirdAppsResponse
+ */
+RemoveThirdAppsResponse Client::removeThirdAppsWithOptions(const RemoveThirdAppsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppKeys()) {
+    query["AppKeys"] = request.getAppKeys();
+  }
+
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveThirdApps"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveThirdAppsResponse>();
+}
+
+/**
+ * @summary Deletes an application.
+ *
+ * @param request RemoveThirdAppsRequest
+ * @return RemoveThirdAppsResponse
+ */
+RemoveThirdAppsResponse Client::removeThirdApps(const RemoveThirdAppsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return removeThirdAppsWithOptions(request, runtime);
 }
 
 /**
@@ -2475,6 +3129,56 @@ RemoveUsersResponse Client::removeUsers(const RemoveUsersRequest &request) {
 }
 
 /**
+ * @summary Deletes an administrator.
+ *
+ * @param request RemoveWaIdsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveWaIdsResponse
+ */
+RemoveWaIdsResponse Client::removeWaIdsWithOptions(const RemoveWaIdsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasPlatform()) {
+    query["Platform"] = request.getPlatform();
+  }
+
+  if (!!request.hasWaIds()) {
+    query["WaIds"] = request.getWaIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveWaIds"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveWaIdsResponse>();
+}
+
+/**
+ * @summary Deletes an administrator.
+ *
+ * @param request RemoveWaIdsRequest
+ * @return RemoveWaIdsResponse
+ */
+RemoveWaIdsResponse Client::removeWaIds(const RemoveWaIdsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return removeWaIdsWithOptions(request, runtime);
+}
+
+/**
  * @summary Resets the password of a convenience user, including generating a password reset token and sending a password reset email to the email address of the convenience user.
  *
  * @param request ResetUserPasswordRequest
@@ -2522,6 +3226,56 @@ ResetUserPasswordResponse Client::resetUserPasswordWithOptions(const ResetUserPa
 ResetUserPasswordResponse Client::resetUserPassword(const ResetUserPasswordRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return resetUserPasswordWithOptions(request, runtime);
+}
+
+/**
+ * @summary Sets the tenant administrator status for a specified convenience account.
+ *
+ * @param request SetManagerUserRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetManagerUserResponse
+ */
+SetManagerUserResponse Client::setManagerUserWithOptions(const SetManagerUserRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasEndUserId()) {
+    query["EndUserId"] = request.getEndUserId();
+  }
+
+  if (!!request.hasIsTenantManager()) {
+    query["IsTenantManager"] = request.getIsTenantManager();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SetManagerUser"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetManagerUserResponse>();
+}
+
+/**
+ * @summary Sets the tenant administrator status for a specified convenience account.
+ *
+ * @param request SetManagerUserRequest
+ * @return SetManagerUserResponse
+ */
+SetManagerUserResponse Client::setManagerUser(const SetManagerUserRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setManagerUserWithOptions(request, runtime);
 }
 
 /**
@@ -2580,6 +3334,52 @@ SetUserPropertyValueResponse Client::setUserPropertyValueWithOptions(const SetUs
 SetUserPropertyValueResponse Client::setUserPropertyValue(const SetUserPropertyValueRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return setUserPropertyValueWithOptions(request, runtime);
+}
+
+/**
+ * @summary Enables or disables the workspace logon feature.
+ *
+ * @param request SwitchOfficeSiteLoginRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SwitchOfficeSiteLoginResponse
+ */
+SwitchOfficeSiteLoginResponse Client::switchOfficeSiteLoginWithOptions(const SwitchOfficeSiteLoginRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasEnabled()) {
+    query["Enabled"] = request.getEnabled();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SwitchOfficeSiteLogin"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SwitchOfficeSiteLoginResponse>();
+}
+
+/**
+ * @summary Enables or disables the workspace logon feature.
+ *
+ * @param request SwitchOfficeSiteLoginRequest
+ * @return SwitchOfficeSiteLoginResponse
+ */
+SwitchOfficeSiteLoginResponse Client::switchOfficeSiteLogin(const SwitchOfficeSiteLoginRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return switchOfficeSiteLoginWithOptions(request, runtime);
 }
 
 /**
@@ -3000,6 +3800,52 @@ UserBatchQuitGroupResponse Client::userBatchQuitGroupWithOptions(const UserBatch
 UserBatchQuitGroupResponse Client::userBatchQuitGroup(const UserBatchQuitGroupRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return userBatchQuitGroupWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks whether the resource ownership in a resource group is unique.
+ *
+ * @param request VerifyResourceOwnershipUniqueRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return VerifyResourceOwnershipUniqueResponse
+ */
+VerifyResourceOwnershipUniqueResponse Client::verifyResourceOwnershipUniqueWithOptions(const VerifyResourceOwnershipUniqueRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasResourceGroupIds()) {
+    query["ResourceGroupIds"] = request.getResourceGroupIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "VerifyResourceOwnershipUnique"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<VerifyResourceOwnershipUniqueResponse>();
+}
+
+/**
+ * @summary Checks whether the resource ownership in a resource group is unique.
+ *
+ * @param request VerifyResourceOwnershipUniqueRequest
+ * @return VerifyResourceOwnershipUniqueResponse
+ */
+VerifyResourceOwnershipUniqueResponse Client::verifyResourceOwnershipUnique(const VerifyResourceOwnershipUniqueRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return verifyResourceOwnershipUniqueWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace EdsUser20210308

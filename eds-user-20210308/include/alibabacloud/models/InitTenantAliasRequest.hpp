@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The channel.
+    // The business channel.
     shared_ptr<string> businessChannel_ {};
   };
 

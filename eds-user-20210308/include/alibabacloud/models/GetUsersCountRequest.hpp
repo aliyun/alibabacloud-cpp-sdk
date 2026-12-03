@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // > This parameter is not available.
+    // > This parameter is not available for public use.
     shared_ptr<string> bizType_ {};
     // The business channel type.
     shared_ptr<string> businessChannel_ {};
-    // > This parameter is currently not available.
+    // > This parameter is currently not available for public use.
     shared_ptr<string> solutionId_ {};
   };
 

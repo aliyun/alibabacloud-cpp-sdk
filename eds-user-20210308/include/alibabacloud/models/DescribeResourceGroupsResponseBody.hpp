@@ -138,15 +138,15 @@ namespace Models
 
 
       protected:
-        // The association status between the scheduled task and the resource group.
+        // The binding status of the scheduled task and the resource group.
         shared_ptr<string> bindStatus_ {};
-        // The ID of the scheduled task.
+        // The scheduled task ID.
         shared_ptr<string> id_ {};
-        // The name of the scheduled task.
+        // The scheduled task name.
         shared_ptr<string> name_ {};
         // The running status of the scheduled task.
         shared_ptr<string> timerStatus_ {};
-        // The type of the scheduled task.
+        // The scheduled task type.
         shared_ptr<string> type_ {};
       };
 
@@ -197,9 +197,9 @@ namespace Models
 
 
       protected:
-        // The ID of the policy.
+        // The policy ID.
         shared_ptr<string> id_ {};
-        // Specifies whether the policy is the default policy.
+        // Indicates whether the policy is the default policy.
         shared_ptr<bool> isDefault_ {};
         // The policy name.
         shared_ptr<string> name_ {};
@@ -252,11 +252,11 @@ namespace Models
 
 
       protected:
-        // The ID of the application rule.
+        // The application rule ID.
         shared_ptr<string> id_ {};
-        // The name of the application rule.
+        // The application rule name.
         shared_ptr<string> name_ {};
-        // The type of the application rule.
+        // The application rule type.
         shared_ptr<int32_t> type_ {};
       };
 
@@ -349,7 +349,7 @@ namespace Models
     protected:
       // The agent subtype of the DesktopAgent resource group. Valid values: JVSClaw and HermesAgent.
       shared_ptr<string> agentType_ {};
-      // The ID of the Alibaba Cloud resource group.
+      // The Alibaba Cloud resource group ID.
       shared_ptr<string> aliyunResourceGroupId_ {};
       // The list of application rules associated with the resource group.
       shared_ptr<vector<ResourceGroup::AppRules>> appRules_ {};
@@ -365,11 +365,11 @@ namespace Models
       shared_ptr<string> resourceCount_ {};
       // The description of the resource group. If not set, an empty string is returned.
       shared_ptr<string> resourceGroupDescription_ {};
-      // The ID of the resource group.
+      // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
       // The name of the resource group.
       shared_ptr<string> resourceGroupName_ {};
-      // > The scheduled tasks associated with the resource group.
+      // > The associated scheduled tasks.
       // > - The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.
       shared_ptr<vector<ResourceGroup::Timers>> timers_ {};
     };
@@ -400,7 +400,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of resource group information.
     shared_ptr<vector<DescribeResourceGroupsResponseBody::ResourceGroup>> resourceGroup_ {};

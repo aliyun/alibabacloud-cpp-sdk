@@ -223,7 +223,7 @@ namespace Models
     shared_ptr<string> businessChannel_ {};
     // Specifies whether to set the convenience account as a local administrator.
     shared_ptr<bool> isLocalAdmin_ {};
-    // The initial password. If you do not specify this parameter, a password reset email is sent to the user\\"s email address.
+    // The initial password. If you do not specify this parameter, a password reset email is sent to the user\"s email address.
     shared_ptr<string> password_ {};
     // The validity period of the password for the user account. By default, the password never expires. You can set this parameter to a value from 30 to 365 to specify the validity period in days. After the password expires, the end user must change the password before logging on again.
     // 

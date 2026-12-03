@@ -105,9 +105,9 @@ namespace Models
 
 
     protected:
-      // The property name.
+      // The name of the attribute.
       shared_ptr<string> propertyKey_ {};
-      // The property values.
+      // The values of the attribute.
       shared_ptr<string> propertyValues_ {};
     };
 
@@ -149,9 +149,9 @@ namespace Models
 
 
     protected:
-      // The property ID.
+      // The ID of the attribute.
       shared_ptr<int64_t> propertyId_ {};
-      // The IDs of the property values.
+      // The IDs of the attribute values.
       shared_ptr<string> propertyValueIds_ {};
     };
 
@@ -193,7 +193,7 @@ namespace Models
 
 
     protected:
-      // The field by which to sort.
+      // The field by which to sort the results.
       shared_ptr<string> orderField_ {};
       // The sort order.
       shared_ptr<string> orderType_ {};
@@ -354,41 +354,41 @@ namespace Models
   protected:
     // The channel.
     shared_ptr<string> businessChannel_ {};
-    // The list of usernames (EndUserIds) to exactly exclude.
+    // The list of usernames (EndUserIds) to exclude by exact match.
     shared_ptr<vector<string>> excludeEndUserIds_ {};
-    // The fuzzy search string. It supports matching the username (EndUserId) and email address (Email). This field supports wildcards (\\*). For example, if you set this field to a*m, all results where the username or email address starts with a and ends with m are returned.
+    // The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (\*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.
     shared_ptr<string> filter_ {};
-    // The fuzzy match condition map for user information. It supports fields such as username, remarks, phone number, email address, nickname, and employee ID.
+    // The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.
     shared_ptr<map<string, string>> filterMap_ {};
-    // Specifies whether to return the number of cloud computers assigned to the user.
+    // Specifies whether to return the number of cloud desktops assigned to the user.
     shared_ptr<bool> includeDesktopCount_ {};
-    // Specifies whether to return the number of cloud computer pools assigned to the user.
+    // Specifies whether to return the number of cloud desktop pools assigned to the user.
     shared_ptr<bool> includeDesktopGroupCount_ {};
     // The list of convenience account usernames to include in the query results.
     shared_ptr<vector<string>> includeEndUserIds_ {};
     // Specifies whether to include organization information.
     shared_ptr<bool> includeOrgInfo_ {};
-    // Specifies whether to include supported logon types.
+    // Specifies whether to include the supported logon types.
     shared_ptr<bool> includeSupportIdps_ {};
     // Specifies whether to query all sub-organizations.
     shared_ptr<bool> isQueryAllSubOrgs_ {};
-    // The number of rows to return per page during paging in a paged query. If the value is greater than 100, it is automatically reset to 100.
+    // The number of entries to return per page. If the value is greater than 100, it is automatically reset to 100.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token for the next query. You do not need to specify this parameter when you call the operation for the first time. If a single call does not return all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent calls to continue the query.
+    // The token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent queries to retrieve the remaining results.
     shared_ptr<string> nextToken_ {};
     // The supported sorting parameters.
     shared_ptr<FilterUsersRequest::OrderParam> orderParam_ {};
-    // The enterprise organization ID.
+    // The ID of the enterprise organization.
     shared_ptr<string> orgId_ {};
     // The account activation type.
     shared_ptr<string> ownerType_ {};
-    // The list of user properties to use for fuzzy queries.
+    // The list of user attributes to use for fuzzy search.
     shared_ptr<vector<FilterUsersRequest::PropertyFilterParam>> propertyFilterParam_ {};
-    // The list of property names and property values.
+    // The list of attribute names and attribute values.
     shared_ptr<vector<FilterUsersRequest::PropertyKeyValueFilterParam>> propertyKeyValueFilterParam_ {};
-    // The switch map for additional returned information. This parameter controls whether to display desktop policy information.
+    // The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.
     shared_ptr<map<string, string>> showExtras_ {};
-    // The user status to filter by.
+    // The status used to filter users.
     shared_ptr<int32_t> status_ {};
   };
 

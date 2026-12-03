@@ -128,22 +128,22 @@ namespace Models
   protected:
     // The agent subtype of the DesktopAgent resource group. Valid values: JVSClaw and HermesAgent.
     shared_ptr<string> agentType_ {};
-    // The IDs of the cloud platform resource groups.
+    // The cloud platform resource group IDs.
     shared_ptr<vector<string>> aliyunResourceGroupIds_ {};
     // The channel tag.
     shared_ptr<string> businessChannel_ {};
-    // > This parameter is not publicly available.
+    // > This parameter is not available for public use.
     shared_ptr<int64_t> needContainResourceGroupWithOfficeSite_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // > Fixed value: AliyunConsole.
-    // > - For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.
+    // > - For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.
     shared_ptr<string> platform_ {};
     // The resource classification in the resource group.
     shared_ptr<string> resourceClassification_ {};
-    // The IDs of the resource groups.
+    // The list of resource group IDs.
     shared_ptr<vector<string>> resourceGroupIds_ {};
     // The name of the resource group.
     shared_ptr<string> resourceGroupName_ {};

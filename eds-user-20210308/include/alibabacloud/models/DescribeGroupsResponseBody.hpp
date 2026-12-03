@@ -198,11 +198,11 @@ namespace Models
       shared_ptr<Groups::AttachedLoginPolicy> attachedLoginPolicy_ {};
       // The list of allocated resources.
       shared_ptr<map<string, string>> authedResources_ {};
-      // The creation time in the ISO 8601 standard in the UTC+08:00 time zone.
+      // The creation time in the ISO 8601 format in the UTC+08:00 time zone.
       shared_ptr<string> createTime_ {};
       // The description of the user group.
       shared_ptr<string> description_ {};
-      // Indicates whether approval is required for downloads.
+      // Specifies whether approval is required for downloads.
       shared_ptr<bool> downloadNeedApproval_ {};
       // The ID of the user group.
       shared_ptr<string> groupId_ {};
@@ -210,7 +210,7 @@ namespace Models
       shared_ptr<string> groupName_ {};
       // Specifies whether file approval is enabled.
       shared_ptr<bool> transferFileNeedApproval_ {};
-      // Indicates whether approval is required for uploads.
+      // Specifies whether approval is required for uploads.
       shared_ptr<bool> uploadNeedApproval_ {};
       // The number of members in the user group.
       shared_ptr<int32_t> userCount_ {};
@@ -246,7 +246,7 @@ namespace Models
     shared_ptr<int32_t> count_ {};
     // The list of user groups.
     shared_ptr<vector<DescribeGroupsResponseBody::Groups>> groups_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

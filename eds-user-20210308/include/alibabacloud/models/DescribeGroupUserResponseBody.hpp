@@ -155,7 +155,7 @@ namespace Models
       shared_ptr<string> email_ {};
       // The username.
       shared_ptr<string> endUserId_ {};
-      // The time when the user was created.
+      // The creation time.
       shared_ptr<string> gmtCreated_ {};
       // The time when the member was added.
       shared_ptr<string> gmtJoinGroup_ {};
@@ -163,7 +163,7 @@ namespace Models
       shared_ptr<string> jobNumber_ {};
       // The display name.
       shared_ptr<string> nickName_ {};
-      // The mobile phone number.
+      // The phone number.
       shared_ptr<string> phone_ {};
       // The remarks of the user.
       shared_ptr<string> remark_ {};
@@ -261,7 +261,7 @@ namespace Models
   protected:
     // > **[Deprecated]** This field is deprecated.
     shared_ptr<vector<DescribeGroupUserResponseBody::Groups>> groups_ {};
-    // The token for the next query. If NextToken is empty, all results have been returned.
+    // The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -66,7 +66,7 @@ namespace Models
     // 
     // > If the `ResourceGroupIds` parameter is not empty, both parameters take effect.
     shared_ptr<string> resourceGroupId_ {};
-    // The list of IDs of the resource groups to delete.
+    // The IDs of the resource groups to delete.
     // 
     // > If the `ResourceGroupIds` parameter is not empty, both parameters take effect.
     shared_ptr<vector<string>> resourceGroupIds_ {};

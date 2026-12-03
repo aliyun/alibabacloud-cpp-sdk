@@ -302,13 +302,13 @@ namespace Models
       shared_ptr<map<string, string>> extras_ {};
       // The creation time.
       shared_ptr<int64_t> gmtCreate_ {};
-      // The display nickname of the convenience user.
+      // The display nickname of the convenience account.
       shared_ptr<string> nickName_ {};
       // The list of organization IDs.
       shared_ptr<vector<string>> orgIds_ {};
       // The list of organizations.
       shared_ptr<vector<string>> orgPaths_ {};
-      // The mobile phone number.
+      // The phone number.
       shared_ptr<string> phone_ {};
       // The user properties.
       shared_ptr<vector<User::Properties>> properties_ {};

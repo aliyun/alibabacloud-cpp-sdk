@@ -64,7 +64,7 @@ namespace Models
     shared_ptr<string> businessChannel_ {};
     // The policy name.
     shared_ptr<string> name_ {};
-    // The list of policy IDs. This is a filter condition for the query.
+    // The list of policy IDs used as a filter condition for the query.
     shared_ptr<vector<string>> policyIds_ {};
   };
 

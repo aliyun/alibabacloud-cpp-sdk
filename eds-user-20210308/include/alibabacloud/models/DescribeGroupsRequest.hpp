@@ -132,21 +132,21 @@ namespace Models
   protected:
     // > This parameter is not publicly available.
     shared_ptr<string> bizType_ {};
-    // The business channel.
+    // The channel.
     shared_ptr<string> businessChannel_ {};
-    // Specifies whether to exclude user groups that are associated with logon policies.
+    // Specifies whether to exclude user groups that are associated with a logon policy.
     shared_ptr<bool> excludeAttachedLoginPolicyGroups_ {};
     // The ID of the user group.
     shared_ptr<string> groupId_ {};
     // The name of the user group.
     shared_ptr<string> groupName_ {};
-    // Filters user groups by the identity provider ID.
+    // The ID of the identity provider used to filter user groups.
     shared_ptr<string> idpId_ {};
-    // Specifies the ID of the associated logon policy for filtering.
+    // The ID of the logon policy used to filter user groups.
     shared_ptr<string> loginPolicyId_ {};
-    // The page number for paging in the paged query.
+    // The page number for paging in a paged query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.
+    // The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // > This parameter is not publicly available.
     shared_ptr<string> solutionId_ {};

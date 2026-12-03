@@ -115,7 +115,7 @@ namespace Models
     shared_ptr<string> platform_ {};
     // The category of the resource.
     shared_ptr<string> resourceClassification_ {};
-    // The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as-is.
+    // The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as the original value.
     shared_ptr<string> resourceGroupDescription_ {};
     // The name of the resource group.
     shared_ptr<string> resourceGroupName_ {};

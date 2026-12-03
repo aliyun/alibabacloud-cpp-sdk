@@ -102,9 +102,9 @@ namespace Models
     shared_ptr<string> filter_ {};
     // The ID of the user group.
     shared_ptr<string> groupId_ {};
-    // The number of entries to return per page for paging in a paged query.
+    // The number of entries to return per page in a paging query.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. You can obtain the token from the response parameters of the previous call to this operation.
+    // The pagination token for the next query. You can obtain this token from the response parameters of the previous call to this operation.
     shared_ptr<string> nextToken_ {};
     // > This parameter is not publicly available.
     shared_ptr<string> solutionId_ {};

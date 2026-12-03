@@ -364,11 +364,11 @@ namespace Models
 
 
       protected:
-        // The organizational structure ID.
+        // The organization structure ID.
         shared_ptr<string> orgId_ {};
-        // The organizational structure name.
+        // The organization structure name.
         shared_ptr<string> orgName_ {};
-        // The organizational structure name path.
+        // The organization structure name path.
         shared_ptr<string> orgNamePath_ {};
       };
 
@@ -454,7 +454,7 @@ namespace Models
 
 
       protected:
-        // The name of the external account associated with the user.
+        // The name of the account associated with the user.
         shared_ptr<string> externalName_ {};
         // The account, student ID, or employee ID associated with the user.
         shared_ptr<string> jobNumber_ {};
@@ -635,9 +635,9 @@ namespace Models
     protected:
       // The date when the account is automatically locked, in the YYYY-MM-DD format.
       shared_ptr<string> autoLockTime_ {};
-      // The number of cloud computers assigned to the user.
+      // The number of cloud desktops assigned to the user.
       shared_ptr<int64_t> desktopCount_ {};
-      // The number of cloud computer pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
+      // The number of cloud desktop pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
       shared_ptr<int64_t> desktopGroupCount_ {};
       // The email address.
       shared_ptr<string> email_ {};
@@ -659,9 +659,9 @@ namespace Models
       shared_ptr<string> ownerType_ {};
       // The password of the user account is valid permanently by default. You can use this parameter to set a password validity period of 30 to 365 days. After the password expires, the end user must change the password before logging on again.
       // 
-      // > This feature is in invitational preview. To use this feature, submit a ticket.
+      // > This feature is in invitational preview. To use this feature, submit a ticket to apply for activation.
       shared_ptr<int32_t> passwordExpireDays_ {};
-      // The number of remaining days before the account password expires.
+      // The remaining days of the password validity period for the account.
       shared_ptr<int32_t> passwordExpireRestDays_ {};
       // The mobile phone number.
       shared_ptr<string> phone_ {};
@@ -677,7 +677,7 @@ namespace Models
       shared_ptr<vector<Users::SupportLoginIdps>> supportLoginIdps_ {};
       // The collection of user properties.
       shared_ptr<vector<Users::UserSetPropertiesModels>> userSetPropertiesModels_ {};
-      // The enterprise identity source type of the user source. The backend determines whether to query this field based on the show or hide configuration of the custom column for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.
+      // The enterprise identity source type for the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.
       shared_ptr<string> userSource_ {};
     };
 
@@ -707,7 +707,7 @@ namespace Models
 
 
   protected:
-    // The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
+    // The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue querying.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
