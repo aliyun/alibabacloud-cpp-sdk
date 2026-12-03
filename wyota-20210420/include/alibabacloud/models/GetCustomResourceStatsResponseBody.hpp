@@ -95,13 +95,13 @@ namespace Models
 
 
     protected:
-      // The number of terminals with custom resources configured.
+      // The number of endpoints configured with custom resources.
       shared_ptr<int64_t> customResourceCount_ {};
-      // The number of terminals on which custom resources have taken effect.
+      // The number of endpoints for which custom resources have taken effect.
       shared_ptr<int64_t> effectiveCount_ {};
-      // The number of terminals without custom resources configured.
+      // The number of endpoints not configured with custom resources.
       shared_ptr<int64_t> noCustomResourceCount_ {};
-      // The number of terminals on which custom resources have not taken effect.
+      // The number of endpoints for which custom resources have not taken effect.
       shared_ptr<int64_t> unEffectiveCount_ {};
     };
 
@@ -152,13 +152,13 @@ namespace Models
 
 
   protected:
-    // The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+    // The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.
     shared_ptr<string> code_ {};
     // The custom resource statistics information.
     shared_ptr<GetCustomResourceStatsResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message. This parameter is empty if the call is successful.
+    // The error message. This field is empty if the call is successful.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

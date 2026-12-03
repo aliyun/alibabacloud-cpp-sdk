@@ -87,7 +87,7 @@ namespace Models
 
 
     protected:
-      // The number of terminals corresponding to this version.
+      // The number of endpoints that run this version.
       shared_ptr<int64_t> deviceCount_ {};
       // The version percentage. Valid values: 0 to 1.
       shared_ptr<double> percentage_ {};
@@ -142,7 +142,7 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.
+    // The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
     shared_ptr<string> code_ {};
     // The list of version distribution information.
     shared_ptr<vector<ListVersionDistributionResponseBody::Data>> data_ {};
@@ -152,7 +152,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

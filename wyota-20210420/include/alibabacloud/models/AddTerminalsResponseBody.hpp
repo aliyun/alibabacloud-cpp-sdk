@@ -45,10 +45,12 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
         DARABONBA_PTR_TO_JSON(SerialNumber, serialNumber_);
+        DARABONBA_PTR_TO_JSON(Uuid, uuid_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
         DARABONBA_PTR_FROM_JSON(SerialNumber, serialNumber_);
+        DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -62,7 +64,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->errorCode_ == nullptr
-        && this->serialNumber_ == nullptr; };
+        && this->serialNumber_ == nullptr && this->uuid_ == nullptr; };
       // errorCode Field Functions 
       bool hasErrorCode() const { return this->errorCode_ != nullptr;};
       void deleteErrorCode() { this->errorCode_ = nullptr;};
@@ -77,9 +79,17 @@ namespace Models
       inline Data& setSerialNumber(string serialNumber) { DARABONBA_PTR_SET_VALUE(serialNumber_, serialNumber) };
 
 
+      // uuid Field Functions 
+      bool hasUuid() const { return this->uuid_ != nullptr;};
+      void deleteUuid() { this->uuid_ = nullptr;};
+      inline string getUuid() const { DARABONBA_PTR_GET_DEFAULT(uuid_, "") };
+      inline Data& setUuid(string uuid) { DARABONBA_PTR_SET_VALUE(uuid_, uuid) };
+
+
     protected:
       shared_ptr<string> errorCode_ {};
       shared_ptr<string> serialNumber_ {};
+      shared_ptr<string> uuid_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr

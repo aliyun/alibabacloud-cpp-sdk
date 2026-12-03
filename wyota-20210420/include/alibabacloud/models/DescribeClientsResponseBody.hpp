@@ -443,21 +443,21 @@ namespace Models
 
 
       protected:
-        // Indicates whether standalone policy is supported.
+        // Specifies whether standalone policies are supported.
         shared_ptr<bool> enablePolicy_ {};
-        // The reason why password-free logon is forbidden.
+        // The reason why password-free logon is disabled.
         shared_ptr<string> passwordFreeLoginForbiddenReason_ {};
-        // Indicates whether assisted logon is supported.
+        // Specifies whether assisted logon is supported.
         shared_ptr<bool> supportAssistLogin_ {};
         // Indicates whether remote diagnostics is supported.
         shared_ptr<bool> supportDiagnose_ {};
-        // Indicates whether restricting logon users is supported.
+        // Specifies whether restricting logon users is supported.
         shared_ptr<bool> supportLimitLoginUser_ {};
-        // Indicates whether localDeviceSn is supported.
+        // Specifies whether localDeviceSn is supported.
         shared_ptr<bool> supportLocalDeviceSn_ {};
-        // Indicates whether management is supported.
+        // Specifies whether management is supported.
         shared_ptr<bool> supportManage_ {};
-        // Indicates whether policy modification is supported.
+        // Specifies whether modifying policies is supported.
         shared_ptr<bool> supportModifyPolicy_ {};
         // Indicates whether password-free logon is supported.
         shared_ptr<bool> supportPasswordFreeLogin_ {};
@@ -465,21 +465,21 @@ namespace Models
         shared_ptr<bool> supportReboot_ {};
         // Indicates whether factory reset is supported.
         shared_ptr<bool> supportReset_ {};
-        // Indicates whether the clear PIN button is grayed out.
+        // Specifies whether the option to clear the PIN is grayed out.
         shared_ptr<bool> supportResetPin_ {};
         // Indicates whether shutdown is supported.
         shared_ptr<bool> supportStop_ {};
         // Indicates whether remote upgrade is supported.
         shared_ptr<bool> supportUpgrade_ {};
-        // The reason why assisted logon is forbidden.
+        // The reason why assisted logon is disabled.
         shared_ptr<string> unsupportAssistLoginReason_ {};
-        // The reason why management is forbidden.
+        // The reason why management is disabled.
         shared_ptr<string> unsupportManageReason_ {};
-        // The reason why localDeviceSn is forbidden.
+        // The reason why localDeviceSn is disabled.
         shared_ptr<string> unsupportedLocalDeviceSnReason_ {};
-        // Indicates whether the version is supported (V7.12.0 or later).
+        // Specifies whether the version is supported (V7.12.0 and later).
         shared_ptr<bool> versionSupported_ {};
-        // Indicates whether the version is too low and an upgrade is recommended.
+        // Specifies whether the version is outdated and an upgrade is recommended.
         shared_ptr<bool> versionTooLow_ {};
       };
 
@@ -810,11 +810,11 @@ namespace Models
       shared_ptr<int64_t> aliUid_ {};
       // The alias.
       shared_ptr<string> alias_ {};
-      // The area site.
+      // The regional site.
       shared_ptr<string> areaSite_ {};
       // The number of bound logon users.
       shared_ptr<int32_t> bindUserCount_ {};
-      // The password-free logon user.
+      // The account-free logon user.
       shared_ptr<string> bindUserId_ {};
       // The system version number.
       shared_ptr<string> buildId_ {};
@@ -822,61 +822,61 @@ namespace Models
       shared_ptr<int32_t> clientType_ {};
       // The client version.
       shared_ptr<string> clientVersion_ {};
-      // The currently used desktop.
+      // The ID of the current desktop.
       shared_ptr<string> currentConnectDesktop_ {};
-      // The currently logged-on user.
+      // The current logon user.
       shared_ptr<string> currentLoginUser_ {};
       // The reason why the custom resource is invalid.
       shared_ptr<string> customResInvalidReason_ {};
-      // The custom resource ID.
+      // The ID of the custom resource.
       shared_ptr<string> customResourceId_ {};
-      // The custom resource name.
+      // The name of the custom resource.
       shared_ptr<string> customResourceName_ {};
-      // The custom resource status.
+      // The status of the custom resource.
       shared_ptr<bool> customResourceStatus_ {};
-      // The currently used desktop.
+      // The ID of the current desktop.
       shared_ptr<string> desktopId_ {};
-      // The desktop region.
+      // The region of the desktop.
       shared_ptr<string> desktopRegionId_ {};
-      // The device operating system.
+      // The operating system of the device.
       shared_ptr<string> deviceOs_ {};
-      // The features and support information.
+      // The supported features.
       shared_ptr<Data::FunctionSupport> functionSupport_ {};
       // The hardware information.
       shared_ptr<Data::HardwareInfo> hardwareInfo_ {};
-      // The host operating system information.
+      // The operating system of the host.
       shared_ptr<string> hostOsInfo_ {};
-      // Indicates whether the client is managed.
+      // Indicates whether the terminal is managed.
       shared_ptr<bool> inManage_ {};
-      // The geolocation of the public IP address.
+      // The geographic location of the public IP address.
       shared_ptr<string> ipGeoLocation_ {};
       // ipv4
       shared_ptr<string> ipv4_ {};
-      // The most recently logged-on user.
+      // The last logon user.
       shared_ptr<string> lastLoginUser_ {};
-      // The on-premises device SN.
+      // The serial number (SN) of the on-premises device.
       shared_ptr<string> localDeviceSn_ {};
-      // The location remarks.
+      // The location remark.
       shared_ptr<string> locationInfo_ {};
-      // The currently logged-on user.
+      // The current logon user.
       shared_ptr<string> loginUser_ {};
-      // The main business type.
+      // The primary business type.
       shared_ptr<string> mainBizType_ {};
-      // The time when the client was managed.
+      // The time when the terminal was managed.
       shared_ptr<string> manageTime_ {};
-      // The timestamp when the client was managed.
+      // The timestamp when the terminal was managed.
       shared_ptr<int64_t> manageTimestamp_ {};
-      // The device model.
+      // The model.
       shared_ptr<string> model_ {};
-      // The preview image URL of the device type.
+      // The preview image of the device type.
       shared_ptr<string> modelPreviewUrl_ {};
-      // Indicates whether the client is online.
+      // Indicates whether the terminal is online.
       shared_ptr<bool> online_ {};
-      // Indicates whether the client is online.
+      // Indicates whether the terminal is online.
       shared_ptr<bool> onlineStatus_ {};
       // The password-free logon user.
       shared_ptr<string> passwordFreeLoginUser_ {};
-      // The device type.
+      // The type of the device.
       shared_ptr<string> platform_ {};
       // productName
       shared_ptr<string> productName_ {};
@@ -886,7 +886,7 @@ namespace Models
       shared_ptr<string> setPasswordFreeLoginUserTime_ {};
       // The terminal group ID.
       shared_ptr<string> terminalGroupId_ {};
-      // The upgrade type. Valid values: internet and lan.
+      // The upgrade type, such as Internet or LAN.
       shared_ptr<string> upgradeDownloadType_ {};
       // The number of users bound to this device.
       shared_ptr<int32_t> userBindCount_ {};
@@ -966,11 +966,11 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> message_ {};
-    // The token for the next query. If the results are not fully returned in a single query, a non-empty NextToken is returned. You can pass the returned NextToken in subsequent queries to continue retrieving results.
+    // The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
     // The total number of returned results.
     shared_ptr<int32_t> totalCount_ {};

@@ -2,11 +2,13 @@
 #include <alibabacloud/Wyota20210420.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::Wyota20210420::Models;
@@ -17,6 +19,9 @@ namespace Wyota20210420
 {
 
 AlibabaCloud::Wyota20210420::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "wyota";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("wyota", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -252,13 +257,59 @@ BindPasswordFreeLoginUserResponse Client::bindPasswordFreeLoginUser(const BindPa
 }
 
 /**
+ * @summary Closes a feedback record by issue ID and specifies the reason for closing.
+ *
+ * @param request CloseFeedbackIssueRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CloseFeedbackIssueResponse
+ */
+CloseFeedbackIssueResponse Client::closeFeedbackIssueWithOptions(const CloseFeedbackIssueRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCloseReason()) {
+    body["CloseReason"] = request.getCloseReason();
+  }
+
+  if (!!request.hasIssueId()) {
+    body["IssueId"] = request.getIssueId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CloseFeedbackIssue"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CloseFeedbackIssueResponse>();
+}
+
+/**
+ * @summary Closes a feedback record by issue ID and specifies the reason for closing.
+ *
+ * @param request CloseFeedbackIssueRequest
+ * @return CloseFeedbackIssueResponse
+ */
+CloseFeedbackIssueResponse Client::closeFeedbackIssue(const CloseFeedbackIssueRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return closeFeedbackIssueWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
  *
  * @description ## Usage notes
- * - Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+ * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
  * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
- * - Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
- * - Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+ * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+ * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
  * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
  * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
  * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
@@ -308,10 +359,10 @@ CreateUserInvitationCodeResponse Client::createUserInvitationCodeWithOptions(con
  * @summary Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
  *
  * @description ## Usage notes
- * - Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+ * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
  * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
- * - Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
- * - Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+ * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+ * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
  * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
  * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
  * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
@@ -326,7 +377,7 @@ CreateUserInvitationCodeResponse Client::createUserInvitationCode(const CreateUs
 }
 
 /**
- * @summary Removes managed terminal devices by UUID.
+ * @summary Removes endpoint devices from management based on their UUIDs.
  *
  * @param request DeleteClientsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -371,7 +422,7 @@ DeleteClientsResponse Client::deleteClientsWithOptions(const DeleteClientsReques
 }
 
 /**
- * @summary Removes managed terminal devices by UUID.
+ * @summary Removes endpoint devices from management based on their UUIDs.
  *
  * @param request DeleteClientsRequest
  * @return DeleteClientsResponse
@@ -382,7 +433,141 @@ DeleteClientsResponse Client::deleteClients(const DeleteClientsRequest &request)
 }
 
 /**
- * @summary Queries information about all managed clients.
+ * @summary Deletes a custom resource.
+ *
+ * @param request DeleteCustomResourceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteCustomResourceResponse
+ */
+DeleteCustomResourceResponse Client::deleteCustomResourceWithOptions(const DeleteCustomResourceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCustomResourceId()) {
+    body["CustomResourceId"] = request.getCustomResourceId();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteCustomResource"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteCustomResourceResponse>();
+}
+
+/**
+ * @summary Deletes a custom resource.
+ *
+ * @param request DeleteCustomResourceRequest
+ * @return DeleteCustomResourceResponse
+ */
+DeleteCustomResourceResponse Client::deleteCustomResource(const DeleteCustomResourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteCustomResourceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a specified terminal group by terminal group ID.
+ *
+ * @param request DeleteTerminalGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteTerminalGroupResponse
+ */
+DeleteTerminalGroupResponse Client::deleteTerminalGroupWithOptions(const DeleteTerminalGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasTerminalGroupId()) {
+    body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteTerminalGroup"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteTerminalGroupResponse>();
+}
+
+/**
+ * @summary Deletes a specified terminal group by terminal group ID.
+ *
+ * @param request DeleteTerminalGroupRequest
+ * @return DeleteTerminalGroupResponse
+ */
+DeleteTerminalGroupResponse Client::deleteTerminalGroup(const DeleteTerminalGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteTerminalGroupWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes an endpoint policy.
+ *
+ * @param request DeleteTerminalPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteTerminalPolicyResponse
+ */
+DeleteTerminalPolicyResponse Client::deleteTerminalPolicyWithOptions(const DeleteTerminalPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasTerminalPolicyId()) {
+    body["TerminalPolicyId"] = request.getTerminalPolicyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteTerminalPolicy"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteTerminalPolicyResponse>();
+}
+
+/**
+ * @summary Deletes an endpoint policy.
+ *
+ * @param request DeleteTerminalPolicyRequest
+ * @return DeleteTerminalPolicyResponse
+ */
+DeleteTerminalPolicyResponse Client::deleteTerminalPolicy(const DeleteTerminalPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteTerminalPolicyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the information of all managed clients.
  *
  * @param request DescribeClientsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -475,7 +660,7 @@ DescribeClientsResponse Client::describeClientsWithOptions(const DescribeClients
 }
 
 /**
- * @summary Queries information about all managed clients.
+ * @summary Queries the information of all managed clients.
  *
  * @param request DescribeClientsRequest
  * @return DescribeClientsResponse
@@ -528,9 +713,7 @@ GetCustomResourceStatsResponse Client::getCustomResourceStats(const GetCustomRes
 }
 
 /**
- * @summary Retrieves or creates an invitation code for desktop device enrollment.
- * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
- * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+ * @summary Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
  *
  * @param request GetOrCreateInvitationCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -573,9 +756,7 @@ GetOrCreateInvitationCodeResponse Client::getOrCreateInvitationCodeWithOptions(c
 }
 
 /**
- * @summary Retrieves or creates an invitation code for desktop device enrollment.
- * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
- * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+ * @summary Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
  *
  * @param request GetOrCreateInvitationCodeRequest
  * @return GetOrCreateInvitationCodeResponse
@@ -718,7 +899,7 @@ ListTerminalResponse Client::listTerminal(const ListTerminalRequest &request) {
 }
 
 /**
- * @summary Queries the version distribution of terminals.
+ * @summary Queries the distribution of endpoint versions.
  *
  * @param request ListVersionDistributionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -765,7 +946,7 @@ ListVersionDistributionResponse Client::listVersionDistributionWithOptions(const
 }
 
 /**
- * @summary Queries the version distribution of terminals.
+ * @summary Queries the distribution of endpoint versions.
  *
  * @param request ListVersionDistributionRequest
  * @return ListVersionDistributionResponse
@@ -844,6 +1025,52 @@ SendOpsMessageToTerminalsResponse Client::sendOpsMessageToTerminals(const SendOp
 }
 
 /**
+ * @summary Sets the location remark.
+ *
+ * @param request SetLocationInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetLocationInfoResponse
+ */
+SetLocationInfoResponse Client::setLocationInfoWithOptions(const SetLocationInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasLocationInfo()) {
+    body["LocationInfo"] = request.getLocationInfo();
+  }
+
+  if (!!request.hasSerialNumber()) {
+    body["SerialNumber"] = request.getSerialNumber();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "SetLocationInfo"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetLocationInfoResponse>();
+}
+
+/**
+ * @summary Sets the location remark.
+ *
+ * @param request SetLocationInfoRequest
+ * @return SetLocationInfoResponse
+ */
+SetLocationInfoResponse Client::setLocationInfo(const SetLocationInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setLocationInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary 解绑免账号登录用户
  *
  * @param request UnbindAccountLessLoginUserRequest
@@ -887,6 +1114,52 @@ UnbindAccountLessLoginUserResponse Client::unbindAccountLessLoginUserWithOptions
 UnbindAccountLessLoginUserResponse Client::unbindAccountLessLoginUser(const UnbindAccountLessLoginUserRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return unbindAccountLessLoginUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Dissociates the specified custom access domain name.
+ *
+ * @param request UnbindCustomDomainRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UnbindCustomDomainResponse
+ */
+UnbindCustomDomainResponse Client::unbindCustomDomainWithOptions(const UnbindCustomDomainRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCustomDomain()) {
+    body["CustomDomain"] = request.getCustomDomain();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UnbindCustomDomain"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UnbindCustomDomainResponse>();
+}
+
+/**
+ * @summary Dissociates the specified custom access domain name.
+ *
+ * @param request UnbindCustomDomainRequest
+ * @return UnbindCustomDomainResponse
+ */
+UnbindCustomDomainResponse Client::unbindCustomDomain(const UnbindCustomDomainRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return unbindCustomDomainWithOptions(request, runtime);
 }
 
 /**

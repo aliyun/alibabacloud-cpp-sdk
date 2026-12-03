@@ -95,7 +95,7 @@ namespace Models
 
 
     protected:
-      // The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.
+      // The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.
       shared_ptr<int64_t> bindUserCount_ {};
       // The number of managed terminals.
       shared_ptr<int64_t> inManageCount_ {};
@@ -152,13 +152,13 @@ namespace Models
 
 
   protected:
-    // The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+    // The status code. 200 indicates success, and an error code indicates failure.
     shared_ptr<string> code_ {};
-    // The terminal count statistics information.
+    // The statistics information on the number of terminals.
     shared_ptr<GetTerminalCountResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message. This parameter is empty if the call is successful.
+    // The error message. This field is empty if the call is successful.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

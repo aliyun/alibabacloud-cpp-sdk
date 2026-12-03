@@ -86,11 +86,11 @@ namespace Models
 
 
     protected:
-      // The authentication code for device enrollment.
+      // The authentication code for device authentication.
       shared_ptr<string> authCode_ {};
       // The expiration time of the compute group.
       shared_ptr<string> expireTime_ {};
-      // Indicates whether the invitation code has expired.
+      // Indicates whether the code has expired.
       shared_ptr<bool> expired_ {};
     };
 
