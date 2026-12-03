@@ -33,36 +33,36 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->accessTokenCode_ != nullptr
-        && this->accessTokenId_ != nullptr && this->requestId_ != nullptr; };
+    virtual bool empty() const override { return this->accessTokenCode_ == nullptr
+        && this->accessTokenId_ == nullptr && this->requestId_ == nullptr; };
     // accessTokenCode Field Functions 
     bool hasAccessTokenCode() const { return this->accessTokenCode_ != nullptr;};
     void deleteAccessTokenCode() { this->accessTokenCode_ = nullptr;};
-    inline string accessTokenCode() const { DARABONBA_PTR_GET_DEFAULT(accessTokenCode_, "") };
+    inline string getAccessTokenCode() const { DARABONBA_PTR_GET_DEFAULT(accessTokenCode_, "") };
     inline CreateAccessTokenResponseBody& setAccessTokenCode(string accessTokenCode) { DARABONBA_PTR_SET_VALUE(accessTokenCode_, accessTokenCode) };
 
 
     // accessTokenId Field Functions 
     bool hasAccessTokenId() const { return this->accessTokenId_ != nullptr;};
     void deleteAccessTokenId() { this->accessTokenId_ = nullptr;};
-    inline string accessTokenId() const { DARABONBA_PTR_GET_DEFAULT(accessTokenId_, "") };
+    inline string getAccessTokenId() const { DARABONBA_PTR_GET_DEFAULT(accessTokenId_, "") };
     inline CreateAccessTokenResponseBody& setAccessTokenId(string accessTokenId) { DARABONBA_PTR_SET_VALUE(accessTokenId_, accessTokenId) };
 
 
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
-    inline string requestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline CreateAccessTokenResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
   protected:
-    // The value of the activation code. The value is returned only once after the CreateAccessToken operation is called and cannot be subsequently queried. Make sure that you properly save the returned value.
-    std::shared_ptr<string> accessTokenCode_ = nullptr;
+    // The activation code. The code is returned only when you call this operation and cannot be queried later. Make sure that you properly save the code.
+    shared_ptr<string> accessTokenCode_ {};
     // The ID of the activation code.
-    std::shared_ptr<string> accessTokenId_ = nullptr;
+    shared_ptr<string> accessTokenId_ {};
     // The request ID.
-    std::shared_ptr<string> requestId_ = nullptr;
+    shared_ptr<string> requestId_ {};
   };
 
   } // namespace Models

@@ -2,11 +2,13 @@
 #include <alibabacloud/Smc20190601.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Smc20190601::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Smc20190601
 {
 
 AlibabaCloud::Smc20190601::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "smc";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
   checkConfig(config);
   this->_endpoint = getEndpoint("smc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Associates multiple migration sources with a workgroup.
+ * @summary Associates a migration source with a workgroup.
  *
  * @description A migration source can be associated with only one workgroup.
  *
@@ -48,19 +53,19 @@ AssociateSourceServersResponse Client::associateSourceServersWithOptions(const A
   request.validate();
   json query = {};
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -81,7 +86,7 @@ AssociateSourceServersResponse Client::associateSourceServersWithOptions(const A
 }
 
 /**
- * @summary Associates multiple migration sources with a workgroup.
+ * @summary Associates a migration source with a workgroup.
  *
  * @description A migration source can be associated with only one workgroup.
  *
@@ -96,7 +101,7 @@ AssociateSourceServersResponse Client::associateSourceServers(const AssociateSou
 /**
  * @summary Creates an activation code.
  *
- * @description If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+ * @description If you need an activation code to import a migration source, call this operation to create one.
  *
  * @param request CreateAccessTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -106,27 +111,27 @@ CreateAccessTokenResponse Client::createAccessTokenWithOptions(const CreateAcces
   request.validate();
   json query = {};
   if (!!request.hasCount()) {
-    query["Count"] = request.count();
+    query["Count"] = request.getCount();
   }
 
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasTimeToLiveInDays()) {
-    query["TimeToLiveInDays"] = request.timeToLiveInDays();
+    query["TimeToLiveInDays"] = request.getTimeToLiveInDays();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -149,7 +154,7 @@ CreateAccessTokenResponse Client::createAccessTokenWithOptions(const CreateAcces
 /**
  * @summary Creates an activation code.
  *
- * @description If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+ * @description If you need an activation code to import a migration source, call this operation to create one.
  *
  * @param request CreateAccessTokenRequest
  * @return CreateAccessTokenResponse
@@ -160,9 +165,9 @@ CreateAccessTokenResponse Client::createAccessToken(const CreateAccessTokenReque
 }
 
 /**
- * @summary Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+ * @summary Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
  *
- * @description For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+ * @description For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
  *
  * @param request CreateCrossZoneMigrationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -172,47 +177,47 @@ CreateCrossZoneMigrationJobResponse Client::createCrossZoneMigrationJobWithOptio
   request.validate();
   json query = {};
   if (!!request.hasAutoPay()) {
-    query["AutoPay"] = request.autoPay();
+    query["AutoPay"] = request.getAutoPay();
   }
 
   if (!!request.hasClientToken()) {
-    query["ClientToken"] = request.clientToken();
+    query["ClientToken"] = request.getClientToken();
   }
 
   if (!!request.hasDisk()) {
-    query["Disk"] = request.disk();
+    query["Disk"] = request.getDisk();
   }
 
   if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.instanceId();
+    query["InstanceId"] = request.getInstanceId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasRegionId()) {
-    query["RegionId"] = request.regionId();
+    query["RegionId"] = request.getRegionId();
   }
 
   if (!!request.hasResourceGroupId()) {
-    query["ResourceGroupId"] = request.resourceGroupId();
+    query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasTargetInstanceType()) {
-    query["TargetInstanceType"] = request.targetInstanceType();
+    query["TargetInstanceType"] = request.getTargetInstanceType();
   }
 
   if (!!request.hasTargetVSwitchId()) {
-    query["TargetVSwitchId"] = request.targetVSwitchId();
+    query["TargetVSwitchId"] = request.getTargetVSwitchId();
   }
 
   if (!!request.hasTargetZoneId()) {
-    query["TargetZoneId"] = request.targetZoneId();
+    query["TargetZoneId"] = request.getTargetZoneId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -233,9 +238,9 @@ CreateCrossZoneMigrationJobResponse Client::createCrossZoneMigrationJobWithOptio
 }
 
 /**
- * @summary Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+ * @summary Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
  *
- * @description For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+ * @description For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
  *
  * @param request CreateCrossZoneMigrationJobRequest
  * @return CreateCrossZoneMigrationJobResponse
@@ -246,15 +251,15 @@ CreateCrossZoneMigrationJobResponse Client::createCrossZoneMigrationJob(const Cr
 }
 
 /**
- * @summary Creates a migration job for a source server.
+ * @summary Creates a migration task for a migration source.
  *
- * @description ## Usage notes
- * *   You can create migration jobs only for source servers that are in the Available state.
- * *   Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
- * *   You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
- * *   If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
- * *   If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
- * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+ * @description ## Operation description
+ * - You can only create a migration task for a migration source that is in the Available state.
+ * - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
+ * - Each Alibaba Cloud account can create up to 1,000 migration tasks.
+ * - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+ * - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
+ * - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
  *
  * @param request CreateReplicationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -264,139 +269,143 @@ CreateReplicationJobResponse Client::createReplicationJobWithOptions(const Creat
   request.validate();
   json query = {};
   if (!!request.hasClientToken()) {
-    query["ClientToken"] = request.clientToken();
+    query["ClientToken"] = request.getClientToken();
   }
 
   if (!!request.hasContainerNamespace()) {
-    query["ContainerNamespace"] = request.containerNamespace();
+    query["ContainerNamespace"] = request.getContainerNamespace();
   }
 
   if (!!request.hasContainerRepository()) {
-    query["ContainerRepository"] = request.containerRepository();
+    query["ContainerRepository"] = request.getContainerRepository();
   }
 
   if (!!request.hasContainerTag()) {
-    query["ContainerTag"] = request.containerTag();
+    query["ContainerTag"] = request.getContainerTag();
   }
 
   if (!!request.hasDataDisk()) {
-    query["DataDisk"] = request.dataDisk();
+    query["DataDisk"] = request.getDataDisk();
   }
 
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasDisks()) {
-    query["Disks"] = request.disks();
+    query["Disks"] = request.getDisks();
   }
 
   if (!!request.hasFrequency()) {
-    query["Frequency"] = request.frequency();
+    query["Frequency"] = request.getFrequency();
   }
 
   if (!!request.hasImageName()) {
-    query["ImageName"] = request.imageName();
+    query["ImageName"] = request.getImageName();
   }
 
   if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.instanceId();
+    query["InstanceId"] = request.getInstanceId();
   }
 
   if (!!request.hasInstanceRamRole()) {
-    query["InstanceRamRole"] = request.instanceRamRole();
+    query["InstanceRamRole"] = request.getInstanceRamRole();
   }
 
   if (!!request.hasInstanceType()) {
-    query["InstanceType"] = request.instanceType();
+    query["InstanceType"] = request.getInstanceType();
   }
 
   if (!!request.hasJobType()) {
-    query["JobType"] = request.jobType();
+    query["JobType"] = request.getJobType();
+  }
+
+  if (!!request.hasLaunchParameters()) {
+    query["LaunchParameters"] = request.getLaunchParameters();
   }
 
   if (!!request.hasLaunchTemplateId()) {
-    query["LaunchTemplateId"] = request.launchTemplateId();
+    query["LaunchTemplateId"] = request.getLaunchTemplateId();
   }
 
   if (!!request.hasLaunchTemplateVersion()) {
-    query["LaunchTemplateVersion"] = request.launchTemplateVersion();
+    query["LaunchTemplateVersion"] = request.getLaunchTemplateVersion();
   }
 
   if (!!request.hasLicenseType()) {
-    query["LicenseType"] = request.licenseType();
+    query["LicenseType"] = request.getLicenseType();
   }
 
   if (!!request.hasMaxNumberOfImageToKeep()) {
-    query["MaxNumberOfImageToKeep"] = request.maxNumberOfImageToKeep();
+    query["MaxNumberOfImageToKeep"] = request.getMaxNumberOfImageToKeep();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasNetMode()) {
-    query["NetMode"] = request.netMode();
+    query["NetMode"] = request.getNetMode();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasRegionId()) {
-    query["RegionId"] = request.regionId();
+    query["RegionId"] = request.getRegionId();
   }
 
   if (!!request.hasReplicationParameters()) {
-    query["ReplicationParameters"] = request.replicationParameters();
+    query["ReplicationParameters"] = request.getReplicationParameters();
   }
 
   if (!!request.hasResourceGroupId()) {
-    query["ResourceGroupId"] = request.resourceGroupId();
+    query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasRunOnce()) {
-    query["RunOnce"] = request.runOnce();
+    query["RunOnce"] = request.getRunOnce();
   }
 
   if (!!request.hasScheduledStartTime()) {
-    query["ScheduledStartTime"] = request.scheduledStartTime();
+    query["ScheduledStartTime"] = request.getScheduledStartTime();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   if (!!request.hasSystemDiskPart()) {
-    query["SystemDiskPart"] = request.systemDiskPart();
+    query["SystemDiskPart"] = request.getSystemDiskPart();
   }
 
   if (!!request.hasSystemDiskSize()) {
-    query["SystemDiskSize"] = request.systemDiskSize();
+    query["SystemDiskSize"] = request.getSystemDiskSize();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   if (!!request.hasTargetType()) {
-    query["TargetType"] = request.targetType();
+    query["TargetType"] = request.getTargetType();
   }
 
   if (!!request.hasVSwitchId()) {
-    query["VSwitchId"] = request.vSwitchId();
+    query["VSwitchId"] = request.getVSwitchId();
   }
 
   if (!!request.hasValidTime()) {
-    query["ValidTime"] = request.validTime();
+    query["ValidTime"] = request.getValidTime();
   }
 
   if (!!request.hasVpcId()) {
-    query["VpcId"] = request.vpcId();
+    query["VpcId"] = request.getVpcId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -417,15 +426,15 @@ CreateReplicationJobResponse Client::createReplicationJobWithOptions(const Creat
 }
 
 /**
- * @summary Creates a migration job for a source server.
+ * @summary Creates a migration task for a migration source.
  *
- * @description ## Usage notes
- * *   You can create migration jobs only for source servers that are in the Available state.
- * *   Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
- * *   You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
- * *   If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
- * *   If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
- * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+ * @description ## Operation description
+ * - You can only create a migration task for a migration source that is in the Available state.
+ * - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
+ * - Each Alibaba Cloud account can create up to 1,000 migration tasks.
+ * - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+ * - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
+ * - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
  *
  * @param request CreateReplicationJobRequest
  * @return CreateReplicationJobResponse
@@ -436,11 +445,11 @@ CreateReplicationJobResponse Client::createReplicationJob(const CreateReplicatio
 }
 
 /**
- * @summary Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+ * @summary Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
  *
- * @description *   You can create up to 50 workgroups within an Alibaba Cloud account.
- * *   A workgroup can be associated with a maximum of 50 migration sources.
- * *   A migration source can be associated with only one workgroup.
+ * @description - Each Alibaba Cloud account can create up to 50 workgroups.
+ * - A workgroup can be associated with up to 50 migration sources.
+ * - A migration source can be associated with only one workgroup.
  *
  * @param request CreateWorkgroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -450,27 +459,27 @@ CreateWorkgroupResponse Client::createWorkgroupWithOptions(const CreateWorkgroup
   request.validate();
   json query = {};
   if (!!request.hasClientToken()) {
-    query["ClientToken"] = request.clientToken();
+    query["ClientToken"] = request.getClientToken();
   }
 
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -491,11 +500,11 @@ CreateWorkgroupResponse Client::createWorkgroupWithOptions(const CreateWorkgroup
 }
 
 /**
- * @summary Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+ * @summary Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
  *
- * @description *   You can create up to 50 workgroups within an Alibaba Cloud account.
- * *   A workgroup can be associated with a maximum of 50 migration sources.
- * *   A migration source can be associated with only one workgroup.
+ * @description - Each Alibaba Cloud account can create up to 50 workgroups.
+ * - A workgroup can be associated with up to 50 migration sources.
+ * - A migration source can be associated with only one workgroup.
  *
  * @param request CreateWorkgroupRequest
  * @return CreateWorkgroupResponse
@@ -506,11 +515,11 @@ CreateWorkgroupResponse Client::createWorkgroup(const CreateWorkgroupRequest &re
 }
 
 /**
- * @summary Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+ * @summary Stops the periodic execution of a specified incremental migration job and completes the migration.
  *
- * @description ## Usage notes
- * *   The incremental migration job must be in the Waiting state.
- * *   After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+ * @description ## Description
+ * - The incremental migration job must be in the Waiting state.
+ * - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
  *
  * @param request CutOverReplicationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -520,19 +529,19 @@ CutOverReplicationJobResponse Client::cutOverReplicationJobWithOptions(const Cut
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSyncData()) {
-    query["SyncData"] = request.syncData();
+    query["SyncData"] = request.getSyncData();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -553,11 +562,11 @@ CutOverReplicationJobResponse Client::cutOverReplicationJobWithOptions(const Cut
 }
 
 /**
- * @summary Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+ * @summary Stops the periodic execution of a specified incremental migration job and completes the migration.
  *
- * @description ## Usage notes
- * *   The incremental migration job must be in the Waiting state.
- * *   After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+ * @description ## Description
+ * - The incremental migration job must be in the Waiting state.
+ * - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
  *
  * @param request CutOverReplicationJobRequest
  * @return CutOverReplicationJobResponse
@@ -570,7 +579,7 @@ CutOverReplicationJobResponse Client::cutOverReplicationJob(const CutOverReplica
 /**
  * @summary Deletes an activation code.
  *
- * @description You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+ * @description You can delete an activation code when it is no longer needed for importing migration sources or has expired.
  *
  * @param request DeleteAccessTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -580,15 +589,15 @@ DeleteAccessTokenResponse Client::deleteAccessTokenWithOptions(const DeleteAcces
   request.validate();
   json query = {};
   if (!!request.hasAccessTokenId()) {
-    query["AccessTokenId"] = request.accessTokenId();
+    query["AccessTokenId"] = request.getAccessTokenId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -611,7 +620,7 @@ DeleteAccessTokenResponse Client::deleteAccessTokenWithOptions(const DeleteAcces
 /**
  * @summary Deletes an activation code.
  *
- * @description You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+ * @description You can delete an activation code when it is no longer needed for importing migration sources or has expired.
  *
  * @param request DeleteAccessTokenRequest
  * @return DeleteAccessTokenResponse
@@ -622,11 +631,11 @@ DeleteAccessTokenResponse Client::deleteAccessToken(const DeleteAccessTokenReque
 }
 
 /**
- * @summary Deletes a migration job.
+ * @summary Deletes a migration task.
  *
- * @description ## Usage notes
- * *   Deleted migration jobs cannot be restored.
- * *   After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+ * @description ## Operation description
+ * - Deleted migration nodes cannot be recovered.
+ * - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
  *
  * @param request DeleteReplicationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -636,15 +645,15 @@ DeleteReplicationJobResponse Client::deleteReplicationJobWithOptions(const Delet
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -665,11 +674,11 @@ DeleteReplicationJobResponse Client::deleteReplicationJobWithOptions(const Delet
 }
 
 /**
- * @summary Deletes a migration job.
+ * @summary Deletes a migration task.
  *
- * @description ## Usage notes
- * *   Deleted migration jobs cannot be restored.
- * *   After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+ * @description ## Operation description
+ * - Deleted migration nodes cannot be recovered.
+ * - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
  *
  * @param request DeleteReplicationJobRequest
  * @return DeleteReplicationJobResponse
@@ -682,9 +691,9 @@ DeleteReplicationJobResponse Client::deleteReplicationJob(const DeleteReplicatio
 /**
  * @summary Deletes a migration source.
  *
- * @description ## Usage notes
- * *   If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
- * *   If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+ * @description ## Operation description
+ * - You cannot delete a migration source if it is associated with a migration task in the Running state.
+ * - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
  *
  * @param request DeleteSourceServerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -694,19 +703,19 @@ DeleteSourceServerResponse Client::deleteSourceServerWithOptions(const DeleteSou
   request.validate();
   json query = {};
   if (!!request.hasForce()) {
-    query["Force"] = request.force();
+    query["Force"] = request.getForce();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -729,9 +738,9 @@ DeleteSourceServerResponse Client::deleteSourceServerWithOptions(const DeleteSou
 /**
  * @summary Deletes a migration source.
  *
- * @description ## Usage notes
- * *   If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
- * *   If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+ * @description ## Operation description
+ * - You cannot delete a migration source if it is associated with a migration task in the Running state.
+ * - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
  *
  * @param request DeleteSourceServerRequest
  * @return DeleteSourceServerResponse
@@ -742,9 +751,9 @@ DeleteSourceServerResponse Client::deleteSourceServer(const DeleteSourceServerRe
 }
 
 /**
- * @summary Deletes a workgroup.
+ * @summary Deletes a workgroup if it is no longer needed.
  *
- * @description To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+ * @description Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
  *
  * @param request DeleteWorkgroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -754,15 +763,15 @@ DeleteWorkgroupResponse Client::deleteWorkgroupWithOptions(const DeleteWorkgroup
   request.validate();
   json query = {};
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -783,9 +792,9 @@ DeleteWorkgroupResponse Client::deleteWorkgroupWithOptions(const DeleteWorkgroup
 }
 
 /**
- * @summary Deletes a workgroup.
+ * @summary Deletes a workgroup if it is no longer needed.
  *
- * @description To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+ * @description Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
  *
  * @param request DeleteWorkgroupRequest
  * @return DeleteWorkgroupResponse
@@ -796,11 +805,11 @@ DeleteWorkgroupResponse Client::deleteWorkgroup(const DeleteWorkgroupRequest &re
 }
 
 /**
- * @summary Queries the details of migration jobs.
+ * @summary Queries the details of one or more migration tasks.
  *
- * @description ## Usage notes
- * *   You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
- * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+ * @description ## Operation description
+ * - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
+ * - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
  *
  * @param request DescribeReplicationJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -810,59 +819,59 @@ DescribeReplicationJobsResponse Client::describeReplicationJobsWithOptions(const
   request.validate();
   json query = {};
   if (!!request.hasBusinessStatus()) {
-    query["BusinessStatus"] = request.businessStatus();
+    query["BusinessStatus"] = request.getBusinessStatus();
   }
 
   if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.instanceId();
+    query["InstanceId"] = request.getInstanceId();
   }
 
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasJobType()) {
-    query["JobType"] = request.jobType();
+    query["JobType"] = request.getJobType();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasPageNumber()) {
-    query["PageNumber"] = request.pageNumber();
+    query["PageNumber"] = request.getPageNumber();
   }
 
   if (!!request.hasPageSize()) {
-    query["PageSize"] = request.pageSize();
+    query["PageSize"] = request.getPageSize();
   }
 
   if (!!request.hasRegionId()) {
-    query["RegionId"] = request.regionId();
+    query["RegionId"] = request.getRegionId();
   }
 
   if (!!request.hasResourceGroupId()) {
-    query["ResourceGroupId"] = request.resourceGroupId();
+    query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   if (!!request.hasStatus()) {
-    query["Status"] = request.status();
+    query["Status"] = request.getStatus();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -883,11 +892,11 @@ DescribeReplicationJobsResponse Client::describeReplicationJobsWithOptions(const
 }
 
 /**
- * @summary Queries the details of migration jobs.
+ * @summary Queries the details of one or more migration tasks.
  *
- * @description ## Usage notes
- * *   You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
- * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+ * @description ## Operation description
+ * - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
+ * - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
  *
  * @param request DescribeReplicationJobsRequest
  * @return DescribeReplicationJobsResponse
@@ -898,10 +907,10 @@ DescribeReplicationJobsResponse Client::describeReplicationJobs(const DescribeRe
 }
 
 /**
- * @summary Queries the information about one or more source servers.
+ * @summary Queries the details of one or more migration sources.
  *
- * @description ## [](#)Usage notes
- * You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+ * @description ## Operation description
+ * Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
  *
  * @param request DescribeSourceServersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -911,51 +920,51 @@ DescribeSourceServersResponse Client::describeSourceServersWithOptions(const Des
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasPageNumber()) {
-    query["PageNumber"] = request.pageNumber();
+    query["PageNumber"] = request.getPageNumber();
   }
 
   if (!!request.hasPageSize()) {
-    query["PageSize"] = request.pageSize();
+    query["PageSize"] = request.getPageSize();
   }
 
   if (!!request.hasRelatedJobType()) {
-    query["RelatedJobType"] = request.relatedJobType();
+    query["RelatedJobType"] = request.getRelatedJobType();
   }
 
   if (!!request.hasResourceGroupId()) {
-    query["ResourceGroupId"] = request.resourceGroupId();
+    query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   if (!!request.hasState()) {
-    query["State"] = request.state();
+    query["State"] = request.getState();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -976,10 +985,10 @@ DescribeSourceServersResponse Client::describeSourceServersWithOptions(const Des
 }
 
 /**
- * @summary Queries the information about one or more source servers.
+ * @summary Queries the details of one or more migration sources.
  *
- * @description ## [](#)Usage notes
- * You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+ * @description ## Operation description
+ * Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
  *
  * @param request DescribeSourceServersRequest
  * @return DescribeSourceServersResponse
@@ -990,7 +999,7 @@ DescribeSourceServersResponse Client::describeSourceServers(const DescribeSource
 }
 
 /**
- * @summary Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+ * @summary Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
  *
  * @param request DescribeWorkgroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1000,35 +1009,35 @@ DescribeWorkgroupsResponse Client::describeWorkgroupsWithOptions(const DescribeW
   request.validate();
   json query = {};
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasPageNumber()) {
-    query["PageNumber"] = request.pageNumber();
+    query["PageNumber"] = request.getPageNumber();
   }
 
   if (!!request.hasPageSize()) {
-    query["PageSize"] = request.pageSize();
+    query["PageSize"] = request.getPageSize();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasStatus()) {
-    query["Status"] = request.status();
+    query["Status"] = request.getStatus();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1049,7 +1058,7 @@ DescribeWorkgroupsResponse Client::describeWorkgroupsWithOptions(const DescribeW
 }
 
 /**
- * @summary Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+ * @summary Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
  *
  * @param request DescribeWorkgroupsRequest
  * @return DescribeWorkgroupsResponse
@@ -1060,9 +1069,9 @@ DescribeWorkgroupsResponse Client::describeWorkgroups(const DescribeWorkgroupsRe
 }
 
 /**
- * @summary Disables an activation code.
+ * @summary You can call the DisableAccessToken operation to disable an activation code.
  *
- * @description To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+ * @description If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
  *
  * @param request DisableAccessTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1072,15 +1081,15 @@ DisableAccessTokenResponse Client::disableAccessTokenWithOptions(const DisableAc
   request.validate();
   json query = {};
   if (!!request.hasAccessTokenId()) {
-    query["AccessTokenId"] = request.accessTokenId();
+    query["AccessTokenId"] = request.getAccessTokenId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1101,9 +1110,9 @@ DisableAccessTokenResponse Client::disableAccessTokenWithOptions(const DisableAc
 }
 
 /**
- * @summary Disables an activation code.
+ * @summary You can call the DisableAccessToken operation to disable an activation code.
  *
- * @description To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+ * @description If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
  *
  * @param request DisableAccessTokenRequest
  * @return DisableAccessTokenResponse
@@ -1114,7 +1123,7 @@ DisableAccessTokenResponse Client::disableAccessToken(const DisableAccessTokenRe
 }
 
 /**
- * @summary Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+ * @summary Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
  *
  * @param request DisassociateSourceServersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1124,19 +1133,19 @@ DisassociateSourceServersResponse Client::disassociateSourceServersWithOptions(c
   request.validate();
   json query = {};
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1157,7 +1166,7 @@ DisassociateSourceServersResponse Client::disassociateSourceServersWithOptions(c
 }
 
 /**
- * @summary Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+ * @summary Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
  *
  * @param request DisassociateSourceServersRequest
  * @return DisassociateSourceServersResponse
@@ -1168,9 +1177,10 @@ DisassociateSourceServersResponse Client::disassociateSourceServers(const Disass
 }
 
 /**
- * @summary Queries activation codes and the usage details of the activation codes.
+ * @summary Queries the created activation codes and their usage.
  *
- * @description You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+ * @description Queries the created activation codes and their usage.
+ * The status of an activation code can be activated, unactivated, or expired.
  *
  * @param request ListAccessTokensRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1180,23 +1190,23 @@ ListAccessTokensResponse Client::listAccessTokensWithOptions(const ListAccessTok
   request.validate();
   json query = {};
   if (!!request.hasAccessTokenId()) {
-    query["AccessTokenId"] = request.accessTokenId();
+    query["AccessTokenId"] = request.getAccessTokenId();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasStatus()) {
-    query["Status"] = request.status();
+    query["Status"] = request.getStatus();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1217,9 +1227,10 @@ ListAccessTokensResponse Client::listAccessTokensWithOptions(const ListAccessTok
 }
 
 /**
- * @summary Queries activation codes and the usage details of the activation codes.
+ * @summary Queries the created activation codes and their usage.
  *
- * @description You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+ * @description Queries the created activation codes and their usage.
+ * The status of an activation code can be activated, unactivated, or expired.
  *
  * @param request ListAccessTokensRequest
  * @return ListAccessTokensResponse
@@ -1230,7 +1241,7 @@ ListAccessTokensResponse Client::listAccessTokens(const ListAccessTokensRequest 
 }
 
 /**
- * @summary Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+ * @summary Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
  * @param request ListTagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1240,27 +1251,27 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
   request.validate();
   json query = {};
   if (!!request.hasNextToken()) {
-    query["NextToken"] = request.nextToken();
+    query["NextToken"] = request.getNextToken();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceId()) {
-    query["ResourceId"] = request.resourceId();
+    query["ResourceId"] = request.getResourceId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasResourceType()) {
-    query["ResourceType"] = request.resourceType();
+    query["ResourceType"] = request.getResourceType();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1281,7 +1292,7 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
 }
 
 /**
- * @summary Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+ * @summary Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
  * @param request ListTagResourcesRequest
  * @return ListTagResourcesResponse
@@ -1292,13 +1303,13 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Modifies the parameters of a migration job.
+ * @summary Modifies the attributes of a migration task.
  *
- * @description ## Usage notes
- * Before you modify the parameters of a migration job, take note of the following information:
- * *   The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
- * *   The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
- * *   Other parameters can be modified only before the migration job is executed.
+ * @description ## Operation description
+ * Before you modify a migration task, read the following precautions:
+ * - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
+ * - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
+ * - You can modify other parameters only before the migration task is executed.
  *
  * @param request ModifyReplicationJobAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1308,107 +1319,111 @@ ModifyReplicationJobAttributeResponse Client::modifyReplicationJobAttributeWithO
   request.validate();
   json query = {};
   if (!!request.hasContainerNamespace()) {
-    query["ContainerNamespace"] = request.containerNamespace();
+    query["ContainerNamespace"] = request.getContainerNamespace();
   }
 
   if (!!request.hasContainerRepository()) {
-    query["ContainerRepository"] = request.containerRepository();
+    query["ContainerRepository"] = request.getContainerRepository();
   }
 
   if (!!request.hasContainerTag()) {
-    query["ContainerTag"] = request.containerTag();
+    query["ContainerTag"] = request.getContainerTag();
   }
 
   if (!!request.hasDataDisk()) {
-    query["DataDisk"] = request.dataDisk();
+    query["DataDisk"] = request.getDataDisk();
   }
 
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasFrequency()) {
-    query["Frequency"] = request.frequency();
+    query["Frequency"] = request.getFrequency();
   }
 
   if (!!request.hasImageName()) {
-    query["ImageName"] = request.imageName();
+    query["ImageName"] = request.getImageName();
   }
 
   if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.instanceId();
+    query["InstanceId"] = request.getInstanceId();
   }
 
   if (!!request.hasInstanceRamRole()) {
-    query["InstanceRamRole"] = request.instanceRamRole();
+    query["InstanceRamRole"] = request.getInstanceRamRole();
   }
 
   if (!!request.hasInstanceType()) {
-    query["InstanceType"] = request.instanceType();
+    query["InstanceType"] = request.getInstanceType();
   }
 
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasLaunchParameters()) {
+    query["LaunchParameters"] = request.getLaunchParameters();
   }
 
   if (!!request.hasLaunchTemplateId()) {
-    query["LaunchTemplateId"] = request.launchTemplateId();
+    query["LaunchTemplateId"] = request.getLaunchTemplateId();
   }
 
   if (!!request.hasLaunchTemplateVersion()) {
-    query["LaunchTemplateVersion"] = request.launchTemplateVersion();
+    query["LaunchTemplateVersion"] = request.getLaunchTemplateVersion();
   }
 
   if (!!request.hasMaxNumberOfImageToKeep()) {
-    query["MaxNumberOfImageToKeep"] = request.maxNumberOfImageToKeep();
+    query["MaxNumberOfImageToKeep"] = request.getMaxNumberOfImageToKeep();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasNetMode()) {
-    query["NetMode"] = request.netMode();
+    query["NetMode"] = request.getNetMode();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasReplicationParameters()) {
-    query["ReplicationParameters"] = request.replicationParameters();
+    query["ReplicationParameters"] = request.getReplicationParameters();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasScheduledStartTime()) {
-    query["ScheduledStartTime"] = request.scheduledStartTime();
+    query["ScheduledStartTime"] = request.getScheduledStartTime();
   }
 
   if (!!request.hasSystemDiskPart()) {
-    query["SystemDiskPart"] = request.systemDiskPart();
+    query["SystemDiskPart"] = request.getSystemDiskPart();
   }
 
   if (!!request.hasSystemDiskSize()) {
-    query["SystemDiskSize"] = request.systemDiskSize();
+    query["SystemDiskSize"] = request.getSystemDiskSize();
   }
 
   if (!!request.hasTargetType()) {
-    query["TargetType"] = request.targetType();
+    query["TargetType"] = request.getTargetType();
   }
 
   if (!!request.hasVSwitchId()) {
-    query["VSwitchId"] = request.vSwitchId();
+    query["VSwitchId"] = request.getVSwitchId();
   }
 
   if (!!request.hasValidTime()) {
-    query["ValidTime"] = request.validTime();
+    query["ValidTime"] = request.getValidTime();
   }
 
   if (!!request.hasVpcId()) {
-    query["VpcId"] = request.vpcId();
+    query["VpcId"] = request.getVpcId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1429,13 +1444,13 @@ ModifyReplicationJobAttributeResponse Client::modifyReplicationJobAttributeWithO
 }
 
 /**
- * @summary Modifies the parameters of a migration job.
+ * @summary Modifies the attributes of a migration task.
  *
- * @description ## Usage notes
- * Before you modify the parameters of a migration job, take note of the following information:
- * *   The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
- * *   The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
- * *   Other parameters can be modified only before the migration job is executed.
+ * @description ## Operation description
+ * Before you modify a migration task, read the following precautions:
+ * - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
+ * - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
+ * - You can modify other parameters only before the migration task is executed.
  *
  * @param request ModifyReplicationJobAttributeRequest
  * @return ModifyReplicationJobAttributeResponse
@@ -1446,10 +1461,10 @@ ModifyReplicationJobAttributeResponse Client::modifyReplicationJobAttribute(cons
 }
 
 /**
- * @summary Modifies the name and description of a migration source.
+ * @summary The ModifySourceServerAttribute operation modifies the name and description of a migration source.
  *
- * @description ## Usage notes
- * You can call this operation regardless of the status of the migration source.
+ * @description ## Description
+ * You can modify the name and description of a migration source regardless of its status.
  *
  * @param request ModifySourceServerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1459,23 +1474,23 @@ ModifySourceServerAttributeResponse Client::modifySourceServerAttributeWithOptio
   request.validate();
   json query = {};
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasSourceId()) {
-    query["SourceId"] = request.sourceId();
+    query["SourceId"] = request.getSourceId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1496,10 +1511,10 @@ ModifySourceServerAttributeResponse Client::modifySourceServerAttributeWithOptio
 }
 
 /**
- * @summary Modifies the name and description of a migration source.
+ * @summary The ModifySourceServerAttribute operation modifies the name and description of a migration source.
  *
- * @description ## Usage notes
- * You can call this operation regardless of the status of the migration source.
+ * @description ## Description
+ * You can modify the name and description of a migration source regardless of its status.
  *
  * @param request ModifySourceServerAttributeRequest
  * @return ModifySourceServerAttributeResponse
@@ -1520,23 +1535,23 @@ ModifyWorkgroupAttributeResponse Client::modifyWorkgroupAttributeWithOptions(con
   request.validate();
   json query = {};
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasWorkgroupId()) {
-    query["WorkgroupId"] = request.workgroupId();
+    query["WorkgroupId"] = request.getWorkgroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1568,10 +1583,10 @@ ModifyWorkgroupAttributeResponse Client::modifyWorkgroupAttribute(const ModifyWo
 }
 
 /**
- * @summary Starts a migration job.
+ * @summary Starts a migration task.
  *
- * @description ## Usage notes
- * This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+ * @description ## Operation description
+ * You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError** state.
  *
  * @param request StartReplicationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1581,15 +1596,15 @@ StartReplicationJobResponse Client::startReplicationJobWithOptions(const StartRe
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1610,10 +1625,10 @@ StartReplicationJobResponse Client::startReplicationJobWithOptions(const StartRe
 }
 
 /**
- * @summary Starts a migration job.
+ * @summary Starts a migration task.
  *
- * @description ## Usage notes
- * This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+ * @description ## Operation description
+ * You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError** state.
  *
  * @param request StartReplicationJobRequest
  * @return StartReplicationJobResponse
@@ -1624,10 +1639,10 @@ StartReplicationJobResponse Client::startReplicationJob(const StartReplicationJo
 }
 
 /**
- * @summary Pauses a migration job.
+ * @summary Stops a migration task.
  *
- * @description ## Usage notes
- * You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+ * @description ## Operation description
+ * You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
  *
  * @param request StopReplicationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1637,15 +1652,15 @@ StopReplicationJobResponse Client::stopReplicationJobWithOptions(const StopRepli
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
-    query["JobId"] = request.jobId();
+    query["JobId"] = request.getJobId();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1666,10 +1681,10 @@ StopReplicationJobResponse Client::stopReplicationJobWithOptions(const StopRepli
 }
 
 /**
- * @summary Pauses a migration job.
+ * @summary Stops a migration task.
  *
- * @description ## Usage notes
- * You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+ * @description ## Operation description
+ * You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
  *
  * @param request StopReplicationJobRequest
  * @return StopReplicationJobResponse
@@ -1680,11 +1695,11 @@ StopReplicationJobResponse Client::stopReplicationJob(const StopReplicationJobRe
 }
 
 /**
- * @summary Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+ * @summary Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
- * @description ## Usage notes
- * Up to 20 tags can be added to each SMC resource.
- * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+ * @description ## Operation description
+ * You can attach up to 20 tags to each SMC resource.
+ * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
  *
  * @param request TagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1694,23 +1709,23 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
   request.validate();
   json query = {};
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceId()) {
-    query["ResourceId"] = request.resourceId();
+    query["ResourceId"] = request.getResourceId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasResourceType()) {
-    query["ResourceType"] = request.resourceType();
+    query["ResourceType"] = request.getResourceType();
   }
 
   if (!!request.hasTag()) {
-    query["Tag"] = request.tag();
+    query["Tag"] = request.getTag();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1731,11 +1746,11 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 }
 
 /**
- * @summary Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+ * @summary Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
- * @description ## Usage notes
- * Up to 20 tags can be added to each SMC resource.
- * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+ * @description ## Operation description
+ * You can attach up to 20 tags to each SMC resource.
+ * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
  *
  * @param request TagResourcesRequest
  * @return TagResourcesResponse
@@ -1746,9 +1761,9 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+ * @summary Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
- * @description You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+ * @description If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
  *
  * @param request UntagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1758,27 +1773,27 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
   request.validate();
   json query = {};
   if (!!request.hasAll()) {
-    query["All"] = request.all();
+    query["All"] = request.getAll();
   }
 
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   if (!!request.hasResourceId()) {
-    query["ResourceId"] = request.resourceId();
+    query["ResourceId"] = request.getResourceId();
   }
 
   if (!!request.hasResourceOwnerAccount()) {
-    query["ResourceOwnerAccount"] = request.resourceOwnerAccount();
+    query["ResourceOwnerAccount"] = request.getResourceOwnerAccount();
   }
 
   if (!!request.hasResourceType()) {
-    query["ResourceType"] = request.resourceType();
+    query["ResourceType"] = request.getResourceType();
   }
 
   if (!!request.hasTagKey()) {
-    query["TagKey"] = request.tagKey();
+    query["TagKey"] = request.getTagKey();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1799,9 +1814,9 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+ * @summary Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
  *
- * @description You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+ * @description If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse

@@ -36,27 +36,27 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->ownerId_ != nullptr
-        && this->resourceOwnerAccount_ != nullptr && this->sourceId_ != nullptr && this->workgroupId_ != nullptr; };
+    virtual bool empty() const override { return this->ownerId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->sourceId_ == nullptr && this->workgroupId_ == nullptr; };
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
-    inline int64_t ownerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
+    inline int64_t getOwnerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
     inline AssociateSourceServersRequest& setOwnerId(int64_t ownerId) { DARABONBA_PTR_SET_VALUE(ownerId_, ownerId) };
 
 
     // resourceOwnerAccount Field Functions 
     bool hasResourceOwnerAccount() const { return this->resourceOwnerAccount_ != nullptr;};
     void deleteResourceOwnerAccount() { this->resourceOwnerAccount_ = nullptr;};
-    inline string resourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
+    inline string getResourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
     inline AssociateSourceServersRequest& setResourceOwnerAccount(string resourceOwnerAccount) { DARABONBA_PTR_SET_VALUE(resourceOwnerAccount_, resourceOwnerAccount) };
 
 
     // sourceId Field Functions 
     bool hasSourceId() const { return this->sourceId_ != nullptr;};
     void deleteSourceId() { this->sourceId_ = nullptr;};
-    inline const vector<string> & sourceId() const { DARABONBA_PTR_GET_CONST(sourceId_, vector<string>) };
-    inline vector<string> sourceId() { DARABONBA_PTR_GET(sourceId_, vector<string>) };
+    inline const vector<string> & getSourceId() const { DARABONBA_PTR_GET_CONST(sourceId_, vector<string>) };
+    inline vector<string> getSourceId() { DARABONBA_PTR_GET(sourceId_, vector<string>) };
     inline AssociateSourceServersRequest& setSourceId(const vector<string> & sourceId) { DARABONBA_PTR_SET_VALUE(sourceId_, sourceId) };
     inline AssociateSourceServersRequest& setSourceId(vector<string> && sourceId) { DARABONBA_PTR_SET_RVALUE(sourceId_, sourceId) };
 
@@ -64,21 +64,21 @@ namespace Models
     // workgroupId Field Functions 
     bool hasWorkgroupId() const { return this->workgroupId_ != nullptr;};
     void deleteWorkgroupId() { this->workgroupId_ = nullptr;};
-    inline string workgroupId() const { DARABONBA_PTR_GET_DEFAULT(workgroupId_, "") };
+    inline string getWorkgroupId() const { DARABONBA_PTR_GET_DEFAULT(workgroupId_, "") };
     inline AssociateSourceServersRequest& setWorkgroupId(string workgroupId) { DARABONBA_PTR_SET_VALUE(workgroupId_, workgroupId) };
 
 
   protected:
-    std::shared_ptr<int64_t> ownerId_ = nullptr;
-    std::shared_ptr<string> resourceOwnerAccount_ = nullptr;
-    // The ID of the migration source. A workgroup can be associated with a maximum of 50 migration sources.
+    shared_ptr<int64_t> ownerId_ {};
+    shared_ptr<string> resourceOwnerAccount_ {};
+    // The migration source ID. A workgroup can be associated with up to 50 migration sources.
     // 
     // This parameter is required.
-    std::shared_ptr<vector<string>> sourceId_ = nullptr;
-    // The ID of the workgroup.
+    shared_ptr<vector<string>> sourceId_ {};
+    // The workgroup ID.
     // 
     // This parameter is required.
-    std::shared_ptr<string> workgroupId_ = nullptr;
+    shared_ptr<string> workgroupId_ {};
   };
 
   } // namespace Models

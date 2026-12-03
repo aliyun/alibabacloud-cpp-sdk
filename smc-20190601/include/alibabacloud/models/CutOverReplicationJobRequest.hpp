@@ -35,33 +35,33 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->jobId_ != nullptr
-        && this->ownerId_ != nullptr && this->resourceOwnerAccount_ != nullptr && this->syncData_ != nullptr; };
+    virtual bool empty() const override { return this->jobId_ == nullptr
+        && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->syncData_ == nullptr; };
     // jobId Field Functions 
     bool hasJobId() const { return this->jobId_ != nullptr;};
     void deleteJobId() { this->jobId_ = nullptr;};
-    inline string jobId() const { DARABONBA_PTR_GET_DEFAULT(jobId_, "") };
+    inline string getJobId() const { DARABONBA_PTR_GET_DEFAULT(jobId_, "") };
     inline CutOverReplicationJobRequest& setJobId(string jobId) { DARABONBA_PTR_SET_VALUE(jobId_, jobId) };
 
 
     // ownerId Field Functions 
     bool hasOwnerId() const { return this->ownerId_ != nullptr;};
     void deleteOwnerId() { this->ownerId_ = nullptr;};
-    inline int64_t ownerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
+    inline int64_t getOwnerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
     inline CutOverReplicationJobRequest& setOwnerId(int64_t ownerId) { DARABONBA_PTR_SET_VALUE(ownerId_, ownerId) };
 
 
     // resourceOwnerAccount Field Functions 
     bool hasResourceOwnerAccount() const { return this->resourceOwnerAccount_ != nullptr;};
     void deleteResourceOwnerAccount() { this->resourceOwnerAccount_ = nullptr;};
-    inline string resourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
+    inline string getResourceOwnerAccount() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerAccount_, "") };
     inline CutOverReplicationJobRequest& setResourceOwnerAccount(string resourceOwnerAccount) { DARABONBA_PTR_SET_VALUE(resourceOwnerAccount_, resourceOwnerAccount) };
 
 
     // syncData Field Functions 
     bool hasSyncData() const { return this->syncData_ != nullptr;};
     void deleteSyncData() { this->syncData_ = nullptr;};
-    inline bool syncData() const { DARABONBA_PTR_GET_DEFAULT(syncData_, false) };
+    inline bool getSyncData() const { DARABONBA_PTR_GET_DEFAULT(syncData_, false) };
     inline CutOverReplicationJobRequest& setSyncData(bool syncData) { DARABONBA_PTR_SET_VALUE(syncData_, syncData) };
 
 
@@ -69,16 +69,17 @@ namespace Models
     // The ID of the incremental migration job.
     // 
     // This parameter is required.
-    std::shared_ptr<string> jobId_ = nullptr;
-    std::shared_ptr<int64_t> ownerId_ = nullptr;
-    std::shared_ptr<string> resourceOwnerAccount_ = nullptr;
-    // Specifies whether to migrate full data for the last time. Valid Values:
+    shared_ptr<string> jobId_ {};
+    shared_ptr<int64_t> ownerId_ {};
+    shared_ptr<string> resourceOwnerAccount_ {};
+    // Specifies whether to perform a final full data migration. Valid values:
     // 
-    // *   true: migrates full data for the last time.
-    // *   false: does not migrate full data for the last time.
+    // - true: Performs a final full data migration.
+    // 
+    // - false: Does not perform a final full data migration.
     // 
     // Default value: false.
-    std::shared_ptr<bool> syncData_ = nullptr;
+    shared_ptr<bool> syncData_ {};
   };
 
   } // namespace Models
