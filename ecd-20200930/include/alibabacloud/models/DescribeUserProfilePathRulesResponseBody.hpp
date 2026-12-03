@@ -217,7 +217,7 @@ namespace Models
 
 
     protected:
-      // The ID of the desktop group.
+      // The desktop group ID.
       shared_ptr<string> desktopGroupId_ {};
       // The list of directory rules.
       shared_ptr<vector<UserProfilePathRule::Rules>> rules_ {};
@@ -244,7 +244,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of directory blacklists and whitelists.
     shared_ptr<DescribeUserProfilePathRulesResponseBody::UserProfilePathRule> userProfilePathRule_ {};

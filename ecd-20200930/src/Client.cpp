@@ -635,6 +635,56 @@ ApplyCoordinationForMonitoringResponse Client::applyCoordinationForMonitoring(co
 }
 
 /**
+ * @summary Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
+ *
+ * @param request ApproveFotaImageUpdateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ApproveFotaImageUpdateResponse
+ */
+ApproveFotaImageUpdateResponse Client::approveFotaImageUpdateWithOptions(const ApproveFotaImageUpdateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasImageId()) {
+    query["ImageId"] = request.getImageId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasTaskUid()) {
+    query["TaskUid"] = request.getTaskUid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ApproveFotaImageUpdate"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ApproveFotaImageUpdateResponse>();
+}
+
+/**
+ * @summary Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
+ *
+ * @param request ApproveFotaImageUpdateRequest
+ * @return ApproveFotaImageUpdateResponse
+ */
+ApproveFotaImageUpdateResponse Client::approveFotaImageUpdate(const ApproveFotaImageUpdateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return approveFotaImageUpdateWithOptions(request, runtime);
+}
+
+/**
  * @summary Allows an image upgrade.
  *
  * @description The cloud computer must be in the Running state.
@@ -1298,6 +1348,52 @@ CancelCopyImageResponse Client::cancelCopyImageWithOptions(const CancelCopyImage
 CancelCopyImageResponse Client::cancelCopyImage(const CancelCopyImageRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return cancelCopyImageWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks whether user instances have the specified tags.
+ *
+ * @param request CheckUserTagsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CheckUserTagsResponse
+ */
+CheckUserTagsResponse Client::checkUserTagsWithOptions(const CheckUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasTags()) {
+    query["Tags"] = request.getTags();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CheckUserTags"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CheckUserTagsResponse>();
+}
+
+/**
+ * @summary Checks whether user instances have the specified tags.
+ *
+ * @param request CheckUserTagsRequest
+ * @return CheckUserTagsResponse
+ */
+CheckUserTagsResponse Client::checkUserTags(const CheckUserTagsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return checkUserTagsWithOptions(request, runtime);
 }
 
 /**
@@ -2156,6 +2252,48 @@ CreateBandwidthResourcePackagesResponse Client::createBandwidthResourcePackagesW
 CreateBandwidthResourcePackagesResponse Client::createBandwidthResourcePackages(const CreateBandwidthResourcePackagesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createBandwidthResourcePackagesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+ *
+ * @param request CreateBlindWatermarkBucketRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateBlindWatermarkBucketResponse
+ */
+CreateBlindWatermarkBucketResponse Client::createBlindWatermarkBucketWithOptions(const CreateBlindWatermarkBucketRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateBlindWatermarkBucket"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateBlindWatermarkBucketResponse>();
+}
+
+/**
+ * @summary Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+ *
+ * @param request CreateBlindWatermarkBucketRequest
+ * @return CreateBlindWatermarkBucketResponse
+ */
+CreateBlindWatermarkBucketResponse Client::createBlindWatermarkBucket(const CreateBlindWatermarkBucketRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createBlindWatermarkBucketWithOptions(request, runtime);
 }
 
 /**
@@ -5019,6 +5157,60 @@ CreatePolicyGroupResponse Client::createPolicyGroup(const CreatePolicyGroupReque
 }
 
 /**
+ * @summary Creates a Simple Log Service configuration for exporting file transfer logs.
+ *
+ * @param request CreatePostTransferLogToSlsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreatePostTransferLogToSlsResponse
+ */
+CreatePostTransferLogToSlsResponse Client::createPostTransferLogToSlsWithOptions(const CreatePostTransferLogToSlsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExistedProjectName()) {
+    query["ExistedProjectName"] = request.getExistedProjectName();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["ProjectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSlsRegionId()) {
+    query["SlsRegionId"] = request.getSlsRegionId();
+  }
+
+  if (!!request.hasTtl()) {
+    query["Ttl"] = request.getTtl();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreatePostTransferLogToSls"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreatePostTransferLogToSlsResponse>();
+}
+
+/**
+ * @summary Creates a Simple Log Service configuration for exporting file transfer logs.
+ *
+ * @param request CreatePostTransferLogToSlsRequest
+ * @return CreatePostTransferLogToSlsResponse
+ */
+CreatePostTransferLogToSlsResponse Client::createPostTransferLogToSls(const CreatePostTransferLogToSlsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createPostTransferLogToSlsWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a bandwidth throttling rule.
  *
  * @description Cloud computer templates are divided into system templates and custom templates. System templates are default templates provided by Alibaba Cloud. You can call this operation to create a custom template.
@@ -5280,6 +5472,48 @@ CreateRouteTableResponse Client::createRouteTableWithOptions(const CreateRouteTa
 CreateRouteTableResponse Client::createRouteTable(const CreateRouteTableRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createRouteTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates the service-linked role (SLR) authorization for WUYING Workspace.
+ *
+ * @param request CreateServiceLinkedRoleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateServiceLinkedRoleResponse
+ */
+CreateServiceLinkedRoleResponse Client::createServiceLinkedRoleWithOptions(const CreateServiceLinkedRoleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateServiceLinkedRole"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateServiceLinkedRoleResponse>();
+}
+
+/**
+ * @summary Creates the service-linked role (SLR) authorization for WUYING Workspace.
+ *
+ * @param request CreateServiceLinkedRoleRequest
+ * @return CreateServiceLinkedRoleResponse
+ */
+CreateServiceLinkedRoleResponse Client::createServiceLinkedRole(const CreateServiceLinkedRoleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createServiceLinkedRoleWithOptions(request, runtime);
 }
 
 /**
@@ -5730,6 +5964,52 @@ CreateTemplateResponse Client::createTemplateWithOptions(const CreateTemplateReq
 CreateTemplateResponse Client::createTemplate(const CreateTemplateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createTemplateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates user tags based on the region ID and tag list.
+ *
+ * @param request CreateUserTagsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateUserTagsResponse
+ */
+CreateUserTagsResponse Client::createUserTagsWithOptions(const CreateUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasTags()) {
+    query["Tags"] = request.getTags();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateUserTags"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateUserTagsResponse>();
+}
+
+/**
+ * @summary Creates user tags based on the region ID and tag list.
+ *
+ * @param request CreateUserTagsRequest
+ * @return CreateUserTagsResponse
+ */
+CreateUserTagsResponse Client::createUserTags(const CreateUserTagsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createUserTagsWithOptions(request, runtime);
 }
 
 /**
@@ -6971,6 +7251,52 @@ DeleteQosRulesResponse Client::deleteQosRules(const DeleteQosRulesRequest &reque
 }
 
 /**
+ * @summary Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
+ *
+ * @param request DeleteRecordFileRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteRecordFileResponse
+ */
+DeleteRecordFileResponse Client::deleteRecordFileWithOptions(const DeleteRecordFileRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileNames()) {
+    query["FileNames"] = request.getFileNames();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteRecordFile"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteRecordFileResponse>();
+}
+
+/**
+ * @summary Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
+ *
+ * @param request DeleteRecordFileRequest
+ * @return DeleteRecordFileResponse
+ */
+DeleteRecordFileResponse Client::deleteRecordFile(const DeleteRecordFileRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteRecordFileWithOptions(request, runtime);
+}
+
+/**
  * @summary 删除路由条目
  *
  * @param request DeleteRouteEntryRequest
@@ -7268,6 +7594,52 @@ DeleteTemplatesResponse Client::deleteTemplatesWithOptions(const DeleteTemplates
 DeleteTemplatesResponse Client::deleteTemplates(const DeleteTemplatesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteTemplatesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes the specified user tags based on the region ID and tag list.
+ *
+ * @param request DeleteUserTagsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteUserTagsResponse
+ */
+DeleteUserTagsResponse Client::deleteUserTagsWithOptions(const DeleteUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasTags()) {
+    query["Tags"] = request.getTags();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteUserTags"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteUserTagsResponse>();
+}
+
+/**
+ * @summary Deletes the specified user tags based on the region ID and tag list.
+ *
+ * @param request DeleteUserTagsRequest
+ * @return DeleteUserTagsResponse
+ */
+DeleteUserTagsResponse Client::deleteUserTags(const DeleteUserTagsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteUserTagsWithOptions(request, runtime);
 }
 
 /**
@@ -9141,6 +9513,52 @@ DescribeDesktopSessionsResponse Client::describeDesktopSessions(const DescribeDe
 }
 
 /**
+ * @summary Queries the status of a cloud desktop.
+ *
+ * @param request DescribeDesktopStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeDesktopStatusResponse
+ */
+DescribeDesktopStatusResponse Client::describeDesktopStatusWithOptions(const DescribeDesktopStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesktopId()) {
+    query["DesktopId"] = request.getDesktopId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeDesktopStatus"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeDesktopStatusResponse>();
+}
+
+/**
+ * @summary Queries the status of a cloud desktop.
+ *
+ * @param request DescribeDesktopStatusRequest
+ * @return DescribeDesktopStatusResponse
+ */
+DescribeDesktopStatusResponse Client::describeDesktopStatus(const DescribeDesktopStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeDesktopStatusWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of cloud computer specifications.
  *
  * @param request DescribeDesktopTypesRequest
@@ -9804,6 +10222,48 @@ DescribeEcdReportTasksResponse Client::describeEcdReportTasksWithOptions(const D
 DescribeEcdReportTasksResponse Client::describeEcdReportTasks(const DescribeEcdReportTasksRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeEcdReportTasksWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+ *
+ * @param request DescribeEndUserApplyCoordinateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeEndUserApplyCoordinateResponse
+ */
+DescribeEndUserApplyCoordinateResponse Client::describeEndUserApplyCoordinateWithOptions(const DescribeEndUserApplyCoordinateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeEndUserApplyCoordinate"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeEndUserApplyCoordinateResponse>();
+}
+
+/**
+ * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+ *
+ * @param request DescribeEndUserApplyCoordinateRequest
+ * @return DescribeEndUserApplyCoordinateResponse
+ */
+DescribeEndUserApplyCoordinateResponse Client::describeEndUserApplyCoordinate(const DescribeEndUserApplyCoordinateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeEndUserApplyCoordinateWithOptions(request, runtime);
 }
 
 /**
@@ -13213,6 +13673,52 @@ DescribeUserProfilePathRulesResponse Client::describeUserProfilePathRules(const 
 }
 
 /**
+ * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+ *
+ * @param request DescribeUserSlsProjectRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeUserSlsProjectResponse
+ */
+DescribeUserSlsProjectResponse Client::describeUserSlsProjectWithOptions(const DescribeUserSlsProjectRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasSlsRegionId()) {
+    query["SlsRegionId"] = request.getSlsRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeUserSlsProject"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeUserSlsProjectResponse>();
+}
+
+/**
+ * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+ *
+ * @param request DescribeUserSlsProjectRequest
+ * @return DescribeUserSlsProjectResponse
+ */
+DescribeUserSlsProjectResponse Client::describeUserSlsProject(const DescribeUserSlsProjectRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeUserSlsProjectWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of all authorized users of a shared cloud computer, including the username, email address, phone number, and authorized cloud computer ID.
  *
  * @param request DescribeUsersInGroupRequest
@@ -14052,6 +14558,48 @@ DownloadCdsFileResponse Client::downloadCdsFileWithOptions(const DownloadCdsFile
 DownloadCdsFileResponse Client::downloadCdsFile(const DownloadCdsFileRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return downloadCdsFileWithOptions(request, runtime);
+}
+
+/**
+ * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+ *
+ * @param request EnableDeliveryUserLogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EnableDeliveryUserLogResponse
+ */
+EnableDeliveryUserLogResponse Client::enableDeliveryUserLogWithOptions(const EnableDeliveryUserLogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "EnableDeliveryUserLog"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EnableDeliveryUserLogResponse>();
+}
+
+/**
+ * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+ *
+ * @param request EnableDeliveryUserLogRequest
+ * @return EnableDeliveryUserLogResponse
+ */
+EnableDeliveryUserLogResponse Client::enableDeliveryUserLog(const EnableDeliveryUserLogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return enableDeliveryUserLogWithOptions(request, runtime);
 }
 
 /**
@@ -15745,6 +16293,52 @@ MigrateImageProtocolResponse Client::migrateImageProtocol(const MigrateImageProt
 }
 
 /**
+ * @summary Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+ *
+ * @param request MigratePolicyGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return MigratePolicyGroupResponse
+ */
+MigratePolicyGroupResponse Client::migratePolicyGroupWithOptions(const MigratePolicyGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPolicyGroupId()) {
+    query["PolicyGroupId"] = request.getPolicyGroupId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "MigratePolicyGroup"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<MigratePolicyGroupResponse>();
+}
+
+/**
+ * @summary Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+ *
+ * @param request MigratePolicyGroupRequest
+ * @return MigratePolicyGroupResponse
+ */
+MigratePolicyGroupResponse Client::migratePolicyGroup(const MigratePolicyGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return migratePolicyGroupWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies an Active Directory (AD) directory.
  *
  * @description You can modify the following domain name- and Domain Name System (DNS)-related parameters only for Active Directory (AD) directories that are in the ERROR or REGISTERING state: `DomainName`, `SubDomainName`, `DnsAddress.N`, and `SubDomainDnsAddress`.
@@ -16979,11 +17573,11 @@ ModifyCloudDriveGroupsResponse Client::modifyCloudDriveGroups(const ModifyCloudD
 }
 
 /**
- * @summary The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+ * @summary Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
  *
- * @description When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
- * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
- * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+ * @description When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+ * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+ * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
  *
  * @param request ModifyCloudDrivePermissionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17030,11 +17624,11 @@ ModifyCloudDrivePermissionResponse Client::modifyCloudDrivePermissionWithOptions
 }
 
 /**
- * @summary The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+ * @summary Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
  *
- * @description When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
- * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
- * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+ * @description When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+ * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+ * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
  *
  * @param request ModifyCloudDrivePermissionRequest
  * @return ModifyCloudDrivePermissionResponse
@@ -18029,9 +18623,9 @@ ModifyDesktopsPolicyGroupResponse Client::modifyDesktopsPolicyGroup(const Modify
 }
 
 /**
- * @summary Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+ * @summary Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
  *
- * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+ * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
  * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
  *
  * @param request ModifyDiskSpecRequest
@@ -18087,9 +18681,9 @@ ModifyDiskSpecResponse Client::modifyDiskSpecWithOptions(const ModifyDiskSpecReq
 }
 
 /**
- * @summary Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+ * @summary Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
  *
- * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+ * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
  * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
  *
  * @param request ModifyDiskSpecRequest
@@ -18353,7 +18947,7 @@ ModifyNASDefaultMountTargetResponse Client::modifyNASDefaultMountTarget(const Mo
 }
 
 /**
- * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+ * @summary Updates the bandwidth of an Internet access package (to be deprecated).
  *
  * @param request ModifyNetworkPackageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18392,7 +18986,7 @@ ModifyNetworkPackageResponse Client::modifyNetworkPackageWithOptions(const Modif
 }
 
 /**
- * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+ * @summary Updates the bandwidth of an Internet access package (to be deprecated).
  *
  * @param request ModifyNetworkPackageRequest
  * @return ModifyNetworkPackageResponse
@@ -20617,6 +21211,52 @@ RebootDesktopsResponse Client::rebootDesktops(const RebootDesktopsRequest &reque
 }
 
 /**
+ * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+ *
+ * @param request RebootDesktopsInGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RebootDesktopsInGroupResponse
+ */
+RebootDesktopsInGroupResponse Client::rebootDesktopsInGroupWithOptions(const RebootDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesktopGroupId()) {
+    query["DesktopGroupId"] = request.getDesktopGroupId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RebootDesktopsInGroup"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RebootDesktopsInGroupResponse>();
+}
+
+/**
+ * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+ *
+ * @param request RebootDesktopsInGroupRequest
+ * @return RebootDesktopsInGroupResponse
+ */
+RebootDesktopsInGroupResponse Client::rebootDesktopsInGroup(const RebootDesktopsInGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return rebootDesktopsInGroupWithOptions(request, runtime);
+}
+
+/**
  * @summary Changes the image for one or more cloud computers.
  *
  * @description The change image operation has the following limits:
@@ -22069,7 +22709,7 @@ SetOfficeSiteSsoStatusResponse Client::setOfficeSiteSsoStatus(const SetOfficeSit
 }
 
 /**
- * @summary Configures the directory blacklists and whitelists for the UPM feature.
+ * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
  *
  * @param tmpReq SetUserProfilePathRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22118,7 +22758,7 @@ SetUserProfilePathRulesResponse Client::setUserProfilePathRulesWithOptions(const
 }
 
 /**
- * @summary Configures the directory blacklists and whitelists for the UPM feature.
+ * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
  *
  * @param request SetUserProfilePathRulesRequest
  * @return SetUserProfilePathRulesResponse
@@ -22176,6 +22816,52 @@ StartDesktopsResponse Client::startDesktopsWithOptions(const StartDesktopsReques
 StartDesktopsResponse Client::startDesktops(const StartDesktopsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return startDesktopsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+ *
+ * @param request StartDesktopsInGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StartDesktopsInGroupResponse
+ */
+StartDesktopsInGroupResponse Client::startDesktopsInGroupWithOptions(const StartDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesktopGroupId()) {
+    query["DesktopGroupId"] = request.getDesktopGroupId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StartDesktopsInGroup"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<StartDesktopsInGroupResponse>();
+}
+
+/**
+ * @summary Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+ *
+ * @param request StartDesktopsInGroupRequest
+ * @return StartDesktopsInGroupResponse
+ */
+StartDesktopsInGroupResponse Client::startDesktopsInGroup(const StartDesktopsInGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return startDesktopsInGroupWithOptions(request, runtime);
 }
 
 /**
@@ -22245,6 +22931,52 @@ StopDesktopsResponse Client::stopDesktops(const StopDesktopsRequest &request) {
 }
 
 /**
+ * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+ *
+ * @param request StopDesktopsInGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StopDesktopsInGroupResponse
+ */
+StopDesktopsInGroupResponse Client::stopDesktopsInGroupWithOptions(const StopDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesktopGroupId()) {
+    query["DesktopGroupId"] = request.getDesktopGroupId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StopDesktopsInGroup"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<StopDesktopsInGroupResponse>();
+}
+
+/**
+ * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+ *
+ * @param request StopDesktopsInGroupRequest
+ * @return StopDesktopsInGroupResponse
+ */
+StopDesktopsInGroupResponse Client::stopDesktopsInGroup(const StopDesktopsInGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return stopDesktopsInGroupWithOptions(request, runtime);
+}
+
+/**
  * @summary Stop a process that executes the Cloud Assistant script in one or more cloud computers.
  *
  * @description When you stop a one-time execution of a command, the command continues to run on the cloud desktops where it has started to run, and will not run on the cloud desktops where it has not started to run.
@@ -22296,6 +23028,48 @@ StopInvocationResponse Client::stopInvocationWithOptions(const StopInvocationReq
 StopInvocationResponse Client::stopInvocation(const StopInvocationRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return stopInvocationWithOptions(request, runtime);
+}
+
+/**
+ * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+ *
+ * @param request StopPostUserAuditLogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StopPostUserAuditLogResponse
+ */
+StopPostUserAuditLogResponse Client::stopPostUserAuditLogWithOptions(const StopPostUserAuditLogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSlsRegionId()) {
+    query["SlsRegionId"] = request.getSlsRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StopPostUserAuditLog"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<StopPostUserAuditLogResponse>();
+}
+
+/**
+ * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+ *
+ * @param request StopPostUserAuditLogRequest
+ * @return StopPostUserAuditLogResponse
+ */
+StopPostUserAuditLogResponse Client::stopPostUserAuditLog(const StopPostUserAuditLogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return stopPostUserAuditLogWithOptions(request, runtime);
 }
 
 /**
@@ -22480,6 +23254,10 @@ UnbindUserDesktopResponse Client::unbindUserDesktopWithOptions(const UnbindUserD
 
   if (!!request.hasDesktopIds()) {
     query["DesktopIds"] = request.getDesktopIds();
+  }
+
+  if (!!request.hasEndUserId()) {
+    query["EndUserId"] = request.getEndUserId();
   }
 
   if (!!request.hasForce()) {
@@ -22678,6 +23456,52 @@ UpdateFotaTaskResponse Client::updateFotaTaskWithOptions(const UpdateFotaTaskReq
 UpdateFotaTaskResponse Client::updateFotaTask(const UpdateFotaTaskRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateFotaTaskWithOptions(request, runtime);
+}
+
+/**
+ * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+ *
+ * @param request UpdatePeripheralDriverSwitchStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdatePeripheralDriverSwitchStatusResponse
+ */
+UpdatePeripheralDriverSwitchStatusResponse Client::updatePeripheralDriverSwitchStatusWithOptions(const UpdatePeripheralDriverSwitchStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDriverOwnerType()) {
+    query["DriverOwnerType"] = request.getDriverOwnerType();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdatePeripheralDriverSwitchStatus"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdatePeripheralDriverSwitchStatusResponse>();
+}
+
+/**
+ * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+ *
+ * @param request UpdatePeripheralDriverSwitchStatusRequest
+ * @return UpdatePeripheralDriverSwitchStatusResponse
+ */
+UpdatePeripheralDriverSwitchStatusResponse Client::updatePeripheralDriverSwitchStatus(const UpdatePeripheralDriverSwitchStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updatePeripheralDriverSwitchStatusWithOptions(request, runtime);
 }
 
 /**

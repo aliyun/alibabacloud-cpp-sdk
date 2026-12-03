@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<string> allowClientDisplay_ {};
     // Specifies whether to automatically create a personal space for a cloud disk user after the user is successfully added in user management.
     shared_ptr<string> autoCreateUserEnable_ {};
-    // The maximum size of the personal space for a user during the automatic creation of a cloud disk user, in bytes.
+    // The maximum personal space capacity for a user during the automatic creation of a cloud disk user, in bytes.
     shared_ptr<int64_t> autoCreateUserMaxSize_ {};
     // The ID of the Wuying cloud disk.
     // 
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<string> cdsId_ {};
     // The name of the Wuying cloud disk.
     shared_ptr<string> cdsName_ {};
-    // The maximum storage space of the cloud disk, in bytes.
+    // The maximum storage capacity of the cloud disk, in bytes.
     shared_ptr<int64_t> maxSize_ {};
     // The region ID.
     // 

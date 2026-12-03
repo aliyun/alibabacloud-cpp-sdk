@@ -203,6 +203,23 @@ namespace Ecd20200930
       Models::ApplyCoordinationForMonitoringResponse applyCoordinationForMonitoring(const Models::ApplyCoordinationForMonitoringRequest &request);
 
       /**
+       * @summary Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
+       *
+       * @param request ApproveFotaImageUpdateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ApproveFotaImageUpdateResponse
+       */
+      Models::ApproveFotaImageUpdateResponse approveFotaImageUpdateWithOptions(const Models::ApproveFotaImageUpdateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
+       *
+       * @param request ApproveFotaImageUpdateRequest
+       * @return ApproveFotaImageUpdateResponse
+       */
+      Models::ApproveFotaImageUpdateResponse approveFotaImageUpdate(const Models::ApproveFotaImageUpdateRequest &request);
+
+      /**
        * @summary Allows an image upgrade.
        *
        * @description The cloud computer must be in the Running state.
@@ -429,6 +446,23 @@ namespace Ecd20200930
       Models::CancelCopyImageResponse cancelCopyImage(const Models::CancelCopyImageRequest &request);
 
       /**
+       * @summary Checks whether user instances have the specified tags.
+       *
+       * @param request CheckUserTagsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CheckUserTagsResponse
+       */
+      Models::CheckUserTagsResponse checkUserTagsWithOptions(const Models::CheckUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Checks whether user instances have the specified tags.
+       *
+       * @param request CheckUserTagsRequest
+       * @return CheckUserTagsResponse
+       */
+      Models::CheckUserTagsResponse checkUserTags(const Models::CheckUserTagsRequest &request);
+
+      /**
        * @summary Clones a policy based on an existing region-independent policy.
        *
        * @param request CloneCenterPolicyRequest
@@ -653,6 +687,23 @@ namespace Ecd20200930
        * @return CreateBandwidthResourcePackagesResponse
        */
       Models::CreateBandwidthResourcePackagesResponse createBandwidthResourcePackages(const Models::CreateBandwidthResourcePackagesRequest &request);
+
+      /**
+       * @summary Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+       *
+       * @param request CreateBlindWatermarkBucketRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateBlindWatermarkBucketResponse
+       */
+      Models::CreateBlindWatermarkBucketResponse createBlindWatermarkBucketWithOptions(const Models::CreateBlindWatermarkBucketRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+       *
+       * @param request CreateBlindWatermarkBucketRequest
+       * @return CreateBlindWatermarkBucketResponse
+       */
+      Models::CreateBlindWatermarkBucketResponse createBlindWatermarkBucket(const Models::CreateBlindWatermarkBucketRequest &request);
 
       /**
        * @summary Creates a custom cloud computer template.
@@ -1228,6 +1279,23 @@ namespace Ecd20200930
       Models::CreatePolicyGroupResponse createPolicyGroup(const Models::CreatePolicyGroupRequest &request);
 
       /**
+       * @summary Creates a Simple Log Service configuration for exporting file transfer logs.
+       *
+       * @param request CreatePostTransferLogToSlsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreatePostTransferLogToSlsResponse
+       */
+      Models::CreatePostTransferLogToSlsResponse createPostTransferLogToSlsWithOptions(const Models::CreatePostTransferLogToSlsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a Simple Log Service configuration for exporting file transfer logs.
+       *
+       * @param request CreatePostTransferLogToSlsRequest
+       * @return CreatePostTransferLogToSlsResponse
+       */
+      Models::CreatePostTransferLogToSlsResponse createPostTransferLogToSls(const Models::CreatePostTransferLogToSlsRequest &request);
+
+      /**
        * @summary Creates a bandwidth throttling rule.
        *
        * @description Cloud computer templates are divided into system templates and custom templates. System templates are default templates provided by Alibaba Cloud. You can call this operation to create a custom template.
@@ -1306,6 +1374,23 @@ namespace Ecd20200930
        * @return CreateRouteTableResponse
        */
       Models::CreateRouteTableResponse createRouteTable(const Models::CreateRouteTableRequest &request);
+
+      /**
+       * @summary Creates the service-linked role (SLR) authorization for WUYING Workspace.
+       *
+       * @param request CreateServiceLinkedRoleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateServiceLinkedRoleResponse
+       */
+      Models::CreateServiceLinkedRoleResponse createServiceLinkedRoleWithOptions(const Models::CreateServiceLinkedRoleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates the service-linked role (SLR) authorization for WUYING Workspace.
+       *
+       * @param request CreateServiceLinkedRoleRequest
+       * @return CreateServiceLinkedRoleResponse
+       */
+      Models::CreateServiceLinkedRoleResponse createServiceLinkedRole(const Models::CreateServiceLinkedRoleRequest &request);
 
       /**
        * @summary Elastic Desktop Service supports two account systems: convenience accounts and enterprise AD accounts. Creates an office network (formerly workspace) based on convenience accounts.
@@ -1403,6 +1488,23 @@ namespace Ecd20200930
        * @return CreateTemplateResponse
        */
       Models::CreateTemplateResponse createTemplate(const Models::CreateTemplateRequest &request);
+
+      /**
+       * @summary Creates user tags based on the region ID and tag list.
+       *
+       * @param request CreateUserTagsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateUserTagsResponse
+       */
+      Models::CreateUserTagsResponse createUserTagsWithOptions(const Models::CreateUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates user tags based on the region ID and tag list.
+       *
+       * @param request CreateUserTagsRequest
+       * @return CreateUserTagsResponse
+       */
+      Models::CreateUserTagsResponse createUserTags(const Models::CreateUserTagsRequest &request);
 
       /**
        * @summary Creates a virtual bridge.
@@ -1855,6 +1957,23 @@ namespace Ecd20200930
       Models::DeleteQosRulesResponse deleteQosRules(const Models::DeleteQosRulesRequest &request);
 
       /**
+       * @summary Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
+       *
+       * @param request DeleteRecordFileRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteRecordFileResponse
+       */
+      Models::DeleteRecordFileResponse deleteRecordFileWithOptions(const Models::DeleteRecordFileRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
+       *
+       * @param request DeleteRecordFileRequest
+       * @return DeleteRecordFileResponse
+       */
+      Models::DeleteRecordFileResponse deleteRecordFile(const Models::DeleteRecordFileRequest &request);
+
+      /**
        * @summary 删除路由条目
        *
        * @param request DeleteRouteEntryRequest
@@ -1963,6 +2082,23 @@ namespace Ecd20200930
        * @return DeleteTemplatesResponse
        */
       Models::DeleteTemplatesResponse deleteTemplates(const Models::DeleteTemplatesRequest &request);
+
+      /**
+       * @summary Deletes the specified user tags based on the region ID and tag list.
+       *
+       * @param request DeleteUserTagsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteUserTagsResponse
+       */
+      Models::DeleteUserTagsResponse deleteUserTagsWithOptions(const Models::DeleteUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes the specified user tags based on the region ID and tag list.
+       *
+       * @param request DeleteUserTagsRequest
+       * @return DeleteUserTagsResponse
+       */
+      Models::DeleteUserTagsResponse deleteUserTags(const Models::DeleteUserTagsRequest &request);
 
       /**
        * @summary Modifies the status of a virtual bridge.
@@ -2445,6 +2581,23 @@ namespace Ecd20200930
       Models::DescribeDesktopSessionsResponse describeDesktopSessions(const Models::DescribeDesktopSessionsRequest &request);
 
       /**
+       * @summary Queries the status of a cloud desktop.
+       *
+       * @param request DescribeDesktopStatusRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeDesktopStatusResponse
+       */
+      Models::DescribeDesktopStatusResponse describeDesktopStatusWithOptions(const Models::DescribeDesktopStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status of a cloud desktop.
+       *
+       * @param request DescribeDesktopStatusRequest
+       * @return DescribeDesktopStatusResponse
+       */
+      Models::DescribeDesktopStatusResponse describeDesktopStatus(const Models::DescribeDesktopStatusRequest &request);
+
+      /**
        * @summary Queries the details of cloud computer specifications.
        *
        * @param request DescribeDesktopTypesRequest
@@ -2562,6 +2715,23 @@ namespace Ecd20200930
        * @return DescribeEcdReportTasksResponse
        */
       Models::DescribeEcdReportTasksResponse describeEcdReportTasks(const Models::DescribeEcdReportTasksRequest &request);
+
+      /**
+       * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+       *
+       * @param request DescribeEndUserApplyCoordinateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeEndUserApplyCoordinateResponse
+       */
+      Models::DescribeEndUserApplyCoordinateResponse describeEndUserApplyCoordinateWithOptions(const Models::DescribeEndUserApplyCoordinateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+       *
+       * @param request DescribeEndUserApplyCoordinateRequest
+       * @return DescribeEndUserApplyCoordinateResponse
+       */
+      Models::DescribeEndUserApplyCoordinateResponse describeEndUserApplyCoordinate(const Models::DescribeEndUserApplyCoordinateRequest &request);
 
       /**
        * @summary Queries the inbound and outbound bandwidth monitoring data of a cloud computer, or the public inbound and outbound bandwidth monitoring data of a premium public bandwidth instance.
@@ -3566,6 +3736,23 @@ namespace Ecd20200930
       Models::DescribeUserProfilePathRulesResponse describeUserProfilePathRules(const Models::DescribeUserProfilePathRulesRequest &request);
 
       /**
+       * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+       *
+       * @param request DescribeUserSlsProjectRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeUserSlsProjectResponse
+       */
+      Models::DescribeUserSlsProjectResponse describeUserSlsProjectWithOptions(const Models::DescribeUserSlsProjectRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+       *
+       * @param request DescribeUserSlsProjectRequest
+       * @return DescribeUserSlsProjectResponse
+       */
+      Models::DescribeUserSlsProjectResponse describeUserSlsProject(const Models::DescribeUserSlsProjectRequest &request);
+
+      /**
        * @summary Queries the details of all authorized users of a shared cloud computer, including the username, email address, phone number, and authorized cloud computer ID.
        *
        * @param request DescribeUsersInGroupRequest
@@ -3812,6 +3999,23 @@ namespace Ecd20200930
        * @return DownloadCdsFileResponse
        */
       Models::DownloadCdsFileResponse downloadCdsFile(const Models::DownloadCdsFileRequest &request);
+
+      /**
+       * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+       *
+       * @param request EnableDeliveryUserLogRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableDeliveryUserLogResponse
+       */
+      Models::EnableDeliveryUserLogResponse enableDeliveryUserLogWithOptions(const Models::EnableDeliveryUserLogRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+       *
+       * @param request EnableDeliveryUserLogRequest
+       * @return EnableDeliveryUserLogResponse
+       */
+      Models::EnableDeliveryUserLogResponse enableDeliveryUserLog(const Models::EnableDeliveryUserLogRequest &request);
 
       /**
        * @summary Exports events that occur on a cloud desktop from an Alibaba Cloud Workspace client.
@@ -4323,6 +4527,23 @@ namespace Ecd20200930
       Models::MigrateImageProtocolResponse migrateImageProtocol(const Models::MigrateImageProtocolRequest &request);
 
       /**
+       * @summary Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+       *
+       * @param request MigratePolicyGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MigratePolicyGroupResponse
+       */
+      Models::MigratePolicyGroupResponse migratePolicyGroupWithOptions(const Models::MigratePolicyGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+       *
+       * @param request MigratePolicyGroupRequest
+       * @return MigratePolicyGroupResponse
+       */
+      Models::MigratePolicyGroupResponse migratePolicyGroup(const Models::MigratePolicyGroupRequest &request);
+
+      /**
        * @summary Modifies an Active Directory (AD) directory.
        *
        * @description You can modify the following domain name- and Domain Name System (DNS)-related parameters only for Active Directory (AD) directories that are in the ERROR or REGISTERING state: `DomainName`, `SubDomainName`, `DnsAddress.N`, and `SubDomainDnsAddress`.
@@ -4488,11 +4709,11 @@ namespace Ecd20200930
       Models::ModifyCloudDriveGroupsResponse modifyCloudDriveGroups(const Models::ModifyCloudDriveGroupsRequest &request);
 
       /**
-       * @summary The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+       * @summary Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
        *
-       * @description When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-       * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-       * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+       * @description When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+       * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+       * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
        *
        * @param request ModifyCloudDrivePermissionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4501,11 +4722,11 @@ namespace Ecd20200930
       Models::ModifyCloudDrivePermissionResponse modifyCloudDrivePermissionWithOptions(const Models::ModifyCloudDrivePermissionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+       * @summary Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
        *
-       * @description When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-       * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-       * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+       * @description When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+       * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+       * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
        *
        * @param request ModifyCloudDrivePermissionRequest
        * @return ModifyCloudDrivePermissionResponse
@@ -4795,9 +5016,9 @@ namespace Ecd20200930
       Models::ModifyDesktopsPolicyGroupResponse modifyDesktopsPolicyGroup(const Models::ModifyDesktopsPolicyGroupRequest &request);
 
       /**
-       * @summary Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+       * @summary Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
        *
-       * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+       * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
        * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
        *
        * @param request ModifyDiskSpecRequest
@@ -4807,9 +5028,9 @@ namespace Ecd20200930
       Models::ModifyDiskSpecResponse modifyDiskSpecWithOptions(const Models::ModifyDiskSpecRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+       * @summary Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
        *
-       * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+       * @description When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
        * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
        *
        * @param request ModifyDiskSpecRequest
@@ -4930,7 +5151,7 @@ namespace Ecd20200930
       Models::ModifyNASDefaultMountTargetResponse modifyNASDefaultMountTarget(const Models::ModifyNASDefaultMountTargetRequest &request);
 
       /**
-       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+       * @summary Updates the bandwidth of an Internet access package (to be deprecated).
        *
        * @param request ModifyNetworkPackageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4939,7 +5160,7 @@ namespace Ecd20200930
       Models::ModifyNetworkPackageResponse modifyNetworkPackageWithOptions(const Models::ModifyNetworkPackageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
+       * @summary Updates the bandwidth of an Internet access package (to be deprecated).
        *
        * @param request ModifyNetworkPackageRequest
        * @return ModifyNetworkPackageResponse
@@ -5564,6 +5785,23 @@ namespace Ecd20200930
       Models::RebootDesktopsResponse rebootDesktops(const Models::RebootDesktopsRequest &request);
 
       /**
+       * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       *
+       * @param request RebootDesktopsInGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RebootDesktopsInGroupResponse
+       */
+      Models::RebootDesktopsInGroupResponse rebootDesktopsInGroupWithOptions(const Models::RebootDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       *
+       * @param request RebootDesktopsInGroupRequest
+       * @return RebootDesktopsInGroupResponse
+       */
+      Models::RebootDesktopsInGroupResponse rebootDesktopsInGroup(const Models::RebootDesktopsInGroupRequest &request);
+
+      /**
        * @summary Changes the image for one or more cloud computers.
        *
        * @description The change image operation has the following limits:
@@ -6034,7 +6272,7 @@ namespace Ecd20200930
       Models::SetOfficeSiteSsoStatusResponse setOfficeSiteSsoStatus(const Models::SetOfficeSiteSsoStatusRequest &request);
 
       /**
-       * @summary Configures the directory blacklists and whitelists for the UPM feature.
+       * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
        *
        * @param tmpReq SetUserProfilePathRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6043,7 +6281,7 @@ namespace Ecd20200930
       Models::SetUserProfilePathRulesResponse setUserProfilePathRulesWithOptions(const Models::SetUserProfilePathRulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures the directory blacklists and whitelists for the UPM feature.
+       * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
        *
        * @param request SetUserProfilePathRulesRequest
        * @return SetUserProfilePathRulesResponse
@@ -6072,6 +6310,23 @@ namespace Ecd20200930
       Models::StartDesktopsResponse startDesktops(const Models::StartDesktopsRequest &request);
 
       /**
+       * @summary Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       *
+       * @param request StartDesktopsInGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StartDesktopsInGroupResponse
+       */
+      Models::StartDesktopsInGroupResponse startDesktopsInGroupWithOptions(const Models::StartDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       *
+       * @param request StartDesktopsInGroupRequest
+       * @return StartDesktopsInGroupResponse
+       */
+      Models::StartDesktopsInGroupResponse startDesktopsInGroup(const Models::StartDesktopsInGroupRequest &request);
+
+      /**
        * @summary Stops one or more running cloud computers. After the operation is called, the cloud computers enter the Stopped state.
        *
        * @description The cloud computers must be in the Running state.
@@ -6093,6 +6348,23 @@ namespace Ecd20200930
       Models::StopDesktopsResponse stopDesktops(const Models::StopDesktopsRequest &request);
 
       /**
+       * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+       *
+       * @param request StopDesktopsInGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StopDesktopsInGroupResponse
+       */
+      Models::StopDesktopsInGroupResponse stopDesktopsInGroupWithOptions(const Models::StopDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+       *
+       * @param request StopDesktopsInGroupRequest
+       * @return StopDesktopsInGroupResponse
+       */
+      Models::StopDesktopsInGroupResponse stopDesktopsInGroup(const Models::StopDesktopsInGroupRequest &request);
+
+      /**
        * @summary Stop a process that executes the Cloud Assistant script in one or more cloud computers.
        *
        * @description When you stop a one-time execution of a command, the command continues to run on the cloud desktops where it has started to run, and will not run on the cloud desktops where it has not started to run.
@@ -6112,6 +6384,23 @@ namespace Ecd20200930
        * @return StopInvocationResponse
        */
       Models::StopInvocationResponse stopInvocation(const Models::StopInvocationRequest &request);
+
+      /**
+       * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+       *
+       * @param request StopPostUserAuditLogRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StopPostUserAuditLogResponse
+       */
+      Models::StopPostUserAuditLogResponse stopPostUserAuditLogWithOptions(const Models::StopPostUserAuditLogRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+       *
+       * @param request StopPostUserAuditLogRequest
+       * @return StopPostUserAuditLogResponse
+       */
+      Models::StopPostUserAuditLogResponse stopPostUserAuditLog(const Models::StopPostUserAuditLogRequest &request);
 
       /**
        * @summary Adds tags to specified cloud desktops. This makes it easier to filter and manage cloud desktops by tag.
@@ -6239,6 +6528,23 @@ namespace Ecd20200930
        * @return UpdateFotaTaskResponse
        */
       Models::UpdateFotaTaskResponse updateFotaTask(const Models::UpdateFotaTaskRequest &request);
+
+      /**
+       * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+       *
+       * @param request UpdatePeripheralDriverSwitchStatusRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdatePeripheralDriverSwitchStatusResponse
+       */
+      Models::UpdatePeripheralDriverSwitchStatusResponse updatePeripheralDriverSwitchStatusWithOptions(const Models::UpdatePeripheralDriverSwitchStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+       *
+       * @param request UpdatePeripheralDriverSwitchStatusRequest
+       * @return UpdatePeripheralDriverSwitchStatusResponse
+       */
+      Models::UpdatePeripheralDriverSwitchStatusResponse updatePeripheralDriverSwitchStatus(const Models::UpdatePeripheralDriverSwitchStatusRequest &request);
 
       /**
        * @summary Uploads a custom Windows image.

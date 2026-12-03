@@ -205,15 +205,15 @@ namespace Models
 
 
   protected:
-    // The desktop group ID.
+    // The ID of the desktop group.
     shared_ptr<string> desktopGroupId_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The list of folder blacklists and whitelists configurations.
+    // The list of folder blacklists and whitelists settings.
     shared_ptr<vector<SetUserProfilePathRulesRequest::UserProfilePathRule>> userProfilePathRule_ {};
-    // The directory type to be configured.
+    // The directory type to configure.
     shared_ptr<string> userProfileRuleType_ {};
   };
 

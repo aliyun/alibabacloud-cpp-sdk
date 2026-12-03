@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DesktopAgentIds, desktopAgentIds_);
       DARABONBA_PTR_TO_JSON(DesktopGroupId, desktopGroupId_);
       DARABONBA_PTR_TO_JSON(DesktopIds, desktopIds_);
+      DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_TO_JSON(Force, force_);
       DARABONBA_PTR_TO_JSON(Reason, reason_);
       DARABONBA_PTR_TO_JSON(UserDesktopIds, userDesktopIds_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DesktopAgentIds, desktopAgentIds_);
       DARABONBA_PTR_FROM_JSON(DesktopGroupId, desktopGroupId_);
       DARABONBA_PTR_FROM_JSON(DesktopIds, desktopIds_);
+      DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_FROM_JSON(Force, force_);
       DARABONBA_PTR_FROM_JSON(Reason, reason_);
       DARABONBA_PTR_FROM_JSON(UserDesktopIds, userDesktopIds_);
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->desktopAgentIds_ == nullptr
-        && this->desktopGroupId_ == nullptr && this->desktopIds_ == nullptr && this->force_ == nullptr && this->reason_ == nullptr && this->userDesktopIds_ == nullptr; };
+        && this->desktopGroupId_ == nullptr && this->desktopIds_ == nullptr && this->endUserId_ == nullptr && this->force_ == nullptr && this->reason_ == nullptr
+        && this->userDesktopIds_ == nullptr; };
     // desktopAgentIds Field Functions 
     bool hasDesktopAgentIds() const { return this->desktopAgentIds_ != nullptr;};
     void deleteDesktopAgentIds() { this->desktopAgentIds_ = nullptr;};
@@ -65,6 +68,13 @@ namespace Models
     inline vector<string> getDesktopIds() { DARABONBA_PTR_GET(desktopIds_, vector<string>) };
     inline UnbindUserDesktopRequest& setDesktopIds(const vector<string> & desktopIds) { DARABONBA_PTR_SET_VALUE(desktopIds_, desktopIds) };
     inline UnbindUserDesktopRequest& setDesktopIds(vector<string> && desktopIds) { DARABONBA_PTR_SET_RVALUE(desktopIds_, desktopIds) };
+
+
+    // endUserId Field Functions 
+    bool hasEndUserId() const { return this->endUserId_ != nullptr;};
+    void deleteEndUserId() { this->endUserId_ = nullptr;};
+    inline string getEndUserId() const { DARABONBA_PTR_GET_DEFAULT(endUserId_, "") };
+    inline UnbindUserDesktopRequest& setEndUserId(string endUserId) { DARABONBA_PTR_SET_VALUE(endUserId_, endUserId) };
 
 
     // force Field Functions 
@@ -94,6 +104,7 @@ namespace Models
     shared_ptr<vector<string>> desktopAgentIds_ {};
     shared_ptr<string> desktopGroupId_ {};
     shared_ptr<vector<string>> desktopIds_ {};
+    shared_ptr<string> endUserId_ {};
     shared_ptr<bool> force_ {};
     shared_ptr<string> reason_ {};
     shared_ptr<vector<string>> userDesktopIds_ {};

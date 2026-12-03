@@ -138,20 +138,20 @@ namespace Models
     // The description of the user-level storage resource.
     shared_ptr<string> description_ {};
     // The storage resource ID.
-    // > You can obtain the ID by calling the DescribeDrives operation.
+    // > You can obtain this ID by calling the DescribeDrives operation.
     shared_ptr<string> domainId_ {};
     // The name of the user-level storage resource.
     shared_ptr<string> driveName_ {};
     // The external storage resource ID.
-    // > You can obtain the ID by calling the DescribeDrives operation.
+    // > You can obtain this ID by calling the DescribeDrives operation.
     shared_ptr<string> externalDomainId_ {};
-    // The list of image platforms for VHD initialization, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHD is initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.
+    // The list of image platforms for which to initialize VHDs, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHDs are initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.
     shared_ptr<vector<string>> platforms_ {};
     // > **[Deprecated]**
     shared_ptr<bool> profileRoaming_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The storage resource type.
+    // The type of the storage resource.
     shared_ptr<string> resourceType_ {};
     // The purpose of the storage resource.
     shared_ptr<string> type_ {};
