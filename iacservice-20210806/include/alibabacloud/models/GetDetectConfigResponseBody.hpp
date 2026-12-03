@@ -103,9 +103,9 @@ namespace Models
 
 
       protected:
-        // Alerting address.
+        // The alert address.
         shared_ptr<string> address_ {};
-        // Alerting method. Currently, only `cms` is supported.
+        // The alert channel. Only `cms` is supported.
         shared_ptr<string> type_ {};
       };
 
@@ -171,24 +171,23 @@ namespace Models
 
 
     protected:
-      // List of alerting addresses
+      // The list of alert addresses.
       shared_ptr<vector<DetectConfig::AlarmConfigs>> alarmConfigs_ {};
-      // Creation Time.
+      // The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // Cron expression (UTC+8). Required when the trigger type is Cron.
+      // The cron expression in UTC+8. This parameter is required when the trigger type is set to Cron.
       shared_ptr<string> cronExpression_ {};
-      // Description.
+      // The description.
       shared_ptr<string> description_ {};
-      // Drift detection configuration ID
+      // The ID of the drift detection configuration.
       shared_ptr<string> detectConfigId_ {};
-      // Drift detection configuration name
+      // The name of the drift detection configuration.
       shared_ptr<string> detectConfigName_ {};
-      // Is scheduled detection enabled
+      // Indicates whether scheduled detection is enabled.
       shared_ptr<bool> enabled_ {};
-      // Trigger type  
-      // 
-      // - Manual: Execute manually  
-      // - Cron: Trigger on schedule
+      // The trigger type. Valid values:
+      // - Manual: manual execution.
+      // - Cron: scheduled execution.
       shared_ptr<string> triggerType_ {};
     };
 
@@ -211,9 +210,9 @@ namespace Models
 
 
   protected:
-    // Drift detection configuration information
+    // The drift detection configuration information.
     shared_ptr<GetDetectConfigResponseBody::DetectConfig> detectConfig_ {};
-    // ID of the request
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

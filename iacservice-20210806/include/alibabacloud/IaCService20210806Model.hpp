@@ -142,6 +142,9 @@
 #include <alibabacloud/models/GetModuleVersionRequest.hpp>
 #include <alibabacloud/models/GetModuleVersionResponseBody.hpp>
 #include <alibabacloud/models/GetModuleVersionResponse.hpp>
+#include <alibabacloud/models/GetModuleVersionCodeRequest.hpp>
+#include <alibabacloud/models/GetModuleVersionCodeResponseBody.hpp>
+#include <alibabacloud/models/GetModuleVersionCodeResponse.hpp>
 #include <alibabacloud/models/GetParameterSetRequest.hpp>
 #include <alibabacloud/models/GetParameterSetResponseBody.hpp>
 #include <alibabacloud/models/GetParameterSetResponse.hpp>

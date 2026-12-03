@@ -37,6 +37,9 @@ namespace Models
     class Deployments : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Deployments& obj) { 
+        DARABONBA_PTR_TO_JSON(codeSource, codeSource_);
+        DARABONBA_PTR_TO_JSON(codeSourcePath, codeSourcePath_);
+        DARABONBA_PTR_TO_JSON(codeVersion, codeVersion_);
         DARABONBA_PTR_TO_JSON(config, config_);
         DARABONBA_PTR_TO_JSON(configVersion, configVersion_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
@@ -55,6 +58,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(taskId, taskId_);
       };
       friend void from_json(const Darabonba::Json& j, Deployments& obj) { 
+        DARABONBA_PTR_FROM_JSON(codeSource, codeSource_);
+        DARABONBA_PTR_FROM_JSON(codeSourcePath, codeSourcePath_);
+        DARABONBA_PTR_FROM_JSON(codeVersion, codeVersion_);
         DARABONBA_PTR_FROM_JSON(config, config_);
         DARABONBA_PTR_FROM_JSON(configVersion, configVersion_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
@@ -259,7 +265,7 @@ namespace Models
         // - create: All resource changes in the component are creations.
         // - delete: All resource changes in the component are deletions.
         // - read: All resource changes in the component are reads.
-        // - update: The resource changes in the component include two or more change types, such as creations, deletions, or reads.
+        // - update: The resource changes in the component include two or more change types among creation, deletion, and read.
         shared_ptr<string> moduleAction_ {};
         // The number of resources to be created, updated, and destroyed in this deployment.
         shared_ptr<PlanOutputs::ModuleActionDetail> moduleActionDetail_ {};
@@ -349,9 +355,9 @@ namespace Models
         shared_ptr<string> description_ {};
         // The parameter name.
         shared_ptr<string> name_ {};
-        // Specifies whether the parameter is a sensitive parameter. The values of sensitive parameters are invisible in both the console and API responses. Valid values:
-        // - true: The parameter is a sensitive parameter.
-        // - false: The parameter is not a sensitive parameter.
+        // Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
+        // - true: Sensitive value.
+        // - false: Non-sensitive value.
         shared_ptr<bool> sensitive_ {};
         // The parameter type.
         shared_ptr<string> type_ {};
@@ -426,7 +432,7 @@ namespace Models
       protected:
         // The description.
         shared_ptr<string> description_ {};
-        // The expression. You can reference component outputs in the format of component.{Component name}.{Component output name}.
+        // The expression. You can reference component outputs in the format of component.{component name}.{component output name}.
         shared_ptr<string> expression_ {};
         // The name.
         shared_ptr<string> name_ {};
@@ -474,16 +480,38 @@ namespace Models
 
 
       protected:
-        // Specifies whether to automatically execute the task. Default value: **false**. Valid values: **false**: no. **true**: yes.
+        // Specifies whether to automatically execute the task. Default value: false. Valid values: - **false**: No. - **true**: Yes.
         shared_ptr<bool> autoApply_ {};
-        // Specifies whether the job is a destroy job.
+        // Specifies whether the job is a destruction job.
         shared_ptr<bool> isDestroy_ {};
       };
 
-      virtual bool empty() const override { return this->config_ == nullptr
-        && this->configVersion_ == nullptr && this->createTime_ == nullptr && this->deploymentName_ == nullptr && this->deploymentNo_ == nullptr && this->deploymentVersion_ == nullptr
-        && this->elapsedTime_ == nullptr && this->executeType_ == nullptr && this->failedReason_ == nullptr && this->jobId_ == nullptr && this->logOutputPath_ == nullptr
-        && this->outputs_ == nullptr && this->parameters_ == nullptr && this->planOutputs_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr; };
+      virtual bool empty() const override { return this->codeSource_ == nullptr
+        && this->codeSourcePath_ == nullptr && this->codeVersion_ == nullptr && this->config_ == nullptr && this->configVersion_ == nullptr && this->createTime_ == nullptr
+        && this->deploymentName_ == nullptr && this->deploymentNo_ == nullptr && this->deploymentVersion_ == nullptr && this->elapsedTime_ == nullptr && this->executeType_ == nullptr
+        && this->failedReason_ == nullptr && this->jobId_ == nullptr && this->logOutputPath_ == nullptr && this->outputs_ == nullptr && this->parameters_ == nullptr
+        && this->planOutputs_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr; };
+      // codeSource Field Functions 
+      bool hasCodeSource() const { return this->codeSource_ != nullptr;};
+      void deleteCodeSource() { this->codeSource_ = nullptr;};
+      inline string getCodeSource() const { DARABONBA_PTR_GET_DEFAULT(codeSource_, "") };
+      inline Deployments& setCodeSource(string codeSource) { DARABONBA_PTR_SET_VALUE(codeSource_, codeSource) };
+
+
+      // codeSourcePath Field Functions 
+      bool hasCodeSourcePath() const { return this->codeSourcePath_ != nullptr;};
+      void deleteCodeSourcePath() { this->codeSourcePath_ = nullptr;};
+      inline string getCodeSourcePath() const { DARABONBA_PTR_GET_DEFAULT(codeSourcePath_, "") };
+      inline Deployments& setCodeSourcePath(string codeSourcePath) { DARABONBA_PTR_SET_VALUE(codeSourcePath_, codeSourcePath) };
+
+
+      // codeVersion Field Functions 
+      bool hasCodeVersion() const { return this->codeVersion_ != nullptr;};
+      void deleteCodeVersion() { this->codeVersion_ = nullptr;};
+      inline string getCodeVersion() const { DARABONBA_PTR_GET_DEFAULT(codeVersion_, "") };
+      inline Deployments& setCodeVersion(string codeVersion) { DARABONBA_PTR_SET_VALUE(codeVersion_, codeVersion) };
+
+
       // config Field Functions 
       bool hasConfig() const { return this->config_ != nullptr;};
       void deleteConfig() { this->config_ = nullptr;};
@@ -605,13 +633,19 @@ namespace Models
 
 
     protected:
+      // The code source.
+      shared_ptr<string> codeSource_ {};
+      // The code source path.
+      shared_ptr<string> codeSourcePath_ {};
+      // The code version.
+      shared_ptr<string> codeVersion_ {};
       // The configuration items.
       shared_ptr<Deployments::Config> config_ {};
       // The configuration version, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
       shared_ptr<string> configVersion_ {};
       // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The name of the deployment.
+      // The deployment name.
       shared_ptr<string> deploymentName_ {};
       // The deployment number. The deployment number of each stack starts from 1 and increments each time a deployment is successfully triggered.
       shared_ptr<string> deploymentNo_ {};
@@ -620,10 +654,12 @@ namespace Models
       // The execution duration. Unit: milliseconds.
       shared_ptr<int64_t> elapsedTime_ {};
       // The execution type. Valid values:
-      // - Manual: manual execution. This is the default value.
-      // - Auto: automatic execution.
+      // 
+      // - Manual: Manual execution. This is the default value.
+      // 
+      // - Auto: Automatic execution.
       shared_ptr<string> executeType_ {};
-      // The cause of the failure.
+      // The cause of failure.
       shared_ptr<string> failedReason_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
@@ -635,32 +671,32 @@ namespace Models
       shared_ptr<vector<Deployments::Parameters>> parameters_ {};
       // The output results of the state file.
       shared_ptr<vector<Deployments::PlanOutputs>> planOutputs_ {};
-      // The deployment status. Valid values:
+      // The deployment status.
       // | Name | Description |
       // |------|------|
-      // | Pending | The initial status after the deployment is created. |
-      // | PriorityQueued | The deployment is queued with priority. |
-      // | PlanQueued | The deployment is queued and waiting for an available workflow after it is created. |
-      // | ApplyQueued | The deployment is queued and waiting for an available workflow during execution. |
-      // | Planning | The deployment is in the plan phase. |
-      // | Planned | The deployment has completed the plan phase. |
-      // | ConfigProactiveInProgress | The compliance precheck is in progress. |
-      // | ConfigProactiveSuccess | The compliance precheck is successful. |
+      // | Pending | The initial state after the deployment is created. |
+      // | PriorityQueued | Queued with priority. |
+      // | PlanQueued | The deployment is queued and waiting because no workflow is available after creation. |
+      // | ApplyQueued | The deployment is queued and waiting because no workflow is available during execution. |
+      // | Planning | The deployment is in the Plan phase. |
+      // | Planned | The deployment has completed the Plan phase. |
+      // | ConfigProactiveInProgress | The compliance pre-check is in progress. |
+      // | ConfigProactiveSuccess | The compliance pre-check succeeded. |
       // | DetectInProgress | Drift detection is in progress. |
-      // | ImportQueued | The deployment is queued and waiting for an available workflow during the import phase. |
-      // | Importing | The deployment is in the import phase. |
-      // | Imported | The deployment has completed the import phase. |
-      // | StateQueued | The deployment is queued and waiting for an available workflow during the state command execution. |
+      // | ImportQueued | The deployment is queued and waiting because no workflow is available during import. |
+      // | Importing | The deployment is in the Import phase. |
+      // | Imported | The deployment has completed the Import phase. |
+      // | StateQueued | The deployment is queued and waiting because no workflow is available during state command execution. |
       // | Stating | The deployment is executing the state command. |
       // | Stated | The deployment has completed the execution of the state command. |
-      // | Confirmed | The deployment is confirmed after the plan phase. |
-      // | PlannedAndFinished | The deployment is in the final state because no differences are found after the plan phase. |
-      // | Applying | The deployment is in the apply phase. |
-      // | Applied | The deployment has completed the apply phase. |
+      // | Confirmed | The deployment is confirmed after the Plan phase. |
+      // | PlannedAndFinished | The deployment reaches the final state after the Plan phase because no differences are found. |
+      // | Applying | The deployment is in the Apply phase. |
+      // | Applied | The deployment has completed the Apply phase. |
       // | Discarded | The deployment is discarded and enters the final state. |
-      // | Errored | An error occurred during the deployment execution, and the deployment enters the final state. |
-      // | ConfigProactiveFailure | The compliance precheck failed. |
-      // | Canceled | The deployment execution is canceled, and the deployment enters the final state. |
+      // | Errored | An error occurred during the execution of the deployment, and it enters the final state. |
+      // | ConfigProactiveFailure | The compliance pre-check failed. |
+      // | Canceled | The execution of the deployment is canceled, and it enters the final state. |
       shared_ptr<string> status_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
@@ -696,7 +732,7 @@ namespace Models
     shared_ptr<vector<GetStackDeploymentsResponseBody::Deployments>> deployments_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int32_t> totalCount_ {};
   };
 

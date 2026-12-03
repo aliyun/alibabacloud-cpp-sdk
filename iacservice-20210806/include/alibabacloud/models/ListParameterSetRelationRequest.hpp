@@ -48,16 +48,16 @@ namespace Models
 
 
   protected:
-    // The ID of the resource. For ModuleVersion, concatenate <moduleId>-<versionId>.
+    // The ID of the other resource. For ModuleVersion, the ID is concatenated in the format of <moduleId>-<versionId>.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
-    // The type of the resource. Valid values:
+    // The type of the other resource. Valid values:
     // - Module
     // - ModuleVersion
     // - Task
     // - SceneTestingTask
-    // - Stack.
+    // - Stack
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

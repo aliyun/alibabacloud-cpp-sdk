@@ -289,7 +289,7 @@ namespace Models
       Darabonba::Json propertyVariables_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The ARN of the resource.
+      // The resource ARN.
       shared_ptr<string> resourceArn_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
@@ -357,7 +357,7 @@ namespace Models
     shared_ptr<vector<ListResourcesResponseBody::Resources>> resources_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+    // The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

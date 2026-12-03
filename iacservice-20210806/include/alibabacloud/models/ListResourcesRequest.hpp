@@ -77,13 +77,13 @@ namespace Models
   protected:
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+    // The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
     shared_ptr<int32_t> pageSize_ {};
     // The type of the resource source. Valid values:
     // 
     // - ExportTaskId: The resource export ID.
     // 
-    // - TaskId: The ID of the module execution task.
+    // - TaskId: The module execution task ID.
     // 
     // - StatePath: The OSS address where the resource state is stored.
     // 

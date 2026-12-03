@@ -109,9 +109,9 @@ namespace Models
 
 
       protected:
-        // Alerting address.
+        // The alert address.
         shared_ptr<string> address_ {};
-        // Alerting method. Currently only `cms` is supported.
+        // The alert channel. Only `cms` is supported.
         shared_ptr<string> type_ {};
       };
 
@@ -177,24 +177,24 @@ namespace Models
 
 
     protected:
-      // List of alerting addresses
+      // The list of alert addresses.
       shared_ptr<vector<DetectConfigs::AlarmConfigs>> alarmConfigs_ {};
-      // Creation Time.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // Cron expression (UTC+8). Required when the trigger type is Cron.
+      // The cron expression in UTC+8. This parameter is required when the trigger type is Cron.
       shared_ptr<string> cronExpression_ {};
-      // Description.
+      // The description.
       shared_ptr<string> description_ {};
-      // Drift detection configuration ID
+      // The ID of the drift detection configuration.
       shared_ptr<string> detectConfigId_ {};
-      // Name of the drift detection configuration.
+      // The name of the drift detection configuration.
       shared_ptr<string> detectConfigName_ {};
-      // Whether drift detection is enabled.
+      // Specifies whether scheduled detection is enabled.
       shared_ptr<bool> enabled_ {};
-      // Trigger type  
+      // The trigger type. Valid values:
       // 
-      // - Manual: Execute manually  
-      // - Cron: Trigger on schedule
+      // - Manual: manual execution.
+      // - Cron: scheduled trigger.
       shared_ptr<string> triggerType_ {};
     };
 
@@ -238,15 +238,15 @@ namespace Models
 
 
   protected:
-    // List of drift detection configurations
+    // The list of drift detection configurations.
     shared_ptr<vector<ListDetectConfigsResponseBody::DetectConfigs>> detectConfigs_ {};
-    // Maximum number of records to retrieve in a single request.
+    // The maximum number of records to return at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // Paging nextToken.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Total number of records.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
   };
 

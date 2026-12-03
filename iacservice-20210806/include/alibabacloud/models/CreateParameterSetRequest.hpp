@@ -39,6 +39,7 @@ namespace Models
     class Parameters : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Parameters& obj) { 
+        DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(secret, secret_);
         DARABONBA_PTR_TO_JSON(status, status_);
@@ -46,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(value, value_);
       };
       friend void from_json(const Darabonba::Json& j, Parameters& obj) { 
+        DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(secret, secret_);
         DARABONBA_PTR_FROM_JSON(status, status_);
@@ -63,8 +65,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->name_ == nullptr
-        && this->secret_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
+      virtual bool empty() const override { return this->description_ == nullptr
+        && this->name_ == nullptr && this->secret_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
+      // description Field Functions 
+      bool hasDescription() const { return this->description_ != nullptr;};
+      void deleteDescription() { this->description_ = nullptr;};
+      inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+      inline Parameters& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
@@ -101,19 +110,21 @@ namespace Models
 
 
     protected:
-      // The parameter name.
+      // The description of the parameter.
+      shared_ptr<string> description_ {};
+      // The name of the parameter.
       shared_ptr<string> name_ {};
-      // Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and on the console, and are stored with encryption.
+      // Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and the console, and are encrypted for storage.
       shared_ptr<bool> secret_ {};
-      // The parameter status. Valid values:
+      // The status of the parameter. Valid values:
       // 
-      // HAS_VALUE (default): Defines a specific value.
+      // HAS_VALUE: A specific value is defined. This is the default value.
       // 
-      // EXPLICIT_NULL: Explicitly sets the value to null.
+      // EXPLICIT_NULL: The value is explicitly set to null.
       shared_ptr<string> status_ {};
-      // The parameter type (string/number/bool/map(string)/list(string)).
+      // The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
       shared_ptr<string> type_ {};
-      // The parameter value. Use JSON for complex types.
+      // The value of the parameter. For nested lists or maps, submit the value as a JSON string.
       shared_ptr<string> value_ {};
     };
 
@@ -150,13 +161,13 @@ namespace Models
 
 
   protected:
-    // The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
+    // The client token used to ensure request idempotence. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The description of the parameter set. Maximum length: 1,024 characters.
+    // The description of the parameter set. The description can be up to 1,024 characters in length.
     shared_ptr<string> description_ {};
-    // The name of the parameter set. Maximum length: 128 characters.
+    // The name of the parameter set. The name can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_). The name cannot start with aliyun, acs, alibaba, alicloud, or oos.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

@@ -141,7 +141,7 @@ namespace Models
         shared_ptr<string> apiName_ {};
         // The API version.
         shared_ptr<string> apiVersion_ {};
-        // The operation type. Valid values: Write, Read.
+        // The operation type. Valid values: Write and Read.
         shared_ptr<string> operationType_ {};
         // serviceCode
         shared_ptr<string> serviceCode_ {};
@@ -284,7 +284,7 @@ namespace Models
       shared_ptr<string> resourceDetailPageUrl_ {};
       // The URL of the resources page.
       shared_ptr<string> resourceListPageUrl_ {};
-      // The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.
+      // The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.
       shared_ptr<string> resourceType_ {};
       // The resource status.
       shared_ptr<string> status_ {};
@@ -292,7 +292,7 @@ namespace Models
       shared_ptr<string> statusStartVersion_ {};
       // The product category in Terraform.
       shared_ptr<string> subcategory_ {};
-      // Indicates whether export is supported.
+      // Specifies whether export is supported.
       shared_ptr<bool> supportExported_ {};
       // The Terraform provider version.
       shared_ptr<string> terraformProviderVersion_ {};
@@ -323,7 +323,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The detailed information about the resource type.
+    // The detailed information of the resource type.
     shared_ptr<GetResourceTypeResponseBody::ResourceType> resourceType_ {};
   };
 

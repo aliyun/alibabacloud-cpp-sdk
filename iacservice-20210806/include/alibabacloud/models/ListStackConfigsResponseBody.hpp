@@ -207,11 +207,11 @@ namespace Models
           shared_ptr<string> description_ {};
           // The name of the output.
           shared_ptr<string> name_ {};
-          // The actual output value after the stack is deployed.
+          // The actual output value after the stack deployment is completed.
           shared_ptr<string> result_ {};
           // The type of the output, such as string or list(string).
           shared_ptr<string> type_ {};
-          // The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
+          // The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
           shared_ptr<string> value_ {};
         };
 
@@ -379,7 +379,7 @@ namespace Models
           shared_ptr<string> description_ {};
           // The name of the variable.
           shared_ptr<string> name_ {};
-          // Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:
+          // Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
           // - true: The parameter is sensitive.
           // - false: The parameter is not sensitive.
           shared_ptr<bool> sensitive_ {};
@@ -614,9 +614,9 @@ namespace Models
       // | Deleting | Deleting |
       // | Deleted | Deleted |
       // | DeleteFailed | Deletion failed |
-      // | DetectTriggered | Drift detection triggered successfully |
+      // | DetectTriggered | Drift detection triggered |
       shared_ptr<string> status_ {};
-      // The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+      // The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
       shared_ptr<string> version_ {};
     };
 
@@ -662,9 +662,9 @@ namespace Models
   protected:
     // The list of stack configurations.
     shared_ptr<vector<ListStackConfigsResponseBody::Configs>> configs_ {};
-    // The maximum number of records returned for the current request.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.
+    // The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.
     // 
     // This parameter is required.
     shared_ptr<string> nextToken_ {};

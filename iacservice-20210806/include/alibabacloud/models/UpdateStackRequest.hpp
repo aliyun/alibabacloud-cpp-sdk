@@ -94,21 +94,21 @@ namespace Models
 
 
   protected:
-    // The idempotency token. The format is [0-9a-zA-Z-]{1,64}. A UUID is recommended.
+    // The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
     shared_ptr<string> clientToken_ {};
     // The description of the stack.
     shared_ptr<string> description_ {};
-    // The name of the stack. The name must be 2 to 128 characters in length, and can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
+    // The name of the stack. The name must be 2 to 128 characters in length, and can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
     shared_ptr<string> name_ {};
-    // The Resource Access Management (RAM) role authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.
+    // The RAM role authorized for the task. This role is used to automatically continue the execution of scheduled tasks in auto-triggered or offline scenarios.
     shared_ptr<string> ramRole_ {};
-    // Specifies whether to skip the property validation of the provider. Default value: false.
+    // Specifies whether to skip property validation for the provider. Default value: false.
     shared_ptr<bool> skipPropertyValidation_ {};
-    // The path value of the configuration source. The value cannot exceed 1,000 characters.
-    // - If the source is OSS, the value is in the oss::<file URL> format. The file must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+    // The path value of the configuration source. The value cannot exceed 1,000 characters in length.
+    // - If the source is OSS, the value is in the oss::<file URL> format and must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
     // - If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.
     shared_ptr<string> sourcePath_ {};
-    // The working directory where the configuration file is located. If the file is in the root directory, enter /. Examples: config/ or /.
+    // The working directory where the configuration file is located. Enter / if the file is in the root directory. Examples: config/ or /.
     shared_ptr<string> workingDirectory_ {};
   };
 

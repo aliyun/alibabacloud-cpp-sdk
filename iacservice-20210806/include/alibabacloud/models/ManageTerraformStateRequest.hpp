@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The modification action for the state file. Valid values:
+    // The action to modify the state file. Valid values:
     // - Import
     // - StateRemove
     // 
@@ -94,13 +94,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The task identifier. For stack tasks, the format is <$stackId>:<$deploymentName>. For regular tasks, the format is <$TaskId>.
+    // The task identifier. For Stack tasks, the value is <$stackId>:<$deploymentName>. For Task tasks, the value is <$TaskId>.
     // 
     // This parameter is required.
     shared_ptr<string> identifier_ {};
     // The actual ID of the Terraform resource.
     shared_ptr<string> importResourceId_ {};
-    // The identifier of the resource in the Terraform template. For stack tasks, the format is <$componetName>:<$resourceName>. For regular tasks, the format is <$resourceName>.
+    // The identifier of the resource in the Terraform template. For Stack tasks, the value is <$componetName>:<$resourceName>. For Task tasks, the value is <$resourceName>.
     // 
     // This parameter is required.
     shared_ptr<string> resourceIdentifier_ {};

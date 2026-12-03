@@ -83,8 +83,8 @@ namespace IaCService20210806
        * @summary Associates parameter sets with a resource.
        *
        * @description After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-       * - Module: template
-       * - ModuleVersion: template version
+       * - Module: template.
+       * - ModuleVersion: template version.
        * - Task: task.
        *
        * @param request AssociateParameterSetRequest
@@ -98,8 +98,8 @@ namespace IaCService20210806
        * @summary Associates parameter sets with a resource.
        *
        * @description After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-       * - Module: template
-       * - ModuleVersion: template version
+       * - Module: template.
+       * - ModuleVersion: template version.
        * - Task: task.
        *
        * @param request AssociateParameterSetRequest
@@ -132,11 +132,11 @@ namespace IaCService20210806
       /**
        * @summary Creates a drift detection configuration that supports manual or scheduled triggering.
        *
-       * @description ## Request Description  
-       * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
-       * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
-       * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
-       * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+       * @description ## Request notes
+       * - If triggerType is set to Cron, a valid cronExpression must be provided.
+       * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+       * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+       * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
        *
        * @param request CreateDetectConfigRequest
        * @param headers map
@@ -148,11 +148,11 @@ namespace IaCService20210806
       /**
        * @summary Creates a drift detection configuration that supports manual or scheduled triggering.
        *
-       * @description ## Request Description  
-       * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
-       * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
-       * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
-       * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+       * @description ## Request notes
+       * - If triggerType is set to Cron, a valid cronExpression must be provided.
+       * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+       * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+       * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
        *
        * @param request CreateDetectConfigRequest
        * @return CreateDetectConfigResponse
@@ -248,13 +248,13 @@ namespace IaCService20210806
       Models::CreateModuleVersionResponse createModuleVersion(const string &moduleId, const Models::CreateModuleVersionRequest &request);
 
       /**
-       * @summary Adds a new parameter set. You can set the name, description, and parameter list.
+       * @summary Creates a parameter set.
        *
        * @description ## Operation description
-       * - This operation creates a new parameter set.
+       * - This operation creates a parameter set.
        * - The `name` field is required and can be up to 128 characters in length.
        * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-       * - Use the `clientToken` field to ensure idempotence of the request.
+       * - You can use the `clientToken` field to ensure the idempotence of the request.
        * - The request header must contain authentication information to ensure secure access.
        *
        * @param request CreateParameterSetRequest
@@ -265,13 +265,13 @@ namespace IaCService20210806
       Models::CreateParameterSetResponse createParameterSetWithOptions(const Models::CreateParameterSetRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a new parameter set. You can set the name, description, and parameter list.
+       * @summary Creates a parameter set.
        *
        * @description ## Operation description
-       * - This operation creates a new parameter set.
+       * - This operation creates a parameter set.
        * - The `name` field is required and can be up to 128 characters in length.
        * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-       * - Use the `clientToken` field to ensure idempotence of the request.
+       * - You can use the `clientToken` field to ensure the idempotence of the request.
        * - The request header must contain authentication information to ensure secure access.
        *
        * @param request CreateParameterSetRequest
@@ -484,7 +484,7 @@ namespace IaCService20210806
       Models::DeleteModuleResponse deleteModule(const string &moduleId, const Models::DeleteModuleRequest &request);
 
       /**
-       * @summary Deletes a specified parameter set by its ID.
+       * @summary Deletes a specified parameter set by parameter set ID.
        *
        * @description Deletes a parameter set.
        *
@@ -496,7 +496,7 @@ namespace IaCService20210806
       Models::DeleteParameterSetResponse deleteParameterSetWithOptions(const string &parameterSetId, const Models::DeleteParameterSetRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a specified parameter set by its ID.
+       * @summary Deletes a specified parameter set by parameter set ID.
        *
        * @description Deletes a parameter set.
        *
@@ -732,7 +732,7 @@ namespace IaCService20210806
       /**
        * @summary Executes an official Alibaba Cloud Terraform module.
        *
-       * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+       * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
        *
        * @param request ExecuteRegistryModuleRequest
        * @param headers map
@@ -744,7 +744,7 @@ namespace IaCService20210806
       /**
        * @summary Executes an official Alibaba Cloud Terraform module.
        *
-       * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+       * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
        *
        * @param request ExecuteRegistryModuleRequest
        * @return ExecuteRegistryModuleResponse
@@ -862,7 +862,7 @@ namespace IaCService20210806
       Models::GenerateModuleResponse generateModule(const Models::GenerateModuleRequest &request);
 
       /**
-       * @summary Retrieve drift detection configuration
+       * @summary Retrieves the drift detection configuration.
        *
        * @param request GetDetectConfigRequest
        * @param headers map
@@ -872,7 +872,7 @@ namespace IaCService20210806
       Models::GetDetectConfigResponse getDetectConfigWithOptions(const string &detectConfigId, const Models::GetDetectConfigRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieve drift detection configuration
+       * @summary Retrieves the drift detection configuration.
        *
        * @param request GetDetectConfigRequest
        * @return GetDetectConfigResponse
@@ -940,7 +940,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves job information.
        *
-       * @description Rate limit per user: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request GetJobRequest
        * @param headers map
@@ -952,7 +952,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves job information.
        *
-       * @description Rate limit per user: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request GetJobRequest
        * @return GetJobResponse
@@ -987,7 +987,7 @@ namespace IaCService20210806
        * @summary Queries the details of a specific version of a specified template.
        *
        * @description ## Request description
-       * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+       * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
        *
        * @param request GetModuleVersionRequest
        * @param headers map
@@ -1000,7 +1000,7 @@ namespace IaCService20210806
        * @summary Queries the details of a specific version of a specified template.
        *
        * @description ## Request description
-       * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+       * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
        *
        * @param request GetModuleVersionRequest
        * @return GetModuleVersionResponse
@@ -1008,10 +1008,28 @@ namespace IaCService20210806
       Models::GetModuleVersionResponse getModuleVersion(const string &moduleId, const string &moduleVersion, const Models::GetModuleVersionRequest &request);
 
       /**
-       * @summary Retrieves the details of a parameter set by parameter set ID.
+       * @summary Queries the download URL for the code of a template version.
+       *
+       * @param request GetModuleVersionCodeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetModuleVersionCodeResponse
+       */
+      Models::GetModuleVersionCodeResponse getModuleVersionCodeWithOptions(const string &moduleId, const string &moduleVersion, const Models::GetModuleVersionCodeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the download URL for the code of a template version.
+       *
+       * @param request GetModuleVersionCodeRequest
+       * @return GetModuleVersionCodeResponse
+       */
+      Models::GetModuleVersionCodeResponse getModuleVersionCode(const string &moduleId, const string &moduleVersion, const Models::GetModuleVersionCodeRequest &request);
+
+      /**
+       * @summary Retrieves the details of a single parameter set based on the parameter set ID.
        *
        * @description ## Request description
-       * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+       * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
        * - Authentication is required to access this operation.
        * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
        *
@@ -1023,10 +1041,10 @@ namespace IaCService20210806
       Models::GetParameterSetResponse getParameterSetWithOptions(const string &parameterSetId, const Models::GetParameterSetRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a parameter set by parameter set ID.
+       * @summary Retrieves the details of a single parameter set based on the parameter set ID.
        *
        * @description ## Request description
-       * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+       * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
        * - Authentication is required to access this operation.
        * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
        *
@@ -1054,7 +1072,7 @@ namespace IaCService20210806
       Models::GetProjectResponse getProject(const string &projectId, const Models::GetProjectRequest &request);
 
       /**
-       * @summary Retrieves the Terraform provider resource document.
+       * @summary Retrieves the Terraform provider resource documentation.
        *
        * @param request GetProviderDocumentRequest
        * @param headers map
@@ -1064,7 +1082,7 @@ namespace IaCService20210806
       Models::GetProviderDocumentResponse getProviderDocumentWithOptions(const Models::GetProviderDocumentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the Terraform provider resource document.
+       * @summary Retrieves the Terraform provider resource documentation.
        *
        * @param request GetProviderDocumentRequest
        * @return GetProviderDocumentResponse
@@ -1222,7 +1240,7 @@ namespace IaCService20210806
       Models::GetStackDeploymentsResponse getStackDeployments(const string &stackId, const Models::GetStackDeploymentsRequest &request);
 
       /**
-       * @summary Retrieves the stack trigger results.
+       * @summary Retrieves the trigger results of a stack.
        *
        * @param request GetStackExecutionResultRequest
        * @param headers map
@@ -1232,7 +1250,7 @@ namespace IaCService20210806
       Models::GetStackExecutionResultResponse getStackExecutionResultWithOptions(const string &triggerId, const Models::GetStackExecutionResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the stack trigger results.
+       * @summary Retrieves the trigger results of a stack.
        *
        * @param request GetStackExecutionResultRequest
        * @return GetStackExecutionResultResponse
@@ -1262,9 +1280,9 @@ namespace IaCService20210806
       Models::GetTaskResponse getTask(const string &taskId, const Models::GetTaskRequest &request);
 
       /**
-       * @summary Retrieves the state file detection results.
+       * @summary Retrieves the detection results of state files.
        *
-       * @description Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+       * @description This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
        *
        * @param request GetTerraformStateDetectionRequest
        * @param headers map
@@ -1274,9 +1292,9 @@ namespace IaCService20210806
       Models::GetTerraformStateDetectionResponse getTerraformStateDetectionWithOptions(const string &detectionId, const Models::GetTerraformStateDetectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the state file detection results.
+       * @summary Retrieves the detection results of state files.
        *
-       * @description Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+       * @description This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
        *
        * @param request GetTerraformStateDetectionRequest
        * @return GetTerraformStateDetectionResponse
@@ -1284,7 +1302,7 @@ namespace IaCService20210806
       Models::GetTerraformStateDetectionResponse getTerraformStateDetection(const string &detectionId, const Models::GetTerraformStateDetectionRequest &request);
 
       /**
-       * @summary List drift detection associations
+       * @summary Lists the associations for drift detection.
        *
        * @param request ListDetectConfigRelationsRequest
        * @param headers map
@@ -1294,7 +1312,7 @@ namespace IaCService20210806
       Models::ListDetectConfigRelationsResponse listDetectConfigRelationsWithOptions(const Models::ListDetectConfigRelationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary List drift detection associations
+       * @summary Lists the associations for drift detection.
        *
        * @param request ListDetectConfigRelationsRequest
        * @return ListDetectConfigRelationsResponse
@@ -1302,7 +1320,7 @@ namespace IaCService20210806
       Models::ListDetectConfigRelationsResponse listDetectConfigRelations(const Models::ListDetectConfigRelationsRequest &request);
 
       /**
-       * @summary List drift detection configurations
+       * @summary Lists drift detection configurations.
        *
        * @param request ListDetectConfigsRequest
        * @param headers map
@@ -1312,7 +1330,7 @@ namespace IaCService20210806
       Models::ListDetectConfigsResponse listDetectConfigsWithOptions(const Models::ListDetectConfigsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary List drift detection configurations
+       * @summary Lists drift detection configurations.
        *
        * @param request ListDetectConfigsRequest
        * @return ListDetectConfigsResponse
@@ -1450,9 +1468,9 @@ namespace IaCService20210806
       Models::ListGroupResponse listGroup(const Models::ListGroupRequest &request);
 
       /**
-       * @summary Queries a list of jobs.
+       * @summary Queries the list of jobs.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request ListJobsRequest
        * @param headers map
@@ -1462,9 +1480,9 @@ namespace IaCService20210806
       Models::ListJobsResponse listJobsWithOptions(const string &taskId, const Models::ListJobsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of jobs.
+       * @summary Queries the list of jobs.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse
@@ -1530,7 +1548,7 @@ namespace IaCService20210806
       Models::ListModulesResponse listModules(const Models::ListModulesRequest &request);
 
       /**
-       * @summary Lists the parameter sets associated with a resource.
+       * @summary Queries the parameter sets associated with a resource.
        *
        * @param request ListParameterSetRelationRequest
        * @param headers map
@@ -1540,7 +1558,7 @@ namespace IaCService20210806
       Models::ListParameterSetRelationResponse listParameterSetRelationWithOptions(const Models::ListParameterSetRelationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the parameter sets associated with a resource.
+       * @summary Queries the parameter sets associated with a resource.
        *
        * @param request ListParameterSetRelationRequest
        * @return ListParameterSetRelationResponse
@@ -1548,13 +1566,13 @@ namespace IaCService20210806
       Models::ListParameterSetRelationResponse listParameterSetRelation(const Models::ListParameterSetRelationRequest &request);
 
       /**
-       * @summary Queries and retrieves a paginated list of parameter sets with keyword search support.
+       * @summary Queries a paginated list of parameter sets and supports keyword search.
        *
-       * @description ## Operation description
-       * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-       * ### Notes
+       * @description ## Request description
+       * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+       * ### Special notes
        * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-       * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+       * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
        *
        * @param request ListParameterSetsRequest
        * @param headers map
@@ -1564,13 +1582,13 @@ namespace IaCService20210806
       Models::ListParameterSetsResponse listParameterSetsWithOptions(const Models::ListParameterSetsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries and retrieves a paginated list of parameter sets with keyword search support.
+       * @summary Queries a paginated list of parameter sets and supports keyword search.
        *
-       * @description ## Operation description
-       * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-       * ### Notes
+       * @description ## Request description
+       * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+       * ### Special notes
        * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-       * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+       * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
        *
        * @param request ListParameterSetsRequest
        * @return ListParameterSetsResponse
@@ -1736,10 +1754,10 @@ namespace IaCService20210806
       Models::ListResourceExportTasksResponse listResourceExportTasks(const Models::ListResourceExportTasksRequest &request);
 
       /**
-       * @summary Queries a list of resource types by filter conditions with pagination support.
+       * @summary Retrieves a paginated list of resource types based on specified filter conditions.
        *
-       * @description ## Operation description
-       * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+       * @description ## Request description
+       * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
        *
        * @param tmpReq ListResourceTypesRequest
        * @param headers map
@@ -1749,10 +1767,10 @@ namespace IaCService20210806
       Models::ListResourceTypesResponse listResourceTypesWithOptions(const Models::ListResourceTypesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of resource types by filter conditions with pagination support.
+       * @summary Retrieves a paginated list of resource types based on specified filter conditions.
        *
-       * @description ## Operation description
-       * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+       * @description ## Request description
+       * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
        *
        * @param request ListResourceTypesRequest
        * @return ListResourceTypesResponse
@@ -1778,7 +1796,7 @@ namespace IaCService20210806
       Models::ListResourcesResponse listResources(const Models::ListResourcesRequest &request);
 
       /**
-       * @summary Queries stack configurations.
+       * @summary Queries the stack configurations.
        *
        * @param request ListStackConfigsRequest
        * @param headers map
@@ -1788,7 +1806,7 @@ namespace IaCService20210806
       Models::ListStackConfigsResponse listStackConfigsWithOptions(const string &stackId, const Models::ListStackConfigsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries stack configurations.
+       * @summary Queries the stack configurations.
        *
        * @param request ListStackConfigsRequest
        * @return ListStackConfigsResponse
@@ -1856,8 +1874,8 @@ namespace IaCService20210806
       /**
        * @summary Imports and removes resources from state files.
        *
-       * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-       * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+       * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+       * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
        *
        * @param request ManageTerraformStateRequest
        * @param headers map
@@ -1869,8 +1887,8 @@ namespace IaCService20210806
       /**
        * @summary Imports and removes resources from state files.
        *
-       * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-       * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+       * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+       * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
        *
        * @param request ManageTerraformStateRequest
        * @return ManageTerraformStateResponse
@@ -2084,10 +2102,10 @@ namespace IaCService20210806
        *
        * @description ## Operation description
        * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-       * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-       * - The `clientToken` field can be used to ensure the idempotence of the request.
+       * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+       * - You can use the `clientToken` field to ensure the idempotence of the request.
        * - The update operation requires a valid `parameterSetId` as a path parameter.
-       * - The request must include authentication information to pass identity verification.
+       * - The request must carry authentication information to pass identity verification.
        *
        * @param request UpdateParameterSetAttributeRequest
        * @param headers map
@@ -2101,10 +2119,10 @@ namespace IaCService20210806
        *
        * @description ## Operation description
        * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-       * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-       * - The `clientToken` field can be used to ensure the idempotence of the request.
+       * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+       * - You can use the `clientToken` field to ensure the idempotence of the request.
        * - The update operation requires a valid `parameterSetId` as a path parameter.
-       * - The request must include authentication information to pass identity verification.
+       * - The request must carry authentication information to pass identity verification.
        *
        * @param request UpdateParameterSetAttributeRequest
        * @return UpdateParameterSetAttributeResponse
@@ -2196,7 +2214,7 @@ namespace IaCService20210806
       Models::UpdateResourceExportTaskAttributeResponse updateResourceExportTaskAttribute(const string &exportTaskId, const Models::UpdateResourceExportTaskAttributeRequest &request);
 
       /**
-       * @summary Updates a stack and triggers stack deployment when configuration changes occur.
+       * @summary Updates a stack and triggers stack deployment when configurations change.
        *
        * @param request UpdateStackRequest
        * @param headers map
@@ -2206,7 +2224,7 @@ namespace IaCService20210806
       Models::UpdateStackResponse updateStackWithOptions(const string &stackId, const Models::UpdateStackRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a stack and triggers stack deployment when configuration changes occur.
+       * @summary Updates a stack and triggers stack deployment when configurations change.
        *
        * @param request UpdateStackRequest
        * @return UpdateStackResponse
@@ -2288,6 +2306,8 @@ namespace IaCService20210806
        * @return ValidateModuleResponse
        */
       Models::ValidateModuleResponse validateModule(const Models::ValidateModuleRequest &request);
+
+      Darabonba::Json _uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime);
   };
 } // namespace AlibabaCloud
 } // namespace IaCService20210806

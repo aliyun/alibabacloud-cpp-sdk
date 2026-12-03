@@ -54,7 +54,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The set of parameters used by the template.
+    // The parameter set used by the template.
     Darabonba::Json parameters_ {};
   };
 

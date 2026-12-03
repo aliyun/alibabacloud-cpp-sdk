@@ -223,8 +223,8 @@ AssociateGroupResponse Client::associateGroup(const string &groupId, const Assoc
  * @summary Associates parameter sets with a resource.
  *
  * @description After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
- * - Module: template
- * - ModuleVersion: template version
+ * - Module: template.
+ * - ModuleVersion: template version.
  * - Task: task.
  *
  * @param request AssociateParameterSetRequest
@@ -269,8 +269,8 @@ AssociateParameterSetResponse Client::associateParameterSetWithOptions(const Ass
  * @summary Associates parameter sets with a resource.
  *
  * @description After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
- * - Module: template
- * - ModuleVersion: template version
+ * - Module: template.
+ * - ModuleVersion: template version.
  * - Task: task.
  *
  * @param request AssociateParameterSetRequest
@@ -334,11 +334,11 @@ CancelResourceExportTaskResponse Client::cancelResourceExportTask(const string &
 /**
  * @summary Creates a drift detection configuration that supports manual or scheduled triggering.
  *
- * @description ## Request Description  
- * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
- * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
- * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
- * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+ * @description ## Request notes
+ * - If triggerType is set to Cron, a valid cronExpression must be provided.
+ * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+ * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+ * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
  *
  * @param request CreateDetectConfigRequest
  * @param headers map
@@ -397,11 +397,11 @@ CreateDetectConfigResponse Client::createDetectConfigWithOptions(const CreateDet
 /**
  * @summary Creates a drift detection configuration that supports manual or scheduled triggering.
  *
- * @description ## Request Description  
- * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
- * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
- * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
- * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+ * @description ## Request notes
+ * - If triggerType is set to Cron, a valid cronExpression must be provided.
+ * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+ * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+ * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
  *
  * @param request CreateDetectConfigRequest
  * @return CreateDetectConfigResponse
@@ -717,13 +717,13 @@ CreateModuleVersionResponse Client::createModuleVersion(const string &moduleId, 
 }
 
 /**
- * @summary Adds a new parameter set. You can set the name, description, and parameter list.
+ * @summary Creates a parameter set.
  *
  * @description ## Operation description
- * - This operation creates a new parameter set.
+ * - This operation creates a parameter set.
  * - The `name` field is required and can be up to 128 characters in length.
  * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
- * - Use the `clientToken` field to ensure idempotence of the request.
+ * - You can use the `clientToken` field to ensure the idempotence of the request.
  * - The request header must contain authentication information to ensure secure access.
  *
  * @param request CreateParameterSetRequest
@@ -769,13 +769,13 @@ CreateParameterSetResponse Client::createParameterSetWithOptions(const CreatePar
 }
 
 /**
- * @summary Adds a new parameter set. You can set the name, description, and parameter list.
+ * @summary Creates a parameter set.
  *
  * @description ## Operation description
- * - This operation creates a new parameter set.
+ * - This operation creates a parameter set.
  * - The `name` field is required and can be up to 128 characters in length.
  * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
- * - Use the `clientToken` field to ensure idempotence of the request.
+ * - You can use the `clientToken` field to ensure the idempotence of the request.
  * - The request header must contain authentication information to ensure secure access.
  *
  * @param request CreateParameterSetRequest
@@ -1444,7 +1444,7 @@ DeleteModuleResponse Client::deleteModule(const string &moduleId, const DeleteMo
 }
 
 /**
- * @summary Deletes a specified parameter set by its ID.
+ * @summary Deletes a specified parameter set by parameter set ID.
  *
  * @description Deletes a parameter set.
  *
@@ -1473,7 +1473,7 @@ DeleteParameterSetResponse Client::deleteParameterSetWithOptions(const string &p
 }
 
 /**
- * @summary Deletes a specified parameter set by its ID.
+ * @summary Deletes a specified parameter set by parameter set ID.
  *
  * @description Deletes a parameter set.
  *
@@ -2012,7 +2012,7 @@ DissociateParameterSetResponse Client::dissociateParameterSet(const DissociatePa
 /**
  * @summary Executes an official Alibaba Cloud Terraform module.
  *
- * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+ * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
  *
  * @param request ExecuteRegistryModuleRequest
  * @param headers map
@@ -2051,7 +2051,7 @@ ExecuteRegistryModuleResponse Client::executeRegistryModuleWithOptions(const str
 /**
  * @summary Executes an official Alibaba Cloud Terraform module.
  *
- * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+ * @description This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
  *
  * @param request ExecuteRegistryModuleRequest
  * @return ExecuteRegistryModuleResponse
@@ -2352,7 +2352,7 @@ GenerateModuleResponse Client::generateModule(const GenerateModuleRequest &reque
 }
 
 /**
- * @summary Retrieve drift detection configuration
+ * @summary Retrieves the drift detection configuration.
  *
  * @param request GetDetectConfigRequest
  * @param headers map
@@ -2379,7 +2379,7 @@ GetDetectConfigResponse Client::getDetectConfigWithOptions(const string &detectC
 }
 
 /**
- * @summary Retrieve drift detection configuration
+ * @summary Retrieves the drift detection configuration.
  *
  * @param request GetDetectConfigRequest
  * @return GetDetectConfigResponse
@@ -2514,7 +2514,7 @@ GetGroupResponse Client::getGroup(const string &groupId, const GetGroupRequest &
 /**
  * @summary Retrieves job information.
  *
- * @description Rate limit per user: 100 calls per second.
+ * @description The rate limit per user is 100 calls per second.
  *
  * @param request GetJobRequest
  * @param headers map
@@ -2549,7 +2549,7 @@ GetJobResponse Client::getJobWithOptions(const string &taskId, const string &job
 /**
  * @summary Retrieves job information.
  *
- * @description Rate limit per user: 100 calls per second.
+ * @description The rate limit per user is 100 calls per second.
  *
  * @param request GetJobRequest
  * @return GetJobResponse
@@ -2609,7 +2609,7 @@ GetModuleResponse Client::getModule(const string &moduleId, const GetModuleReque
  * @summary Queries the details of a specific version of a specified template.
  *
  * @description ## Request description
- * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+ * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
  *
  * @param request GetModuleVersionRequest
  * @param headers map
@@ -2639,7 +2639,7 @@ GetModuleVersionResponse Client::getModuleVersionWithOptions(const string &modul
  * @summary Queries the details of a specific version of a specified template.
  *
  * @description ## Request description
- * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+ * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
  *
  * @param request GetModuleVersionRequest
  * @return GetModuleVersionResponse
@@ -2651,10 +2651,49 @@ GetModuleVersionResponse Client::getModuleVersion(const string &moduleId, const 
 }
 
 /**
- * @summary Retrieves the details of a parameter set by parameter set ID.
+ * @summary Queries the download URL for the code of a template version.
+ *
+ * @param request GetModuleVersionCodeRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetModuleVersionCodeResponse
+ */
+GetModuleVersionCodeResponse Client::getModuleVersionCodeWithOptions(const string &moduleId, const string &moduleVersion, const GetModuleVersionCodeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetModuleVersionCode"},
+    {"version" , "2021-08-06"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/modules/" , Darabonba::Encode::Encoder::percentEncode(moduleId) , "/versions/" , Darabonba::Encode::Encoder::percentEncode(moduleVersion) , "/code")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetModuleVersionCodeResponse>();
+}
+
+/**
+ * @summary Queries the download URL for the code of a template version.
+ *
+ * @param request GetModuleVersionCodeRequest
+ * @return GetModuleVersionCodeResponse
+ */
+GetModuleVersionCodeResponse Client::getModuleVersionCode(const string &moduleId, const string &moduleVersion, const GetModuleVersionCodeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getModuleVersionCodeWithOptions(moduleId, moduleVersion, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a single parameter set based on the parameter set ID.
  *
  * @description ## Request description
- * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+ * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
  * - Authentication is required to access this operation.
  * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
  *
@@ -2683,10 +2722,10 @@ GetParameterSetResponse Client::getParameterSetWithOptions(const string &paramet
 }
 
 /**
- * @summary Retrieves the details of a parameter set by parameter set ID.
+ * @summary Retrieves the details of a single parameter set based on the parameter set ID.
  *
  * @description ## Request description
- * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+ * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
  * - Authentication is required to access this operation.
  * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
  *
@@ -2739,7 +2778,7 @@ GetProjectResponse Client::getProject(const string &projectId, const GetProjectR
 }
 
 /**
- * @summary Retrieves the Terraform provider resource document.
+ * @summary Retrieves the Terraform provider resource documentation.
  *
  * @param request GetProviderDocumentRequest
  * @param headers map
@@ -2776,7 +2815,7 @@ GetProviderDocumentResponse Client::getProviderDocumentWithOptions(const GetProv
 }
 
 /**
- * @summary Retrieves the Terraform provider resource document.
+ * @summary Retrieves the Terraform provider resource documentation.
  *
  * @param request GetProviderDocumentRequest
  * @return GetProviderDocumentResponse
@@ -3131,7 +3170,7 @@ GetStackDeploymentsResponse Client::getStackDeployments(const string &stackId, c
 }
 
 /**
- * @summary Retrieves the stack trigger results.
+ * @summary Retrieves the trigger results of a stack.
  *
  * @param request GetStackExecutionResultRequest
  * @param headers map
@@ -3158,7 +3197,7 @@ GetStackExecutionResultResponse Client::getStackExecutionResultWithOptions(const
 }
 
 /**
- * @summary Retrieves the stack trigger results.
+ * @summary Retrieves the trigger results of a stack.
  *
  * @param request GetStackExecutionResultRequest
  * @return GetStackExecutionResultResponse
@@ -3213,9 +3252,9 @@ GetTaskResponse Client::getTask(const string &taskId, const GetTaskRequest &requ
 }
 
 /**
- * @summary Retrieves the state file detection results.
+ * @summary Retrieves the detection results of state files.
  *
- * @description Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+ * @description This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
  *
  * @param request GetTerraformStateDetectionRequest
  * @param headers map
@@ -3242,9 +3281,9 @@ GetTerraformStateDetectionResponse Client::getTerraformStateDetectionWithOptions
 }
 
 /**
- * @summary Retrieves the state file detection results.
+ * @summary Retrieves the detection results of state files.
  *
- * @description Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+ * @description This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
  *
  * @param request GetTerraformStateDetectionRequest
  * @return GetTerraformStateDetectionResponse
@@ -3256,7 +3295,7 @@ GetTerraformStateDetectionResponse Client::getTerraformStateDetection(const stri
 }
 
 /**
- * @summary List drift detection associations
+ * @summary Lists the associations for drift detection.
  *
  * @param request ListDetectConfigRelationsRequest
  * @param headers map
@@ -3297,7 +3336,7 @@ ListDetectConfigRelationsResponse Client::listDetectConfigRelationsWithOptions(c
 }
 
 /**
- * @summary List drift detection associations
+ * @summary Lists the associations for drift detection.
  *
  * @param request ListDetectConfigRelationsRequest
  * @return ListDetectConfigRelationsResponse
@@ -3309,7 +3348,7 @@ ListDetectConfigRelationsResponse Client::listDetectConfigRelations(const ListDe
 }
 
 /**
- * @summary List drift detection configurations
+ * @summary Lists drift detection configurations.
  *
  * @param request ListDetectConfigsRequest
  * @param headers map
@@ -3350,7 +3389,7 @@ ListDetectConfigsResponse Client::listDetectConfigsWithOptions(const ListDetectC
 }
 
 /**
- * @summary List drift detection configurations
+ * @summary Lists drift detection configurations.
  *
  * @param request ListDetectConfigsRequest
  * @return ListDetectConfigsResponse
@@ -3682,9 +3721,9 @@ ListGroupResponse Client::listGroup(const ListGroupRequest &request) {
 }
 
 /**
- * @summary Queries a list of jobs.
+ * @summary Queries the list of jobs.
  *
- * @description Single-user call frequency: 100 calls per second.
+ * @description The rate limit per user is 100 calls per second.
  *
  * @param request ListJobsRequest
  * @param headers map
@@ -3733,9 +3772,9 @@ ListJobsResponse Client::listJobsWithOptions(const string &taskId, const ListJob
 }
 
 /**
- * @summary Queries a list of jobs.
+ * @summary Queries the list of jobs.
  *
- * @description Single-user call frequency: 100 calls per second.
+ * @description The rate limit per user is 100 calls per second.
  *
  * @param request ListJobsRequest
  * @return ListJobsResponse
@@ -3897,7 +3936,7 @@ ListModulesResponse Client::listModules(const ListModulesRequest &request) {
 }
 
 /**
- * @summary Lists the parameter sets associated with a resource.
+ * @summary Queries the parameter sets associated with a resource.
  *
  * @param request ListParameterSetRelationRequest
  * @param headers map
@@ -3934,7 +3973,7 @@ ListParameterSetRelationResponse Client::listParameterSetRelationWithOptions(con
 }
 
 /**
- * @summary Lists the parameter sets associated with a resource.
+ * @summary Queries the parameter sets associated with a resource.
  *
  * @param request ListParameterSetRelationRequest
  * @return ListParameterSetRelationResponse
@@ -3946,13 +3985,13 @@ ListParameterSetRelationResponse Client::listParameterSetRelation(const ListPara
 }
 
 /**
- * @summary Queries and retrieves a paginated list of parameter sets with keyword search support.
+ * @summary Queries a paginated list of parameter sets and supports keyword search.
  *
- * @description ## Operation description
- * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
- * ### Notes
+ * @description ## Request description
+ * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+ * ### Special notes
  * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
- * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+ * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
  *
  * @param request ListParameterSetsRequest
  * @param headers map
@@ -3997,13 +4036,13 @@ ListParameterSetsResponse Client::listParameterSetsWithOptions(const ListParamet
 }
 
 /**
- * @summary Queries and retrieves a paginated list of parameter sets with keyword search support.
+ * @summary Queries a paginated list of parameter sets and supports keyword search.
  *
- * @description ## Operation description
- * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
- * ### Notes
+ * @description ## Request description
+ * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+ * ### Special notes
  * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
- * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+ * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
  *
  * @param request ListParameterSetsRequest
  * @return ListParameterSetsResponse
@@ -4476,10 +4515,10 @@ ListResourceExportTasksResponse Client::listResourceExportTasks(const ListResour
 }
 
 /**
- * @summary Queries a list of resource types by filter conditions with pagination support.
+ * @summary Retrieves a paginated list of resource types based on specified filter conditions.
  *
- * @description ## Operation description
- * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+ * @description ## Request description
+ * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
  *
  * @param tmpReq ListResourceTypesRequest
  * @param headers map
@@ -4558,10 +4597,10 @@ ListResourceTypesResponse Client::listResourceTypesWithOptions(const ListResourc
 }
 
 /**
- * @summary Queries a list of resource types by filter conditions with pagination support.
+ * @summary Retrieves a paginated list of resource types based on specified filter conditions.
  *
- * @description ## Operation description
- * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+ * @description ## Request description
+ * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
  *
  * @param request ListResourceTypesRequest
  * @return ListResourceTypesResponse
@@ -4634,7 +4673,7 @@ ListResourcesResponse Client::listResources(const ListResourcesRequest &request)
 }
 
 /**
- * @summary Queries stack configurations.
+ * @summary Queries the stack configurations.
  *
  * @param request ListStackConfigsRequest
  * @param headers map
@@ -4679,7 +4718,7 @@ ListStackConfigsResponse Client::listStackConfigsWithOptions(const string &stack
 }
 
 /**
- * @summary Queries stack configurations.
+ * @summary Queries the stack configurations.
  *
  * @param request ListStackConfigsRequest
  * @return ListStackConfigsResponse
@@ -4910,8 +4949,8 @@ ListTerraformProviderVersionsResponse Client::listTerraformProviderVersions(cons
 /**
  * @summary Imports and removes resources from state files.
  *
- * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
- * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+ * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+ * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
  *
  * @param request ManageTerraformStateRequest
  * @param headers map
@@ -4966,8 +5005,8 @@ ManageTerraformStateResponse Client::manageTerraformStateWithOptions(const Manag
 /**
  * @summary Imports and removes resources from state files.
  *
- * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
- * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+ * @description This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+ * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
  *
  * @param request ManageTerraformStateRequest
  * @return ManageTerraformStateResponse
@@ -5598,10 +5637,10 @@ UpdateModuleAttributeResponse Client::updateModuleAttribute(const string &module
  *
  * @description ## Operation description
  * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
- * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
- * - The `clientToken` field can be used to ensure the idempotence of the request.
+ * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+ * - You can use the `clientToken` field to ensure the idempotence of the request.
  * - The update operation requires a valid `parameterSetId` as a path parameter.
- * - The request must include authentication information to pass identity verification.
+ * - The request must carry authentication information to pass identity verification.
  *
  * @param request UpdateParameterSetAttributeRequest
  * @param headers map
@@ -5646,10 +5685,10 @@ UpdateParameterSetAttributeResponse Client::updateParameterSetAttributeWithOptio
  *
  * @description ## Operation description
  * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
- * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
- * - The `clientToken` field can be used to ensure the idempotence of the request.
+ * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+ * - You can use the `clientToken` field to ensure the idempotence of the request.
  * - The update operation requires a valid `parameterSetId` as a path parameter.
- * - The request must include authentication information to pass identity verification.
+ * - The request must carry authentication information to pass identity verification.
  *
  * @param request UpdateParameterSetAttributeRequest
  * @return UpdateParameterSetAttributeResponse
@@ -5913,7 +5952,7 @@ UpdateResourceExportTaskAttributeResponse Client::updateResourceExportTaskAttrib
 }
 
 /**
- * @summary Updates a stack and triggers stack deployment when configuration changes occur.
+ * @summary Updates a stack and triggers stack deployment when configurations change.
  *
  * @param request UpdateStackRequest
  * @param headers map
@@ -5970,7 +6009,7 @@ UpdateStackResponse Client::updateStackWithOptions(const string &stackId, const 
 }
 
 /**
- * @summary Updates a stack and triggers stack deployment when configuration changes occur.
+ * @summary Updates a stack and triggers stack deployment when configurations change.
  *
  * @param request UpdateStackRequest
  * @return UpdateStackResponse
@@ -6223,7 +6262,7 @@ UploadModuleResponse Client::uploadModuleAdvance(const string &resourceType, con
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -6231,7 +6270,7 @@ UploadModuleResponse Client::uploadModuleAdvance(const string &resourceType, con
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     uploadModuleReq.setUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -6367,6 +6406,16 @@ ValidateModuleResponse Client::validateModule(const ValidateModuleRequest &reque
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return validateModuleWithOptions(request, headers, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace IaCService20210806

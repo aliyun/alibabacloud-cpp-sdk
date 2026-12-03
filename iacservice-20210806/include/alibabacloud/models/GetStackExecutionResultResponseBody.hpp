@@ -184,7 +184,7 @@ namespace Models
       shared_ptr<string> errorCode_ {};
       // The error message.
       shared_ptr<string> message_ {};
-      // The unique ID of the stack.
+      // The unique identifier of the stack.
       shared_ptr<string> stackId_ {};
       // The name of the stack.
       shared_ptr<string> stackName_ {};
@@ -231,7 +231,10 @@ namespace Models
     shared_ptr<vector<GetStackExecutionResultResponseBody::StackResults>> stackResults_ {};
     // The unique ID of the trigger.
     shared_ptr<string> triggerId_ {};
-    // The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).
+    // The overall execution status of the current trigger task. Valid values:
+    // - Waiting: Processing.
+    // - Success: Processed successfully.
+    // - Errored: Processing failed.
     shared_ptr<string> triggeredStatus_ {};
   };
 

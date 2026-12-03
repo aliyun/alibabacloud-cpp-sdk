@@ -167,7 +167,7 @@ namespace Models
       protected:
         // Specifies whether to automatically execute the task.
         shared_ptr<bool> autoApply_ {};
-        // Specifies whether this job performs a compliance pre-check.
+        // Specifies whether this job performs a compliance precheck.
         shared_ptr<string> hasConfigProactive_ {};
         // Specifies whether to destroy resources.
         shared_ptr<bool> isDestroy_ {};
@@ -302,7 +302,7 @@ namespace Models
       protected:
         // The parameter name.
         shared_ptr<string> name_ {};
-        // Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.
+        // Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.
         shared_ptr<bool> secret_ {};
         // The parameter value.
         shared_ptr<string> value_ {};
@@ -470,13 +470,13 @@ namespace Models
 
 
     protected:
-      // The full set of job parameters, including sensitive and non-sensitive parameters.
+      // All job parameters, including sensitive and non-sensitive parameters.
       shared_ptr<vector<Job::AllParameters>> allParameters_ {};
-      // The list of assertion checks, applicable to scenario-based testing tasks.
+      // The list of assertion checks, which applies to scenario-based testing tasks.
       shared_ptr<vector<Job::AssertCheckDetail>> assertCheckDetail_ {};
       // The job configuration.
       shared_ptr<Job::Config> config_ {};
-      // The job creation time.
+      // The time when the job was created.
       shared_ptr<string> createTime_ {};
       // The job description.
       shared_ptr<string> description_ {};
@@ -494,35 +494,40 @@ namespace Models
       shared_ptr<string> jobId_ {};
       // The job type.
       shared_ptr<string> jobType_ {};
-      // The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:
+      // The runtime logs. The following log content (that is, the values of the key) can be returned:
+      // 
       // - tf-init.run.error.log
+      //  
       // - tf-init.plan.log
+      // 
       // - tf-plan.run.log
+      // 
       // - tf-apply.run.log
+      //  
       // - tf-init.apply.log
       Darabonba::Json logFile_ {};
       // The job output.
       shared_ptr<string> output_ {};
-      // The change details of the Plan phase.
+      // The change details in the Plan phase.
       Darabonba::Json outputJsonPlan_ {};
-      // The parameter collection.
+      // **[Deprecated]** The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.
       shared_ptr<map<string, string>> parameters_ {};
       // The job status. Valid values:
       // - Pending: The initial state after the job is created.
       // - PlanQueued: The state where the job is queued and waiting because no workflow is available after creation.
       // - Planning: The state where the job is in the Plan phase.
-      // - ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
-      // - ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+      // - ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.
+      // - ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.
       // - Planned: The state where the job has completed the Plan phase.
       // - PlannedAndFinished: The final state where no differences are found after the Plan phase is completed.
       // - Confirmed: The state where the job is waiting for confirmation after the Plan phase is completed.
       // - ApplyQueued: The state where the job is queued and waiting because no workflow is available during execution.
       // - Applying: The state where the job is in the Apply phase.
       // - Applied: The final state where the job has completed the Apply phase.
-      // - Errored: The final state where an error occurs during job execution.
+      // - Errored: The final state where an error occurred during job execution.
       // - Canceled: The final state where the job execution is canceled.
       // - Discarded: The final state where the plan of the job is discarded.
-      // - ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
+      // - ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.
       shared_ptr<string> status_ {};
       // The job status details.
       shared_ptr<map<string, JobStatusDetailValue>> statusDetail_ {};

@@ -57,8 +57,7 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
-    // 
+    // The language in which the response is returned. Valid values:
     // - zh-CN: Chinese.
     // - en-US: English.
     // 

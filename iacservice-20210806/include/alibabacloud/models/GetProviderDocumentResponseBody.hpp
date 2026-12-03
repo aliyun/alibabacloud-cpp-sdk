@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The Terraform provider resource document.
+    // The Terraform provider resource documentation.
     shared_ptr<string> document_ {};
     // The Terraform provider version.
     shared_ptr<string> providerVersion_ {};

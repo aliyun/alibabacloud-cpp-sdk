@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The stack ID, which is the unique identifier of the stack after it is created.
+    // The ID of the stack, which uniquely identifies the stack after it is created.
     shared_ptr<string> stackId_ {};
   };
 

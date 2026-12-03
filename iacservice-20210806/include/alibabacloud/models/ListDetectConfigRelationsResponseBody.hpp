@@ -108,19 +108,18 @@ namespace Models
 
 
     protected:
-      // Association time
+      // The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.
       shared_ptr<string> attachDate_ {};
-      // Drift detection configuration ID
+      // The ID of the drift detection configuration.
       shared_ptr<string> detectConfigId_ {};
-      // Whether enabled
+      // Indicates whether the association is enabled.
       shared_ptr<string> enabled_ {};
-      // Target ID. StackId or TaskId
+      // The ID of the associated target. The value is a stack ID or a task ID.
       shared_ptr<string> targetId_ {};
-      // Target name
+      // The name of the associated target.
       shared_ptr<string> targetName_ {};
-      // Target type  
-      // 
-      // - Task: orchestration job  
+      // The type of the associated target. Valid values:
+      // - Task: orchestration task
       // - Stack: resource stack
       shared_ptr<string> targetType_ {};
     };
@@ -151,11 +150,11 @@ namespace Models
 
 
   protected:
-    // List of associations
+    // The list of associations.
     shared_ptr<vector<ListDetectConfigRelationsResponseBody::DetectConfigRelations>> detectConfigRelations_ {};
-    // ID of the request
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Total number of records.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
   };
 

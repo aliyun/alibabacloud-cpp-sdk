@@ -57,13 +57,12 @@ namespace Models
 
 
   protected:
-    // Drift detection configuration ID
+    // The ID of the drift detection configuration.
     shared_ptr<string> detectConfigId_ {};
-    // Target ID to associate. StackId or TaskId
+    // The ID of the associated target. The value is a stack ID or a task ID.
     shared_ptr<string> targetId_ {};
-    // Type of the association target
-    // 
-    // - Task: orchestration Job  
+    // The type of the associated target. Valid values:
+    // - Task: orchestration task
     // - Stack: resource stack
     shared_ptr<string> targetType_ {};
   };

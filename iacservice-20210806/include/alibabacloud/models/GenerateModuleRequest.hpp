@@ -106,8 +106,8 @@ namespace Models
     Darabonba::Json parameters_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The syntax. Valid values:
-    // - hcl: Default value.
+    // The syntax.
+    // - hcl (default)
     shared_ptr<string> syntax_ {};
     // The original Terraform HCL template content.
     shared_ptr<string> template_ {};

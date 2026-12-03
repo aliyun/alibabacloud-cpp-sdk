@@ -220,7 +220,7 @@ namespace Models
       shared_ptr<Stack::Config> config_ {};
       // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The current configuration version number, such as v1. The initial value is v1. The version number is incremented each time the stack is updated or refreshed and the configuration is changed.
+      // The current configuration version number, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
       shared_ptr<string> currentConfigVersion_ {};
       // The description of the stack.
       shared_ptr<string> description_ {};
@@ -228,36 +228,36 @@ namespace Models
       shared_ptr<string> name_ {};
       // The RAM role assumed by the system to perform resource change operations during stack deployment.
       shared_ptr<string> ramRole_ {};
-      // Indicates whether to skip property constraint validation. Default value: false.
+      // Specifies whether to skip property constraint validation. Default value: false.
       shared_ptr<bool> skipPropertyValidation_ {};
       // The configuration source of the stack. Valid values:
-      // - OSS: templates from OSS.
-      // - IAC_SERVICE_MODULE: templates created in the IaC service module.
+      // - OSS: templates stored in Object Storage Service (OSS).
+      // - IAC_SERVICE_MODULE: templates created in the IaC service console.
       shared_ptr<string> source_ {};
-      // The path value of the configuration source, which can be up to 1,000 characters in length.
-      // - If the source is OSS, the value is in the oss::<file URL> format and must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+      // The path of the configuration source. The value can be up to 1,000 characters in length.
+      // - If the source is OSS, the value is in the format of oss::<file URL>. The file must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
       // - If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.
       shared_ptr<string> sourcePath_ {};
-      // The unique identifier of the stack after creation.
+      // The unique identifier of the stack.
       shared_ptr<string> stackId_ {};
       // The status of the stack.
       // | Name | Description |
-      // |---|---|
-      // | Creating | Creating |
-      // | Created | Created |
-      // | Waiting | Waiting for deployment |
-      // | Deploying | Deploying |
-      // | Deployed | Deployed |
-      // | Errored | Deployment failed |
-      // | Deleting | Deleting |
-      // | Deleted | Deleted |
-      // | DeleteFailed | Deletion failed |
-      // | DetectTriggered | Drift detection triggered successfully |
+      // |------|-------------|
+      // | Creating | The stack is being created. |
+      // | Created | The stack is created. |
+      // | Waiting | The stack is waiting for deployment. |
+      // | Deploying | The stack is being deployed. |
+      // | Deployed | The stack is deployed. |
+      // | Errored | The stack deployment failed. |
+      // | Deleting | The stack is being deleted. |
+      // | Deleted | The stack is deleted. |
+      // | DeleteFailed | The stack deletion failed. |
+      // | DetectTriggered | Drift detection is triggered. |
       shared_ptr<string> status_ {};
-      // The trigger method for stack deployment. This field is not available to the public. Valid values:
+      // The trigger strategy for stack deployment. This field is not publicly available. Valid values:
       // - SetUpdated: triggered by file changes.
       shared_ptr<string> triggerStrategy_ {};
-      // The directory where the deployment and component configuration files of the stack are located. The value is / for the root directory.
+      // The directory where the deployment and component configuration files of the stack are located. Set to / for the root directory.
       shared_ptr<string> workingDirectory_ {};
     };
 
@@ -280,7 +280,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The stack information.
     shared_ptr<GetStackResponseBody::Stack> stack_ {};

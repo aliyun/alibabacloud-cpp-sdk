@@ -80,9 +80,9 @@ namespace Models
 
 
     protected:
-      // Alerting address.
+      // The alert address.
       shared_ptr<string> address_ {};
-      // Alerting method. Currently only `cms` is supported.
+      // The alert channel. Only cms is supported.
       shared_ptr<string> type_ {};
     };
 
@@ -141,25 +141,25 @@ namespace Models
 
 
   protected:
-    // List of alerting addresses
+    // The list of alert addresses.
     shared_ptr<vector<CreateDetectConfigRequest::AlarmConfigs>> alarmConfigs_ {};
-    // Idempotence token, format: `[0-9a-zA-Z-]{1,64}`. It is recommended to use a UUID.
+    // The idempotency token. Format: `[0-9a-zA-Z-]{1,64}`. Use a UUID.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // Cron expression (UTC+8). Required when trigger type is `Cron`.
+    // The cron expression (UTC+8). Required when the trigger type is Cron.
     shared_ptr<string> cronExpression_ {};
-    // Description, up to 256 characters in length.
+    // The description. The value cannot exceed 256 characters in length.
     shared_ptr<string> description_ {};
-    // Detection configuration Name
+    // The name of the detection configuration.
     // 
     // This parameter is required.
     shared_ptr<string> detectConfigName_ {};
-    // Whether the Detection feature is Enabled. The default value is `true`.
+    // Specifies whether to enable the detection feature. Default value: true.
     shared_ptr<bool> enabled_ {};
-    // Trigger type  
-    // - Manual: Execute manually  
-    // - Cron: Trigger on a schedule
+    // The trigger type. Valid values:
+    // - Manual: manual execution
+    // - Cron: scheduled trigger
     shared_ptr<string> triggerType_ {};
   };
 

@@ -102,7 +102,7 @@ namespace Models
 
 
     protected:
-      // The time when the parameter set was created.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
       // The description.
       shared_ptr<string> description_ {};
@@ -142,7 +142,7 @@ namespace Models
   protected:
     // The list of parameter sets.
     shared_ptr<vector<ListParameterSetRelationResponseBody::ParameterSets>> parameterSets_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

@@ -130,13 +130,13 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language in which results are returned. Valid values:
     // - zh-CN: Chinese.
     // - en-US: English.
     // 
     // Default value: zh-CN.
     shared_ptr<string> acceptLanguage_ {};
-    // The keyword for searching resource code or name. Fuzzy match is supported.
+    // The keyword used to search for resource codes or names. Fuzzy match is supported.
     shared_ptr<string> keyword_ {};
     // The maximum number of entries per page. Valid values: 0 to 200. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
@@ -145,14 +145,14 @@ namespace Models
     // The product code. Fuzzy match is supported.
     shared_ptr<string> product_ {};
     // The order in which resource types are returned. Valid values:
-    // - Normal (default): returned in normal order.
-    // - Top: returned in order of popular access.
+    // - Normal: Returns resource types in the default order.
+    // - Top: Returns resource types sorted by access popularity.
     shared_ptr<string> sort_ {};
-    // The status list for filtering. Valid values:
-    // - Available
-    // - Deprecated
+    // The list of statuses used to filter resources. Valid values:
+    // - Available: Available.
+    // - Deprecated: Deprecated.
     shared_ptr<string> status_ {};
-    // The product subcategory in Terraform.
+    // The subcategory of the product in Terraform.
     shared_ptr<string> subcategory_ {};
     // Specifies whether Terraformer is supported.
     shared_ptr<bool> supportTerraformer_ {};

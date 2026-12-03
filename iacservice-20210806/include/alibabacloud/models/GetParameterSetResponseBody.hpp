@@ -108,21 +108,22 @@ namespace Models
 
 
       protected:
-        // The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        // The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         shared_ptr<string> createTime_ {};
-        // The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+        // The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.
         shared_ptr<string> resourceId_ {};
         // The resource type. Valid values:
         // 
-        // - Module: template.
-        // - ModuleVersion: template version.
-        // - Task: task.
+        // - Module: Template.
+        // - ModuleVersion: Template version.
+        // - Task: Node.
         shared_ptr<string> resourceType_ {};
       };
 
       class Parameters : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Parameters& obj) { 
+          DARABONBA_PTR_TO_JSON(description, description_);
           DARABONBA_PTR_TO_JSON(name, name_);
           DARABONBA_PTR_TO_JSON(secret, secret_);
           DARABONBA_PTR_TO_JSON(status, status_);
@@ -130,6 +131,7 @@ namespace Models
           DARABONBA_ANY_TO_JSON(value, value_);
         };
         friend void from_json(const Darabonba::Json& j, Parameters& obj) { 
+          DARABONBA_PTR_FROM_JSON(description, description_);
           DARABONBA_PTR_FROM_JSON(name, name_);
           DARABONBA_PTR_FROM_JSON(secret, secret_);
           DARABONBA_PTR_FROM_JSON(status, status_);
@@ -147,8 +149,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->name_ == nullptr
-        && this->secret_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
+        virtual bool empty() const override { return this->description_ == nullptr
+        && this->name_ == nullptr && this->secret_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
+        // description Field Functions 
+        bool hasDescription() const { return this->description_ != nullptr;};
+        void deleteDescription() { this->description_ = nullptr;};
+        inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+        inline Parameters& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
         // name Field Functions 
         bool hasName() const { return this->name_ != nullptr;};
         void deleteName() { this->name_ = nullptr;};
@@ -187,18 +196,21 @@ namespace Models
 
 
       protected:
-        // The name of the parameter.
+        // The parameter description.
+        shared_ptr<string> description_ {};
+        // The parameter name.
         shared_ptr<string> name_ {};
-        // Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+        // Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.
         shared_ptr<bool> secret_ {};
-        // The parameter set status. Valid values:
+        // The parameter status. Valid values:
         // 
         // - HAS_VALUE (default): A specific value is defined.
+        // 
         // - EXPLICIT_NULL: Explicitly set to null.
         shared_ptr<string> status_ {};
-        // The type of the parameter (string/number/bool/map(string)/list(string)).
+        // The parameter type, such as string, number, bool, map(string), or list(string).
         shared_ptr<string> type_ {};
-        // The value of the parameter.
+        // The parameter value.
         Darabonba::Json value_ {};
       };
 
@@ -251,15 +263,15 @@ namespace Models
 
 
     protected:
-      // The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+      // The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The description of the parameter set.
+      // The parameter set description.
       shared_ptr<string> description_ {};
-      // The name of the parameter set.
+      // The parameter set name.
       shared_ptr<string> name_ {};
       // The parameter set ID.
       shared_ptr<string> parameterSetId_ {};
-      // The parameters in the parameter set.
+      // The parameter set content.
       shared_ptr<vector<ParameterSet::Parameters>> parameters_ {};
       // The association relationships.
       shared_ptr<vector<ParameterSet::RelationList>> relationList_ {};

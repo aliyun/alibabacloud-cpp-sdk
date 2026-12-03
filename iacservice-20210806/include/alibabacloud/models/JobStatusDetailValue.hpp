@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The remarks.
+    // The comment.
     shared_ptr<string> comment_ {};
     // The execution result.
     shared_ptr<string> jobResult_ {};

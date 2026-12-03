@@ -187,13 +187,13 @@ namespace Models
       shared_ptr<string> resourceDetailPageUrl_ {};
       // The URL of the resources page.
       shared_ptr<string> resourceListPageUrl_ {};
-      // The Alibaba Cloud resource type in the format of ALIYUN::\\<cloud service>::\\<resource type>.
+      // The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.
       shared_ptr<string> resourceType_ {};
       // The resource status.
       shared_ptr<string> status_ {};
       // The version from which the resource status takes effect.
       shared_ptr<string> statusStartVersion_ {};
-      // The product subcategory in Terraform.
+      // The subcategory of the product in Terraform.
       shared_ptr<string> subcategory_ {};
       // Specifies whether Terraformer is supported.
       shared_ptr<string> supportTerraformer_ {};

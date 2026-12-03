@@ -156,12 +156,12 @@ namespace Models
       shared_ptr<string> name_ {};
       // The source of the version. Valid values:
       // 
-      // - OSS: imported from OSS
-      // - Registry: created by using a template in the template center
-      // - ExportTask: referenced from a template exported by a resource export task
-      // - Upload: uploaded as a file
-      // - Shared: cloned from a shared template
-      // - Editor: edited online
+      // - OSS: imported from OSS.
+      // - Registry: created from a template in the template center.
+      // - ExportTask: referenced from a template exported by a resource export task.
+      // - Upload: uploaded as a file.
+      // - Shared: cloned from a shared template.
+      // - Editor: edited online.
       shared_ptr<string> source_ {};
       // The path value of the version source.
       // 
@@ -169,14 +169,14 @@ namespace Models
       // - If the source is OSS, the value is in the oss::<File URL> format. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
       // - If the source is ExportTask, the value is in the <Export task ID>:<Exported version> format. Example: ex-3b6cb9fa4751afff298da723c24ac:v1.
       shared_ptr<string> sourcePath_ {};
-      // The path value of the state file corresponding to the template. Currently, only OSS paths are supported. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
+      // The path value of the state file corresponding to the template. This parameter is applicable only to OSS paths. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
       shared_ptr<string> statePath_ {};
       // The Terraform content.
       Darabonba::Json terraformContext_ {};
       // The version generation strategy. Valid values:
       // 
-      // - Manual: manually generated version (default)
-      // - SourcePathUpdated: a new version is generated when sourcePath is modified
+      // - Manual: manually generated version. This is the default value.
+      // - SourcePathUpdated: a new version is generated when sourcePath is modified.
       shared_ptr<string> versionStrategy_ {};
     };
 

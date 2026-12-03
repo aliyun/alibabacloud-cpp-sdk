@@ -86,7 +86,7 @@ namespace Models
     shared_ptr<string> moduleName_ {};
     // The workspace name. This parameter is valid and required when resourceType is set to RegistryModule.
     shared_ptr<string> namespaceName_ {};
-    // The local zip file to upload. The file size cannot exceed 10 MB.
+    // The local ZIP file to upload. The file size cannot exceed 10 MB.
     shared_ptr<string> url_ {};
   };
 

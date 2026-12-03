@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Drift detection configuration ID
+    // The ID of the drift detection configuration.
     shared_ptr<string> detectConfigId_ {};
-    // request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 
