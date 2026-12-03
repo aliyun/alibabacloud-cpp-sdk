@@ -99,15 +99,15 @@ namespace Models
 
 
     protected:
-      // The asset ID, which is the media asset ID obtained after registration.
+      // The artifact ID, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The asset name.
+      // The name of the artifact.
       shared_ptr<string> name_ {};
-      // The asset status.
+      // The status of the artifact.
       shared_ptr<string> status_ {};
       // The asset type. Valid values: image, audio, video, document, and text.
       shared_ptr<string> type_ {};
-      // The asset URL.
+      // The URL of the artifact.
       shared_ptr<string> url_ {};
     };
 
@@ -120,6 +120,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(NodeResults, nodeResults_);
         DARABONBA_PTR_TO_JSON(Outputs, outputs_);
         DARABONBA_PTR_TO_JSON(Status, status_);
+        DARABONBA_PTR_TO_JSON(Usage, usage_);
         DARABONBA_PTR_TO_JSON(UserData, userData_);
         DARABONBA_PTR_TO_JSON(Version, version_);
       };
@@ -130,6 +131,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(NodeResults, nodeResults_);
         DARABONBA_PTR_FROM_JSON(Outputs, outputs_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
+        DARABONBA_PTR_FROM_JSON(Usage, usage_);
         DARABONBA_PTR_FROM_JSON(UserData, userData_);
         DARABONBA_PTR_FROM_JSON(Version, version_);
       };
@@ -146,7 +148,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createTime_ == nullptr
         && this->finishTime_ == nullptr && this->jobId_ == nullptr && this->nodeResults_ == nullptr && this->outputs_ == nullptr && this->status_ == nullptr
-        && this->userData_ == nullptr && this->version_ == nullptr; };
+        && this->usage_ == nullptr && this->userData_ == nullptr && this->version_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -189,6 +191,13 @@ namespace Models
       inline AIAppJob& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+      // usage Field Functions 
+      bool hasUsage() const { return this->usage_ != nullptr;};
+      void deleteUsage() { this->usage_ = nullptr;};
+      inline string getUsage() const { DARABONBA_PTR_GET_DEFAULT(usage_, "") };
+      inline AIAppJob& setUsage(string usage) { DARABONBA_PTR_SET_VALUE(usage_, usage) };
+
+
       // userData Field Functions 
       bool hasUserData() const { return this->userData_ != nullptr;};
       void deleteUserData() { this->userData_ = nullptr;};
@@ -221,7 +230,9 @@ namespace Models
       // - failed: The task failed.
       // - stopped: The task is stopped.
       shared_ptr<string> status_ {};
-      // The custom information.
+      // The token consumption of the LLM nodes in the workflow.
+      shared_ptr<string> usage_ {};
+      // The custom data.
       shared_ptr<string> userData_ {};
       // The application version.
       shared_ptr<string> version_ {};
@@ -257,7 +268,7 @@ namespace Models
   protected:
     // The task information.
     shared_ptr<GetAIAppJobResponseBody::AIAppJob> AIAppJob_ {};
-    // The output assets.
+    // The output artifacts.
     shared_ptr<vector<GetAIAppJobResponseBody::Artifacts>> artifacts_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

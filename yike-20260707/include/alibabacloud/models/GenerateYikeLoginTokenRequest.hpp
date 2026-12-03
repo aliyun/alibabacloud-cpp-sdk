@@ -110,7 +110,7 @@ namespace Models
     // The nickname.
     // 
     // - Format check: The maximum length is 50 characters.
-    // - Special format check: Chinese and English characters, digits, and _ \\ / () ] [.
+    // - Special format check: Chinese and English characters, digits, and _ \ / () ] [.
     shared_ptr<string> nickName_ {};
     // The role of the user in the project.
     shared_ptr<string> productionAuth_ {};

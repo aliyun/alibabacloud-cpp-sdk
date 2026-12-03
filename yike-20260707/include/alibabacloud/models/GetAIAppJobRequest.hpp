@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};
-    // Specifies whether to return only the task results. If you set this parameter to true, the response does not include the results of each node.
+    // Specifies whether to return only task results. If you set this parameter to true, the response does not include the results of each node.
     shared_ptr<bool> onlyOutputs_ {};
   };
 

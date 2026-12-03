@@ -195,6 +195,23 @@ namespace Yike20260707
       Models::CreateProjectResponse createProject(const Models::CreateProjectRequest &request);
 
       /**
+       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+       *
+       * @param request CreateStoryboardRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateStoryboardResponse
+       */
+      Models::CreateStoryboardResponse createStoryboardWithOptions(const Models::CreateStoryboardRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+       *
+       * @param request CreateStoryboardRequest
+       * @return CreateStoryboardResponse
+       */
+      Models::CreateStoryboardResponse createStoryboard(const Models::CreateStoryboardRequest &request);
+
+      /**
        * @summary Creates or overwrites a media asset for upload and obtains upload credentials.
        *
        * @description ## Request description
@@ -350,7 +367,7 @@ namespace Yike20260707
       Models::GenerateYikeLoginTokenResponse generateYikeLoginToken(const Models::GenerateYikeLoginTokenRequest &request);
 
       /**
-       * @summary Retrieves an intelligent workflow task.
+       * @summary Retrieves an AI workflow task.
        *
        * @param request GetAIAppJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -359,7 +376,7 @@ namespace Yike20260707
       Models::GetAIAppJobResponse getAIAppJobWithOptions(const Models::GetAIAppJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves an intelligent workflow task.
+       * @summary Retrieves an AI workflow task.
        *
        * @param request GetAIAppJobRequest
        * @return GetAIAppJobResponse
@@ -508,21 +525,21 @@ namespace Yike20260707
       Models::GetProjectResponse getProject(const Models::GetProjectRequest &request);
 
       /**
-       * @summary Queries a creative script generation task.
+       * @summary Queries the status of storyboard generation tasks.
        *
-       * @param request GetRemakeScriptJobRequest
+       * @param request GetStoryboardTaskStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
-       * @return GetRemakeScriptJobResponse
+       * @return GetStoryboardTaskStatusResponse
        */
-      Models::GetRemakeScriptJobResponse getRemakeScriptJobWithOptions(const Models::GetRemakeScriptJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::GetStoryboardTaskStatusResponse getStoryboardTaskStatusWithOptions(const Models::GetStoryboardTaskStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a creative script generation task.
+       * @summary Queries the status of storyboard generation tasks.
        *
-       * @param request GetRemakeScriptJobRequest
-       * @return GetRemakeScriptJobResponse
+       * @param request GetStoryboardTaskStatusRequest
+       * @return GetStoryboardTaskStatusResponse
        */
-      Models::GetRemakeScriptJobResponse getRemakeScriptJob(const Models::GetRemakeScriptJobRequest &request);
+      Models::GetStoryboardTaskStatusResponse getStoryboardTaskStatus(const Models::GetStoryboardTaskStatusRequest &request);
 
       /**
        * @summary Queries a video character replacement task.
@@ -603,42 +620,25 @@ namespace Yike20260707
       Models::GetVideoGenerationJobResponse getVideoGenerationJob(const Models::GetVideoGenerationJobRequest &request);
 
       /**
-       * @summary Queries a content understanding and creative script generation task.
+       * @summary Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
        *
-       * @description Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+       * @description Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
        *
-       * @param request GetVideoRemakeJobRequest
+       * @param request GetVideoRemakeRenderJobRequest
        * @param runtime runtime options for this request RuntimeOptions
-       * @return GetVideoRemakeJobResponse
+       * @return GetVideoRemakeRenderJobResponse
        */
-      Models::GetVideoRemakeJobResponse getVideoRemakeJobWithOptions(const Models::GetVideoRemakeJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::GetVideoRemakeRenderJobResponse getVideoRemakeRenderJobWithOptions(const Models::GetVideoRemakeRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a content understanding and creative script generation task.
+       * @summary Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
        *
-       * @description Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+       * @description Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
        *
-       * @param request GetVideoRemakeJobRequest
-       * @return GetVideoRemakeJobResponse
+       * @param request GetVideoRemakeRenderJobRequest
+       * @return GetVideoRemakeRenderJobResponse
        */
-      Models::GetVideoRemakeJobResponse getVideoRemakeJob(const Models::GetVideoRemakeJobRequest &request);
-
-      /**
-       * @summary Submits a video rendering and compositing job.
-       *
-       * @param request GetVideoRenderJobRequest
-       * @param runtime runtime options for this request RuntimeOptions
-       * @return GetVideoRenderJobResponse
-       */
-      Models::GetVideoRenderJobResponse getVideoRenderJobWithOptions(const Models::GetVideoRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime);
-
-      /**
-       * @summary Submits a video rendering and compositing job.
-       *
-       * @param request GetVideoRenderJobRequest
-       * @return GetVideoRenderJobResponse
-       */
-      Models::GetVideoRenderJobResponse getVideoRenderJob(const Models::GetVideoRenderJobRequest &request);
+      Models::GetVideoRemakeRenderJobResponse getVideoRemakeRenderJob(const Models::GetVideoRemakeRenderJobRequest &request);
 
       /**
        * @summary Queries the status, input parameters, and multilingual outputs of a video translation job.
@@ -866,7 +866,7 @@ namespace Yike20260707
       Models::SearchMediaResponse searchMedia(const Models::SearchMediaRequest &request);
 
       /**
-       * @summary Starts an intelligent workflow.
+       * @summary Starts an AI application task.
        *
        * @param request SubmitAIAppJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -875,7 +875,7 @@ namespace Yike20260707
       Models::SubmitAIAppJobResponse submitAIAppJobWithOptions(const Models::SubmitAIAppJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts an intelligent workflow.
+       * @summary Starts an AI application task.
        *
        * @param request SubmitAIAppJobRequest
        * @return SubmitAIAppJobResponse
@@ -940,25 +940,21 @@ namespace Yike20260707
       Models::SubmitMediaComprehensionJobResponse submitMediaComprehensionJob(const Models::SubmitMediaComprehensionJobRequest &request);
 
       /**
-       * @summary Submits a creative script generation task.
+       * @summary Submits a storyboard shot script generation task.
        *
-       * @description This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-       *
-       * @param request SubmitRemakeScriptJobRequest
+       * @param request SubmitStoryboardScriptGenerateRequest
        * @param runtime runtime options for this request RuntimeOptions
-       * @return SubmitRemakeScriptJobResponse
+       * @return SubmitStoryboardScriptGenerateResponse
        */
-      Models::SubmitRemakeScriptJobResponse submitRemakeScriptJobWithOptions(const Models::SubmitRemakeScriptJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerateWithOptions(const Models::SubmitStoryboardScriptGenerateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a creative script generation task.
+       * @summary Submits a storyboard shot script generation task.
        *
-       * @description This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-       *
-       * @param request SubmitRemakeScriptJobRequest
-       * @return SubmitRemakeScriptJobResponse
+       * @param request SubmitStoryboardScriptGenerateRequest
+       * @return SubmitStoryboardScriptGenerateResponse
        */
-      Models::SubmitRemakeScriptJobResponse submitRemakeScriptJob(const Models::SubmitRemakeScriptJobRequest &request);
+      Models::SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerate(const Models::SubmitStoryboardScriptGenerateRequest &request);
 
       /**
        * @summary Submits a video character replacement job.
@@ -1039,47 +1035,30 @@ namespace Yike20260707
       Models::SubmitVideoGenerationJobResponse submitVideoGenerationJob(const Models::SubmitVideoGenerationJobRequest &request);
 
       /**
-       * @summary Submits a content understanding and creative script generation task.
+       * @summary Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
        *
-       * @description Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+       * @description Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
        *
-       * @param request SubmitVideoRemakeJobRequest
+       * @param request SubmitVideoRemakeRenderJobRequest
        * @param runtime runtime options for this request RuntimeOptions
-       * @return SubmitVideoRemakeJobResponse
+       * @return SubmitVideoRemakeRenderJobResponse
        */
-      Models::SubmitVideoRemakeJobResponse submitVideoRemakeJobWithOptions(const Models::SubmitVideoRemakeJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SubmitVideoRemakeRenderJobResponse submitVideoRemakeRenderJobWithOptions(const Models::SubmitVideoRemakeRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a content understanding and creative script generation task.
+       * @summary Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
        *
-       * @description Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+       * @description Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
        *
-       * @param request SubmitVideoRemakeJobRequest
-       * @return SubmitVideoRemakeJobResponse
+       * @param request SubmitVideoRemakeRenderJobRequest
+       * @return SubmitVideoRemakeRenderJobResponse
        */
-      Models::SubmitVideoRemakeJobResponse submitVideoRemakeJob(const Models::SubmitVideoRemakeJobRequest &request);
+      Models::SubmitVideoRemakeRenderJobResponse submitVideoRemakeRenderJob(const Models::SubmitVideoRemakeRenderJobRequest &request);
 
       /**
-       * @summary Submits a video rendering and compositing task.
+       * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
        *
-       * @param request SubmitVideoRenderJobRequest
-       * @param runtime runtime options for this request RuntimeOptions
-       * @return SubmitVideoRenderJobResponse
-       */
-      Models::SubmitVideoRenderJobResponse submitVideoRenderJobWithOptions(const Models::SubmitVideoRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime);
-
-      /**
-       * @summary Submits a video rendering and compositing task.
-       *
-       * @param request SubmitVideoRenderJobRequest
-       * @return SubmitVideoRenderJobResponse
-       */
-      Models::SubmitVideoRenderJobResponse submitVideoRenderJob(const Models::SubmitVideoRenderJobRequest &request);
-
-      /**
-       * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
-       *
-       * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+       * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
        *
        * @param request SubmitVideoTranslationJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1088,9 +1067,9 @@ namespace Yike20260707
       Models::SubmitVideoTranslationJobResponse submitVideoTranslationJobWithOptions(const Models::SubmitVideoTranslationJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+       * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
        *
-       * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+       * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
        *
        * @param request SubmitVideoTranslationJobRequest
        * @return SubmitVideoTranslationJobResponse

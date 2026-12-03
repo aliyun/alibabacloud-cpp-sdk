@@ -122,40 +122,36 @@ namespace Models
 
   protected:
     // The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, and 21:9.
-    // - The qwen-image-3.0 model also supports the following values: 4:5, 5:4, 2:3, and 3:2.
     shared_ptr<string> aspectRatio_ {};
-    // The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once. This prevents duplicate operations caused by multiple retries.
+    // The idempotency parameter. A unique, case-sensitive, 32-character random string. It ensures that the request is completed no more than once, preventing duplicate operations caused by multiple retries.
     shared_ptr<string> clientToken_ {};
-    // The task input. Required. A JSON string that contains the following fields:
-    // - Prompt: the prompt. String. Required.
-    // - Medias: the list of media files. Required when the task type is `image_to_image`. Up to 9 files.
-    // > The Media structure contains the following fields: Type, the media type. String. Valid value: image. URL, the download URL of the media file. String. MediaId, the media asset ID. String.
+    // The task input. This parameter is required and must be a JSON string that contains the following fields:
+    // - Prompt: the prompt. Data type: String. Required.
+    // - Medias: the list of media files. Required when the task type is `image_to_image`. You can specify up to 9 media files.
+    // > The Media structure contains the following fields: Type, the media type. Data type: String. Valid value: image. URL, the download URL of the media file. Data type: String. MediaId, the media asset ID. Data type: String.
     // >
     shared_ptr<string> input_ {};
-    // The task feature parameters. A JSON string that contains the following fields:
-    // - PromptExtend: specifies whether to optimize the prompt. Boolean. Valid values: `true` and `false`.
-    // - PromptExtendMode: the prompt optimization mode. Valid values: `direct` (default) and `agent` (supported only for text-to-image). Only the qwen-image-3.0 model supports this parameter.
+    // The feature parameters of the task. Must be a JSON string that contains the following fields:
+    // - PromptExtend: specifies whether to optimize the prompt. Data type: Boolean. Valid values: `true` and `false`.
+    // - PromptExtendMode: the prompt optimization mode. Valid values: `direct` (default) and `agent` (supported for text-to-image).
     shared_ptr<string> jobParameters_ {};
-    // The type of the generation task. Required. Valid values:
+    // The type of the generation task. This parameter is required. Valid values:
     // - text_to_image: text-to-image
     // - image_to_image: image-to-image
     shared_ptr<string> jobType_ {};
-    // The name of the model. Required. Valid values:
+    // The name of the model. This parameter is required. Valid values:
     // - Wonder-Image-2.5-Pro
     // - Wonder-Image-2.5-Fast
     // - Wonder-Image-2
-    // - qwen-image-3.0
-    // - qwen-image-2.0-pro
-    // - qwen-image-2.0
-    // - wan2.7-image
     shared_ptr<string> model_ {};
     // The number of images to generate. Valid values: 1 to 4. Default value: 1.
     shared_ptr<string> n_ {};
     // The resolution. Valid values: 1K (default), 2K, and 4K.
     shared_ptr<string> resolution_ {};
-    // The scene. Valid values: `general`.
+    // The scene. Valid values:
+    // - general
     shared_ptr<string> scene_ {};
-    // The user business data in JSON format.
+    // The custom business data in JSON format.
     shared_ptr<string> userData_ {};
   };
 

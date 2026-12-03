@@ -471,6 +471,88 @@ CreateProjectResponse Client::createProject(const CreateProjectRequest &request)
 }
 
 /**
+ * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+ *
+ * @param request CreateStoryboardRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateStoryboardResponse
+ */
+CreateStoryboardResponse Client::createStoryboardWithOptions(const CreateStoryboardRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAspectRatio()) {
+    query["AspectRatio"] = request.getAspectRatio();
+  }
+
+  if (!!request.hasCustomParams()) {
+    query["CustomParams"] = request.getCustomParams();
+  }
+
+  if (!!request.hasLanguage()) {
+    query["Language"] = request.getLanguage();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResolution()) {
+    query["Resolution"] = request.getResolution();
+  }
+
+  if (!!request.hasScriptType()) {
+    query["ScriptType"] = request.getScriptType();
+  }
+
+  if (!!request.hasScriptUrl()) {
+    query["ScriptUrl"] = request.getScriptUrl();
+  }
+
+  if (!!request.hasStoryboardType()) {
+    query["StoryboardType"] = request.getStoryboardType();
+  }
+
+  if (!!request.hasStyle()) {
+    query["Style"] = request.getStyle();
+  }
+
+  if (!!request.hasUserData()) {
+    query["UserData"] = request.getUserData();
+  }
+
+  if (!!request.hasVideoModel()) {
+    query["VideoModel"] = request.getVideoModel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateStoryboard"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateStoryboardResponse>();
+}
+
+/**
+ * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+ *
+ * @param request CreateStoryboardRequest
+ * @return CreateStoryboardResponse
+ */
+CreateStoryboardResponse Client::createStoryboard(const CreateStoryboardRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createStoryboardWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates or overwrites a media asset for upload and obtains upload credentials.
  *
  * @description ## Request description
@@ -877,7 +959,7 @@ GenerateYikeLoginTokenResponse Client::generateYikeLoginToken(const GenerateYike
 }
 
 /**
- * @summary Retrieves an intelligent workflow task.
+ * @summary Retrieves an AI workflow task.
  *
  * @param request GetAIAppJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -912,7 +994,7 @@ GetAIAppJobResponse Client::getAIAppJobWithOptions(const GetAIAppJobRequest &req
 }
 
 /**
- * @summary Retrieves an intelligent workflow task.
+ * @summary Retrieves an AI workflow task.
  *
  * @param request GetAIAppJobRequest
  * @return GetAIAppJobResponse
@@ -1251,13 +1333,13 @@ GetProjectResponse Client::getProject(const GetProjectRequest &request) {
 }
 
 /**
- * @summary Queries a creative script generation task.
+ * @summary Queries the status of storyboard generation tasks.
  *
- * @param request GetRemakeScriptJobRequest
+ * @param request GetStoryboardTaskStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
- * @return GetRemakeScriptJobResponse
+ * @return GetStoryboardTaskStatusResponse
  */
-GetRemakeScriptJobResponse Client::getRemakeScriptJobWithOptions(const GetRemakeScriptJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+GetStoryboardTaskStatusResponse Client::getStoryboardTaskStatusWithOptions(const GetStoryboardTaskStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
@@ -1268,7 +1350,7 @@ GetRemakeScriptJobResponse Client::getRemakeScriptJobWithOptions(const GetRemake
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
-    {"action" , "GetRemakeScriptJob"},
+    {"action" , "GetStoryboardTaskStatus"},
     {"version" , "2026-07-07"},
     {"protocol" , "HTTPS"},
     {"pathname" , "/"},
@@ -1278,18 +1360,18 @@ GetRemakeScriptJobResponse Client::getRemakeScriptJobWithOptions(const GetRemake
     {"reqBodyType" , "formData"},
     {"bodyType" , "json"}
   }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetRemakeScriptJobResponse>();
+  return json(callApi(params, req, runtime)).get<GetStoryboardTaskStatusResponse>();
 }
 
 /**
- * @summary Queries a creative script generation task.
+ * @summary Queries the status of storyboard generation tasks.
  *
- * @param request GetRemakeScriptJobRequest
- * @return GetRemakeScriptJobResponse
+ * @param request GetStoryboardTaskStatusRequest
+ * @return GetStoryboardTaskStatusResponse
  */
-GetRemakeScriptJobResponse Client::getRemakeScriptJob(const GetRemakeScriptJobRequest &request) {
+GetStoryboardTaskStatusResponse Client::getStoryboardTaskStatus(const GetStoryboardTaskStatusRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return getRemakeScriptJobWithOptions(request, runtime);
+  return getStoryboardTaskStatusWithOptions(request, runtime);
 }
 
 /**
@@ -1475,15 +1557,15 @@ GetVideoGenerationJobResponse Client::getVideoGenerationJob(const GetVideoGenera
 }
 
 /**
- * @summary Queries a content understanding and creative script generation task.
+ * @summary Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
  *
- * @description Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+ * @description Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
  *
- * @param request GetVideoRemakeJobRequest
+ * @param request GetVideoRemakeRenderJobRequest
  * @param runtime runtime options for this request RuntimeOptions
- * @return GetVideoRemakeJobResponse
+ * @return GetVideoRemakeRenderJobResponse
  */
-GetVideoRemakeJobResponse Client::getVideoRemakeJobWithOptions(const GetVideoRemakeJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+GetVideoRemakeRenderJobResponse Client::getVideoRemakeRenderJobWithOptions(const GetVideoRemakeRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
   if (!!request.hasJobId()) {
@@ -1494,7 +1576,7 @@ GetVideoRemakeJobResponse Client::getVideoRemakeJobWithOptions(const GetVideoRem
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
-    {"action" , "GetVideoRemakeJob"},
+    {"action" , "GetVideoRemakeRenderJob"},
     {"version" , "2026-07-07"},
     {"protocol" , "HTTPS"},
     {"pathname" , "/"},
@@ -1504,62 +1586,20 @@ GetVideoRemakeJobResponse Client::getVideoRemakeJobWithOptions(const GetVideoRem
     {"reqBodyType" , "formData"},
     {"bodyType" , "json"}
   }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetVideoRemakeJobResponse>();
+  return json(callApi(params, req, runtime)).get<GetVideoRemakeRenderJobResponse>();
 }
 
 /**
- * @summary Queries a content understanding and creative script generation task.
+ * @summary Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
  *
- * @description Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+ * @description Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
  *
- * @param request GetVideoRemakeJobRequest
- * @return GetVideoRemakeJobResponse
+ * @param request GetVideoRemakeRenderJobRequest
+ * @return GetVideoRemakeRenderJobResponse
  */
-GetVideoRemakeJobResponse Client::getVideoRemakeJob(const GetVideoRemakeJobRequest &request) {
+GetVideoRemakeRenderJobResponse Client::getVideoRemakeRenderJob(const GetVideoRemakeRenderJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return getVideoRemakeJobWithOptions(request, runtime);
-}
-
-/**
- * @summary Submits a video rendering and compositing job.
- *
- * @param request GetVideoRenderJobRequest
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetVideoRenderJobResponse
- */
-GetVideoRenderJobResponse Client::getVideoRenderJobWithOptions(const GetVideoRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasJobId()) {
-    query["JobId"] = request.getJobId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetVideoRenderJob"},
-    {"version" , "2026-07-07"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , "/"},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "RPC"},
-    {"reqBodyType" , "formData"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetVideoRenderJobResponse>();
-}
-
-/**
- * @summary Submits a video rendering and compositing job.
- *
- * @param request GetVideoRenderJobRequest
- * @return GetVideoRenderJobResponse
- */
-GetVideoRenderJobResponse Client::getVideoRenderJob(const GetVideoRenderJobRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return getVideoRenderJobWithOptions(request, runtime);
+  return getVideoRemakeRenderJobWithOptions(request, runtime);
 }
 
 /**
@@ -2196,7 +2236,7 @@ SearchMediaResponse Client::searchMedia(const SearchMediaRequest &request) {
 }
 
 /**
- * @summary Starts an intelligent workflow.
+ * @summary Starts an AI application task.
  *
  * @param request SubmitAIAppJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2207,6 +2247,10 @@ SubmitAIAppJobResponse Client::submitAIAppJobWithOptions(const SubmitAIAppJobReq
   json query = {};
   if (!!request.hasAppId()) {
     query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasAppVersion()) {
+    query["AppVersion"] = request.getAppVersion();
   }
 
   if (!!request.hasClientToken()) {
@@ -2241,7 +2285,7 @@ SubmitAIAppJobResponse Client::submitAIAppJobWithOptions(const SubmitAIAppJobReq
 }
 
 /**
- * @summary Starts an intelligent workflow.
+ * @summary Starts an AI application task.
  *
  * @param request SubmitAIAppJobRequest
  * @return SubmitAIAppJobResponse
@@ -2452,34 +2496,60 @@ SubmitMediaComprehensionJobResponse Client::submitMediaComprehensionJob(const Su
 }
 
 /**
- * @summary Submits a creative script generation task.
+ * @summary Submits a storyboard shot script generation task.
  *
- * @description This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
- *
- * @param request SubmitRemakeScriptJobRequest
+ * @param request SubmitStoryboardScriptGenerateRequest
  * @param runtime runtime options for this request RuntimeOptions
- * @return SubmitRemakeScriptJobResponse
+ * @return SubmitStoryboardScriptGenerateResponse
  */
-SubmitRemakeScriptJobResponse Client::submitRemakeScriptJobWithOptions(const SubmitRemakeScriptJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+SubmitStoryboardScriptGenerateResponse Client::submitStoryboardScriptGenerateWithOptions(const SubmitStoryboardScriptGenerateRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
-  if (!!request.hasRemakeParams()) {
-    query["RemakeParams"] = request.getRemakeParams();
+  if (!!request.hasAvatarPortrait()) {
+    query["AvatarPortrait"] = request.getAvatarPortrait();
   }
 
-  if (!!request.hasRemakeType()) {
-    query["RemakeType"] = request.getRemakeType();
+  if (!!request.hasDurationTargetSeconds()) {
+    query["DurationTargetSeconds"] = request.getDurationTargetSeconds();
   }
 
-  if (!!request.hasUserData()) {
-    query["UserData"] = request.getUserData();
+  if (!!request.hasEnableAvatar()) {
+    query["EnableAvatar"] = request.getEnableAvatar();
+  }
+
+  if (!!request.hasOverwriteShots()) {
+    query["OverwriteShots"] = request.getOverwriteShots();
+  }
+
+  if (!!request.hasScriptParams()) {
+    query["ScriptParams"] = request.getScriptParams();
+  }
+
+  if (!!request.hasScriptType()) {
+    query["ScriptType"] = request.getScriptType();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  if (!!request.hasTextContent()) {
+    query["TextContent"] = request.getTextContent();
+  }
+
+  if (!!request.hasTextType()) {
+    query["TextType"] = request.getTextType();
+  }
+
+  if (!!request.hasUserMaterials()) {
+    query["UserMaterials"] = request.getUserMaterials();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
-    {"action" , "SubmitRemakeScriptJob"},
+    {"action" , "SubmitStoryboardScriptGenerate"},
     {"version" , "2026-07-07"},
     {"protocol" , "HTTPS"},
     {"pathname" , "/"},
@@ -2489,20 +2559,18 @@ SubmitRemakeScriptJobResponse Client::submitRemakeScriptJobWithOptions(const Sub
     {"reqBodyType" , "formData"},
     {"bodyType" , "json"}
   }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<SubmitRemakeScriptJobResponse>();
+  return json(callApi(params, req, runtime)).get<SubmitStoryboardScriptGenerateResponse>();
 }
 
 /**
- * @summary Submits a creative script generation task.
+ * @summary Submits a storyboard shot script generation task.
  *
- * @description This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
- *
- * @param request SubmitRemakeScriptJobRequest
- * @return SubmitRemakeScriptJobResponse
+ * @param request SubmitStoryboardScriptGenerateRequest
+ * @return SubmitStoryboardScriptGenerateResponse
  */
-SubmitRemakeScriptJobResponse Client::submitRemakeScriptJob(const SubmitRemakeScriptJobRequest &request) {
+SubmitStoryboardScriptGenerateResponse Client::submitStoryboardScriptGenerate(const SubmitStoryboardScriptGenerateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return submitRemakeScriptJobWithOptions(request, runtime);
+  return submitStoryboardScriptGenerateWithOptions(request, runtime);
 }
 
 /**
@@ -2788,15 +2856,15 @@ SubmitVideoGenerationJobResponse Client::submitVideoGenerationJob(const SubmitVi
 }
 
 /**
- * @summary Submits a content understanding and creative script generation task.
+ * @summary Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
  *
- * @description Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+ * @description Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
  *
- * @param request SubmitVideoRemakeJobRequest
+ * @param request SubmitVideoRemakeRenderJobRequest
  * @param runtime runtime options for this request RuntimeOptions
- * @return SubmitVideoRemakeJobResponse
+ * @return SubmitVideoRemakeRenderJobResponse
  */
-SubmitVideoRemakeJobResponse Client::submitVideoRemakeJobWithOptions(const SubmitVideoRemakeJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+SubmitVideoRemakeRenderJobResponse Client::submitVideoRemakeRenderJobWithOptions(const SubmitVideoRemakeRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
   if (!!request.hasInput()) {
@@ -2807,56 +2875,12 @@ SubmitVideoRemakeJobResponse Client::submitVideoRemakeJobWithOptions(const Submi
     query["RemakeParams"] = request.getRemakeParams();
   }
 
-  if (!!request.hasUserData()) {
-    query["UserData"] = request.getUserData();
+  if (!!request.hasRemakeType()) {
+    query["RemakeType"] = request.getRemakeType();
   }
 
-  OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "SubmitVideoRemakeJob"},
-    {"version" , "2026-07-07"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , "/"},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "RPC"},
-    {"reqBodyType" , "formData"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<SubmitVideoRemakeJobResponse>();
-}
-
-/**
- * @summary Submits a content understanding and creative script generation task.
- *
- * @description Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
- *
- * @param request SubmitVideoRemakeJobRequest
- * @return SubmitVideoRemakeJobResponse
- */
-SubmitVideoRemakeJobResponse Client::submitVideoRemakeJob(const SubmitVideoRemakeJobRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return submitVideoRemakeJobWithOptions(request, runtime);
-}
-
-/**
- * @summary Submits a video rendering and compositing task.
- *
- * @param request SubmitVideoRenderJobRequest
- * @param runtime runtime options for this request RuntimeOptions
- * @return SubmitVideoRenderJobResponse
- */
-SubmitVideoRenderJobResponse Client::submitVideoRenderJobWithOptions(const SubmitVideoRenderJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasScript()) {
-    query["Script"] = request.getScript();
-  }
-
-  if (!!request.hasSettings()) {
-    query["Settings"] = request.getSettings();
+  if (!!request.hasRenderParams()) {
+    query["RenderParams"] = request.getRenderParams();
   }
 
   if (!!request.hasUserData()) {
@@ -2867,7 +2891,7 @@ SubmitVideoRenderJobResponse Client::submitVideoRenderJobWithOptions(const Submi
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
-    {"action" , "SubmitVideoRenderJob"},
+    {"action" , "SubmitVideoRemakeRenderJob"},
     {"version" , "2026-07-07"},
     {"protocol" , "HTTPS"},
     {"pathname" , "/"},
@@ -2877,24 +2901,26 @@ SubmitVideoRenderJobResponse Client::submitVideoRenderJobWithOptions(const Submi
     {"reqBodyType" , "formData"},
     {"bodyType" , "json"}
   }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<SubmitVideoRenderJobResponse>();
+  return json(callApi(params, req, runtime)).get<SubmitVideoRemakeRenderJobResponse>();
 }
 
 /**
- * @summary Submits a video rendering and compositing task.
+ * @summary Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
  *
- * @param request SubmitVideoRenderJobRequest
- * @return SubmitVideoRenderJobResponse
+ * @description Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
+ *
+ * @param request SubmitVideoRemakeRenderJobRequest
+ * @return SubmitVideoRemakeRenderJobResponse
  */
-SubmitVideoRenderJobResponse Client::submitVideoRenderJob(const SubmitVideoRenderJobRequest &request) {
+SubmitVideoRemakeRenderJobResponse Client::submitVideoRemakeRenderJob(const SubmitVideoRemakeRenderJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return submitVideoRenderJobWithOptions(request, runtime);
+  return submitVideoRemakeRenderJobWithOptions(request, runtime);
 }
 
 /**
- * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+ * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
  *
- * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+ * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
  *
  * @param request SubmitVideoTranslationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2953,9 +2979,9 @@ SubmitVideoTranslationJobResponse Client::submitVideoTranslationJobWithOptions(c
 }
 
 /**
- * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+ * @summary Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
  *
- * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+ * @description Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
  *
  * @param request SubmitVideoTranslationJobRequest
  * @return SubmitVideoTranslationJobResponse

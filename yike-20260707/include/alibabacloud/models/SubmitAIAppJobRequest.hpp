@@ -14,12 +14,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const SubmitAIAppJobRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AppId, appId_);
+      DARABONBA_PTR_TO_JSON(AppVersion, appVersion_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(Inputs, inputs_);
       DARABONBA_PTR_TO_JSON(UserData, userData_);
     };
     friend void from_json(const Darabonba::Json& j, SubmitAIAppJobRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AppId, appId_);
+      DARABONBA_PTR_FROM_JSON(AppVersion, appVersion_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(Inputs, inputs_);
       DARABONBA_PTR_FROM_JSON(UserData, userData_);
@@ -36,12 +38,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appId_ == nullptr
-        && this->clientToken_ == nullptr && this->inputs_ == nullptr && this->userData_ == nullptr; };
+        && this->appVersion_ == nullptr && this->clientToken_ == nullptr && this->inputs_ == nullptr && this->userData_ == nullptr; };
     // appId Field Functions 
     bool hasAppId() const { return this->appId_ != nullptr;};
     void deleteAppId() { this->appId_ = nullptr;};
     inline string getAppId() const { DARABONBA_PTR_GET_DEFAULT(appId_, "") };
     inline SubmitAIAppJobRequest& setAppId(string appId) { DARABONBA_PTR_SET_VALUE(appId_, appId) };
+
+
+    // appVersion Field Functions 
+    bool hasAppVersion() const { return this->appVersion_ != nullptr;};
+    void deleteAppVersion() { this->appVersion_ = nullptr;};
+    inline string getAppVersion() const { DARABONBA_PTR_GET_DEFAULT(appVersion_, "") };
+    inline SubmitAIAppJobRequest& setAppVersion(string appVersion) { DARABONBA_PTR_SET_VALUE(appVersion_, appVersion) };
 
 
     // clientToken Field Functions 
@@ -68,9 +77,11 @@ namespace Models
   protected:
     // The template ID.
     shared_ptr<string> appId_ {};
-    // Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+    // The application version.
+    shared_ptr<string> appVersion_ {};
+    // Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // The task inputs.
+    // The task input.
     shared_ptr<string> inputs_ {};
     // The custom fields.
     shared_ptr<string> userData_ {};

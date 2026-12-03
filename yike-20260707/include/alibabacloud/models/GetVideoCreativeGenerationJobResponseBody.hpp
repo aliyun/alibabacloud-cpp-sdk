@@ -172,7 +172,7 @@ namespace Models
 
 
   protected:
-    // The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+    // The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
     shared_ptr<string> createTime_ {};
     // The error code. This field is returned only when the job status is Failed.
     shared_ptr<string> errorCode_ {};
