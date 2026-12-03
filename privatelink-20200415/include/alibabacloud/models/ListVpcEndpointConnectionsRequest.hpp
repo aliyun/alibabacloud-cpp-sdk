@@ -130,43 +130,43 @@ namespace Models
 
 
   protected:
-    // The state of the endpoint connection. Valid values:
+    // The endpoint connection status. Valid values:
     // 
-    // - **Pending**: The endpoint connection is being modified.
+    // - **Pending**: Being modified.
     // 
-    // - **Connecting**: The endpoint connection is being established.
+    // - **Connecting**: Connecting.
     // 
-    // - **Connected**: The endpoint is connected to the endpoint service.
+    // - **Connected**: Connected.
     // 
-    // - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+    // - **Disconnecting**: Disconnecting.
     // 
-    // - **Disconnected**: The endpoint is disconnected from the endpoint service.
+    // - **Disconnected**: Disconnected.
     // 
-    // - **Deleting**: The endpoint connection is being deleted.
+    // - **Deleting**: Being deleted.
     // 
-    // - **ServiceDeleted**: The corresponding endpoint service is deleted.
+    // - **ServiceDeleted**: The corresponding endpoint service has been deleted.
     shared_ptr<string> connectionStatus_ {};
     // The endpoint ID.
     shared_ptr<string> endpointId_ {};
-    // The ID of the Alibaba Cloud account to which the endpoint belongs.
+    // The ID of the account to which the endpoint belongs.
     shared_ptr<int64_t> endpointOwnerId_ {};
     // The endpoint elastic network interface (ENI) ID.
     shared_ptr<string> eniId_ {};
     // The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used for the next query. Valid values:
-    // - You do not need to specify this parameter for the first query or if no next query is to be sent.
-    // - If a next query is to be sent, set the value to the value of **NextToken** that is returned from the last API call.
+    // Specifies whether to include a token for the next query. Valid values:
+    // - Leave this parameter empty for the first query or if no next query exists.
+    // - If a next query exists, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The region ID of the endpoint connections that you want to query.
+    // The region ID of the endpoint connections to query.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the service resource that is replaced in the smooth migration scenario.
+    // The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
     shared_ptr<string> replacedResourceId_ {};
-    // The ID of the resource group to which the endpoint belongs.
+    // The resource group ID of the endpoint to query.
     shared_ptr<string> resourceGroupId_ {};
     // The service resource ID.
     shared_ptr<string> resourceId_ {};

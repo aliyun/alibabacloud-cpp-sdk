@@ -2,11 +2,13 @@
 #include <alibabacloud/Privatelink20200415.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,52 +19,10 @@ namespace Privatelink20200415
 {
 
 AlibabaCloud::Privatelink20200415::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Privatelink";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"cn-beijing" , "privatelink.cn-beijing.aliyuncs.com"},
-    {"cn-zhengzhou-jva" , "privatelink.cn-zhengzhou-jva.aliyuncs.com"},
-    {"cn-heyuan" , "privatelink.cn-heyuan.aliyuncs.com"},
-    {"cn-zhangjiakou" , "privatelink.cn-zhangjiakou.aliyuncs.com"},
-    {"ap-northeast-2" , "privatelink.ap-northeast-2.aliyuncs.com"},
-    {"ap-northeast-1" , "privatelink.ap-northeast-1.aliyuncs.com"},
-    {"ap-southeast-1" , "privatelink.ap-southeast-1.aliyuncs.com"},
-    {"ap-southeast-2" , "privatelink.ap-southeast-2.aliyuncs.com"},
-    {"ap-southeast-3" , "privatelink.ap-southeast-3.aliyuncs.com"},
-    {"ap-southeast-5" , "privatelink.ap-southeast-5.aliyuncs.com"},
-    {"ap-southeast-6" , "privatelink.ap-southeast-6.aliyuncs.com"},
-    {"ap-southeast-7" , "privatelink.ap-southeast-7.aliyuncs.com"},
-    {"ap-southeast-8" , "privatelink.ap-southeast-8.aliyuncs.com"},
-    {"cn-zhongwei" , "privatelink.cn-zhongwei.aliyuncs.com"},
-    {"cn-wulanchabu" , "privatelink.cn-wulanchabu.aliyuncs.com"},
-    {"cn-qingdao" , "privatelink.cn-qingdao.aliyuncs.com"},
-    {"cn-wuhan-lr" , "privatelink.cn-wuhan-lr.aliyuncs.com"},
-    {"cn-shanghai" , "privatelink.cn-shanghai.aliyuncs.com"},
-    {"cn-hongkong" , "privatelink.cn-hongkong.aliyuncs.com"},
-    {"cn-shenzhen" , "privatelink.cn-shenzhen.aliyuncs.com"},
-    {"cn-nanjing" , "privatelink.cn-nanjing.aliyuncs.com"},
-    {"cn-fuzhou" , "privatelink.cn-fuzhou.aliyuncs.com"},
-    {"cn-chengdu" , "privatelink.cn-chengdu.aliyuncs.com"},
-    {"cn-guangzhou" , "privatelink.cn-guangzhou.aliyuncs.com"},
-    {"cn-huhehaote" , "privatelink.cn-huhehaote.aliyuncs.com"},
-    {"cn-hangzhou" , "privatelink.cn-hangzhou.aliyuncs.com"},
-    {"us-southeast-1" , "privatelink.us-southeast-1.aliyuncs.com"},
-    {"eu-west-1" , "privatelink.eu-west-1.aliyuncs.com"},
-    {"eu-west-2" , "privatelink.eu-west-2.aliyuncs.com"},
-    {"eu-central-1" , "privatelink.eu-central-1.aliyuncs.com"},
-    {"us-east-1" , "privatelink.us-east-1.aliyuncs.com"},
-    {"sa-east-1" , "privatelink.sa-east-1.aliyuncs.com"},
-    {"us-west-1" , "privatelink.us-west-1.aliyuncs.com"},
-    {"na-south-1" , "privatelink.na-south-1.aliyuncs.com"},
-    {"me-east-1" , "privatelink.me-east-1.aliyuncs.com"},
-    {"ap-south-1" , "privatelink.ap-south-1.aliyuncs.com"},
-    {"me-central-1" , "privatelink.me-central-1.aliyuncs.com"},
-    {"cn-shenzhen-finance-1" , "privatelink.cn-shenzhen-finance-1.aliyuncs.com"},
-    {"cn-beijing-finance-1" , "privatelink.cn-beijing-finance-1.aliyuncs.com"},
-    {"cn-shanghai-finance-1" , "privatelink.cn-shanghai-finance-1.aliyuncs.com"},
-    {"cn-wulanchabu-gic-1" , "privatelink.cn-wulanchabu-gic-1.aliyuncs.com"},
-    {"cn-heyuan-acdr-1" , "privatelink.cn-heyuan-acdr-1.aliyuncs.com"},
-    {"cn-north-2-gov-1" , "privatelink.cn-north-2-gov-1.aliyuncs.com"}
-  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("privatelink", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -81,10 +41,10 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds an account ID to the whitelist of an endpoint service.
+ * @summary Adds an account to the service whitelist of an endpoint service.
  *
- * @description - Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
- * - You cannot repeatedly call the **AddUserToVpcEndpointService** operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.
+ * @description - Before adding an account to the service whitelist, ensure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **AddUserToVpcEndpointService** operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.
  *
  * @param request AddUserToVpcEndpointServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -139,10 +99,10 @@ AddUserToVpcEndpointServiceResponse Client::addUserToVpcEndpointServiceWithOptio
 }
 
 /**
- * @summary Adds an account ID to the whitelist of an endpoint service.
+ * @summary Adds an account to the service whitelist of an endpoint service.
  *
- * @description - Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
- * - You cannot repeatedly call the **AddUserToVpcEndpointService** operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.
+ * @description - Before adding an account to the service whitelist, ensure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **AddUserToVpcEndpointService** operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.
  *
  * @param request AddUserToVpcEndpointServiceRequest
  * @return AddUserToVpcEndpointServiceResponse
@@ -155,10 +115,10 @@ AddUserToVpcEndpointServiceResponse Client::addUserToVpcEndpointService(const Ad
 /**
  * @summary Adds a zone to an endpoint.
  *
- * @description - **AddZoneToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the state of the zone.
- *   - If the zone is in the **Creating** state, the zone is being added.
- *   - If the zone is in the Wait state, the zone is added.
- * - You cannot repeatedly call the **AddZoneToVpcEndpoint** operation to add a zone to an endpoint within a specified period of time.
+ * @description - **AddZoneToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the status of the endpoint zone:
+ *     - If the endpoint zone is in the **Creating** state, the endpoint zone is being added.
+ *     - If you can find the zone in the endpoint, the endpoint zone has been added.
+ * - **AddZoneToVpcEndpoint** does not support concurrently adding zones to the same endpoint instance.
  *
  * @param request AddZoneToVpcEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -223,10 +183,10 @@ AddZoneToVpcEndpointResponse Client::addZoneToVpcEndpointWithOptions(const AddZo
 /**
  * @summary Adds a zone to an endpoint.
  *
- * @description - **AddZoneToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the state of the zone.
- *   - If the zone is in the **Creating** state, the zone is being added.
- *   - If the zone is in the Wait state, the zone is added.
- * - You cannot repeatedly call the **AddZoneToVpcEndpoint** operation to add a zone to an endpoint within a specified period of time.
+ * @description - **AddZoneToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the status of the endpoint zone:
+ *     - If the endpoint zone is in the **Creating** state, the endpoint zone is being added.
+ *     - If you can find the zone in the endpoint, the endpoint zone has been added.
+ * - **AddZoneToVpcEndpoint** does not support concurrently adding zones to the same endpoint instance.
  *
  * @param request AddZoneToVpcEndpointRequest
  * @return AddZoneToVpcEndpointResponse
@@ -237,9 +197,9 @@ AddZoneToVpcEndpointResponse Client::addZoneToVpcEndpoint(const AddZoneToVpcEndp
 }
 
 /**
- * @summary Adds a service resource to an endpoint service.
+ * @summary Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.
  *
- * @description - Before you add a service resource to an endpoint service, ensure that the endpoint service is in the **Active** state. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+ * @description - Before you add a service resource to an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
  * - The **AttachResourceToVpcEndpointService** operation does not support concurrently adding service resources to the same endpoint service instance.
  *
  * @param request AttachResourceToVpcEndpointServiceRequest
@@ -299,9 +259,9 @@ AttachResourceToVpcEndpointServiceResponse Client::attachResourceToVpcEndpointSe
 }
 
 /**
- * @summary Adds a service resource to an endpoint service.
+ * @summary Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.
  *
- * @description - Before you add a service resource to an endpoint service, ensure that the endpoint service is in the **Active** state. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+ * @description - Before you add a service resource to an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
  * - The **AttachResourceToVpcEndpointService** operation does not support concurrently adding service resources to the same endpoint service instance.
  *
  * @param request AttachResourceToVpcEndpointServiceRequest
@@ -313,12 +273,12 @@ AttachResourceToVpcEndpointServiceResponse Client::attachResourceToVpcEndpointSe
 }
 
 /**
- * @summary Associates an endpoint with a security group.
+ * @summary Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.
  *
- * @description - **AttachSecurityGroupToVpcEndpoint** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) operation to query the state of the endpoint.
- *   - If the endpoint is in the **Pending** state, the endpoint is being associated with the security group.
- *   - If the endpoint is in the **Active** state, the endpoint is associated with the security group.
- * - You cannot repeatedly call the **AttachSecurityGroupToVpcEndpoint** operation to associate an endpoint with a security group within a specified period of time.
+ * @description - **AttachSecurityGroupToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the status of the endpoint:
+ *     - If the endpoint is in the **Pending** state, the endpoint is being added.
+ *     - If the endpoint is in the **Active** state, the endpoint is added.
+ * - **AttachSecurityGroupToVpcEndpoint** does not support concurrently adding the same endpoint instance to a security group.
  *
  * @param request AttachSecurityGroupToVpcEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -369,12 +329,12 @@ AttachSecurityGroupToVpcEndpointResponse Client::attachSecurityGroupToVpcEndpoin
 }
 
 /**
- * @summary Associates an endpoint with a security group.
+ * @summary Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.
  *
- * @description - **AttachSecurityGroupToVpcEndpoint** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) operation to query the state of the endpoint.
- *   - If the endpoint is in the **Pending** state, the endpoint is being associated with the security group.
- *   - If the endpoint is in the **Active** state, the endpoint is associated with the security group.
- * - You cannot repeatedly call the **AttachSecurityGroupToVpcEndpoint** operation to associate an endpoint with a security group within a specified period of time.
+ * @description - **AttachSecurityGroupToVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the status of the endpoint:
+ *     - If the endpoint is in the **Pending** state, the endpoint is being added.
+ *     - If the endpoint is in the **Active** state, the endpoint is added.
+ * - **AttachSecurityGroupToVpcEndpoint** does not support concurrently adding the same endpoint instance to a security group.
  *
  * @param request AttachSecurityGroupToVpcEndpointRequest
  * @return AttachSecurityGroupToVpcEndpointResponse
@@ -385,7 +345,7 @@ AttachSecurityGroupToVpcEndpointResponse Client::attachSecurityGroupToVpcEndpoin
 }
 
 /**
- * @summary Modifies a resource group.
+ * @summary Changes the resource group.
  *
  * @param request ChangeResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -424,7 +384,7 @@ ChangeResourceGroupResponse Client::changeResourceGroupWithOptions(const ChangeR
 }
 
 /**
- * @summary Modifies a resource group.
+ * @summary Changes the resource group.
  *
  * @param request ChangeResourceGroupRequest
  * @return ChangeResourceGroupResponse
@@ -435,7 +395,7 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary Queries whether PrivateLink is activated.
+ * @summary Calls the CheckProductOpen operation to query whether PrivateLink is activated.
  *
  * @param runtime runtime options for this request RuntimeOptions
  * @return CheckProductOpenResponse
@@ -457,7 +417,7 @@ CheckProductOpenResponse Client::checkProductOpenWithOptions(const Darabonba::Ru
 }
 
 /**
- * @summary Queries whether PrivateLink is activated.
+ * @summary Calls the CheckProductOpen operation to query whether PrivateLink is activated.
  *
  * @return CheckProductOpenResponse
  */
@@ -469,7 +429,9 @@ CheckProductOpenResponse Client::checkProductOpen() {
 /**
  * @summary Creates an endpoint.
  *
- * @description **CreateVpcEndpoint** is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the creation status of the endpoint:
+ * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+ * - If the endpoint is in the **Creating** state, the endpoint is being created.
+ * - If the endpoint is in the **Active** state, the endpoint is created.
  *
  * @param request CreateVpcEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -582,7 +544,9 @@ CreateVpcEndpointResponse Client::createVpcEndpointWithOptions(const CreateVpcEn
 /**
  * @summary Creates an endpoint.
  *
- * @description **CreateVpcEndpoint** is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the creation status of the endpoint:
+ * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+ * - If the endpoint is in the **Creating** state, the endpoint is being created.
+ * - If the endpoint is in the **Active** state, the endpoint is created.
  *
  * @param request CreateVpcEndpointRequest
  * @return CreateVpcEndpointResponse
@@ -596,7 +560,7 @@ CreateVpcEndpointResponse Client::createVpcEndpoint(const CreateVpcEndpointReque
  * @summary Calls the CreateVpcEndpointService operation to create an endpoint service.
  *
  * @description - Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see [Create a load balancer instance](https://help.aliyun.com/document_detail/174064.html).
- * - **CreateVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
+ * - **CreateVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
  *      - If the endpoint service is in the **Creating** state, the endpoint service is being created.
  *      - If the endpoint service is in the **Active** state, the endpoint service is created.
  *
@@ -688,7 +652,7 @@ CreateVpcEndpointServiceResponse Client::createVpcEndpointServiceWithOptions(con
  * @summary Calls the CreateVpcEndpointService operation to create an endpoint service.
  *
  * @description - Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see [Create a load balancer instance](https://help.aliyun.com/document_detail/174064.html).
- * - **CreateVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
+ * - **CreateVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
  *      - If the endpoint service is in the **Creating** state, the endpoint service is being created.
  *      - If the endpoint service is in the **Active** state, the endpoint service is created.
  *
@@ -703,10 +667,10 @@ CreateVpcEndpointServiceResponse Client::createVpcEndpointService(const CreateVp
 /**
  * @summary Deletes an endpoint.
  *
- * @description - Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.
- * - **DeleteVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the status of the endpoint.
- *   - If the endpoint status is **Deleting**, the endpoint is being deleted.
- *   - If the endpoint cannot be queried, the endpoint has been deleted.
+ * @description - Before deleting an endpoint, delete the zones that have been added to the endpoint.
+ * - **DeleteVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the deletion status of the endpoint:
+ *   - If the endpoint is in the **Deleting** state, the endpoint is being deleted.
+ *   - If the specified endpoint cannot be found, the endpoint is deleted.
  *
  * @param request DeleteVpcEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -755,10 +719,10 @@ DeleteVpcEndpointResponse Client::deleteVpcEndpointWithOptions(const DeleteVpcEn
 /**
  * @summary Deletes an endpoint.
  *
- * @description - Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.
- * - **DeleteVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the status of the endpoint.
- *   - If the endpoint status is **Deleting**, the endpoint is being deleted.
- *   - If the endpoint cannot be queried, the endpoint has been deleted.
+ * @description - Before deleting an endpoint, delete the zones that have been added to the endpoint.
+ * - **DeleteVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the deletion status of the endpoint:
+ *   - If the endpoint is in the **Deleting** state, the endpoint is being deleted.
+ *   - If the specified endpoint cannot be found, the endpoint is deleted.
  *
  * @param request DeleteVpcEndpointRequest
  * @return DeleteVpcEndpointResponse
@@ -771,11 +735,11 @@ DeleteVpcEndpointResponse Client::deleteVpcEndpoint(const DeleteVpcEndpointReque
 /**
  * @summary Deletes an endpoint service.
  *
- * @description - Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.
- * - **DeleteVpcEndpointService** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) operation to check whether the endpoint service is deleted.
- *   - If the endpoint service is in the **Deleting** state, the endpoint service is being deleted.
- *   - If the endpoint service cannot be queried, the endpoint service is deleted.
- * - You cannot repeatedly call the **DeleteVpcEndpointService** operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.
+ * @description - Before you delete an endpoint service, disconnect endpoint connections and remove service resources.
+ * - **DeleteVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the deletion status of the endpoint service:
+ *     - If the endpoint service is in the **Deleting** state, the endpoint service is being deleted.
+ *   - If the endpoint service cannot be found, the endpoint service is deleted.
+ * - **DeleteVpcEndpointService** does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.
  *
  * @param request DeleteVpcEndpointServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -824,11 +788,11 @@ DeleteVpcEndpointServiceResponse Client::deleteVpcEndpointServiceWithOptions(con
 /**
  * @summary Deletes an endpoint service.
  *
- * @description - Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.
- * - **DeleteVpcEndpointService** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) operation to check whether the endpoint service is deleted.
- *   - If the endpoint service is in the **Deleting** state, the endpoint service is being deleted.
- *   - If the endpoint service cannot be queried, the endpoint service is deleted.
- * - You cannot repeatedly call the **DeleteVpcEndpointService** operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.
+ * @description - Before you delete an endpoint service, disconnect endpoint connections and remove service resources.
+ * - **DeleteVpcEndpointService** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the deletion status of the endpoint service:
+ *     - If the endpoint service is in the **Deleting** state, the endpoint service is being deleted.
+ *   - If the endpoint service cannot be found, the endpoint service is deleted.
+ * - **DeleteVpcEndpointService** does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.
  *
  * @param request DeleteVpcEndpointServiceRequest
  * @return DeleteVpcEndpointServiceResponse
@@ -839,7 +803,7 @@ DeleteVpcEndpointServiceResponse Client::deleteVpcEndpointService(const DeleteVp
 }
 
 /**
- * @summary Queries the regions that support PrivateLink.
+ * @summary Queries the regions supported by PrivateLink.
  *
  * @param request DescribeRegionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -878,7 +842,7 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
 }
 
 /**
- * @summary Queries the regions that support PrivateLink.
+ * @summary Queries the regions supported by PrivateLink.
  *
  * @param request DescribeRegionsRequest
  * @return DescribeRegionsResponse
@@ -947,10 +911,10 @@ DescribeZonesResponse Client::describeZones(const DescribeZonesRequest &request)
 }
 
 /**
- * @summary Removes a service resource from an endpoint service.
+ * @summary Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.
  *
- * @description - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active** status. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
- * - The **DetachResourceFromVpcEndpointService** operation does not support the concurrent removal of service resources from the same endpoint service instance.
+ * @description - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **DetachResourceFromVpcEndpointService** operation does not support concurrent removal of service resources from the same endpoint service instance.
  *
  * @param request DetachResourceFromVpcEndpointServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1009,10 +973,10 @@ DetachResourceFromVpcEndpointServiceResponse Client::detachResourceFromVpcEndpoi
 }
 
 /**
- * @summary Removes a service resource from an endpoint service.
+ * @summary Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.
  *
- * @description - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active** status. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
- * - The **DetachResourceFromVpcEndpointService** operation does not support the concurrent removal of service resources from the same endpoint service instance.
+ * @description - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active** state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **DetachResourceFromVpcEndpointService** operation does not support concurrent removal of service resources from the same endpoint service instance.
  *
  * @param request DetachResourceFromVpcEndpointServiceRequest
  * @return DetachResourceFromVpcEndpointServiceResponse
@@ -1023,12 +987,13 @@ DetachResourceFromVpcEndpointServiceResponse Client::detachResourceFromVpcEndpoi
 }
 
 /**
- * @summary Disassociates an endpoint from a security group.
+ * @summary Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.
  *
- * @description - **DetachSecurityGroupFromVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to check whether the endpoint is disassociated from the security group.
- *   - If the endpoint is in the **Pending** state, the endpoint is being disassociated from the security group.
- *   - If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.
- * - You cannot repeatedly call the **DetachSecurityGroupFromVpcEndpoint** operation to disassociate an endpoint from a security group within a specified period of time.
+ * @description - **DetachSecurityGroupFromVpcEndpoint** is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the removal status of the endpoint:
+ *     
+ *     - If the endpoint is in the **Pending** state, the endpoint is being removed.
+ *     - If the endpoint cannot be found in the security group, the endpoint has been removed.
+ * - **DetachSecurityGroupFromVpcEndpoint** does not support concurrently removing the same endpoint instance from a security group.
  *
  * @param request DetachSecurityGroupFromVpcEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1079,12 +1044,13 @@ DetachSecurityGroupFromVpcEndpointResponse Client::detachSecurityGroupFromVpcEnd
 }
 
 /**
- * @summary Disassociates an endpoint from a security group.
+ * @summary Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.
  *
- * @description - **DetachSecurityGroupFromVpcEndpoint** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to check whether the endpoint is disassociated from the security group.
- *   - If the endpoint is in the **Pending** state, the endpoint is being disassociated from the security group.
- *   - If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.
- * - You cannot repeatedly call the **DetachSecurityGroupFromVpcEndpoint** operation to disassociate an endpoint from a security group within a specified period of time.
+ * @description - **DetachSecurityGroupFromVpcEndpoint** is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the removal status of the endpoint:
+ *     
+ *     - If the endpoint is in the **Pending** state, the endpoint is being removed.
+ *     - If the endpoint cannot be found in the security group, the endpoint has been removed.
+ * - **DetachSecurityGroupFromVpcEndpoint** does not support concurrently removing the same endpoint instance from a security group.
  *
  * @param request DetachSecurityGroupFromVpcEndpointRequest
  * @return DetachSecurityGroupFromVpcEndpointResponse
@@ -1167,13 +1133,13 @@ DisableVpcEndpointConnectionResponse Client::disableVpcEndpointConnection(const 
 }
 
 /**
- * @summary Closes connections in an endpoint zone.
+ * @summary Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.
  *
- * @description - You can call this operation only when the state of the endpoint is **Connected** and the state of the zone associated with the endpoint is **Connected** or **Migrated**.
- * - **DisableVpcEndpointZoneConnection** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the status of the task.
- *   - If the zone is in the **Disconnecting** state, the task is running.
- *   - If the zone is in the **Disconnected** state, the task is successful.
- * - You cannot repeatedly call the **DisableVpcEndpointZoneConnection** operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.
+ * @description - You can call this operation only when the endpoint connection is in the **Connected** state and the endpoint zone is in the **Connected** or **Migrated** state.
+ * - **DisableVpcEndpointZoneConnection** is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the connection status of the endpoint zone:
+ *     - If the endpoint zone is in the **Disconnecting** state, the connection is being disconnected.
+ *     - If the endpoint zone is in the **Disconnected** state, the connection is disconnected.
+ * - **DisableVpcEndpointZoneConnection** does not support concurrent disconnection requests for the same endpoint instance in the same zone.
  *
  * @param request DisableVpcEndpointZoneConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1232,13 +1198,13 @@ DisableVpcEndpointZoneConnectionResponse Client::disableVpcEndpointZoneConnectio
 }
 
 /**
- * @summary Closes connections in an endpoint zone.
+ * @summary Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.
  *
- * @description - You can call this operation only when the state of the endpoint is **Connected** and the state of the zone associated with the endpoint is **Connected** or **Migrated**.
- * - **DisableVpcEndpointZoneConnection** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the status of the task.
- *   - If the zone is in the **Disconnecting** state, the task is running.
- *   - If the zone is in the **Disconnected** state, the task is successful.
- * - You cannot repeatedly call the **DisableVpcEndpointZoneConnection** operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.
+ * @description - You can call this operation only when the endpoint connection is in the **Connected** state and the endpoint zone is in the **Connected** or **Migrated** state.
+ * - **DisableVpcEndpointZoneConnection** is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the connection status of the endpoint zone:
+ *     - If the endpoint zone is in the **Disconnecting** state, the connection is being disconnected.
+ *     - If the endpoint zone is in the **Disconnected** state, the connection is disconnected.
+ * - **DisableVpcEndpointZoneConnection** does not support concurrent disconnection requests for the same endpoint instance in the same zone.
  *
  * @param request DisableVpcEndpointZoneConnectionRequest
  * @return DisableVpcEndpointZoneConnectionResponse
@@ -1249,12 +1215,12 @@ DisableVpcEndpointZoneConnectionResponse Client::disableVpcEndpointZoneConnectio
 }
 
 /**
- * @summary Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.
+ * @summary Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.
  *
- * @description - **EnableVpcEndpointConnection** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the status of the endpoint service connection:
+ * @description - **EnableVpcEndpointConnection** is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the endpoint service connection status:
  *     - If the connection is in the **Connecting** state, the endpoint service connection is being established.
  *     - If the connection is in the **Connected** state, the endpoint service connection is established.
- * - The **EnableVpcEndpointConnection** operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).
+ * - **EnableVpcEndpointConnection** does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.
  *
  * @param request EnableVpcEndpointConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1313,12 +1279,12 @@ EnableVpcEndpointConnectionResponse Client::enableVpcEndpointConnectionWithOptio
 }
 
 /**
- * @summary Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.
+ * @summary Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.
  *
- * @description - **EnableVpcEndpointConnection** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the status of the endpoint service connection:
+ * @description - **EnableVpcEndpointConnection** is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the endpoint service connection status:
  *     - If the connection is in the **Connecting** state, the endpoint service connection is being established.
  *     - If the connection is in the **Connected** state, the endpoint service connection is established.
- * - The **EnableVpcEndpointConnection** operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).
+ * - **EnableVpcEndpointConnection** does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.
  *
  * @param request EnableVpcEndpointConnectionRequest
  * @return EnableVpcEndpointConnectionResponse
@@ -1407,7 +1373,7 @@ EnableVpcEndpointZoneConnectionResponse Client::enableVpcEndpointZoneConnection(
 }
 
 /**
- * @summary Queries the attributes of an endpoint.
+ * @summary Retrieves the attributes of an endpoint.
  *
  * @param request GetVpcEndpointAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1446,7 +1412,7 @@ GetVpcEndpointAttributeResponse Client::getVpcEndpointAttributeWithOptions(const
 }
 
 /**
- * @summary Queries the attributes of an endpoint.
+ * @summary Retrieves the attributes of an endpoint.
  *
  * @param request GetVpcEndpointAttributeRequest
  * @return GetVpcEndpointAttributeResponse
@@ -1457,7 +1423,7 @@ GetVpcEndpointAttributeResponse Client::getVpcEndpointAttribute(const GetVpcEndp
 }
 
 /**
- * @summary Call `GetVpcEndpointServiceAttribute` to retrieve the properties of an endpoint service in your account.
+ * @summary Queries the attributes of an endpoint service that belongs to the current account.
  *
  * @param request GetVpcEndpointServiceAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1496,7 +1462,7 @@ GetVpcEndpointServiceAttributeResponse Client::getVpcEndpointServiceAttributeWit
 }
 
 /**
- * @summary Call `GetVpcEndpointServiceAttribute` to retrieve the properties of an endpoint service in your account.
+ * @summary Queries the attributes of an endpoint service that belongs to the current account.
  *
  * @param request GetVpcEndpointServiceAttributeRequest
  * @return GetVpcEndpointServiceAttributeResponse
@@ -1507,12 +1473,12 @@ GetVpcEndpointServiceAttributeResponse Client::getVpcEndpointServiceAttribute(co
 }
 
 /**
- * @summary Queries the tags that are added to resources.
+ * @summary Queries the tags that are bound to resources.
  *
- * @description - You must specify **ResourceId.N** or **Tag.N** in the request to specify the object that you want to query.
- * - **Tag.N** is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only **Tag.N.Key**, all tag values that are associated with the specified key are returned. If you specify only **Tag.N.Value**, an error message is returned.
- * - If you specify **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified key-value pairs.
- * - If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.
+ * @description - Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) in the request to determine the objects to query.
+ * - **Tag.N** is a tag of a resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
+ * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.
  *
  * @param request ListTagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1563,12 +1529,12 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
 }
 
 /**
- * @summary Queries the tags that are added to resources.
+ * @summary Queries the tags that are bound to resources.
  *
- * @description - You must specify **ResourceId.N** or **Tag.N** in the request to specify the object that you want to query.
- * - **Tag.N** is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only **Tag.N.Key**, all tag values that are associated with the specified key are returned. If you specify only **Tag.N.Value**, an error message is returned.
- * - If you specify **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified key-value pairs.
- * - If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.
+ * @description - Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) in the request to determine the objects to query.
+ * - **Tag.N** is a tag of a resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
+ * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.
  *
  * @param request ListTagResourcesRequest
  * @return ListTagResourcesResponse
@@ -1665,7 +1631,7 @@ ListVpcEndpointConnectionsResponse Client::listVpcEndpointConnections(const List
 }
 
 /**
- * @summary Queries the security group that is associated with an endpoint.
+ * @summary Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.
  *
  * @param request ListVpcEndpointSecurityGroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1712,7 +1678,7 @@ ListVpcEndpointSecurityGroupsResponse Client::listVpcEndpointSecurityGroupsWithO
 }
 
 /**
- * @summary Queries the security group that is associated with an endpoint.
+ * @summary Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.
  *
  * @param request ListVpcEndpointSecurityGroupsRequest
  * @return ListVpcEndpointSecurityGroupsResponse
@@ -1781,7 +1747,7 @@ ListVpcEndpointServiceResourcesResponse Client::listVpcEndpointServiceResources(
 }
 
 /**
- * @summary Queries the whitelist of an endpoint service.
+ * @summary Queries the service whitelist of an endpoint service.
  *
  * @param request ListVpcEndpointServiceUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1810,6 +1776,10 @@ ListVpcEndpointServiceUsersResponse Client::listVpcEndpointServiceUsersWithOptio
     query["ServiceId"] = request.getServiceId();
   }
 
+  if (!!request.hasUserARN()) {
+    query["UserARN"] = request.getUserARN();
+  }
+
   if (!!request.hasUserId()) {
     query["UserId"] = request.getUserId();
   }
@@ -1836,7 +1806,7 @@ ListVpcEndpointServiceUsersResponse Client::listVpcEndpointServiceUsersWithOptio
 }
 
 /**
- * @summary Queries the whitelist of an endpoint service.
+ * @summary Queries the service whitelist of an endpoint service.
  *
  * @param request ListVpcEndpointServiceUsersRequest
  * @return ListVpcEndpointServiceUsersResponse
@@ -1847,7 +1817,7 @@ ListVpcEndpointServiceUsersResponse Client::listVpcEndpointServiceUsers(const Li
 }
 
 /**
- * @summary Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.
+ * @summary Queries the endpoint services that belong to the current account.
  *
  * @param request ListVpcEndpointServicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1934,7 +1904,7 @@ ListVpcEndpointServicesResponse Client::listVpcEndpointServicesWithOptions(const
 }
 
 /**
- * @summary Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.
+ * @summary Queries the endpoint services that belong to the current account.
  *
  * @param request ListVpcEndpointServicesRequest
  * @return ListVpcEndpointServicesResponse
@@ -1945,7 +1915,7 @@ ListVpcEndpointServicesResponse Client::listVpcEndpointServices(const ListVpcEnd
 }
 
 /**
- * @summary Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.
+ * @summary Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.
  *
  * @param request ListVpcEndpointServicesByEndUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2012,7 +1982,7 @@ ListVpcEndpointServicesByEndUserResponse Client::listVpcEndpointServicesByEndUse
 }
 
 /**
- * @summary Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.
+ * @summary Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.
  *
  * @param request ListVpcEndpointServicesByEndUserRequest
  * @return ListVpcEndpointServicesByEndUserResponse
@@ -2081,7 +2051,7 @@ ListVpcEndpointZonesResponse Client::listVpcEndpointZones(const ListVpcEndpointZ
 }
 
 /**
- * @summary Queries a list of endpoints.
+ * @summary Queries endpoints.
  *
  * @param request ListVpcEndpointsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2168,7 +2138,7 @@ ListVpcEndpointsResponse Client::listVpcEndpointsWithOptions(const ListVpcEndpoi
 }
 
 /**
- * @summary Queries a list of endpoints.
+ * @summary Queries endpoints.
  *
  * @param request ListVpcEndpointsRequest
  * @return ListVpcEndpointsResponse
@@ -2179,7 +2149,9 @@ ListVpcEndpointsResponse Client::listVpcEndpoints(const ListVpcEndpointsRequest 
 }
 
 /**
- * @summary Activates PrivateLink.
+ * @summary Enables the PrivateLink service.
+ *
+ * @description This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.
  *
  * @param request OpenPrivateLinkServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2210,7 +2182,9 @@ OpenPrivateLinkServiceResponse Client::openPrivateLinkServiceWithOptions(const O
 }
 
 /**
- * @summary Activates PrivateLink.
+ * @summary Enables the PrivateLink service.
+ *
+ * @description This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.
  *
  * @param request OpenPrivateLinkServiceRequest
  * @return OpenPrivateLinkServiceResponse
@@ -2221,10 +2195,10 @@ OpenPrivateLinkServiceResponse Client::openPrivateLinkService(const OpenPrivateL
 }
 
 /**
- * @summary Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.
+ * @summary Removes a user account from the service whitelist of an endpoint service.
  *
- * @description - Before removing a user account from the service whitelist, make sure the endpoint service is in the **Active** state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
- * - The **RemoveUserFromVpcEndpointService** operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.
+ * @description - Before removing a user from the service whitelist, make sure that the endpoint service is in the **Active** state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **RemoveUserFromVpcEndpointService** operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.
  *
  * @param request RemoveUserFromVpcEndpointServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2279,10 +2253,10 @@ RemoveUserFromVpcEndpointServiceResponse Client::removeUserFromVpcEndpointServic
 }
 
 /**
- * @summary Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.
+ * @summary Removes a user account from the service whitelist of an endpoint service.
  *
- * @description - Before removing a user account from the service whitelist, make sure the endpoint service is in the **Active** state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
- * - The **RemoveUserFromVpcEndpointService** operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.
+ * @description - Before removing a user from the service whitelist, make sure that the endpoint service is in the **Active** state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+ * - The **RemoveUserFromVpcEndpointService** operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.
  *
  * @param request RemoveUserFromVpcEndpointServiceRequest
  * @return RemoveUserFromVpcEndpointServiceResponse
@@ -2511,7 +2485,7 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 /**
  * @summary Modifies the attributes of an endpoint.
  *
- * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.
+ * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
  *
  * @param request UpdateVpcEndpointAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2588,7 +2562,7 @@ UpdateVpcEndpointAttributeResponse Client::updateVpcEndpointAttributeWithOptions
 /**
  * @summary Modifies the attributes of an endpoint.
  *
- * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.
+ * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
  *
  * @param request UpdateVpcEndpointAttributeRequest
  * @return UpdateVpcEndpointAttributeResponse

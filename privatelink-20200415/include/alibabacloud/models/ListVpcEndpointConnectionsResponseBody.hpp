@@ -174,30 +174,30 @@ namespace Models
 
 
       protected:
-        // The endpoint ENI ID.
+        // The endpoint elastic network interface (ENI) ID.
         shared_ptr<string> eniId_ {};
-        // The ID of the endpoint ENI that is replaced in the smooth migration scenario.
+        // The ID of the endpoint network interface controller (NIC) that is replaced in a smooth migration of EPS resource scenario.
         shared_ptr<string> replacedEniId_ {};
-        // The ID of the service resource that is replaced in the smooth migration scenario.
+        // The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
         shared_ptr<string> replacedResourceId_ {};
         // The service resource ID.
         shared_ptr<string> resourceId_ {};
         // The vSwitch to which the endpoint belongs.
         shared_ptr<string> vSwitchId_ {};
-        // The domain name of the zone.
+        // The zone domain name.
         shared_ptr<string> zoneDomain_ {};
         // The zone ID.
         shared_ptr<string> zoneId_ {};
-        // The state of the zone. Valid values:
-        // - **Creating**: The zone is being created.
-        // - **Wait**: The zone is waiting to be connected.
-        // - **Connected**: The zone is connected.
-        // - **Deleting**: The zone is being deleted.
-        // - **Disconnecting**: The zone is being disconnected.
-        // - **Disconnected**: The zone is disconnected.
-        // - **Connecting**: The zone is being connected.
-        // - **Migrating**: The zone is being migrated.
-        // - **Migrated**: The zone is migrated.
+        // The status of the zone. Valid values:
+        // - **Creating**: Being created.
+        // - **Wait**: Waiting for connection.
+        // - **Connected**: Connected.
+        // - **Deleting**: Being deleted.
+        // - **Disconnecting**: Disconnecting.
+        // - **Disconnected**: Disconnected.
+        // - **Connecting**: Connecting.
+        // - **Migrating**: Being migrated.
+        // - **Migrated**: Migrated.
         shared_ptr<string> zoneStatus_ {};
       };
 
@@ -301,47 +301,47 @@ namespace Models
     protected:
       // The bandwidth of the endpoint connection. Unit: Mbit/s.
       shared_ptr<int32_t> bandwidth_ {};
-      // The state of the endpoint connection. Valid values:
+      // The endpoint connection status. Valid values:
       // 
-      // - **Pending**: The endpoint connection is being modified.
+      // - **Pending**: Being modified.
       // 
-      // - **Connecting**: The endpoint connection is being established.
+      // - **Connecting**: Connecting.
       // 
-      // - **Connected**: The endpoint is connected to the endpoint service.
+      // - **Connected**: Connected.
       // 
-      // - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+      // - **Disconnecting**: Disconnecting.
       // 
-      // - **Disconnected**: The endpoint is disconnected from the endpoint service.
+      // - **Disconnected**: Disconnected.
       // 
-      // - **Deleting**: The endpoint connection is being deleted.
+      // - **Deleting**: Being deleted.
       // 
-      // - **ServiceDeleted**: The corresponding endpoint service is deleted.
+      // - **ServiceDeleted**: The corresponding endpoint service has been deleted.
       shared_ptr<string> connectionStatus_ {};
       // The endpoint ID.
       shared_ptr<string> endpointId_ {};
-      // The ID of the Alibaba Cloud account to which the endpoint belongs.
+      // The ID of the account to which the endpoint belongs.
       shared_ptr<int64_t> endpointOwnerId_ {};
       // The region ID of the endpoint.
       shared_ptr<string> endpointRegionId_ {};
-      // The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+      // The VPC to which the endpoint belongs.
       shared_ptr<string> endpointVpcId_ {};
-      // The time when the connection was modified.
+      // The time when the connection was modified. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
       shared_ptr<string> modifiedTime_ {};
-      // The ID of the resource group to which the endpoint belongs.
+      // The resource group ID of the endpoint.
       shared_ptr<string> resourceGroupId_ {};
-      // Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+      // Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
       // 
-      // - **true**
+      // - **true**: Yes.
       // 
-      // - **false**
+      // - **false**: No.
       shared_ptr<bool> resourceOwner_ {};
       // The endpoint service ID.
       shared_ptr<string> serviceId_ {};
       // The region ID of the endpoint service.
       shared_ptr<string> serviceRegionId_ {};
-      // - Scalability: automatic scaling. In this mode, the bandwidth configured for the endpoint connection does not take effect.
+      // - Scalability: automatic elastic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.
       // 
-      // - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the value of Bandwidth.
+      // - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the Bandwidth value.
       shared_ptr<string> trafficControlMode_ {};
       // The zone information.
       shared_ptr<vector<Connections::Zones>> zones_ {};
@@ -387,17 +387,17 @@ namespace Models
 
 
   protected:
-    // The information about the endpoint connections.
+    // The endpoint connection information.
     shared_ptr<vector<ListVpcEndpointConnectionsResponseBody::Connections>> connections_ {};
     // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used for the next query. Valid values:
-    // - If **NextToken** is empty, no next query is to be sent.
-    // - If a value of **NextToken** is returned, the value is the token that is used for the next query.
+    // Indicates whether a token exists for the next query. Valid values:
+    // - If NextToken is empty, no next query exists.
+    // - If NextToken is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of entries returned in the endpoint connection list.
+    // The total number of entries in the endpoint connection list.
     shared_ptr<string> totalCount_ {};
   };
 

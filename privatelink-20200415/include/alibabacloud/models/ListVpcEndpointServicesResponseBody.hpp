@@ -200,21 +200,17 @@ namespace Models
         // The business status of the region supported by the endpoint service. Valid values:
         // 
         // - **Normal**: Normal.
-        // 
-        // - **FinancialLocked**: Locked due to an overdue payment.
+        // - **FinancialLocked**: Locked due to overdue payment.
         shared_ptr<string> regionBusinessStatus_ {};
         // The status of the region supported by the endpoint service. Valid values:
         // 
-        // - **Pending**: The status is being updated.
-        // 
+        // - **Pending**: The region is being modified.
         // - **Available**: The region is available.
-        // 
         // - **Deleting**: The region is being deleted.
-        // 
         // - **Failed**: The operation failed.
-        // 
         // - **Closed**: The region is closed.
         shared_ptr<string> regionServiceStatus_ {};
+        // **[Deprecated]** This field is deprecated. To obtain the ID of the region supported by the endpoint service, use SupportedRegionId.
         shared_ptr<string> serviceRegionId_ {};
         // The ID of the region supported by the endpoint service.
         shared_ptr<string> supportedRegionId_ {};
@@ -377,59 +373,55 @@ namespace Models
 
 
     protected:
-      // The IP address version. Valid values:
+      // The IP version. Valid values:
       // 
-      // - **IPv4**: IPv4 type.
-      // 
-      // - **DualStack**: Dual-stack type.
+      // - **IPv4**: IPv4.
+      // - **DualStack**: Dual-stack.
       shared_ptr<string> addressIpVersion_ {};
       // Specifies whether to automatically accept endpoint connections. Valid values:
       // 
-      // - **true**: Automatically accept endpoint connections.
+      // - **true**: Automatically accepts endpoint connections.
       // 
-      // - **false**: Do not automatically accept endpoint connections.
+      // - **false**: Does not automatically accept endpoint connections.
       shared_ptr<bool> autoAcceptEnabled_ {};
-      // The default maximum bandwidth. Unit: Mbps.
+      // The default peak bandwidth of the connection. Unit: Mbit/s.
       shared_ptr<int32_t> connectBandwidth_ {};
-      // The time when the endpoint service was created.
+      // The time when the endpoint service was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
-      // The maximum bandwidth of the endpoint connection. Unit: Mbps.
+      // The maximum bandwidth of the endpoint connection. Unit: Mbit/s.
       shared_ptr<int32_t> maxBandwidth_ {};
-      // The minimum bandwidth of the endpoint connection. Unit: Mbps.
+      // The minimum bandwidth of the endpoint connection. Unit: Mbit/s.
       shared_ptr<int32_t> minBandwidth_ {};
       // The payer. Valid values:
       // 
-      // - **Endpoint**: the service consumer.
-      // 
-      // - **EndpointService**: the service provider.
+      // - **Endpoint**: The service consumer.
+      // - **EndpointService**: The service provider.
       shared_ptr<string> payer_ {};
-      // The region where the endpoint service is deployed.
+      // The region to which the endpoint service belongs.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
       // The business status of the endpoint service. Valid values:
       // 
-      // - **Normal**: The endpoint service is running as expected.
+      // - **Normal**: Normal.
       // 
-      // - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+      // - **FinancialLocked**: Locked due to overdue payment.
       shared_ptr<string> serviceBusinessStatus_ {};
       // The description of the endpoint service.
       shared_ptr<string> serviceDescription_ {};
-      // The domain name of the endpoint service.
+      // The service domain name of the endpoint service.
       shared_ptr<string> serviceDomain_ {};
       // The ID of the endpoint service.
       shared_ptr<string> serviceId_ {};
       // The name of the endpoint service.
       shared_ptr<string> serviceName_ {};
-      // The type of the service resource. Valid values:
+      // The service resource type. Valid values:
       // 
-      // - **slb**: The service resource is a CLB instance.
+      // - **slb**: Classic Load Balancer (CLB) for traditional load balancing.
       // 
-      // - **alb**: The service resource is an ALB instance.
-      // 
-      // - **nlb**: The service resource is an NLB instance.
-      // 
-      // - **gwlb**: The service resource is a GWLB instance.
+      // - **alb**: Application Load Balancer (ALB) for application load balancing.
+      // - **nlb**: Network Load Balancer (NLB) for network load balancing.
+      // - **gwlb**: Gateway Load Balancer (GWLB) for gateway load balancing.
       shared_ptr<string> serviceResourceType_ {};
       // The status of the endpoint service. Valid values:
       // 
@@ -441,7 +433,7 @@ namespace Models
       // 
       // - **Deleting**: The endpoint service is being deleted.
       shared_ptr<string> serviceStatus_ {};
-      // Indicates whether the endpoint service supports IPv6. Valid values:
+      // Specifies whether the endpoint service supports IPv6. Valid values:
       // 
       // - **true**: Yes.
       // 
@@ -449,18 +441,16 @@ namespace Models
       shared_ptr<bool> serviceSupportIPv6_ {};
       // The type of the endpoint service. Valid values:
       // 
-      // - **Interface**: an interface endpoint. You can add CLB, ALB, and NLB instances as service resources.
-      // 
-      // - **GatewayLoadBalancer**: a Gateway Load Balancer endpoint. You can add GWLB instances as service resources.
+      // -  **Interface**: The interface endpoint. You can add service resource types such as Classic Load Balancer (CLB) for traditional load balancing, Application Load Balancer (ALB) for application load balancing, and Network Load Balancer (NLB) for network load balancing.
+      // -  **GatewayLoadBalancer**: The Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) for gateway load balancing as a service resource.
       shared_ptr<string> serviceType_ {};
-      // The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from these regions.
+      // The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
       shared_ptr<vector<Services::SupportedRegionSet>> supportedRegionSet_ {};
       // The list of tags.
       shared_ptr<vector<Services::Tags>> tags_ {};
-      // Specifies whether zonal affinity is enabled. Valid values:
+      // Specifies whether zone affinity is supported. Valid values:
       // 
       // - **true**: Yes.
-      // 
       // - **false**: No.
       shared_ptr<bool> zoneAffinityEnabled_ {};
     };
@@ -507,17 +497,15 @@ namespace Models
   protected:
     // The number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token for the next query. Valid values:
-    // 
-    // - If **NextToken** is empty, no further results exist.
-    // 
-    // - If **NextToken** has a value, use it as the starting token for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is to be sent.
+    // - If **NextToken** returns a value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The collection of endpoint services.
+    // The endpoint services.
     shared_ptr<vector<ListVpcEndpointServicesResponseBody::Services>> services_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

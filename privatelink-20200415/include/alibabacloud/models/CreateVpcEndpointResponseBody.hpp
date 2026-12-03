@@ -186,17 +186,36 @@ namespace Models
 
 
   protected:
-    // The protocol version. Valid values:
+    // The IP version. Valid values:
+    // 
+    // - **IPv4**: IPv4 (default).
+    // - **DualStack**: dual-stack.
     shared_ptr<string> addressIpVersion_ {};
-    // The connection bandwidth of the endpoint. Unit: Mbps.
+    // The connection bandwidth of the endpoint. Unit: Mbit/s.
     shared_ptr<int64_t> bandwidth_ {};
     // The endpoint connection status. Valid values:
+    // 
+    // - **Pending**: Updating.
+    // 
+    // - **Connecting**: Connecting.
+    // 
+    // - **Connected**: Connected.
+    // 
+    // - **Disconnecting**: Disconnecting.
+    // 
+    // - **Disconnected**: Disconnected.
+    // 
+    // - **Deleting**: Deleting.
     shared_ptr<string> connectionStatus_ {};
-    // The time when the endpoint was created.
+    // The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
-    // The cross-region bandwidth value of the endpoint. This parameter is applicable only when the endpoint and the endpoint service are in different regions. Unit: Mbps.
+    // The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.
     shared_ptr<int32_t> crossRegionBandwidth_ {};
     // The business status of the endpoint. Valid values:
+    // 
+    // - **Normal**: Normal.
+    // 
+    // - **FinancialLocked**: Locked due to overdue payment.
     shared_ptr<string> endpointBusinessStatus_ {};
     // The description of the endpoint.
     shared_ptr<string> endpointDescription_ {};
@@ -206,7 +225,15 @@ namespace Models
     shared_ptr<string> endpointId_ {};
     // The name of the endpoint.
     shared_ptr<string> endpointName_ {};
-    // The endpoint status. Valid values:
+    // The status of the endpoint. Valid values:
+    // 
+    // - **Creating**: Creating.
+    // 
+    // - **Active**: Active.
+    // 
+    // - **Pending**: Updating.
+    // 
+    // - **Deleting**: Deleting.
     shared_ptr<string> endpointStatus_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -218,7 +245,11 @@ namespace Models
     shared_ptr<string> serviceRegionId_ {};
     // The VPC to which the endpoint belongs.
     shared_ptr<string> vpcId_ {};
-    // Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:
+    // Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
+    // 
+    // - **true**: Yes.
+    // 
+    // - **false**: No.
     shared_ptr<bool> zoneAffinityEnabled_ {};
   };
 

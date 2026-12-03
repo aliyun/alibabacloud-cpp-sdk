@@ -121,9 +121,9 @@ namespace Models
 
 
       protected:
-        // The tag key.
+        // The tag key of the instance.
         shared_ptr<string> key_ {};
-        // The tag value.
+        // The tag value of the instance.
         shared_ptr<string> value_ {};
       };
 
@@ -236,15 +236,13 @@ namespace Models
     protected:
       // The IP version. Valid values:
       // 
-      // - **IPv4**: The service supports IPv4.
-      // 
-      // - **DualStack**: The service supports both IPv4 and IPv6 (dual stack).
+      // - **IPv4**: IPv4.
+      // - **DualStack**: dual-stack.
       shared_ptr<string> addressIpVersion_ {};
-      // Specifies whether connection requests are automatically accepted. Valid values:
+      // Specifies whether to automatically accept endpoint connections. Valid values:
       // 
-      // - **true**: Connection requests are automatically accepted.
-      // 
-      // - **false**: Connection requests must be manually accepted.
+      // - **true**: automatically accepts endpoint connections.
+      // - **false**: does not automatically accept endpoint connections.
       shared_ptr<bool> autoAcceptEnabled_ {};
       // The payer. Valid values:
       // 
@@ -254,40 +252,40 @@ namespace Models
       shared_ptr<string> payer_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The domain name of the endpoint service.
+      // The domain name of the endpoint service that can be associated when you create an endpoint.
       shared_ptr<string> serviceDomain_ {};
-      // The ID of the endpoint service.
+      // The ID of the endpoint service that can be associated when you create an endpoint.
       shared_ptr<string> serviceId_ {};
-      // The name of the endpoint service.
+      // The name of the endpoint service that can be associated when you create an endpoint.
       shared_ptr<string> serviceName_ {};
-      // The service resource type.
+      // The service resource type. Valid values:
       // 
-      // - **slb**: A Classic Load Balancer (CLB) instance.
-      // 
-      // - **alb**: An Application Load Balancer (ALB) instance.
-      // 
-      // - **nlb**: A Network Load Balancer (NLB) instance.
+      // - **slb**: Classic Load Balancer (CLB).
+      // - **alb**: Application Load Balancer (ALB).
+      // - **nlb**: Network Load Balancer (NLB).
+      // - **gwlb**: Gateway Load Balancer (GWLB).
       shared_ptr<string> serviceResourceType_ {};
       // Specifies whether the endpoint service supports IPv6. Valid values:
       // 
-      // - **true**: The endpoint service supports IPv6.
+      // - **true**: yes.
       // 
-      // - **false**: The endpoint service does not support IPv6.
+      // - **false**: no.
       shared_ptr<bool> serviceSupportIPv6_ {};
-      // The type of the endpoint service.
+      // The endpoint type. Valid values:
       // 
-      // The value is always **Interface**. This indicates an interface endpoint where you can add service resources such as Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB).
+      // - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+      // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
       shared_ptr<string> serviceType_ {};
-      // A list of tags.
+      // The list of tags.
       shared_ptr<vector<Services::Tags>> tags_ {};
+      // Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.
       shared_ptr<bool> vpcEndpointPolicySupported_ {};
-      // Specifies whether zone affinity is enabled. Valid values:
+      // Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:
       // 
-      // - **true**: Zone affinity is enabled.
-      // 
-      // - **false**: Zone affinity is disabled.
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> zoneAffinityEnabled_ {};
-      // The zones where the endpoint service is available.
+      // The zones of the endpoint service that can be associated when you create an endpoint.
       shared_ptr<vector<string>> zones_ {};
     };
 
@@ -333,11 +331,9 @@ namespace Models
   protected:
     // The number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. Valid values:
-    // 
-    // - If this parameter is empty, all results have been returned.
-    // 
-    // - If a value is returned, use it in a subsequent request to retrieve the next page of results.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

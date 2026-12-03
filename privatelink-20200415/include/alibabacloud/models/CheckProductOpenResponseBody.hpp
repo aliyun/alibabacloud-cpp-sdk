@@ -50,9 +50,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether PrivateLink is activated.
+    // The activation status of PrivateLink.
     // 
-    // Only **true** is returned. The value indicates that PrivateLink is activated.
+    // The value can only be **true**, which indicates that PrivateLink is activated.
     shared_ptr<bool> success_ {};
   };
 

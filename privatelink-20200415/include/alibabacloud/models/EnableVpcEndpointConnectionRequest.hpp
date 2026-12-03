@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The bandwidth of the endpoint connection. Unit: Mbit/s.
     // 
-    // > The valid values vary depending on the service resource type:
+    // > The valid values vary based on the service resource type:
     // > - NLB: 100 to 50000.
     // > - ALB: 100 to 25000.
     // > - CLB: 100 to 10240. Default value: 3072.
@@ -104,21 +104,21 @@ namespace Models
     shared_ptr<int32_t> bandwidth_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the value, but you must ensure that it is unique among different requests. **ClientToken** can contain only ASCII characters.
+    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
     // 
-    // - **true**: performs only a dry run. The system checks the request for potential issues, including missing required parameters, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
     // 
-    // - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the connection request is accepted.
+    // - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the endpoint connection request is accepted.
     shared_ptr<bool> dryRun_ {};
     // The endpoint ID.
     // 
     // This parameter is required.
     shared_ptr<string> endpointId_ {};
-    // The region ID of the endpoint connection to be accepted.
+    // The region ID of the endpoint connection to accept.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region IDs.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -126,13 +126,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> serviceId_ {};
-    // - Scalability: automatic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.
+    // - Scalability: automatic scaling. In this pattern, the bandwidth settings for the endpoint connection do not take effect.
     // 
-    // - BandwidthLimit: supports setting a bandwidth upper limit for the endpoint connection. The bandwidth upper limit is the value of Bandwidth.
+    // - BandwidthLimit: supports settings a bandwidth limit for the endpoint connection. The bandwidth limit is the Bandwidth value.
     //  
-    // >- When the service resource is NLB, TrafficControlMode is set to Scalability by default. You can set it to BandwidthLimit and modify the value of Bandwidth to provide a bandwidth upper limit.
-    // >- When the service resource is CLB, TrafficControlMode can only be set to BandwidthLimit, which indicates that the service provider provides default bandwidth throttling for each endpoint.
-    // > - When the service resource is GWLB, TrafficControlMode can only be set to Scalability.
+    // >- When the service resource is NLB, TrafficControlMode is set to Scalability by default. You can set it to BandwidthLimit and modify the Bandwidth value to set a bandwidth limit.
+    // >- When the service resource is CLB, TrafficControlMode supports only BandwidthLimit, which indicates that the service consumer provides a default bandwidth limit for each endpoint.
+    // > - When the service resource is GWLB, TrafficControlMode supports only Scalability.
     shared_ptr<string> trafficControlMode_ {};
   };
 

@@ -114,7 +114,7 @@ namespace Models
     protected:
       // The business status of the region supported by the endpoint service. Valid values:
       // 
-      // - **Normal**: normal.
+      // - **Normal**: Normal.
       // - **FinancialLocked**: financial lock.
       shared_ptr<string> regionBusinessStatus_ {};
       // The status of the region supported by the endpoint service. Valid values:
@@ -125,8 +125,9 @@ namespace Models
       // - **Failed**: failed.
       // - **Closed**: closed.
       shared_ptr<string> regionServiceStatus_ {};
+      // **[Deprecated]** The region ID supported by the endpoint service. Use SupportedRegionId instead.
       shared_ptr<string> serviceRegionId_ {};
-      // The ID of the region supported by the endpoint service.
+      // The ID of a region supported by the endpoint service.
       shared_ptr<string> supportedRegionId_ {};
     };
 
@@ -245,7 +246,7 @@ namespace Models
     // - **true**: The endpoint service automatically accepts endpoint connections.
     // - **false**: The endpoint service does not automatically accept endpoint connections.
     shared_ptr<bool> autoAcceptEnabled_ {};
-    // The time when the endpoint service was created.
+    // The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
     shared_ptr<string> createTime_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -253,7 +254,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The business status of the endpoint service. Valid values:
     // 
-    // - **Normal**: normal.
+    // - **Normal**: Normal.
     // 
     // - **FinancialLocked**: financial lock.
     shared_ptr<string> serviceBusinessStatus_ {};
@@ -281,7 +282,7 @@ namespace Models
     // 
     // - **false**: not supported.
     shared_ptr<bool> serviceSupportIPv6_ {};
-    // The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
+    // The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
     shared_ptr<vector<CreateVpcEndpointServiceResponseBody::SupportedRegionSet>> supportedRegionSet_ {};
     // Indicates whether zone affinity is supported for the endpoint domain name of the endpoint service. Valid values:
     // 

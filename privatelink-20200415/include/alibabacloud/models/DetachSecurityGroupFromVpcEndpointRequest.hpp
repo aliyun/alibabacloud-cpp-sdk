@@ -77,23 +77,21 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** value can contain only ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-    // 
-    // - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // 
-    // - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+    // Specifies whether to perform a dry run. Valid values:
+    // - **true**: performs a dry run without actually removing the endpoint from the security group. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
+    // - **false** (default): performs a dry run and sends the request. If the check passes, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
-    // The ID of the endpoint that you want to disassociate from the security group.
+    // The ID of the endpoint that you want to remove from the security group.
     // 
     // This parameter is required.
     shared_ptr<string> endpointId_ {};
-    // The region ID of the endpoint that you want to disassociate from the security group. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+    // The region ID of the endpoint that you want to remove from the security group. You can call [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the security group from which you want to disassociate the endpoint.
+    // The ID of the security group from which you want to remove the endpoint.
     // 
     // This parameter is required.
     shared_ptr<string> securityGroupId_ {};

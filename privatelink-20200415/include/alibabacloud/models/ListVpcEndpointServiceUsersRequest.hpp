@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ServiceId, serviceId_);
+      DARABONBA_PTR_TO_JSON(UserARN, userARN_);
       DARABONBA_PTR_TO_JSON(UserId, userId_);
       DARABONBA_PTR_TO_JSON(UserListType, userListType_);
     };
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ServiceId, serviceId_);
+      DARABONBA_PTR_FROM_JSON(UserARN, userARN_);
       DARABONBA_PTR_FROM_JSON(UserId, userId_);
       DARABONBA_PTR_FROM_JSON(UserListType, userListType_);
     };
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->maxResults_ == nullptr
-        && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->serviceId_ == nullptr && this->userId_ == nullptr && this->userListType_ == nullptr; };
+        && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->serviceId_ == nullptr && this->userARN_ == nullptr && this->userId_ == nullptr
+        && this->userListType_ == nullptr; };
     // maxResults Field Functions 
     bool hasMaxResults() const { return this->maxResults_ != nullptr;};
     void deleteMaxResults() { this->maxResults_ = nullptr;};
@@ -69,6 +72,13 @@ namespace Models
     inline ListVpcEndpointServiceUsersRequest& setServiceId(string serviceId) { DARABONBA_PTR_SET_VALUE(serviceId_, serviceId) };
 
 
+    // userARN Field Functions 
+    bool hasUserARN() const { return this->userARN_ != nullptr;};
+    void deleteUserARN() { this->userARN_ = nullptr;};
+    inline string getUserARN() const { DARABONBA_PTR_GET_DEFAULT(userARN_, "") };
+    inline ListVpcEndpointServiceUsersRequest& setUserARN(string userARN) { DARABONBA_PTR_SET_VALUE(userARN_, userARN) };
+
+
     // userId Field Functions 
     bool hasUserId() const { return this->userId_ != nullptr;};
     void deleteUserId() { this->userId_ = nullptr;};
@@ -84,27 +94,30 @@ namespace Models
 
 
   protected:
-    // The number of entries to return on each page. Valid values: **1 to 50**. Default value: **50**.
+    // The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
-    // 
-    // - If a next request is to be performed, set the value to the value of **NextToken** that is returned from the last call.
+    // The token for the next query. Valid values:
+    // - If this is the first query or no next query is required, leave this parameter empty.
+    // - If a next query is required, set this parameter to the **NextToken** value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The region ID of the endpoint service that you want to query.
-    // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+    // The region ID of the endpoint service to query. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The endpoint service ID.
+    // The ID of the endpoint service.
     // 
     // This parameter is required.
     shared_ptr<string> serviceId_ {};
-    // The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+    // Retrieves the service whitelist by Alibaba Cloud account ARN. This parameter takes effect only when UserListType is set to UserARNs. If you do not specify this parameter, all service whitelist entries in the UserARN format are returned. Valid values:
+    // - *
+    // - acs:ram:*:<Alibaba Cloud account UID>:*
+    // Note: If you enter an Alibaba Cloud account UID for UserARN, the system automatically converts it to the ARN format. For example, if you enter 1234567890, the system automatically converts it to acs:ram:*:1234567890:*.
+    shared_ptr<string> userARN_ {};
+    // Retrieves the service whitelist by Alibaba Cloud account UID. This parameter takes effect only when UserListType is set to Users. If you do not specify this parameter, all service whitelist entries in the UID format are returned.
     shared_ptr<int64_t> userId_ {};
-    // The type of the user list in the whitelist of the endpoint service.
+    // The type of the service whitelist. We recommend that you use UserARNs. Valid values:
+    // - Users: Filters by user ID and returns the Users list. This is the default value.
+    // - UserARNs: Filters by user ARN and returns the UserARNs list.
     shared_ptr<string> userListType_ {};
   };
 

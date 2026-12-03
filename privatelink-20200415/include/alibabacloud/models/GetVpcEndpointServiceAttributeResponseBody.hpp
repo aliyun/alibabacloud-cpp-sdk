@@ -128,26 +128,22 @@ namespace Models
 
 
     protected:
-      // The business status of the endpoint service in the supported region. Valid values:
+      // The business status of the region supported by the endpoint service. Valid values:
       // 
-      // - **Normal**: The service is operating normally in the supported region.
-      // 
-      // - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+      // - **Normal**: Normal.
+      // - **FinancialLocked**: Locked due to overdue payments.
       shared_ptr<string> regionBusinessStatus_ {};
-      // The status of the endpoint service in the supported region. Valid values:
+      // The status of the region supported by the endpoint service. Valid values:
       // 
-      // - **Pending**: The supported region is being modified.
-      // 
-      // - **Available**: The service is available in the supported region.
-      // 
-      // - **Deleting**: The supported region is being deleted.
-      // 
-      // - **Failed**: The service failed to be deployed in the supported region.
-      // 
-      // - **Closed**: The endpoint service is not available in the supported region.
+      // - **Pending**: Updating.
+      // - **Available**: Available.
+      // - **Deleting**: Deleting.
+      // - **Failed**: Failed.
+      // - **Closed**: Closed.
       shared_ptr<string> regionServiceStatus_ {};
+      // **[Deprecated]** This field is deprecated. To obtain the ID of the region supported by the endpoint service, refer to SupportedRegionId.
       shared_ptr<string> serviceRegionId_ {};
-      // The ID of the supported region.
+      // The ID of the region supported by the endpoint service.
       shared_ptr<string> supportedRegionId_ {};
     };
 
@@ -316,93 +312,85 @@ namespace Models
 
 
   protected:
-    // The IP address version. Valid values:
+    // The IP version. Valid values:
     // 
-    // - **IPv4**: The IPv4 address family.
-    // 
-    // - **DualStack**: The dual stack IP address family.
+    // - **IPv4**: IPv4.
+    // - **DualStack**: Dual-stack.
     shared_ptr<string> addressIpVersion_ {};
     // Specifies whether to automatically accept endpoint connections. Valid values:
     // 
-    // - **true**: Endpoint connections are automatically accepted.
+    // - **true**: Automatically accepts endpoint connections.
     // 
-    // - **false**: Endpoint connections are not automatically accepted.
+    // - **false**: Does not automatically accept endpoint connections.
     shared_ptr<bool> autoAcceptEnabled_ {};
-    // The default maximum bandwidth of an endpoint connection, in Mbps. Valid values are **100 to 10,240**.
+    // The default connection bandwidth. Unit: Mbps. Valid values: **100 to 10240**.
     shared_ptr<int32_t> connectBandwidth_ {};
-    // The time the service was created.
+    // The time when the endpoint service was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
-    // The maximum bandwidth of the endpoint connection, in Mbps.
+    // The maximum bandwidth of the endpoint connection. Unit: Mbps.
     shared_ptr<int32_t> maxBandwidth_ {};
-    // The minimum bandwidth of the endpoint connection, in Mbps.
+    // The minimum bandwidth of the endpoint connection. Unit: Mbps.
     shared_ptr<int32_t> minBandwidth_ {};
-    // The party that pays for the service. Valid values:
+    // The payer. Valid values:
     // 
     // - **Endpoint**: The service consumer.
-    // 
     // - **EndpointService**: The service provider.
     shared_ptr<string> payer_ {};
-    // The region where the service is deployed.
+    // The region to which the endpoint service belongs.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The business status of the service. Valid values:
+    // The business status of the endpoint service. Valid values:
     // 
-    // - **Normal**: The service is operating normally.
+    // - **Normal**: Normal.
     // 
-    // - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+    // - **FinancialLocked**: Locked due to overdue payments.
     shared_ptr<string> serviceBusinessStatus_ {};
-    // The description of the service.
+    // The description of the endpoint service.
     shared_ptr<string> serviceDescription_ {};
-    // The domain name of the service.
+    // The service domain name of the endpoint service.
     shared_ptr<string> serviceDomain_ {};
-    // The ID of the service.
+    // The ID of the endpoint service.
     shared_ptr<string> serviceId_ {};
-    // The name of the service.
+    // The name of the endpoint service.
     shared_ptr<string> serviceName_ {};
-    // The type of the service resource. Valid values:
+    // The service resource type. Valid values:
     // 
-    // - **slb**: The service resource is a Classic Load Balancer (CLB).
-    // 
-    // - **alb**: The service resource is an Application Load Balancer (ALB).
-    // 
-    // - **nlb**: The service resource is a Network Load Balancer (NLB).
-    // 
-    // - **gwlb**: The service resource is a Gateway Load Balancer (GWLB).
+    // - **slb**: The service resource type is Classic Load Balancer (CLB).
+    // - **alb**: The service resource type is Application Load Balancer (ALB).
+    // - **nlb**: The service resource type is Network Load Balancer (NLB).
+    // - **gwlb**: The service resource type is Gateway Load Balancer (GWLB).
     shared_ptr<string> serviceResourceType_ {};
-    // The status of the service. Valid values:
+    // The status of the endpoint service. Valid values:
     // 
-    // - **Creating**: The service is being created.
+    // - **Creating**: Creating.
     // 
-    // - **Pending**: The service is being updated.
+    // - **Pending**: Updating.
     // 
-    // - **Active**: The service is available.
+    // - **Active**: Active.
     // 
-    // - **Deleting**: The service is being deleted.
+    // - **Deleting**: Deleting.
     shared_ptr<string> serviceStatus_ {};
-    // Specifies whether the service supports IPv6. Valid values:
+    // Specifies whether the endpoint service supports IPv6. Valid values:
     // 
-    // - **true**: The service supports IPv6.
-    // 
-    // - **false** (default): The service does not support IPv6.
+    // - **true**: Yes.
+    // - **false** (default): No.
     shared_ptr<bool> serviceSupportIPv6_ {};
-    // The endpoint type.
+    // The endpoint type. Valid values:
     // 
-    // - **Interface**: An interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) instances as service resources.
-    // 
-    // - **GatewayLoadBalancer**: A gateway endpoint. You can add Gateway Load Balancer (GWLB) instances as service resources.
+    // - **Interface**: Interface endpoint. You can add service resource types such as Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB).
+    // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) as a service resource.
     shared_ptr<string> serviceType_ {};
-    // The regions where the service is supported. Service consumers can create endpoint connections to the service from these regions.
+    // The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
     shared_ptr<vector<GetVpcEndpointServiceAttributeResponseBody::SupportedRegionSet>> supportedRegionSet_ {};
-    // Specifies whether zone affinity is enabled. Valid values:
+    // Specifies whether zone affinity is enabled for the endpoint domain name. Valid values:
     // 
-    // - **true** (default): Zone affinity is enabled.
-    // 
-    // - **false**: Zone affinity is disabled.
+    // - **true** (default): Yes.
+    // - **false**: No.
     shared_ptr<bool> zoneAffinityEnabled_ {};
-    // The zones where the service is available.
+    // The list of zones to which the service resources belong.
     shared_ptr<vector<string>> zones_ {};
   };
 

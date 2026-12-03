@@ -71,23 +71,23 @@ namespace Models
     // Set CrossRegion to true and use it together with CrossRegionSide in the following scenarios:
     // - **As a service consumer**: You need to create a cross-region endpoint to connect to an endpoint service in another region. To query the zones in the current region that support cross-region endpoints, set CrossRegion to true and CrossRegionSide to Endpoint.
     // 
-    // - **As a service provider**: You need to share your endpoint service across regions with service consumers in other regions. To query the zones in the current region that support cross-region sharing, set CrossRegion to true and CrossRegionSide to EndpointService.
+    // - **As a service provider**: You need to share an endpoint service across regions with service consumers in other regions. To query the zones in the current region that support cross-region sharing, set CrossRegion to true and CrossRegionSide to EndpointService.
     shared_ptr<bool> crossRegion_ {};
-    // Specifies whether to query the active zone support for the initiator side or the service side in a cross-region connection. Valid values:
+    // Specifies whether to query the zone active status for the initiator side or the service side in a cross-region connection. Valid values:
     // - **Endpoint** (default): endpoint.
     // - **EndpointService**: endpoint service.
     // 
     // > This parameter takes effect only when CrossRegion is set to true.
     shared_ptr<string> crossRegionSide_ {};
-    // The ID of the region where the zones reside. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+    // The region ID of the zones. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The zone availability of PrivateLink in a region depends on the backend EPS resource type. You can specify the EPS resource type when querying the list of zones supported by PrivateLink. Valid values:
+    // The zone active status of PrivateLink in a region depends on the EPS resource type. You can specify the EPS resource type when querying the list of zones supported by PrivateLink. Valid values:
     // 
-    // - **slb** (default): the EPS resource type is Classic Load Balancer (CLB).
-    // - **alb**: the EPS resource type is Application Load Balancer (ALB).
-    // - **nlb**: the EPS resource type is Network Load Balancer (NLB).
+    // - **slb** (default): the EPS resource type is Classic Load Balancing (CLB).
+    // - **alb**: the EPS resource type is Application Load Balancing (ALB).
+    // - **nlb**: the EPS resource type is Network Load Balancing (NLB).
     // - **gwlb**: the EPS resource type is Gateway Load Balancer (GWLB).
     shared_ptr<string> serviceResourceType_ {};
   };

@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
       DARABONBA_PTR_TO_JSON(UserARNs, userARNs_);
+      DARABONBA_PTR_TO_JSON(UserListType, userListType_);
       DARABONBA_PTR_TO_JSON(Users, users_);
     };
     friend void from_json(const Darabonba::Json& j, ListVpcEndpointServiceUsersResponseBody& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(TotalCount, totalCount_);
       DARABONBA_PTR_FROM_JSON(UserARNs, userARNs_);
+      DARABONBA_PTR_FROM_JSON(UserListType, userListType_);
       DARABONBA_PTR_FROM_JSON(Users, users_);
     };
     ListVpcEndpointServiceUsersResponseBody() = default ;
@@ -68,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+      // The Alibaba Cloud account ID in the service whitelist.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -100,12 +102,13 @@ namespace Models
 
 
     protected:
-      // The whitelist in the format of ARN.
+      // The user whitelist entry in the ARN format.
       shared_ptr<string> userARN_ {};
     };
 
     virtual bool empty() const override { return this->maxResults_ == nullptr
-        && this->nextToken_ == nullptr && this->requestId_ == nullptr && this->totalCount_ == nullptr && this->userARNs_ == nullptr && this->users_ == nullptr; };
+        && this->nextToken_ == nullptr && this->requestId_ == nullptr && this->totalCount_ == nullptr && this->userARNs_ == nullptr && this->userListType_ == nullptr
+        && this->users_ == nullptr; };
     // maxResults Field Functions 
     bool hasMaxResults() const { return this->maxResults_ != nullptr;};
     void deleteMaxResults() { this->maxResults_ = nullptr;};
@@ -143,6 +146,13 @@ namespace Models
     inline ListVpcEndpointServiceUsersResponseBody& setUserARNs(vector<ListVpcEndpointServiceUsersResponseBody::UserARNs> && userARNs) { DARABONBA_PTR_SET_RVALUE(userARNs_, userARNs) };
 
 
+    // userListType Field Functions 
+    bool hasUserListType() const { return this->userListType_ != nullptr;};
+    void deleteUserListType() { this->userListType_ = nullptr;};
+    inline string getUserListType() const { DARABONBA_PTR_GET_DEFAULT(userListType_, "") };
+    inline ListVpcEndpointServiceUsersResponseBody& setUserListType(string userListType) { DARABONBA_PTR_SET_VALUE(userListType_, userListType) };
+
+
     // users Field Functions 
     bool hasUsers() const { return this->users_ != nullptr;};
     void deleteUsers() { this->users_ = nullptr;};
@@ -153,21 +163,23 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on each page.
+    // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If no value is returned for **NextToken**, no next requests are performed.
-    // 
-    // - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is required.
+    // - If **NextToken** has a return value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
-    // The whitelists in the format of Aliyun Resource Name (ARN).
+    // The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.
     shared_ptr<vector<ListVpcEndpointServiceUsersResponseBody::UserARNs>> userARNs_ {};
-    // The Alibaba Cloud accounts in the whitelist of the endpoint service.
+    // The type of the service whitelist. Valid values:
+    // - Users: Returns only the Users list.
+    // - UserARNs: Returns only the UserARNs list.
+    shared_ptr<string> userListType_ {};
+    // The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.
     shared_ptr<vector<ListVpcEndpointServiceUsersResponseBody::Users>> users_ {};
   };
 

@@ -57,19 +57,19 @@ namespace Models
 
 
   protected:
-    // The resource group ID.
+    // The ID of the target resource group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};
-    // The resource IDs. You can specify up to 50 resource IDs.
+    // The ID of the PrivateLink resource for which you want to change the resource group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
-    // The type of resource. Valid values:
+    // The resource type. Valid values:
     // 
-    // - **VpcEndpoint**: endpoint
+    // - **VpcEndpoint** (default): endpoint.
     // 
-    // - **VpcEndpointService**: endpoint service
+    // - **VpcEndpointService**: endpoint service.
     shared_ptr<string> resourceType_ {};
   };
 

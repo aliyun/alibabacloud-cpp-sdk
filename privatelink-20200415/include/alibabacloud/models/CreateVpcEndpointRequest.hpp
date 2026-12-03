@@ -125,10 +125,14 @@ namespace Models
 
     protected:
       // The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+      // > You can specify this parameter only when the AddressIpVersion property is set to DualStack.
       shared_ptr<string> ipv6Address_ {};
-      // The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI).
+      // The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
+      // You can configure settings for up to 10 vSwitches.
       shared_ptr<string> vSwitchId_ {};
       // The zone of the endpoint.
+      // 
+      // You can specify up to 10 zones.
       shared_ptr<string> zoneId_ {};
       // The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
       shared_ptr<string> ip_ {};
@@ -330,31 +334,60 @@ namespace Models
 
 
   protected:
-    // The protocol version. Valid values:
+    // The IP version. Valid values:
+    // 
+    // - **IPv4**: IPv4 (default).
+    // - **DualStack**: dual-stack.
+    // > For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
     shared_ptr<string> addressIpVersion_ {};
     // The client token that is used to ensure the idempotence of the request.
+    // 
+    // You can generate the parameter value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // The cross-region bandwidth value. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbps. Valid values:
+    // The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
+    // 
+    // - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.
+    // - **Minimum value**: 100.
+    // - **Maximum value**: Subject to the quota of the current account. For more information, see the [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits) section.
+    // > To specify this parameter, make sure that you are creating a cross-region endpoint.
     shared_ptr<int32_t> crossRegionBandwidth_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - **true**: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
     shared_ptr<bool> dryRun_ {};
     // The description of the endpoint.
+    // 
+    // The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> endpointDescription_ {};
     // The name of the endpoint.
+    // 
+    // The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
     shared_ptr<string> endpointName_ {};
     // The endpoint type. Valid values:
+    // 
+    // - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.
+    // 
+    // - **Reverse**: reverse endpoint. You can add a VPC NAT gateway as a service resource.
+    // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.
+    // 
+    // > Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.
     shared_ptr<string> endpointType_ {};
-    // The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+    // The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
     shared_ptr<string> policyDocument_ {};
-    // Specifies whether to enable managed protection. This parameter takes effect only when the request is made by using Security Token Service (STS). Valid values:
+    // Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
+    //  
+    // - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+    // - **false** (default): Disabled.
     shared_ptr<bool> protectedEnabled_ {};
     // The region ID of the endpoint.
+    // 
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The security groups that are associated with the endpoint elastic network interface (ENI).
+    // The list of security groups associated with the endpoint elastic network interface (ENI).
     shared_ptr<vector<string>> securityGroupId_ {};
     // The endpoint service that is associated with the endpoint.
     shared_ptr<string> serviceId_ {};
@@ -362,17 +395,20 @@ namespace Models
     shared_ptr<string> serviceName_ {};
     // The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.
     shared_ptr<string> serviceRegionId_ {};
-    // The tags.
+    // The list of tags.
     shared_ptr<vector<CreateVpcEndpointRequest::Tag>> tag_ {};
     // The VPC to which the endpoint belongs.
     // 
     // This parameter is required.
     shared_ptr<string> vpcId_ {};
-    // The endpoint zones.
+    // The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.
     shared_ptr<vector<CreateVpcEndpointRequest::Zone>> zone_ {};
-    // Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:
+    // Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:
+    // 
+    // - **true**: Yes.
+    // - **false** (default): No.
     shared_ptr<bool> zoneAffinityEnabled_ {};
-    // The number of private IP addresses for the ENI in each zone. Set the value to **1**.
+    // The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
     shared_ptr<int64_t> zonePrivateIpAddressCount_ {};
   };
 

@@ -259,77 +259,79 @@ namespace Models
 
 
   protected:
-    // The protocol version. Valid values:
+    // The IP version. Valid values:
     // 
     // - **IPv4**: IPv4.
-    // - **DualStack**: dual-stack.
+    // 
+    // - **DualStack**: Dual-stack.
     shared_ptr<string> addressIpVersion_ {};
-    // The bandwidth of the endpoint connection. Unit: Mbps.
+    // The connection bandwidth of the endpoint. Unit: Mbit/s.
     shared_ptr<int32_t> bandwidth_ {};
     // The endpoint connection status. Valid values:
     // 
-    // - **Pending**: being modified.
+    // - **Pending**: The endpoint is being modified.
     // 
-    // - **Connecting**: connecting.
+    // - **Connecting**: The endpoint is being connected.
     // 
-    // - **Connected**: connected.
+    // - **Connected**: The endpoint is connected.
     // 
-    // - **Disconnecting**: disconnecting.
+    // - **Disconnecting**: The endpoint is being disconnected.
     // 
-    // - **Disconnected**: disconnected.
+    // - **Disconnected**: The endpoint is disconnected.
     // 
-    // - **Deleting**: being deleted.
+    // - **Deleting**: The endpoint is being deleted.
     // 
-    // - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+    // - **ServiceDeleted**: The associated endpoint service is deleted.
     shared_ptr<string> connectionStatus_ {};
-    // The time when the endpoint was created.
+    // The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
-    // The cross-region bandwidth of the endpoint. Unit: Mbps.
+    // The cross-region bandwidth of the endpoint. Unit: Mbit/s.
     shared_ptr<int32_t> crossRegionBandwidth_ {};
     // The business status of the endpoint. Valid values:
     // 
     // - **Normal**: Normal.
     // 
-    // - **FinancialLocked**: Financial lock.
+    // - **FinancialLocked**: Locked due to overdue payments.
     shared_ptr<string> endpointBusinessStatus_ {};
     // The description of the endpoint.
     shared_ptr<string> endpointDescription_ {};
-    // The endpoint domain name.
+    // The domain name of the endpoint.
     shared_ptr<string> endpointDomain_ {};
-    // The endpoint ID.
+    // The ID of the endpoint.
     shared_ptr<string> endpointId_ {};
     // The name of the endpoint.
     shared_ptr<string> endpointName_ {};
     // The status of the endpoint. Valid values:
     // 
-    // - **Creating**: being created.
+    // - **Creating**: The endpoint is being created.
     // 
-    // - **Active**: available.
+    // - **Active**: The endpoint is active.
     // 
-    // - **Pending**: being modified.
+    // - **Pending**: The endpoint is being modified.
     // 
-    // - **Deleting**: being deleted.
+    // - **Deleting**: The endpoint is being deleted.
     shared_ptr<string> endpointStatus_ {};
     // The endpoint type. Valid values:
     // 
-    // - **Interface**: interface endpoint.
+    // - **Interface**: Interface endpoint.
     // 
-    // - **Reverse**: reverse endpoint.
-    // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe).
+    // - **Reverse**: Reverse endpoint.
+    // 
+    // - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
     shared_ptr<string> endpointType_ {};
     // The payer. Valid values:
     // 
-    // - **Endpoint**: the service consumer.
+    // - **Endpoint**: The service consumer.
     // 
-    // - **EndpointService**: the service provider.
+    // - **EndpointService**: The service provider.
     shared_ptr<string> payer_ {};
-    // The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+    // The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
     shared_ptr<string> policyDocument_ {};
-    // Indicates whether managed protection is enabled. This parameter takes effect only when the STS calling method is used. Valid values:
+    // Indicates whether managed protection is enabled for STS calls. Valid values:
     // 
-    // **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete the endpoint by using STS.
+    // - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
     // 
-    // **false**: disabled.
+    // - **false**: Disabled.
     // 
     // This parameter is required.
     shared_ptr<bool> protectedEnabled_ {};
@@ -337,29 +339,29 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+    // Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
     // 
-    // - **true**: The endpoint and the endpoint service belong to the same account.
+    // - **true**: Yes.
     // 
-    // - **false**: The endpoint and the endpoint service belong to different accounts.
+    // - **false**: No.
     shared_ptr<bool> resourceOwner_ {};
-    // The ID of the endpoint service with which the endpoint is associated.
+    // The ID of the endpoint service associated with the endpoint.
     shared_ptr<string> serviceId_ {};
-    // The name of the endpoint service with which the endpoint is associated.
+    // The name of the endpoint service associated with the endpoint.
     shared_ptr<string> serviceName_ {};
-    // The region ID of the endpoint service with which the endpoint is associated.
+    // The region ID of the endpoint service associated with the endpoint.
     shared_ptr<string> serviceRegionId_ {};
     // The ID of the virtual private cloud (VPC) to which the endpoint belongs.
     shared_ptr<string> vpcId_ {};
-    // Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
+    // Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
     // 
-    // - **true**: enabled.
+    // - **true**: Yes.
     // 
-    // - **false**: disabled.
+    // - **false**: No.
     shared_ptr<bool> zoneAffinityEnabled_ {};
-    // The number of private IP addresses assigned to the endpoint elastic network interface (ENI) in each zone. The value is fixed to **1**.
+    // The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
     shared_ptr<int64_t> zonePrivateIpAddressCount_ {};
   };
 

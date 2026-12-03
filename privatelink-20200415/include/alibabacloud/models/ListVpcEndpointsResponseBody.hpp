@@ -315,81 +315,81 @@ namespace Models
 
 
     protected:
-      // The protocol version. Valid values:
+      // The IP version. Valid values:
       // 
       // - **IPv4**: IPv4.
       // - **DualStack**: dual-stack.
       shared_ptr<string> addressIpVersion_ {};
       // The connection bandwidth of the endpoint. Unit: Mbit/s.
       shared_ptr<int64_t> bandwidth_ {};
-      // The endpoint connection status. Valid values:
+      // Endpoint connection status of the endpoint. Valid values:
       // 
-      // - **Pending**: being modified.
+      // - **Pending**: Endpoint connection is being modified.
       // 
-      // - **Connecting**: connecting.
+      // - **Connecting**: The endpoint is being connected.
       // 
-      // - **Connected**: connected.
+      // - **Connected**: The endpoint is connected.
       // 
-      // - **Disconnecting**: disconnecting.
+      // - **Disconnecting**: The endpoint is being disconnected.
       // 
-      // - **Disconnected**: disconnected.
+      // - **Disconnected**: The endpoint is disconnected.
       // 
-      // - **Deleting**: being deleted.
+      // - **Deleting**: Endpoint connection is being deleted.
       // 
-      // - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+      // - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
       shared_ptr<string> connectionStatus_ {};
-      // The time when the endpoint was created.
+      // The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
       // The cross-region bandwidth of the endpoint. Unit: Mbit/s.
       shared_ptr<int32_t> crossRegionBandwidth_ {};
       // The business status of the endpoint. Valid values:
       // 
-      // - **Normal**: Normal.
+      // - **Normal**: normal.
       // 
-      // - **FinancialLocked**: locked due to overdue payment.
+      // - **FinancialLocked**: financial lock due to overdue payment.
       shared_ptr<string> endpointBusinessStatus_ {};
       // The description of the endpoint.
       shared_ptr<string> endpointDescription_ {};
-      // The endpoint domain name.
+      // The domain name of the endpoint.
       shared_ptr<string> endpointDomain_ {};
-      // The endpoint ID.
+      // The ID of the endpoint.
       shared_ptr<string> endpointId_ {};
       // The name of the endpoint.
       shared_ptr<string> endpointName_ {};
-      // The status of the endpoint. Valid values:
+      // The endpoint status. Valid values:
       // 
-      // - **Creating**: being created.
+      // - **Creating**: The endpoint is being created.
       // 
-      // - **Active**: available.
+      // - **Active**: The endpoint is available.
       // 
-      // - **Pending**: being modified.
+      // - **Pending**: The endpoint is being modified.
       // 
-      // - **Deleting**: being deleted.
+      // - **Deleting**: The endpoint is being deleted.
       shared_ptr<string> endpointStatus_ {};
       // The endpoint type. Valid values:
       // 
       // - **Interface**: interface endpoint.
       // 
       // - **Reverse**: reverse endpoint.
-      // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.
+      // - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
       shared_ptr<string> endpointType_ {};
-      // The RAM access policy. For more information about policy definitions, see [Basic elements of a permission policy](https://help.aliyun.com/document_detail/93738.html).
+      // The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
       shared_ptr<string> policyDocument_ {};
-      // Specifies whether managed protection is enabled. This parameter takes effect only for STS-based calls. Valid values:
+      // Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
       // 
-      // - **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete it through STS.
+      // - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
       // 
       // - **false**: disabled.
       shared_ptr<bool> protectedEnabled_ {};
       // The region ID of the endpoint.
       shared_ptr<string> regionId_ {};
-      // The instance ID of the resource group.
+      // The resource instance ID.
       shared_ptr<string> resourceGroupId_ {};
-      // Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
+      // Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
       // 
-      // - **true**: same account.
+      // - **true**: yes.
       // 
-      // - **false**: different accounts.
+      // - **false**: no.
       shared_ptr<bool> resourceOwner_ {};
       // The ID of the endpoint service associated with the endpoint.
       shared_ptr<string> serviceId_ {};
@@ -399,12 +399,12 @@ namespace Models
       shared_ptr<string> serviceRegionId_ {};
       // The list of tags.
       shared_ptr<vector<Endpoints::Tags>> tags_ {};
-      // The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+      // The VPC to which the endpoint belongs.
       shared_ptr<string> vpcId_ {};
-      // Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
-      // - **true**: enabled.
+      // Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+      // - **true**: yes.
       // 
-      // - **false**: disabled.
+      // - **false**: no.
       shared_ptr<bool> zoneAffinityEnabled_ {};
     };
 
@@ -452,13 +452,13 @@ namespace Models
     shared_ptr<vector<ListVpcEndpointsResponseBody::Endpoints>> endpoints_ {};
     // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // Indicates whether a next query exists. Valid values:
-    // - If **NextToken** is empty, no next query exists.
+    // The pagination token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is required.
     // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

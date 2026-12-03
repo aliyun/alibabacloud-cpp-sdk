@@ -92,15 +92,15 @@ namespace Models
     protected:
       // The resource ID.
       shared_ptr<string> resourceId_ {};
-      // The type of the resource. Valid values:
+      // The resource type. Valid values:
       // 
-      // - **vpcendpoint**: endpoint
+      // - **vpcendpoint**: endpoint.                                
       // 
-      // - **vpcendpointservice**: endpoint service
+      // - **vpcendpointservice**: endpoint service.
       shared_ptr<string> resourceType_ {};
-      // The key of tag N added to the resource.
+      // The tag key.
       shared_ptr<string> tagKey_ {};
-      // The value of tag N added to the resource.
+      // The tag value.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -130,15 +130,15 @@ namespace Models
 
 
   protected:
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+    // Specifies whether a next query token is available. Valid values:
     // 
-    // - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
+    // - If this is the first query or no next query is available, you do not need to specify this parameter.
     // 
-    // - If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.
+    // - If a next query is available, set the value to the **NextToken** value returned in the previous API call.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resources to which the tags are added.
+    // The information about the resources to which tags are bound.
     shared_ptr<vector<ListTagResourcesResponseBody::TagResources>> tagResources_ {};
   };
 
