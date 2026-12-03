@@ -142,7 +142,7 @@ namespace Models
       shared_ptr<string> policyId_ {};
       // The values for the policy execution cycle.
       shared_ptr<vector<int32_t>> recurrenceValues_ {};
-      // The timeout period of the backup task, in seconds.
+      // The timeout period for the backup task, in seconds.
       shared_ptr<int32_t> timeoutSeconds_ {};
     };
 

@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to restart in fast restart mode. Default value: false.
     // 
-    // - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
+    // - true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
     // - false: Restarts compute nodes in rolling restart mode.
     shared_ptr<bool> fastMode_ {};
     // The instance ID.

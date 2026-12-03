@@ -247,11 +247,11 @@ namespace Models
 
 
       protected:
-        // The identifier of the billing module.
+        // The billing module identifier.
         shared_ptr<string> moduleCode_ {};
         // The module name.
         shared_ptr<string> moduleName_ {};
-        // The discounted price.
+        // The discount price.
         shared_ptr<string> standPrice_ {};
         // The original price of the product.
         shared_ptr<string> totalProductFee_ {};
@@ -313,13 +313,13 @@ namespace Models
 
 
       protected:
-        // The price reduction percentage.
+        // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // The total official price after the price reduction.
+        // The total price on the official website after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to show the price reduction.
+        // Indicates whether to display the price reduction margin.
         shared_ptr<bool> isShow_ {};
-        // The original total official price.
+        // The original total price on the official website.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -381,9 +381,9 @@ namespace Models
       protected:
         // The component name.
         shared_ptr<string> componentName_ {};
-        // The discount amount for the order.
+        // The discount amount of the order.
         shared_ptr<float> discountAmount_ {};
-        // The original price of the order.
+        // The original amount of the order.
         shared_ptr<float> originalAmount_ {};
         // The final price, which is the original price minus the discount.
         shared_ptr<float> tradeAmount_ {};
@@ -483,30 +483,27 @@ namespace Models
       // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
       // The currency. Valid values:
-      // 
-      // - CNY: Chinese Yuan.
-      // 
-      // - USD: U.S. dollar.
-      // 
-      // - JPY: Japanese Yen.
+      // - CNY: Chinese yuan.
+      // - USD: US dollar.
+      // - JPY: Japanese yen.
       shared_ptr<string> currency_ {};
-      // The total official price after the price reduction.
+      // The total price on the official website after the price reduction.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // The discount amount. This is the original amount minus the bill\\"s payable amount, which includes coupon deductions.
+      // The discount amount, which equals the original amount minus the payable amount on the bill, including the coupon deduction amount.
       shared_ptr<float> discountAmount_ {};
       // The module ID.
       shared_ptr<vector<Data::ModuleInstance>> moduleInstance_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original price. This is the list price multiplied by the usage.
+      // The original amount, which equals the list price multiplied by the billable usage.
       shared_ptr<float> originalAmount_ {};
       // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // The discounted price based on the official discount.
+      // The discount price based on the official website discount.
       shared_ptr<float> standDiscountPrice_ {};
-      // The official discounted price.
+      // The standard price on the official website.
       shared_ptr<float> standPrice_ {};
-      // The amount.
+      // The trade amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -577,7 +574,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

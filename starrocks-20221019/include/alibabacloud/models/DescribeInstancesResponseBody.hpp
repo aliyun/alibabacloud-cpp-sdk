@@ -77,6 +77,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(RunningTime, runningTime_);
         DARABONBA_PTR_TO_JSON(SecurityGroupManaged, securityGroupManaged_);
         DARABONBA_PTR_TO_JSON(SgId, sgId_);
+        DARABONBA_PTR_TO_JSON(StorageVolumes, storageVolumes_);
         DARABONBA_PTR_TO_JSON(Tags, tags_);
         DARABONBA_PTR_TO_JSON(VSwitches, vSwitches_);
         DARABONBA_PTR_TO_JSON(Version, version_);
@@ -116,6 +117,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(RunningTime, runningTime_);
         DARABONBA_PTR_FROM_JSON(SecurityGroupManaged, securityGroupManaged_);
         DARABONBA_PTR_FROM_JSON(SgId, sgId_);
+        DARABONBA_PTR_FROM_JSON(StorageVolumes, storageVolumes_);
         DARABONBA_PTR_FROM_JSON(Tags, tags_);
         DARABONBA_PTR_FROM_JSON(VSwitches, vSwitches_);
         DARABONBA_PTR_FROM_JSON(Version, version_);
@@ -232,6 +234,38 @@ namespace Models
         shared_ptr<string> value_ {};
       };
 
+      class StorageVolumes : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const StorageVolumes& obj) { 
+          DARABONBA_PTR_TO_JSON(Name, name_);
+        };
+        friend void from_json(const Darabonba::Json& j, StorageVolumes& obj) { 
+          DARABONBA_PTR_FROM_JSON(Name, name_);
+        };
+        StorageVolumes() = default ;
+        StorageVolumes(const StorageVolumes &) = default ;
+        StorageVolumes(StorageVolumes &&) = default ;
+        StorageVolumes(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~StorageVolumes() = default ;
+        StorageVolumes& operator=(const StorageVolumes &) = default ;
+        StorageVolumes& operator=(StorageVolumes &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->name_ == nullptr; };
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline StorageVolumes& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+      protected:
+        // The name of the storage volume.
+        shared_ptr<string> name_ {};
+      };
+
       virtual bool empty() const override { return this->aclId_ == nullptr
         && this->aiFunctionClusterId_ == nullptr && this->aiFunctionEndpoint_ == nullptr && this->aiFunctionInstanceId_ == nullptr && this->architecture_ == nullptr && this->beginTime_ == nullptr
         && this->computeFree_ == nullptr && this->enableAiFunction_ == nullptr && this->enableAutoMinorVersionUpgrade_ == nullptr && this->enableMultiAz_ == nullptr && this->enableSSL_ == nullptr
@@ -239,8 +273,8 @@ namespace Models
         && this->instanceName_ == nullptr && this->instanceStatus_ == nullptr && this->isolateLeader_ == nullptr && this->kmsKeyId_ == nullptr && this->maintainablePeriod_ == nullptr
         && this->minorVersion_ == nullptr && this->monitorType_ == nullptr && this->ossLocation_ == nullptr && this->packageType_ == nullptr && this->payType_ == nullptr
         && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->runMode_ == nullptr && this->runningTime_ == nullptr && this->securityGroupManaged_ == nullptr
-        && this->sgId_ == nullptr && this->tags_ == nullptr && this->vSwitches_ == nullptr && this->version_ == nullptr && this->versionLifecycleStatus_ == nullptr
-        && this->vpcId_ == nullptr; };
+        && this->sgId_ == nullptr && this->storageVolumes_ == nullptr && this->tags_ == nullptr && this->vSwitches_ == nullptr && this->version_ == nullptr
+        && this->versionLifecycleStatus_ == nullptr && this->vpcId_ == nullptr; };
       // aclId Field Functions 
       bool hasAclId() const { return this->aclId_ != nullptr;};
       void deleteAclId() { this->aclId_ = nullptr;};
@@ -465,6 +499,15 @@ namespace Models
       inline Data& setSgId(string sgId) { DARABONBA_PTR_SET_VALUE(sgId_, sgId) };
 
 
+      // storageVolumes Field Functions 
+      bool hasStorageVolumes() const { return this->storageVolumes_ != nullptr;};
+      void deleteStorageVolumes() { this->storageVolumes_ = nullptr;};
+      inline const vector<Data::StorageVolumes> & getStorageVolumes() const { DARABONBA_PTR_GET_CONST(storageVolumes_, vector<Data::StorageVolumes>) };
+      inline vector<Data::StorageVolumes> getStorageVolumes() { DARABONBA_PTR_GET(storageVolumes_, vector<Data::StorageVolumes>) };
+      inline Data& setStorageVolumes(const vector<Data::StorageVolumes> & storageVolumes) { DARABONBA_PTR_SET_VALUE(storageVolumes_, storageVolumes) };
+      inline Data& setStorageVolumes(vector<Data::StorageVolumes> && storageVolumes) { DARABONBA_PTR_SET_RVALUE(storageVolumes_, storageVolumes) };
+
+
       // tags Field Functions 
       bool hasTags() const { return this->tags_ != nullptr;};
       void deleteTags() { this->tags_ = nullptr;};
@@ -505,22 +548,23 @@ namespace Models
 
 
     protected:
-      // The network access control list (ACL) ID.
+      // The network ACL ID.
       shared_ptr<string> aclId_ {};
-      // The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
+      // The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
       shared_ptr<string> aiFunctionClusterId_ {};
-      // The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
+      // The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
       shared_ptr<string> aiFunctionEndpoint_ {};
       // The AI function billing instance ID.
       shared_ptr<string> aiFunctionInstanceId_ {};
       // The instance architecture. Valid values:
       // 
-      // - onEci: Deployed based on Elastic Container Instance (ECI).
-      // - onECS: Deployed based on Elastic Compute Service (ECS).
-      // - onBareMetal: Deployed based on bare metal resource pools.
+      // - onEci: Deployed on ECI.
+      // - onECS: Deployed on ECS.
+      // - onBareMetal: Deployed on bare metal resource pools.
       shared_ptr<string> architecture_ {};
-      // The time when the cluster was created.
+      // The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
       shared_ptr<int64_t> beginTime_ {};
+      // Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.
       shared_ptr<bool> computeFree_ {};
       // Indicates whether the AI center is enabled. Default value: false.
       shared_ptr<bool> enableAiFunction_ {};
@@ -534,9 +578,9 @@ namespace Models
       shared_ptr<bool> enabledAuditLoader_ {};
       // Indicates whether encryption is enabled.
       shared_ptr<bool> encrypted_ {};
-      // The end-of-support date for the cluster version.
+      // The expiration date of the cluster version support. The date format is YYYY-MM-DD.
       shared_ptr<string> eosDate_ {};
-      // The expiration time of the cluster.
+      // The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
       shared_ptr<int64_t> expireTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -545,16 +589,16 @@ namespace Models
       // The instance status. Valid values:
       // 
       // - not_init: Not initialized.
-      // - unpaid: Unpaid.
+      // - unpaid: Pending payment.
       // - paid: Paid.
       // - creating: Creating.
       // - creating_failed: Creation failed.
       // - created: Created.
       // - running: Running.
-      // - updating: Upgrading.
+      // - updating: Updating.
       // - agent_creating: Creating the agent.
       // - agent_scaling_up: Scaling up the agent.
-      // - modifying_config: Updating configurations.
+      // - modifying_config: Updating the configuration.
       // - scaling_out: Scaling out.
       // - restarting: Restarting.
       // - scaling_in: Scaling in.
@@ -566,8 +610,8 @@ namespace Models
       // - convert_from_trial_to_official: Converting the edition.
       // - migration_cluster_to_serverless: Migrating the cluster.
       // - modifying_timezone: Modifying the time zone.
-      // - switch_az: Switching the primary and secondary zones.
-      // - enabling: Recovering.
+      // - switch_az: Switching between primary and secondary zones.
+      // - enabling: Resuming.
       // - disable: Unavailable.
       // - actively_disabled: Unavailable.
       // - deleting: Deleting.
@@ -575,7 +619,7 @@ namespace Models
       // - deleted_with_error: Ended due to creation failure.
       // - deleted: Deleted.
       shared_ptr<string> instanceStatus_ {};
-      // Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.
+      // Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.
       shared_ptr<bool> isolateLeader_ {};
       // The KMS key ID.
       shared_ptr<string> kmsKeyId_ {};
@@ -624,15 +668,17 @@ namespace Models
       // - shared_data: Shared-data.
       // - lakehouse: Lakehouse.
       shared_ptr<string> runMode_ {};
-      // The running time of the cluster. Unit: seconds.
+      // The duration for which the cluster has been running. Unit: seconds.
       shared_ptr<int64_t> runningTime_ {};
-      // Indicates whether the managed security group is used.
+      // Indicates whether it is a managed security group.
       shared_ptr<bool> securityGroupManaged_ {};
       // The security group ID.
       shared_ptr<string> sgId_ {};
+      // The list of storage volumes.
+      shared_ptr<vector<Data::StorageVolumes>> storageVolumes_ {};
       // The tags bound to the instance.
       shared_ptr<vector<Data::Tags>> tags_ {};
-      // The vSwitches.
+      // The list of vSwitches.
       shared_ptr<vector<Data::VSwitches>> vSwitches_ {};
       // The cluster version.
       shared_ptr<string> version_ {};

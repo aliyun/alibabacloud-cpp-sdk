@@ -180,15 +180,15 @@ namespace Models
         shared_ptr<string> dataBase_ {};
         // The snapshot ID.
         shared_ptr<string> detail_ {};
-        // The task end time. The time is a UNIX timestamp in seconds.
+        // The end time of the task. The time is a UNIX timestamp measured in seconds.
         shared_ptr<int64_t> finishedTime_ {};
         // The data size. Unit: GiB.
         shared_ptr<int64_t> size_ {};
         // The snapshot name.
         shared_ptr<string> snapshotName_ {};
-        // The task start time. The time is a UNIX timestamp in seconds.
+        // The start time of the task. The time is a UNIX timestamp measured in seconds.
         shared_ptr<int64_t> startTime_ {};
-        // The backup task status.
+        // The status of the backup task.
         shared_ptr<string> status_ {};
         // The table name.
         shared_ptr<string> table_ {};
@@ -368,7 +368,7 @@ namespace Models
 
 
         protected:
-          // The compute group type. Valid values:
+          // The type of the compute group. Valid values:
           // 
           // - FE
           // - BE
@@ -376,21 +376,21 @@ namespace Models
           // - OBSERVER
           // - AGENT
           shared_ptr<string> componentType_ {};
-          // The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
+          // The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.
           shared_ptr<int32_t> cu_ {};
           // The number of disks.
           shared_ptr<string> diskNumber_ {};
-          // The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.
+          // The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
           shared_ptr<string> localStorageInstanceType_ {};
           // The number of nodes.
           shared_ptr<string> residentNodeNumber_ {};
           // The specification type of the compute group. Valid values:
           // 
-          // - standard: standard edition
-          // - localSSD: local SSD
-          // - bigData: large-capacity storage
-          // - ramEnhanced: memory-enhanced instance family
-          // - networkEnhanced: network-enhanced
+          // - standard: Standard Edition.
+          // - localSSD: local SSD.
+          // - bigData: large-capacity storage.
+          // - ramEnhanced: memory-enhanced instance family.
+          // - networkEnhanced: network-enhanced.
           shared_ptr<string> specType_ {};
           // The performance level (PL) of the cloud disk. Valid values:
           // 
@@ -492,16 +492,17 @@ namespace Models
         // The resource group ID.
         shared_ptr<string> resourceGroupId_ {};
         // The running mode of the cluster. Valid values:
-        // - shared_nothing: integrated storage and computing
-        // - shared_data: disaggregated storage and computing
+        // 
+        // - shared_nothing: integrated storage and computing.
+        // - shared_data: decoupled storage and computing.
         shared_ptr<string> runMode_ {};
         // The specification type of the compute group. Valid values:
         // 
-        // - standard: standard edition
-        // - localSSD: local SSD
-        // - bigData: large-capacity storage
-        // - ramEnhanced: memory-enhanced instance family
-        // - networkEnhanced: network-enhanced
+        // - standard: Standard Edition.
+        // - localSSD: local SSD.
+        // - bigData: large-capacity storage.
+        // - ramEnhanced: memory-enhanced instance family.
+        // - networkEnhanced: network-enhanced.
         shared_ptr<string> specType_ {};
         // The tag information.
         shared_ptr<vector<InstanceSnapshot::Tags>> tags_ {};
@@ -604,20 +605,20 @@ namespace Models
 
 
     protected:
-      // The end time of the current backup. The time is a UNIX timestamp in milliseconds.
+      // The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.
       shared_ptr<int64_t> backupFinishedTime_ {};
-      // The start time of the current backup. The time is a UNIX timestamp in milliseconds.
+      // The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.
       shared_ptr<int64_t> backupStartTime_ {};
       // The backup task ID.
       shared_ptr<string> backupTaskId_ {};
       // The backup type. Valid values:
       // 
-      // - **0**: quick backup
-      // - **1**: consistent backup
+      // - **0**: quick backup.
+      // - **1**: consistent backup.
       shared_ptr<string> backupType_ {};
       // The task description.
       shared_ptr<string> description_ {};
-      // The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.
+      // The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.
       shared_ptr<int64_t> expireTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -625,9 +626,9 @@ namespace Models
       shared_ptr<Data::InstanceSnapshot> instanceSnapshot_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The cloud disk size. Unit: GiB.
+      // The size of the cloud disk, in GiB.
       shared_ptr<int64_t> size_ {};
-      // The backup task status.
+      // The status of the backup task.
       shared_ptr<string> status_ {};
       // The list of backup subtasks.
       shared_ptr<vector<Data::SubTasks>> subTasks_ {};
@@ -700,7 +701,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of query results.
+    // The total number of entries returned.
     shared_ptr<int32_t> total_ {};
   };
 

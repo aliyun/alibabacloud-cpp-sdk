@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the instance that is associated with the bill. For the default compute group, which includes the FE compute group and the default BE compute group, this parameter is the instance ID. For other compute groups, this parameter is the compute group ID.
+    // The ID of the instance associated with the bill. For the default compute groups, including the frontend (FE) compute group and the default backend (BE) compute group, the value of this parameter is the instance ID. Otherwise, the value is the compute group ID.
     // 
     // This parameter is required.
     shared_ptr<string> billingInstanceId_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Order type
+    // The order type.
     shared_ptr<string> orderType_ {};
   };
 

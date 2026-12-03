@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Policy ID.
+    // The policy ID.
     shared_ptr<string> policyId_ {};
   };
 

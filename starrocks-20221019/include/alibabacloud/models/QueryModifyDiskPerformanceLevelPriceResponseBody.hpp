@@ -126,7 +126,7 @@ namespace Models
 
 
       protected:
-        // The number of purchased resources.
+        // The quantity of purchased resources.
         shared_ptr<float> amount_ {};
         // The rule name.
         shared_ptr<string> name_ {};
@@ -247,11 +247,11 @@ namespace Models
       protected:
         // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // The total official price after the price reduction.
+        // The total official website price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to display the price reduction range.
+        // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
-        // The original total official price.
+        // The original total official website price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -311,7 +311,7 @@ namespace Models
 
 
       protected:
-        // Resource group ID
+        // The resource group ID.
         shared_ptr<string> componentName_ {};
         // The discount.
         shared_ptr<float> discountAmount_ {};
@@ -406,28 +406,25 @@ namespace Models
       // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
       // The currency. Valid values:
-      // 
-      // - CNY: Chinese Yuan.
-      // 
-      // - USD: US Dollar.
-      // 
-      // - JPY: Japanese Yen.
+      // - CNY: Chinese yuan.
+      // - USD: US dollar.
+      // - JPY: Japanese yen.
       shared_ptr<string> currency_ {};
-      // The total official price after the price reduction.
+      // The total official website price after the price reduction.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // The discount amount. Discount amount = Original price - Amount payable (including the amount deducted by coupons).
+      // The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).
       shared_ptr<float> discountAmount_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original price. Original price = List price × Usage.
+      // The original price. Original amount = List price × Billable usage.
       shared_ptr<float> originalAmount_ {};
-      // A list of hit rules. Each item is a rule. Only information about the hit rules and their locations is returned.
+      // The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the rule hits are returned.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // The discounted price based on the official discount.
+      // The discount price based on the official website discount.
       shared_ptr<float> standDiscountPrice_ {};
-      // The official discounted price.
+      // The official website discount price.
       shared_ptr<float> standPrice_ {};
-      // The amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -486,7 +483,7 @@ namespace Models
 
 
   protected:
-    // The details about access denial.
+    // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
     // The order ID.
     shared_ptr<QueryModifyDiskPerformanceLevelPriceResponseBody::Data> data_ {};
@@ -494,11 +491,11 @@ namespace Models
     shared_ptr<string> errCode_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};
-    // The HTTP status code of the request.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

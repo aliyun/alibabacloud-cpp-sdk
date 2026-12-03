@@ -129,27 +129,27 @@ namespace Models
 
 
   protected:
-    // [Deprecated] List of configurations to add
+    // **[Deprecated]** The list of configurations to add.
     shared_ptr<string> addConfigList_ {};
-    // Additional information
+    // The additional information.
     shared_ptr<string> configList_ {};
-    // [Deprecated] List of configurations to delete
+    // **[Deprecated]** The list of configurations to delete.
     shared_ptr<string> deleteConfigList_ {};
-    // Sample ID
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Reason for modification
+    // The reason for the modification.
     shared_ptr<string> reason_ {};
-    // Configurations to add
+    // The configurations to add.
     shared_ptr<vector<InstanceConfigDto>> configsToAdd_ {};
-    // Configurations to delete
+    // The configurations to delete.
     shared_ptr<vector<InstanceConfigDto>> configsToDelete_ {};
-    // Configurations to update
+    // The configurations to update.
     shared_ptr<vector<InstanceConfigDto>> configsToUpdate_ {};
-    // Whether to restart quickly
+    // Specifies whether to perform a fast restart.
     shared_ptr<bool> fastMode_ {};
-    // Whether to restart.
+    // Specifies whether to restart the instance.
     shared_ptr<bool> restart_ {};
   };
 

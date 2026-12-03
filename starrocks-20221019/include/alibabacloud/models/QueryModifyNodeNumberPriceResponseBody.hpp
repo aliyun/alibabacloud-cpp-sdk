@@ -126,7 +126,7 @@ namespace Models
 
 
       protected:
-        // The price for purchasing a batch of Elastic Compute Service (ECS) instances with a specific configuration. Valid values: 1 to 1000.
+        // Queries the price for purchasing Elastic Computing Service servers of a specific configuration in bulk. Valid values: 1 to 1000.
         // 
         // Default value: 1.
         shared_ptr<float> amount_ {};
@@ -249,11 +249,11 @@ namespace Models
       protected:
         // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // The total price on the official website after the price reduction.
+        // The total official website price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to display the price reduction range.
+        // Indicates whether to display the price reduction margin.
         shared_ptr<bool> isShow_ {};
-        // The original total price on the official website.
+        // The original total official website price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -315,7 +315,7 @@ namespace Models
       protected:
         // The component name.
         shared_ptr<string> componentName_ {};
-        // The discount.
+        // The discount amount.
         shared_ptr<float> discountAmount_ {};
         // The original price of the order.
         shared_ptr<float> originalAmount_ {};
@@ -408,28 +408,25 @@ namespace Models
       // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
       // The currency. Valid values:
-      // 
-      // - CNY: Chinese Yuan.
-      // 
-      // - USD: US Dollar.
-      // 
-      // - JPY: Japanese Yen.
+      // - CNY: Chinese yuan
+      // - USD: US dollar
+      // - JPY: Japanese yen
       shared_ptr<string> currency_ {};
       // The price reduction ratio.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // The discount amount is the difference between the original amount and the amount payable. The amount payable is the final cost after any coupon deductions.
+      // The discount amount, which is equal to the original price minus the payable amount on the bill (including the coupon deduction amount).
       shared_ptr<float> discountAmount_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original price. This is calculated as: List Price × Billable Usage.
+      // The original price, which is equal to the list price multiplied by the billable usage.
       shared_ptr<float> originalAmount_ {};
       // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
       // The discounted price based on the official website discount.
       shared_ptr<float> standDiscountPrice_ {};
-      // The official website discount price.
+      // The official discount price.
       shared_ptr<float> standPrice_ {};
-      // The payable amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -500,7 +497,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

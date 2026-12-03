@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the reboot succeeded.
+    // Indicates whether the restart is successful.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};
@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The total number of instances.
     shared_ptr<int32_t> total_ {};

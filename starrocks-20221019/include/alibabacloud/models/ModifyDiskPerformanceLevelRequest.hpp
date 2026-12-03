@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
-    // - true: automatic payment.
-    // - false: no automatic payment.
+    // Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
+    // - true: enables automatic payment.
+    // - false: disables automatic payment.
     shared_ptr<bool> autoPay_ {};
     // The instance ID.
     // 
@@ -89,7 +89,7 @@ namespace Models
     shared_ptr<string> nodeGroupId_ {};
     // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};
-    // The target disk performance level (PL).
+    // The target cloud disk performance level.
     // 
     // This parameter is required.
     shared_ptr<string> target_ {};

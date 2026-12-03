@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // Is Internet-facing SLB enabled?
+    // Specifies whether to enable the Internet-facing SLB. Valid values:
     // 
-    // - Enable: true
+    // - true: Enabled.
     // 
-    // - Disable: false
+    // - false: Disabled.
     shared_ptr<bool> enablePublicSlb_ {};
-    // Private gateway ID.
+    // The private gateway ID.
     shared_ptr<string> gatewayId_ {};
-    // Instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
   };
 

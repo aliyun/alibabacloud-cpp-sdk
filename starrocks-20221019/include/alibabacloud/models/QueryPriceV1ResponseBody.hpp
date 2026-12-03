@@ -128,11 +128,11 @@ namespace Models
 
 
       protected:
-        // Quantity.
+        // The quantity.
         shared_ptr<float> amount_ {};
-        // Rule name.
+        // The rule name.
         shared_ptr<string> name_ {};
-        // Rule ID.
+        // The rule ID.
         shared_ptr<string> ruleDescId_ {};
       };
 
@@ -183,11 +183,11 @@ namespace Models
 
 
       protected:
-        // Coupon description.
+        // The coupon description.
         shared_ptr<string> promotionDesc_ {};
-        // Coupon name.
+        // The coupon name.
         shared_ptr<string> promotionName_ {};
-        // Coupon ID.
+        // The ID of the coupon.
         shared_ptr<string> promotionOptionNo_ {};
       };
 
@@ -247,13 +247,13 @@ namespace Models
 
 
       protected:
-        // Pricing module code.
+        // The pricing module code.
         shared_ptr<string> moduleCode_ {};
-        // Pricing module name.
+        // The pricing module name.
         shared_ptr<string> moduleName_ {};
-        // Discounted price.
+        // The discounted price.
         shared_ptr<string> standPrice_ {};
-        // Product original price.
+        // The original price of the product.
         shared_ptr<string> totalProductFee_ {};
       };
 
@@ -313,13 +313,13 @@ namespace Models
 
 
       protected:
-        // Discount rate.
+        // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // Total official price after discount.
+        // The total official website price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to display the discount rate.
+        // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
-        // Original total official price.
+        // The original total price on the official website.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -379,13 +379,13 @@ namespace Models
 
 
       protected:
-        // Component name.
+        // The component name.
         shared_ptr<string> componentName_ {};
-        // Order discount amount.
+        // The order discount amount.
         shared_ptr<float> discountAmount_ {};
-        // Original price.
+        // The original price.
         shared_ptr<float> originalAmount_ {};
-        // Final price = original price − discount amount.
+        // The final price, which is the original price minus the discount amount.
         shared_ptr<float> tradeAmount_ {};
       };
 
@@ -480,27 +480,27 @@ namespace Models
 
 
     protected:
-      // Component prices.
+      // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
-      // Currency.
+      // The currency.
       shared_ptr<string> currency_ {};
-      // Promotion information.
+      // The promotion information.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // Discount amount = original amount − billable amount (including coupon discounts).
+      // The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
       shared_ptr<float> discountAmount_ {};
-      // Product original price.
+      // The original price of the product.
       shared_ptr<vector<Data::ModuleInstance>> moduleInstance_ {};
-      // Coupon information.
+      // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // Original amount = list price × usage.
+      // The original price, which equals the list price multiplied by the billable usage.
       shared_ptr<float> originalAmount_ {};
-      // Response data structure.
+      // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // Discounted price.
+      // The discount price.
       shared_ptr<float> standDiscountPrice_ {};
-      // Official discounted price.
+      // The discounted price on the official website.
       shared_ptr<float> standPrice_ {};
-      // Final amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -561,17 +561,17 @@ namespace Models
   protected:
     // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // Response data.
+    // The returned data.
     shared_ptr<QueryPriceV1ResponseBody::Data> data_ {};
-    // Error code.
+    // The error code.
     shared_ptr<string> errCode_ {};
-    // Error message.
+    // The error message.
     shared_ptr<string> errMessage_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

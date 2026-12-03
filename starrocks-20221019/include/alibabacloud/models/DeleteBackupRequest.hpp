@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The backup task ID.
+    // The ID of the backup task.
     // 
     // This parameter is required.
     shared_ptr<string> backupTaskId_ {};

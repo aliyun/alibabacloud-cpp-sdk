@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // vSwitch ID.
+      // The vSwitch ID.
       shared_ptr<string> vswId_ {};
-      // Zone ID.
+      // The zone ID.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -104,11 +104,11 @@ namespace Models
 
 
   protected:
-    // Instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Multi-zone information.
+    // The multi-zone information.
     shared_ptr<vector<EnableMultiAzRequest::Observers>> observers_ {};
-    // Coupon.
+    // The coupon.
     shared_ptr<string> promotionOptionNo_ {};
   };
 

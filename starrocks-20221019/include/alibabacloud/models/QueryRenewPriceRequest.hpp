@@ -75,23 +75,23 @@ namespace Models
 
 
   protected:
-    // List of billing instance IDs to renew. Separate multiple IDs with commas.
+    // The list of billing instance IDs to be renewed. Separate multiple billing instance IDs with commas.
     // 
     // This parameter is required.
     shared_ptr<string> billingInstanceIds_ {};
-    // Renewal period.
+    // The renewal period.
     // 
     // This parameter is required.
     shared_ptr<int32_t> duration_ {};
-    // Instance ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Renewal unit.
+    // The renewal unit.
     // 
     // This parameter is required.
     shared_ptr<string> pricingCycle_ {};
-    // Coupon ID.
+    // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};
   };
 

@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // Details about the access denial.
+    // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether the resource group was changed successfully.
+    // Indicates whether the resource group is changed successfully.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};
@@ -104,9 +104,9 @@ namespace Models
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

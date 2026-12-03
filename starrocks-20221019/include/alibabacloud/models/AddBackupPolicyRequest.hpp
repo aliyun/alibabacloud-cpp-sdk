@@ -106,9 +106,10 @@ namespace Models
     // The minute.
     shared_ptr<int32_t> minute_ {};
     // Specifies the execution type of the time rule. Valid values:
-    // - DAILY: Repeats daily.
-    // - WEEKLY: Repeats weekly.
-    // - MONTHLY: Repeats monthly.
+    // - Daily: Repeats daily.
+    // - Weekly: Repeats weekly.
+    // - Monthly: Repeats monthly.
+    // - Once: Executes only once.
     shared_ptr<string> recurrenceType_ {};
     // The values for the policy execution cycle.
     shared_ptr<vector<int32_t>> recurrenceValues_ {};

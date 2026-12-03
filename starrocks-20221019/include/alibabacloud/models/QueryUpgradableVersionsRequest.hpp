@@ -52,11 +52,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Specifies whether to query the minor versions that you can upgrade to. Default value: true. Valid values:
-    // 
-    // - true: The minor versions that you can upgrade to.
-    // 
-    // - false: The major versions that you can upgrade to.
+    // Specifies whether to query the list of upgradable minor versions. Default value: true. Valid values:
+    // - true: Queries the list of upgradable minor versions.
+    // - false: Queries the list of upgradable major versions.
     shared_ptr<bool> minor_ {};
   };
 

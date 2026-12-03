@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the EMR Serverless StarRocks instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
   };
 

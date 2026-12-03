@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Cluster information.
+    // The cluster information.
     shared_ptr<string> clusterInfo_ {};
-    // Zone.
+    // The zone.
     shared_ptr<string> zoneId_ {};
   };
 

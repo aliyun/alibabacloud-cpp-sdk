@@ -50,9 +50,8 @@ namespace Models
   protected:
     // Specifies whether to enable automatic minor version upgrades. Valid values:
     // 
-    // - true: Enables automatic upgrades.
-    // 
-    // - false: Disables automatic upgrades.
+    // - true: Enabled.
+    // - false: Disabled.
     // 
     // This parameter is required.
     shared_ptr<bool> autoUpgrade_ {};

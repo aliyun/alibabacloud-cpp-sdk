@@ -76,7 +76,7 @@ namespace Models
     shared_ptr<string> nodeGroupId_ {};
     // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};
-    // The target CU count.
+    // The target number of CUs.
     // 
     // This parameter is required.
     shared_ptr<int32_t> target_ {};

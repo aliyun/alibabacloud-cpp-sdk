@@ -115,9 +115,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The list of statuses.
     shared_ptr<string> statuses_ {};
-    // The end time of the backup task query. The time is a UNIX timestamp in seconds.
+    // The end time of the backup task query. The time is a UNIX timestamp measured in seconds.
     shared_ptr<int64_t> timePeriodEndTime_ {};
-    // The start time of the backup task query. The time is a UNIX timestamp in seconds.
+    // The start time of the backup task query. The time is a UNIX timestamp measured in seconds.
     shared_ptr<int64_t> timePeriodStartTime_ {};
   };
 

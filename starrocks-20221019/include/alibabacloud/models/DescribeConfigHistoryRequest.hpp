@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The effective status.
     shared_ptr<string> effectStatuses_ {};
-    // The end time of the modification history. The time is a UNIX timestamp in milliseconds.
+    // The end time of the modification history. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The instance ID.
     // 
@@ -108,7 +108,7 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page in a paging query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The start time of the modification history. The time is a UNIX timestamp in milliseconds.
+    // The start time of the modification history. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
   };
 

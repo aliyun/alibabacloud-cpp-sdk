@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The number of gateway nodes.
     shared_ptr<int32_t> feNodeNumber_ {};
-    // The ID of the gateway.
+    // The gateway ID.
     shared_ptr<string> gatewayId_ {};
-    // The name of the gateway.
+    // The gateway name.
     shared_ptr<string> gatewayName_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
   };
 

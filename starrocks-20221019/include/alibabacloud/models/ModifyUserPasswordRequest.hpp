@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The client\\"s new password.
+    // The new password for the client.
     shared_ptr<string> password_ {};
   };
 

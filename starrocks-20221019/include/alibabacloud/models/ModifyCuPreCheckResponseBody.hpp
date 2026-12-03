@@ -79,7 +79,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether the number of CUs can be modified.
+      // Indicates whether modifying the number of CUs is allowed.
       shared_ptr<bool> allow_ {};
       // The reason why the number of CUs cannot be modified.
       shared_ptr<string> reason_ {};
@@ -140,9 +140,9 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The details of the permission check failure.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<ModifyCuPreCheckResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};
@@ -152,7 +152,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

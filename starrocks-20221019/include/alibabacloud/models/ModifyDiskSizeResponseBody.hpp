@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The details of the permission verification failure.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The order ID.
     shared_ptr<int64_t> data_ {};

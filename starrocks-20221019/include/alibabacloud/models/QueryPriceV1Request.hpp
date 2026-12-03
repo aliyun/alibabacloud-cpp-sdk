@@ -134,19 +134,19 @@ namespace Models
 
 
     protected:
-      // Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+      // The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
       shared_ptr<string> cu_ {};
-      // Number of disks.
+      // The number of disks.
       shared_ptr<int32_t> diskNumber_ {};
-      // Local SSD instance type. Do not set this field for Observer compute groups.
+      // The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.
       shared_ptr<string> localStorageInstanceType_ {};
-      // Number of nodes.
+      // The number of nodes.
       shared_ptr<int32_t> residentNodeNumber_ {};
-      // Compute group specification type. Only standard is supported.
+      // The specification type of the compute group. Only the standard type is supported.
       shared_ptr<string> specType_ {};
-      // Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+      // The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
       shared_ptr<string> storagePerformanceLevel_ {};
-      // Storage size in GiB.
+      // The storage size. Unit: GiB.
       shared_ptr<int32_t> storageSize_ {};
     };
 
@@ -234,19 +234,19 @@ namespace Models
 
 
     protected:
-      // Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+      // The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
       shared_ptr<string> cu_ {};
-      // Number of disks.
+      // The number of disks.
       shared_ptr<int32_t> diskNumber_ {};
-      // Local SSD instance type. Do not set this field for FE compute groups.
+      // The instance type of the local SSD. You do not need to set this parameter for FE compute groups.
       shared_ptr<string> localStorageInstanceType_ {};
-      // Number of nodes.
+      // The number of nodes.
       shared_ptr<int32_t> residentNodeNumber_ {};
-      // Compute group specification type. Only standard is supported.
+      // The specification type of the compute group. Only the standard type is supported.
       shared_ptr<string> specType_ {};
-      // Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+      // The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
       shared_ptr<string> storagePerformanceLevel_ {};
-      // Storage size in GiB.
+      // The storage size. Unit: GiB.
       shared_ptr<int32_t> storageSize_ {};
     };
 
@@ -255,20 +255,32 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const BackendNodeGroups& obj) { 
         DARABONBA_PTR_TO_JSON(cu, cu_);
         DARABONBA_PTR_TO_JSON(diskNumber, diskNumber_);
+        DARABONBA_PTR_TO_JSON(diskType, diskType_);
         DARABONBA_PTR_TO_JSON(localStorageInstanceType, localStorageInstanceType_);
+        DARABONBA_PTR_TO_JSON(nodeGroupName, nodeGroupName_);
         DARABONBA_PTR_TO_JSON(residentNodeNumber, residentNodeNumber_);
         DARABONBA_PTR_TO_JSON(specType, specType_);
         DARABONBA_PTR_TO_JSON(storagePerformanceLevel, storagePerformanceLevel_);
         DARABONBA_PTR_TO_JSON(storageSize, storageSize_);
+        DARABONBA_PTR_TO_JSON(walDiskNumber, walDiskNumber_);
+        DARABONBA_PTR_TO_JSON(walStoragePerformanceLevel, walStoragePerformanceLevel_);
+        DARABONBA_PTR_TO_JSON(walStorageSize, walStorageSize_);
+        DARABONBA_PTR_TO_JSON(warehouseType, warehouseType_);
       };
       friend void from_json(const Darabonba::Json& j, BackendNodeGroups& obj) { 
         DARABONBA_PTR_FROM_JSON(cu, cu_);
         DARABONBA_PTR_FROM_JSON(diskNumber, diskNumber_);
+        DARABONBA_PTR_FROM_JSON(diskType, diskType_);
         DARABONBA_PTR_FROM_JSON(localStorageInstanceType, localStorageInstanceType_);
+        DARABONBA_PTR_FROM_JSON(nodeGroupName, nodeGroupName_);
         DARABONBA_PTR_FROM_JSON(residentNodeNumber, residentNodeNumber_);
         DARABONBA_PTR_FROM_JSON(specType, specType_);
         DARABONBA_PTR_FROM_JSON(storagePerformanceLevel, storagePerformanceLevel_);
         DARABONBA_PTR_FROM_JSON(storageSize, storageSize_);
+        DARABONBA_PTR_FROM_JSON(walDiskNumber, walDiskNumber_);
+        DARABONBA_PTR_FROM_JSON(walStoragePerformanceLevel, walStoragePerformanceLevel_);
+        DARABONBA_PTR_FROM_JSON(walStorageSize, walStorageSize_);
+        DARABONBA_PTR_FROM_JSON(warehouseType, warehouseType_);
       };
       BackendNodeGroups() = default ;
       BackendNodeGroups(const BackendNodeGroups &) = default ;
@@ -282,8 +294,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->cu_ == nullptr
-        && this->diskNumber_ == nullptr && this->localStorageInstanceType_ == nullptr && this->residentNodeNumber_ == nullptr && this->specType_ == nullptr && this->storagePerformanceLevel_ == nullptr
-        && this->storageSize_ == nullptr; };
+        && this->diskNumber_ == nullptr && this->diskType_ == nullptr && this->localStorageInstanceType_ == nullptr && this->nodeGroupName_ == nullptr && this->residentNodeNumber_ == nullptr
+        && this->specType_ == nullptr && this->storagePerformanceLevel_ == nullptr && this->storageSize_ == nullptr && this->walDiskNumber_ == nullptr && this->walStoragePerformanceLevel_ == nullptr
+        && this->walStorageSize_ == nullptr && this->warehouseType_ == nullptr; };
       // cu Field Functions 
       bool hasCu() const { return this->cu_ != nullptr;};
       void deleteCu() { this->cu_ = nullptr;};
@@ -298,11 +311,25 @@ namespace Models
       inline BackendNodeGroups& setDiskNumber(int32_t diskNumber) { DARABONBA_PTR_SET_VALUE(diskNumber_, diskNumber) };
 
 
+      // diskType Field Functions 
+      bool hasDiskType() const { return this->diskType_ != nullptr;};
+      void deleteDiskType() { this->diskType_ = nullptr;};
+      inline string getDiskType() const { DARABONBA_PTR_GET_DEFAULT(diskType_, "") };
+      inline BackendNodeGroups& setDiskType(string diskType) { DARABONBA_PTR_SET_VALUE(diskType_, diskType) };
+
+
       // localStorageInstanceType Field Functions 
       bool hasLocalStorageInstanceType() const { return this->localStorageInstanceType_ != nullptr;};
       void deleteLocalStorageInstanceType() { this->localStorageInstanceType_ = nullptr;};
       inline string getLocalStorageInstanceType() const { DARABONBA_PTR_GET_DEFAULT(localStorageInstanceType_, "") };
       inline BackendNodeGroups& setLocalStorageInstanceType(string localStorageInstanceType) { DARABONBA_PTR_SET_VALUE(localStorageInstanceType_, localStorageInstanceType) };
+
+
+      // nodeGroupName Field Functions 
+      bool hasNodeGroupName() const { return this->nodeGroupName_ != nullptr;};
+      void deleteNodeGroupName() { this->nodeGroupName_ = nullptr;};
+      inline string getNodeGroupName() const { DARABONBA_PTR_GET_DEFAULT(nodeGroupName_, "") };
+      inline BackendNodeGroups& setNodeGroupName(string nodeGroupName) { DARABONBA_PTR_SET_VALUE(nodeGroupName_, nodeGroupName) };
 
 
       // residentNodeNumber Field Functions 
@@ -333,39 +360,70 @@ namespace Models
       inline BackendNodeGroups& setStorageSize(int32_t storageSize) { DARABONBA_PTR_SET_VALUE(storageSize_, storageSize) };
 
 
+      // walDiskNumber Field Functions 
+      bool hasWalDiskNumber() const { return this->walDiskNumber_ != nullptr;};
+      void deleteWalDiskNumber() { this->walDiskNumber_ = nullptr;};
+      inline int32_t getWalDiskNumber() const { DARABONBA_PTR_GET_DEFAULT(walDiskNumber_, 0) };
+      inline BackendNodeGroups& setWalDiskNumber(int32_t walDiskNumber) { DARABONBA_PTR_SET_VALUE(walDiskNumber_, walDiskNumber) };
+
+
+      // walStoragePerformanceLevel Field Functions 
+      bool hasWalStoragePerformanceLevel() const { return this->walStoragePerformanceLevel_ != nullptr;};
+      void deleteWalStoragePerformanceLevel() { this->walStoragePerformanceLevel_ = nullptr;};
+      inline string getWalStoragePerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(walStoragePerformanceLevel_, "") };
+      inline BackendNodeGroups& setWalStoragePerformanceLevel(string walStoragePerformanceLevel) { DARABONBA_PTR_SET_VALUE(walStoragePerformanceLevel_, walStoragePerformanceLevel) };
+
+
+      // walStorageSize Field Functions 
+      bool hasWalStorageSize() const { return this->walStorageSize_ != nullptr;};
+      void deleteWalStorageSize() { this->walStorageSize_ = nullptr;};
+      inline int32_t getWalStorageSize() const { DARABONBA_PTR_GET_DEFAULT(walStorageSize_, 0) };
+      inline BackendNodeGroups& setWalStorageSize(int32_t walStorageSize) { DARABONBA_PTR_SET_VALUE(walStorageSize_, walStorageSize) };
+
+
+      // warehouseType Field Functions 
+      bool hasWarehouseType() const { return this->warehouseType_ != nullptr;};
+      void deleteWarehouseType() { this->warehouseType_ = nullptr;};
+      inline string getWarehouseType() const { DARABONBA_PTR_GET_DEFAULT(warehouseType_, "") };
+      inline BackendNodeGroups& setWarehouseType(string warehouseType) { DARABONBA_PTR_SET_VALUE(warehouseType_, warehouseType) };
+
+
     protected:
-      // Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.
+      // The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
       shared_ptr<string> cu_ {};
-      // Number of disks.
+      // The number of disks.
       shared_ptr<int32_t> diskNumber_ {};
-      // Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.
+      // The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.
+      shared_ptr<string> diskType_ {};
+      // The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
       shared_ptr<string> localStorageInstanceType_ {};
-      // Number of nodes.
+      // The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.
+      shared_ptr<string> nodeGroupName_ {};
+      // The number of nodes.
       shared_ptr<int32_t> residentNodeNumber_ {};
-      // Compute group specification type. Supported types include the following:
-      // 
+      // The specification type of the compute group. Valid values:
       // - standard: Standard Edition.
-      // 
-      // - localSSD: Local SSD.
-      // 
-      // - bigData: Large-storage Edition.
-      // 
-      // - ramEnhanced: Memory-enhanced instance family.
-      // 
-      // - networkEnhanced: Network-enhanced instance family.
+      // - localSSD: local SSD.
+      // - bigData: large-capacity storage.
+      // - ramEnhanced: memory-enhanced instance family.
+      // - networkEnhanced: network-enhanced.
       shared_ptr<string> specType_ {};
-      // Disk performance level. Supported values include the following:
-      // 
-      // - pl0: Maximum random read/write IOPS per disk is 10,000.
-      // 
-      // - pl1: Maximum random read/write IOPS per disk is 50,000.
-      // 
-      // - pl2: Maximum random read/write IOPS per disk is 100,000.
-      // 
-      // - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+      // The performance level (PL) of the cloud disk. Valid values:
+      // - pl0: up to 10,000 random read/write IOPS per disk.
+      // - pl1: up to 50,000 random read/write IOPS per disk.
+      // - pl2: up to 100,000 random read/write IOPS per disk.
+      // - pl3: up to 1,000,000 random read/write IOPS per disk.
       shared_ptr<string> storagePerformanceLevel_ {};
-      // Storage size in GiB.
+      // The storage size. Unit: GiB.
       shared_ptr<int32_t> storageSize_ {};
+      // The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+      shared_ptr<int32_t> walDiskNumber_ {};
+      // The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+      shared_ptr<string> walStoragePerformanceLevel_ {};
+      // The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+      shared_ptr<int32_t> walStorageSize_ {};
+      // The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.
+      shared_ptr<string> warehouseType_ {};
     };
 
     class AgentNodeGroup : public Darabonba::Model {
@@ -396,7 +454,7 @@ namespace Models
 
 
     protected:
-      // Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+      // The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
       shared_ptr<int32_t> cu_ {};
     };
 
@@ -489,45 +547,44 @@ namespace Models
 
 
   protected:
-    // Agent compute group.
+    // The agent compute group.
     shared_ptr<QueryPriceV1Request::AgentNodeGroup> agentNodeGroup_ {};
-    // BE or CN compute group information.
+    // The backend (BE) or compute node (CN) compute groups.
     shared_ptr<vector<QueryPriceV1Request::BackendNodeGroups>> backendNodeGroups_ {};
-    // Subscription duration. Valid only when PayType is prePaid.
+    // The subscription duration. This parameter is valid only when PayType is set to prePaid.
     shared_ptr<int32_t> duration_ {};
-    // FE node group information.
+    // The frontend (FE) node groups.
     shared_ptr<vector<QueryPriceV1Request::FrontendNodeGroups>> frontendNodeGroups_ {};
-    // Observer compute group information.
+    // The Observer compute groups.
     shared_ptr<vector<QueryPriceV1Request::ObserverNodeGroups>> observerNodeGroups_ {};
-    // Instance edition:
-    // 
-    // - Trial Edition (trial).
-    // 
-    // - Standard Edition (official).
+    // The instance edition. Valid values:
+    // <ul>
+    // <li>trial: Trial Edition.</li>
+    // <li>official: Standard Edition.</li>
+    // </ul>
     shared_ptr<string> packageType_ {};
-    // Payment type:
-    // 
-    // 1. Subscription (prePaid).
-    // 
-    // 2. Pay-as-you-go (postPaid).
+    // The billing method. Valid values:
+    // <ol>
+    // <li>prePaid: subscription.</li>
+    // <li>postPaid: pay-as-you-go.</li>
+    // </ol>
     shared_ptr<string> payType_ {};
-    // Subscription duration unit:
-    // 
-    // - Month (Month)
-    // 
-    // - Year (Year)
-    // 
-    // Valid only when PayType is prePaid.
+    // The unit of the subscription duration. Valid values:
+    // <ul>
+    // <li>Month</li>
+    // <li>Year</li>
+    // </ul>
+    // This parameter is valid only when PayType is set to prePaid.
     shared_ptr<string> pricingCycle_ {};
-    // Coupon ID.
+    // The ID of the coupon.
     shared_ptr<string> promotionOptionNo_ {};
-    // Region ID.
+    // The region ID.
     shared_ptr<string> regionId_ {};
-    // Cluster run mode:
-    // 
-    // - Shared-nothing (shared_nothing).
-    // 
-    // - Shared-data (shared_data).
+    // The running mode of the cluster. Valid values:
+    // <ul>
+    // <li>shared_nothing: shared-nothing architecture.</li>
+    // <li>shared_data: shared-data architecture.</li>
+    // </ul>
     shared_ptr<string> runMode_ {};
   };
 

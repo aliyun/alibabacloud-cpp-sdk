@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:
-    // - true: Automatic payment.
-    // - false: No automatic payment.
+    // Specifies whether automatic payment is enabled for all products specified in the Products parameter.
+    // - true: Enables automatic payment.
+    // - false: Disables automatic payment.
     shared_ptr<bool> autoPay_ {};
     // The instance ID.
     // 
@@ -106,7 +106,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.
+    // The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.
     shared_ptr<int32_t> parallelism_ {};
     // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};
@@ -114,7 +114,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> target_ {};
-    // The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.
+    // The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.
     shared_ptr<int32_t> terminationGracePeriodSeconds_ {};
   };
 

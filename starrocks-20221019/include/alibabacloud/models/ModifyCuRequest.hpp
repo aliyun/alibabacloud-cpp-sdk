@@ -84,15 +84,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
-    // - true: Enables automatic payment.
-    // - false: Disables automatic payment.
+    // Specifies whether to automatically purchase and pay for all products specified in the Products parameter.
+    // - true: Automatically pays.
+    // - false: Does not automatically pay.
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to restart in fast restart mode. Default value: false.
-    // 
-    // Valid values:
-    // - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
-    // - false: Restarts the compute nodes in rolling restart mode.
+    // - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
+    // - false: Restarts compute nodes in rolling restart mode.
     shared_ptr<bool> fastMode_ {};
     // The instance ID.
     // 

@@ -126,13 +126,13 @@ namespace Models
 
 
       protected:
-        // The number of Elastic Compute Service (ECS) instances for which you want to query the price. Valid values: 1 to 1000. Default value: 1.
+        // The quantity used to query the price of bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
         // 
         // Default value: 1.
         shared_ptr<float> amount_ {};
-        // The name of the rule.
+        // The rule name.
         shared_ptr<string> name_ {};
-        // The ID of the rule.
+        // The rule ID.
         shared_ptr<string> ruleDescId_ {};
       };
 
@@ -183,11 +183,11 @@ namespace Models
 
 
       protected:
-        // The description of the coupon.
+        // The coupon description.
         shared_ptr<string> promotionDesc_ {};
-        // The name of the coupon.
+        // The coupon name.
         shared_ptr<string> promotionName_ {};
-        // The ID of the coupon.
+        // The coupon ID.
         shared_ptr<string> promotionOptionNo_ {};
       };
 
@@ -247,13 +247,13 @@ namespace Models
 
 
       protected:
-        // The discount rate.
+        // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // The total official price after discount.
+        // The total official website price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to show the discount amount.
+        // Indicates whether to display the price reduction margin.
         shared_ptr<bool> isShow_ {};
-        // The original total official price.
+        // The original total official website price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -313,13 +313,13 @@ namespace Models
 
 
       protected:
-        // The name of the component.
+        // The component name.
         shared_ptr<string> componentName_ {};
-        // The discount amount for the order.
+        // The order discount amount.
         shared_ptr<float> discountAmount_ {};
-        // The original amount.
+        // The original price.
         shared_ptr<float> originalAmount_ {};
-        // The final amount, which equals the original amount minus the discount.
+        // The final price, which is the original price minus the discount.
         shared_ptr<float> tradeAmount_ {};
       };
 
@@ -405,25 +405,25 @@ namespace Models
 
 
     protected:
-      // The prices of components.
+      // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
       // The currency.
       shared_ptr<string> currency_ {};
-      // The total official price after discount.
+      // The total official website price after the price reduction.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // The discount amount = original amount − payable amount on the bill (including coupon deductions).
+      // The discount amount. Discount amount = Original amount - Payable amount (including coupon deductions).
       shared_ptr<float> discountAmount_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original amount = catalog price × usage.
+      // The original price. Original amount = List price × Billable usage.
       shared_ptr<float> originalAmount_ {};
-      // The list of rules that match your request. Each item is a matching rule. Only matching rule information and the location of each matching rule are returned.
+      // The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the hit rules are returned.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // The discounted price.
+      // The discount price.
       shared_ptr<float> standDiscountPrice_ {};
-      // The official discounted price.
+      // The official website discount price.
       shared_ptr<float> standPrice_ {};
-      // The final amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -484,17 +484,17 @@ namespace Models
   protected:
     // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // The ID of the order.
+    // The order ID.
     shared_ptr<QueryModifyDiskNumberPriceResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};
-    // The HTTP status code of the request.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

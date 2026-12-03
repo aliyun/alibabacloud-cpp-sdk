@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<int32_t> cu_ {};
     // The number of disk blocks.
     shared_ptr<int32_t> diskNumber_ {};
-    // Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \\"Local SSD / Large-capacity Storage\\"
+    // Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \"Local SSD / Large-capacity Storage\"
     shared_ptr<string> localStorageInstanceType_ {};
     // The number of nodes.
     shared_ptr<int32_t> nodeNumber_ {};

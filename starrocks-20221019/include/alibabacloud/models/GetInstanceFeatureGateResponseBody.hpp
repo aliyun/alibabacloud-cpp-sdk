@@ -67,9 +67,16 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SupportModifyTimezone, supportModifyTimezone_);
         DARABONBA_PTR_TO_JSON(SupportMultiAZ, supportMultiAZ_);
         DARABONBA_PTR_TO_JSON(UseComputeNode, useComputeNode_);
+        DARABONBA_PTR_TO_JSON(kvComputeGroupUnavailableReason, kvComputeGroupUnavailableReason_);
+        DARABONBA_PTR_TO_JSON(managedKvVolumeSets, managedKvVolumeSets_);
+        DARABONBA_PTR_TO_JSON(multimodalComputeGroupUnavailableReason, multimodalComputeGroupUnavailableReason_);
         DARABONBA_PTR_TO_JSON(supportCompactionService, supportCompactionService_);
         DARABONBA_PTR_TO_JSON(supportCompactionServiceWhiteList, supportCompactionServiceWhiteList_);
+        DARABONBA_PTR_TO_JSON(supportKvComputeGroup, supportKvComputeGroup_);
         DARABONBA_PTR_TO_JSON(supportLoadBasedAutoScaling, supportLoadBasedAutoScaling_);
+        DARABONBA_PTR_TO_JSON(supportMultimodalComputeGroup, supportMultimodalComputeGroup_);
+        DARABONBA_PTR_TO_JSON(supportSplitKvDisks, supportSplitKvDisks_);
+        DARABONBA_PTR_TO_JSON(supportedWarehouseTypes, supportedWarehouseTypes_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(ConsoleControlRestart, consoleControlRestart_);
@@ -92,9 +99,16 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SupportModifyTimezone, supportModifyTimezone_);
         DARABONBA_PTR_FROM_JSON(SupportMultiAZ, supportMultiAZ_);
         DARABONBA_PTR_FROM_JSON(UseComputeNode, useComputeNode_);
+        DARABONBA_PTR_FROM_JSON(kvComputeGroupUnavailableReason, kvComputeGroupUnavailableReason_);
+        DARABONBA_PTR_FROM_JSON(managedKvVolumeSets, managedKvVolumeSets_);
+        DARABONBA_PTR_FROM_JSON(multimodalComputeGroupUnavailableReason, multimodalComputeGroupUnavailableReason_);
         DARABONBA_PTR_FROM_JSON(supportCompactionService, supportCompactionService_);
         DARABONBA_PTR_FROM_JSON(supportCompactionServiceWhiteList, supportCompactionServiceWhiteList_);
+        DARABONBA_PTR_FROM_JSON(supportKvComputeGroup, supportKvComputeGroup_);
         DARABONBA_PTR_FROM_JSON(supportLoadBasedAutoScaling, supportLoadBasedAutoScaling_);
+        DARABONBA_PTR_FROM_JSON(supportMultimodalComputeGroup, supportMultimodalComputeGroup_);
+        DARABONBA_PTR_FROM_JSON(supportSplitKvDisks, supportSplitKvDisks_);
+        DARABONBA_PTR_FROM_JSON(supportedWarehouseTypes, supportedWarehouseTypes_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -107,12 +121,79 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class ManagedKvVolumeSets : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ManagedKvVolumeSets& obj) { 
+          DARABONBA_PTR_TO_JSON(dataVolume, dataVolume_);
+          DARABONBA_PTR_TO_JSON(setId, setId_);
+          DARABONBA_PTR_TO_JSON(walVolume, walVolume_);
+          DARABONBA_PTR_TO_JSON(warehouseName, warehouseName_);
+        };
+        friend void from_json(const Darabonba::Json& j, ManagedKvVolumeSets& obj) { 
+          DARABONBA_PTR_FROM_JSON(dataVolume, dataVolume_);
+          DARABONBA_PTR_FROM_JSON(setId, setId_);
+          DARABONBA_PTR_FROM_JSON(walVolume, walVolume_);
+          DARABONBA_PTR_FROM_JSON(warehouseName, warehouseName_);
+        };
+        ManagedKvVolumeSets() = default ;
+        ManagedKvVolumeSets(const ManagedKvVolumeSets &) = default ;
+        ManagedKvVolumeSets(ManagedKvVolumeSets &&) = default ;
+        ManagedKvVolumeSets(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ManagedKvVolumeSets() = default ;
+        ManagedKvVolumeSets& operator=(const ManagedKvVolumeSets &) = default ;
+        ManagedKvVolumeSets& operator=(ManagedKvVolumeSets &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->dataVolume_ == nullptr
+        && this->setId_ == nullptr && this->walVolume_ == nullptr && this->warehouseName_ == nullptr; };
+        // dataVolume Field Functions 
+        bool hasDataVolume() const { return this->dataVolume_ != nullptr;};
+        void deleteDataVolume() { this->dataVolume_ = nullptr;};
+        inline string getDataVolume() const { DARABONBA_PTR_GET_DEFAULT(dataVolume_, "") };
+        inline ManagedKvVolumeSets& setDataVolume(string dataVolume) { DARABONBA_PTR_SET_VALUE(dataVolume_, dataVolume) };
+
+
+        // setId Field Functions 
+        bool hasSetId() const { return this->setId_ != nullptr;};
+        void deleteSetId() { this->setId_ = nullptr;};
+        inline string getSetId() const { DARABONBA_PTR_GET_DEFAULT(setId_, "") };
+        inline ManagedKvVolumeSets& setSetId(string setId) { DARABONBA_PTR_SET_VALUE(setId_, setId) };
+
+
+        // walVolume Field Functions 
+        bool hasWalVolume() const { return this->walVolume_ != nullptr;};
+        void deleteWalVolume() { this->walVolume_ = nullptr;};
+        inline string getWalVolume() const { DARABONBA_PTR_GET_DEFAULT(walVolume_, "") };
+        inline ManagedKvVolumeSets& setWalVolume(string walVolume) { DARABONBA_PTR_SET_VALUE(walVolume_, walVolume) };
+
+
+        // warehouseName Field Functions 
+        bool hasWarehouseName() const { return this->warehouseName_ != nullptr;};
+        void deleteWarehouseName() { this->warehouseName_ = nullptr;};
+        inline string getWarehouseName() const { DARABONBA_PTR_GET_DEFAULT(warehouseName_, "") };
+        inline ManagedKvVolumeSets& setWarehouseName(string warehouseName) { DARABONBA_PTR_SET_VALUE(warehouseName_, warehouseName) };
+
+
+      protected:
+        // The name of the data storage volume in the volume set.
+        shared_ptr<string> dataVolume_ {};
+        // The ID of the reserved volume set.
+        shared_ptr<string> setId_ {};
+        // The name of the write-ahead log storage volume in the volume set.
+        shared_ptr<string> walVolume_ {};
+        // The name of the compute group associated with the volume set.
+        shared_ptr<string> warehouseName_ {};
+      };
+
       virtual bool empty() const override { return this->consoleControlRestart_ == nullptr
         && this->enableManageMv_ == nullptr && this->fullManagedSecurityGroup_ == nullptr && this->mountDlfMetaToken_ == nullptr && this->supportAddConfigTypes_ == nullptr && this->supportBackup_ == nullptr
         && this->supportConvertComputeFreeToPostPaid_ == nullptr && this->supportCreateAgent_ == nullptr && this->supportCreateNonStandardNodeGroup_ == nullptr && this->supportEed_ == nullptr && this->supportEnableAi_ == nullptr
         && this->supportEnableSSL_ == nullptr && this->supportFastModeModifyConfig_ == nullptr && this->supportFastModeModifyResource_ == nullptr && this->supportFastRestart_ == nullptr && this->supportFeGateway_ == nullptr
-        && this->supportHostAlias_ == nullptr && this->supportModifyTimezone_ == nullptr && this->supportMultiAZ_ == nullptr && this->useComputeNode_ == nullptr && this->supportCompactionService_ == nullptr
-        && this->supportCompactionServiceWhiteList_ == nullptr && this->supportLoadBasedAutoScaling_ == nullptr; };
+        && this->supportHostAlias_ == nullptr && this->supportModifyTimezone_ == nullptr && this->supportMultiAZ_ == nullptr && this->useComputeNode_ == nullptr && this->kvComputeGroupUnavailableReason_ == nullptr
+        && this->managedKvVolumeSets_ == nullptr && this->multimodalComputeGroupUnavailableReason_ == nullptr && this->supportCompactionService_ == nullptr && this->supportCompactionServiceWhiteList_ == nullptr && this->supportKvComputeGroup_ == nullptr
+        && this->supportLoadBasedAutoScaling_ == nullptr && this->supportMultimodalComputeGroup_ == nullptr && this->supportSplitKvDisks_ == nullptr && this->supportedWarehouseTypes_ == nullptr; };
       // consoleControlRestart Field Functions 
       bool hasConsoleControlRestart() const { return this->consoleControlRestart_ != nullptr;};
       void deleteConsoleControlRestart() { this->consoleControlRestart_ = nullptr;};
@@ -255,6 +336,29 @@ namespace Models
       inline Data& setUseComputeNode(bool useComputeNode) { DARABONBA_PTR_SET_VALUE(useComputeNode_, useComputeNode) };
 
 
+      // kvComputeGroupUnavailableReason Field Functions 
+      bool hasKvComputeGroupUnavailableReason() const { return this->kvComputeGroupUnavailableReason_ != nullptr;};
+      void deleteKvComputeGroupUnavailableReason() { this->kvComputeGroupUnavailableReason_ = nullptr;};
+      inline string getKvComputeGroupUnavailableReason() const { DARABONBA_PTR_GET_DEFAULT(kvComputeGroupUnavailableReason_, "") };
+      inline Data& setKvComputeGroupUnavailableReason(string kvComputeGroupUnavailableReason) { DARABONBA_PTR_SET_VALUE(kvComputeGroupUnavailableReason_, kvComputeGroupUnavailableReason) };
+
+
+      // managedKvVolumeSets Field Functions 
+      bool hasManagedKvVolumeSets() const { return this->managedKvVolumeSets_ != nullptr;};
+      void deleteManagedKvVolumeSets() { this->managedKvVolumeSets_ = nullptr;};
+      inline const vector<Data::ManagedKvVolumeSets> & getManagedKvVolumeSets() const { DARABONBA_PTR_GET_CONST(managedKvVolumeSets_, vector<Data::ManagedKvVolumeSets>) };
+      inline vector<Data::ManagedKvVolumeSets> getManagedKvVolumeSets() { DARABONBA_PTR_GET(managedKvVolumeSets_, vector<Data::ManagedKvVolumeSets>) };
+      inline Data& setManagedKvVolumeSets(const vector<Data::ManagedKvVolumeSets> & managedKvVolumeSets) { DARABONBA_PTR_SET_VALUE(managedKvVolumeSets_, managedKvVolumeSets) };
+      inline Data& setManagedKvVolumeSets(vector<Data::ManagedKvVolumeSets> && managedKvVolumeSets) { DARABONBA_PTR_SET_RVALUE(managedKvVolumeSets_, managedKvVolumeSets) };
+
+
+      // multimodalComputeGroupUnavailableReason Field Functions 
+      bool hasMultimodalComputeGroupUnavailableReason() const { return this->multimodalComputeGroupUnavailableReason_ != nullptr;};
+      void deleteMultimodalComputeGroupUnavailableReason() { this->multimodalComputeGroupUnavailableReason_ = nullptr;};
+      inline string getMultimodalComputeGroupUnavailableReason() const { DARABONBA_PTR_GET_DEFAULT(multimodalComputeGroupUnavailableReason_, "") };
+      inline Data& setMultimodalComputeGroupUnavailableReason(string multimodalComputeGroupUnavailableReason) { DARABONBA_PTR_SET_VALUE(multimodalComputeGroupUnavailableReason_, multimodalComputeGroupUnavailableReason) };
+
+
       // supportCompactionService Field Functions 
       bool hasSupportCompactionService() const { return this->supportCompactionService_ != nullptr;};
       void deleteSupportCompactionService() { this->supportCompactionService_ = nullptr;};
@@ -269,6 +373,13 @@ namespace Models
       inline Data& setSupportCompactionServiceWhiteList(bool supportCompactionServiceWhiteList) { DARABONBA_PTR_SET_VALUE(supportCompactionServiceWhiteList_, supportCompactionServiceWhiteList) };
 
 
+      // supportKvComputeGroup Field Functions 
+      bool hasSupportKvComputeGroup() const { return this->supportKvComputeGroup_ != nullptr;};
+      void deleteSupportKvComputeGroup() { this->supportKvComputeGroup_ = nullptr;};
+      inline bool getSupportKvComputeGroup() const { DARABONBA_PTR_GET_DEFAULT(supportKvComputeGroup_, false) };
+      inline Data& setSupportKvComputeGroup(bool supportKvComputeGroup) { DARABONBA_PTR_SET_VALUE(supportKvComputeGroup_, supportKvComputeGroup) };
+
+
       // supportLoadBasedAutoScaling Field Functions 
       bool hasSupportLoadBasedAutoScaling() const { return this->supportLoadBasedAutoScaling_ != nullptr;};
       void deleteSupportLoadBasedAutoScaling() { this->supportLoadBasedAutoScaling_ = nullptr;};
@@ -276,14 +387,37 @@ namespace Models
       inline Data& setSupportLoadBasedAutoScaling(bool supportLoadBasedAutoScaling) { DARABONBA_PTR_SET_VALUE(supportLoadBasedAutoScaling_, supportLoadBasedAutoScaling) };
 
 
+      // supportMultimodalComputeGroup Field Functions 
+      bool hasSupportMultimodalComputeGroup() const { return this->supportMultimodalComputeGroup_ != nullptr;};
+      void deleteSupportMultimodalComputeGroup() { this->supportMultimodalComputeGroup_ = nullptr;};
+      inline bool getSupportMultimodalComputeGroup() const { DARABONBA_PTR_GET_DEFAULT(supportMultimodalComputeGroup_, false) };
+      inline Data& setSupportMultimodalComputeGroup(bool supportMultimodalComputeGroup) { DARABONBA_PTR_SET_VALUE(supportMultimodalComputeGroup_, supportMultimodalComputeGroup) };
+
+
+      // supportSplitKvDisks Field Functions 
+      bool hasSupportSplitKvDisks() const { return this->supportSplitKvDisks_ != nullptr;};
+      void deleteSupportSplitKvDisks() { this->supportSplitKvDisks_ = nullptr;};
+      inline bool getSupportSplitKvDisks() const { DARABONBA_PTR_GET_DEFAULT(supportSplitKvDisks_, false) };
+      inline Data& setSupportSplitKvDisks(bool supportSplitKvDisks) { DARABONBA_PTR_SET_VALUE(supportSplitKvDisks_, supportSplitKvDisks) };
+
+
+      // supportedWarehouseTypes Field Functions 
+      bool hasSupportedWarehouseTypes() const { return this->supportedWarehouseTypes_ != nullptr;};
+      void deleteSupportedWarehouseTypes() { this->supportedWarehouseTypes_ = nullptr;};
+      inline const vector<string> & getSupportedWarehouseTypes() const { DARABONBA_PTR_GET_CONST(supportedWarehouseTypes_, vector<string>) };
+      inline vector<string> getSupportedWarehouseTypes() { DARABONBA_PTR_GET(supportedWarehouseTypes_, vector<string>) };
+      inline Data& setSupportedWarehouseTypes(const vector<string> & supportedWarehouseTypes) { DARABONBA_PTR_SET_VALUE(supportedWarehouseTypes_, supportedWarehouseTypes) };
+      inline Data& setSupportedWarehouseTypes(vector<string> && supportedWarehouseTypes) { DARABONBA_PTR_SET_RVALUE(supportedWarehouseTypes_, supportedWarehouseTypes) };
+
+
     protected:
-      // Indicates whether the restart process can be controlled from the console.
+      // Specifies whether controlling the restart process from the console is supported.
       shared_ptr<bool> consoleControlRestart_ {};
-      // Indicates whether materialized view management is supported.
+      // Specifies whether managing materialized views is supported.
       shared_ptr<bool> enableManageMv_ {};
-      // Indicates whether fully managed security groups are supported.
+      // Specifies whether fully managed security groups are supported.
       shared_ptr<bool> fullManagedSecurityGroup_ {};
-      // Indicates whether mounting DLF meta tokens is supported.
+      // Specifies whether mounting DLF meta tokens is supported.
       shared_ptr<bool> mountDlfMetaToken_ {};
       // The list of added configuration types.
       shared_ptr<vector<string>> supportAddConfigTypes_ {};
@@ -292,39 +426,54 @@ namespace Models
       // - **1**: Data backup is supported.
       // - **2**: Data backup is not supported.
       shared_ptr<bool> supportBackup_ {};
+      // Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.
       shared_ptr<bool> supportConvertComputeFreeToPostPaid_ {};
-      // Indicates whether agent creation is supported.
+      // Specifies whether creating agents is supported.
       shared_ptr<bool> supportCreateAgent_ {};
-      // Indicates whether compute groups of non-standard specifications can be created.
+      // Specifies whether creating compute groups of instance types other than standard is supported.
       shared_ptr<bool> supportCreateNonStandardNodeGroup_ {};
-      // Indicates whether elastic ephemeral disks are supported.
+      // Specifies whether elastic ephemeral disks are supported.
       shared_ptr<bool> supportEed_ {};
-      // Indicates whether AI functions are supported.
+      // Specifies whether AI functions are supported.
       shared_ptr<bool> supportEnableAi_ {};
-      // Indicates whether SSL can be enabled.
+      // Specifies whether enabling SSL is supported.
       shared_ptr<bool> supportEnableSSL_ {};
-      // Indicates whether fast restart is supported during configuration changes.
+      // Specifies whether fast restart is supported during configuration changes.
       shared_ptr<bool> supportFastModeModifyConfig_ {};
-      // Indicates whether resources can be modified by using fast restart.
+      // Specifies whether modifying resources by using fast restart is supported.
       shared_ptr<bool> supportFastModeModifyResource_ {};
-      // Indicates whether fast restart is supported.
+      // Specifies whether fast restart is supported.
       shared_ptr<bool> supportFastRestart_ {};
-      // Indicates whether FE gateways are supported.
+      // Specifies whether FE gateways are supported.
       shared_ptr<bool> supportFeGateway_ {};
-      // Indicates whether custom domain names are supported.
+      // Specifies whether custom domain names are supported.
       shared_ptr<bool> supportHostAlias_ {};
-      // Indicates whether the time zone can be modified.
+      // Specifies whether modifying the time zone is supported.
       shared_ptr<bool> supportModifyTimezone_ {};
-      // Indicates whether multi-zone deployment of Observers is supported.
+      // Specifies whether deploying Observers across multiple zones is supported.
       shared_ptr<bool> supportMultiAZ_ {};
-      // Indicates whether compute nodes are used.
+      // Specifies whether using compute nodes is supported.
       shared_ptr<bool> useComputeNode_ {};
-      // Specifies whether the compaction service is supported.
+      // The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.
+      shared_ptr<string> kvComputeGroupUnavailableReason_ {};
+      // The list of reserved managed KV volume sets. This list is not returned in the current version.
+      shared_ptr<vector<Data::ManagedKvVolumeSets>> managedKvVolumeSets_ {};
+      // The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.
+      shared_ptr<string> multimodalComputeGroupUnavailableReason_ {};
+      // Specifies whether Compaction Service is supported.
       shared_ptr<bool> supportCompactionService_ {};
-      // Specifies whether the compaction service whitelist feature is supported.
+      // Specifies whether the Compaction Service whitelist feature is supported.
       shared_ptr<bool> supportCompactionServiceWhiteList_ {};
-      // Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.
+      // Specifies whether the current instance supports creating KV compute groups.
+      shared_ptr<bool> supportKvComputeGroup_ {};
+      // Specifies whether load-based auto scaling rules are supported.
       shared_ptr<bool> supportLoadBasedAutoScaling_ {};
+      // Specifies whether the current instance supports creating multimodal compute groups.
+      shared_ptr<bool> supportMultimodalComputeGroup_ {};
+      // Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.
+      shared_ptr<bool> supportSplitKvDisks_ {};
+      // The types of compute groups that can be created in the current DPI engine version.
+      shared_ptr<vector<string>> supportedWarehouseTypes_ {};
     };
 
     virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr

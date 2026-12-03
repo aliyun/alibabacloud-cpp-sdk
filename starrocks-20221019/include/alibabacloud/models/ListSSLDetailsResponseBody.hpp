@@ -158,11 +158,11 @@ namespace Models
       shared_ptr<bool> enableSSL_ {};
       // Indicates whether the certificate is valid.
       shared_ptr<bool> isValid_ {};
-      // The Distinguished Name (DN) of the certificate\\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
+      // The Distinguished Name (DN) of the certificate\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
       shared_ptr<string> issuerDN_ {};
-      // The end time of the certificate\\"s validity period.
+      // The end time of the certificate\"s validity period.
       shared_ptr<int64_t> notAfter_ {};
-      // The start time of the certificate\\"s validity period.
+      // The start time of the certificate\"s validity period.
       shared_ptr<int64_t> notBefore_ {};
       // The Base64-encoded content of the certificate file in PKCS#12 (.p12) format. For a system-generated certificate, this is the content of the generated file. For a custom certificate, this is the content that was provided during upload.
       shared_ptr<string> sslCertificateText_ {};
@@ -174,7 +174,7 @@ namespace Models
       // 
       // - unknown
       shared_ptr<string> status_ {};
-      // The subject\\"s Distinguished Name (DN), which includes the following information:
+      // The subject\"s Distinguished Name (DN), which includes the following information:
       // 
       // - **C**: The country code where the organization is located.
       // 

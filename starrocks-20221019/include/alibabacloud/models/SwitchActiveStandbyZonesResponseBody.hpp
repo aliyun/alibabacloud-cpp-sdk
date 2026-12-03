@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // Details about access denial.
+    // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // The version number of an available upgrade.
+    // Indicates whether the operation was successful.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};

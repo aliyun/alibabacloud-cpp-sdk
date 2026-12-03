@@ -168,7 +168,7 @@ namespace Models
       shared_ptr<string> gatewayId_ {};
       // The gateway name.
       shared_ptr<string> gatewayName_ {};
-      // The gateway type. Valid values are \\`Slb\\` and \\`Privatezone\\`.
+      // The gateway type. Valid values are \`Slb\` and \`Privatezone\`.
       shared_ptr<string> gatewayType_ {};
       // The internal endpoint.
       shared_ptr<string> internalDomain_ {};

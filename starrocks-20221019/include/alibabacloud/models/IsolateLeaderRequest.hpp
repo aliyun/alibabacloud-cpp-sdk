@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.
+    // Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.
     shared_ptr<bool> isolateLeader_ {};
   };
 

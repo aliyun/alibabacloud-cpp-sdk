@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the instance.
     shared_ptr<string> instanceId_ {};
-    // The compute group ID.
+    // The ID of the compute group.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The rule content.
+    // The content of the rule.
     // 
     // This parameter is required.
     shared_ptr<string> rule_ {};

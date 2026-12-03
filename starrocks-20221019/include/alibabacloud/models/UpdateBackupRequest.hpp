@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the region where the cluster is located.
+    // The region ID of the cluster.
     shared_ptr<string> regionId_ {};
-    // The ID of the backup job.
+    // The ID of the backup task.
     shared_ptr<string> backupTaskId_ {};
-    // The description of the backup.
+    // The backup description.
     shared_ptr<string> description_ {};
   };
 

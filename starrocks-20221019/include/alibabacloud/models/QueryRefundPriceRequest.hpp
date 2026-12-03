@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // A comma-separated list of instance IDs to cancel.
+    // The IDs of the instances to unsubscribe from. Separate multiple instance IDs with commas.
     shared_ptr<string> billingInstanceIds_ {};
-    // The instance ID. This field is deprecated.
+    // The instance ID. **[Deprecated]**
     shared_ptr<string> instanceId_ {};
   };
 

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Internal network whitelist group name.
+    // The name of the internal network whitelist group.
     // 
     // This parameter is required.
     shared_ptr<string> innerIpWhitelistGroupId_ {};
-    // Instance ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

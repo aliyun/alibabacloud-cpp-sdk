@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the instance.
     shared_ptr<string> instanceId_ {};
-    // The node group ID.
+    // The ID of the compute group.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The ID of the scaling rule to be deleted.
+    // The ID of the scaling rule that you want to delete.
     // 
     // This parameter is required.
     shared_ptr<string> scalingRuleId_ {};

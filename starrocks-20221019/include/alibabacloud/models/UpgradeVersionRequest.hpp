@@ -68,15 +68,13 @@ namespace Models
   protected:
     // Specifies whether to perform a fast restart.
     shared_ptr<bool> fastMode_ {};
-    // The instance ID.
+    // The ID of the instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Specifies whether this upgrade is a minor version upgrade. Default value: true.
-    // 
-    // Valid values:
-    // - true: minor version upgrade.
-    // - false: major engine version upgrade.
+    // Specifies whether the upgrade is a minor version upgrade. Default value: true. Valid values:
+    // - true: minor version upgrade
+    // - false: major engine version upgrade
     shared_ptr<bool> minor_ {};
     // The target version number.
     // 

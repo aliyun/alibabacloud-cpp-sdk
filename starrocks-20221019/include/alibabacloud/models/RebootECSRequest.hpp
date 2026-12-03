@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> eventId_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The reboot time for the instance.
+    // The restart time of the instance, specified as a UNIX timestamp in seconds.
     shared_ptr<int64_t> rebootTime_ {};
   };
 

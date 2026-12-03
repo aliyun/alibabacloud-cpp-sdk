@@ -72,7 +72,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The ID of the compute group.
+    // The compute group ID.
     shared_ptr<string> nodeGroupId_ {};
     // Specifies whether to enable or disable Internet access.
     shared_ptr<bool> publicNetworkEnabled_ {};

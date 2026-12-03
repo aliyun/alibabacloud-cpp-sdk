@@ -249,7 +249,7 @@ namespace Models
         shared_ptr<float> cheapRate_ {};
         // The total official website price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether to display the price reduction.
+        // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
         // The original total official website price.
         shared_ptr<float> originalStandAmount_ {};
@@ -311,7 +311,7 @@ namespace Models
 
 
       protected:
-        // The component name. Defaults to the component ID.
+        // The component name. The default value is the component ID.
         shared_ptr<string> componentName_ {};
         // The order discount amount.
         shared_ptr<float> discountAmount_ {};
@@ -406,28 +406,25 @@ namespace Models
       // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
       // The currency. Valid values:
-      // 
       // - CNY: Chinese Yuan.
-      // 
       // - USD: US Dollar.
-      // 
       // - JPY: Japanese Yen.
       shared_ptr<string> currency_ {};
-      // Indicates whether to display the price reduction.
+      // Indicates whether the price reduction margin is displayed.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // The discount amount. Discount amount = original amount - billable amount (including coupon deductions).
+      // The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
       shared_ptr<float> discountAmount_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original price. Original amount = catalog price × billing usage.
+      // The original price, which equals the list price multiplied by the billable usage.
       shared_ptr<float> originalAmount_ {};
       // The price calculation rules.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // The discounted price based on the official website discount.
+      // The discounted price based on official website discounts.
       shared_ptr<float> standDiscountPrice_ {};
       // The official website discount price.
       shared_ptr<float> standPrice_ {};
-      // The amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -494,11 +491,11 @@ namespace Models
     shared_ptr<string> errCode_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};
-    // The HTTP request status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

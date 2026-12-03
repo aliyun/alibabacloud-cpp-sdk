@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // VSwitch ID.
+      // The vSwitch ID.
       shared_ptr<string> vswId_ {};
-      // Zone ID of the VSwitch.
+      // The zone ID of the vSwitch.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -134,9 +134,9 @@ namespace Models
 
 
     protected:
-      // Tag key.
+      // The tag key.
       shared_ptr<string> key_ {};
-      // Tag value.
+      // The tag value.
       shared_ptr<string> value_ {};
     };
 
@@ -233,33 +233,33 @@ namespace Models
 
 
   protected:
-    // Cluster administrator password.
+    // The cluster administrator password.
     shared_ptr<string> adminPassword_ {};
-    // Enable auto-renewal. This parameter applies only when PayType is prePaid. Default: false.
+    // Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
     shared_ptr<bool> autoRenew_ {};
-    // Backup job ID.
+    // The backup task ID.
     shared_ptr<string> backupTaskId_ {};
-    // Subscription duration. This parameter applies only when PayType is prePaid.
+    // The subscription duration. This parameter is valid only when PayType is set to PrePaid.
     shared_ptr<int32_t> duration_ {};
-    // Instance name.
+    // The instance name.
     shared_ptr<string> instanceName_ {};
-    // Payment type:
-    // prePaid for subscription
-    // postPaid for pay-as-you-go
+    // The billing method. Valid values:
+    // - prePaid: subscription.
+    // - postPaid: pay-as-you-go.
     shared_ptr<string> payType_ {};
-    // Billing cycle unit. This parameter applies only when PayType is prePaid.
-    // Month for monthly billing
-    // Year for yearly billing
+    // The unit of the billing cycle. This parameter is valid only when PayType is set to PrePaid. Valid values:
+    // - Month: month.
+    // - Year: year.
     shared_ptr<string> pricingCycle_ {};
-    // Region ID.
+    // The region ID.
     shared_ptr<string> regionId_ {};
-    // Resource group ID.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // Tag struct.
+    // The tag struct.
     shared_ptr<vector<RestoreInstanceRequest::Tags>> tags_ {};
-    // VSwitch and zone information.
+    // The vSwitch and zone information.
     shared_ptr<vector<RestoreInstanceRequest::VSwitches>> vSwitches_ {};
-    // VPC ID.
+    // vpc ID
     shared_ptr<string> vpcId_ {};
   };
 

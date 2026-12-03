@@ -57,15 +57,13 @@ namespace Models
 
 
   protected:
-    // Whether to restart in fast mode. Default value: false.
-    // 
-    // - true: Restart compute nodes in fast mode. Nodes restart in batches. Within each batch, nodes restart in parallel. Between batches, restarts run sequentially.
-    // 
-    // - false: Restart compute nodes using rolling restart.
+    // Specifies whether to restart in fast restart mode. Default value: false. Valid values:
+    // - true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
+    // - false: Restarts compute nodes in rolling restart mode.
     shared_ptr<bool> fastMode_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The ID of the compute group.
+    // The node group ID.
     shared_ptr<string> nodeGroupId_ {};
   };
 

@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The number of gateway nodes.
     shared_ptr<int32_t> feNodeNumber_ {};
-    // The alias for the private gateway.
+    // The alias of the private gateway.
     shared_ptr<string> gatewayName_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
   };
 

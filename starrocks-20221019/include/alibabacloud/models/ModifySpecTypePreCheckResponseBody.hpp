@@ -79,7 +79,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether the number of CUs can be modified.
+      // Indicates whether the number of compute units (CUs) can be modified.
       shared_ptr<bool> allow_ {};
       // The reason why the number of CUs cannot be modified.
       shared_ptr<string> reason_ {};

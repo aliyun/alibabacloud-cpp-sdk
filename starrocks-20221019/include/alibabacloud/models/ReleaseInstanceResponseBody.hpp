@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The detailed information about the failed permission verification.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The returned data.
     shared_ptr<bool> data_ {};
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

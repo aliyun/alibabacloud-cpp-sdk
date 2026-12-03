@@ -126,7 +126,7 @@ namespace Models
 
 
       protected:
-        // Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
+        // The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
         // 
         // Default value: 1.
         shared_ptr<float> amount_ {};
@@ -249,11 +249,11 @@ namespace Models
       protected:
         // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // The total official website price after the price reduction.
+        // The total official price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
         // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
-        // The original total official website price.
+        // The original total official price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -317,9 +317,9 @@ namespace Models
         shared_ptr<string> componentName_ {};
         // The discount amount.
         shared_ptr<float> discountAmount_ {};
-        // The original price.
+        // The original amount.
         shared_ptr<float> originalAmount_ {};
-        // The final price, which is the original price minus the discount.
+        // The final price, which is the original amount minus the discount amount.
         shared_ptr<float> tradeAmount_ {};
       };
 
@@ -415,13 +415,13 @@ namespace Models
       shared_ptr<float> discountAmount_ {};
       // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // The original price, which is calculated by multiplying the list price by the billable usage.
+      // The original amount, which is calculated by multiplying the list price by the billable usage.
       shared_ptr<float> originalAmount_ {};
       // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // The discount price based on the official website discount.
+      // The discounted price based on the official discount.
       shared_ptr<float> standDiscountPrice_ {};
-      // The official website discount price.
+      // The official discount price.
       shared_ptr<float> standPrice_ {};
       // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
@@ -494,7 +494,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

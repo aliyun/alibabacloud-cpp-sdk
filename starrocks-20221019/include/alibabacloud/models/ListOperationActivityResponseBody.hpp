@@ -135,9 +135,11 @@ namespace Models
       // - COMPLETED
       // - RUNNING
       shared_ptr<string> activityStatus_ {};
+      // The number of times the user manually retried the activity in the console.
       shared_ptr<int32_t> consoleRetryCount_ {};
       // The end time of the activity.
       shared_ptr<int64_t> endTime_ {};
+      // The error message of the activity.
       shared_ptr<string> errMessage_ {};
       // The activity name.
       shared_ptr<string> name_ {};

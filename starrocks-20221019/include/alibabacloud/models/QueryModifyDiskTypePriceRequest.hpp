@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // Instance ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Compute group ID.
+    // The compute group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // Coupon ID.
+    // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};
-    // Target disk type.
+    // The target disk type.
     // 
     // This parameter is required.
     shared_ptr<string> targetDiskType_ {};
-    // Target disk performance.
+    // The target disk performance level.
     // 
     // This parameter is required.
     shared_ptr<string> targetPerformanceLevel_ {};

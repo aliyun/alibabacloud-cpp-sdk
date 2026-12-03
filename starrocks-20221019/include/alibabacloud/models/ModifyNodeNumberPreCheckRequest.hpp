@@ -61,11 +61,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The warehouse ID.
+    // The compute group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The number of nodes to which you want to change to.
+    // The target number of nodes.
     // 
     // This parameter is required.
     shared_ptr<int32_t> target_ {};

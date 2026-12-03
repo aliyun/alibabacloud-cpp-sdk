@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DescribeNodeGroupsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterId, clusterId_);
+      DARABONBA_PTR_TO_JSON(IncludeStorageVolumeIds, includeStorageVolumeIds_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(componentType, componentType_);
@@ -26,6 +27,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, DescribeNodeGroupsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
+      DARABONBA_PTR_FROM_JSON(IncludeStorageVolumeIds, includeStorageVolumeIds_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(componentType, componentType_);
@@ -91,13 +93,20 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->componentType_ == nullptr && this->instanceId_ == nullptr && this->nodeGroupIds_ == nullptr
-        && this->nodeGroupName_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
+        && this->includeStorageVolumeIds_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->componentType_ == nullptr && this->instanceId_ == nullptr
+        && this->nodeGroupIds_ == nullptr && this->nodeGroupName_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
     inline string getClusterId() const { DARABONBA_PTR_GET_DEFAULT(clusterId_, "") };
     inline DescribeNodeGroupsRequest& setClusterId(string clusterId) { DARABONBA_PTR_SET_VALUE(clusterId_, clusterId) };
+
+
+    // includeStorageVolumeIds Field Functions 
+    bool hasIncludeStorageVolumeIds() const { return this->includeStorageVolumeIds_ != nullptr;};
+    void deleteIncludeStorageVolumeIds() { this->includeStorageVolumeIds_ = nullptr;};
+    inline bool getIncludeStorageVolumeIds() const { DARABONBA_PTR_GET_DEFAULT(includeStorageVolumeIds_, false) };
+    inline DescribeNodeGroupsRequest& setIncludeStorageVolumeIds(bool includeStorageVolumeIds) { DARABONBA_PTR_SET_VALUE(includeStorageVolumeIds_, includeStorageVolumeIds) };
 
 
     // pageNumber Field Functions 
@@ -163,9 +172,11 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> clusterId_ {};
-    // The page number for a paged query. Default value: 1.
+    // Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.
+    shared_ptr<bool> includeStorageVolumeIds_ {};
+    // The page number for paging. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query. Default value: 10.
+    // The number of entries per page for paging. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The compute group type. Valid values:
     // 
@@ -200,7 +211,7 @@ namespace Models
     // - UPGRADING: Upgrading.
     // - ENABLE_PUBLIC_NETWORK: Enabling public network access.
     // - DISABLE_PUBLIC_NETWORK: Disabling public network access.
-    // - SWITCH_AZ: Switching the zone.
+    // - SWITCH_AZ: Switching zones.
     // - DISABLE: Disabled.
     // - DELETING: Deleting.
     // - DELETED: Deleted.

@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // Returned data.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> data_ {};
-    // Error code.
+    // The error code.
     shared_ptr<string> errCode_ {};
-    // Error message.
+    // The error message.
     shared_ptr<string> errMessage_ {};
-    // HTTP request status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Is the request successful?
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

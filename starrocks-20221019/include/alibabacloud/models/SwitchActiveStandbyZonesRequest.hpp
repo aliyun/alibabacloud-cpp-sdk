@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The ID of the target zone.
+    // The target zone ID.
     shared_ptr<string> targetZoneId_ {};
   };
 

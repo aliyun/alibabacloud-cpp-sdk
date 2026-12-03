@@ -70,13 +70,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The ID of the destination resource group.
+    // The ID of the target resource group.
     // 
     // This parameter is required.
     shared_ptr<string> newResourceGroupId_ {};
-    // The ID of the region where the cluster resides.
+    // The ID of the region where the cluster is located.
     shared_ptr<string> regionId_ {};
-    // The resource type. Only instance is supported.
+    // The resource type. Currently, only instance is supported.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

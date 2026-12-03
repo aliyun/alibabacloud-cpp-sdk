@@ -105,7 +105,7 @@ namespace Models
   protected:
     // Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to prePaid. Default value: false.
     shared_ptr<bool> autoRenew_ {};
-    // The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.
+    // The number of compute units (CUs). A CU is the basic billing unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
     // 
     // This parameter is required.
     shared_ptr<int32_t> cu_ {};
@@ -115,11 +115,20 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The billing method. Valid values:<ol><li>prePaid: subscription.</li><li>postPaid: pay-as-you-go.</li></ol>
+    // The billing method. Valid values:
+    // <ol>
+    // <li>prePaid: subscription.</li>
+    // <li>postPaid: pay-as-you-go.</li>
+    // </ol>
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The unit of the subscription duration. Valid values:<ul><li>Month</li><li>Year</li></ul>This parameter is valid only when PayType is set to prePaid.
+    // The unit of the subscription duration. Valid values:
+    // <ul>
+    // <li>Month</li>
+    // <li>Year</li>
+    // </ul>
+    // This parameter is valid only when PayType is set to prePaid.
     shared_ptr<string> pricingCycle_ {};
     // The coupon ID.
     shared_ptr<string> promotionOptionNo_ {};

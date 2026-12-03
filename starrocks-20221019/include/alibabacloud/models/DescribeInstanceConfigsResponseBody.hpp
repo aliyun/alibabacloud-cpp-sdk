@@ -221,7 +221,7 @@ namespace Models
       shared_ptr<bool> defaultNodeGroup_ {};
       // The default value of the configuration item.
       shared_ptr<string> defaultValue_ {};
-      // The description of the configuration item\\"s feature.
+      // The description of the configuration item\"s feature.
       shared_ptr<string> description_ {};
       // The English description of the configuration item.
       shared_ptr<string> descriptionEn_ {};
@@ -239,7 +239,7 @@ namespace Models
       shared_ptr<string> unit_ {};
       // The value range of the configuration item. An empty string is returned if no value range is available.
       shared_ptr<string> valueRange_ {};
-      // The data type of the configuration item\\"s value.
+      // The data type of the configuration item\"s value.
       shared_ptr<string> valueType_ {};
     };
 

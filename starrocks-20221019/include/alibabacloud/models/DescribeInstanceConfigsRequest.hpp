@@ -124,7 +124,7 @@ namespace Models
     // 
     // - CORE
     shared_ptr<string> configType_ {};
-    // The description of the configuration item\\"s feature.
+    // The description of the configuration item\"s feature.
     shared_ptr<string> description_ {};
     // The instance ID.
     // 

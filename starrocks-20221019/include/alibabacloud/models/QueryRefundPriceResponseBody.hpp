@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The access denied detail.
+    // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
     // The refund amount.
     shared_ptr<double> data_ {};
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // The request result.
     shared_ptr<bool> success_ {};
   };
 

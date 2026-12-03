@@ -126,11 +126,11 @@ namespace Models
 
 
       protected:
-        // Quantity.
+        // The purchase quantity.
         shared_ptr<float> amount_ {};
-        // Rule name.
+        // The rule name.
         shared_ptr<string> name_ {};
-        // Rule ID.
+        // The rule ID.
         shared_ptr<string> ruleDescId_ {};
       };
 
@@ -181,11 +181,11 @@ namespace Models
 
 
       protected:
-        // The description of the coupon.
+        // The coupon description.
         shared_ptr<string> promotionDesc_ {};
-        // Coupon name.
+        // The coupon name.
         shared_ptr<string> promotionName_ {};
-        // Coupon ID.
+        // The coupon ID.
         shared_ptr<string> promotionOptionNo_ {};
       };
 
@@ -245,13 +245,13 @@ namespace Models
 
 
       protected:
-        // Price reduction ratio.
+        // The price reduction ratio.
         shared_ptr<float> cheapRate_ {};
-        // Total official website price after reduction.
+        // The total official price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Display price reduction range.
+        // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
-        // Original total official website price.
+        // The original total official price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -311,13 +311,13 @@ namespace Models
 
 
       protected:
-        // Resource group ID.
+        // The resource group ID.
         shared_ptr<string> componentName_ {};
-        // Discount.
+        // The discount.
         shared_ptr<float> discountAmount_ {};
-        // Original price.
+        // The original price.
         shared_ptr<float> originalAmount_ {};
-        // Final price, which is the original price minus the discount amount.
+        // The final price, which is the original price minus the discount amount.
         shared_ptr<float> tradeAmount_ {};
       };
 
@@ -403,25 +403,25 @@ namespace Models
 
 
     protected:
-      // Component prices.
+      // The component prices.
       shared_ptr<vector<Data::ComponentPrices>> componentPrices_ {};
-      // Currency.
+      // The currency.
       shared_ptr<string> currency_ {};
-      // Price reduction ratio.
+      // The price reduction ratio.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // Discount amount = original amount - bill payable amount (including coupon deduction amount).
+      // The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).
       shared_ptr<float> discountAmount_ {};
-      // Coupon information.
+      // The coupon information.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // Original price (original amount) = catalog price × usage.
+      // The original price. Original amount = List price × Billable usage.
       shared_ptr<float> originalAmount_ {};
-      // Returned data structure.
+      // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // Discounted price based on the official website discount.
+      // The discount price based on the official discount.
       shared_ptr<float> standDiscountPrice_ {};
-      // Official website discount price.
+      // The official discount price.
       shared_ptr<float> standPrice_ {};
-      // Amount.
+      // The transaction amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -482,17 +482,17 @@ namespace Models
   protected:
     // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // Returned data.
+    // The returned data.
     shared_ptr<QueryModifyDiskTypePriceResponseBody::Data> data_ {};
-    // Error code.
+    // The error code.
     shared_ptr<string> errCode_ {};
-    // Error message.
+    // The error message.
     shared_ptr<string> errMessage_ {};
-    // HTTP request status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Is the request successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

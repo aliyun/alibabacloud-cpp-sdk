@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The details of the permission check failure.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The returned data.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};
-    // The HTTP status code of the request.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

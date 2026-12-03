@@ -124,11 +124,11 @@ namespace Models
 
 
       protected:
-        // Resource count.
+        // The resource count.
         shared_ptr<float> amount_ {};
-        // Rule name.
+        // The rule name.
         shared_ptr<string> name_ {};
-        // Rule ID.
+        // The rule ID.
         shared_ptr<string> ruleDescId_ {};
       };
 
@@ -179,11 +179,11 @@ namespace Models
 
 
       protected:
-        // Coupon description.
+        // The coupon description.
         shared_ptr<string> promotionDesc_ {};
-        // Coupon name.
+        // The coupon name.
         shared_ptr<string> promotionName_ {};
-        // Coupon ID.
+        // The coupon ID.
         shared_ptr<string> promotionOptionNo_ {};
       };
 
@@ -243,13 +243,13 @@ namespace Models
 
 
       protected:
-        // Discount rate.
+        // The price reduction rate.
         shared_ptr<float> cheapRate_ {};
-        // Total official price after discount.
+        // The total official price after the price reduction.
         shared_ptr<float> cheapStandAmount_ {};
-        // Indicates whether the discount amount is displayed.
+        // Indicates whether the price reduction margin is displayed.
         shared_ptr<bool> isShow_ {};
-        // Original total official price.
+        // The original total official price.
         shared_ptr<float> originalStandAmount_ {};
       };
 
@@ -333,25 +333,25 @@ namespace Models
 
 
     protected:
-      // Billing instance ID. For the default compute group (FE compute group and default BE compute group), this value is the instance ID. Otherwise, it is the compute group ID.
+      // The instance ID corresponding to the bill. For the default compute groups, including the FE compute group and the default BE compute group, the value of this field is the instance ID. Otherwise, the value is the compute group ID.
       shared_ptr<string> billingInstanceId_ {};
-      // Currency.
+      // The currency.
       shared_ptr<string> currency_ {};
-      // Total official price after discount.
+      // The total official price after the price reduction.
       shared_ptr<Data::DepreciateInfo> depreciateInfo_ {};
-      // Discount amount = original amount − billable amount (including coupon discounts).
+      // The discount amount. The discount amount equals the original amount minus the payable amount, including coupon deductions.
       shared_ptr<float> discountAmount_ {};
-      // Coupon ID.
+      // The coupon IDs.
       shared_ptr<vector<Data::OptionalPromotions>> optionalPromotions_ {};
-      // Original amount = catalog price × usage.
+      // The original price. The original amount equals the list price × the billable usage.
       shared_ptr<float> originalAmount_ {};
-      // Data structure of the response.
+      // The returned data structure.
       shared_ptr<vector<Data::Rules>> rules_ {};
-      // Discounted price based on the official discount.
+      // The discounted price based on official website discounts.
       shared_ptr<float> standDiscountPrice_ {};
-      // Official discounted price.
+      // The official discount price.
       shared_ptr<float> standPrice_ {};
-      // Amount.
+      // The amount.
       shared_ptr<float> tradeAmount_ {};
     };
 
@@ -402,17 +402,17 @@ namespace Models
 
 
   protected:
-    // Response data.
+    // The returned data.
     shared_ptr<vector<QueryRenewPriceResponseBody::Data>> data_ {};
-    // Error code.
+    // The error code.
     shared_ptr<string> errCode_ {};
-    // Error message.
+    // The error message.
     shared_ptr<string> errMessage_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 
