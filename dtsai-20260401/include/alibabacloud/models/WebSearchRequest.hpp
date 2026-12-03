@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Query, query_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_ANY_TO_JSON(Reserved, reserved_);
+      DARABONBA_PTR_TO_JSON(SearchEngine, searchEngine_);
       DARABONBA_PTR_TO_JSON(UrlScopeDomains, urlScopeDomains_);
       DARABONBA_PTR_TO_JSON(UrlScopeMode, urlScopeMode_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Query, query_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_ANY_FROM_JSON(Reserved, reserved_);
+      DARABONBA_PTR_FROM_JSON(SearchEngine, searchEngine_);
       DARABONBA_PTR_FROM_JSON(UrlScopeDomains, urlScopeDomains_);
       DARABONBA_PTR_FROM_JSON(UrlScopeMode, urlScopeMode_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentName_ == nullptr
-        && this->maxResults_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->urlScopeDomains_ == nullptr
-        && this->urlScopeMode_ == nullptr; };
+        && this->maxResults_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->searchEngine_ == nullptr
+        && this->urlScopeDomains_ == nullptr && this->urlScopeMode_ == nullptr; };
     // agentName Field Functions 
     bool hasAgentName() const { return this->agentName_ != nullptr;};
     void deleteAgentName() { this->agentName_ = nullptr;};
@@ -81,6 +83,13 @@ namespace Models
     inline WebSearchRequest& setReserved(Darabonba::Json && reserved) { DARABONBA_SET_RVALUE(reserved_, reserved) };
 
 
+    // searchEngine Field Functions 
+    bool hasSearchEngine() const { return this->searchEngine_ != nullptr;};
+    void deleteSearchEngine() { this->searchEngine_ = nullptr;};
+    inline string getSearchEngine() const { DARABONBA_PTR_GET_DEFAULT(searchEngine_, "") };
+    inline WebSearchRequest& setSearchEngine(string searchEngine) { DARABONBA_PTR_SET_VALUE(searchEngine_, searchEngine) };
+
+
     // urlScopeDomains Field Functions 
     bool hasUrlScopeDomains() const { return this->urlScopeDomains_ != nullptr;};
     void deleteUrlScopeDomains() { this->urlScopeDomains_ = nullptr;};
@@ -108,11 +117,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // This parameter is reserved and does not need to be specified.
+    // Reserved for the system. You do not need to specify this parameter.
     Darabonba::Json reserved_ {};
+    // The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+    shared_ptr<string> searchEngine_ {};
     // A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
     shared_ptr<string> urlScopeDomains_ {};
-    // The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+    // The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
     shared_ptr<string> urlScopeMode_ {};
   };
 
