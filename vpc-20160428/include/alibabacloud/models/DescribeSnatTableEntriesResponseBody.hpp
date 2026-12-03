@@ -61,6 +61,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const SnatTableEntry& obj) { 
           DARABONBA_PTR_TO_JSON(EipAffinity, eipAffinity_);
+          DARABONBA_PTR_TO_JSON(MatchType, matchType_);
           DARABONBA_PTR_TO_JSON(NatGatewayId, natGatewayId_);
           DARABONBA_PTR_TO_JSON(NetworkInterfaceId, networkInterfaceId_);
           DARABONBA_PTR_TO_JSON(SnatEntryId, snatEntryId_);
@@ -70,9 +71,11 @@ namespace Models
           DARABONBA_PTR_TO_JSON(SourceCIDR, sourceCIDR_);
           DARABONBA_PTR_TO_JSON(SourceVSwitchId, sourceVSwitchId_);
           DARABONBA_PTR_TO_JSON(Status, status_);
+          DARABONBA_PTR_TO_JSON(TunnelIndex, tunnelIndex_);
         };
         friend void from_json(const Darabonba::Json& j, SnatTableEntry& obj) { 
           DARABONBA_PTR_FROM_JSON(EipAffinity, eipAffinity_);
+          DARABONBA_PTR_FROM_JSON(MatchType, matchType_);
           DARABONBA_PTR_FROM_JSON(NatGatewayId, natGatewayId_);
           DARABONBA_PTR_FROM_JSON(NetworkInterfaceId, networkInterfaceId_);
           DARABONBA_PTR_FROM_JSON(SnatEntryId, snatEntryId_);
@@ -82,6 +85,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(SourceCIDR, sourceCIDR_);
           DARABONBA_PTR_FROM_JSON(SourceVSwitchId, sourceVSwitchId_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
+          DARABONBA_PTR_FROM_JSON(TunnelIndex, tunnelIndex_);
         };
         SnatTableEntry() = default ;
         SnatTableEntry(const SnatTableEntry &) = default ;
@@ -95,13 +99,21 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->eipAffinity_ == nullptr
-        && this->natGatewayId_ == nullptr && this->networkInterfaceId_ == nullptr && this->snatEntryId_ == nullptr && this->snatEntryName_ == nullptr && this->snatIp_ == nullptr
-        && this->snatTableId_ == nullptr && this->sourceCIDR_ == nullptr && this->sourceVSwitchId_ == nullptr && this->status_ == nullptr; };
+        && this->matchType_ == nullptr && this->natGatewayId_ == nullptr && this->networkInterfaceId_ == nullptr && this->snatEntryId_ == nullptr && this->snatEntryName_ == nullptr
+        && this->snatIp_ == nullptr && this->snatTableId_ == nullptr && this->sourceCIDR_ == nullptr && this->sourceVSwitchId_ == nullptr && this->status_ == nullptr
+        && this->tunnelIndex_ == nullptr; };
         // eipAffinity Field Functions 
         bool hasEipAffinity() const { return this->eipAffinity_ != nullptr;};
         void deleteEipAffinity() { this->eipAffinity_ = nullptr;};
         inline string getEipAffinity() const { DARABONBA_PTR_GET_DEFAULT(eipAffinity_, "") };
         inline SnatTableEntry& setEipAffinity(string eipAffinity) { DARABONBA_PTR_SET_VALUE(eipAffinity_, eipAffinity) };
+
+
+        // matchType Field Functions 
+        bool hasMatchType() const { return this->matchType_ != nullptr;};
+        void deleteMatchType() { this->matchType_ = nullptr;};
+        inline string getMatchType() const { DARABONBA_PTR_GET_DEFAULT(matchType_, "") };
+        inline SnatTableEntry& setMatchType(string matchType) { DARABONBA_PTR_SET_VALUE(matchType_, matchType) };
 
 
         // natGatewayId Field Functions 
@@ -167,8 +179,16 @@ namespace Models
         inline SnatTableEntry& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+        // tunnelIndex Field Functions 
+        bool hasTunnelIndex() const { return this->tunnelIndex_ != nullptr;};
+        void deleteTunnelIndex() { this->tunnelIndex_ = nullptr;};
+        inline string getTunnelIndex() const { DARABONBA_PTR_GET_DEFAULT(tunnelIndex_, "") };
+        inline SnatTableEntry& setTunnelIndex(string tunnelIndex) { DARABONBA_PTR_SET_VALUE(tunnelIndex_, tunnelIndex) };
+
+
       protected:
         shared_ptr<string> eipAffinity_ {};
+        shared_ptr<string> matchType_ {};
         shared_ptr<string> natGatewayId_ {};
         shared_ptr<string> networkInterfaceId_ {};
         shared_ptr<string> snatEntryId_ {};
@@ -178,6 +198,7 @@ namespace Models
         shared_ptr<string> sourceCIDR_ {};
         shared_ptr<string> sourceVSwitchId_ {};
         shared_ptr<string> status_ {};
+        shared_ptr<string> tunnelIndex_ {};
       };
 
       virtual bool empty() const override { return this->snatTableEntry_ == nullptr; };

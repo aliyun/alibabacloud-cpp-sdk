@@ -289,9 +289,9 @@ namespace Models
     protected:
       // The name of the construction company.
       shared_ptr<string> companyLocalizedName_ {};
-      // The name of the organization that requires the Express Connect circuit deployment.
+      // The name of the enterprise that requires the Express Connect circuit.
       shared_ptr<string> companyName_ {};
-      // The time when the construction starts. The time is in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+      // The time when the construction team enters the site. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> constructionTime_ {};
       // The LOA error code.
       shared_ptr<string> description_ {};
@@ -299,15 +299,15 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The line code of the carrier.
       shared_ptr<string> lineCode_ {};
-      // The cable label in the data center building.
+      // The cable label in the data center.
       shared_ptr<string> lineLabel_ {};
       // The contact information for line O&M.
       shared_ptr<string> lineSPContactInfo_ {};
-      // The telecommunications service provider. Valid values:
-      // - **中国电信**
-      // - **中国联通**
-      // - **中国移动**
-      // - **中国其他**
+      // The carrier. Valid values:
+      // - **China Telecom**.
+      // - **China Unicom**.
+      // - **China Mobile**.
+      // - **Other carriers in China**.
       shared_ptr<string> lineServiceProvider_ {};
       // The type of the Express Connect circuit. Valid values:
       // 
@@ -319,16 +319,16 @@ namespace Models
       // The download URL of the LOA file.
       shared_ptr<string> loaUrl_ {};
       shared_ptr<PhysicalConnectionLOAType::PMInfo> PMInfo_ {};
-      // The construction company.
+      // The construction company that enters the site.
       shared_ptr<string> SI_ {};
       // The status of the LOA. Valid values:
       // 
-      // - **Applying**: The LOA application is being processed.
+      // - **Applying**: The LOA application is in progress.
       // - **Accept**: The LOA application is approved.
       // - **Available**: The LOA is available.
       // - **Rejected**: The LOA application is rejected.
-      // - **Completing**: The circuit is under construction.
-      // - **Complete**: The circuit construction is complete.
+      // - **Completing**: The Express Connect circuit is under construction.
+      // - **Complete**: The construction of the Express Connect circuit is completed.
       // - **Deleted**: The LOA is deleted.
       shared_ptr<string> status_ {};
     };

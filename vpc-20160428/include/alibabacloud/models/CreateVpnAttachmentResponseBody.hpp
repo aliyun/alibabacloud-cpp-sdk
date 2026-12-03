@@ -94,13 +94,13 @@ namespace Models
 
 
   protected:
-    // The status code returned for the current task. **200** indicates that the task is successful.
+    // The status code returned by the current task. A value of **200** indicates that the task is successful.
     shared_ptr<string> code_ {};
     // The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
     // 
-    // The timestamp follows the UNIX time format. It is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+    // The timestamp is in the UNIX timestamp format. It indicates the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC, to the time when the IPsec-VPN connection was created.
     shared_ptr<int64_t> createTime_ {};
-    // The message returned for the current task.
+    // The message returned by the current task.
     shared_ptr<string> message_ {};
     // The name of the IPsec-VPN connection.
     shared_ptr<string> name_ {};
@@ -111,7 +111,7 @@ namespace Models
     // - **true**: The task is successfully executed.
     // - **false**: The task fails to be executed.
     shared_ptr<bool> success_ {};
-    // The ID of the IPsec-VPN connection.
+    // The IPsec-VPN connection ID.
     shared_ptr<string> vpnConnectionId_ {};
   };
 

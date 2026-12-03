@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The order ID. This parameter is returned when the subscription billing method is selected.
+    // The order ID. This parameter is returned only when the billing method is set to subscription.
     shared_ptr<int64_t> orderId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

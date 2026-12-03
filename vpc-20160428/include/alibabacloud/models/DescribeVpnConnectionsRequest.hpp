@@ -97,6 +97,10 @@ namespace Models
       // You can specify up to 20 tag keys at a time.
       shared_ptr<string> key_ {};
       // The tag value.
+      // 
+      // The tag value can be up to 128 characters in length and can be an empty string. The tag value cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // 
+      // Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
       shared_ptr<string> value_ {};
     };
 
@@ -208,6 +212,8 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The list of tags bound to the IPsec-VPN connection.
+    // 
+    // You can specify up to 20 tags at a time.
     shared_ptr<vector<DescribeVpnConnectionsRequest::Tag>> tag_ {};
     // The ID of the IPsec-VPN connection.
     shared_ptr<string> vpnConnectionId_ {};

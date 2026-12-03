@@ -159,7 +159,7 @@ namespace Models
 
 
   protected:
-    // The details of the calculated equivalent reserved CUs.
+    // The details of the calculated equivalent resource reservation CUs.
     shared_ptr<CalculateNatGatewayCapacityUnitsResponseBody::NatGatewayCapacity> natGatewayCapacity_ {};
     // The details of the calculated equivalent resource reservation metrics.
     shared_ptr<CalculateNatGatewayCapacityUnitsResponseBody::NatGatewayPerformanceValues> natGatewayPerformanceValues_ {};

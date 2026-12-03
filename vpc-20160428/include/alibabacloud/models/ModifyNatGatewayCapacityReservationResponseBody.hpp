@@ -99,7 +99,7 @@ namespace Models
       shared_ptr<int32_t> bandwidth_ {};
       // The number of new connections.
       shared_ptr<int32_t> cps_ {};
-      // The number of packets per second.
+      // The number of packets. Unit: PPS.
       shared_ptr<int32_t> pps_ {};
       // The number of sessions.
       shared_ptr<int32_t> sessionCount_ {};
@@ -133,7 +133,7 @@ namespace Models
 
 
     protected:
-      // The number of LCUs reserved per hour.
+      // The number of load balancer capacity units (LCUs) reserved per hour.
       shared_ptr<double> capacityUnits_ {};
     };
 
@@ -175,13 +175,18 @@ namespace Models
 
 
     protected:
-      // The reason for the processing failure.
+      // The reason for the failure.
       shared_ptr<string> reason_ {};
       // The status of the resource reservation. Valid values:
+      // 
       // - pending: The reservation is in progress.
-      // - provisioned: The reservation is completed.
+      // 
+      // - provisioned: The resource is reserved.
+      // 
       // - failed: The reservation failed.
+      // 
       // - deleting: The reservation is being deleted.
+      // 
       // - deleted: The reservation is deleted.
       shared_ptr<string> status_ {};
     };
@@ -239,7 +244,7 @@ namespace Models
   protected:
     // The status of the resource reservation.
     shared_ptr<ModifyNatGatewayCapacityReservationResponseBody::CapacityReservationStatus> capacityReservationStatus_ {};
-    // The remaining number of times that you can downgrade or cancel the resource reservation.
+    // The remaining number of times that you can downgrade the configuration or cancel the resource reservation.
     shared_ptr<int32_t> decreaseRequestsRemaining_ {};
     // The number of capacity units (CUs) for the NAT resource reservation.
     shared_ptr<ModifyNatGatewayCapacityReservationResponseBody::NatGatewayCapacity> natGatewayCapacity_ {};

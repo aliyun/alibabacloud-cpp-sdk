@@ -260,20 +260,23 @@ namespace Models
     shared_ptr<string> flowLogName_ {};
     // The IP version of the traffic captured by the flow log.
     shared_ptr<string> ipVersion_ {};
+    // The custom log field format of the flow log. The format consists of one or more `${field_name}` variables separated by spaces. The fields cannot be duplicated and must be supported. If this parameter is left empty or set to `DEFAULT`, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.
     shared_ptr<string> logFormat_ {};
-    // The name of the Log Service Logstore that is used to store the captured traffic.
-    // - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+    // The name of the Logstore that stores the captured traffic.
+    // - The Logstore name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
     // - The name must start and end with a lowercase letter or a digit.
     // - The name must be 3 to 63 characters in length.
+    // - This parameter must be configured together with ProjectName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.
     shared_ptr<string> logStoreName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The name of the Log Service project that is used to manage the captured traffic.
-    // - The name can contain only lowercase letters, digits, and hyphens (-).
+    // The name of the Simple Log Service project that manages the captured traffic.
+    // - The project name can contain only lowercase letters, digits, and hyphens (-).
     // - The name must start and end with a lowercase letter or a digit.
     // - The name must be 3 to 63 characters in length.
+    // - This parameter must be configured together with LogStoreName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.
     shared_ptr<string> projectName_ {};
-    // The region ID of the flow log. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query region IDs.
+    // The region ID of the flow log. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -285,9 +288,9 @@ namespace Models
     shared_ptr<string> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The type of the resource whose traffic you want to catch. Valid values:
+    // The type of the resource whose traffic you want to capture. Valid values:
     // 
-    // - **NetworkInterface**: elastic network interfaces (ENIs), which act as a network interface controller (NIC).
+    // - **NetworkInterface**: elastic network interfaces (ENIs).
     //   
     // - **VSwitch**: all elastic network interfaces (ENIs) in the vSwitch.
     //   
@@ -297,20 +300,20 @@ namespace Models
     shared_ptr<string> resourceType_ {};
     // The tags of the resource.
     shared_ptr<vector<CreateFlowLogRequest::Tag>> tag_ {};
-    // The traffic path to catch. Valid values:
+    // The traffic path to capture. Valid values:
     // 
-    // - **all** (default): catches all traffic.
-    // -   **internetGateway**: catches traffic to access the Internet.
-    // -   **natGateway**: catches traffic through NAT gateways.
-    // -   **vpnGateway**: catches traffic through VPN gateways.
-    // -   **transitRouter**: catches traffic through TR.
-    // -   **gatewayEndpoint**: catches traffic through gateway endpoints to access cloud services.
-    // -   **vbr**: catches traffic through the border router (VBR) to access Express Connect circuits.
-    // -   **ecr**: catches traffic through the Express Connect Router (ECR).
-    // -   **ipv4Gateway**: catches traffic to access the Internet through IPv4 gateways.
-    // -   **gatewayLoadBalancerEndpoint**: catches traffic through the Gateway Load Balancer endpoint (GWLBe).
+    // - **all** (default): captures all traffic.
+    // -   **internetGateway**: captures traffic that accesses the Internet.
+    // -   **natGateway**: captures traffic through NAT gateway.
+    // -   **vpnGateway**: captures traffic through VPN gateway.
+    // -   **transitRouter**: captures traffic through TR.
+    // -   **gatewayEndpoint**: captures traffic through gateway endpoint.
+    // -   **vbr**: captures traffic through VBR.
+    // -   **ecr**: captures traffic through ECR.
+    // -   **ipv4Gateway**: captures traffic that accesses the Internet through the IPv4 gateway.
+    // -   **gatewayLoadBalancerEndpoint**: captures traffic through GWLB endpoint (Gateway Load Balancer endpoint (GWLBe)).
     shared_ptr<vector<string>> trafficPath_ {};
-    // The traffic type to catch. Valid values:
+    // The traffic type to capture. Valid values:
     // 
     // - **All**: all traffic.
     //   

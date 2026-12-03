@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CidrBlock, cidrBlock_);
       DARABONBA_PTR_TO_JSON(CreationTime, creationTime_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(EnableDns64, enableDns64_);
       DARABONBA_PTR_TO_JSON(EnabledIpv6, enabledIpv6_);
       DARABONBA_PTR_TO_JSON(Ipv6CidrBlock, ipv6CidrBlock_);
       DARABONBA_PTR_TO_JSON(Ipv6Only, ipv6Only_);
@@ -40,6 +41,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CidrBlock, cidrBlock_);
       DARABONBA_PTR_FROM_JSON(CreationTime, creationTime_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(EnableDns64, enableDns64_);
       DARABONBA_PTR_FROM_JSON(EnabledIpv6, enabledIpv6_);
       DARABONBA_PTR_FROM_JSON(Ipv6CidrBlock, ipv6CidrBlock_);
       DARABONBA_PTR_FROM_JSON(Ipv6Only, ipv6Only_);
@@ -185,17 +187,17 @@ namespace Models
       shared_ptr<string> routeTableId_ {};
       // The type of the route table. Valid values:
       // 
-      // - **System**: System route table.
+      // - **System**: system route table.
       // 
-      // - **Custom**: Custom route table.
+      // - **Custom**: custom route table.
       shared_ptr<string> routeTableType_ {};
     };
 
     virtual bool empty() const override { return this->availableIpAddressCount_ == nullptr
-        && this->cidrBlock_ == nullptr && this->creationTime_ == nullptr && this->description_ == nullptr && this->enabledIpv6_ == nullptr && this->ipv6CidrBlock_ == nullptr
-        && this->ipv6Only_ == nullptr && this->isDefault_ == nullptr && this->networkAclId_ == nullptr && this->ownerId_ == nullptr && this->requestId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->routeTable_ == nullptr && this->shareType_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr
-        && this->vSwitchId_ == nullptr && this->vSwitchName_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->cidrBlock_ == nullptr && this->creationTime_ == nullptr && this->description_ == nullptr && this->enableDns64_ == nullptr && this->enabledIpv6_ == nullptr
+        && this->ipv6CidrBlock_ == nullptr && this->ipv6Only_ == nullptr && this->isDefault_ == nullptr && this->networkAclId_ == nullptr && this->ownerId_ == nullptr
+        && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->routeTable_ == nullptr && this->shareType_ == nullptr && this->status_ == nullptr
+        && this->tags_ == nullptr && this->vSwitchId_ == nullptr && this->vSwitchName_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
     // availableIpAddressCount Field Functions 
     bool hasAvailableIpAddressCount() const { return this->availableIpAddressCount_ != nullptr;};
     void deleteAvailableIpAddressCount() { this->availableIpAddressCount_ = nullptr;};
@@ -222,6 +224,13 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline DescribeVSwitchAttributesResponseBody& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // enableDns64 Field Functions 
+    bool hasEnableDns64() const { return this->enableDns64_ != nullptr;};
+    void deleteEnableDns64() { this->enableDns64_ = nullptr;};
+    inline bool getEnableDns64() const { DARABONBA_PTR_GET_DEFAULT(enableDns64_, false) };
+    inline DescribeVSwitchAttributesResponseBody& setEnableDns64(bool enableDns64) { DARABONBA_PTR_SET_VALUE(enableDns64_, enableDns64) };
 
 
     // enabledIpv6 Field Functions 
@@ -349,13 +358,18 @@ namespace Models
     shared_ptr<string> creationTime_ {};
     // The description of the vSwitch.
     shared_ptr<string> description_ {};
-    // Specifies whether the IPv6 CIDR block is enabled and configured for the vSwitch. Valid values:
+    // Specifies whether DNS64 is enabled for the vSwitch. Valid values:
+    // 
+    // - **true**: DNS64 is enabled.
+    // - **false**: DNS64 is disabled.
+    shared_ptr<bool> enableDns64_ {};
+    // Specifies whether the IPv6 CIDR block feature is enabled and configured for the vSwitch. Valid values:
     // - **true**: Enabled.
     // - **false**: Disabled.
     shared_ptr<bool> enabledIpv6_ {};
     // The IPv6 CIDR block of the vSwitch.
     shared_ptr<string> ipv6CidrBlock_ {};
-    // Indicates whether the vSwitch is an IPv6 single-stack vSwitch. Valid values:
+    // Specifies whether the vSwitch is an IPv6 single-stack vSwitch. Valid values:
     // 
     // - true: The vSwitch is an IPv6 single-stack vSwitch.
     // - false: The vSwitch is not an IPv6 single-stack vSwitch.
@@ -367,9 +381,9 @@ namespace Models
     shared_ptr<bool> isDefault_ {};
     // The network ACL rules.
     shared_ptr<string> networkAclId_ {};
-    // The Alibaba Cloud account ID of the resource owner.
+    // The Alibaba Cloud account ID of the resource ownership.
     // 
-    // >Notice: This value is of the Long type and may cause precision loss in some programming languages. Use it with caution.
+    // >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
     shared_ptr<int64_t> ownerId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
@@ -377,17 +391,17 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The route table information of the vSwitch.
     shared_ptr<DescribeVSwitchAttributesResponseBody::RouteTable> routeTable_ {};
-    // The share type of the vSwitch.
+    // The sharing type of the vSwitch.
     // 
-    // - If the value is empty, the vSwitch is a standard vSwitch.
-    // - If the value is **Shared**, the vSwitch is a shared vSwitch.
-    // - If the value is **Sharing**, the vSwitch is being shared.
+    // - If the value is empty, the vSwitch is a regular vSwitch.
+    // - **Shared**: The vSwitch is a shared vSwitch.
+    // - **Sharing**: The vSwitch is being shared with other users.
     shared_ptr<string> shareType_ {};
     // The status of the vSwitch. Valid values:
     // 
-    // - **Pending**: Configuring. 
+    // - **Pending**: The vSwitch is being configured. 
     // 
-    // - **Available**: Available.
+    // - **Available**: The vSwitch is available.
     shared_ptr<string> status_ {};
     shared_ptr<DescribeVSwitchAttributesResponseBody::Tags> tags_ {};
     // The ID of the vSwitch.

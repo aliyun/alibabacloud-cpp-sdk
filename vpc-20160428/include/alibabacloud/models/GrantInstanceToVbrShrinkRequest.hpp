@@ -103,7 +103,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The list of VBR instances to be authorized.
     shared_ptr<string> vbrInstanceIdsShrink_ {};
-    // The ID of the Alibaba Cloud account that owns the VBR instance to be authorized. This account must be different from the caller\\"s account. You cannot specify the caller\\"s own account ID. This operation is used for cross-account authorization.
+    // The ID of the Alibaba Cloud account that owns the VBR instance to be authorized. This account must be different from the caller\"s account. You cannot specify the caller\"s own account ID. This operation is used for cross-account authorization.
     // 
     // This parameter is required.
     shared_ptr<int64_t> vbrOwnerUid_ {};

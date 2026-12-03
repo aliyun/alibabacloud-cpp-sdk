@@ -16,6 +16,8 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateRouteTargetGroupRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(ConfigMode, configMode_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_TO_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(RouteTargetGroupDescription, routeTargetGroupDescription_);
@@ -27,6 +29,8 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateRouteTargetGroupRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(ConfigMode, configMode_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_FROM_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(RouteTargetGroupDescription, routeTargetGroupDescription_);
@@ -84,13 +88,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
       // 
-      // The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
       // 
-      // The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -141,13 +145,13 @@ namespace Models
 
 
     protected:
-      // The instance ID of the route target group member.
+      // The instance ID of the member in the routing target group.
       // 
       // This parameter is required.
       shared_ptr<string> memberId_ {};
-      // The type of the route target group member.
+      // The type of the member in the route target group.
       // 
-      // Supported type:
+      // Supported types:
       // 
       // - **GatewayLoadBalancerEndpoint**
       // 
@@ -155,7 +159,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> memberType_ {};
-      // The weight of the route target group member. Valid values:
+      // The weight of the member in the route target group. Valid values:
       // 
       // - **100**: The member is the primary instance.
       // - **0**: The member is the secondary instance.
@@ -167,8 +171,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->configMode_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->routeTargetGroupDescription_ == nullptr && this->routeTargetGroupName_ == nullptr
-        && this->routeTargetMemberList_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
+        && this->configMode_ == nullptr && this->dryRun_ == nullptr && this->ipVersion_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->routeTargetGroupDescription_ == nullptr && this->routeTargetGroupName_ == nullptr && this->routeTargetMemberList_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -181,6 +185,20 @@ namespace Models
     void deleteConfigMode() { this->configMode_ = nullptr;};
     inline string getConfigMode() const { DARABONBA_PTR_GET_DEFAULT(configMode_, "") };
     inline CreateRouteTargetGroupRequest& setConfigMode(string configMode) { DARABONBA_PTR_SET_VALUE(configMode_, configMode) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateRouteTargetGroupRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
+    // ipVersion Field Functions 
+    bool hasIpVersion() const { return this->ipVersion_ != nullptr;};
+    void deleteIpVersion() { this->ipVersion_ = nullptr;};
+    inline string getIpVersion() const { DARABONBA_PTR_GET_DEFAULT(ipVersion_, "") };
+    inline CreateRouteTargetGroupRequest& setIpVersion(string ipVersion) { DARABONBA_PTR_SET_VALUE(ipVersion_, ipVersion) };
 
 
     // regionId Field Functions 
@@ -237,23 +255,28 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the RequestId value as the ClientToken value. The RequestId value is different for each API request.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can only contain ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
     shared_ptr<string> clientToken_ {};
     // The configuration mode of the route target group. Valid values:
     // 
-    // - **Active-Standby**: active/standby mode.
+    // - **Active-Standby**: Active/standby mode.
     // 
     // This parameter is required.
     shared_ptr<string> configMode_ {};
-    // The region ID of the route target group. You can call the DescribeRegions operation to query the most recent region list.
+    // Specifies whether to perform a dry run without executing the operation.
+    shared_ptr<bool> dryRun_ {};
+    // The IP version.
+    shared_ptr<string> ipVersion_ {};
+    // The region ID of the route target group. You can call the DescribeRegions operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     // 
     // For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/2381067.html).
     shared_ptr<string> resourceGroupId_ {};
-    // The description of the route target group. The description must be 1 to 256 characters in length and cannot start with http:// or https://.
+    // The description of the route target group.
+    // The description must be 1 to 256 characters in length and cannot start with http:// or https://.
     shared_ptr<string> routeTargetGroupDescription_ {};
     // The name of the route target group.
     // 
@@ -261,10 +284,10 @@ namespace Models
     shared_ptr<string> routeTargetGroupName_ {};
     // The list of members in the route target group.
     // 
-    // In active/standby mode, the following limits apply to route target group members:
+    // In active/standby mode, the following limits apply to the members of the route target group:
     // 
-    // 1. The number of route target group members must be 2.
-    // 2. The route target group members must be in different zones.
+    // 1. The number of members in the route target group must be 2.
+    // 2. The members of the route target group must belong to different zones.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateRouteTargetGroupRequest::RouteTargetMemberList>> routeTargetMemberList_ {};

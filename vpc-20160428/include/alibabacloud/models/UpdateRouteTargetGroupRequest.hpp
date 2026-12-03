@@ -15,6 +15,8 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateRouteTargetGroupRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_TO_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RouteTargetGroupDescription, routeTargetGroupDescription_);
       DARABONBA_PTR_TO_JSON(RouteTargetGroupId, routeTargetGroupId_);
@@ -23,6 +25,8 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpdateRouteTargetGroupRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_FROM_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RouteTargetGroupDescription, routeTargetGroupDescription_);
       DARABONBA_PTR_FROM_JSON(RouteTargetGroupId, routeTargetGroupId_);
@@ -87,9 +91,9 @@ namespace Models
 
 
     protected:
-      // The instance ID of the member in the routing target group.
+      // The routing target group member instance ID.
       shared_ptr<string> memberId_ {};
-      // The type of the member in the route target group.
+      // The type of the route target group member.
       // 
       // Valid values:
       // 
@@ -97,7 +101,7 @@ namespace Models
       // 
       // In active/standby mode, all members in the route target group must be of the same type.
       shared_ptr<string> memberType_ {};
-      // The weight of the member in the route target group. Valid values:
+      // The weight of the route target group member. Valid values:
       // 
       // - 100: The member is the primary instance.
       // - 0: The member is the secondary instance.
@@ -107,12 +111,27 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->regionId_ == nullptr && this->routeTargetGroupDescription_ == nullptr && this->routeTargetGroupId_ == nullptr && this->routeTargetGroupName_ == nullptr && this->routeTargetMemberList_ == nullptr; };
+        && this->dryRun_ == nullptr && this->ipVersion_ == nullptr && this->regionId_ == nullptr && this->routeTargetGroupDescription_ == nullptr && this->routeTargetGroupId_ == nullptr
+        && this->routeTargetGroupName_ == nullptr && this->routeTargetMemberList_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline UpdateRouteTargetGroupRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline UpdateRouteTargetGroupRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
+    // ipVersion Field Functions 
+    bool hasIpVersion() const { return this->ipVersion_ != nullptr;};
+    void deleteIpVersion() { this->ipVersion_ = nullptr;};
+    inline string getIpVersion() const { DARABONBA_PTR_GET_DEFAULT(ipVersion_, "") };
+    inline UpdateRouteTargetGroupRequest& setIpVersion(string ipVersion) { DARABONBA_PTR_SET_VALUE(ipVersion_, ipVersion) };
 
 
     // regionId Field Functions 
@@ -153,8 +172,12 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
     shared_ptr<string> clientToken_ {};
+    // Specifies whether to perform a dry run without executing the actual operation.
+    shared_ptr<bool> dryRun_ {};
+    // The IP version.
+    shared_ptr<string> ipVersion_ {};
     // The region ID of the route target group instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
     // 
     // This parameter is required.
@@ -163,7 +186,7 @@ namespace Models
     // 
     // The description must be 1 to 256 characters in length and cannot start with http:// or https://.
     shared_ptr<string> routeTargetGroupDescription_ {};
-    // The instance ID of the routing target group.
+    // The routing target group instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> routeTargetGroupId_ {};

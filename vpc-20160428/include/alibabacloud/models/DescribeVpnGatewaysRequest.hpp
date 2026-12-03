@@ -225,8 +225,8 @@ namespace Models
     // - **FinancialLocked**: locked due to overdue payment.
     shared_ptr<string> businessStatus_ {};
     // The type of the VPN gateway. Valid values:
-    // - Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.
-    // - Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.
+    // - Traditional: traditional VPN gateway that covers IPsec and SSL features.
+    // - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
     shared_ptr<string> gatewayType_ {};
     // Specifies whether to include pending order data. Valid values:
     // 
@@ -238,7 +238,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the list. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query. Valid values: **1** to **50**. Default value: **10**.
+    // The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the VPN gateway. 
     // 

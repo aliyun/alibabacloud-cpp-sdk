@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceChargeType, instanceChargeType_);
       DARABONBA_PTR_TO_JSON(InternetChargeType, internetChargeType_);
       DARABONBA_PTR_TO_JSON(Ipv4Prefix, ipv4Prefix_);
+      DARABONBA_PTR_TO_JSON(Ipv6Config, ipv6Config_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NatIp, natIp_);
       DARABONBA_PTR_TO_JSON(NatType, natType_);
@@ -54,6 +55,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceChargeType, instanceChargeType_);
       DARABONBA_PTR_FROM_JSON(InternetChargeType, internetChargeType_);
       DARABONBA_PTR_FROM_JSON(Ipv4Prefix, ipv4Prefix_);
+      DARABONBA_PTR_FROM_JSON(Ipv6Config, ipv6Config_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NatIp, natIp_);
       DARABONBA_PTR_FROM_JSON(NatType, natType_);
@@ -120,10 +122,46 @@ namespace Models
 
 
     protected:
-      // The tag key. You can use the Tag.N.Key format when you call API operations. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+      // The tag key. To specify a tag key in an API request, use the Tag.N.Key format, where N ranges from 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       shared_ptr<string> key_ {};
-      // The tag value. You can use the Tag.N.Value format when you call API operations. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+      // The tag value. To specify a tag value in an API request, use the Tag.N.Value format, where N ranges from 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       shared_ptr<string> value_ {};
+    };
+
+    class Ipv6Config : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Ipv6Config& obj) { 
+        DARABONBA_PTR_TO_JSON(Ipv6Enabled, ipv6Enabled_);
+      };
+      friend void from_json(const Darabonba::Json& j, Ipv6Config& obj) { 
+        DARABONBA_PTR_FROM_JSON(Ipv6Enabled, ipv6Enabled_);
+      };
+      Ipv6Config() = default ;
+      Ipv6Config(const Ipv6Config &) = default ;
+      Ipv6Config(Ipv6Config &&) = default ;
+      Ipv6Config(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Ipv6Config() = default ;
+      Ipv6Config& operator=(const Ipv6Config &) = default ;
+      Ipv6Config& operator=(Ipv6Config &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->ipv6Enabled_ == nullptr; };
+      // ipv6Enabled Field Functions 
+      bool hasIpv6Enabled() const { return this->ipv6Enabled_ != nullptr;};
+      void deleteIpv6Enabled() { this->ipv6Enabled_ = nullptr;};
+      inline bool getIpv6Enabled() const { DARABONBA_PTR_GET_DEFAULT(ipv6Enabled_, false) };
+      inline Ipv6Config& setIpv6Enabled(bool ipv6Enabled) { DARABONBA_PTR_SET_VALUE(ipv6Enabled_, ipv6Enabled) };
+
+
+    protected:
+      // Specifies whether to enable IPv6. Valid values:
+      // 
+      // - **true**: enables IPv6.
+      // 
+      // - **false** (default): disables IPv6.
+      shared_ptr<bool> ipv6Enabled_ {};
     };
 
     class AccessMode : public Darabonba::Model {
@@ -183,10 +221,10 @@ namespace Models
     virtual bool empty() const override { return this->accessMode_ == nullptr
         && this->autoPay_ == nullptr && this->availabilityMode_ == nullptr && this->clientToken_ == nullptr && this->description_ == nullptr && this->duration_ == nullptr
         && this->eipBindMode_ == nullptr && this->icmpReplyEnabled_ == nullptr && this->instanceChargeType_ == nullptr && this->internetChargeType_ == nullptr && this->ipv4Prefix_ == nullptr
-        && this->name_ == nullptr && this->natIp_ == nullptr && this->natType_ == nullptr && this->networkType_ == nullptr && this->ownerAccount_ == nullptr
-        && this->ownerId_ == nullptr && this->pricingCycle_ == nullptr && this->privateLinkEnabled_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->securityProtectionEnabled_ == nullptr && this->spec_ == nullptr && this->tag_ == nullptr && this->vSwitchId_ == nullptr
-        && this->vpcId_ == nullptr; };
+        && this->ipv6Config_ == nullptr && this->name_ == nullptr && this->natIp_ == nullptr && this->natType_ == nullptr && this->networkType_ == nullptr
+        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pricingCycle_ == nullptr && this->privateLinkEnabled_ == nullptr && this->regionId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->securityProtectionEnabled_ == nullptr && this->spec_ == nullptr && this->tag_ == nullptr
+        && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr; };
     // accessMode Field Functions 
     bool hasAccessMode() const { return this->accessMode_ != nullptr;};
     void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -264,6 +302,15 @@ namespace Models
     void deleteIpv4Prefix() { this->ipv4Prefix_ = nullptr;};
     inline string getIpv4Prefix() const { DARABONBA_PTR_GET_DEFAULT(ipv4Prefix_, "") };
     inline CreateNatGatewayRequest& setIpv4Prefix(string ipv4Prefix) { DARABONBA_PTR_SET_VALUE(ipv4Prefix_, ipv4Prefix) };
+
+
+    // ipv6Config Field Functions 
+    bool hasIpv6Config() const { return this->ipv6Config_ != nullptr;};
+    void deleteIpv6Config() { this->ipv6Config_ = nullptr;};
+    inline const CreateNatGatewayRequest::Ipv6Config & getIpv6Config() const { DARABONBA_PTR_GET_CONST(ipv6Config_, CreateNatGatewayRequest::Ipv6Config) };
+    inline CreateNatGatewayRequest::Ipv6Config getIpv6Config() { DARABONBA_PTR_GET(ipv6Config_, CreateNatGatewayRequest::Ipv6Config) };
+    inline CreateNatGatewayRequest& setIpv6Config(const CreateNatGatewayRequest::Ipv6Config & ipv6Config) { DARABONBA_PTR_SET_VALUE(ipv6Config_, ipv6Config) };
+    inline CreateNatGatewayRequest& setIpv6Config(CreateNatGatewayRequest::Ipv6Config && ipv6Config) { DARABONBA_PTR_SET_RVALUE(ipv6Config_, ipv6Config) };
 
 
     // name Field Functions 
@@ -404,10 +451,10 @@ namespace Models
     shared_ptr<string> description_ {};
     // Subscription Internet NAT gateways are no longer available for purchase. This parameter is no longer used.
     shared_ptr<string> duration_ {};
-    // The EIP binding mode of the NAT gateway. Valid values:
-    // - **MULTI_BINDED** (default): multi-EIP NIC-visible mode.
-    // - **NAT**: NAT mode, which is compatible with IPv4 gateways.
-    //   > When the EIP binding mode of the NAT gateway is set to NAT mode, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch to which the NAT gateway belongs does not have available idle private IP addresses, you cannot bind new EIPs. When the EIP binding mode of the NAT gateway is set to NAT mode, the NAT gateway supports a maximum of 50 EIPs.
+    // The EIP attach mode of the NAT gateway. Valid values:
+    // - **MULTI_BINDED** (default): multi-EIP to network interface controller (NIC) mode.
+    // - **NAT**: standard mode, which is compatible with IPv4 gateways.
+    //   > If the EIP attach mode of the NAT gateway is set to the standard mode, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. In the standard mode, a NAT gateway supports up to 50 EIPs.
     shared_ptr<string> eipBindMode_ {};
     // Specifies whether to enable ICMP echo reply. Valid values:
     // 
@@ -418,20 +465,22 @@ namespace Models
     // 
     // **PostPaid** (default): pay-as-you-go.
     //           
-    // For more information, see [Internet NAT gateway billing](https://help.aliyun.com/document_detail/48126.html) and [VPC NAT gateway billing](https://help.aliyun.com/document_detail/270913.html).
+    // For more information, see [Billing of Internet NAT gateways](https://help.aliyun.com/document_detail/48126.html) and [Billing of VPC NAT gateways](https://help.aliyun.com/document_detail/270913.html).
     shared_ptr<string> instanceChargeType_ {};
     // The metering method of the NAT gateway. Set the value to **PayByLcu**, which specifies pay-by-LCU.
     shared_ptr<string> internetChargeType_ {};
-    // The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unallocated reserved CIDR block in the vSwitch to which the NAT gateway belongs.
+    // The IP prefix CIDR block that is used to create NAT IP addresses in batches. Specify an unallocated reserved CIDR block in the vSwitch to which the NAT gateway belongs.
     // > This parameter takes effect only for VPC NAT gateways.
     shared_ptr<string> ipv4Prefix_ {};
+    // The IPv6 configuration.
+    shared_ptr<CreateNatGatewayRequest::Ipv6Config> ipv6Config_ {};
     // The name of the NAT gateway.
     // 
-    // The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-).
+    // The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), and hyphens (-).
     // 
     // If you do not specify this parameter, the system generates a default name for the NAT gateway.
     shared_ptr<string> name_ {};
-    // The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block of the NAT gateway. If this parameter is left empty, an IP address is randomly allocated.
+    // The private IP address that is occupied by the NAT gateway. Specify an unallocated IP address from the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, the system randomly allocates an IP address.
     // > This parameter takes effect only for VPC NAT gateways.
     shared_ptr<string> natIp_ {};
     // The type of the NAT gateway. Set the value to **Enhanced**, which specifies an enhanced NAT gateway.

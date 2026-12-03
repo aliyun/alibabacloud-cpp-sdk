@@ -105,7 +105,7 @@ namespace Models
     protected:
       // The ID of the next hop instance for the ECMP route.
       shared_ptr<string> nextHopId_ {};
-      // The type of the next hop for the ECMP route. Set the value to **RouterInterface**, which specifies a router interface.
+      // The type of the next hop for the ECMP route. Valid value: **RouterInterface** (router interface).
       shared_ptr<string> nextHopType_ {};
       // The route weight of the next hop for the ECMP route.
       shared_ptr<int32_t> weight_ {};
@@ -218,7 +218,7 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
@@ -226,7 +226,7 @@ namespace Models
     // 
     // The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The destination CIDR block of the custom route entry. IPv4 CIDR blocks, IPv6 CIDR blocks, destination CIDR blocks of prefix lists, and instance IDs of prefix lists are supported. The destination CIDR block must meet the following requirements:
+    // The destination CIDR block of the custom route entry. IPv4 CIDR blocks, IPv6 CIDR blocks, destination CIDR blocks of prefix lists, and prefix list instance IDs are supported. The destination CIDR block must meet the following requirements:
     //           
     // - The destination CIDR block cannot point to 100.64.0.0/10 or be contained by 100.64.0.0/10.  
     //  
@@ -235,8 +235,8 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> destinationCidrBlock_ {};
     // Specifies whether to only precheck the request. Valid values:
-    // - **true**: prechecks the request without creating the route entry. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
-    // - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+    // - **true**: The system prechecks the request without creating the route entry. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+    // - **false** (default): The system sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // The ID of the next hop instance for the custom route entry.
     // > If you set NextHopType to ECR, you can call the [DescribeExpressConnectRouterAssociation](https://help.aliyun.com/document_detail/2712069.html) operation to obtain the AssociationId as the next hop ID.
@@ -252,7 +252,7 @@ namespace Models
     // 
     // - **RouterInterface**: a vRouter interface.
     // 
-    // - **NetworkInterface**: an elastic network interface controller (NIC).
+    // - **NetworkInterface**: an elastic network interface (ENI).
     // 
     // - **VpnGateway**: a VPN gateway.
     // 
@@ -260,20 +260,20 @@ namespace Models
     // 
     // - **NatGateway**: a NAT gateway.
     // 
-    // - **Attachment**: a forward router.
+    // - **Attachment**: a transit router.
     // 
     // - **VpcPeer**: a VPC peering connection.
     // - **Ipv4Gateway**: an IPv4 gateway.
     // - **GatewayEndpoint**: a gateway endpoint.
     // - **Ecr**: an Express Connect Router (ECR).
-    // - **GatewayLoadBalancerEndpoint**: a gateway load balancing endpoint (GWLBe).
-    // - **RouteTargetGroup**: a routing target group.
+    // - **GatewayLoadBalancerEndpoint**: a Gateway Load Balancer endpoint (GWLBe).
+    // - **RouteTargetGroup**: a route target group.
     shared_ptr<string> nextHopType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region to which the route table belongs.
+    // The region ID of the route table.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

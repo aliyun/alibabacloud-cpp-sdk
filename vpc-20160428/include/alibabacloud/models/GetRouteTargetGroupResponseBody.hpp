@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const GetRouteTargetGroupResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(ConfigMode, configMode_);
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
+      DARABONBA_PTR_TO_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
@@ -30,6 +31,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, GetRouteTargetGroupResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(ConfigMode, configMode_);
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
+      DARABONBA_PTR_FROM_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
@@ -166,18 +168,20 @@ namespace Models
       // - **Enable**: Enabled.
       // - **Disable**: Disabled.
       // 
-      // You can replace only a disabled route target group member with another instance. You cannot modify an enabled route target group member.
+      // Only disabled route target group members can be replaced with other instances. Enabled route target group members cannot be modified.
       shared_ptr<string> enableStatus_ {};
       // The health check status of the route target group member. Valid values:
       // 
       // - **Normal**: Normal.
       // - **Abnormal**: Abnormal.
       shared_ptr<string> healthCheckStatus_ {};
-      // The routing target group member instance ID.
+      // The instance ID of the route target group member.
       shared_ptr<string> memberId_ {};
-      // The type of the route target group member. Valid values:
+      // The type of the route target group member.
       // 
-      // - **GatewayLoadBalancerEndpoint**: Gateway load balancer endpoint.
+      // Currently supported types:
+      // 
+      // - **GatewayLoadBalancerEndpoint**
       shared_ptr<string> memberType_ {};
       // The weight of the route target group member. Valid values:
       // 
@@ -189,9 +193,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->configMode_ == nullptr
-        && this->createTime_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->routeTargetGroupDescription_ == nullptr
-        && this->routeTargetGroupId_ == nullptr && this->routeTargetGroupName_ == nullptr && this->routeTargetMemberList_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr
-        && this->vpcId_ == nullptr; };
+        && this->createTime_ == nullptr && this->ipVersion_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->routeTargetGroupDescription_ == nullptr && this->routeTargetGroupId_ == nullptr && this->routeTargetGroupName_ == nullptr && this->routeTargetMemberList_ == nullptr && this->status_ == nullptr
+        && this->tags_ == nullptr && this->vpcId_ == nullptr; };
     // configMode Field Functions 
     bool hasConfigMode() const { return this->configMode_ != nullptr;};
     void deleteConfigMode() { this->configMode_ = nullptr;};
@@ -204,6 +208,13 @@ namespace Models
     void deleteCreateTime() { this->createTime_ = nullptr;};
     inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
     inline GetRouteTargetGroupResponseBody& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+    // ipVersion Field Functions 
+    bool hasIpVersion() const { return this->ipVersion_ != nullptr;};
+    void deleteIpVersion() { this->ipVersion_ = nullptr;};
+    inline string getIpVersion() const { DARABONBA_PTR_GET_DEFAULT(ipVersion_, "") };
+    inline GetRouteTargetGroupResponseBody& setIpVersion(string ipVersion) { DARABONBA_PTR_SET_VALUE(ipVersion_, ipVersion) };
 
 
     // regionId Field Functions 
@@ -283,11 +294,15 @@ namespace Models
   protected:
     // The configuration mode of the route target group. Valid values:
     // 
-    // - **Active-Standby**: Active/standby mode.
+    // - **Active-Standby**: active/standby mode.
     shared_ptr<string> configMode_ {};
     // The time when the route target group was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
     shared_ptr<string> createTime_ {};
-    // The ID of the region where the VPC to which the route target group belongs is deployed. You can call the DescribeRegions operation to query the region ID.
+    // The IP version.
+    // 
+    // This parameter is required.
+    shared_ptr<string> ipVersion_ {};
+    // The ID of the region where the VPC to which the route target group belongs is deployed. You can call the DescribeRegions operation to query region IDs.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -295,22 +310,22 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The description of the route target group.
     shared_ptr<string> routeTargetGroupDescription_ {};
-    // The routing target group instance ID.
+    // The ID of the route target group.
     shared_ptr<string> routeTargetGroupId_ {};
     // The name of the route target group.
     shared_ptr<string> routeTargetGroupName_ {};
     // The members of the route target group.
     shared_ptr<vector<GetRouteTargetGroupResponseBody::RouteTargetMemberList>> routeTargetMemberList_ {};
-    // The status of the routing target group. Valid values:
+    // The status of the route target group. Valid values:
     // 
-    // - **Recovering**: The system is switching back to the primary instance.
-    // - **Switched**: The active/standby switchover is completed.
-    // - **Available**: The routing target group is available.
-    // - **Abnormal**: Secondary instance failures.
-    // - **Pending**: The routing target group is being created.
-    // - **Switching**: An active/standby switchover is in progress.
-    // - **Deleting**: The routing target group is being deleted.
-    // - **Unavailable**: Both primary and secondary instances have instance failures.
+    // - **Recovering**: Switching back to the primary instance.
+    // - **Switched**: Primary and secondary instances switched.
+    // - **Available**: Active.
+    // - **Abnormal**: The secondary instance is abnormal.
+    // - **Pending**: Creating.
+    // - **Switching**: Switching between primary and secondary instances.
+    // - **Deleting**: Delete in progress.
+    // - **Unavailable**: Both primary and secondary instances are abnormal.
     shared_ptr<string> status_ {};
     // The tags of the route target group.
     shared_ptr<vector<GetRouteTargetGroupResponseBody::Tags>> tags_ {};

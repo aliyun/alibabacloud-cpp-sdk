@@ -277,7 +277,7 @@ namespace Models
       // 
       // - **1**: the renewal or renewal with specification change order has not taken effect.
       // 
-      // - **2**: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** indicate the specifications before the temporary upgrade.
+      // - **2**: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** indicate the specification before the temporary upgrade.
       shared_ptr<string> status_ {};
     };
 
@@ -586,7 +586,7 @@ namespace Models
     // 
     //     If the VPN gateway instance supports creating dual-tunnel IPsec-VPN connections, the system assigns two IPsec IP addresses to the VPN gateway instance for creating dual-tunnel IPsec-VPN connections.
     shared_ptr<string> internetIp_ {};
-    // Indicates whether IPsec-VPN is enabled. Valid values:
+    // Indicates whether the IPsec-VPN feature is enabled. Valid values:
     // 
     // - **enable**: enabled.
     // 
@@ -621,7 +621,7 @@ namespace Models
     shared_ptr<string> sslVpn_ {};
     // The IP address for SSL-VPN connections.
     // 
-    // This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance that has a public network type and supports creating dual-tunnel IPsec-VPN connections.
+    // This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.
     shared_ptr<string> sslVpnInternetIp_ {};
     // The status of the VPN gateway. Valid values:
     // 
@@ -640,7 +640,7 @@ namespace Models
     // - **VpnEnableBgp**: indicates whether the VPN gateway supports the BGP feature.
     //     - **true**: supported.
     //     - **false**: not supported.
-    // - **VisuallySsl**: indicates whether the VPN gateway supports viewing SSL client connection information.
+    // - **VisuallySsl**: indicates whether the VPN gateway supports viewing connection information of SSL clients.
     //     - **true**: supported.
     //     - **false**: not supported.
     // - **PbrPriority**: indicates whether the VPN gateway supports configuring policy priority for policy-based routing.

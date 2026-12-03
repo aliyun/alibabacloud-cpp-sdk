@@ -97,9 +97,9 @@ namespace Models
 
 
     protected:
-      // The bandwidth value. Unit: Gbit/s.
+      // The bandwidth value. Unit: Gbps.
       shared_ptr<int32_t> bandwidth_ {};
-      // The number of new connections per second.
+      // The number of new connections.
       shared_ptr<int32_t> cps_ {};
       // The number of packets per second.
       shared_ptr<int32_t> pps_ {};
@@ -179,11 +179,11 @@ namespace Models
     protected:
       // The reason for the processing failure.
       shared_ptr<string> reason_ {};
-      // The resource reservation status. Valid values:
+      // The capacity reservation status. Valid values:
       // 
-      // - pending: The reservation is in progress.
+      // - pending: The reservation is pending.
       // 
-      // - provisioned: The reservation is completed.
+      // - provisioned: The reservation is provisioned.
       // 
       // - failed: The reservation failed.
       // 
@@ -252,17 +252,17 @@ namespace Models
 
 
   protected:
-    // The resource reservation status.
+    // The capacity reservation status.
     shared_ptr<DescribeNatGatewayCapacityReservationResponseBody::CapacityReservationStatus> capacityReservationStatus_ {};
-    // The remaining number of times that you can downgrade or cancel the resource reservation.
+    // The remaining number of times that you can downgrade or cancel the capacity reservation.
     shared_ptr<string> decreaseRequestsRemaining_ {};
-    // The time when the resource reservation was last modified.
+    // The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.
     shared_ptr<int64_t> lastModifiedTime_ {};
     // The number of capacity units (CUs) reserved for the NAT gateway.
     shared_ptr<DescribeNatGatewayCapacityReservationResponseBody::NatGatewayCapacity> natGatewayCapacity_ {};
     // The ID of the NAT gateway to query.
     shared_ptr<string> natGatewayId_ {};
-    // The performance metrics of the NAT gateway resource reservation.
+    // The performance metrics of the NAT gateway capacity reservation.
     shared_ptr<DescribeNatGatewayCapacityReservationResponseBody::NatGatewayPerformanceValues> natGatewayPerformanceValues_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

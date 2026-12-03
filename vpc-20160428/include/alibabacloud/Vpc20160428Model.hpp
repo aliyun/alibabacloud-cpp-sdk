@@ -208,6 +208,9 @@
 #include <alibabacloud/models/CreateNatIpCidrRequest.hpp>
 #include <alibabacloud/models/CreateNatIpCidrResponseBody.hpp>
 #include <alibabacloud/models/CreateNatIpCidrResponse.hpp>
+#include <alibabacloud/models/CreateNatRateLimitRuleRequest.hpp>
+#include <alibabacloud/models/CreateNatRateLimitRuleResponseBody.hpp>
+#include <alibabacloud/models/CreateNatRateLimitRuleResponse.hpp>
 #include <alibabacloud/models/CreateNetworkAclRequest.hpp>
 #include <alibabacloud/models/CreateNetworkAclResponseBody.hpp>
 #include <alibabacloud/models/CreateNetworkAclResponse.hpp>
@@ -835,6 +838,9 @@
 #include <alibabacloud/models/ListNatIpsRequest.hpp>
 #include <alibabacloud/models/ListNatIpsResponseBody.hpp>
 #include <alibabacloud/models/ListNatIpsResponse.hpp>
+#include <alibabacloud/models/ListNatRateLimitRulesRequest.hpp>
+#include <alibabacloud/models/ListNatRateLimitRulesResponseBody.hpp>
+#include <alibabacloud/models/ListNatRateLimitRulesResponse.hpp>
 #include <alibabacloud/models/ListPhysicalConnectionFeaturesRequest.hpp>
 #include <alibabacloud/models/ListPhysicalConnectionFeaturesResponseBody.hpp>
 #include <alibabacloud/models/ListPhysicalConnectionFeaturesResponse.hpp>

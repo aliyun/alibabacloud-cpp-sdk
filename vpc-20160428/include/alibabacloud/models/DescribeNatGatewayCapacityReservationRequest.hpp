@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run for this request. Valid values:
-    // - true: sends a dry run request without querying the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // - false (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
+    // Specifies whether to perform a dry run. Valid values:
+    // - true: performs a dry run without querying the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false (default): sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
     shared_ptr<string> dryRun_ {};
     // The ID of the NAT gateway to query.
     shared_ptr<string> natGatewayId_ {};

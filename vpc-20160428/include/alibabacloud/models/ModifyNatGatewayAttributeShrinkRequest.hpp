@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EipBindMode, eipBindMode_);
       DARABONBA_PTR_TO_JSON(EnableSessionLog, enableSessionLog_);
       DARABONBA_PTR_TO_JSON(IcmpReplyEnabled, icmpReplyEnabled_);
+      DARABONBA_PTR_TO_JSON(Ipv6Config, ipv6ConfigShrink_);
       DARABONBA_PTR_TO_JSON(LogDelivery, logDeliveryShrink_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NatGatewayId, natGatewayId_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EipBindMode, eipBindMode_);
       DARABONBA_PTR_FROM_JSON(EnableSessionLog, enableSessionLog_);
       DARABONBA_PTR_FROM_JSON(IcmpReplyEnabled, icmpReplyEnabled_);
+      DARABONBA_PTR_FROM_JSON(Ipv6Config, ipv6ConfigShrink_);
       DARABONBA_PTR_FROM_JSON(LogDelivery, logDeliveryShrink_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NatGatewayId, natGatewayId_);
@@ -52,9 +54,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->eipBindMode_ == nullptr && this->enableSessionLog_ == nullptr && this->icmpReplyEnabled_ == nullptr && this->logDeliveryShrink_ == nullptr && this->name_ == nullptr
-        && this->natGatewayId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr; };
+        && this->eipBindMode_ == nullptr && this->enableSessionLog_ == nullptr && this->icmpReplyEnabled_ == nullptr && this->ipv6ConfigShrink_ == nullptr && this->logDeliveryShrink_ == nullptr
+        && this->name_ == nullptr && this->natGatewayId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->regionId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
@@ -81,6 +83,13 @@ namespace Models
     void deleteIcmpReplyEnabled() { this->icmpReplyEnabled_ = nullptr;};
     inline bool getIcmpReplyEnabled() const { DARABONBA_PTR_GET_DEFAULT(icmpReplyEnabled_, false) };
     inline ModifyNatGatewayAttributeShrinkRequest& setIcmpReplyEnabled(bool icmpReplyEnabled) { DARABONBA_PTR_SET_VALUE(icmpReplyEnabled_, icmpReplyEnabled) };
+
+
+    // ipv6ConfigShrink Field Functions 
+    bool hasIpv6ConfigShrink() const { return this->ipv6ConfigShrink_ != nullptr;};
+    void deleteIpv6ConfigShrink() { this->ipv6ConfigShrink_ = nullptr;};
+    inline string getIpv6ConfigShrink() const { DARABONBA_PTR_GET_DEFAULT(ipv6ConfigShrink_, "") };
+    inline ModifyNatGatewayAttributeShrinkRequest& setIpv6ConfigShrink(string ipv6ConfigShrink) { DARABONBA_PTR_SET_VALUE(ipv6ConfigShrink_, ipv6ConfigShrink) };
 
 
     // logDeliveryShrink Field Functions 
@@ -144,24 +153,26 @@ namespace Models
     // 
     // The description must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The EIP attach pattern of the NAT gateway. Valid values: You can leave this parameter empty. If you specify a value, only **NAT** is allowed, which indicates the standard EIP attach pattern.
+    // The EIP attach mode of the NAT gateway. Valid values: Leave this parameter empty or set it to **NAT**, which indicates the standard EIP mode.
     // 
     // 
-    // > - You can only change the pattern from **MULTI_BINDED** to **NAT**. You cannot change the pattern from **NAT** to **MULTI_BINDED**. For more information about the **MULTI_BINDED** pattern, see [CreateNatGateway](https://help.aliyun.com/document_detail/120219.html).
-    // - During the EIP attach pattern switchover procedure, network connectivity may experience a transient connection at the second level (the duration of the transient connection increases with the number of EIPs. Currently, configuration changes are supported for NAT gateways with up to five EIPs attached), so execute the switchover operation during off-peak hours.
-    // - After the EIP attach pattern is changed to **NAT**, the Internet NAT gateway becomes compatible with the IPv4 gateway. However, when you attach a public EIP, a private IP address in the vSwitch where the NAT gateway resides is occupied. Ensure that the vSwitch has sufficient private IP addresses. If no available private IP address exists in the vSwitch, you cannot attach a new EIP.
+    // > - You can only change the mode from **MULTI_BINDED** to **NAT**. You cannot change the mode from **NAT** to **MULTI_BINDED**. For more information about the **MULTI_BINDED** mode, see [CreateNatGateway](https://help.aliyun.com/document_detail/120219.html).
+    // - During the EIP attach mode switch procedure, network connectivity may experience a transient connection that lasts for a few seconds (the duration of the transient connection increases with the number of EIPs. Currently, configuration changes are supported only for NAT gateways with up to five EIPs attached). We recommend that you execute the switch operation during off-peak hours.
+    // - After the EIP attach mode is changed to **NAT**, the Internet NAT gateway becomes compatible with the IPv4 gateway. However, attaching a public EIP consumes a private IP address from the vSwitch where the NAT gateway resides. Ensure that the vSwitch has sufficient private IP addresses. If no idle private IP address is available in the vSwitch, you cannot attach new EIPs.
     shared_ptr<string> eipBindMode_ {};
     // Specifies whether to enable the session log feature. Valid values:
     // 
-    // - **true**: enables the session log feature.
+    // - **true**: The session log feature is enabled.
     // 
-    // - **false**: disables the session log feature.
+    // - **false**: The session log feature is disabled.
     shared_ptr<bool> enableSessionLog_ {};
     // Specifies whether to enable ICMP echo reply. Valid values:
     // 
-    // - **true** (default): enables ICMP echo reply.
-    // - **false**: disables ICMP echo reply.
+    // - **true** (default): Enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> icmpReplyEnabled_ {};
+    // The IPv6 configuration.
+    shared_ptr<string> ipv6ConfigShrink_ {};
     // The session log configuration.
     shared_ptr<string> logDeliveryShrink_ {};
     // The name of the NAT gateway that you want to modify.

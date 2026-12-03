@@ -64,6 +64,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CidrBlock, cidrBlock_);
           DARABONBA_PTR_TO_JSON(CreationTime, creationTime_);
           DARABONBA_PTR_TO_JSON(Description, description_);
+          DARABONBA_PTR_TO_JSON(EnableDns64, enableDns64_);
           DARABONBA_PTR_TO_JSON(EnabledIpv6, enabledIpv6_);
           DARABONBA_PTR_TO_JSON(Ipv6CidrBlock, ipv6CidrBlock_);
           DARABONBA_PTR_TO_JSON(IsDefault, isDefault_);
@@ -84,6 +85,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CidrBlock, cidrBlock_);
           DARABONBA_PTR_FROM_JSON(CreationTime, creationTime_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
+          DARABONBA_PTR_FROM_JSON(EnableDns64, enableDns64_);
           DARABONBA_PTR_FROM_JSON(EnabledIpv6, enabledIpv6_);
           DARABONBA_PTR_FROM_JSON(Ipv6CidrBlock, ipv6CidrBlock_);
           DARABONBA_PTR_FROM_JSON(IsDefault, isDefault_);
@@ -228,10 +230,10 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->availableIpAddressCount_ == nullptr
-        && this->cidrBlock_ == nullptr && this->creationTime_ == nullptr && this->description_ == nullptr && this->enabledIpv6_ == nullptr && this->ipv6CidrBlock_ == nullptr
-        && this->isDefault_ == nullptr && this->networkAclId_ == nullptr && this->ownerId_ == nullptr && this->resourceGroupId_ == nullptr && this->routeTable_ == nullptr
-        && this->shareType_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr && this->vSwitchId_ == nullptr && this->vSwitchName_ == nullptr
-        && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->cidrBlock_ == nullptr && this->creationTime_ == nullptr && this->description_ == nullptr && this->enableDns64_ == nullptr && this->enabledIpv6_ == nullptr
+        && this->ipv6CidrBlock_ == nullptr && this->isDefault_ == nullptr && this->networkAclId_ == nullptr && this->ownerId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->routeTable_ == nullptr && this->shareType_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr && this->vSwitchId_ == nullptr
+        && this->vSwitchName_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
         // availableIpAddressCount Field Functions 
         bool hasAvailableIpAddressCount() const { return this->availableIpAddressCount_ != nullptr;};
         void deleteAvailableIpAddressCount() { this->availableIpAddressCount_ = nullptr;};
@@ -258,6 +260,13 @@ namespace Models
         void deleteDescription() { this->description_ = nullptr;};
         inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
         inline VSwitch& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+        // enableDns64 Field Functions 
+        bool hasEnableDns64() const { return this->enableDns64_ != nullptr;};
+        void deleteEnableDns64() { this->enableDns64_ = nullptr;};
+        inline bool getEnableDns64() const { DARABONBA_PTR_GET_DEFAULT(enableDns64_, false) };
+        inline VSwitch& setEnableDns64(bool enableDns64) { DARABONBA_PTR_SET_VALUE(enableDns64_, enableDns64) };
 
 
         // enabledIpv6 Field Functions 
@@ -367,6 +376,7 @@ namespace Models
         shared_ptr<string> cidrBlock_ {};
         shared_ptr<string> creationTime_ {};
         shared_ptr<string> description_ {};
+        shared_ptr<bool> enableDns64_ {};
         shared_ptr<bool> enabledIpv6_ {};
         shared_ptr<string> ipv6CidrBlock_ {};
         shared_ptr<bool> isDefault_ {};

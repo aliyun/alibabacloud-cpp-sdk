@@ -104,11 +104,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+      // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
       // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
       // 
       // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
@@ -271,13 +271,13 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **20**.
+    // The number of entries per page for a paging query. Maximum value: **50**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The Log Service project that manages the captured traffic.
+    // The Simple Log Service project that manages the captured traffic.
     shared_ptr<string> projectName_ {};
     // The region ID of the flow log.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -287,13 +287,13 @@ namespace Models
     shared_ptr<string> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The resource type of the traffic to catch. Valid values:
+    // The type of the resource whose traffic you want to catch. Valid values:
     //           
     // - **NetworkInterface**: elastic network interface controller (NIC).
     //   
-    // - **VSwitch**: all elastic network interface controller (NIC) in a vSwitch.
+    // - **VSwitch**: all elastic network interface controller (NIC) instances in the vSwitch.
     //   
-    // - **VPC**: all elastic network interface controller (NIC) in a virtual private cloud (VPC).
+    // - **VPC**: all elastic network interface controller (NIC) instances in the virtual private cloud (VPC).
     shared_ptr<string> resourceType_ {};
     // The status of the flow log. Valid values:
     // 
@@ -305,13 +305,13 @@ namespace Models
     shared_ptr<string> status_ {};
     // The list of tags.
     shared_ptr<vector<DescribeFlowLogsRequest::Tags>> tags_ {};
-    // The traffic type to catch. Valid values:
+    // The traffic type to collect. Valid values:
     //           
     // - **All**: all traffic.
     //   
-    // - **Allow**: traffic that access control allows.
+    // - **Allow**: traffic allowed by access control.
     //   
-    // - **Drop**: traffic that access control policies deny.
+    // - **Drop**: traffic that access control rules deny.
     shared_ptr<string> trafficType_ {};
     // The ID of the VPC for which you want to query flow logs.
     shared_ptr<string> vpcId_ {};

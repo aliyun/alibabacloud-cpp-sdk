@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListRouteTargetGroupsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(MemberId, memberId_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
@@ -26,6 +27,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ListRouteTargetGroupsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(IpVersion, ipVersion_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(MemberId, memberId_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
@@ -84,20 +86,31 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string. A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+      // 
+      // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string. A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+      // 
+      // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->maxResults_ == nullptr && this->memberId_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->routeTargetGroupIds_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
+        && this->ipVersion_ == nullptr && this->maxResults_ == nullptr && this->memberId_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->routeTargetGroupIds_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline ListRouteTargetGroupsRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // ipVersion Field Functions 
+    bool hasIpVersion() const { return this->ipVersion_ != nullptr;};
+    void deleteIpVersion() { this->ipVersion_ = nullptr;};
+    inline string getIpVersion() const { DARABONBA_PTR_GET_DEFAULT(ipVersion_, "") };
+    inline ListRouteTargetGroupsRequest& setIpVersion(string ipVersion) { DARABONBA_PTR_SET_VALUE(ipVersion_, ipVersion) };
 
 
     // maxResults Field Functions 
@@ -161,13 +174,16 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
     shared_ptr<string> clientToken_ {};
-    // The number of entries to return on each page. Valid values: **1** to **50**. Default value: **50**.
+    // The IP version.
+    shared_ptr<string> ipVersion_ {};
+    // The number of entries per page. Valid values: **1** to **50**. Default value: **50**.
     shared_ptr<int32_t> maxResults_ {};
-    // The ID of the member instance in the route target group. This parameter is used to filter route target groups that contain the specified member instance ID.
+    // The ID of the member instance in the route target group.
+    // Filters route target groups that contain the specified member instance ID.
     shared_ptr<string> memberId_ {};
-    // The token used to retrieve the next page of results. Leave this parameter empty for the first query or when no subsequent query is required. For subsequent queries, set this parameter to the NextToken value returned in the previous API call.
+    // The token for the next query. If this is the first query or no subsequent query is required, leave this parameter empty. If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     // The region ID of the VPC to which the route target group belongs. You can call the DescribeRegions operation to query region IDs.
     // 
@@ -175,7 +191,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the resource group. For more information about resource groups, see What is a resource group?
     shared_ptr<string> resourceGroupId_ {};
-    // The list of routing target group instance IDs. You can specify up to 50 instance IDs in a single query.
+    // The IDs of the route target groups.
+    // You can specify up to 50 instance IDs in a single query.
     shared_ptr<vector<string>> routeTargetGroupIds_ {};
     // The list of tags.
     shared_ptr<vector<ListRouteTargetGroupsRequest::Tag>> tag_ {};

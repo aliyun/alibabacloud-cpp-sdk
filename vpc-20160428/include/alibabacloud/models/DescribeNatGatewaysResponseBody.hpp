@@ -78,6 +78,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(InternetChargeType, internetChargeType_);
           DARABONBA_PTR_TO_JSON(IpLists, ipLists_);
           DARABONBA_PTR_TO_JSON(IpPrefixList, ipPrefixList_);
+          DARABONBA_PTR_TO_JSON(Ipv6Config, ipv6Config_);
           DARABONBA_PTR_TO_JSON(Name, name_);
           DARABONBA_PTR_TO_JSON(NatGatewayId, natGatewayId_);
           DARABONBA_PTR_TO_JSON(NatGatewayPrivateInfo, natGatewayPrivateInfo_);
@@ -113,6 +114,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(InternetChargeType, internetChargeType_);
           DARABONBA_PTR_FROM_JSON(IpLists, ipLists_);
           DARABONBA_PTR_FROM_JSON(IpPrefixList, ipPrefixList_);
+          DARABONBA_PTR_FROM_JSON(Ipv6Config, ipv6Config_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
           DARABONBA_PTR_FROM_JSON(NatGatewayId, natGatewayId_);
           DARABONBA_PTR_FROM_JSON(NatGatewayPrivateInfo, natGatewayPrivateInfo_);
@@ -258,6 +260,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(MaxSessionEstablishRate, maxSessionEstablishRate_);
             DARABONBA_PTR_TO_JSON(MaxSessionQuota, maxSessionQuota_);
             DARABONBA_PTR_TO_JSON(PrivateIpAddress, privateIpAddress_);
+            DARABONBA_PTR_TO_JSON(PrivateIpv6Address, privateIpv6Address_);
             DARABONBA_PTR_TO_JSON(VswitchId, vswitchId_);
           };
           friend void from_json(const Darabonba::Json& j, NatGatewayPrivateInfo& obj) { 
@@ -268,6 +271,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(MaxSessionEstablishRate, maxSessionEstablishRate_);
             DARABONBA_PTR_FROM_JSON(MaxSessionQuota, maxSessionQuota_);
             DARABONBA_PTR_FROM_JSON(PrivateIpAddress, privateIpAddress_);
+            DARABONBA_PTR_FROM_JSON(PrivateIpv6Address, privateIpv6Address_);
             DARABONBA_PTR_FROM_JSON(VswitchId, vswitchId_);
           };
           NatGatewayPrivateInfo() = default ;
@@ -283,7 +287,7 @@ namespace Models
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->eniInstanceId_ == nullptr
         && this->eniType_ == nullptr && this->izNo_ == nullptr && this->maxBandwidth_ == nullptr && this->maxSessionEstablishRate_ == nullptr && this->maxSessionQuota_ == nullptr
-        && this->privateIpAddress_ == nullptr && this->vswitchId_ == nullptr; };
+        && this->privateIpAddress_ == nullptr && this->privateIpv6Address_ == nullptr && this->vswitchId_ == nullptr; };
           // eniInstanceId Field Functions 
           bool hasEniInstanceId() const { return this->eniInstanceId_ != nullptr;};
           void deleteEniInstanceId() { this->eniInstanceId_ = nullptr;};
@@ -333,6 +337,13 @@ namespace Models
           inline NatGatewayPrivateInfo& setPrivateIpAddress(string privateIpAddress) { DARABONBA_PTR_SET_VALUE(privateIpAddress_, privateIpAddress) };
 
 
+          // privateIpv6Address Field Functions 
+          bool hasPrivateIpv6Address() const { return this->privateIpv6Address_ != nullptr;};
+          void deletePrivateIpv6Address() { this->privateIpv6Address_ = nullptr;};
+          inline string getPrivateIpv6Address() const { DARABONBA_PTR_GET_DEFAULT(privateIpv6Address_, "") };
+          inline NatGatewayPrivateInfo& setPrivateIpv6Address(string privateIpv6Address) { DARABONBA_PTR_SET_VALUE(privateIpv6Address_, privateIpv6Address) };
+
+
           // vswitchId Field Functions 
           bool hasVswitchId() const { return this->vswitchId_ != nullptr;};
           void deleteVswitchId() { this->vswitchId_ = nullptr;};
@@ -348,7 +359,39 @@ namespace Models
           shared_ptr<int32_t> maxSessionEstablishRate_ {};
           shared_ptr<int32_t> maxSessionQuota_ {};
           shared_ptr<string> privateIpAddress_ {};
+          shared_ptr<string> privateIpv6Address_ {};
           shared_ptr<string> vswitchId_ {};
+        };
+
+        class Ipv6Config : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Ipv6Config& obj) { 
+            DARABONBA_PTR_TO_JSON(Ipv6Enabled, ipv6Enabled_);
+          };
+          friend void from_json(const Darabonba::Json& j, Ipv6Config& obj) { 
+            DARABONBA_PTR_FROM_JSON(Ipv6Enabled, ipv6Enabled_);
+          };
+          Ipv6Config() = default ;
+          Ipv6Config(const Ipv6Config &) = default ;
+          Ipv6Config(Ipv6Config &&) = default ;
+          Ipv6Config(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Ipv6Config() = default ;
+          Ipv6Config& operator=(const Ipv6Config &) = default ;
+          Ipv6Config& operator=(Ipv6Config &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->ipv6Enabled_ == nullptr; };
+          // ipv6Enabled Field Functions 
+          bool hasIpv6Enabled() const { return this->ipv6Enabled_ != nullptr;};
+          void deleteIpv6Enabled() { this->ipv6Enabled_ = nullptr;};
+          inline bool getIpv6Enabled() const { DARABONBA_PTR_GET_DEFAULT(ipv6Enabled_, false) };
+          inline Ipv6Config& setIpv6Enabled(bool ipv6Enabled) { DARABONBA_PTR_SET_VALUE(ipv6Enabled_, ipv6Enabled) };
+
+
+        protected:
+          shared_ptr<bool> ipv6Enabled_ {};
         };
 
         class IpPrefixList : public Darabonba::Model {
@@ -632,10 +675,10 @@ namespace Models
         && this->autoPay_ == nullptr && this->availabilityMode_ == nullptr && this->businessStatus_ == nullptr && this->creationTime_ == nullptr && this->deletionProtection_ == nullptr
         && this->description_ == nullptr && this->ecsMetricEnabled_ == nullptr && this->eipBindMode_ == nullptr && this->enableSessionLog_ == nullptr && this->expiredTime_ == nullptr
         && this->forwardTableIds_ == nullptr && this->fullNatTableIds_ == nullptr && this->icmpReplyEnabled_ == nullptr && this->instanceChargeType_ == nullptr && this->internetChargeType_ == nullptr
-        && this->ipLists_ == nullptr && this->ipPrefixList_ == nullptr && this->name_ == nullptr && this->natGatewayId_ == nullptr && this->natGatewayPrivateInfo_ == nullptr
-        && this->natType_ == nullptr && this->networkType_ == nullptr && this->privateLinkEnabled_ == nullptr && this->privateLinkMode_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->securityProtectionEnabled_ == nullptr && this->snatTableIds_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr
-        && this->tags_ == nullptr && this->vpcId_ == nullptr; };
+        && this->ipLists_ == nullptr && this->ipPrefixList_ == nullptr && this->ipv6Config_ == nullptr && this->name_ == nullptr && this->natGatewayId_ == nullptr
+        && this->natGatewayPrivateInfo_ == nullptr && this->natType_ == nullptr && this->networkType_ == nullptr && this->privateLinkEnabled_ == nullptr && this->privateLinkMode_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityProtectionEnabled_ == nullptr && this->snatTableIds_ == nullptr && this->spec_ == nullptr
+        && this->status_ == nullptr && this->tags_ == nullptr && this->vpcId_ == nullptr; };
         // accessMode Field Functions 
         bool hasAccessMode() const { return this->accessMode_ != nullptr;};
         void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -772,6 +815,15 @@ namespace Models
         inline NatGateway& setIpPrefixList(NatGateway::IpPrefixList && ipPrefixList) { DARABONBA_PTR_SET_RVALUE(ipPrefixList_, ipPrefixList) };
 
 
+        // ipv6Config Field Functions 
+        bool hasIpv6Config() const { return this->ipv6Config_ != nullptr;};
+        void deleteIpv6Config() { this->ipv6Config_ = nullptr;};
+        inline const NatGateway::Ipv6Config & getIpv6Config() const { DARABONBA_PTR_GET_CONST(ipv6Config_, NatGateway::Ipv6Config) };
+        inline NatGateway::Ipv6Config getIpv6Config() { DARABONBA_PTR_GET(ipv6Config_, NatGateway::Ipv6Config) };
+        inline NatGateway& setIpv6Config(const NatGateway::Ipv6Config & ipv6Config) { DARABONBA_PTR_SET_VALUE(ipv6Config_, ipv6Config) };
+        inline NatGateway& setIpv6Config(NatGateway::Ipv6Config && ipv6Config) { DARABONBA_PTR_SET_RVALUE(ipv6Config_, ipv6Config) };
+
+
         // name Field Functions 
         bool hasName() const { return this->name_ != nullptr;};
         void deleteName() { this->name_ = nullptr;};
@@ -902,6 +954,7 @@ namespace Models
         shared_ptr<string> internetChargeType_ {};
         shared_ptr<NatGateway::IpLists> ipLists_ {};
         shared_ptr<NatGateway::IpPrefixList> ipPrefixList_ {};
+        shared_ptr<NatGateway::Ipv6Config> ipv6Config_ {};
         shared_ptr<string> name_ {};
         shared_ptr<string> natGatewayId_ {};
         shared_ptr<NatGateway::NatGatewayPrivateInfo> natGatewayPrivateInfo_ {};
@@ -980,7 +1033,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of NAT gateways queried.
+    // The total number of NAT gateways returned.
     shared_ptr<int32_t> totalCount_ {};
   };
 

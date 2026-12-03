@@ -27,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ForwardTable, forwardTable_);
       DARABONBA_PTR_TO_JSON(FullNatTable, fullNatTable_);
       DARABONBA_PTR_TO_JSON(IpList, ipList_);
+      DARABONBA_PTR_TO_JSON(Ipv6Config, ipv6Config_);
       DARABONBA_PTR_TO_JSON(LogDelivery, logDelivery_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NatGatewayId, natGatewayId_);
@@ -56,6 +57,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ForwardTable, forwardTable_);
       DARABONBA_PTR_FROM_JSON(FullNatTable, fullNatTable_);
       DARABONBA_PTR_FROM_JSON(IpList, ipList_);
+      DARABONBA_PTR_FROM_JSON(Ipv6Config, ipv6Config_);
       DARABONBA_PTR_FROM_JSON(LogDelivery, logDelivery_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NatGatewayId, natGatewayId_);
@@ -133,6 +135,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(IzNo, izNo_);
         DARABONBA_PTR_TO_JSON(MaxBandwidth, maxBandwidth_);
         DARABONBA_PTR_TO_JSON(PrivateIpAddress, privateIpAddress_);
+        DARABONBA_PTR_TO_JSON(PrivateIpv6Address, privateIpv6Address_);
         DARABONBA_PTR_TO_JSON(VswitchId, vswitchId_);
       };
       friend void from_json(const Darabonba::Json& j, PrivateInfo& obj) { 
@@ -140,6 +143,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(IzNo, izNo_);
         DARABONBA_PTR_FROM_JSON(MaxBandwidth, maxBandwidth_);
         DARABONBA_PTR_FROM_JSON(PrivateIpAddress, privateIpAddress_);
+        DARABONBA_PTR_FROM_JSON(PrivateIpv6Address, privateIpv6Address_);
         DARABONBA_PTR_FROM_JSON(VswitchId, vswitchId_);
       };
       PrivateInfo() = default ;
@@ -154,7 +158,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->eniInstanceId_ == nullptr
-        && this->izNo_ == nullptr && this->maxBandwidth_ == nullptr && this->privateIpAddress_ == nullptr && this->vswitchId_ == nullptr; };
+        && this->izNo_ == nullptr && this->maxBandwidth_ == nullptr && this->privateIpAddress_ == nullptr && this->privateIpv6Address_ == nullptr && this->vswitchId_ == nullptr; };
       // eniInstanceId Field Functions 
       bool hasEniInstanceId() const { return this->eniInstanceId_ != nullptr;};
       void deleteEniInstanceId() { this->eniInstanceId_ = nullptr;};
@@ -183,6 +187,13 @@ namespace Models
       inline PrivateInfo& setPrivateIpAddress(string privateIpAddress) { DARABONBA_PTR_SET_VALUE(privateIpAddress_, privateIpAddress) };
 
 
+      // privateIpv6Address Field Functions 
+      bool hasPrivateIpv6Address() const { return this->privateIpv6Address_ != nullptr;};
+      void deletePrivateIpv6Address() { this->privateIpv6Address_ = nullptr;};
+      inline string getPrivateIpv6Address() const { DARABONBA_PTR_GET_DEFAULT(privateIpv6Address_, "") };
+      inline PrivateInfo& setPrivateIpv6Address(string privateIpv6Address) { DARABONBA_PTR_SET_VALUE(privateIpv6Address_, privateIpv6Address) };
+
+
       // vswitchId Field Functions 
       bool hasVswitchId() const { return this->vswitchId_ != nullptr;};
       void deleteVswitchId() { this->vswitchId_ = nullptr;};
@@ -195,10 +206,12 @@ namespace Models
       shared_ptr<string> eniInstanceId_ {};
       // The zone to which the NAT gateway belongs.
       shared_ptr<string> izNo_ {};
-      // The maximum bandwidth. Unit: Mbit/s.
+      // The maximum bandwidth value. Unit: Mbit/s.
       shared_ptr<int32_t> maxBandwidth_ {};
       // The private IP address.
       shared_ptr<string> privateIpAddress_ {};
+      // The private IPv6 address.
+      shared_ptr<string> privateIpv6Address_ {};
       // The ID of the vSwitch to which the NAT gateway belongs.
       shared_ptr<string> vswitchId_ {};
     };
@@ -259,12 +272,12 @@ namespace Models
 
 
     protected:
-      // The error message returned when session log delivery fails.
+      // The error message for session log delivery failure.
       shared_ptr<string> deliverLogsErrorMessage_ {};
-      // The delivery status of session logs. Valid values:
+      // The session log delivery status. Valid values:
       // 
-      // - **Succsess**: The delivery is successful.
-      // - **Failure**: The delivery failed.
+      // - **Succsess**: success.
+      // - **Failure**: failure.
       shared_ptr<string> deliveryStatus_ {};
       // The destination type for session log delivery. Valid value:
       // 
@@ -272,6 +285,42 @@ namespace Models
       shared_ptr<string> logDeliveryType_ {};
       // The destination address for session log delivery.
       shared_ptr<string> logDestination_ {};
+    };
+
+    class Ipv6Config : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Ipv6Config& obj) { 
+        DARABONBA_PTR_TO_JSON(Ipv6Enabled, ipv6Enabled_);
+      };
+      friend void from_json(const Darabonba::Json& j, Ipv6Config& obj) { 
+        DARABONBA_PTR_FROM_JSON(Ipv6Enabled, ipv6Enabled_);
+      };
+      Ipv6Config() = default ;
+      Ipv6Config(const Ipv6Config &) = default ;
+      Ipv6Config(Ipv6Config &&) = default ;
+      Ipv6Config(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Ipv6Config() = default ;
+      Ipv6Config& operator=(const Ipv6Config &) = default ;
+      Ipv6Config& operator=(Ipv6Config &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->ipv6Enabled_ == nullptr; };
+      // ipv6Enabled Field Functions 
+      bool hasIpv6Enabled() const { return this->ipv6Enabled_ != nullptr;};
+      void deleteIpv6Enabled() { this->ipv6Enabled_ = nullptr;};
+      inline bool getIpv6Enabled() const { DARABONBA_PTR_GET_DEFAULT(ipv6Enabled_, false) };
+      inline Ipv6Config& setIpv6Enabled(bool ipv6Enabled) { DARABONBA_PTR_SET_VALUE(ipv6Enabled_, ipv6Enabled) };
+
+
+    protected:
+      // Indicates whether IPv6 is enabled. Valid values:
+      // 
+      // - **true**: IPv6 is enabled.
+      // 
+      // - **false**: IPv6 is disabled.
+      shared_ptr<bool> ipv6Enabled_ {};
     };
 
     class IpList : public Darabonba::Model {
@@ -327,7 +376,7 @@ namespace Models
       shared_ptr<string> ipAddress_ {};
       // The association status of the EIP that is associated with the Internet NAT gateway. Valid values:
       // 
-      // - **idle**: The EIP is not associated with an SNAT entry or a DNAT entry.
+      // - **idle**: The EIP is not associated with any SNAT or DNAT entry.
       // - **UsedBySnatTable**: The EIP is associated with an SNAT entry.
       // - **UsedByForwardTable**: The EIP is associated with a DNAT entry.
       shared_ptr<string> usingStatus_ {};
@@ -512,12 +561,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether automatic payment is enabled. This parameter is returned when the **InstanceChargeType** parameter is set to **PrePaid**. Valid values:
+      // Indicates whether automatic payment is enabled. When the **InstanceChargeType** parameter is set to **PrePaid**, the following values are returned:
       // 
-      // - **false**: Automatic payment is disabled. You must complete the payment in the User Center after the order is generated.
-      // - **true**: Automatic payment is enabled. The order is automatically paid.
+      // - **false**: Automatic payment is disabled. After an order is generated, you must complete the payment in the User Center.
       // 
-      // If the **InstanceChargeType** parameter is set to **PostPaid**, this parameter is empty.
+      // - **true**: Automatic payment is enabled. Orders are automatically paid.
+      // 
+      // When the **InstanceChargeType** parameter is set to **PostPaid**, this parameter is empty.
       shared_ptr<string> autoPay_ {};
       // <props="china">The billing method of the NAT gateway. Valid values:
       // 
@@ -527,18 +577,18 @@ namespace Models
       // 
       // <props="intl">The billing method of the NAT gateway. Valid value: **PostPaid** (pay-as-you-go).
       shared_ptr<string> instanceChargeType_ {};
-      // The billing type of the NAT gateway instance. Valid values:
+      // The billing method of the NAT gateway instance. Valid values:
       // 
-      // - **PayBySpec**: billing by defined specifications.
-      // - **PayByLcu**: billing by usage.
+      // - **PayBySpec**: billed by defined specifications.
+      // - **PayByLcu**: billed by usage.
       shared_ptr<string> internetChargeType_ {};
-      // The specification of the Internet NAT gateway. This parameter is returned when the **InternetChargeType** parameter is set to **PayBySpec**. Valid values:
+      // The specification of the Internet NAT gateway. When **InternetChargeType** is set to **PayBySpec**, the following values are returned:
       // 
       // - **Small**: small.
       // - **Middle**: medium.
       // - **Large**: large.
       // 
-      // If the **InternetChargeType** parameter is set to **PayByLcu**, this parameter is empty.
+      // When **InternetChargeType** is set to **PayByLcu**, this parameter is empty.
       shared_ptr<string> spec_ {};
     };
 
@@ -582,10 +632,11 @@ namespace Models
     protected:
       // The access mode. Valid values:
       // 
-      // - **route**: route mode.
+      // - **route**: routing mode.
+      // 
       // - **tunnel**: tunnel mode.
       shared_ptr<string> modeValue_ {};
-      // The tunnel type. Valid value:
+      // The tunnel mode type. Valid values:
       // 
       // - **geneve**: Geneve.
       shared_ptr<string> tunnelType_ {};
@@ -594,10 +645,10 @@ namespace Models
     virtual bool empty() const override { return this->accessMode_ == nullptr
         && this->availabilityMode_ == nullptr && this->billingConfig_ == nullptr && this->businessStatus_ == nullptr && this->creationTime_ == nullptr && this->deletionProtectionInfo_ == nullptr
         && this->description_ == nullptr && this->ecsMetricEnabled_ == nullptr && this->enableSessionLog_ == nullptr && this->expiredTime_ == nullptr && this->forwardTable_ == nullptr
-        && this->fullNatTable_ == nullptr && this->ipList_ == nullptr && this->logDelivery_ == nullptr && this->name_ == nullptr && this->natGatewayId_ == nullptr
-        && this->natType_ == nullptr && this->networkType_ == nullptr && this->privateInfo_ == nullptr && this->privateLinkEnabled_ == nullptr && this->privateLinkMode_ == nullptr
-        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->snatTable_ == nullptr && this->status_ == nullptr
-        && this->vpcId_ == nullptr; };
+        && this->fullNatTable_ == nullptr && this->ipList_ == nullptr && this->ipv6Config_ == nullptr && this->logDelivery_ == nullptr && this->name_ == nullptr
+        && this->natGatewayId_ == nullptr && this->natType_ == nullptr && this->networkType_ == nullptr && this->privateInfo_ == nullptr && this->privateLinkEnabled_ == nullptr
+        && this->privateLinkMode_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->snatTable_ == nullptr
+        && this->status_ == nullptr && this->vpcId_ == nullptr; };
     // accessMode Field Functions 
     bool hasAccessMode() const { return this->accessMode_ != nullptr;};
     void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -699,6 +750,15 @@ namespace Models
     inline vector<GetNatGatewayAttributeResponseBody::IpList> getIpList() { DARABONBA_PTR_GET(ipList_, vector<GetNatGatewayAttributeResponseBody::IpList>) };
     inline GetNatGatewayAttributeResponseBody& setIpList(const vector<GetNatGatewayAttributeResponseBody::IpList> & ipList) { DARABONBA_PTR_SET_VALUE(ipList_, ipList) };
     inline GetNatGatewayAttributeResponseBody& setIpList(vector<GetNatGatewayAttributeResponseBody::IpList> && ipList) { DARABONBA_PTR_SET_RVALUE(ipList_, ipList) };
+
+
+    // ipv6Config Field Functions 
+    bool hasIpv6Config() const { return this->ipv6Config_ != nullptr;};
+    void deleteIpv6Config() { this->ipv6Config_ = nullptr;};
+    inline const GetNatGatewayAttributeResponseBody::Ipv6Config & getIpv6Config() const { DARABONBA_PTR_GET_CONST(ipv6Config_, GetNatGatewayAttributeResponseBody::Ipv6Config) };
+    inline GetNatGatewayAttributeResponseBody::Ipv6Config getIpv6Config() { DARABONBA_PTR_GET(ipv6Config_, GetNatGatewayAttributeResponseBody::Ipv6Config) };
+    inline GetNatGatewayAttributeResponseBody& setIpv6Config(const GetNatGatewayAttributeResponseBody::Ipv6Config & ipv6Config) { DARABONBA_PTR_SET_VALUE(ipv6Config_, ipv6Config) };
+    inline GetNatGatewayAttributeResponseBody& setIpv6Config(GetNatGatewayAttributeResponseBody::Ipv6Config && ipv6Config) { DARABONBA_PTR_SET_RVALUE(ipv6Config_, ipv6Config) };
 
 
     // logDelivery Field Functions 
@@ -813,46 +873,49 @@ namespace Models
     // - **CrossAZ**: cross-zone disaster recovery.
     // - **SingleAZ**: single-zone disaster recovery.
     shared_ptr<string> availabilityMode_ {};
-    // The billing configuration.
+    // The billing configuration information.
     shared_ptr<GetNatGatewayAttributeResponseBody::BillingConfig> billingConfig_ {};
     // The service status of the NAT gateway. Valid values:
     // 
-    // - **Normal**: The NAT gateway is running normally.
-    // - **FinancialLocked**: The NAT gateway is locked due to an overdue payment.
+    // - **Normal**: normal.
+    // - **FinancialLocked**: locked due to overdue payment.
     shared_ptr<string> businessStatus_ {};
-    // The time when the NAT gateway was created. The time is displayed in the YYYY-MM-DDThh:mm:ssZ format.
+    // The time when the NAT gateway was created. Format: YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> creationTime_ {};
     // The deletion protection information.
     shared_ptr<GetNatGatewayAttributeResponseBody::DeletionProtectionInfo> deletionProtectionInfo_ {};
     // The description of the NAT gateway.
     shared_ptr<string> description_ {};
-    // Indicates whether the traffic monitoring feature is enabled. Valid values:
+    // Indicates whether gateway traffic monitoring is enabled. Valid values:
     // 
-    // - **true**: The traffic monitoring feature is enabled.
-    // - **false**: The traffic monitoring feature is disabled.
+    // - **true**: Gateway traffic monitoring is enabled.
+    // - **false**: Gateway traffic monitoring is disabled.
     shared_ptr<bool> ecsMetricEnabled_ {};
-    // Indicates whether the session log feature is enabled. Valid values:
+    // Indicates whether session logging is enabled. Valid values:
     // 
-    // - **true**: The session log feature is enabled.
-    // - **false**: The session log feature is disabled.
+    // - **true**: Session logging is enabled.
+    // 
+    // - **false**: Session logging is disabled.
     shared_ptr<bool> enableSessionLog_ {};
-    // The expiration time of the NAT gateway. The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC.
+    // The expiration time of the NAT gateway. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
     shared_ptr<string> expiredTime_ {};
-    // The information about the DNAT table.
+    // The DNAT table information.
     shared_ptr<GetNatGatewayAttributeResponseBody::ForwardTable> forwardTable_ {};
-    // The information about the FULLNAT table.
+    // The FULLNAT table information.
     shared_ptr<GetNatGatewayAttributeResponseBody::FullNatTable> fullNatTable_ {};
-    // The elastic IP addresses (EIPs) that are associated with the Internet NAT gateway.
+    // The elastic IP addresses (EIPs) associated with the Internet NAT gateway.
     shared_ptr<vector<GetNatGatewayAttributeResponseBody::IpList>> ipList_ {};
-    // The session log configuration.
+    // The IPv6 configuration information.
+    shared_ptr<GetNatGatewayAttributeResponseBody::Ipv6Config> ipv6Config_ {};
+    // The session log configuration information.
     shared_ptr<GetNatGatewayAttributeResponseBody::LogDelivery> logDelivery_ {};
     // The name of the NAT gateway.
     shared_ptr<string> name_ {};
     // The ID of the NAT gateway.
     shared_ptr<string> natGatewayId_ {};
-    // The type of the Internet NAT gateway. The value is **Enhanced**, which indicates an enhanced NAT gateway.
+    // The type of the Internet NAT gateway. Currently, the value is **Enhanced**, which indicates an enhanced NAT gateway.
     shared_ptr<string> natType_ {};
-    // The type of the NAT gateway. Valid values:
+    // The network type of the NAT gateway. Valid values:
     // 
     // - **internet**: Internet NAT gateway.
     // - **intranet**: VPC NAT gateway.
@@ -873,17 +936,17 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The information about the SNAT table.
+    // The SNAT table information.
     shared_ptr<GetNatGatewayAttributeResponseBody::SnatTable> snatTable_ {};
     // The status of the NAT gateway. Valid values:
     // 
-    // - **Creating**: The NAT gateway is being created. Creating a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Creating** state until the operation is complete.
-    // - **Available**: The NAT gateway is available. This is the stable state of a NAT gateway after it is created.
-    // - **Modifying**: The NAT gateway is being modified. Modifying the specifications of a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Modifying** state until the operation is complete.
-    // - **Deleting**: The NAT gateway is being deleted. Deleting a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Deleting** state until the operation is complete.
-    // - **Converting**: The NAT gateway is being upgraded. Upgrading a standard NAT gateway to an enhanced NAT gateway is an asynchronous operation. The NAT gateway remains in the **Converting** state until the operation is complete.
+    // - **Creating**: The NAT gateway is being created. Creating a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Creating** state until it is created.
+    // - **Available**: The NAT gateway is available. This is a stable state after the NAT gateway is created.
+    // - **Modifying**: The NAT gateway is being modified. Modifying the specifications of a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Modifying** state until it is modified.
+    // - **Deleting**: The NAT gateway is being deleted. Deleting a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Deleting** state until it is deleted.
+    // - **Converting**: The NAT gateway is being upgraded. Upgrading a standard NAT gateway to an enhanced NAT gateway is an asynchronous operation. The NAT gateway remains in the **Converting** state until it is upgraded.
     shared_ptr<string> status_ {};
     // The ID of the VPC to which the NAT gateway belongs.
     shared_ptr<string> vpcId_ {};

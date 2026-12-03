@@ -161,6 +161,11 @@ namespace Models
 
     protected:
       // Indicates whether the BGP feature is enabled for the IPsec-VPN connection.
+      // 
+      // Valid values:
+      // 
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<string> enableBgp_ {};
       // The autonomous system number on the Alibaba Cloud side.
       shared_ptr<int64_t> localAsn_ {};
@@ -171,6 +176,12 @@ namespace Models
       // The BGP IP address on the on-premises data center side.
       shared_ptr<string> peerBgpIp_ {};
       // The BGP negotiation status.
+      // 
+      // Valid values:
+      // 
+      // - **success**: normal.
+      // 
+      // - **false**: abnormal.
       shared_ptr<string> status_ {};
       // The IPsec tunnel CIDR block.
       shared_ptr<string> tunnelCidr_ {};
@@ -253,6 +264,11 @@ namespace Models
       // The destination IP address of the health check.
       shared_ptr<string> dip_ {};
       // Indicates whether the health check feature is enabled for the IPsec-VPN connection.
+      // 
+      // Valid values:
+      // 
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<string> enable_ {};
       // The retry interval of the health check. Unit: seconds.
       shared_ptr<int32_t> interval_ {};
@@ -481,6 +497,9 @@ namespace Models
         // The lifetime for the IKE phase. Unit: seconds.
         shared_ptr<int64_t> ikeLifetime_ {};
         // The negotiation mode of the IKE version. Valid values:
+        // 
+        // - **main**: main mode. This mode ensures high security during negotiation.
+        // - **aggressive**: aggressive mode. This mode features fast negotiation and a high success rate.
         shared_ptr<string> ikeMode_ {};
         // The DH group for the IKE phase.
         shared_ptr<string> ikePfs_ {};
@@ -661,12 +680,27 @@ namespace Models
       // The ID of the customer gateway associated with the tunnel.
       shared_ptr<string> customerGatewayId_ {};
       // Indicates whether the DPD feature is enabled for the tunnel.
+      // 
+      // Valid values:
+      // 
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> enableDpd_ {};
       // Indicates whether the NAT traversal feature is enabled for the tunnel.
+      // 
+      // Valid values:
+      // 
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> enableNatTraversal_ {};
       // The gateway IP address on the Alibaba Cloud side of the tunnel.
       shared_ptr<string> internetIp_ {};
       // The role of the tunnel.
+      // 
+      // Valid values:
+      // 
+      // - **master**: The tunnel is the master tunnel.
+      // - **slave**: The tunnel is the backup tunnel.
       shared_ptr<string> role_ {};
       // The status of the tunnel.
       // 
@@ -681,6 +715,9 @@ namespace Models
       // The Phase 1 negotiation configuration.
       shared_ptr<TunnelOptionsSpecification::TunnelIkeConfig> tunnelIkeConfig_ {};
       // The creation order of the tunnel.
+      // 
+      // - **1**: the first tunnel.
+      // - **2**: the second tunnel.
       shared_ptr<int32_t> tunnelIndex_ {};
       // The Phase 2 negotiation configuration.
       shared_ptr<TunnelOptionsSpecification::TunnelIpsecConfig> tunnelIpsecConfig_ {};
@@ -1072,6 +1109,12 @@ namespace Models
     // The instance ID of the Cloud Enterprise Network (CEN) instance to which the forward routing vRouter instance attached to the IPsec-VPN connection belongs.
     shared_ptr<string> attachInstanceId_ {};
     // The type of resource associated with the IPsec-VPN connection.
+    // 
+    // Valid values:
+    // 
+    // - **CEN**: The IPsec-VPN connection is attached to a transit router instance.
+    // - **VPNGW**: The IPsec-VPN connection is attached to a VPN gateway instance.
+    // - **NO_ASSOCIATED**: The IPsec-VPN connection is not attached to any resource.
     shared_ptr<string> attachType_ {};
     // The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
     // 
@@ -1082,6 +1125,11 @@ namespace Models
     // The description of the IPsec-VPN connection.
     shared_ptr<string> description_ {};
     // Indicates whether the IPsec-VPN connection configuration takes effect immediately.
+    // 
+    // Valid values:
+    // 
+    // - **true**: yes.
+    // - **false**: no.
     shared_ptr<bool> effectImmediately_ {};
     // Indicates whether the Dead Peer Detection (DPD) feature is enabled for the IPsec-VPN connection.
     // 
@@ -1117,6 +1165,11 @@ namespace Models
     // The name of the IPsec-VPN connection.
     shared_ptr<string> name_ {};
     // The network type of the IPsec-VPN connection.
+    // 
+    // Valid values:
+    // 
+    // - **public**: public network.
+    // - **private**: private network.
     shared_ptr<string> networkType_ {};
     // The CIDR block on the on-premises data center side that needs to communicate with Alibaba Cloud.
     shared_ptr<string> remoteSubnet_ {};

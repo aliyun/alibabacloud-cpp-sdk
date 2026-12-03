@@ -77,11 +77,11 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The ID of the route table that is automatically created when the VPC is created.
+    // The ID of the route table that is automatically created after you create a VPC.
     shared_ptr<string> routeTableId_ {};
-    // The ID of the vRouter that is automatically created when the VPC is created.
+    // The ID of the vRouter that is automatically created after you create a VPC.
     shared_ptr<string> VRouterId_ {};
     // The ID of the created VPC.
     shared_ptr<string> vpcId_ {};
