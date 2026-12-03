@@ -1020,6 +1020,9 @@
 #include <alibabacloud/models/InvokeContainerRequest.hpp>
 #include <alibabacloud/models/InvokeContainerResponseBody.hpp>
 #include <alibabacloud/models/InvokeContainerResponse.hpp>
+#include <alibabacloud/models/InvokeDesktopServiceHeaders.hpp>
+#include <alibabacloud/models/InvokeDesktopServiceRequest.hpp>
+#include <alibabacloud/models/InvokeDesktopServiceResponse.hpp>
 #include <alibabacloud/models/InvokePageHeaders.hpp>
 #include <alibabacloud/models/InvokePageShrinkHeaders.hpp>
 #include <alibabacloud/models/InvokePageRequest.hpp>

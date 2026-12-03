@@ -6,6 +6,7 @@
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/Convert.hpp>
+#include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
@@ -14669,6 +14670,92 @@ InvokeContainerResponse Client::invokeContainer(const InvokeContainerRequest &re
 }
 
 /**
+ * @summary InvokeDesktopService2
+ *
+ * @param request InvokeDesktopServiceRequest
+ * @param headers InvokeDesktopServiceHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return InvokeDesktopServiceResponse
+ */
+InvokeDesktopServiceResponse Client::invokeDesktopServiceWithOptions(const string &serviceCode, const InvokeDesktopServiceRequest &request, const InvokeDesktopServiceHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAccountId()) {
+    query["accountId"] = request.getAccountId();
+  }
+
+  if (!!request.hasContentType()) {
+    query["contentType"] = request.getContentType();
+  }
+
+  if (!!request.hasHeaderJson()) {
+    query["headerJson"] = request.getHeaderJson();
+  }
+
+  if (!!request.hasHost()) {
+    query["host"] = request.getHost();
+  }
+
+  if (!!request.hasMethod()) {
+    query["method"] = request.getMethod();
+  }
+
+  if (!!request.hasParamJson()) {
+    query["paramJson"] = request.getParamJson();
+  }
+
+  if (!!request.hasPath()) {
+    query["path"] = request.getPath();
+  }
+
+  if (!!request.hasSandboxId()) {
+    query["sandboxId"] = request.getSandboxId();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasAgentIdentityToken()) {
+    realHeaders["Agent-Identity-Token"] = Darabonba::Convert::stringVal(headers.getAgentIdentityToken());
+  }
+
+  if (!!headers.hasAgentProofToken()) {
+    realHeaders["Agent-Proof-Token"] = Darabonba::Convert::stringVal(headers.getAgentProofToken());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "InvokeDesktopService"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/ai/v1/desktop/service/" , Darabonba::Encode::Encoder::percentEncode(serviceCode) , "/invoke")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<InvokeDesktopServiceResponse>();
+}
+
+/**
+ * @summary InvokeDesktopService2
+ *
+ * @param request InvokeDesktopServiceRequest
+ * @return InvokeDesktopServiceResponse
+ */
+InvokeDesktopServiceResponse Client::invokeDesktopService(const string &serviceCode, const InvokeDesktopServiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  InvokeDesktopServiceHeaders headers = InvokeDesktopServiceHeaders();
+  return invokeDesktopServiceWithOptions(serviceCode, request, headers, runtime);
+}
+
+/**
  * @summary 调用页面操作
  *
  * @param request InvokePageRequest
@@ -14780,6 +14867,14 @@ FutureGenerator<InvokeSkillResponse> Client::invokeSkillWithSSE(const InvokeSkil
     realHeaders["AccountContext"] = json(headers.getAccountContextShrink()).dump();
   }
 
+  if (!!headers.hasAgentIdentityToken()) {
+    realHeaders["Agent-Identity-Token"] = Darabonba::Convert::stringVal(headers.getAgentIdentityToken());
+  }
+
+  if (!!headers.hasAgentProofToken()) {
+    realHeaders["Agent-Proof-Token"] = Darabonba::Convert::stringVal(headers.getAgentProofToken());
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , realHeaders},
     {"body" , Utils::Utils::parseToMap(body)}
@@ -14858,6 +14953,14 @@ InvokeSkillResponse Client::invokeSkillWithOptions(const InvokeSkillRequest &tmp
 
   if (!!headers.hasAccountContextShrink()) {
     realHeaders["AccountContext"] = json(headers.getAccountContextShrink()).dump();
+  }
+
+  if (!!headers.hasAgentIdentityToken()) {
+    realHeaders["Agent-Identity-Token"] = Darabonba::Convert::stringVal(headers.getAgentIdentityToken());
+  }
+
+  if (!!headers.hasAgentProofToken()) {
+    realHeaders["Agent-Proof-Token"] = Darabonba::Convert::stringVal(headers.getAgentProofToken());
   }
 
   OpenApiRequest req = OpenApiRequest(json({

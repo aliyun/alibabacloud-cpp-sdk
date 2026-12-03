@@ -3199,6 +3199,24 @@ namespace Aliding20230426
       Models::InvokeContainerResponse invokeContainer(const Models::InvokeContainerRequest &request);
 
       /**
+       * @summary InvokeDesktopService2
+       *
+       * @param request InvokeDesktopServiceRequest
+       * @param headers InvokeDesktopServiceHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return InvokeDesktopServiceResponse
+       */
+      Models::InvokeDesktopServiceResponse invokeDesktopServiceWithOptions(const string &serviceCode, const Models::InvokeDesktopServiceRequest &request, const Models::InvokeDesktopServiceHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary InvokeDesktopService2
+       *
+       * @param request InvokeDesktopServiceRequest
+       * @return InvokeDesktopServiceResponse
+       */
+      Models::InvokeDesktopServiceResponse invokeDesktopService(const string &serviceCode, const Models::InvokeDesktopServiceRequest &request);
+
+      /**
        * @summary 调用页面操作
        *
        * @param request InvokePageRequest
