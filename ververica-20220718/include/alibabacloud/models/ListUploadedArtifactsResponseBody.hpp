@@ -155,11 +155,11 @@ namespace Models
   protected:
     // The list of uploaded artifacts.
     shared_ptr<vector<ListUploadedArtifactsResponseBody::Data>> data_ {};
-    // The business error code. This field is not empty when success is false and is empty when success is true.
+    // The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorCode_ {};
-    // The business error message. This field is not empty when success is false and is empty when success is true.
+    // The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is always 200. Use the success field to determine whether the request is successful.
+    // The business status code, which is always 200. The success parameter indicates whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

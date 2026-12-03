@@ -92,6 +92,30 @@ namespace Ververica20220718
       Models::ChatAiAgentResponse chatAiAgent(const string &_namespace, const Models::ChatAiAgentRequest &request);
 
       /**
+       * @summary Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+       *
+       * @description Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request CreateCustomRoleRequest
+       * @param headers CreateCustomRoleHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateCustomRoleResponse
+       */
+      Models::CreateCustomRoleResponse createCustomRoleWithOptions(const string &_namespace, const Models::CreateCustomRoleRequest &request, const Models::CreateCustomRoleHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+       *
+       * @description Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request CreateCustomRoleRequest
+       * @return CreateCustomRoleResponse
+       */
+      Models::CreateCustomRoleResponse createCustomRole(const string &_namespace, const Models::CreateCustomRoleRequest &request);
+
+      /**
        * @summary Creates a deployed job.
        *
        * @description Creates a deployed job.
@@ -388,6 +412,30 @@ namespace Ververica20220718
       Models::DeleteCustomConnectorResponse deleteCustomConnector(const string &_namespace, const string &connectorName);
 
       /**
+       * @summary Deletes a specified custom role.
+       *
+       * @description Deletes a specified custom role.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request DeleteCustomRoleRequest
+       * @param headers DeleteCustomRoleHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteCustomRoleResponse
+       */
+      Models::DeleteCustomRoleResponse deleteCustomRoleWithOptions(const string &_namespace, const string &roleId, const Models::DeleteCustomRoleRequest &request, const Models::DeleteCustomRoleHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified custom role.
+       *
+       * @description Deletes a specified custom role.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request DeleteCustomRoleRequest
+       * @return DeleteCustomRoleResponse
+       */
+      Models::DeleteCustomRoleResponse deleteCustomRole(const string &_namespace, const string &roleId, const Models::DeleteCustomRoleRequest &request);
+
+      /**
        * @summary Deletes a deployed job by job ID.
        *
        * @description Deletes a deployed job by job ID.
@@ -520,6 +568,30 @@ namespace Ververica20220718
        * @return DeleteJobResponse
        */
       Models::DeleteJobResponse deleteJob(const string &_namespace, const string &jobId);
+
+      /**
+       * @summary Deletes the most recently started job instance of a deployment.
+       *
+       * @description You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+       * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+       *
+       * @param request DeleteLatestJobRequest
+       * @param headers DeleteLatestJobHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteLatestJobResponse
+       */
+      Models::DeleteLatestJobResponse deleteLatestJobWithOptions(const string &_namespace, const string &deploymentId, const Models::DeleteLatestJobRequest &request, const Models::DeleteLatestJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes the most recently started job instance of a deployment.
+       *
+       * @description You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+       * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+       *
+       * @param request DeleteLatestJobRequest
+       * @return DeleteLatestJobResponse
+       */
+      Models::DeleteLatestJobResponse deleteLatestJob(const string &_namespace, const string &deploymentId, const Models::DeleteLatestJobRequest &request);
 
       /**
        * @summary Deletes the specified user permissions.
@@ -718,6 +790,30 @@ namespace Ververica20220718
       Models::DeployDeploymentDraftAsyncResponse deployDeploymentDraftAsync(const string &_namespace, const Models::DeployDeploymentDraftAsyncRequest &request);
 
       /**
+       * @summary Queries the details of a specified custom role, including the effective permission view.
+       *
+       * @description Queries the details of a specified custom role, including the effective permission view.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request DescribeCustomRoleRequest
+       * @param headers DescribeCustomRoleHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeCustomRoleResponse
+       */
+      Models::DescribeCustomRoleResponse describeCustomRoleWithOptions(const string &_namespace, const string &roleId, const Models::DescribeCustomRoleRequest &request, const Models::DescribeCustomRoleHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a specified custom role, including the effective permission view.
+       *
+       * @description Queries the details of a specified custom role, including the effective permission view.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request DescribeCustomRoleRequest
+       * @return DescribeCustomRoleResponse
+       */
+      Models::DescribeCustomRoleResponse describeCustomRole(const string &_namespace, const string &roleId, const Models::DescribeCustomRoleRequest &request);
+
+      /**
        * @summary Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
        *
        * @description Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
@@ -740,6 +836,30 @@ namespace Ververica20220718
        * @return ExecuteSqlStatementResponse
        */
       Models::ExecuteSqlStatementResponse executeSqlStatement(const string &_namespace, const Models::ExecuteSqlStatementRequest &request);
+
+      /**
+       * @summary Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+       *
+       * @description Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request FetchGitRequest
+       * @param headers FetchGitHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FetchGitResponse
+       */
+      Models::FetchGitResponse fetchGitWithOptions(const string &_namespace, const Models::FetchGitRequest &request, const Models::FetchGitHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+       *
+       * @description Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request FetchGitRequest
+       * @return FetchGitResponse
+       */
+      Models::FetchGitResponse fetchGit(const string &_namespace, const Models::FetchGitRequest &request);
 
       /**
        * @summary Retrieves the execution results of SQL data queries submitted on the platform.
@@ -830,6 +950,28 @@ namespace Ververica20220718
        * @return GenerateResourcePlanWithFlinkConfAsyncResponse
        */
       Models::GenerateResourcePlanWithFlinkConfAsyncResponse generateResourcePlanWithFlinkConfAsync(const string &_namespace, const string &deploymentId, const Models::GenerateResourcePlanWithFlinkConfAsyncRequest &request);
+
+      /**
+       * @summary 查询 AI Function 执行结果
+       *
+       * @description 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+       *
+       * @param request GetAiFunctionResultRequest
+       * @param headers GetAiFunctionResultHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAiFunctionResultResponse
+       */
+      Models::GetAiFunctionResultResponse getAiFunctionResultWithOptions(const string &_namespace, const string &functionName, const string &requestId, const Models::GetAiFunctionResultRequest &request, const Models::GetAiFunctionResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询 AI Function 执行结果
+       *
+       * @description 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+       *
+       * @param request GetAiFunctionResultRequest
+       * @return GetAiFunctionResultResponse
+       */
+      Models::GetAiFunctionResultResponse getAiFunctionResult(const string &_namespace, const string &functionName, const string &requestId, const Models::GetAiFunctionResultRequest &request);
 
       /**
        * @summary Retrieves the execution plan of an application.
@@ -1148,6 +1290,54 @@ namespace Ververica20220718
       Models::GetGenerateResourcePlanResultResponse getGenerateResourcePlanResult(const string &_namespace, const string &ticketId);
 
       /**
+       * @summary Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+       *
+       * @description Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetGitStatusAsyncRequest
+       * @param headers GetGitStatusAsyncHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetGitStatusAsyncResponse
+       */
+      Models::GetGitStatusAsyncResponse getGitStatusAsyncWithOptions(const string &_namespace, const Models::GetGitStatusAsyncRequest &request, const Models::GetGitStatusAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+       *
+       * @description Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+       * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetGitStatusAsyncRequest
+       * @return GetGitStatusAsyncResponse
+       */
+      Models::GetGitStatusAsyncResponse getGitStatusAsync(const string &_namespace, const Models::GetGitStatusAsyncRequest &request);
+
+      /**
+       * @summary Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+       *
+       * @description Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetGitStatusResultRequest
+       * @param headers GetGitStatusResultHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetGitStatusResultResponse
+       */
+      Models::GetGitStatusResultResponse getGitStatusResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetGitStatusResultRequest &request, const Models::GetGitStatusResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+       *
+       * @description Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetGitStatusResultRequest
+       * @return GetGitStatusResultResponse
+       */
+      Models::GetGitStatusResultResponse getGitStatusResult(const string &_namespace, const string &ticketId, const Models::GetGitStatusResultRequest &request);
+
+      /**
        * @summary Retrieves the result of a dynamic update for a job.
        *
        * @description Retrieves the result of a dynamic update for a job.
@@ -1212,6 +1402,32 @@ namespace Ververica20220718
        * @return GetJobDiagnosisResponse
        */
       Models::GetJobDiagnosisResponse getJobDiagnosis(const string &_namespace, const string &deploymentId, const string &jobId);
+
+      /**
+       * @summary Queries the details of the most recently started job instance for a deployment.
+       *
+       * @description Retrieves the details of the most recently started job instance for a deployment.
+       * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+       *
+       * @param request GetLatestJobRequest
+       * @param headers GetLatestJobHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLatestJobResponse
+       */
+      Models::GetLatestJobResponse getLatestJobWithOptions(const string &_namespace, const string &deploymentId, const Models::GetLatestJobRequest &request, const Models::GetLatestJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of the most recently started job instance for a deployment.
+       *
+       * @description Retrieves the details of the most recently started job instance for a deployment.
+       * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+       *
+       * @param request GetLatestJobRequest
+       * @return GetLatestJobResponse
+       */
+      Models::GetLatestJobResponse getLatestJob(const string &_namespace, const string &deploymentId, const Models::GetLatestJobRequest &request);
 
       /**
        * @summary Retrieves the latest startup log of a job instance.
@@ -1330,7 +1546,27 @@ namespace Ververica20220718
       Models::GetPatrolReportDetailResponse getPatrolReportDetail(const string &_namespace, const Models::GetPatrolReportDetailRequest &request);
 
       /**
-       * @summary Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+       * @summary Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+       *
+       * @description After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+       * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+       * ```java
+       * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+       * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+       *     "<namespace>",
+       *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+       *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+       *     new RuntimeOptions());
+       * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+       * String jarUrl = response.getBody().getData().getJarUrl();
+       * // Step 2: Directly upload the local file to the pre-signed URL.
+       * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+       *     HttpPut putRequest = new HttpPut(preSignedUrl);
+       *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+       *     httpClient.execute(putRequest);
+       * }
+       * // After the upload is complete, use the jarUrl to reference the file.
+       * ```
        *
        * @param request GetPreSignedUrlForPutObjectRequest
        * @param headers GetPreSignedUrlForPutObjectHeaders
@@ -1340,12 +1576,104 @@ namespace Ververica20220718
       Models::GetPreSignedUrlForPutObjectResponse getPreSignedUrlForPutObjectWithOptions(const string &_namespace, const Models::GetPreSignedUrlForPutObjectRequest &request, const Models::GetPreSignedUrlForPutObjectHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+       * @summary Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+       *
+       * @description After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+       * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+       * ```java
+       * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+       * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+       *     "<namespace>",
+       *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+       *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+       *     new RuntimeOptions());
+       * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+       * String jarUrl = response.getBody().getData().getJarUrl();
+       * // Step 2: Directly upload the local file to the pre-signed URL.
+       * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+       *     HttpPut putRequest = new HttpPut(preSignedUrl);
+       *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+       *     httpClient.execute(putRequest);
+       * }
+       * // After the upload is complete, use the jarUrl to reference the file.
+       * ```
        *
        * @param request GetPreSignedUrlForPutObjectRequest
        * @return GetPreSignedUrlForPutObjectResponse
        */
       Models::GetPreSignedUrlForPutObjectResponse getPreSignedUrlForPutObject(const string &_namespace, const Models::GetPreSignedUrlForPutObjectRequest &request);
+
+      /**
+       * @summary Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+       *
+       * @description Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+       * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetPullGitResultRequest
+       * @param headers GetPullGitResultHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPullGitResultResponse
+       */
+      Models::GetPullGitResultResponse getPullGitResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetPullGitResultRequest &request, const Models::GetPullGitResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+       *
+       * @description Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+       * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetPullGitResultRequest
+       * @return GetPullGitResultResponse
+       */
+      Models::GetPullGitResultResponse getPullGitResult(const string &_namespace, const string &ticketId, const Models::GetPullGitResultRequest &request);
+
+      /**
+       * @summary Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+       *
+       * @description Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request GetPushGitResultRequest
+       * @param headers GetPushGitResultHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPushGitResultResponse
+       */
+      Models::GetPushGitResultResponse getPushGitResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetPushGitResultRequest &request, const Models::GetPushGitResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+       *
+       * @description Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request GetPushGitResultRequest
+       * @return GetPushGitResultResponse
+       */
+      Models::GetPushGitResultResponse getPushGitResult(const string &_namespace, const string &ticketId, const Models::GetPushGitResultRequest &request);
+
+      /**
+       * @summary Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+       *
+       * @description Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+       * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetResolveGitConflictResultRequest
+       * @param headers GetResolveGitConflictResultHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetResolveGitConflictResultResponse
+       */
+      Models::GetResolveGitConflictResultResponse getResolveGitConflictResultWithOptions(const string &_namespace, const string &ticketId, const Models::GetResolveGitConflictResultRequest &request, const Models::GetResolveGitConflictResultHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+       *
+       * @description Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+       * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request GetResolveGitConflictResultRequest
+       * @return GetResolveGitConflictResultResponse
+       */
+      Models::GetResolveGitConflictResultResponse getResolveGitConflictResult(const string &_namespace, const string &ticketId, const Models::GetResolveGitConflictResultRequest &request);
 
       /**
        * @summary Retrieves the details of savepoints and system checkpoints.
@@ -1502,6 +1830,28 @@ namespace Ververica20220718
       Models::HotUpdateJobResponse hotUpdateJob(const string &_namespace, const string &jobId);
 
       /**
+       * @summary 提交 AI Function 执行请求
+       *
+       * @description 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+       *
+       * @param request InvokeAiFunctionAsyncRequest
+       * @param headers InvokeAiFunctionAsyncHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return InvokeAiFunctionAsyncResponse
+       */
+      Models::InvokeAiFunctionAsyncResponse invokeAiFunctionAsyncWithOptions(const string &_namespace, const string &functionName, const Models::InvokeAiFunctionAsyncRequest &request, const Models::InvokeAiFunctionAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 提交 AI Function 执行请求
+       *
+       * @description 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+       *
+       * @param request InvokeAiFunctionAsyncRequest
+       * @return InvokeAiFunctionAsyncResponse
+       */
+      Models::InvokeAiFunctionAsyncResponse invokeAiFunctionAsync(const string &_namespace, const string &functionName, const Models::InvokeAiFunctionAsyncRequest &request);
+
+      /**
        * @summary Retrieves the Autopilot tuning history records.
        *
        * @param request ListAutopilotTuningHistoriesRequest
@@ -1540,6 +1890,30 @@ namespace Ververica20220718
        * @return ListCustomConnectorsResponse
        */
       Models::ListCustomConnectorsResponse listCustomConnectors(const string &_namespace);
+
+      /**
+       * @summary Retrieves a list of custom roles in the specified project, excluding permission information.
+       *
+       * @description Retrieves a list of custom roles in the specified project, excluding permission information.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request ListCustomRolesRequest
+       * @param headers ListCustomRolesHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListCustomRolesResponse
+       */
+      Models::ListCustomRolesResponse listCustomRolesWithOptions(const string &_namespace, const Models::ListCustomRolesRequest &request, const Models::ListCustomRolesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a list of custom roles in the specified project, excluding permission information.
+       *
+       * @description Retrieves a list of custom roles in the specified project, excluding permission information.
+       * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request ListCustomRolesRequest
+       * @return ListCustomRolesResponse
+       */
+      Models::ListCustomRolesResponse listCustomRoles(const string &_namespace, const Models::ListCustomRolesRequest &request);
 
       /**
        * @summary Queries a list of SQL and data ingestion job drafts.
@@ -1726,6 +2100,30 @@ namespace Ververica20220718
       Models::ListPatrolReportsResponse listPatrolReports(const string &_namespace, const Models::ListPatrolReportsRequest &request);
 
       /**
+       * @summary Retrieves the list of all active access policy items in the current workspace.
+       *
+       * @description Retrieves the list of all active access policy items in the current workspace.
+       * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request ListPoliciesRequest
+       * @param headers ListPoliciesHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPoliciesResponse
+       */
+      Models::ListPoliciesResponse listPoliciesWithOptions(const Models::ListPoliciesRequest &request, const Models::ListPoliciesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the list of all active access policy items in the current workspace.
+       *
+       * @description Retrieves the list of all active access policy items in the current workspace.
+       * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request ListPoliciesRequest
+       * @return ListPoliciesResponse
+       */
+      Models::ListPoliciesResponse listPolicies(const Models::ListPoliciesRequest &request);
+
+      /**
        * @summary Retrieves a list of job snapshots.
        *
        * @description Retrieves a list of job snapshots.
@@ -1808,7 +2206,25 @@ namespace Ververica20220718
       Models::ListSessionClustersResponse listSessionClusters(const string &_namespace);
 
       /**
-       * @summary Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+       * @summary Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+       *
+       * @param request ListSqlFilesRequest
+       * @param headers ListSqlFilesHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSqlFilesResponse
+       */
+      Models::ListSqlFilesResponse listSqlFilesWithOptions(const string &_namespace, const Models::ListSqlFilesRequest &request, const Models::ListSqlFilesHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+       *
+       * @param request ListSqlFilesRequest
+       * @return ListSqlFilesResponse
+       */
+      Models::ListSqlFilesResponse listSqlFiles(const string &_namespace, const Models::ListSqlFilesRequest &request);
+
+      /**
+       * @summary Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
        *
        * @param request ListUploadedArtifactsRequest
        * @param headers ListUploadedArtifactsHeaders
@@ -1818,7 +2234,7 @@ namespace Ververica20220718
       Models::ListUploadedArtifactsResponse listUploadedArtifactsWithOptions(const string &_namespace, const Models::ListUploadedArtifactsRequest &request, const Models::ListUploadedArtifactsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+       * @summary Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
        *
        * @param request ListUploadedArtifactsRequest
        * @return ListUploadedArtifactsResponse
@@ -1848,6 +2264,54 @@ namespace Ververica20220718
        * @return ListVariablesResponse
        */
       Models::ListVariablesResponse listVariables(const string &_namespace, const Models::ListVariablesRequest &request);
+
+      /**
+       * @summary Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+       *
+       * @description Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request PullGitAsyncRequest
+       * @param headers PullGitAsyncHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PullGitAsyncResponse
+       */
+      Models::PullGitAsyncResponse pullGitAsyncWithOptions(const string &_namespace, const Models::PullGitAsyncRequest &request, const Models::PullGitAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+       *
+       * @description Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request PullGitAsyncRequest
+       * @return PullGitAsyncResponse
+       */
+      Models::PullGitAsyncResponse pullGitAsync(const string &_namespace, const Models::PullGitAsyncRequest &request);
+
+      /**
+       * @summary Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+       *
+       * @description Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request PushGitAsyncRequest
+       * @param headers PushGitAsyncHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PushGitAsyncResponse
+       */
+      Models::PushGitAsyncResponse pushGitAsyncWithOptions(const string &_namespace, const Models::PushGitAsyncRequest &request, const Models::PushGitAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+       *
+       * @description Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       *
+       * @param request PushGitAsyncRequest
+       * @return PushGitAsyncResponse
+       */
+      Models::PushGitAsyncResponse pushGitAsync(const string &_namespace, const Models::PushGitAsyncRequest &request);
 
       /**
        * @summary Registers a custom connector in a project. The registered custom connector can be used in SQL.
@@ -1896,6 +2360,30 @@ namespace Ververica20220718
        * @return RegisterUdfFunctionResponse
        */
       Models::RegisterUdfFunctionResponse registerUdfFunction(const string &_namespace, const Models::RegisterUdfFunctionRequest &request);
+
+      /**
+       * @summary Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+       *
+       * @description Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request ResolveGitConflictAsyncRequest
+       * @param headers ResolveGitConflictAsyncHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ResolveGitConflictAsyncResponse
+       */
+      Models::ResolveGitConflictAsyncResponse resolveGitConflictAsyncWithOptions(const string &_namespace, const Models::ResolveGitConflictAsyncRequest &request, const Models::ResolveGitConflictAsyncHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+       *
+       * @description Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+       * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request ResolveGitConflictAsyncRequest
+       * @return ResolveGitConflictAsyncResponse
+       */
+      Models::ResolveGitConflictAsyncResponse resolveGitConflictAsync(const string &_namespace, const Models::ResolveGitConflictAsyncRequest &request);
 
       /**
        * @deprecated OpenAPI StartJob is deprecated
@@ -2024,6 +2512,32 @@ namespace Ververica20220718
       Models::StopJobResponse stopJob(const string &_namespace, const string &jobId, const Models::StopJobRequest &request);
 
       /**
+       * @summary Stops the most recently started job instance of a deployment.
+       *
+       * @description Stops the most recently started job instance of a deployment.
+       * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+       *
+       * @param request StopLatestJobRequest
+       * @param headers StopLatestJobHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StopLatestJobResponse
+       */
+      Models::StopLatestJobResponse stopLatestJobWithOptions(const string &_namespace, const string &deploymentId, const Models::StopLatestJobRequest &request, const Models::StopLatestJobHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Stops the most recently started job instance of a deployment.
+       *
+       * @description Stops the most recently started job instance of a deployment.
+       * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+       *
+       * @param request StopLatestJobRequest
+       * @return StopLatestJobResponse
+       */
+      Models::StopLatestJobResponse stopLatestJob(const string &_namespace, const string &deploymentId, const Models::StopLatestJobRequest &request);
+
+      /**
        * @summary Stops a session cluster.
        *
        * @description Stops a session cluster.
@@ -2122,6 +2636,30 @@ namespace Ververica20220718
        * @return UpdateAutopilotPolicyResponse
        */
       Models::UpdateAutopilotPolicyResponse updateAutopilotPolicy(const string &_namespace, const string &deploymentId, const Models::UpdateAutopilotPolicyRequest &request);
+
+      /**
+       * @summary Updates the description of a specified custom role and its directly granted and denied permissions.
+       *
+       * @description Updates the description of a specified custom role and its directly granted and denied permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request UpdateCustomRoleRequest
+       * @param headers UpdateCustomRoleHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateCustomRoleResponse
+       */
+      Models::UpdateCustomRoleResponse updateCustomRoleWithOptions(const string &_namespace, const string &roleId, const Models::UpdateCustomRoleRequest &request, const Models::UpdateCustomRoleHeaders &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the description of a specified custom role and its directly granted and denied permissions.
+       *
+       * @description Updates the description of a specified custom role and its directly granted and denied permissions.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+       *
+       * @param request UpdateCustomRoleRequest
+       * @return UpdateCustomRoleResponse
+       */
+      Models::UpdateCustomRoleResponse updateCustomRole(const string &_namespace, const string &roleId, const Models::UpdateCustomRoleRequest &request);
 
       /**
        * @summary Updates the information of a deployed job.

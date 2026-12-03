@@ -87,13 +87,13 @@ namespace Models
 
 
   protected:
-    // The file upload URL.
+    // The information about the file upload URL.
     shared_ptr<GetPreSignedUrlForObjectResult> data_ {};
-    // The business error code. This parameter is not empty when success is false, and is empty when success is true.
+    // The error code. This parameter is not empty if success is false, and is empty if success is true.
     shared_ptr<string> errorCode_ {};
-    // The business error message. This parameter is not empty when success is false, and is empty when success is true.
+    // The error message. This parameter is not empty if success is false, and is empty if success is true.
     shared_ptr<string> errorMessage_ {};
-    // The business status code, which is always 200. The success parameter indicates whether the request is successful.
+    // The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
