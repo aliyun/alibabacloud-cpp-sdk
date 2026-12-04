@@ -48,6 +48,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const SandboxTemplates& obj) { 
         DARABONBA_PTR_TO_JSON(CreatedBy, createdBy_);
         DARABONBA_PTR_TO_JSON(DefaultCpu, defaultCpu_);
+        DARABONBA_PTR_TO_JSON(DefaultDisk, defaultDisk_);
         DARABONBA_PTR_TO_JSON(DefaultMemory, defaultMemory_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(EnableVpcAccess, enableVpcAccess_);
@@ -60,6 +61,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, SandboxTemplates& obj) { 
         DARABONBA_PTR_FROM_JSON(CreatedBy, createdBy_);
         DARABONBA_PTR_FROM_JSON(DefaultCpu, defaultCpu_);
+        DARABONBA_PTR_FROM_JSON(DefaultDisk, defaultDisk_);
         DARABONBA_PTR_FROM_JSON(DefaultMemory, defaultMemory_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(EnableVpcAccess, enableVpcAccess_);
@@ -81,8 +83,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createdBy_ == nullptr
-        && this->defaultCpu_ == nullptr && this->defaultMemory_ == nullptr && this->description_ == nullptr && this->enableVpcAccess_ == nullptr && this->image_ == nullptr
-        && this->name_ == nullptr && this->replicas_ == nullptr && this->tags_ == nullptr && this->templateId_ == nullptr; };
+        && this->defaultCpu_ == nullptr && this->defaultDisk_ == nullptr && this->defaultMemory_ == nullptr && this->description_ == nullptr && this->enableVpcAccess_ == nullptr
+        && this->image_ == nullptr && this->name_ == nullptr && this->replicas_ == nullptr && this->tags_ == nullptr && this->templateId_ == nullptr; };
       // createdBy Field Functions 
       bool hasCreatedBy() const { return this->createdBy_ != nullptr;};
       void deleteCreatedBy() { this->createdBy_ = nullptr;};
@@ -95,6 +97,13 @@ namespace Models
       void deleteDefaultCpu() { this->defaultCpu_ = nullptr;};
       inline string getDefaultCpu() const { DARABONBA_PTR_GET_DEFAULT(defaultCpu_, "") };
       inline SandboxTemplates& setDefaultCpu(string defaultCpu) { DARABONBA_PTR_SET_VALUE(defaultCpu_, defaultCpu) };
+
+
+      // defaultDisk Field Functions 
+      bool hasDefaultDisk() const { return this->defaultDisk_ != nullptr;};
+      void deleteDefaultDisk() { this->defaultDisk_ = nullptr;};
+      inline string getDefaultDisk() const { DARABONBA_PTR_GET_DEFAULT(defaultDisk_, "") };
+      inline SandboxTemplates& setDefaultDisk(string defaultDisk) { DARABONBA_PTR_SET_VALUE(defaultDisk_, defaultDisk) };
 
 
       // defaultMemory Field Functions 
@@ -156,15 +165,19 @@ namespace Models
 
 
     protected:
-      // The source that created the sandbox template. Valid values: user (created by a user) and system (created by the system).
+      // The creation source of the sandbox template. Valid values:
+      // - user: Created by a user.
+      // - system: Created by the system.
       shared_ptr<string> createdBy_ {};
-      // The number of CPUs allocated to the sandbox created by using this template.
+      // The number of CPUs for the sandbox created by using this template.
       shared_ptr<string> defaultCpu_ {};
+      // The default disk space size of the sandbox created by using this template.
+      shared_ptr<string> defaultDisk_ {};
       // The memory size of the sandbox created by using this template.
       shared_ptr<string> defaultMemory_ {};
       // The description of the sandbox template.
       shared_ptr<string> description_ {};
-      // Indicates whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
+      // Specifies whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
       shared_ptr<string> enableVpcAccess_ {};
       // The container image used by the sandbox template.
       shared_ptr<string> image_ {};
@@ -172,9 +185,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The number of replicas for the sandbox template.
       shared_ptr<int64_t> replicas_ {};
-      // The custom tags of the sandbox template. A key represents a tag name, and a value represents a tag value.
+      // The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.
       shared_ptr<map<string, string>> tags_ {};
-      // The ID of the sandbox template. Specify this ID when creating a sandbox by using this template.
+      // The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.
       shared_ptr<string> templateId_ {};
     };
 
@@ -235,7 +248,7 @@ namespace Models
   protected:
     // The backup parameter. You can ignore this parameter.
     shared_ptr<int32_t> maxResults_ {};
-    // The position from which the read operation starts. An empty value indicates that the read operation starts from the beginning.
+    // The position from which the current read starts. An empty value indicates that the read starts from the beginning.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
@@ -245,7 +258,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of sandbox templates.
     shared_ptr<vector<DescribeSandboxTemplatesResponseBody::SandboxTemplates>> sandboxTemplates_ {};
-    // The total number of entries that meet the request conditions.
+    // The total count of data under the current request conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

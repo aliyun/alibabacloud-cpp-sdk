@@ -32,6 +32,7 @@
 #include <alibabacloud/models/CreateContextDatabaseMemberResponseBody.hpp>
 #include <alibabacloud/models/CreateContextDatabaseMemberResponse.hpp>
 #include <alibabacloud/models/CreateContextDatabaseSyncConnectionRequest.hpp>
+#include <alibabacloud/models/CreateContextDatabaseSyncConnectionShrinkRequest.hpp>
 #include <alibabacloud/models/CreateContextDatabaseSyncConnectionResponseBody.hpp>
 #include <alibabacloud/models/CreateContextDatabaseSyncConnectionResponse.hpp>
 #include <alibabacloud/models/CreateContextDatabaseSyncJobRequest.hpp>
@@ -157,6 +158,12 @@
 #include <alibabacloud/models/EnableAgentRuntimeRequest.hpp>
 #include <alibabacloud/models/EnableAgentRuntimeResponseBody.hpp>
 #include <alibabacloud/models/EnableAgentRuntimeResponse.hpp>
+#include <alibabacloud/models/GetAgentUsageEntitlementRequest.hpp>
+#include <alibabacloud/models/GetAgentUsageEntitlementResponseBody.hpp>
+#include <alibabacloud/models/GetAgentUsageEntitlementResponse.hpp>
+#include <alibabacloud/models/GetAgentUsageOverviewRequest.hpp>
+#include <alibabacloud/models/GetAgentUsageOverviewResponseBody.hpp>
+#include <alibabacloud/models/GetAgentUsageOverviewResponse.hpp>
 #include <alibabacloud/models/GetAvailableLLMModelsRequest.hpp>
 #include <alibabacloud/models/GetAvailableLLMModelsResponseBody.hpp>
 #include <alibabacloud/models/GetAvailableLLMModelsResponse.hpp>
@@ -226,6 +233,12 @@
 #include <alibabacloud/models/GetStandAloneReportsRequest.hpp>
 #include <alibabacloud/models/GetStandAloneReportsResponseBody.hpp>
 #include <alibabacloud/models/GetStandAloneReportsResponse.hpp>
+#include <alibabacloud/models/ListAgentUsageConversationsRequest.hpp>
+#include <alibabacloud/models/ListAgentUsageConversationsResponseBody.hpp>
+#include <alibabacloud/models/ListAgentUsageConversationsResponse.hpp>
+#include <alibabacloud/models/ListAgentUsageMessagesRequest.hpp>
+#include <alibabacloud/models/ListAgentUsageMessagesResponseBody.hpp>
+#include <alibabacloud/models/ListAgentUsageMessagesResponse.hpp>
 #include <alibabacloud/models/ListApiKeysRequest.hpp>
 #include <alibabacloud/models/ListApiKeysResponseBody.hpp>
 #include <alibabacloud/models/ListApiKeysResponse.hpp>
@@ -377,6 +390,7 @@
 #include <alibabacloud/models/UpdateContextDatabaseMemberResponseBody.hpp>
 #include <alibabacloud/models/UpdateContextDatabaseMemberResponse.hpp>
 #include <alibabacloud/models/UpdateContextDatabaseSyncConnectionRequest.hpp>
+#include <alibabacloud/models/UpdateContextDatabaseSyncConnectionShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateContextDatabaseSyncConnectionResponseBody.hpp>
 #include <alibabacloud/models/UpdateContextDatabaseSyncConnectionResponse.hpp>
 #include <alibabacloud/models/UpdateContextDatabaseSyncConnectionCredentialRequest.hpp>

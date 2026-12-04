@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_GETCONTEXTDATABASESYNCCONNECTIONAUTHORIZATIONRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_GETCONTEXTDATABASESYNCCONNECTIONAUTHORIZATIONRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -46,12 +47,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AuthState, authState_);
         DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
+        DARABONBA_PTR_TO_JSON(EgressAllowlist, egressAllowlist_);
         DARABONBA_PTR_TO_JSON(Id, id_);
         DARABONBA_PTR_TO_JSON(PluginId, pluginId_);
         DARABONBA_PTR_TO_JSON(Remediation, remediation_);
         DARABONBA_ANY_TO_JSON(ScopeReport, scopeReport_);
         DARABONBA_PTR_TO_JSON(SecretFingerprint, secretFingerprint_);
         DARABONBA_PTR_TO_JSON(SecretUpdatedAt, secretUpdatedAt_);
+        DARABONBA_PTR_TO_JSON(SourceDomain, sourceDomain_);
         DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
         DARABONBA_PTR_TO_JSON(VerifiedAt, verifiedAt_);
       };
@@ -60,12 +63,14 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AuthState, authState_);
         DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
+        DARABONBA_PTR_FROM_JSON(EgressAllowlist, egressAllowlist_);
         DARABONBA_PTR_FROM_JSON(Id, id_);
         DARABONBA_PTR_FROM_JSON(PluginId, pluginId_);
         DARABONBA_PTR_FROM_JSON(Remediation, remediation_);
         DARABONBA_ANY_FROM_JSON(ScopeReport, scopeReport_);
         DARABONBA_PTR_FROM_JSON(SecretFingerprint, secretFingerprint_);
         DARABONBA_PTR_FROM_JSON(SecretUpdatedAt, secretUpdatedAt_);
+        DARABONBA_PTR_FROM_JSON(SourceDomain, sourceDomain_);
         DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
         DARABONBA_PTR_FROM_JSON(VerifiedAt, verifiedAt_);
       };
@@ -81,9 +86,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->authKind_ == nullptr
-        && this->authState_ == nullptr && this->createdAt_ == nullptr && this->displayName_ == nullptr && this->id_ == nullptr && this->pluginId_ == nullptr
-        && this->remediation_ == nullptr && this->scopeReport_ == nullptr && this->secretFingerprint_ == nullptr && this->secretUpdatedAt_ == nullptr && this->updatedAt_ == nullptr
-        && this->verifiedAt_ == nullptr; };
+        && this->authState_ == nullptr && this->createdAt_ == nullptr && this->displayName_ == nullptr && this->egressAllowlist_ == nullptr && this->id_ == nullptr
+        && this->pluginId_ == nullptr && this->remediation_ == nullptr && this->scopeReport_ == nullptr && this->secretFingerprint_ == nullptr && this->secretUpdatedAt_ == nullptr
+        && this->sourceDomain_ == nullptr && this->updatedAt_ == nullptr && this->verifiedAt_ == nullptr; };
       // authKind Field Functions 
       bool hasAuthKind() const { return this->authKind_ != nullptr;};
       void deleteAuthKind() { this->authKind_ = nullptr;};
@@ -110,6 +115,15 @@ namespace Models
       void deleteDisplayName() { this->displayName_ = nullptr;};
       inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
       inline Data& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+      // egressAllowlist Field Functions 
+      bool hasEgressAllowlist() const { return this->egressAllowlist_ != nullptr;};
+      void deleteEgressAllowlist() { this->egressAllowlist_ = nullptr;};
+      inline const vector<string> & getEgressAllowlist() const { DARABONBA_PTR_GET_CONST(egressAllowlist_, vector<string>) };
+      inline vector<string> getEgressAllowlist() { DARABONBA_PTR_GET(egressAllowlist_, vector<string>) };
+      inline Data& setEgressAllowlist(const vector<string> & egressAllowlist) { DARABONBA_PTR_SET_VALUE(egressAllowlist_, egressAllowlist) };
+      inline Data& setEgressAllowlist(vector<string> && egressAllowlist) { DARABONBA_PTR_SET_RVALUE(egressAllowlist_, egressAllowlist) };
 
 
       // id Field Functions 
@@ -156,6 +170,13 @@ namespace Models
       inline Data& setSecretUpdatedAt(string secretUpdatedAt) { DARABONBA_PTR_SET_VALUE(secretUpdatedAt_, secretUpdatedAt) };
 
 
+      // sourceDomain Field Functions 
+      bool hasSourceDomain() const { return this->sourceDomain_ != nullptr;};
+      void deleteSourceDomain() { this->sourceDomain_ = nullptr;};
+      inline string getSourceDomain() const { DARABONBA_PTR_GET_DEFAULT(sourceDomain_, "") };
+      inline Data& setSourceDomain(string sourceDomain) { DARABONBA_PTR_SET_VALUE(sourceDomain_, sourceDomain) };
+
+
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
@@ -173,12 +194,14 @@ namespace Models
     protected:
       // The authorization method. Valid values: app, pasted-url, static-secret, and none.
       shared_ptr<string> authKind_ {};
-      // The authorization status.
+      // The authorization state.
       shared_ptr<string> authState_ {};
       // The creation time.
       shared_ptr<string> createdAt_ {};
       // The display name.
       shared_ptr<string> displayName_ {};
+      // The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.
+      shared_ptr<vector<string>> egressAllowlist_ {};
       // The connection ID, which is a system-generated UUID.
       shared_ptr<string> id_ {};
       // The plugin ID.
@@ -191,6 +214,8 @@ namespace Models
       shared_ptr<string> secretFingerprint_ {};
       // The credential update time.
       shared_ptr<string> secretUpdatedAt_ {};
+      // The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.
+      shared_ptr<string> sourceDomain_ {};
       // The update time.
       shared_ptr<string> updatedAt_ {};
       // The verification time.

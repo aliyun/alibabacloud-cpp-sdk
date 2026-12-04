@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LastId, lastId_);
       DARABONBA_PTR_TO_JSON(Limit, limit_);
       DARABONBA_PTR_TO_JSON(Pinned, pinned_);
+      DARABONBA_PTR_TO_JSON(ScheduleId, scheduleId_);
       DARABONBA_PTR_TO_JSON(SortBy, sortBy_);
       DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LastId, lastId_);
       DARABONBA_PTR_FROM_JSON(Limit, limit_);
       DARABONBA_PTR_FROM_JSON(Pinned, pinned_);
+      DARABONBA_PTR_FROM_JSON(ScheduleId, scheduleId_);
       DARABONBA_PTR_FROM_JSON(SortBy, sortBy_);
       DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
     };
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->flowId_ == nullptr
-        && this->lastId_ == nullptr && this->limit_ == nullptr && this->pinned_ == nullptr && this->sortBy_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->lastId_ == nullptr && this->limit_ == nullptr && this->pinned_ == nullptr && this->scheduleId_ == nullptr && this->sortBy_ == nullptr
+        && this->workspaceId_ == nullptr; };
     // flowId Field Functions 
     bool hasFlowId() const { return this->flowId_ != nullptr;};
     void deleteFlowId() { this->flowId_ = nullptr;};
@@ -69,6 +72,13 @@ namespace Models
     inline GetConversationsRequest& setPinned(string pinned) { DARABONBA_PTR_SET_VALUE(pinned_, pinned) };
 
 
+    // scheduleId Field Functions 
+    bool hasScheduleId() const { return this->scheduleId_ != nullptr;};
+    void deleteScheduleId() { this->scheduleId_ = nullptr;};
+    inline string getScheduleId() const { DARABONBA_PTR_GET_DEFAULT(scheduleId_, "") };
+    inline GetConversationsRequest& setScheduleId(string scheduleId) { DARABONBA_PTR_SET_VALUE(scheduleId_, scheduleId) };
+
+
     // sortBy Field Functions 
     bool hasSortBy() const { return this->sortBy_ != nullptr;};
     void deleteSortBy() { this->sortBy_ = nullptr;};
@@ -88,10 +98,12 @@ namespace Models
     shared_ptr<string> flowId_ {};
     // The ID of the last conversation record.
     shared_ptr<string> lastId_ {};
-    // The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.
+    // The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.
     shared_ptr<string> limit_ {};
-    // The pin mark for application favorites.
+    // The pinning mark for favorite applications.
     shared_ptr<string> pinned_ {};
+    // The UUID of the scheduled task.
+    shared_ptr<string> scheduleId_ {};
     // The sorting criterion.
     shared_ptr<string> sortBy_ {};
     // The ID of the ContextDB workspace.

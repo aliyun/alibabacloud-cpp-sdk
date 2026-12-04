@@ -99,7 +99,9 @@ namespace Models
 
 
       protected:
+        // The UNIX timestamp of the minute for the data point, in milliseconds.
         shared_ptr<int64_t> timestamp_ {};
+        // The metric value, returned as a string.
         shared_ptr<string> value_ {};
       };
 
@@ -136,9 +138,13 @@ namespace Models
 
 
     protected:
+      // The list of minute-level data points for the metric series.
       shared_ptr<vector<MetricItems::DataPoints>> dataPoints_ {};
+      // The metric key. For tokenPerMinute, the returned values can be inputTokens, outputTokens, implicitCachedTokens, explicitCachedTokens, and totalTokens. For requestPerMinute, the returned value is requestPerMinute. For errorRequestPerMinute, the returned value is the HTTP status code. For timeToFirstToken, the returned values can be averageTimeToFirstTokenMs, p50TimeToFirstTokenMs, p90TimeToFirstTokenMs, p95TimeToFirstTokenMs, and p99TimeToFirstTokenMs.
       shared_ptr<string> key_ {};
+      // The name of the model corresponding to the metric series.
       shared_ptr<string> model_ {};
+      // The unit of the metric value. The unit is tokens for token usage metrics, count for request and error request metrics, and ms for time to first token metrics.
       shared_ptr<string> unit_ {};
     };
 
@@ -175,9 +181,13 @@ namespace Models
 
 
   protected:
+    // The time granularity of the returned metric data.
     shared_ptr<string> granularity_ {};
+    // The list of metric series. Each element contains the metric key, model name, unit, and list of data points.
     shared_ptr<vector<ListLLMGatewayMetricsResponseBody::MetricItems>> metricItems_ {};
+    // The metric type for the current request. Valid values: tokenPerMinute, requestPerMinute, errorRequestPerMinute, and timeToFirstToken.
     shared_ptr<string> metricType_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

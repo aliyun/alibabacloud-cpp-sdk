@@ -146,14 +146,17 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createdTime_ {};
-      // The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+      // The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> endTime_ {};
+      // The list of legacy inspection items. Separate multiple values with commas. This field is maintained for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
       shared_ptr<string> inspectionItems_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
+      // The language of the report. Valid values: zh-CN for Simplified Chinese, zh-TW for Traditional Chinese, en-US for English, and ja-JP for Japanese.
       shared_ptr<string> reportLanguage_ {};
+      // The report type. Valid values: mysql for the standard inspection compatibility type and rds_custom_report for the extended report type.
       shared_ptr<string> reportType_ {};
-      // The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+      // The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> startTime_ {};
       // The status.
       shared_ptr<string> status_ {};
@@ -226,7 +229,7 @@ namespace Models
     shared_ptr<vector<GetScheduledReportsResponseBody::Reports>> reports_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int64_t> totalCount_ {};

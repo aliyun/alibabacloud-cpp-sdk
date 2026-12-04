@@ -223,18 +223,20 @@ namespace RdsAi20250507
       /**
        * @summary Creates a synchronization connection.
        *
-       * @description For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.
+       * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+       * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.
        *
-       * @param request CreateContextDatabaseSyncConnectionRequest
+       * @param tmpReq CreateContextDatabaseSyncConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateContextDatabaseSyncConnectionResponse
        */
-      Models::CreateContextDatabaseSyncConnectionResponse createContextDatabaseSyncConnectionWithOptions(const Models::CreateContextDatabaseSyncConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateContextDatabaseSyncConnectionResponse createContextDatabaseSyncConnectionWithOptions(const Models::CreateContextDatabaseSyncConnectionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates a synchronization connection.
        *
-       * @description For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.
+       * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+       * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.
        *
        * @param request CreateContextDatabaseSyncConnectionRequest
        * @return CreateContextDatabaseSyncConnectionResponse
@@ -468,14 +470,14 @@ namespace RdsAi20250507
       Models::DeleteApiKeyResponse deleteApiKey(const Models::DeleteApiKeyRequest &request);
 
       /**
-       * @summary Deletes an RDS AI application instance.
+       * @summary Deletes an ApsaraDB RDS AI application instance.
        *
-       * @description ### Applicable DPI engine
-       * RDS PostgreSQL
+       * @description ### Supported DPI engines
+       * ApsaraDB RDS for PostgreSQL
        * ### Related feature documentation
-       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-       * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+       * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
        *
        * @param request DeleteAppInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -484,14 +486,14 @@ namespace RdsAi20250507
       Models::DeleteAppInstanceResponse deleteAppInstanceWithOptions(const Models::DeleteAppInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an RDS AI application instance.
+       * @summary Deletes an ApsaraDB RDS AI application instance.
        *
-       * @description ### Applicable DPI engine
-       * RDS PostgreSQL
+       * @description ### Supported DPI engines
+       * ApsaraDB RDS for PostgreSQL
        * ### Related feature documentation
-       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-       * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+       * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
        *
        * @param request DeleteAppInstanceRequest
        * @return DeleteAppInstanceResponse
@@ -738,9 +740,9 @@ namespace RdsAi20250507
       /**
        * @summary Queries the list of supported sandbox templates.
        *
-       * @description ### Applicable engine
+       * @description ### Supported engines
        * RDS Supabase
-       * ### Related documentation
+       * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeCommonSandboxTemplatesRequest
@@ -752,9 +754,9 @@ namespace RdsAi20250507
       /**
        * @summary Queries the list of supported sandbox templates.
        *
-       * @description ### Applicable engine
+       * @description ### Supported engines
        * RDS Supabase
-       * ### Related documentation
+       * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeCommonSandboxTemplatesRequest
@@ -1049,11 +1051,11 @@ namespace RdsAi20250507
       Models::DescribeMonitorDataResponse describeMonitorData(const Models::DescribeMonitorDataRequest &request);
 
       /**
-       * @summary Queries a list of sandbox templates used to create Supabase sandboxes.
+       * @summary Queries a list of sandbox templates for creating Supabase sandboxes.
        *
        * @description ### Applicable engines
        * RDS Supabase
-       * ### Related feature documentation
+       * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeSandboxTemplatesRequest
@@ -1063,11 +1065,11 @@ namespace RdsAi20250507
       Models::DescribeSandboxTemplatesResponse describeSandboxTemplatesWithOptions(const Models::DescribeSandboxTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of sandbox templates used to create Supabase sandboxes.
+       * @summary Queries a list of sandbox templates for creating Supabase sandboxes.
        *
        * @description ### Applicable engines
        * RDS Supabase
-       * ### Related feature documentation
+       * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeSandboxTemplatesRequest
@@ -1147,6 +1149,40 @@ namespace RdsAi20250507
       Models::EnableAgentRuntimeResponse enableAgentRuntime(const Models::EnableAgentRuntimeRequest &request);
 
       /**
+       * @summary Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+       *
+       * @param request GetAgentUsageEntitlementRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAgentUsageEntitlementResponse
+       */
+      Models::GetAgentUsageEntitlementResponse getAgentUsageEntitlementWithOptions(const Models::GetAgentUsageEntitlementRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+       *
+       * @param request GetAgentUsageEntitlementRequest
+       * @return GetAgentUsageEntitlementResponse
+       */
+      Models::GetAgentUsageEntitlementResponse getAgentUsageEntitlement(const Models::GetAgentUsageEntitlementRequest &request);
+
+      /**
+       * @summary Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+       *
+       * @param request GetAgentUsageOverviewRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAgentUsageOverviewResponse
+       */
+      Models::GetAgentUsageOverviewResponse getAgentUsageOverviewWithOptions(const Models::GetAgentUsageOverviewRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+       *
+       * @param request GetAgentUsageOverviewRequest
+       * @return GetAgentUsageOverviewResponse
+       */
+      Models::GetAgentUsageOverviewResponse getAgentUsageOverview(const Models::GetAgentUsageOverviewRequest &request);
+
+      /**
        * @summary Retrieves the list of large language models supported by the current RDS Supabase AI gateway.
        *
        * @description ### Applicable engine
@@ -1187,9 +1223,9 @@ namespace RdsAi20250507
       Models::GetChatModelResponse getChatModel(const Models::GetChatModelRequest &request);
 
       /**
-       * @summary Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
+       * @summary Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
        *
-       * @description Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
+       * @description Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
        *
        * @param request GetContextDatabaseCreditUsageSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1198,9 +1234,9 @@ namespace RdsAi20250507
       Models::GetContextDatabaseCreditUsageSummaryResponse getContextDatabaseCreditUsageSummaryWithOptions(const Models::GetContextDatabaseCreditUsageSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
+       * @summary Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
        *
-       * @description Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
+       * @description Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
        *
        * @param request GetContextDatabaseCreditUsageSummaryRequest
        * @return GetContextDatabaseCreditUsageSummaryResponse
@@ -1208,9 +1244,9 @@ namespace RdsAi20250507
       Models::GetContextDatabaseCreditUsageSummaryResponse getContextDatabaseCreditUsageSummary(const Models::GetContextDatabaseCreditUsageSummaryRequest &request);
 
       /**
-       * @summary Queries the member credit consumption ranking for a single workspace under the caller\\"s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call `ListContextDatabaseCreditUsageRecords`.
+       * @summary Queries the ranking of member credit consumption for a single workspace within the caller\\"s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.
        *
-       * @description Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.
+       * @description Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.
        *
        * @param request GetContextDatabaseCreditUsageSummaryByMemberRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1219,9 +1255,9 @@ namespace RdsAi20250507
       Models::GetContextDatabaseCreditUsageSummaryByMemberResponse getContextDatabaseCreditUsageSummaryByMemberWithOptions(const Models::GetContextDatabaseCreditUsageSummaryByMemberRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the member credit consumption ranking for a single workspace under the caller\\"s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call `ListContextDatabaseCreditUsageRecords`.
+       * @summary Queries the ranking of member credit consumption for a single workspace within the caller\\"s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.
        *
-       * @description Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.
+       * @description Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.
        *
        * @param request GetContextDatabaseCreditUsageSummaryByMemberRequest
        * @return GetContextDatabaseCreditUsageSummaryByMemberResponse
@@ -1229,7 +1265,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseCreditUsageSummaryByMemberResponse getContextDatabaseCreditUsageSummaryByMember(const Models::GetContextDatabaseCreditUsageSummaryByMemberRequest &request);
 
       /**
-       * @summary Retrieves the details of a datasource configuration.
+       * @summary Retrieves the details of a data source.
        *
        * @description Retrieves the details of a connection.
        *
@@ -1240,7 +1276,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseSyncConnectionResponse getContextDatabaseSyncConnectionWithOptions(const Models::GetContextDatabaseSyncConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a datasource configuration.
+       * @summary Retrieves the details of a data source.
        *
        * @description Retrieves the details of a connection.
        *
@@ -1418,7 +1454,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseSyncSourceSelectionResponse getContextDatabaseSyncSourceSelection(const Models::GetContextDatabaseSyncSourceSelectionRequest &request);
 
       /**
-       * @summary Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
+       * @summary Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
        *
        * @description Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.
        *
@@ -1429,7 +1465,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseUsageResponse getContextDatabaseUsageWithOptions(const Models::GetContextDatabaseUsageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
+       * @summary Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
        *
        * @description Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.
        *
@@ -1547,7 +1583,7 @@ namespace RdsAi20250507
       Models::GetScheduledInstancesResponse getScheduledInstances(const Models::GetScheduledInstancesRequest &request);
 
       /**
-       * @summary Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.
+       * @summary Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.
        *
        * @param request GetScheduledReportsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1556,7 +1592,7 @@ namespace RdsAi20250507
       Models::GetScheduledReportsResponse getScheduledReportsWithOptions(const Models::GetScheduledReportsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.
+       * @summary Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.
        *
        * @param request GetScheduledReportsRequest
        * @return GetScheduledReportsResponse
@@ -1581,7 +1617,7 @@ namespace RdsAi20250507
       Models::GetSkillResponse getSkill(const Models::GetSkillRequest &request);
 
       /**
-       * @summary Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.
+       * @summary Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.
        *
        * @param request GetStandAloneReportsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1590,12 +1626,46 @@ namespace RdsAi20250507
       Models::GetStandAloneReportsResponse getStandAloneReportsWithOptions(const Models::GetStandAloneReportsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.
+       * @summary Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.
        *
        * @param request GetStandAloneReportsRequest
        * @return GetStandAloneReportsResponse
        */
       Models::GetStandAloneReportsResponse getStandAloneReports(const Models::GetStandAloneReportsRequest &request);
+
+      /**
+       * @summary Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+       *
+       * @param request ListAgentUsageConversationsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAgentUsageConversationsResponse
+       */
+      Models::ListAgentUsageConversationsResponse listAgentUsageConversationsWithOptions(const Models::ListAgentUsageConversationsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+       *
+       * @param request ListAgentUsageConversationsRequest
+       * @return ListAgentUsageConversationsResponse
+       */
+      Models::ListAgentUsageConversationsResponse listAgentUsageConversations(const Models::ListAgentUsageConversationsRequest &request);
+
+      /**
+       * @summary Queries the settled credit usage aggregated by message for a specified session by using paging.
+       *
+       * @param request ListAgentUsageMessagesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAgentUsageMessagesResponse
+       */
+      Models::ListAgentUsageMessagesResponse listAgentUsageMessagesWithOptions(const Models::ListAgentUsageMessagesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the settled credit usage aggregated by message for a specified session by using paging.
+       *
+       * @param request ListAgentUsageMessagesRequest
+       * @return ListAgentUsageMessagesResponse
+       */
+      Models::ListAgentUsageMessagesResponse listAgentUsageMessages(const Models::ListAgentUsageMessagesRequest &request);
 
       /**
        * @summary Retrieves custom API keys.
@@ -1621,9 +1691,9 @@ namespace RdsAi20250507
       Models::ListApiKeysResponse listApiKeys(const Models::ListApiKeysRequest &request);
 
       /**
-       * @summary Lists the API keys for a context database.
+       * @summary Lists ContextDB API keys.
        *
-       * @description Lists the API keys under a specified member. The plaintext key values are not returned.
+       * @description Lists the API keys under a specified member without returning the plaintext.
        *
        * @param request ListContextDatabaseApiKeysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1632,9 +1702,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseApiKeysResponse listContextDatabaseApiKeysWithOptions(const Models::ListContextDatabaseApiKeysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the API keys for a context database.
+       * @summary Lists ContextDB API keys.
        *
-       * @description Lists the API keys under a specified member. The plaintext key values are not returned.
+       * @description Lists the API keys under a specified member without returning the plaintext.
        *
        * @param request ListContextDatabaseApiKeysRequest
        * @return ListContextDatabaseApiKeysResponse
@@ -1642,9 +1712,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseApiKeysResponse listContextDatabaseApiKeys(const Models::ListContextDatabaseApiKeysRequest &request);
 
       /**
-       * @summary Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.
+       * @summary Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.
        *
-       * @description Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.
+       * @description Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.
        *
        * @param request ListContextDatabaseCreditUsageRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1653,9 +1723,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseCreditUsageRecordsResponse listContextDatabaseCreditUsageRecordsWithOptions(const Models::ListContextDatabaseCreditUsageRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.
+       * @summary Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.
        *
-       * @description Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.
+       * @description Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.
        *
        * @param request ListContextDatabaseCreditUsageRecordsRequest
        * @return ListContextDatabaseCreditUsageRecordsResponse
@@ -1663,9 +1733,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseCreditUsageRecordsResponse listContextDatabaseCreditUsageRecords(const Models::ListContextDatabaseCreditUsageRecordsRequest &request);
 
       /**
-       * @summary Lists ContextDB members.
+       * @summary Lists the members of a ContextDB.
        *
-       * @description Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+       * @description Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
        *
        * @param request ListContextDatabaseMembersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1674,9 +1744,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseMembersResponse listContextDatabaseMembersWithOptions(const Models::ListContextDatabaseMembersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists ContextDB members.
+       * @summary Lists the members of a ContextDB.
        *
-       * @description Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+       * @description Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
        *
        * @param request ListContextDatabaseMembersRequest
        * @return ListContextDatabaseMembersResponse
@@ -1686,8 +1756,8 @@ namespace RdsAi20250507
       /**
        * @summary Lists the data sources in a workspace.
        *
-       * @description By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-       * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.
+       * @description By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+       * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.
        *
        * @param request ListContextDatabaseSyncConnectionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1698,8 +1768,8 @@ namespace RdsAi20250507
       /**
        * @summary Lists the data sources in a workspace.
        *
-       * @description By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-       * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.
+       * @description By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+       * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.
        *
        * @param request ListContextDatabaseSyncConnectionsRequest
        * @return ListContextDatabaseSyncConnectionsResponse
@@ -1776,8 +1846,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists available synchronization plugins.
        *
-       * @description This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-       * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+       * @description This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.
        *
        * @param request ListContextDatabaseSyncPluginsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1788,8 +1857,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists available synchronization plugins.
        *
-       * @description This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-       * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+       * @description This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.
        *
        * @param request ListContextDatabaseSyncPluginsRequest
        * @return ListContextDatabaseSyncPluginsResponse
@@ -1961,7 +2029,7 @@ namespace RdsAi20250507
       Models::ListCustomAgentToolsResponse listCustomAgentTools();
 
       /**
-       * @summary 获取 RDS PG AI 网关指标
+       * @summary Retrieves ApsaraDB RDS for PostgreSQL AI gateway metrics.
        *
        * @param request ListLLMGatewayMetricsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1970,7 +2038,7 @@ namespace RdsAi20250507
       Models::ListLLMGatewayMetricsResponse listLLMGatewayMetricsWithOptions(const Models::ListLLMGatewayMetricsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取 RDS PG AI 网关指标
+       * @summary Retrieves ApsaraDB RDS for PostgreSQL AI gateway metrics.
        *
        * @param request ListLLMGatewayMetricsRequest
        * @return ListLLMGatewayMetricsResponse
@@ -2001,7 +2069,7 @@ namespace RdsAi20250507
       Models::ListLLMTokenUsageResponse listLLMTokenUsage(const Models::ListLLMTokenUsageRequest &request);
 
       /**
-       * @summary Queries the list of basic information about all inspection configurations under a specified user UID.
+       * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
        *
        * @param request ListScheduledTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2010,7 +2078,7 @@ namespace RdsAi20250507
       Models::ListScheduledTasksResponse listScheduledTasksWithOptions(const Models::ListScheduledTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of basic information about all inspection configurations under a specified user UID.
+       * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
        *
        * @param request ListScheduledTasksRequest
        * @return ListScheduledTasksResponse
@@ -2037,7 +2105,7 @@ namespace RdsAi20250507
       /**
        * @summary Modifies the modules of an RDS AI application instance.
        *
-       * @description ### Supported engines
+       * @description ### Supported engine
        * ApsaraDB RDS for PostgreSQL
        * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2051,7 +2119,7 @@ namespace RdsAi20250507
       /**
        * @summary Modifies the modules of an RDS AI application instance.
        *
-       * @description ### Supported engines
+       * @description ### Supported engine
        * ApsaraDB RDS for PostgreSQL
        * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2252,9 +2320,9 @@ namespace RdsAi20250507
       /**
        * @summary Modifies a sandbox template.
        *
-       * @description ### Supported engines
+       * @description ### Applicable engines
        * RDS Supabase
-       * ### Related documentation
+       * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param tmpReq ModifySandboxTemplateRequest
@@ -2266,9 +2334,9 @@ namespace RdsAi20250507
       /**
        * @summary Modifies a sandbox template.
        *
-       * @description ### Supported engines
+       * @description ### Applicable engines
        * RDS Supabase
-       * ### Related documentation
+       * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request ModifySandboxTemplateRequest
@@ -2670,20 +2738,20 @@ namespace RdsAi20250507
       Models::UpdateContextDatabaseMemberResponse updateContextDatabaseMember(const Models::UpdateContextDatabaseMemberRequest &request);
 
       /**
-       * @summary Updates the metadata of a data source.
+       * @summary Updates datasource metadata.
        *
-       * @description For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.
+       * @description For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.
        *
-       * @param request UpdateContextDatabaseSyncConnectionRequest
+       * @param tmpReq UpdateContextDatabaseSyncConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateContextDatabaseSyncConnectionResponse
        */
-      Models::UpdateContextDatabaseSyncConnectionResponse updateContextDatabaseSyncConnectionWithOptions(const Models::UpdateContextDatabaseSyncConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::UpdateContextDatabaseSyncConnectionResponse updateContextDatabaseSyncConnectionWithOptions(const Models::UpdateContextDatabaseSyncConnectionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the metadata of a data source.
+       * @summary Updates datasource metadata.
        *
-       * @description For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.
+       * @description For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.
        *
        * @param request UpdateContextDatabaseSyncConnectionRequest
        * @return UpdateContextDatabaseSyncConnectionResponse

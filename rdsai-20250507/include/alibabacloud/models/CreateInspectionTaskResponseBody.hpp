@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The inspection task ID.
+      // The ID of the inspection task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -102,11 +102,11 @@ namespace Models
   protected:
     // The result.
     shared_ptr<CreateInspectionTaskResponseBody::Data> data_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The request result.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

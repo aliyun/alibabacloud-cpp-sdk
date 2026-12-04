@@ -147,25 +147,25 @@ namespace Models
 
 
     protected:
-      // The time when the API key was created.
+      // The creation time.
       shared_ptr<string> createdAt_ {};
-      // The API key description.
+      // The description of the API key.
       shared_ptr<string> description_ {};
       // This field is empty.
       shared_ptr<string> expiresAt_ {};
-      // The suffix of the API key.
+      // The display suffix of the API key.
       shared_ptr<string> keyDisplaySuffix_ {};
       // The key ID.
       shared_ptr<int64_t> keyId_ {};
       // The prefix of the API key.
       shared_ptr<string> keyPrefix_ {};
-      // The time when the API key was last used.
+      // The last used time.
       shared_ptr<string> lastUsedAt_ {};
-      // The API key name.
+      // The name of the API key.
       shared_ptr<string> name_ {};
       // This field is empty.
       shared_ptr<string> revokedAt_ {};
-      // The API key status.
+      // The status of the API key.
       shared_ptr<string> status_ {};
     };
 

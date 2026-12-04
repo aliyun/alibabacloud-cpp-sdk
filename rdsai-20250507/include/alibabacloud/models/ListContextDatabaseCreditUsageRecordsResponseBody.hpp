@@ -139,17 +139,17 @@ namespace Models
 
 
     protected:
-      // The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places. 1 credit = 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. It is null when unpriced, which does not indicate zero consumption.
+      // The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. If unpriced, the value is null, which does not indicate zero consumption.
       shared_ptr<string> credits_ {};
-      // The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).
+      // The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).
       shared_ptr<string> item_ {};
-      // The ID of the member that generated this record. Historical or system records may not have a member ID, in which case null is returned.
+      // The member ID that generated this record. Historical or system records may not have a member ID, in which case null is returned.
       shared_ptr<string> memberId_ {};
-      // The usage of this record. The unit is specified by Unit in the same record.
+      // The usage of this record. The unit is specified by the Unit field in the same record.
       shared_ptr<int64_t> quantity_ {};
-      // The request time when this metering record was generated, in ISO 8601 UTC time format ending with Z.
+      // The request time that generated this metering record, in ISO 8601 UTC time format ending with Z.
       shared_ptr<string> requestTime_ {};
-      // The context growth sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). null is returned for other billing items, missing sub-items, or unrecognized sub-items.
+      // The context evolution sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). For other billing items, missing sub-items, or unrecognized sub-items, null is returned.
       shared_ptr<string> subItem_ {};
       // The metering unit. Valid values: Count indicates the number of times, Token indicates the number of tokens, and MicroCredit indicates one millionth of a credit.
       shared_ptr<string> unit_ {};
@@ -228,7 +228,7 @@ namespace Models
   protected:
     // The query dimension. Valid values: Workspace indicates a single workspace, and Account indicates all workspaces under the caller account.
     shared_ptr<string> dimension_ {};
-    // The end time of the query range passed in the request, exclusive.
+    // The end time of the query range passed in the request, exclusive of this moment.
     shared_ptr<string> endTime_ {};
     // The actual page number used for this query.
     shared_ptr<int32_t> page_ {};
@@ -238,9 +238,9 @@ namespace Models
     shared_ptr<vector<ListContextDatabaseCreditUsageRecordsResponseBody::Records>> records_ {};
     // The ID of the OpenAPI request, which is used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
-    // The start time of the query range passed in the request, inclusive.
+    // The start time of the query range passed in the request, inclusive of this moment.
     shared_ptr<string> startTime_ {};
-    // The total number of metering records that match the filter conditions, which is not affected by pagination.
+    // The total number of metering records that meet the filter conditions, which is not affected by pagination.
     shared_ptr<int64_t> total_ {};
     // The ID of the queried workspace. This parameter has a value only when Dimension is Workspace. It is empty for the account dimension.
     shared_ptr<string> workspaceId_ {};

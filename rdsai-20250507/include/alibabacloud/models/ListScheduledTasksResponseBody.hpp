@@ -192,7 +192,7 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createTime_ {};
-      // The inspection description.
+      // The description of the inspection.
       shared_ptr<string> description_ {};
       // The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
       // * DAILY: every day
@@ -203,21 +203,27 @@ namespace Models
       // * Friday: Friday
       // * Saturday: Saturday
       // * Sunday: Sunday
-      // ### Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+      // ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
       shared_ptr<string> frequency_ {};
+      // The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
       shared_ptr<string> inspectionItems_ {};
       // The number of task instances.
       shared_ptr<int64_t> instanceCount_ {};
-      // The task name.
+      // The name of the task.
       shared_ptr<string> name_ {};
+      // The region ID.
       shared_ptr<string> regionId_ {};
+      // The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
       shared_ptr<string> reportLanguage_ {};
+      // The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
       shared_ptr<string> reportType_ {};
       // The ID of the scheduled inspection configuration.
       shared_ptr<string> scheduledId_ {};
       // The actual start time of the task.
       shared_ptr<string> taskStartTime_ {};
+      // The ID of the inspection template associated with the scheduled inspection task.
       shared_ptr<string> templateId_ {};
+      // The name of the inspection template associated with the scheduled inspection task.
       shared_ptr<string> templateName_ {};
       // The inspection time range. Default value: the last 24 hours. Valid values: 1 to 168 (up to 7 days).
       shared_ptr<string> timeRange_ {};
@@ -278,7 +284,7 @@ namespace Models
 
 
   protected:
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
@@ -290,7 +296,7 @@ namespace Models
     shared_ptr<vector<ListScheduledTasksResponseBody::Schedules>> schedules_ {};
     // The request result.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

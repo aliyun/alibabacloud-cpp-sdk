@@ -43,6 +43,7 @@ namespace Models
     class Inputs : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Inputs& obj) { 
+        DARABONBA_PTR_TO_JSON(AppFlowExecutionId, appFlowExecutionId_);
         DARABONBA_PTR_TO_JSON(CustomAgentId, customAgentId_);
         DARABONBA_PTR_TO_JSON(EnableThinking, enableThinking_);
         DARABONBA_PTR_TO_JSON(FlowId, flowId_);
@@ -50,12 +51,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ModelId, modelId_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(ResumeCallId, resumeCallId_);
+        DARABONBA_PTR_TO_JSON(ScheduledTaskId, scheduledTaskId_);
         DARABONBA_PTR_TO_JSON(ThinkEffort, thinkEffort_);
         DARABONBA_PTR_TO_JSON(Timezone, timezone_);
         DARABONBA_PTR_TO_JSON(ToolApprovalMode, toolApprovalMode_);
         DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Inputs& obj) { 
+        DARABONBA_PTR_FROM_JSON(AppFlowExecutionId, appFlowExecutionId_);
         DARABONBA_PTR_FROM_JSON(CustomAgentId, customAgentId_);
         DARABONBA_PTR_FROM_JSON(EnableThinking, enableThinking_);
         DARABONBA_PTR_FROM_JSON(FlowId, flowId_);
@@ -63,6 +66,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(ResumeCallId, resumeCallId_);
+        DARABONBA_PTR_FROM_JSON(ScheduledTaskId, scheduledTaskId_);
         DARABONBA_PTR_FROM_JSON(ThinkEffort, thinkEffort_);
         DARABONBA_PTR_FROM_JSON(Timezone, timezone_);
         DARABONBA_PTR_FROM_JSON(ToolApprovalMode, toolApprovalMode_);
@@ -79,9 +83,17 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->customAgentId_ == nullptr
-        && this->enableThinking_ == nullptr && this->flowId_ == nullptr && this->language_ == nullptr && this->modelId_ == nullptr && this->regionId_ == nullptr
-        && this->resumeCallId_ == nullptr && this->thinkEffort_ == nullptr && this->timezone_ == nullptr && this->toolApprovalMode_ == nullptr && this->workspaceId_ == nullptr; };
+      virtual bool empty() const override { return this->appFlowExecutionId_ == nullptr
+        && this->customAgentId_ == nullptr && this->enableThinking_ == nullptr && this->flowId_ == nullptr && this->language_ == nullptr && this->modelId_ == nullptr
+        && this->regionId_ == nullptr && this->resumeCallId_ == nullptr && this->scheduledTaskId_ == nullptr && this->thinkEffort_ == nullptr && this->timezone_ == nullptr
+        && this->toolApprovalMode_ == nullptr && this->workspaceId_ == nullptr; };
+      // appFlowExecutionId Field Functions 
+      bool hasAppFlowExecutionId() const { return this->appFlowExecutionId_ != nullptr;};
+      void deleteAppFlowExecutionId() { this->appFlowExecutionId_ = nullptr;};
+      inline string getAppFlowExecutionId() const { DARABONBA_PTR_GET_DEFAULT(appFlowExecutionId_, "") };
+      inline Inputs& setAppFlowExecutionId(string appFlowExecutionId) { DARABONBA_PTR_SET_VALUE(appFlowExecutionId_, appFlowExecutionId) };
+
+
       // customAgentId Field Functions 
       bool hasCustomAgentId() const { return this->customAgentId_ != nullptr;};
       void deleteCustomAgentId() { this->customAgentId_ = nullptr;};
@@ -131,6 +143,13 @@ namespace Models
       inline Inputs& setResumeCallId(string resumeCallId) { DARABONBA_PTR_SET_VALUE(resumeCallId_, resumeCallId) };
 
 
+      // scheduledTaskId Field Functions 
+      bool hasScheduledTaskId() const { return this->scheduledTaskId_ != nullptr;};
+      void deleteScheduledTaskId() { this->scheduledTaskId_ = nullptr;};
+      inline string getScheduledTaskId() const { DARABONBA_PTR_GET_DEFAULT(scheduledTaskId_, "") };
+      inline Inputs& setScheduledTaskId(string scheduledTaskId) { DARABONBA_PTR_SET_VALUE(scheduledTaskId_, scheduledTaskId) };
+
+
       // thinkEffort Field Functions 
       bool hasThinkEffort() const { return this->thinkEffort_ != nullptr;};
       void deleteThinkEffort() { this->thinkEffort_ = nullptr;};
@@ -160,11 +179,13 @@ namespace Models
 
 
     protected:
+      // The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.
+      shared_ptr<string> appFlowExecutionId_ {};
       // The custom agent ID.
       shared_ptr<string> customAgentId_ {};
       // Specifies whether to enable the deep thinking mode.
       shared_ptr<string> enableThinking_ {};
-      // The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.
+      // The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.
       shared_ptr<string> flowId_ {};
       // The conversation language.
       shared_ptr<string> language_ {};
@@ -174,11 +195,13 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The tool approval call ID for resuming execution. Pass this parameter after the console completes all decisions for the current approval round to continue the interrupted ChatMessage loop. Do not pass this parameter for normal conversations.
       shared_ptr<string> resumeCallId_ {};
+      // The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.
+      shared_ptr<string> scheduledTaskId_ {};
       // The thinking depth.
       shared_ptr<string> thinkEffort_ {};
       // The time zone. Default value: **Asia/Shanghai**.
       shared_ptr<string> timezone_ {};
-      // Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.
+      // The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.
       shared_ptr<string> toolApprovalMode_ {};
       // The ContextDB workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -240,11 +263,11 @@ namespace Models
 
 
     protected:
-      // The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.
+      // The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.
       shared_ptr<string> transferMethod_ {};
-      // The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.
+      // The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.
       shared_ptr<string> type_ {};
-      // The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.
+      // The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.
       shared_ptr<string> uploadFileId_ {};
       // The image URL.
       shared_ptr<string> url_ {};
@@ -301,9 +324,9 @@ namespace Models
   protected:
     // The conversation ID.
     shared_ptr<string> conversationId_ {};
-    // The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.
+    // The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.
     shared_ptr<string> eventMode_ {};
-    // The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.
+    // The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.
     shared_ptr<vector<ChatMessagesRequest::Files>> files_ {};
     // The task input.
     shared_ptr<ChatMessagesRequest::Inputs> inputs_ {};

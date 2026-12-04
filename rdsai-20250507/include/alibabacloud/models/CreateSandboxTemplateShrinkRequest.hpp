@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateSandboxTemplateShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DefaultCpu, defaultCpu_);
+      DARABONBA_PTR_TO_JSON(DefaultDisk, defaultDisk_);
       DARABONBA_PTR_TO_JSON(DefaultMemory, defaultMemory_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(Image, image_);
@@ -25,6 +26,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, CreateSandboxTemplateShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DefaultCpu, defaultCpu_);
+      DARABONBA_PTR_FROM_JSON(DefaultDisk, defaultDisk_);
       DARABONBA_PTR_FROM_JSON(DefaultMemory, defaultMemory_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(Image, image_);
@@ -46,13 +48,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->defaultCpu_ == nullptr
-        && this->defaultMemory_ == nullptr && this->description_ == nullptr && this->image_ == nullptr && this->instanceName_ == nullptr && this->regionId_ == nullptr
-        && this->replicas_ == nullptr && this->tagsShrink_ == nullptr && this->templateName_ == nullptr; };
+        && this->defaultDisk_ == nullptr && this->defaultMemory_ == nullptr && this->description_ == nullptr && this->image_ == nullptr && this->instanceName_ == nullptr
+        && this->regionId_ == nullptr && this->replicas_ == nullptr && this->tagsShrink_ == nullptr && this->templateName_ == nullptr; };
     // defaultCpu Field Functions 
     bool hasDefaultCpu() const { return this->defaultCpu_ != nullptr;};
     void deleteDefaultCpu() { this->defaultCpu_ = nullptr;};
     inline string getDefaultCpu() const { DARABONBA_PTR_GET_DEFAULT(defaultCpu_, "") };
     inline CreateSandboxTemplateShrinkRequest& setDefaultCpu(string defaultCpu) { DARABONBA_PTR_SET_VALUE(defaultCpu_, defaultCpu) };
+
+
+    // defaultDisk Field Functions 
+    bool hasDefaultDisk() const { return this->defaultDisk_ != nullptr;};
+    void deleteDefaultDisk() { this->defaultDisk_ = nullptr;};
+    inline string getDefaultDisk() const { DARABONBA_PTR_GET_DEFAULT(defaultDisk_, "") };
+    inline CreateSandboxTemplateShrinkRequest& setDefaultDisk(string defaultDisk) { DARABONBA_PTR_SET_VALUE(defaultDisk_, defaultDisk) };
 
 
     // defaultMemory Field Functions 
@@ -112,11 +121,13 @@ namespace Models
 
 
   protected:
-    // The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.
+    // The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.
     shared_ptr<string> defaultCpu_ {};
-    // The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
+    // The default disk space size for sandboxes created by using this template.
+    shared_ptr<string> defaultDisk_ {};
+    // The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
     shared_ptr<string> defaultMemory_ {};
-    // The description of the sandbox template. It must be unique within the VPC.
+    // The description of the sandbox template. The description must be unique within the VPC.
     shared_ptr<string> description_ {};
     // The container image used for the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`. This parameter is required when you use a non-generic template name.
     shared_ptr<string> image_ {};

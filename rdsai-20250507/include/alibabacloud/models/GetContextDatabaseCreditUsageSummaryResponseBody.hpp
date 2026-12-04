@@ -128,11 +128,11 @@ namespace Models
 
 
     protected:
-      // The start time of the bucket, in ISO 8601 UTC time format ending with `Z`.
+      // The start time of the bucket, in ISO 8601 UTC time format ending with Z.
       shared_ptr<string> bucketStart_ {};
-      // The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when all records are unpriced.
+      // The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when all records are unpriced.
       shared_ptr<string> credits_ {};
-      // The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).
+      // The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).
       shared_ptr<string> item_ {};
       // The total usage of all records in the bucket, including unpriced records. The unit is specified by Unit.
       shared_ptr<int64_t> quantity_ {};
@@ -210,15 +210,15 @@ namespace Models
     shared_ptr<vector<GetContextDatabaseCreditUsageSummaryResponseBody::Buckets>> buckets_ {};
     // The query dimension. Valid values: Workspace (a single workspace) and Account (all workspaces under the caller account).
     shared_ptr<string> dimension_ {};
-    // The end time of the query interval passed in the request, exclusive.
+    // The end time of the query range passed in the request, exclusive.
     shared_ptr<string> endTime_ {};
     // The actual bucketing granularity used. Valid values: Hour (hourly) and Day (daily). When the request parameter is omitted, the automatically selected granularity is returned.
     shared_ptr<string> interval_ {};
-    // The ID of the API request, which is used to troubleshoot call issues.
+    // The ID of the OpenAPI request, used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
-    // The start time of the query interval passed in the request, inclusive.
+    // The start time of the query range passed in the request, inclusive.
     shared_ptr<string> startTime_ {};
-    // The total credit consumption of priced records that meet the filter conditions within the query interval. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when there are no priced records. Unpriced records are not included in the total. Do not treat this value as the final bill amount.
+    // The total credit consumption of priced records that meet the filter conditions within the query range. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when there are no priced records. Unpriced records are not included in the total, and this value should not be considered the final bill amount.
     shared_ptr<string> totalCredits_ {};
     // The ID of the queried workspace. This parameter has a value only when Dimension is Workspace. It is empty for the account dimension.
     shared_ptr<string> workspaceId_ {};

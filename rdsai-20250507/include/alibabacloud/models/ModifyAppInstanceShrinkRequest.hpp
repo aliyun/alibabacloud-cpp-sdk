@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(MigrationMode, migrationMode_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyAppInstanceShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BranchName, branchName_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(MigrationMode, migrationMode_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
     };
     ModifyAppInstanceShrinkRequest() = default ;
     ModifyAppInstanceShrinkRequest(const ModifyAppInstanceShrinkRequest &) = default ;
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->branchName_ == nullptr
         && this->clientToken_ == nullptr && this->componentsShrink_ == nullptr && this->DBInstanceName_ == nullptr && this->instanceClass_ == nullptr && this->instanceName_ == nullptr
-        && this->migrationMode_ == nullptr && this->regionId_ == nullptr; };
+        && this->migrationMode_ == nullptr && this->regionId_ == nullptr && this->vSwitchId_ == nullptr; };
     // branchName Field Functions 
     bool hasBranchName() const { return this->branchName_ != nullptr;};
     void deleteBranchName() { this->branchName_ = nullptr;};
@@ -102,10 +104,17 @@ namespace Models
     inline ModifyAppInstanceShrinkRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // vSwitchId Field Functions 
+    bool hasVSwitchId() const { return this->vSwitchId_ != nullptr;};
+    void deleteVSwitchId() { this->vSwitchId_ = nullptr;};
+    inline string getVSwitchId() const { DARABONBA_PTR_GET_DEFAULT(vSwitchId_, "") };
+    inline ModifyAppInstanceShrinkRequest& setVSwitchId(string vSwitchId) { DARABONBA_PTR_SET_VALUE(vSwitchId_, vSwitchId) };
+
+
   protected:
-    // A reserved parameter.
+    // The reserved parameter.
     shared_ptr<string> branchName_ {};
-    // The client token used to ensure idempotence.
+    // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
     // The list of modules.
     shared_ptr<string> componentsShrink_ {};
@@ -117,10 +126,12 @@ namespace Models
     shared_ptr<string> instanceClass_ {};
     // The instance ID of the AI application.
     shared_ptr<string> instanceName_ {};
-    // A reserved parameter.
+    // The reserved parameter.
     shared_ptr<string> migrationMode_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
+    // The reserved parameter.
+    shared_ptr<string> vSwitchId_ {};
   };
 
   } // namespace Models

@@ -131,13 +131,13 @@ namespace Models
 
 
       protected:
-        // The number of error items.
+        // Error.
         shared_ptr<int64_t> error_ {};
-        // The number of failed items.
+        // Failed.
         shared_ptr<int64_t> failed_ {};
-        // The number of normal items.
+        // Normal.
         shared_ptr<int64_t> normal_ {};
-        // The number of warning items.
+        // Warning.
         shared_ptr<int64_t> warning_ {};
       };
 
@@ -270,7 +270,7 @@ namespace Models
           shared_ptr<string> level_ {};
           // The result message.
           shared_ptr<string> message_ {};
-          // The category name.
+          // The name of the category.
           shared_ptr<string> name_ {};
         };
 
@@ -295,7 +295,7 @@ namespace Models
       protected:
         // The group ID.
         shared_ptr<string> group_ {};
-        // The attached resource names.
+        // The name of the attached resource.
         shared_ptr<vector<DataItem::Items>> items_ {};
       };
 
@@ -372,7 +372,7 @@ namespace Models
     protected:
       // The request result.
       shared_ptr<vector<Data::DataItem>> data_ {};
-      // The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.
+      // The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
       shared_ptr<string> endTime_ {};
       // The engine type.
       shared_ptr<string> engineType_ {};
@@ -383,12 +383,12 @@ namespace Models
       // The level summary.
       shared_ptr<Data::LevelSummary> levelSummary_ {};
       // The Markdown text.
-      // * If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty ("").
-      // * If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.
+      // * If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty ("").
+      // * If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.
       shared_ptr<string> markdownText_ {};
       // The region information.
       shared_ptr<string> region_ {};
-      // The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.
+      // The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
       shared_ptr<string> startTime_ {};
     };
 
@@ -447,7 +447,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The inspection report ID.
     shared_ptr<string> taskId_ {};
+    // The ID of the inspection template used to generate the inspection report.
     shared_ptr<string> templateId_ {};
+    // The name of the inspection template used to generate the inspection report.
     shared_ptr<string> templateName_ {};
   };
 

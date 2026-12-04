@@ -49,6 +49,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Id, id_);
         DARABONBA_PTR_TO_JSON(Kind, kind_);
         DARABONBA_PTR_TO_JSON(SourceConfig, sourceConfig_);
+        DARABONBA_PTR_TO_JSON(UserEgressAllowlist, userEgressAllowlist_);
+        DARABONBA_PTR_TO_JSON(UserSourceDomain, userSourceDomain_);
         DARABONBA_PTR_TO_JSON(Version, version_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
@@ -58,6 +60,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Id, id_);
         DARABONBA_PTR_FROM_JSON(Kind, kind_);
         DARABONBA_PTR_FROM_JSON(SourceConfig, sourceConfig_);
+        DARABONBA_PTR_FROM_JSON(UserEgressAllowlist, userEgressAllowlist_);
+        DARABONBA_PTR_FROM_JSON(UserSourceDomain, userSourceDomain_);
         DARABONBA_PTR_FROM_JSON(Version, version_);
       };
       Data() = default ;
@@ -73,7 +77,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->authorization_ == nullptr
         && this->displayName_ == nullptr && this->icon_ == nullptr && this->id_ == nullptr && this->kind_ == nullptr && this->sourceConfig_ == nullptr
-        && this->version_ == nullptr; };
+        && this->userEgressAllowlist_ == nullptr && this->userSourceDomain_ == nullptr && this->version_ == nullptr; };
       // authorization Field Functions 
       bool hasAuthorization() const { return this->authorization_ != nullptr;};
       void deleteAuthorization() { this->authorization_ = nullptr;};
@@ -116,6 +120,20 @@ namespace Models
       inline Data& setSourceConfig(string sourceConfig) { DARABONBA_PTR_SET_VALUE(sourceConfig_, sourceConfig) };
 
 
+      // userEgressAllowlist Field Functions 
+      bool hasUserEgressAllowlist() const { return this->userEgressAllowlist_ != nullptr;};
+      void deleteUserEgressAllowlist() { this->userEgressAllowlist_ = nullptr;};
+      inline bool getUserEgressAllowlist() const { DARABONBA_PTR_GET_DEFAULT(userEgressAllowlist_, false) };
+      inline Data& setUserEgressAllowlist(bool userEgressAllowlist) { DARABONBA_PTR_SET_VALUE(userEgressAllowlist_, userEgressAllowlist) };
+
+
+      // userSourceDomain Field Functions 
+      bool hasUserSourceDomain() const { return this->userSourceDomain_ != nullptr;};
+      void deleteUserSourceDomain() { this->userSourceDomain_ = nullptr;};
+      inline bool getUserSourceDomain() const { DARABONBA_PTR_GET_DEFAULT(userSourceDomain_, false) };
+      inline Data& setUserSourceDomain(bool userSourceDomain) { DARABONBA_PTR_SET_VALUE(userSourceDomain_, userSourceDomain) };
+
+
       // version Field Functions 
       bool hasVersion() const { return this->version_ != nullptr;};
       void deleteVersion() { this->version_ = nullptr;};
@@ -132,10 +150,14 @@ namespace Models
       shared_ptr<string> icon_ {};
       // The plugin ID.
       shared_ptr<string> id_ {};
-      // The plugin type. This operation returns only plugins of the source type.
+      // The plugin type. This operation returns only source plugins.
       shared_ptr<string> kind_ {};
-      // The datasource config template (JSON character string, structure varies depending on the plugin).
+      // The datasource config template. It is a JSON string and its structure varies depending on the plugin.
       shared_ptr<string> sourceConfig_ {};
+      // Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.
+      shared_ptr<bool> userEgressAllowlist_ {};
+      // Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.
+      shared_ptr<bool> userSourceDomain_ {};
       // The version.
       shared_ptr<string> version_ {};
     };

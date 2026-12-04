@@ -137,8 +137,11 @@ namespace Models
 
 
       protected:
+        // The ID of the message attachment record.
         shared_ptr<string> id_ {};
+        // The link used to preview the attachment.
         shared_ptr<string> previewUrl_ {};
+        // The attachment type. For example, image indicates an image.
         shared_ptr<string> type_ {};
         // The uploaded file ID.
         shared_ptr<string> uploadFileId_ {};
@@ -273,7 +276,9 @@ namespace Models
         Darabonba::Json toolArguments_ {};
         // The tool name.
         shared_ptr<string> toolName_ {};
+        // The content carried by the event. The content varies based on the event type.
         shared_ptr<string> answer_ {};
+        // The event type. For example, thinking indicates a thinking event.
         shared_ptr<string> event_ {};
       };
 
@@ -396,17 +401,23 @@ namespace Models
       shared_ptr<vector<Data::Events>> events_ {};
       // The feedback.
       shared_ptr<string> feedback_ {};
+      // The time when the message generation was completed. The value is a UNIX timestamp in seconds. This field is empty if the generation is not complete.
       shared_ptr<string> generationFinishedAt_ {};
+      // The time when the message started to be generated. The value is a UNIX timestamp in seconds.
       shared_ptr<string> generationStartedAt_ {};
+      // The message generation status. For example, completed indicates that the generation is complete.
       shared_ptr<string> generationStatus_ {};
       // The message ID.
       shared_ptr<string> id_ {};
+      // The ID of the last sent streaming event. You can use this ID to identify the output progress.
       shared_ptr<string> lastSentEntryId_ {};
+      // The list of attachments associated with this message.
       shared_ptr<vector<Data::MessageFiles>> messageFiles_ {};
       // The query statement.
       shared_ptr<string> query_ {};
       // The retrieved resources.
       shared_ptr<vector<Darabonba::Json>> retrieverResources_ {};
+      // The streaming output ID used during message generation. This field can be empty.
       shared_ptr<string> streamKey_ {};
     };
 

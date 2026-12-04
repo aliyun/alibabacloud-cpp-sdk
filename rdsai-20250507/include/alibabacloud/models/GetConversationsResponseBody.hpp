@@ -44,6 +44,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Introduction, introduction_);
         DARABONBA_PTR_TO_JSON(IsRunning, isRunning_);
         DARABONBA_PTR_TO_JSON(Name, name_);
+        DARABONBA_PTR_TO_JSON(ScheduledMessageId, scheduledMessageId_);
+        DARABONBA_PTR_TO_JSON(ScheduledTriggerType, scheduledTriggerType_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
       };
@@ -53,6 +55,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Introduction, introduction_);
         DARABONBA_PTR_FROM_JSON(IsRunning, isRunning_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
+        DARABONBA_PTR_FROM_JSON(ScheduledMessageId, scheduledMessageId_);
+        DARABONBA_PTR_FROM_JSON(ScheduledTriggerType, scheduledTriggerType_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
       };
@@ -68,8 +72,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createdAt_ == nullptr
-        && this->id_ == nullptr && this->introduction_ == nullptr && this->isRunning_ == nullptr && this->name_ == nullptr && this->status_ == nullptr
-        && this->updatedAt_ == nullptr; };
+        && this->id_ == nullptr && this->introduction_ == nullptr && this->isRunning_ == nullptr && this->name_ == nullptr && this->scheduledMessageId_ == nullptr
+        && this->scheduledTriggerType_ == nullptr && this->status_ == nullptr && this->updatedAt_ == nullptr; };
       // createdAt Field Functions 
       bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
       void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -105,6 +109,20 @@ namespace Models
       inline Data& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // scheduledMessageId Field Functions 
+      bool hasScheduledMessageId() const { return this->scheduledMessageId_ != nullptr;};
+      void deleteScheduledMessageId() { this->scheduledMessageId_ = nullptr;};
+      inline string getScheduledMessageId() const { DARABONBA_PTR_GET_DEFAULT(scheduledMessageId_, "") };
+      inline Data& setScheduledMessageId(string scheduledMessageId) { DARABONBA_PTR_SET_VALUE(scheduledMessageId_, scheduledMessageId) };
+
+
+      // scheduledTriggerType Field Functions 
+      bool hasScheduledTriggerType() const { return this->scheduledTriggerType_ != nullptr;};
+      void deleteScheduledTriggerType() { this->scheduledTriggerType_ = nullptr;};
+      inline string getScheduledTriggerType() const { DARABONBA_PTR_GET_DEFAULT(scheduledTriggerType_, "") };
+      inline Data& setScheduledTriggerType(string scheduledTriggerType) { DARABONBA_PTR_SET_VALUE(scheduledTriggerType_, scheduledTriggerType) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -126,10 +144,14 @@ namespace Models
       shared_ptr<string> id_ {};
       // The conversation introduction.
       shared_ptr<string> introduction_ {};
-      // Indicates whether the session is running.
+      // The running status of the session.
       shared_ptr<bool> isRunning_ {};
       // The name of the historical conversation.
       shared_ptr<string> name_ {};
+      // The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.
+      shared_ptr<string> scheduledMessageId_ {};
+      // The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.
+      shared_ptr<string> scheduledTriggerType_ {};
       // The session status.
       shared_ptr<string> status_ {};
       // The update time.
@@ -171,9 +193,9 @@ namespace Models
   protected:
     // The request result.
     shared_ptr<vector<GetConversationsResponseBody::Data>> data_ {};
-    // Indicates whether more pages are available.
+    // Indicates whether more pages exist.
     shared_ptr<string> hasMore_ {};
-    // The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.
+    // The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.
     shared_ptr<int64_t> limit_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

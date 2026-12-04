@@ -40,6 +40,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Templates& obj) { 
         DARABONBA_PTR_TO_JSON(DefaultCpu, defaultCpu_);
+        DARABONBA_PTR_TO_JSON(DefaultDisk, defaultDisk_);
         DARABONBA_PTR_TO_JSON(DefaultMemory, defaultMemory_);
         DARABONBA_PTR_TO_JSON(DefaultReplicas, defaultReplicas_);
         DARABONBA_PTR_TO_JSON(Description, description_);
@@ -47,6 +48,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Templates& obj) { 
         DARABONBA_PTR_FROM_JSON(DefaultCpu, defaultCpu_);
+        DARABONBA_PTR_FROM_JSON(DefaultDisk, defaultDisk_);
         DARABONBA_PTR_FROM_JSON(DefaultMemory, defaultMemory_);
         DARABONBA_PTR_FROM_JSON(DefaultReplicas, defaultReplicas_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -64,12 +66,19 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->defaultCpu_ == nullptr
-        && this->defaultMemory_ == nullptr && this->defaultReplicas_ == nullptr && this->description_ == nullptr && this->name_ == nullptr; };
+        && this->defaultDisk_ == nullptr && this->defaultMemory_ == nullptr && this->defaultReplicas_ == nullptr && this->description_ == nullptr && this->name_ == nullptr; };
       // defaultCpu Field Functions 
       bool hasDefaultCpu() const { return this->defaultCpu_ != nullptr;};
       void deleteDefaultCpu() { this->defaultCpu_ = nullptr;};
       inline string getDefaultCpu() const { DARABONBA_PTR_GET_DEFAULT(defaultCpu_, "") };
       inline Templates& setDefaultCpu(string defaultCpu) { DARABONBA_PTR_SET_VALUE(defaultCpu_, defaultCpu) };
+
+
+      // defaultDisk Field Functions 
+      bool hasDefaultDisk() const { return this->defaultDisk_ != nullptr;};
+      void deleteDefaultDisk() { this->defaultDisk_ = nullptr;};
+      inline string getDefaultDisk() const { DARABONBA_PTR_GET_DEFAULT(defaultDisk_, "") };
+      inline Templates& setDefaultDisk(string defaultDisk) { DARABONBA_PTR_SET_VALUE(defaultDisk_, defaultDisk) };
 
 
       // defaultMemory Field Functions 
@@ -101,15 +110,17 @@ namespace Models
 
 
     protected:
-      // The default number of CPUs for a sandbox created by using this template.
+      // The default number of CPUs for sandboxes created by using this template.
       shared_ptr<string> defaultCpu_ {};
-      // The default memory size for a sandbox created by using this template. The unit ends with Gi.
+      // The default disk space for sandboxes created by using this template.
+      shared_ptr<string> defaultDisk_ {};
+      // The default memory size for sandboxes created by using this template, in Gi.
       shared_ptr<string> defaultMemory_ {};
-      // The default number of prewarmed sandboxes.
+      // The default number of pre-warmed sandboxes.
       shared_ptr<int64_t> defaultReplicas_ {};
-      // The sandbox template description.
+      // The description of the sandbox template.
       shared_ptr<string> description_ {};
-      // The sandbox template name.
+      // The name of the sandbox template.
       shared_ptr<string> name_ {};
     };
 
@@ -146,9 +157,9 @@ namespace Models
 
 
   protected:
-    // A reserved parameter. You do not need to specify this parameter.
+    // A reserved parameter. You can ignore this parameter.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+    // The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

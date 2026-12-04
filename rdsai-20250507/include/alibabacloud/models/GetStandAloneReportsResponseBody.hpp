@@ -164,19 +164,25 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createdTime_ {};
-      // The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.
+      // The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> endTime_ {};
+      // The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.
       shared_ptr<string> inspectionItems_ {};
+      // The region ID.
       shared_ptr<string> regionId_ {};
+      // The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.
       shared_ptr<string> reportLanguage_ {};
+      // The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.
       shared_ptr<string> reportType_ {};
-      // The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.
+      // The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> startTime_ {};
       // The status.
       shared_ptr<string> status_ {};
-      // The inspection report ID.
+      // The ID of the inspection report.
       shared_ptr<string> taskId_ {};
+      // The ID of the inspection template used to generate the inspection report.
       shared_ptr<string> templateId_ {};
+      // The name of the inspection template used to generate the inspection report.
       shared_ptr<string> templateName_ {};
     };
 
@@ -235,7 +241,7 @@ namespace Models
 
 
   protected:
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
@@ -245,7 +251,7 @@ namespace Models
     shared_ptr<vector<GetStandAloneReportsResponseBody::Reports>> reports_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The request result.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
