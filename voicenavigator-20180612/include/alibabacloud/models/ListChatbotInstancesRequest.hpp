@@ -86,7 +86,9 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instanceId_ {};
+    // The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.
     shared_ptr<string> nluServiceParamsJson_ {};
+    // The type of the Natural Language Understanding (NLU) service.
     shared_ptr<string> nluServiceType_ {};
     // The page number.
     // 
@@ -94,6 +96,7 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.
     shared_ptr<string> unionSource_ {};
   };
 

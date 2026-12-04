@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The conversation context.
+    // The session context.
     shared_ptr<string> additionalContext_ {};
     // The user utterance.
     // 

@@ -122,16 +122,17 @@ namespace Models
 
 
     protected:
-      // The icon of the instance.
+      // The avatar of the chatbot instance.
       shared_ptr<string> avatar_ {};
-      // The time when the instance was created.
+      // The creation time.
       shared_ptr<string> createTime_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
+      // The introduction of the chatbot.
       shared_ptr<string> introduction_ {};
       // The language code.
       shared_ptr<string> languageCode_ {};
-      // The name of the instance.
+      // The name.
       shared_ptr<string> name_ {};
       // The time zone.
       shared_ptr<string> timeZone_ {};
@@ -177,7 +178,7 @@ namespace Models
 
 
   protected:
-    // The list of instances.
+    // The list of instance information.
     shared_ptr<vector<ListChatbotInstancesResponseBody::Bots>> bots_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

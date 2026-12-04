@@ -118,7 +118,7 @@ namespace Models
     shared_ptr<string> callingNumber_ {};
     // The conversation ID.
     shared_ptr<string> conversationId_ {};
-    // The number of effective Q&A pairs.
+    // The number of valid Q&A pairs.
     shared_ptr<int32_t> effectiveAnswerCount_ {};
     // The end time.
     shared_ptr<int64_t> endTime_ {};
@@ -128,7 +128,7 @@ namespace Models
     shared_ptr<string> skillGroupId_ {};
     // Indicates whether the conversation was transferred to a human agent.
     shared_ptr<bool> transferredToAgent_ {};
-    // The number of user utterances.
+    // The number of customer questions.
     shared_ptr<int32_t> userUtteranceCount_ {};
   };
 

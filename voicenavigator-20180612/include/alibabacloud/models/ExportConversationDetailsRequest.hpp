@@ -124,10 +124,11 @@ namespace Models
 
 
   protected:
+    // The ABTest ID.
     shared_ptr<string> abTestId_ {};
-    // The left boundary of the start date range.
+    // The lower bound of the start date range.
     shared_ptr<int64_t> beginTimeLeftRange_ {};
-    // The right boundary of the start date range.
+    // The upper bound of the start date range.
     shared_ptr<int64_t> beginTimeRightRange_ {};
     // The calling number.
     shared_ptr<string> callingNumber_ {};

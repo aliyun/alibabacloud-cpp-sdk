@@ -21,7 +21,7 @@ namespace VoiceNavigator20180612
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Associates a Chatbot instance.
+       * @summary Associates a chatbot.
        *
        * @param request AssociateChatbotInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace VoiceNavigator20180612
       Models::AssociateChatbotInstanceResponse associateChatbotInstanceWithOptions(const Models::AssociateChatbotInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Associates a Chatbot instance.
+       * @summary Associates a chatbot.
        *
        * @param request AssociateChatbotInstanceRequest
        * @return AssociateChatbotInstanceResponse
@@ -38,7 +38,7 @@ namespace VoiceNavigator20180612
       Models::AssociateChatbotInstanceResponse associateChatbotInstance(const Models::AssociateChatbotInstanceRequest &request);
 
       /**
-       * @summary Auditions a TTS voice.
+       * @summary Previews the text-to-speech (TTS) voice.
        *
        * @param request AuditTTSVoiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace VoiceNavigator20180612
       Models::AuditTTSVoiceResponse auditTTSVoiceWithOptions(const Models::AuditTTSVoiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Auditions a TTS voice.
+       * @summary Previews the text-to-speech (TTS) voice.
        *
        * @param request AuditTTSVoiceRequest
        * @return AuditTTSVoiceResponse
@@ -106,7 +106,10 @@ namespace VoiceNavigator20180612
       Models::CreateDownloadUrlResponse createDownloadUrl(const Models::CreateDownloadUrlRequest &request);
 
       /**
-       * @summary Creates a Voice Navigator instance.
+       * @summary Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+       *
+       * @description Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+       * When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
        *
        * @param request CreateInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -115,7 +118,10 @@ namespace VoiceNavigator20180612
       Models::CreateInstanceResponse createInstanceWithOptions(const Models::CreateInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a Voice Navigator instance.
+       * @summary Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+       *
+       * @description Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+       * When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
        *
        * @param request CreateInstanceRequest
        * @return CreateInstanceResponse
@@ -123,7 +129,7 @@ namespace VoiceNavigator20180612
       Models::CreateInstanceResponse createInstance(const Models::CreateInstanceRequest &request);
 
       /**
-       * @summary Starts a conversation in a debugging environment.
+       * @summary Starts a session in the debug environment.
        *
        * @param request DebugBeginDialogueRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -132,7 +138,7 @@ namespace VoiceNavigator20180612
       Models::DebugBeginDialogueResponse debugBeginDialogueWithOptions(const Models::DebugBeginDialogueRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts a conversation in a debugging environment.
+       * @summary Starts a session in the debug environment.
        *
        * @param request DebugBeginDialogueRequest
        * @return DebugBeginDialogueResponse
@@ -157,7 +163,7 @@ namespace VoiceNavigator20180612
       Models::DebugCollectedNumberResponse debugCollectedNumber(const Models::DebugCollectedNumberRequest &request);
 
       /**
-       * @summary Debugs a conversation in the debug environment.
+       * @summary Tests a conversation in the debug environment.
        *
        * @param request DebugDialogueRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -166,7 +172,7 @@ namespace VoiceNavigator20180612
       Models::DebugDialogueResponse debugDialogueWithOptions(const Models::DebugDialogueRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Debugs a conversation in the debug environment.
+       * @summary Tests a conversation in the debug environment.
        *
        * @param request DebugDialogueRequest
        * @return DebugDialogueResponse
@@ -191,7 +197,7 @@ namespace VoiceNavigator20180612
       Models::DeleteInstanceResponse deleteInstance(const Models::DeleteInstanceRequest &request);
 
       /**
-       * @summary Queries conversation information.
+       * @summary Queries the conversation information.
        *
        * @param request DescribeConversationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -200,7 +206,7 @@ namespace VoiceNavigator20180612
       Models::DescribeConversationResponse describeConversationWithOptions(const Models::DescribeConversationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries conversation information.
+       * @summary Queries the conversation information.
        *
        * @param request DescribeConversationRequest
        * @return DescribeConversationResponse
@@ -242,7 +248,7 @@ namespace VoiceNavigator20180612
       Models::DescribeExportProgressResponse describeExportProgress(const Models::DescribeExportProgressRequest &request);
 
       /**
-       * @summary Queries instance information.
+       * @summary Retrieves the details of a navigation instance.
        *
        * @param request DescribeInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -251,7 +257,7 @@ namespace VoiceNavigator20180612
       Models::DescribeInstanceResponse describeInstanceWithOptions(const Models::DescribeInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries instance information.
+       * @summary Retrieves the details of a navigation instance.
        *
        * @param request DescribeInstanceRequest
        * @return DescribeInstanceResponse
@@ -259,7 +265,7 @@ namespace VoiceNavigator20180612
       Models::DescribeInstanceResponse describeInstance(const Models::DescribeInstanceRequest &request);
 
       /**
-       * @summary View the instance IVR configuration.
+       * @summary Queries the IVR configuration of an instance.
        *
        * @param request DescribeNavigationConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -268,7 +274,7 @@ namespace VoiceNavigator20180612
       Models::DescribeNavigationConfigResponse describeNavigationConfigWithOptions(const Models::DescribeNavigationConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary View the instance IVR configuration.
+       * @summary Queries the IVR configuration of an instance.
        *
        * @param request DescribeNavigationConfigRequest
        * @return DescribeNavigationConfigResponse
@@ -276,7 +282,7 @@ namespace VoiceNavigator20180612
       Models::DescribeNavigationConfigResponse describeNavigationConfig(const Models::DescribeNavigationConfigRequest &request);
 
       /**
-       * @summary Retrieves the recording of a conversation.
+       * @summary Retrieves the conversation recording.
        *
        * @param request DescribeRecordingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -285,7 +291,7 @@ namespace VoiceNavigator20180612
       Models::DescribeRecordingResponse describeRecordingWithOptions(const Models::DescribeRecordingRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the recording of a conversation.
+       * @summary Retrieves the conversation recording.
        *
        * @param request DescribeRecordingRequest
        * @return DescribeRecordingResponse
@@ -582,7 +588,7 @@ namespace VoiceNavigator20180612
       Models::ModifyGreetingConfigResponse modifyGreetingConfig(const Models::ModifyGreetingConfigRequest &request);
 
       /**
-       * @summary Modify an instance.
+       * @summary Modifies an instance.
        *
        * @param request ModifyInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -591,7 +597,7 @@ namespace VoiceNavigator20180612
       Models::ModifyInstanceResponse modifyInstanceWithOptions(const Models::ModifyInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modify an instance.
+       * @summary Modifies an instance.
        *
        * @param request ModifyInstanceRequest
        * @return ModifyInstanceResponse

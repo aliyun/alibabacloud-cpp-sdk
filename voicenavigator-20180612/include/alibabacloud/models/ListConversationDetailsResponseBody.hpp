@@ -128,7 +128,7 @@ namespace Models
       shared_ptr<string> sequenceId_ {};
       // The speaker. Valid values: `customer` and `chatbot`.
       shared_ptr<string> speaker_ {};
-      // The speaker\\"s utterance.
+      // The speaker\"s utterance.
       shared_ptr<string> utterance_ {};
     };
 

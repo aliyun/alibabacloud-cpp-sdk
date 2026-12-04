@@ -84,16 +84,19 @@ namespace Models
 
 
   protected:
-    // The ID of the Chatbot instance.
+    // The ID of the chatbot.
     shared_ptr<string> chatbotInstanceId_ {};
-    // The name of the Chatbot instance.
+    // The name of the chatbot.
     shared_ptr<string> chatbotName_ {};
-    // The instance ID of the navigation instance.
+    // The navigation instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content varies based on the service type used.
     shared_ptr<string> nluServiceParamsJson_ {};
+    // The natural language understanding (NLU) service type.
     shared_ptr<string> nluServiceType_ {};
+    // The integration source of the associated instance. Set the value to CCC when integrating with Cloud Call Center.
     shared_ptr<string> unionSource_ {};
   };
 

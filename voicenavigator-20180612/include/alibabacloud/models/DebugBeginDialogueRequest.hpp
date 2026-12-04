@@ -90,16 +90,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> callingNumber_ {};
-    // The unique ID of the conversation.
+    // The session ID.
     // 
     // This parameter is required.
     shared_ptr<string> conversationId_ {};
-    // The initial context of the conversation.
+    // The session information.
     shared_ptr<string> initialContext_ {};
-    // The ID of the instance.
+    // The scenario ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // Specifies whether to use sandbox mode.
     shared_ptr<bool> shouldUseSandBox_ {};
   };
 

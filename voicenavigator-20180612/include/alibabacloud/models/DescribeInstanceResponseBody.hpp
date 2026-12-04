@@ -19,11 +19,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Concurrency, concurrency_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_TO_JSON(MaxAvailableConcurrency, maxAvailableConcurrency_);
       DARABONBA_PTR_TO_JSON(ModifyTime, modifyTime_);
       DARABONBA_PTR_TO_JSON(ModifyUserName, modifyUserName_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NluServiceParamsJson, nluServiceParamsJson_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(SharedConcurrencyEnabled, sharedConcurrencyEnabled_);
+      DARABONBA_PTR_TO_JSON(SharedHybridConcurrencyEnabled, sharedHybridConcurrencyEnabled_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(UnionInstanceId, unionInstanceId_);
       DARABONBA_PTR_TO_JSON(UnionSource, unionSource_);
@@ -34,11 +37,14 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Concurrency, concurrency_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_FROM_JSON(MaxAvailableConcurrency, maxAvailableConcurrency_);
       DARABONBA_PTR_FROM_JSON(ModifyTime, modifyTime_);
       DARABONBA_PTR_FROM_JSON(ModifyUserName, modifyUserName_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NluServiceParamsJson, nluServiceParamsJson_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(SharedConcurrencyEnabled, sharedConcurrencyEnabled_);
+      DARABONBA_PTR_FROM_JSON(SharedHybridConcurrencyEnabled, sharedHybridConcurrencyEnabled_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(UnionInstanceId, unionInstanceId_);
       DARABONBA_PTR_FROM_JSON(UnionSource, unionSource_);
@@ -55,9 +61,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->abilityType_ == nullptr
-        && this->applicableOperations_ == nullptr && this->concurrency_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->modifyTime_ == nullptr
-        && this->modifyUserName_ == nullptr && this->name_ == nullptr && this->nluServiceParamsJson_ == nullptr && this->requestId_ == nullptr && this->status_ == nullptr
-        && this->unionInstanceId_ == nullptr && this->unionSource_ == nullptr; };
+        && this->applicableOperations_ == nullptr && this->concurrency_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->maxAvailableConcurrency_ == nullptr
+        && this->modifyTime_ == nullptr && this->modifyUserName_ == nullptr && this->name_ == nullptr && this->nluServiceParamsJson_ == nullptr && this->requestId_ == nullptr
+        && this->sharedConcurrencyEnabled_ == nullptr && this->sharedHybridConcurrencyEnabled_ == nullptr && this->status_ == nullptr && this->unionInstanceId_ == nullptr && this->unionSource_ == nullptr; };
     // abilityType Field Functions 
     bool hasAbilityType() const { return this->abilityType_ != nullptr;};
     void deleteAbilityType() { this->abilityType_ = nullptr;};
@@ -95,6 +101,13 @@ namespace Models
     inline DescribeInstanceResponseBody& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+    // maxAvailableConcurrency Field Functions 
+    bool hasMaxAvailableConcurrency() const { return this->maxAvailableConcurrency_ != nullptr;};
+    void deleteMaxAvailableConcurrency() { this->maxAvailableConcurrency_ = nullptr;};
+    inline int64_t getMaxAvailableConcurrency() const { DARABONBA_PTR_GET_DEFAULT(maxAvailableConcurrency_, 0L) };
+    inline DescribeInstanceResponseBody& setMaxAvailableConcurrency(int64_t maxAvailableConcurrency) { DARABONBA_PTR_SET_VALUE(maxAvailableConcurrency_, maxAvailableConcurrency) };
+
+
     // modifyTime Field Functions 
     bool hasModifyTime() const { return this->modifyTime_ != nullptr;};
     void deleteModifyTime() { this->modifyTime_ = nullptr;};
@@ -130,6 +143,20 @@ namespace Models
     inline DescribeInstanceResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // sharedConcurrencyEnabled Field Functions 
+    bool hasSharedConcurrencyEnabled() const { return this->sharedConcurrencyEnabled_ != nullptr;};
+    void deleteSharedConcurrencyEnabled() { this->sharedConcurrencyEnabled_ = nullptr;};
+    inline bool getSharedConcurrencyEnabled() const { DARABONBA_PTR_GET_DEFAULT(sharedConcurrencyEnabled_, false) };
+    inline DescribeInstanceResponseBody& setSharedConcurrencyEnabled(bool sharedConcurrencyEnabled) { DARABONBA_PTR_SET_VALUE(sharedConcurrencyEnabled_, sharedConcurrencyEnabled) };
+
+
+    // sharedHybridConcurrencyEnabled Field Functions 
+    bool hasSharedHybridConcurrencyEnabled() const { return this->sharedHybridConcurrencyEnabled_ != nullptr;};
+    void deleteSharedHybridConcurrencyEnabled() { this->sharedHybridConcurrencyEnabled_ = nullptr;};
+    inline bool getSharedHybridConcurrencyEnabled() const { DARABONBA_PTR_GET_DEFAULT(sharedHybridConcurrencyEnabled_, false) };
+    inline DescribeInstanceResponseBody& setSharedHybridConcurrencyEnabled(bool sharedHybridConcurrencyEnabled) { DARABONBA_PTR_SET_VALUE(sharedHybridConcurrencyEnabled_, sharedHybridConcurrencyEnabled) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -152,9 +179,7 @@ namespace Models
 
 
   protected:
-    // The instance ability type.<br>
-    // DEFAULT: full abilities.<br>
-    // VOICE_ONLY: only voice abilities, without dialog intervention.
+    // The capability type of the instance.<br>Valid values:<br>- DEFAULT: All capabilities.<br>- VOICE_ONLY: Voice capabilities only, excluding dialog intervention.
     shared_ptr<string> abilityType_ {};
     // The list of applicable operations.
     shared_ptr<vector<string>> applicableOperations_ {};
@@ -164,18 +189,27 @@ namespace Models
     shared_ptr<string> description_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
+    // The configured concurrency upper limit of the navigation instance. This value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency, and does not represent the real-time remaining concurrency. A value of -1 is returned when the parent concurrency configuration is insufficient to cover the configured guaranteed concurrency.
+    shared_ptr<int64_t> maxAvailableConcurrency_ {};
     // The update time.
     shared_ptr<int64_t> modifyTime_ {};
-    // The user who last updated the instance.
+    // The updater.
     shared_ptr<string> modifyUserName_ {};
     // The instance name.
     shared_ptr<string> name_ {};
+    // The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content corresponds to the service type used.
     shared_ptr<string> nluServiceParamsJson_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
+    // Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. Valid values: true: Allowed. false: Not allowed.
+    shared_ptr<bool> sharedConcurrencyEnabled_ {};
+    // Specifies whether the navigation instance is allowed to use hybrid billing shared concurrency. A value of true is returned only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, false is returned.
+    shared_ptr<bool> sharedHybridConcurrencyEnabled_ {};
     // The status.
     shared_ptr<string> status_ {};
+    // The ID of the associated source instance.
     shared_ptr<string> unionInstanceId_ {};
+    // The source of the associated instance.
     shared_ptr<string> unionSource_ {};
   };
 

@@ -2,11 +2,13 @@
 #include <alibabacloud/VoiceNavigator20180612.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace VoiceNavigator20180612
 {
 
 AlibabaCloud::VoiceNavigator20180612::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "VoiceNavigator";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("voicenavigator", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Associates a Chatbot instance.
+ * @summary Associates a chatbot.
  *
  * @param request AssociateChatbotInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -87,7 +92,7 @@ AssociateChatbotInstanceResponse Client::associateChatbotInstanceWithOptions(con
 }
 
 /**
- * @summary Associates a Chatbot instance.
+ * @summary Associates a chatbot.
  *
  * @param request AssociateChatbotInstanceRequest
  * @return AssociateChatbotInstanceResponse
@@ -98,7 +103,7 @@ AssociateChatbotInstanceResponse Client::associateChatbotInstance(const Associat
 }
 
 /**
- * @summary Auditions a TTS voice.
+ * @summary Previews the text-to-speech (TTS) voice.
  *
  * @param request AuditTTSVoiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -173,7 +178,7 @@ AuditTTSVoiceResponse Client::auditTTSVoiceWithOptions(const AuditTTSVoiceReques
 }
 
 /**
- * @summary Auditions a TTS voice.
+ * @summary Previews the text-to-speech (TTS) voice.
  *
  * @param request AuditTTSVoiceRequest
  * @return AuditTTSVoiceResponse
@@ -342,7 +347,10 @@ CreateDownloadUrlResponse Client::createDownloadUrl(const CreateDownloadUrlReque
 }
 
 /**
- * @summary Creates a Voice Navigator instance.
+ * @summary Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+ *
+ * @description Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+ * When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
  *
  * @param request CreateInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -393,7 +401,10 @@ CreateInstanceResponse Client::createInstanceWithOptions(const CreateInstanceReq
 }
 
 /**
- * @summary Creates a Voice Navigator instance.
+ * @summary Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+ *
+ * @description Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+ * When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
  *
  * @param request CreateInstanceRequest
  * @return CreateInstanceResponse
@@ -404,7 +415,7 @@ CreateInstanceResponse Client::createInstance(const CreateInstanceRequest &reque
 }
 
 /**
- * @summary Starts a conversation in a debugging environment.
+ * @summary Starts a session in the debug environment.
  *
  * @param request DebugBeginDialogueRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -455,7 +466,7 @@ DebugBeginDialogueResponse Client::debugBeginDialogueWithOptions(const DebugBegi
 }
 
 /**
- * @summary Starts a conversation in a debugging environment.
+ * @summary Starts a session in the debug environment.
  *
  * @param request DebugBeginDialogueRequest
  * @return DebugBeginDialogueResponse
@@ -516,7 +527,7 @@ DebugCollectedNumberResponse Client::debugCollectedNumber(const DebugCollectedNu
 }
 
 /**
- * @summary Debugs a conversation in the debug environment.
+ * @summary Tests a conversation in the debug environment.
  *
  * @param request DebugDialogueRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -559,7 +570,7 @@ DebugDialogueResponse Client::debugDialogueWithOptions(const DebugDialogueReques
 }
 
 /**
- * @summary Debugs a conversation in the debug environment.
+ * @summary Tests a conversation in the debug environment.
  *
  * @param request DebugDialogueRequest
  * @return DebugDialogueResponse
@@ -612,7 +623,7 @@ DeleteInstanceResponse Client::deleteInstance(const DeleteInstanceRequest &reque
 }
 
 /**
- * @summary Queries conversation information.
+ * @summary Queries the conversation information.
  *
  * @param request DescribeConversationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -639,7 +650,7 @@ DescribeConversationResponse Client::describeConversationWithOptions(const Descr
 }
 
 /**
- * @summary Queries conversation information.
+ * @summary Queries the conversation information.
  *
  * @param request DescribeConversationRequest
  * @return DescribeConversationResponse
@@ -726,7 +737,7 @@ DescribeExportProgressResponse Client::describeExportProgress(const DescribeExpo
 }
 
 /**
- * @summary Queries instance information.
+ * @summary Retrieves the details of a navigation instance.
  *
  * @param request DescribeInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -753,7 +764,7 @@ DescribeInstanceResponse Client::describeInstanceWithOptions(const DescribeInsta
 }
 
 /**
- * @summary Queries instance information.
+ * @summary Retrieves the details of a navigation instance.
  *
  * @param request DescribeInstanceRequest
  * @return DescribeInstanceResponse
@@ -764,7 +775,7 @@ DescribeInstanceResponse Client::describeInstance(const DescribeInstanceRequest 
 }
 
 /**
- * @summary View the instance IVR configuration.
+ * @summary Queries the IVR configuration of an instance.
  *
  * @param request DescribeNavigationConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -791,7 +802,7 @@ DescribeNavigationConfigResponse Client::describeNavigationConfigWithOptions(con
 }
 
 /**
- * @summary View the instance IVR configuration.
+ * @summary Queries the IVR configuration of an instance.
  *
  * @param request DescribeNavigationConfigRequest
  * @return DescribeNavigationConfigResponse
@@ -802,7 +813,7 @@ DescribeNavigationConfigResponse Client::describeNavigationConfig(const Describe
 }
 
 /**
- * @summary Retrieves the recording of a conversation.
+ * @summary Retrieves the conversation recording.
  *
  * @param request DescribeRecordingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -829,7 +840,7 @@ DescribeRecordingResponse Client::describeRecordingWithOptions(const DescribeRec
 }
 
 /**
- * @summary Retrieves the recording of a conversation.
+ * @summary Retrieves the conversation recording.
  *
  * @param request DescribeRecordingRequest
  * @return DescribeRecordingResponse
@@ -1571,6 +1582,10 @@ ModifyAsrConfigResponse Client::modifyAsrConfigWithOptions(const ModifyAsrConfig
     query["AsrClassVocabularyId"] = request.getAsrClassVocabularyId();
   }
 
+  if (!!request.hasAsrContextEnabled()) {
+    query["AsrContextEnabled"] = request.getAsrContextEnabled();
+  }
+
   if (!!request.hasAsrCustomizationId()) {
     query["AsrCustomizationId"] = request.getAsrCustomizationId();
   }
@@ -1690,7 +1705,7 @@ ModifyGreetingConfigResponse Client::modifyGreetingConfig(const ModifyGreetingCo
 }
 
 /**
- * @summary Modify an instance.
+ * @summary Modifies an instance.
  *
  * @param request ModifyInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1715,6 +1730,14 @@ ModifyInstanceResponse Client::modifyInstanceWithOptions(const ModifyInstanceReq
     query["Name"] = request.getName();
   }
 
+  if (!!request.hasSharedConcurrencyEnabled()) {
+    query["SharedConcurrencyEnabled"] = request.getSharedConcurrencyEnabled();
+  }
+
+  if (!!request.hasSharedHybridConcurrencyEnabled()) {
+    query["SharedHybridConcurrencyEnabled"] = request.getSharedHybridConcurrencyEnabled();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -1733,7 +1756,7 @@ ModifyInstanceResponse Client::modifyInstanceWithOptions(const ModifyInstanceReq
 }
 
 /**
- * @summary Modify an instance.
+ * @summary Modifies an instance.
  *
  * @param request ModifyInstanceRequest
  * @return ModifyInstanceResponse

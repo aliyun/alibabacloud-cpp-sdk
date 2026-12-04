@@ -142,7 +142,7 @@ namespace Models
   protected:
     // The AccessKey ID of the namespace.
     shared_ptr<string> accessKey_ {};
-    // The AppKey of the third-party voice configuration.
+    // The AppKey for the third-party speech configuration.
     shared_ptr<string> appKey_ {};
     // The TTS engine.
     shared_ptr<string> engine_ {};
@@ -152,7 +152,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The NLS service type.
     shared_ptr<string> nlsServiceType_ {};
+    // The pitch.
     shared_ptr<string> pitchRate_ {};
     // The AccessKey secret.
     shared_ptr<string> secretKey_ {};
@@ -160,7 +162,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> speechRate_ {};
-    // The audition text.
+    // The text to be previewed.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};

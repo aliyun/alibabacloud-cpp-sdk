@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the newly created intelligent navigation scenario.
     shared_ptr<string> instanceId_ {};
-    // The request ID.
+    // The ID of the request. You can use the ID to locate and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

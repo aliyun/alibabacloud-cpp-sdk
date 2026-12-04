@@ -45,6 +45,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AppKey, appKey_);
         DARABONBA_PTR_TO_JSON(AsrAcousticModelId, asrAcousticModelId_);
         DARABONBA_PTR_TO_JSON(AsrClassVocabularyId, asrClassVocabularyId_);
+        DARABONBA_PTR_TO_JSON(AsrContextEnabled, asrContextEnabled_);
         DARABONBA_PTR_TO_JSON(AsrCustomizationId, asrCustomizationId_);
         DARABONBA_PTR_TO_JSON(AsrOverrides, asrOverrides_);
         DARABONBA_PTR_TO_JSON(AsrOverridesUuid, asrOverridesUuid_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AppKey, appKey_);
         DARABONBA_PTR_FROM_JSON(AsrAcousticModelId, asrAcousticModelId_);
         DARABONBA_PTR_FROM_JSON(AsrClassVocabularyId, asrClassVocabularyId_);
+        DARABONBA_PTR_FROM_JSON(AsrContextEnabled, asrContextEnabled_);
         DARABONBA_PTR_FROM_JSON(AsrCustomizationId, asrCustomizationId_);
         DARABONBA_PTR_FROM_JSON(AsrOverrides, asrOverrides_);
         DARABONBA_PTR_FROM_JSON(AsrOverridesUuid, asrOverridesUuid_);
@@ -77,8 +79,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->appKey_ == nullptr
-        && this->asrAcousticModelId_ == nullptr && this->asrClassVocabularyId_ == nullptr && this->asrCustomizationId_ == nullptr && this->asrOverrides_ == nullptr && this->asrOverridesUuid_ == nullptr
-        && this->asrVocabularyId_ == nullptr && this->engine_ == nullptr && this->engineXufei_ == nullptr && this->nlsServiceType_ == nullptr; };
+        && this->asrAcousticModelId_ == nullptr && this->asrClassVocabularyId_ == nullptr && this->asrContextEnabled_ == nullptr && this->asrCustomizationId_ == nullptr && this->asrOverrides_ == nullptr
+        && this->asrOverridesUuid_ == nullptr && this->asrVocabularyId_ == nullptr && this->engine_ == nullptr && this->engineXufei_ == nullptr && this->nlsServiceType_ == nullptr; };
       // appKey Field Functions 
       bool hasAppKey() const { return this->appKey_ != nullptr;};
       void deleteAppKey() { this->appKey_ = nullptr;};
@@ -98,6 +100,13 @@ namespace Models
       void deleteAsrClassVocabularyId() { this->asrClassVocabularyId_ = nullptr;};
       inline string getAsrClassVocabularyId() const { DARABONBA_PTR_GET_DEFAULT(asrClassVocabularyId_, "") };
       inline Data& setAsrClassVocabularyId(string asrClassVocabularyId) { DARABONBA_PTR_SET_VALUE(asrClassVocabularyId_, asrClassVocabularyId) };
+
+
+      // asrContextEnabled Field Functions 
+      bool hasAsrContextEnabled() const { return this->asrContextEnabled_ != nullptr;};
+      void deleteAsrContextEnabled() { this->asrContextEnabled_ = nullptr;};
+      inline string getAsrContextEnabled() const { DARABONBA_PTR_GET_DEFAULT(asrContextEnabled_, "") };
+      inline Data& setAsrContextEnabled(string asrContextEnabled) { DARABONBA_PTR_SET_VALUE(asrContextEnabled_, asrContextEnabled) };
 
 
       // asrCustomizationId Field Functions 
@@ -152,20 +161,23 @@ namespace Models
     protected:
       // The engine.
       shared_ptr<string> appKey_ {};
-      // The ASR acoustic model ID.
+      // The ID of the ASR acoustic model.
       shared_ptr<string> asrAcousticModelId_ {};
-      // The ASR hotword ID.
+      // The ID of the ASR class hotword.
       shared_ptr<string> asrClassVocabularyId_ {};
-      // The ASR dataset ID.
+      // Indicates whether the ASR context is enabled.
+      shared_ptr<string> asrContextEnabled_ {};
+      // The ID of the ASR dataset.
       shared_ptr<string> asrCustomizationId_ {};
+      // The ASR error correction dictionary.
       shared_ptr<string> asrOverrides_ {};
-      // The ASR correction dictionary ID.
+      // The ID of the ASR error correction dictionary.
       shared_ptr<string> asrOverridesUuid_ {};
       // The hotword ID. You can view the ASR hotword ID on the [ASR Hotword Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
       shared_ptr<string> asrVocabularyId_ {};
       // The speech engine.
       shared_ptr<string> engine_ {};
-      // The iFLYTEK engine parameters.
+      // The parameters of the iFLYTEK engine.
       shared_ptr<string> engineXufei_ {};
       // NluServiceType
       shared_ptr<string> nlsServiceType_ {};
@@ -228,7 +240,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

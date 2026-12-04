@@ -46,11 +46,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_TO_JSON(MaxAvailableConcurrency, maxAvailableConcurrency_);
         DARABONBA_PTR_TO_JSON(ModifyTime, modifyTime_);
         DARABONBA_PTR_TO_JSON(ModifyUserName, modifyUserName_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(NluServiceParamsJson, nluServiceParamsJson_);
         DARABONBA_PTR_TO_JSON(Numbers, numbers_);
+        DARABONBA_PTR_TO_JSON(SharedConcurrencyEnabled, sharedConcurrencyEnabled_);
+        DARABONBA_PTR_TO_JSON(SharedHybridConcurrencyEnabled, sharedHybridConcurrencyEnabled_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(UnionInstanceId, unionInstanceId_);
         DARABONBA_PTR_TO_JSON(UnionSource, unionSource_);
@@ -61,11 +64,14 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_FROM_JSON(MaxAvailableConcurrency, maxAvailableConcurrency_);
         DARABONBA_PTR_FROM_JSON(ModifyTime, modifyTime_);
         DARABONBA_PTR_FROM_JSON(ModifyUserName, modifyUserName_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(NluServiceParamsJson, nluServiceParamsJson_);
         DARABONBA_PTR_FROM_JSON(Numbers, numbers_);
+        DARABONBA_PTR_FROM_JSON(SharedConcurrencyEnabled, sharedConcurrencyEnabled_);
+        DARABONBA_PTR_FROM_JSON(SharedHybridConcurrencyEnabled, sharedHybridConcurrencyEnabled_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(UnionInstanceId, unionInstanceId_);
         DARABONBA_PTR_FROM_JSON(UnionSource, unionSource_);
@@ -82,9 +88,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->applicableOperations_ == nullptr
-        && this->concurrency_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->modifyTime_ == nullptr
-        && this->modifyUserName_ == nullptr && this->name_ == nullptr && this->nluServiceParamsJson_ == nullptr && this->numbers_ == nullptr && this->status_ == nullptr
-        && this->unionInstanceId_ == nullptr && this->unionSource_ == nullptr; };
+        && this->concurrency_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->maxAvailableConcurrency_ == nullptr
+        && this->modifyTime_ == nullptr && this->modifyUserName_ == nullptr && this->name_ == nullptr && this->nluServiceParamsJson_ == nullptr && this->numbers_ == nullptr
+        && this->sharedConcurrencyEnabled_ == nullptr && this->sharedHybridConcurrencyEnabled_ == nullptr && this->status_ == nullptr && this->unionInstanceId_ == nullptr && this->unionSource_ == nullptr; };
       // applicableOperations Field Functions 
       bool hasApplicableOperations() const { return this->applicableOperations_ != nullptr;};
       void deleteApplicableOperations() { this->applicableOperations_ = nullptr;};
@@ -120,6 +126,13 @@ namespace Models
       void deleteInstanceId() { this->instanceId_ = nullptr;};
       inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
       inline Instances& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
+      // maxAvailableConcurrency Field Functions 
+      bool hasMaxAvailableConcurrency() const { return this->maxAvailableConcurrency_ != nullptr;};
+      void deleteMaxAvailableConcurrency() { this->maxAvailableConcurrency_ = nullptr;};
+      inline int64_t getMaxAvailableConcurrency() const { DARABONBA_PTR_GET_DEFAULT(maxAvailableConcurrency_, 0L) };
+      inline Instances& setMaxAvailableConcurrency(int64_t maxAvailableConcurrency) { DARABONBA_PTR_SET_VALUE(maxAvailableConcurrency_, maxAvailableConcurrency) };
 
 
       // modifyTime Field Functions 
@@ -159,6 +172,20 @@ namespace Models
       inline Instances& setNumbers(vector<string> && numbers) { DARABONBA_PTR_SET_RVALUE(numbers_, numbers) };
 
 
+      // sharedConcurrencyEnabled Field Functions 
+      bool hasSharedConcurrencyEnabled() const { return this->sharedConcurrencyEnabled_ != nullptr;};
+      void deleteSharedConcurrencyEnabled() { this->sharedConcurrencyEnabled_ = nullptr;};
+      inline bool getSharedConcurrencyEnabled() const { DARABONBA_PTR_GET_DEFAULT(sharedConcurrencyEnabled_, false) };
+      inline Instances& setSharedConcurrencyEnabled(bool sharedConcurrencyEnabled) { DARABONBA_PTR_SET_VALUE(sharedConcurrencyEnabled_, sharedConcurrencyEnabled) };
+
+
+      // sharedHybridConcurrencyEnabled Field Functions 
+      bool hasSharedHybridConcurrencyEnabled() const { return this->sharedHybridConcurrencyEnabled_ != nullptr;};
+      void deleteSharedHybridConcurrencyEnabled() { this->sharedHybridConcurrencyEnabled_ = nullptr;};
+      inline bool getSharedHybridConcurrencyEnabled() const { DARABONBA_PTR_GET_DEFAULT(sharedHybridConcurrencyEnabled_, false) };
+      inline Instances& setSharedHybridConcurrencyEnabled(bool sharedHybridConcurrencyEnabled) { DARABONBA_PTR_SET_VALUE(sharedHybridConcurrencyEnabled_, sharedHybridConcurrencyEnabled) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -181,7 +208,7 @@ namespace Models
 
 
     protected:
-      // The list of applicable operations for the instance.
+      // The list of available operations for the instance.
       shared_ptr<vector<string>> applicableOperations_ {};
       // The concurrency.
       shared_ptr<int64_t> concurrency_ {};
@@ -191,24 +218,27 @@ namespace Models
       shared_ptr<string> description_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The modification time.
+      // The configured concurrency upper limit for the navigation instance. The value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency. This value does not represent the real-time remaining concurrency. If the upper-level concurrency configuration is insufficient to cover the configured guaranteed concurrency, this parameter returns -1.
+      shared_ptr<int64_t> maxAvailableConcurrency_ {};
+      // The update time.
       shared_ptr<int64_t> modifyTime_ {};
-      // The operator who performed the operation.
+      // The operator.
       shared_ptr<string> modifyUserName_ {};
       // The name.
       shared_ptr<string> name_ {};
-      // The large language model service parameters in JSON format.
+      // The JSON string of large language model service parameters.
       shared_ptr<string> nluServiceParamsJson_ {};
       // The list of inbound numbers.
       shared_ptr<vector<string>> numbers_ {};
+      // Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. A value of true indicates that the navigation instance is allowed to use the shared concurrency. A value of false indicates that the navigation instance does not use the shared concurrency.
+      shared_ptr<bool> sharedConcurrencyEnabled_ {};
+      // Specifies whether the navigation instance is allowed to use the hybrid billing shared concurrency. This parameter returns true only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, this parameter returns false.
+      shared_ptr<bool> sharedHybridConcurrencyEnabled_ {};
       // The instance status.
       shared_ptr<string> status_ {};
-      // The instance ID.
-      // 
-      // 
-      // > When UnionSource is set to CCC, UnionInstanceId is set to the instance ID of Cloud Call Center.
+      // The instance ID. If UnionSource is set to CCC, this parameter indicates the ID of the Cloud Call Center instance.
       shared_ptr<string> unionInstanceId_ {};
-      // The source.
+      // The source. Valid values:
       // 
       // - CCC: Cloud Call Center.
       shared_ptr<string> unionSource_ {};

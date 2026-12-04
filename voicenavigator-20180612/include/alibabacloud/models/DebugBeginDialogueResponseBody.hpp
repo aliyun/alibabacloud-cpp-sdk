@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The action to perform.
+    // The action instruction.
     shared_ptr<string> action_ {};
-    // The action parameters.
+    // The parameters of the action instruction.
     shared_ptr<string> actionParams_ {};
-    // Specifies whether the Interactive Voice Response (IVR) broadcast can be interrupted.
+    // Indicates whether the IVR announcement can be interrupted.
     shared_ptr<bool> interruptible_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The broadcast content.
+    // The announcement content.
     shared_ptr<string> textResponse_ {};
   };
 

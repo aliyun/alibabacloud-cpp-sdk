@@ -1,3 +1,16 @@
+2026-12-04 Version: 2.0.7
+- Update API DescribeInstance: add response parameters Body.MaxAvailableConcurrency.
+- Update API DescribeInstance: add response parameters Body.SharedConcurrencyEnabled.
+- Update API DescribeInstance: add response parameters Body.SharedHybridConcurrencyEnabled.
+- Update API GetAsrConfig: add response parameters Body.Data.AsrContextEnabled.
+- Update API ListInstances: add response parameters Body.Instances.$.MaxAvailableConcurrency.
+- Update API ListInstances: add response parameters Body.Instances.$.SharedConcurrencyEnabled.
+- Update API ListInstances: add response parameters Body.Instances.$.SharedHybridConcurrencyEnabled.
+- Update API ModifyAsrConfig: add request parameters AsrContextEnabled.
+- Update API ModifyInstance: add request parameters SharedConcurrencyEnabled.
+- Update API ModifyInstance: add request parameters SharedHybridConcurrencyEnabled.
+
+
 2026-10-12 Version: 2.0.6
 - Update API ListConversations: add response parameters Body.Conversations.$.Voice.
 

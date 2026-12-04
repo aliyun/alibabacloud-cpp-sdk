@@ -114,27 +114,27 @@ namespace Models
   protected:
     // The list of digital employee scenario IDs.
     shared_ptr<string> instanceIdListJsonString_ {};
-    // The scenario name used as a filter condition.
+    // The filter condition for the scenario name.
     shared_ptr<string> name_ {};
-    // The NLU type used to filter by dialog capability source. If this parameter is not specified, all types are selected.
+    // The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:
     // 
-    //  * MANAGED: managed (deprecated).
+    // - MANAGED: Managed. **[Deprecated]**
     // 
-    //  * AUTHORIZED: authorized. In the public cloud, this refers to Chatbot service.
+    // - AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.
     // 
-    //  * PROVIDED: private. Configured by specifying the AccessKey ID, AccessKey Secret, and chatEndpoint in the O&M console.
-    // * CCC_AUTHORIZED: uses a Chatbot authorized by Cloud Call Center.
+    // - PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&M console.
     // 
-    // * CCC_FUNCTION: uses Alibaba Cloud Function Compute.
+    // - CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.
     // 
-    // * SSE_FUNCTION: uses a streaming function service. Function Compute that supports SSE, used to connect to third-party large language model chatbots.
+    // - CCC_FUNCTION: Alibaba Cloud Function Compute.
     // 
+    // - SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.
     // 
-    // * PROMPTS: connects to Qwen foundation models.
+    // - PROMPTS: Integrated with foundation models such as Qwen.
     // 
-    // * LOCAL: private cloud, local Chatbot.
+    // - LOCAL: Apsara Stack. Local Chatbot.
     shared_ptr<string> nluServiceTypeListJsonString_ {};
-    // The inbound number used as a filter condition.
+    // The filter condition for the inbound number.
     shared_ptr<string> number_ {};
     // The page number.
     // 
@@ -144,16 +144,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The scenario status used as a filter condition. If this parameter is not specified, all statuses are selected.
-    // * DISABLED: offline.
-    // * PUBLISHED: published.
+    // The filter condition for the current scenario status. If you do not specify this parameter, all statuses are selected by default. Valid values:
+    // - DISABLED: Offline.
+    // - PUBLISHED: Published.
     shared_ptr<string> status_ {};
-    // The instance ID.
-    // 
-    // > When UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.
+    // The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.
     shared_ptr<string> unionInstanceId_ {};
-    // The source.
-    // * CCC: Cloud Call Center.
+    // The source. Valid values:
+    // - CCC: Cloud Call Center.
     shared_ptr<string> unionSource_ {};
   };
 

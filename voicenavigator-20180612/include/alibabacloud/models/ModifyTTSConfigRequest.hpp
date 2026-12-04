@@ -158,29 +158,31 @@ namespace Models
 
 
   protected:
-    // The personalized custom voice ID.
+    // The custom voice ID.
     shared_ptr<string> aliCustomizedVoice_ {};
-    // The AppKey of the third-party voice configuration.
+    // The AppKey for the third-party voice configuration.
     shared_ptr<string> appKey_ {};
+    // The background music name.
     shared_ptr<string> backgroundMusicName_ {};
     // The TTS engine.
     shared_ptr<string> engine_ {};
     // The iFLYTEK engine parameters.
     shared_ptr<string> engineXunfei_ {};
+    // The TTS extended parameters.
     shared_ptr<string> extParams_ {};
     // The scenario ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The TTS service invoke type.
+    // The type used to invoke the TTS service.
     shared_ptr<string> nlsServiceType_ {};
     // The pitch rate.
     shared_ptr<string> pitchRate_ {};
     // The speech rate.
     shared_ptr<string> speechRate_ {};
-    // The TTS error correction dictionary.
+    // The TTS correction dictionary.
     shared_ptr<string> ttsOverrides_ {};
-    // The TTS error correction dictionary ID.
+    // The TTS correction dictionary ID.
     shared_ptr<string> ttsOverridesUuid_ {};
     // The voice.
     shared_ptr<string> voice_ {};
