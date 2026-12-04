@@ -89,9 +89,9 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query.
+    // The page number for paging.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of rows per page in a paged query. Default value: 20.
+    // The maximum number of rows per page for paging. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The skill channel.
     // 
@@ -99,7 +99,7 @@ namespace Models
     shared_ptr<string> skillChannel_ {};
     // The list of skill IDs.
     shared_ptr<vector<string>> skillIds_ {};
-    // The supply type.
+    // The supplier type.
     shared_ptr<string> supplierType_ {};
     // TagCodes
     shared_ptr<vector<string>> tagCodes_ {};

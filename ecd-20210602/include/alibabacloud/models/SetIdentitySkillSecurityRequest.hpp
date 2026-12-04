@@ -108,10 +108,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the skill installation permission. Valid values:
-    // 
-    // - true: enabled.
-    // - false: disabled.
+    // Specifies whether to enable skill installation permissions.
     // 
     // This parameter is required.
     shared_ptr<bool> enabled_ {};
@@ -119,10 +116,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<SetIdentitySkillSecurityRequest::IdentityIds>> identityIds_ {};
-    // The skill channel. Valid values:
-    // 
-    // - ENTERPRISE: enterprise edition.
-    // - BUSINESS: business edition.
+    // The skill channel.
     // 
     // This parameter is required.
     shared_ptr<string> skillChannel_ {};

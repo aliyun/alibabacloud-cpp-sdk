@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The unique ID of the skill.
+    // The unique identifier of the skill.
     shared_ptr<string> skillId_ {};
   };
 

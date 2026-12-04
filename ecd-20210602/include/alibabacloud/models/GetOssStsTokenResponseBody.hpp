@@ -96,13 +96,13 @@ namespace Models
   protected:
     // The AccessKey ID of the user.
     shared_ptr<string> accessKeyId_ {};
-    // The STS temporary AccessKey secret.
+    // The temporary STS AccessKey Secret.
     shared_ptr<string> accessKeySecret_ {};
-    // The logical OSS bucket name.
+    // The name of the logical OSS bucket.
     shared_ptr<string> bucket_ {};
     // The project storage path.
     shared_ptr<string> objectKeyPrefix_ {};
-    // The region to which the current OSS bucket belongs.
+    // The region of the current OSS bucket.
     shared_ptr<string> ossRegion_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

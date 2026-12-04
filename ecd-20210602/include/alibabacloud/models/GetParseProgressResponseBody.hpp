@@ -145,23 +145,23 @@ namespace Models
 
 
     protected:
+      // The skill description.
       shared_ptr<string> description_ {};
-      // The error code returned when an execution exception occurs.
+      // The error code returned when an exception occurs during execution.
       shared_ptr<string> errorCode_ {};
-      // The error message returned when an execution exception occurs.
+      // The error message returned when an exception occurs during execution.
       shared_ptr<string> errorMessage_ {};
+      // The list of environment variable names required by the skill.
       shared_ptr<vector<string>> requiredEnvVars_ {};
+      // Specifies whether the skill requires an API key.
       shared_ptr<bool> requiresApiKey_ {};
       // The name in the SKILL.md file.
       shared_ptr<string> skillName_ {};
-      // The skill slug identifier. This is user-defined and unique within the tenant dimension.
+      // The slug identifier of the skill. It is user-defined and unique within a tenant.
       shared_ptr<string> slug_ {};
-      // The task status. Valid values:
-      // - PARSING_METADATA: parsing in progress.
-      // - COMPLETED: completed.
-      // - FAILED: failed.
+      // The task status.
       shared_ptr<string> status_ {};
-      // The task key for parsing the skill package.
+      // The task key of the skill package parsing task.
       shared_ptr<string> taskKey_ {};
       // The version number.
       shared_ptr<string> version_ {};
@@ -186,7 +186,7 @@ namespace Models
 
 
   protected:
-    // The response data object for parsing the skill package.
+    // The response data object of the skill package parsing task.
     shared_ptr<GetParseProgressResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

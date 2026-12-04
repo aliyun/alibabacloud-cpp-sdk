@@ -124,7 +124,9 @@ namespace Models
 
 
       protected:
+        // The agent tag ID.
         shared_ptr<string> tagId_ {};
+        // The agent tag value.
         shared_ptr<string> tagValue_ {};
       };
 
@@ -212,12 +214,19 @@ namespace Models
 
 
       protected:
+        // The changelog of the skill version.
         shared_ptr<string> changeLog_ {};
+        // The creation time of the skill version.
         shared_ptr<int64_t> createdAt_ {};
+        // The publish status of the skill version.
         shared_ptr<string> publishStatus_ {};
+        // The reason for the security scan failure of the skill version.
         shared_ptr<string> securityScanFailReason_ {};
+        // The security scan score of the skill version.
         shared_ptr<int32_t> securityScanScore_ {};
+        // The security scan status of the skill version.
         shared_ptr<string> securityScanStatus_ {};
+        // The skill version number.
         shared_ptr<string> version_ {};
       };
 
@@ -356,9 +365,9 @@ namespace Models
       shared_ptr<string> apiKey_ {};
       // The author.
       shared_ptr<string> author_ {};
-      // The currently effective version number. If no version is effective, an empty value is returned.
+      // The current effective version number. If no effective version is available, an empty value is returned.
       shared_ptr<string> defaultVersion_ {};
-      // The skill description.
+      // The detailed description of the skill.
       shared_ptr<string> description_ {};
       // The display name.
       shared_ptr<string> displayName_ {};
@@ -374,15 +383,17 @@ namespace Models
       shared_ptr<string> skillId_ {};
       // The name in the SKILL.md file.
       shared_ptr<string> skillName_ {};
+      // The list of skill versions.
       shared_ptr<vector<Skills::SkillVersions>> skillVersions_ {};
-      // The skill slug identifier, which is user-defined and unique within the tenant dimension.
+      // The slug identifier of the skill, which is user-defined and unique within a tenant.
       shared_ptr<string> slug_ {};
-      // The source marketplace code.
+      // The code of the source market.
       shared_ptr<string> sourceMarket_ {};
-      // The source marketplace name.
+      // The name of the source market.
       shared_ptr<string> sourceMarketName_ {};
-      // The supply type.
+      // The supplier type.
       shared_ptr<string> supplierType_ {};
+      // The list of agent tags that support this skill.
       shared_ptr<vector<Skills::SupportAgentList>> supportAgentList_ {};
     };
 
@@ -416,7 +427,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of skill details.
     shared_ptr<vector<ListSkillsResponseBody::Skills>> skills_ {};
-    // The total number of query results.
+    // The total number of results.
     shared_ptr<int64_t> totalCount_ {};
   };
 

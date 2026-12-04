@@ -38,7 +38,7 @@ namespace Ecd20210602
       Models::CreateTenantSkillResponse createTenantSkill(const Models::CreateTenantSkillRequest &request);
 
       /**
-       * @summary Deletes skills in batches.
+       * @summary Deletes multiple skills.
        *
        * @param request DeleteTenantSkillsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace Ecd20210602
       Models::DeleteTenantSkillsResponse deleteTenantSkillsWithOptions(const Models::DeleteTenantSkillsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes skills in batches.
+       * @summary Deletes multiple skills.
        *
        * @param request DeleteTenantSkillsRequest
        * @return DeleteTenantSkillsResponse
@@ -55,9 +55,9 @@ namespace Ecd20210602
       Models::DeleteTenantSkillsResponse deleteTenantSkills(const Models::DeleteTenantSkillsRequest &request);
 
       /**
-       * @summary Retrieves a temporary OSS token for authentication.
+       * @summary Retrieves temporary OSS token credentials.
        *
-       * @description The obtained SecurityToken is valid for 15 minutes.
+       * @description The retrieved SecurityToken is valid for 15 minutes.
        *
        * @param request GetOssStsTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -66,9 +66,9 @@ namespace Ecd20210602
       Models::GetOssStsTokenResponse getOssStsTokenWithOptions(const Models::GetOssStsTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a temporary OSS token for authentication.
+       * @summary Retrieves temporary OSS token credentials.
        *
-       * @description The obtained SecurityToken is valid for 15 minutes.
+       * @description The retrieved SecurityToken is valid for 15 minutes.
        *
        * @param request GetOssStsTokenRequest
        * @return GetOssStsTokenResponse
@@ -97,9 +97,26 @@ namespace Ecd20210602
       Models::GetParseProgressResponse getParseProgress(const Models::GetParseProgressRequest &request);
 
       /**
-       * @summary Queries the list of identities for which security policies are enabled.
+       * @summary Queries a list of cloud desktops based on application control rules.
        *
-       * @description The resource type supports only cloud computers.
+       * @param request ListGlobalDesktopRuleRelRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListGlobalDesktopRuleRelResponse
+       */
+      Models::ListGlobalDesktopRuleRelResponse listGlobalDesktopRuleRelWithOptions(const Models::ListGlobalDesktopRuleRelRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a list of cloud desktops based on application control rules.
+       *
+       * @param request ListGlobalDesktopRuleRelRequest
+       * @return ListGlobalDesktopRuleRelResponse
+       */
+      Models::ListGlobalDesktopRuleRelResponse listGlobalDesktopRuleRel(const Models::ListGlobalDesktopRuleRelRequest &request);
+
+      /**
+       * @summary Queries the identities for which security policies are enabled.
+       *
+       * @description Only cloud desktops are supported as the resource type.
        *
        * @param request ListSecureSkillIdentitiesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -108,9 +125,9 @@ namespace Ecd20210602
       Models::ListSecureSkillIdentitiesResponse listSecureSkillIdentitiesWithOptions(const Models::ListSecureSkillIdentitiesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of identities for which security policies are enabled.
+       * @summary Queries the identities for which security policies are enabled.
        *
-       * @description The resource type supports only cloud computers.
+       * @description Only cloud desktops are supported as the resource type.
        *
        * @param request ListSecureSkillIdentitiesRequest
        * @return ListSecureSkillIdentitiesResponse
@@ -120,7 +137,7 @@ namespace Ecd20210602
       /**
        * @summary Queries the list of identities authorized for a skill.
        *
-       * @description Authorized objects support only cloud computers.
+       * @description Only cloud computers are supported as authorized objects.
        *
        * @param request ListSkillAuthedIdentitiesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -131,7 +148,7 @@ namespace Ecd20210602
       /**
        * @summary Queries the list of identities authorized for a skill.
        *
-       * @description Authorized objects support only cloud computers.
+       * @description Only cloud computers are supported as authorized objects.
        *
        * @param request ListSkillAuthedIdentitiesRequest
        * @return ListSkillAuthedIdentitiesResponse
@@ -139,7 +156,7 @@ namespace Ecd20210602
       Models::ListSkillAuthedIdentitiesResponse listSkillAuthedIdentities(const Models::ListSkillAuthedIdentitiesRequest &request);
 
       /**
-       * @summary Queries the list of skills.
+       * @summary Queries a list of skills.
        *
        * @param request ListSkillsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -148,7 +165,7 @@ namespace Ecd20210602
       Models::ListSkillsResponse listSkillsWithOptions(const Models::ListSkillsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of skills.
+       * @summary Queries a list of skills.
        *
        * @param request ListSkillsRequest
        * @return ListSkillsResponse
@@ -158,12 +175,12 @@ namespace Ecd20210602
       /**
        * @summary Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
        *
-       * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
-       * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+       * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+       * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
        * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
        * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
        * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
-       * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+       * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
        * - **Optional information**: Information such as timestamps may be empty.
        * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
        *
@@ -176,12 +193,12 @@ namespace Ecd20210602
       /**
        * @summary Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
        *
-       * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
-       * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+       * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+       * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
        * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
        * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
        * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
-       * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+       * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
        * - **Optional information**: Information such as timestamps may be empty.
        * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
        *
@@ -208,9 +225,9 @@ namespace Ecd20210602
       Models::ParseSkillPackageResponse parseSkillPackage(const Models::ParseSkillPackageRequest &request);
 
       /**
-       * @summary Sets skill permissions for an identity.
+       * @summary Configures skill authorization for identities.
        *
-       * @description The authorized object supports only cloud computers.
+       * @description Only cloud computers are supported as authorization objects.
        *
        * @param request SetIdentitySkillAuthRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -219,9 +236,9 @@ namespace Ecd20210602
       Models::SetIdentitySkillAuthResponse setIdentitySkillAuthWithOptions(const Models::SetIdentitySkillAuthRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets skill permissions for an identity.
+       * @summary Configures skill authorization for identities.
        *
-       * @description The authorized object supports only cloud computers.
+       * @description Only cloud computers are supported as authorization objects.
        *
        * @param request SetIdentitySkillAuthRequest
        * @return SetIdentitySkillAuthResponse
@@ -229,7 +246,7 @@ namespace Ecd20210602
       Models::SetIdentitySkillAuthResponse setIdentitySkillAuth(const Models::SetIdentitySkillAuthRequest &request);
 
       /**
-       * @summary Sets the security policy for identity skills.
+       * @summary Configures the identity skill security policy.
        *
        * @description The resource type supports only cloud computers.
        *
@@ -240,7 +257,7 @@ namespace Ecd20210602
       Models::SetIdentitySkillSecurityResponse setIdentitySkillSecurityWithOptions(const Models::SetIdentitySkillSecurityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the security policy for identity skills.
+       * @summary Configures the identity skill security policy.
        *
        * @description The resource type supports only cloud computers.
        *
@@ -250,7 +267,7 @@ namespace Ecd20210602
       Models::SetIdentitySkillSecurityResponse setIdentitySkillSecurity(const Models::SetIdentitySkillSecurityRequest &request);
 
       /**
-       * @summary Sets the enabling status of skills at the tenant level.
+       * @summary Sets the enablement status of skills for a tenant.
        *
        * @param request SetTenantSkillEnabledRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -259,7 +276,7 @@ namespace Ecd20210602
       Models::SetTenantSkillEnabledResponse setTenantSkillEnabledWithOptions(const Models::SetTenantSkillEnabledRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the enabling status of skills at the tenant level.
+       * @summary Sets the enablement status of skills for a tenant.
        *
        * @param request SetTenantSkillEnabledRequest
        * @return SetTenantSkillEnabledResponse

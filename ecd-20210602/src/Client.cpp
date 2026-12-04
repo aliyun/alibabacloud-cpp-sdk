@@ -2,11 +2,13 @@
 #include <alibabacloud/Ecd20210602.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Ecd20210602::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Ecd20210602
 {
 
 AlibabaCloud::Ecd20210602::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "ecd";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("ecd", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -120,7 +125,7 @@ CreateTenantSkillResponse Client::createTenantSkill(const CreateTenantSkillReque
 }
 
 /**
- * @summary Deletes skills in batches.
+ * @summary Deletes multiple skills.
  *
  * @param request DeleteTenantSkillsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -155,7 +160,7 @@ DeleteTenantSkillsResponse Client::deleteTenantSkillsWithOptions(const DeleteTen
 }
 
 /**
- * @summary Deletes skills in batches.
+ * @summary Deletes multiple skills.
  *
  * @param request DeleteTenantSkillsRequest
  * @return DeleteTenantSkillsResponse
@@ -166,9 +171,9 @@ DeleteTenantSkillsResponse Client::deleteTenantSkills(const DeleteTenantSkillsRe
 }
 
 /**
- * @summary Retrieves a temporary OSS token for authentication.
+ * @summary Retrieves temporary OSS token credentials.
  *
- * @description The obtained SecurityToken is valid for 15 minutes.
+ * @description The retrieved SecurityToken is valid for 15 minutes.
  *
  * @param request GetOssStsTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -199,9 +204,9 @@ GetOssStsTokenResponse Client::getOssStsTokenWithOptions(const GetOssStsTokenReq
 }
 
 /**
- * @summary Retrieves a temporary OSS token for authentication.
+ * @summary Retrieves temporary OSS token credentials.
  *
- * @description The obtained SecurityToken is valid for 15 minutes.
+ * @description The retrieved SecurityToken is valid for 15 minutes.
  *
  * @param request GetOssStsTokenRequest
  * @return GetOssStsTokenResponse
@@ -258,9 +263,87 @@ GetParseProgressResponse Client::getParseProgress(const GetParseProgressRequest 
 }
 
 /**
- * @summary Queries the list of identities for which security policies are enabled.
+ * @summary Queries a list of cloud desktops based on application control rules.
  *
- * @description The resource type supports only cloud computers.
+ * @param request ListGlobalDesktopRuleRelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGlobalDesktopRuleRelResponse
+ */
+ListGlobalDesktopRuleRelResponse Client::listGlobalDesktopRuleRelWithOptions(const ListGlobalDesktopRuleRelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasBizRegionId()) {
+    body["BizRegionId"] = request.getBizRegionId();
+  }
+
+  if (!!request.hasBound()) {
+    body["Bound"] = request.getBound();
+  }
+
+  if (!!request.hasBusinessChannel()) {
+    body["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasDesktopId()) {
+    body["DesktopId"] = request.getDesktopId();
+  }
+
+  if (!!request.hasDesktopName()) {
+    body["DesktopName"] = request.getDesktopName();
+  }
+
+  if (!!request.hasDesktopStatus()) {
+    body["DesktopStatus"] = request.getDesktopStatus();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRuleId()) {
+    body["RuleId"] = request.getRuleId();
+  }
+
+  if (!!request.hasRuleType()) {
+    body["RuleType"] = request.getRuleType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListGlobalDesktopRuleRel"},
+    {"version" , "2021-06-02"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGlobalDesktopRuleRelResponse>();
+}
+
+/**
+ * @summary Queries a list of cloud desktops based on application control rules.
+ *
+ * @param request ListGlobalDesktopRuleRelRequest
+ * @return ListGlobalDesktopRuleRelResponse
+ */
+ListGlobalDesktopRuleRelResponse Client::listGlobalDesktopRuleRel(const ListGlobalDesktopRuleRelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGlobalDesktopRuleRelWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the identities for which security policies are enabled.
+ *
+ * @description Only cloud desktops are supported as the resource type.
  *
  * @param request ListSecureSkillIdentitiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -299,9 +382,9 @@ ListSecureSkillIdentitiesResponse Client::listSecureSkillIdentitiesWithOptions(c
 }
 
 /**
- * @summary Queries the list of identities for which security policies are enabled.
+ * @summary Queries the identities for which security policies are enabled.
  *
- * @description The resource type supports only cloud computers.
+ * @description Only cloud desktops are supported as the resource type.
  *
  * @param request ListSecureSkillIdentitiesRequest
  * @return ListSecureSkillIdentitiesResponse
@@ -314,7 +397,7 @@ ListSecureSkillIdentitiesResponse Client::listSecureSkillIdentities(const ListSe
 /**
  * @summary Queries the list of identities authorized for a skill.
  *
- * @description Authorized objects support only cloud computers.
+ * @description Only cloud computers are supported as authorized objects.
  *
  * @param request ListSkillAuthedIdentitiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -359,7 +442,7 @@ ListSkillAuthedIdentitiesResponse Client::listSkillAuthedIdentitiesWithOptions(c
 /**
  * @summary Queries the list of identities authorized for a skill.
  *
- * @description Authorized objects support only cloud computers.
+ * @description Only cloud computers are supported as authorized objects.
  *
  * @param request ListSkillAuthedIdentitiesRequest
  * @return ListSkillAuthedIdentitiesResponse
@@ -370,7 +453,7 @@ ListSkillAuthedIdentitiesResponse Client::listSkillAuthedIdentities(const ListSk
 }
 
 /**
- * @summary Queries the list of skills.
+ * @summary Queries a list of skills.
  *
  * @param request ListSkillsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -421,7 +504,7 @@ ListSkillsResponse Client::listSkillsWithOptions(const ListSkillsRequest &reques
 }
 
 /**
- * @summary Queries the list of skills.
+ * @summary Queries a list of skills.
  *
  * @param request ListSkillsRequest
  * @return ListSkillsResponse
@@ -434,12 +517,12 @@ ListSkillsResponse Client::listSkills(const ListSkillsRequest &request) {
 /**
  * @summary Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
  *
- * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
- * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+ * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+ * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
  * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
  * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
  * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
- * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+ * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
  * - **Optional information**: Information such as timestamps may be empty.
  * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
  *
@@ -452,6 +535,10 @@ ListTenantAppResponse Client::listTenantAppWithOptions(const ListTenantAppReques
   json query = {};
   if (!!request.hasKeyName()) {
     query["KeyName"] = request.getKeyName();
+  }
+
+  if (!!request.hasOsType()) {
+    query["OsType"] = request.getOsType();
   }
 
   if (!!request.hasPageNumber()) {
@@ -486,12 +573,12 @@ ListTenantAppResponse Client::listTenantAppWithOptions(const ListTenantAppReques
 /**
  * @summary Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
  *
- * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
- * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+ * @description The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+ * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
  * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
  * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
  * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
- * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+ * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
  * - **Optional information**: Information such as timestamps may be empty.
  * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
  *
@@ -550,9 +637,9 @@ ParseSkillPackageResponse Client::parseSkillPackage(const ParseSkillPackageReque
 }
 
 /**
- * @summary Sets skill permissions for an identity.
+ * @summary Configures skill authorization for identities.
  *
- * @description The authorized object supports only cloud computers.
+ * @description Only cloud computers are supported as authorization objects.
  *
  * @param request SetIdentitySkillAuthRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -599,9 +686,9 @@ SetIdentitySkillAuthResponse Client::setIdentitySkillAuthWithOptions(const SetId
 }
 
 /**
- * @summary Sets skill permissions for an identity.
+ * @summary Configures skill authorization for identities.
  *
- * @description The authorized object supports only cloud computers.
+ * @description Only cloud computers are supported as authorization objects.
  *
  * @param request SetIdentitySkillAuthRequest
  * @return SetIdentitySkillAuthResponse
@@ -612,7 +699,7 @@ SetIdentitySkillAuthResponse Client::setIdentitySkillAuth(const SetIdentitySkill
 }
 
 /**
- * @summary Sets the security policy for identity skills.
+ * @summary Configures the identity skill security policy.
  *
  * @description The resource type supports only cloud computers.
  *
@@ -653,7 +740,7 @@ SetIdentitySkillSecurityResponse Client::setIdentitySkillSecurityWithOptions(con
 }
 
 /**
- * @summary Sets the security policy for identity skills.
+ * @summary Configures the identity skill security policy.
  *
  * @description The resource type supports only cloud computers.
  *
@@ -666,7 +753,7 @@ SetIdentitySkillSecurityResponse Client::setIdentitySkillSecurity(const SetIdent
 }
 
 /**
- * @summary Sets the enabling status of skills at the tenant level.
+ * @summary Sets the enablement status of skills for a tenant.
  *
  * @param request SetTenantSkillEnabledRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -705,7 +792,7 @@ SetTenantSkillEnabledResponse Client::setTenantSkillEnabledWithOptions(const Set
 }
 
 /**
- * @summary Sets the enabling status of skills at the tenant level.
+ * @summary Sets the enablement status of skills for a tenant.
  *
  * @param request SetTenantSkillEnabledRequest
  * @return SetTenantSkillEnabledResponse

@@ -123,7 +123,7 @@ namespace Models
   protected:
     // The API key of the skill.
     shared_ptr<string> apiKey_ {};
-    // The description of the skill. Maximum length: 500 characters.
+    // The detailed description of the skill. A maximum of 500 characters are supported.
     shared_ptr<string> description_ {};
     // The display name.
     shared_ptr<string> displayName_ {};
@@ -131,17 +131,15 @@ namespace Models
     shared_ptr<string> envVarsShrink_ {};
     // The icon parsing tag. This parameter is required when SkillIcon is specified.
     shared_ptr<string> iconETag_ {};
-    // The skill channel. Valid values:
-    // - ENTERPRISE: Enterprise Edition.
-    // - BUSINESS: Business Edition.
+    // The skill channel.
     shared_ptr<string> skillChannel_ {};
     // The skill icon.
     shared_ptr<string> skillIcon_ {};
     // The skill version.
     shared_ptr<string> skillVersion_ {};
-    // The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.
+    // The skill slug identifier, which is user-defined and unique at the tenant level.
     shared_ptr<string> slug_ {};
-    // The file parsing task key.
+    // The key of the file parsing task.
     shared_ptr<string> taskKey_ {};
   };
 

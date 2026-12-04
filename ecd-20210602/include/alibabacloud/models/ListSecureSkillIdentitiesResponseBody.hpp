@@ -64,7 +64,7 @@ namespace Models
     shared_ptr<vector<string>> identities_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -66,14 +66,11 @@ namespace Models
 
 
   protected:
-    // The current page number.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The skill channel. Valid values:
-    // 
-    // - ENTERPRISE: enterprise edition
-    // - BUSINESS: business edition
+    // The skill channel.
     // 
     // This parameter is required.
     shared_ptr<string> skillChannel_ {};

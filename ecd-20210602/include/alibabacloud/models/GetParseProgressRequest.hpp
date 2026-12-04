@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The task key for parsing the skill package.
+    // The task key of the skill package parsing task.
     // 
     // This parameter is required.
     shared_ptr<string> taskKey_ {};

@@ -51,9 +51,7 @@ namespace Models
 
 
   protected:
-    // The skill channel. Valid values:
-    // - ENTERPRISE: Enterprise edition.
-    // - BUSINESS: Business edition.
+    // The skill channel.
     shared_ptr<string> skillChannel_ {};
     // The list of skill IDs.
     shared_ptr<vector<string>> skillIds_ {};

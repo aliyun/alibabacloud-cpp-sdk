@@ -72,10 +72,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether automatic installation is enabled. Valid values:
-      // 
-      // - true: Automatic installation is enabled.
-      // - false: Automatic installation is disabled.
+      // Indicates whether automatic installation is enabled.
       shared_ptr<bool> autoInstall_ {};
       // The ID of the authorized object.
       shared_ptr<string> identityId_ {};
@@ -111,7 +108,7 @@ namespace Models
     shared_ptr<vector<ListSkillAuthedIdentitiesResponseBody::Identities>> identities_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

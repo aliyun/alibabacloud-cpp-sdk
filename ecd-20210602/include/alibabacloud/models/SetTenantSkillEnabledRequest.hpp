@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the skill.
+    // Specifies whether to enable the skills.
     shared_ptr<bool> enabled_ {};
     // The skill channel.
     shared_ptr<string> skillChannel_ {};

@@ -92,6 +92,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(OriginAppType, originAppType_);
         DARABONBA_PTR_TO_JSON(OriginalPrice, originalPrice_);
+        DARABONBA_PTR_TO_JSON(OsDistributions, osDistributions_);
         DARABONBA_PTR_TO_JSON(OsType, osType_);
         DARABONBA_PTR_TO_JSON(OwnerOs, ownerOs_);
         DARABONBA_PTR_TO_JSON(PaymentType, paymentType_);
@@ -165,6 +166,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(OriginAppType, originAppType_);
         DARABONBA_PTR_FROM_JSON(OriginalPrice, originalPrice_);
+        DARABONBA_PTR_FROM_JSON(OsDistributions, osDistributions_);
         DARABONBA_PTR_FROM_JSON(OsType, osType_);
         DARABONBA_PTR_FROM_JSON(OwnerOs, ownerOs_);
         DARABONBA_PTR_FROM_JSON(PaymentType, paymentType_);
@@ -214,12 +216,13 @@ namespace Models
         && this->iconUrlInternal_ == nullptr && this->id_ == nullptr && this->install_ == nullptr && this->installMode_ == nullptr && this->isAdmin_ == nullptr
         && this->isFree_ == nullptr && this->isGame_ == nullptr && this->isWhiteList_ == nullptr && this->itemCode_ == nullptr && this->labels_ == nullptr
         && this->licenseType_ == nullptr && this->manageCateEnName_ == nullptr && this->manageCateId_ == nullptr && this->manageCateName_ == nullptr && this->name_ == nullptr
-        && this->originAppType_ == nullptr && this->originalPrice_ == nullptr && this->osType_ == nullptr && this->ownerOs_ == nullptr && this->paymentType_ == nullptr
-        && this->price_ == nullptr && this->priority_ == nullptr && this->publishDate_ == nullptr && this->publishType_ == nullptr && this->sandboxMode_ == nullptr
-        && this->searchTag_ == nullptr && this->silenceDeleteFlag_ == nullptr && this->silenceDeleteParam_ == nullptr && this->silenceFlag_ == nullptr && this->silenceParam_ == nullptr
-        && this->size_ == nullptr && this->sourceType_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr && this->subAppType_ == nullptr
-        && this->subSourceType_ == nullptr && this->subscribeCount_ == nullptr && this->supplierId_ == nullptr && this->userTag_ == nullptr && this->version_ == nullptr
-        && this->versionName_ == nullptr && this->wamFileName_ == nullptr && this->wamFilePath_ == nullptr && this->wamFileRealName_ == nullptr && this->wamFileSize_ == nullptr; };
+        && this->originAppType_ == nullptr && this->originalPrice_ == nullptr && this->osDistributions_ == nullptr && this->osType_ == nullptr && this->ownerOs_ == nullptr
+        && this->paymentType_ == nullptr && this->price_ == nullptr && this->priority_ == nullptr && this->publishDate_ == nullptr && this->publishType_ == nullptr
+        && this->sandboxMode_ == nullptr && this->searchTag_ == nullptr && this->silenceDeleteFlag_ == nullptr && this->silenceDeleteParam_ == nullptr && this->silenceFlag_ == nullptr
+        && this->silenceParam_ == nullptr && this->size_ == nullptr && this->sourceType_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr
+        && this->subAppType_ == nullptr && this->subSourceType_ == nullptr && this->subscribeCount_ == nullptr && this->supplierId_ == nullptr && this->userTag_ == nullptr
+        && this->version_ == nullptr && this->versionName_ == nullptr && this->wamFileName_ == nullptr && this->wamFilePath_ == nullptr && this->wamFileRealName_ == nullptr
+        && this->wamFileSize_ == nullptr; };
       // adminTag Field Functions 
       bool hasAdminTag() const { return this->adminTag_ != nullptr;};
       void deleteAdminTag() { this->adminTag_ = nullptr;};
@@ -525,6 +528,15 @@ namespace Models
       inline Data& setOriginalPrice(double originalPrice) { DARABONBA_PTR_SET_VALUE(originalPrice_, originalPrice) };
 
 
+      // osDistributions Field Functions 
+      bool hasOsDistributions() const { return this->osDistributions_ != nullptr;};
+      void deleteOsDistributions() { this->osDistributions_ = nullptr;};
+      inline const vector<string> & getOsDistributions() const { DARABONBA_PTR_GET_CONST(osDistributions_, vector<string>) };
+      inline vector<string> getOsDistributions() { DARABONBA_PTR_GET(osDistributions_, vector<string>) };
+      inline Data& setOsDistributions(const vector<string> & osDistributions) { DARABONBA_PTR_SET_VALUE(osDistributions_, osDistributions) };
+      inline Data& setOsDistributions(vector<string> && osDistributions) { DARABONBA_PTR_SET_RVALUE(osDistributions_, osDistributions) };
+
+
       // osType Field Functions 
       bool hasOsType() const { return this->osType_ != nullptr;};
       void deleteOsType() { this->osType_ = nullptr;};
@@ -746,10 +758,10 @@ namespace Models
       shared_ptr<bool> autoInstallFlag_ {};
       // **[Deprecated]**
       shared_ptr<string> autoInstallType_ {};
-      // The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
+      // The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
       // - 0: Automatically install for all visible users or resource groups.
       // - 1: Automatically install for some visible users or resource groups.
-      // - 2: Disable automatic installation.
+      // - 2: Disable auto-installation.
       // - 99: Unknown policy.
       // 
       // This field describes the configuration scope and does not indicate that the installation has been completed on the endpoint.
@@ -802,11 +814,11 @@ namespace Models
       shared_ptr<bool> install_ {};
       // **[Deprecated]**
       shared_ptr<int32_t> installMode_ {};
-      // Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.
+      // Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.
       // 
       // Valid values:
-      // - true: Elevated privilege installation is configured.
-      // - false: Elevated privilege installation is not configured.
+      // - true: Privileged installation is configured.
+      // - false: Privileged installation is not configured.
       shared_ptr<bool> isAdmin_ {};
       // **[Deprecated]**
       shared_ptr<string> isFree_ {};
@@ -836,6 +848,8 @@ namespace Models
       shared_ptr<string> originAppType_ {};
       // **[Deprecated]**
       shared_ptr<double> originalPrice_ {};
+      // The distribution.
+      shared_ptr<vector<string>> osDistributions_ {};
       // The operating system type of the application.
       // 
       // Valid values:
@@ -854,7 +868,7 @@ namespace Models
       shared_ptr<int32_t> priority_ {};
       // The publish time of the application. The value is returned as a string with a time zone, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
       shared_ptr<string> publishDate_ {};
-      // The customer scope of the application.
+      // The target customer scope of the application.
       // 
       // Valid values:
       // - ENT: Enterprise.
@@ -869,39 +883,41 @@ namespace Models
       shared_ptr<int32_t> silenceDeleteFlag_ {};
       // **[Deprecated]**
       shared_ptr<string> silenceDeleteParam_ {};
-      // Indicates whether silent installtion is supported. Valid values:
-      // - 0: Not supported.
-      // - 1: Supported.
-      // 
-      // This field indicates the application capability and does not represent the actual installation execute result.
+      // Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.
       shared_ptr<int32_t> silenceFlag_ {};
-      // The silent installtion parameters, used by the corresponding installation flow.
+      // The silent installtion parameter, which is used in the corresponding installation flow.
       shared_ptr<string> silenceParam_ {};
       // The size of the installation package.
       shared_ptr<int64_t> size_ {};
-      // The application source. Valid values:
-      // - MARKET: Alibaba Cloud Marketplace application.
-      // - TENANT: Tenant-uploaded application.
-      // - UNKNOWN: Unknown source.
+      // The application source.
+      // 
+      // Valid values:
+      // - MARKET: marketplace application.
+      // - TENANT: tenant-uploaded application.
+      // - UNKNOWN: unknown source.
       shared_ptr<string> sourceType_ {};
-      // The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
+      // The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
       shared_ptr<string> startTime_ {};
-      // The application status. This field does not represent the installation status on the endpoint. Valid values:
+      // The application status. This field does not represent the installation status on the endpoint.
+      // 
+      // Valid values:
       // - NORMAL: Normal.
       // - DELETE: Deleted.
       // - UNCHECK: Not reviewed or not verified.
       // - DISABLE: All versions are unavailable.
       // - UNKNOWN: Unknown status.
       // 
-      // **The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
+      // **The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
       shared_ptr<string> status_ {};
       // **[Deprecated]**
       shared_ptr<string> subAppType_ {};
-      // The secondary source of the application. Valid values:
+      // The secondary source of the application.
+      // 
+      // Valid values:
       // - ALI_MARKET: Alibaba Cloud Marketplace.
-      // - ISV: Independent software vendor.
-      // - OPS: Operations channel.
-      // - UNKNOWN: Unknown source.
+      // - ISV: independent software vendor.
+      // - OPS: operations channel.
+      // - UNKNOWN: unknown source.
       shared_ptr<string> subSourceType_ {};
       // **[Deprecated]**
       shared_ptr<int64_t> subscribeCount_ {};
@@ -1000,17 +1016,19 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The description of the request processing result.
     shared_ptr<string> message_ {};
-    // The actual page number of the query.
+    // The actual query page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The actual number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request tracking ID. Provide this value when reporting issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was processed successfully. Valid values:
-    // - true: Succeeded.
-    // - false: Failed.
+    // Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.
     // 
-    // Refer to the corresponding field descriptions for specific business meanings.
+    // Valid values:
+    // - true
+    // - false
+    // 
+    // For specific business meanings, refer to the corresponding field descriptions.
     shared_ptr<bool> success_ {};
     // The total number of applications that match the filter conditions. This value is not equal to the length of the array on the current page.
     shared_ptr<int64_t> totalCount_ {};

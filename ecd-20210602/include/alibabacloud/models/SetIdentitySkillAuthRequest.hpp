@@ -76,7 +76,7 @@ namespace Models
 
 
     protected:
-      // The ID of the authorized object.
+      // The ID of the authorization object.
       // 
       // This parameter is required.
       shared_ptr<string> identityId_ {};
@@ -128,14 +128,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically install. Valid values:
-    // 
-    // - true: yes
-    // - false: no
+    // Specifies whether to enable automatic installation.
     // 
     // This parameter is required.
     shared_ptr<bool> autoInstall_ {};
-    // The list of authorized objects.
+    // The list of authorization objects.
     // 
     // This parameter is required.
     shared_ptr<vector<SetIdentitySkillAuthRequest::Identities>> identities_ {};
@@ -143,10 +140,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> operationType_ {};
-    // The skill channel. Valid values:
-    // 
-    // - ENTERPRISE: enterprise edition
-    // - BUSINESS: business edition
+    // The skill channel.
     // 
     // This parameter is required.
     shared_ptr<string> skillChannel_ {};

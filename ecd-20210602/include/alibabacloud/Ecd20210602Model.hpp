@@ -15,6 +15,9 @@
 #include <alibabacloud/models/GetParseProgressRequest.hpp>
 #include <alibabacloud/models/GetParseProgressResponseBody.hpp>
 #include <alibabacloud/models/GetParseProgressResponse.hpp>
+#include <alibabacloud/models/ListGlobalDesktopRuleRelRequest.hpp>
+#include <alibabacloud/models/ListGlobalDesktopRuleRelResponseBody.hpp>
+#include <alibabacloud/models/ListGlobalDesktopRuleRelResponse.hpp>
 #include <alibabacloud/models/ListSecureSkillIdentitiesRequest.hpp>
 #include <alibabacloud/models/ListSecureSkillIdentitiesResponseBody.hpp>
 #include <alibabacloud/models/ListSecureSkillIdentitiesResponse.hpp>
