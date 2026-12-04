@@ -33,12 +33,13 @@ namespace Models
     // captchaVerifyParam Field Functions 
     bool hasCaptchaVerifyParam() const { return this->captchaVerifyParam_ != nullptr;};
     void deleteCaptchaVerifyParam() { this->captchaVerifyParam_ = nullptr;};
-    inline string captchaVerifyParam() const { DARABONBA_PTR_GET_DEFAULT(captchaVerifyParam_, "") };
+    inline string getCaptchaVerifyParam() const { DARABONBA_PTR_GET_DEFAULT(captchaVerifyParam_, "") };
     inline VerifyCaptchaRequest& setCaptchaVerifyParam(string captchaVerifyParam) { DARABONBA_PTR_SET_VALUE(captchaVerifyParam_, captchaVerifyParam) };
 
 
   protected:
-    std::shared_ptr<string> captchaVerifyParam_ = nullptr;
+    // The verification parameter passed from the client.
+    shared_ptr<string> captchaVerifyParam_ {};
   };
 
   } // namespace Models

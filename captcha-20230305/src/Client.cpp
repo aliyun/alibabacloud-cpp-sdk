@@ -2,11 +2,13 @@
 #include <alibabacloud/Captcha20230305.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,7 +19,10 @@ namespace Captcha20230305
 {
 
 AlibabaCloud::Captcha20230305::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "";
+  this->_productId = "captcha";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("captcha", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -36,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 验证码验证
+ * @summary Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
  *
  * @param request VerifyCaptchaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -46,7 +51,7 @@ VerifyCaptchaResponse Client::verifyCaptchaWithOptions(const VerifyCaptchaReques
   request.validate();
   json query = {};
   if (!!request.hasCaptchaVerifyParam()) {
-    query["CaptchaVerifyParam"] = request.captchaVerifyParam();
+    query["CaptchaVerifyParam"] = request.getCaptchaVerifyParam();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -67,7 +72,7 @@ VerifyCaptchaResponse Client::verifyCaptchaWithOptions(const VerifyCaptchaReques
 }
 
 /**
- * @summary 验证码验证
+ * @summary Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
  *
  * @param request VerifyCaptchaRequest
  * @return VerifyCaptchaResponse
@@ -78,7 +83,7 @@ VerifyCaptchaResponse Client::verifyCaptcha(const VerifyCaptchaRequest &request)
 }
 
 /**
- * @summary 验证码验证
+ * @summary Intelligently verifies a CAPTCHA.
  *
  * @param request VerifyIntelligentCaptchaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -88,11 +93,11 @@ VerifyIntelligentCaptchaResponse Client::verifyIntelligentCaptchaWithOptions(con
   request.validate();
   json body = {};
   if (!!request.hasCaptchaVerifyParam()) {
-    body["CaptchaVerifyParam"] = request.captchaVerifyParam();
+    body["CaptchaVerifyParam"] = request.getCaptchaVerifyParam();
   }
 
   if (!!request.hasSceneId()) {
-    body["SceneId"] = request.sceneId();
+    body["SceneId"] = request.getSceneId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -113,7 +118,7 @@ VerifyIntelligentCaptchaResponse Client::verifyIntelligentCaptchaWithOptions(con
 }
 
 /**
- * @summary 验证码验证
+ * @summary Intelligently verifies a CAPTCHA.
  *
  * @param request VerifyIntelligentCaptchaRequest
  * @return VerifyIntelligentCaptchaResponse

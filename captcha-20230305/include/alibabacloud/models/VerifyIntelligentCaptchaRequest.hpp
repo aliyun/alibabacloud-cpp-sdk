@@ -32,24 +32,26 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->captchaVerifyParam_ == nullptr
-        && return this->sceneId_ == nullptr; };
+        && this->sceneId_ == nullptr; };
     // captchaVerifyParam Field Functions 
     bool hasCaptchaVerifyParam() const { return this->captchaVerifyParam_ != nullptr;};
     void deleteCaptchaVerifyParam() { this->captchaVerifyParam_ = nullptr;};
-    inline string captchaVerifyParam() const { DARABONBA_PTR_GET_DEFAULT(captchaVerifyParam_, "") };
+    inline string getCaptchaVerifyParam() const { DARABONBA_PTR_GET_DEFAULT(captchaVerifyParam_, "") };
     inline VerifyIntelligentCaptchaRequest& setCaptchaVerifyParam(string captchaVerifyParam) { DARABONBA_PTR_SET_VALUE(captchaVerifyParam_, captchaVerifyParam) };
 
 
     // sceneId Field Functions 
     bool hasSceneId() const { return this->sceneId_ != nullptr;};
     void deleteSceneId() { this->sceneId_ = nullptr;};
-    inline string sceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
     inline VerifyIntelligentCaptchaRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
 
 
   protected:
-    std::shared_ptr<string> captchaVerifyParam_ = nullptr;
-    std::shared_ptr<string> sceneId_ = nullptr;
+    // The verification parameter passed from the client.
+    shared_ptr<string> captchaVerifyParam_ {};
+    // The scene ID.
+    shared_ptr<string> sceneId_ {};
   };
 
   } // namespace Models

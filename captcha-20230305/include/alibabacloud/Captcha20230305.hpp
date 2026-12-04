@@ -21,7 +21,7 @@ namespace Captcha20230305
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary 验证码验证
+       * @summary Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
        *
        * @param request VerifyCaptchaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Captcha20230305
       Models::VerifyCaptchaResponse verifyCaptchaWithOptions(const Models::VerifyCaptchaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 验证码验证
+       * @summary Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
        *
        * @param request VerifyCaptchaRequest
        * @return VerifyCaptchaResponse
@@ -38,7 +38,7 @@ namespace Captcha20230305
       Models::VerifyCaptchaResponse verifyCaptcha(const Models::VerifyCaptchaRequest &request);
 
       /**
-       * @summary 验证码验证
+       * @summary Intelligently verifies a CAPTCHA.
        *
        * @param request VerifyIntelligentCaptchaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace Captcha20230305
       Models::VerifyIntelligentCaptchaResponse verifyIntelligentCaptchaWithOptions(const Models::VerifyIntelligentCaptchaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 验证码验证
+       * @summary Intelligently verifies a CAPTCHA.
        *
        * @param request VerifyIntelligentCaptchaRequest
        * @return VerifyIntelligentCaptchaResponse
