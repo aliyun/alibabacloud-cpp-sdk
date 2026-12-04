@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> aclType_ {};
-    // The language.
+    // The language type.
     shared_ptr<string> lang_ {};
   };
 

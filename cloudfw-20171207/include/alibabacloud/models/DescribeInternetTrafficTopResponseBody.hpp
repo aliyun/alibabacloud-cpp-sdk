@@ -116,9 +116,9 @@ namespace Models
       shared_ptr<string> dataName_ {};
       // The inbound traffic percentage.
       shared_ptr<string> dataValue_ {};
-      // Indicates whether the item is subscribed.
+      // Indicates whether it is subscribed.
       shared_ptr<bool> isSubscribed_ {};
-      // The label list.
+      // The list of labels.
       shared_ptr<vector<string>> labelList_ {};
       // The number of sessions.
       shared_ptr<int64_t> sessionCount_ {};
@@ -159,9 +159,9 @@ namespace Models
 
 
   protected:
-    // The number of traffic data records.
+    // The number of traffic data entries.
     shared_ptr<int32_t> dataCount_ {};
-    // The traffic data list.
+    // The list of traffic data entries.
     shared_ptr<vector<DescribeInternetTrafficTopResponseBody::DataList>> dataList_ {};
     // The traffic data type.
     shared_ptr<string> dataType_ {};

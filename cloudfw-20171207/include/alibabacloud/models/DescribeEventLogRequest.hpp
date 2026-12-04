@@ -178,11 +178,11 @@ namespace Models
     // - **8**: Overflow attack.
     // - **9**: Web attack.
     // - **10**: Trojan backdoor.
-    // - **11**: Virus or worm.
+    // - **11**: Virus and worm.
     // - **12**: Mining behavior.
     // - **13**: Reverse shell.
     // 
-    // > If you do not specify this parameter, all attack types are queried.
+    // > If you do not specify this parameter, events of all attack types are queried.
     shared_ptr<int64_t> attackType_ {};
     // The page number.
     shared_ptr<string> currentPage_ {};
@@ -192,11 +192,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The type of the Cloud Firewall. Valid values:
+    // The type of Cloud Firewall. Valid values:
     // - **VpcFirewall**: VPC firewall.
-    // - **InternetFirewall** (default): Internet Border firewall.
+    // - **InternetFirewall** (default): Internet border firewall.
     shared_ptr<string> firewallType_ {};
-    // The language of the response message.
+    // The language in which you want to receive messages.
     shared_ptr<string> lang_ {};
     // The log type.
     shared_ptr<string> logType_ {};
@@ -210,7 +210,7 @@ namespace Models
     // - **1**: Alert.
     // - **2**: Block.
     // 
-    // > If you do not specify this parameter, all defense statuses are queried.
+    // > If you do not specify this parameter, events in all defense statuses are queried.
     shared_ptr<string> ruleResult_ {};
     // The tracing code.
     // 

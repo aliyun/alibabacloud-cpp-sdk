@@ -204,11 +204,9 @@ namespace Models
       shared_ptr<string> cve_ {};
       // The default action.
       shared_ptr<string> defaultMode_ {};
-      // The rule description.
+      // The description of the rule.
       shared_ptr<string> description_ {};
-      // The supported engine mode.
-      // 
-      // This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.
+      // The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.
       shared_ptr<int32_t> ruleClass_ {};
       // The rule ID.
       shared_ptr<string> ruleId_ {};
@@ -216,11 +214,11 @@ namespace Models
       shared_ptr<int64_t> ruleLevel_ {};
       // The rule name.
       shared_ptr<string> ruleName_ {};
-      // The rule UUID.
+      // The UUID of the rule.
       shared_ptr<string> ruleUuid_ {};
       // The timestamp when the rule was updated.
       shared_ptr<int64_t> updateTime_ {};
-      // Indicates whether the rule is a custom rule.
+      // Specifies whether the rule is user-defined.
       shared_ptr<string> userDefined_ {};
       // The user status.
       shared_ptr<int32_t> userStatus_ {};
@@ -305,11 +303,11 @@ namespace Models
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The list of rules.
     shared_ptr<vector<DescribeIPSRulesResponseBody::Rules>> rules_ {};
-    // The total number of entries.
+    // The total number of rules.
     shared_ptr<int64_t> totalCount_ {};
     // The total number of rules with custom actions.
     shared_ptr<int64_t> userDefineCount_ {};

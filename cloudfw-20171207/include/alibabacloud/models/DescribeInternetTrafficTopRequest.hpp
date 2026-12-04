@@ -146,21 +146,21 @@ namespace Models
     shared_ptr<string> dataType_ {};
     // The traffic direction.
     shared_ptr<string> direction_ {};
-    // The end time. The value is a UNIX timestamp in seconds.
+    // The end time. Specify a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The language type.
+    // The language.
     shared_ptr<string> lang_ {};
     // The maximum number of top entries. Default value: 50. Valid values: 1 to 50.
     shared_ptr<string> limit_ {};
-    // The rule protection result.
+    // The defense result of the rule.
     shared_ptr<string> ruleResult_ {};
     // The rule source.
     shared_ptr<string> ruleSource_ {};
-    // Specifies whether to display the country name.
+    // Specifies whether to display country names.
     shared_ptr<string> showCountryName_ {};
-    // The sorting method.
+    // The sort order.
     shared_ptr<string> sort_ {};
     // The tracing code.
     // 
@@ -168,7 +168,7 @@ namespace Models
     shared_ptr<string> sourceCode_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The start time. The value is a UNIX timestamp in seconds.
+    // The start time. Specify a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

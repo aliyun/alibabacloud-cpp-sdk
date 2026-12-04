@@ -247,7 +247,7 @@ namespace Models
     shared_ptr<string> attackType_ {};
     // The CVE ID.
     shared_ptr<string> cve_ {};
-    // The enabling status.
+    // The enabled status.
     shared_ptr<string> defaultAction_ {};
     // The Cloud Firewall type.
     shared_ptr<string> firewallType_ {};
@@ -283,9 +283,9 @@ namespace Models
     shared_ptr<string> ruleType_ {};
     // The sorting method.
     shared_ptr<string> sort_ {};
-    // The source IP address of the visitor.
+    // The source IP address of the requester.
     shared_ptr<string> sourceIp_ {};
-    // The instance ID of the virtual private cloud (VPC) border firewalls.
+    // The instance ID of the virtual private cloud (VPC) firewalls.
     shared_ptr<string> vpcFirewallId_ {};
   };
 

@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // The virtual private cloud (VPC) border firewalls instance ID.
+    // The instance ID of the virtual private cloud (VPC) firewalls at the border.
     shared_ptr<string> firewallId_ {};
-    // The language type.
+    // The language.
     shared_ptr<string> lang_ {};
     // The UID of the member accounts.
     shared_ptr<string> memberUid_ {};
-    // The current page number.
+    // The page number.
     shared_ptr<string> pageNo_ {};
     // The number of entries per page.
     shared_ptr<string> pageSize_ {};
     // The region ID.
     shared_ptr<string> regionNo_ {};
-    // The VPC-connected instance ID.
+    // The instance ID of the VPC-connected instance.
     shared_ptr<string> vpcId_ {};
     // The ID of the vSwitch.
     shared_ptr<string> vswitchId_ {};

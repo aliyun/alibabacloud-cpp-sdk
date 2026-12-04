@@ -283,7 +283,7 @@ namespace Models
 
 
     protected:
-      // The application type supported by the access control policy. Use ApplicationNameList instead. Valid values:
+      // The application type supported by the access control policy. We recommend that you use ApplicationNameList. Valid values:
       // - **FTP**
       // - **HTTP**
       // - **HTTPS**
@@ -313,7 +313,7 @@ namespace Models
       // - **8**: Overflow attack.
       // - **9**: Web attack.
       // - **10**: Trojan backdoor.
-      // - **11**: Virus or worm.
+      // - **11**: Virus and worm.
       // - **12**: Mining behavior.
       // - **13**: Reverse shell.
       shared_ptr<int64_t> attackType_ {};
@@ -342,11 +342,11 @@ namespace Models
       // - **2**: Block.
       shared_ptr<int32_t> ruleResult_ {};
       // The source of the detection rule for the intrusion prevention event. Valid values:
-      // - **1**: Basic defense.
-      // - **2**: Virtual patches.
+      // - **1**: Basic protection.
+      // - **2**: Virtual Patches.
       // - **4**: Threat intelligence.
       shared_ptr<int64_t> ruleSource_ {};
-      // The SNI used when the TLS connection is established.
+      // The Server Name Indication (SNI) used when the TLS connection is established.
       shared_ptr<string> sni_ {};
       // The queried source IP address. This indicates that the intrusion prevention event involves this source IP address.
       shared_ptr<string> srcIP_ {};
@@ -362,9 +362,9 @@ namespace Models
       shared_ptr<string> sslHandshakeRes_ {};
       // The TLS version, such as TLSv1.3.
       shared_ptr<string> sslProtocol_ {};
-      // The start time of the data. The value is a UNIX timestamp in seconds.
+      // The start time of the data. The value is a timestamp in seconds.
       shared_ptr<int64_t> startTime_ {};
-      // The URL path.
+      // The document path.
       shared_ptr<string> url_ {};
       // The severity level of the intrusion prevention event. Valid values:
       // - **1**: Low.
@@ -399,7 +399,7 @@ namespace Models
 
 
   protected:
-    // The data list.
+    // The list of ISPs.
     shared_ptr<vector<DescribeEventLogResponseBody::DataList>> dataList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -109,7 +109,7 @@ namespace Models
 
 
       protected:
-        // The firewall instance ID.
+        // The instance ID of the firewall.
         shared_ptr<string> firewallId_ {};
         // The name of the Cloud Firewall.
         shared_ptr<string> firewallName_ {};
@@ -191,7 +191,7 @@ namespace Models
 
 
     protected:
-      // The available IP address count.
+      // The number of available IP addresses.
       shared_ptr<string> availableIpCount_ {};
       // The IPv4 CIDR block.
       shared_ptr<string> cidrBlock_ {};
@@ -203,11 +203,11 @@ namespace Models
       shared_ptr<string> memberUid_ {};
       // The region ID.
       shared_ptr<string> regionNo_ {};
-      // The VPC-connected instance ID.
+      // The instance ID of the VPC-connected instance.
       shared_ptr<string> vpcId_ {};
-      // The vSwitch ID.
+      // The ID of the vSwitch.
       shared_ptr<string> vswitchId_ {};
-      // The vSwitch name.
+      // The name of the vSwitch.
       shared_ptr<string> vswitchName_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -239,7 +239,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

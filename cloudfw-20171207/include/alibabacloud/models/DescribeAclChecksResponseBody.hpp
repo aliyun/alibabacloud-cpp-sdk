@@ -61,6 +61,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CheckName, checkName_);
           DARABONBA_PTR_TO_JSON(CheckStatus, checkStatus_);
           DARABONBA_PTR_TO_JSON(CheckType, checkType_);
+          DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
           DARABONBA_PTR_TO_JSON(LastCheckTime, lastCheckTime_);
           DARABONBA_PTR_TO_JSON(Level, level_);
           DARABONBA_PTR_TO_JSON(TaskId, taskId_);
@@ -71,6 +72,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CheckName, checkName_);
           DARABONBA_PTR_FROM_JSON(CheckStatus, checkStatus_);
           DARABONBA_PTR_FROM_JSON(CheckType, checkType_);
+          DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
           DARABONBA_PTR_FROM_JSON(LastCheckTime, lastCheckTime_);
           DARABONBA_PTR_FROM_JSON(Level, level_);
           DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
@@ -87,8 +89,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->aclPendingCount_ == nullptr
-        && this->aclTotalCount_ == nullptr && this->checkName_ == nullptr && this->checkStatus_ == nullptr && this->checkType_ == nullptr && this->lastCheckTime_ == nullptr
-        && this->level_ == nullptr && this->taskId_ == nullptr; };
+        && this->aclTotalCount_ == nullptr && this->checkName_ == nullptr && this->checkStatus_ == nullptr && this->checkType_ == nullptr && this->errorMessage_ == nullptr
+        && this->lastCheckTime_ == nullptr && this->level_ == nullptr && this->taskId_ == nullptr; };
         // aclPendingCount Field Functions 
         bool hasAclPendingCount() const { return this->aclPendingCount_ != nullptr;};
         void deleteAclPendingCount() { this->aclPendingCount_ = nullptr;};
@@ -124,6 +126,13 @@ namespace Models
         inline Records& setCheckType(string checkType) { DARABONBA_PTR_SET_VALUE(checkType_, checkType) };
 
 
+        // errorMessage Field Functions 
+        bool hasErrorMessage() const { return this->errorMessage_ != nullptr;};
+        void deleteErrorMessage() { this->errorMessage_ = nullptr;};
+        inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
+        inline Records& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+
+
         // lastCheckTime Field Functions 
         bool hasLastCheckTime() const { return this->lastCheckTime_ != nullptr;};
         void deleteLastCheckTime() { this->lastCheckTime_ = nullptr;};
@@ -150,13 +159,15 @@ namespace Models
         shared_ptr<int64_t> aclPendingCount_ {};
         // The total number of ACL checks.
         shared_ptr<int64_t> aclTotalCount_ {};
-        // The name of the ACL check.
+        // The ACL check name.
         shared_ptr<string> checkName_ {};
         // The status of the ACL check item.
         shared_ptr<string> checkStatus_ {};
         // The ACL check type.
         shared_ptr<string> checkType_ {};
-        // The timestamp of the latest check. Unit: seconds.
+        // The error message.
+        shared_ptr<string> errorMessage_ {};
+        // The timestamp of the latest check, in seconds.
         shared_ptr<string> lastCheckTime_ {};
         // The risk level.
         shared_ptr<string> level_ {};

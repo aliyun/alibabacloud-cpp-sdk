@@ -3410,7 +3410,8 @@ DeletePrivateDnsDomainNameResponse Client::deletePrivateDnsDomainName(const Dele
 /**
  * @summary Deletes a private DNS endpoint.
  *
- * @description Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+ * @description Deletes a specified private DNS endpoint.
+ * Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
  *
  * @param request DeletePrivateDnsEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3447,7 +3448,8 @@ DeletePrivateDnsEndpointResponse Client::deletePrivateDnsEndpointWithOptions(con
 /**
  * @summary Deletes a private DNS endpoint.
  *
- * @description Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+ * @description Deletes a specified private DNS endpoint.
+ * Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
  *
  * @param request DeletePrivateDnsEndpointRequest
  * @return DeletePrivateDnsEndpointResponse
@@ -4514,8 +4516,8 @@ DescribeAclBackupListResponse Client::describeAclBackupList(const DescribeAclBac
 /**
  * @summary Queries the details of an ACL check.
  *
- * @description ## Rate limit
- * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+ * @description ## QPS limit
+ * The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
  *
  * @param request DescribeAclCheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4544,8 +4546,8 @@ DescribeAclCheckResponse Client::describeAclCheckWithOptions(const DescribeAclCh
 /**
  * @summary Queries the details of an ACL check.
  *
- * @description ## Rate limit
- * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+ * @description ## QPS limit
+ * The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
  *
  * @param request DescribeAclCheckRequest
  * @return DescribeAclCheckResponse
@@ -4600,10 +4602,10 @@ DescribeAclCheckQuotaResponse Client::describeAclCheckQuota(const DescribeAclChe
 }
 
 /**
- * @summary Queries ACL check records in batches.
+ * @summary Queries ACL check lists in batches.
  *
  * @description ## QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+ * The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
  *
  * @param request DescribeAclChecksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4630,10 +4632,10 @@ DescribeAclChecksResponse Client::describeAclChecksWithOptions(const DescribeAcl
 }
 
 /**
- * @summary Queries ACL check records in batches.
+ * @summary Queries ACL check lists in batches.
  *
  * @description ## QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+ * The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
  *
  * @param request DescribeAclChecksRequest
  * @return DescribeAclChecksResponse
@@ -5954,9 +5956,9 @@ DescribeDownloadTaskTypeResponse Client::describeDownloadTaskType(const Describe
 /**
  * @summary Queries the event logs of Cloud Firewall.
  *
- * @description Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
- * ## QPS limit
- * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+ * @description Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+ * ## QPS limits
+ * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
  *
  * @param request DescribeEventLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6049,9 +6051,9 @@ DescribeEventLogResponse Client::describeEventLogWithOptions(const DescribeEvent
 /**
  * @summary Queries the event logs of Cloud Firewall.
  *
- * @description Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
- * ## QPS limit
- * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+ * @description Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+ * ## QPS limits
+ * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
  *
  * @param request DescribeEventLogRequest
  * @return DescribeEventLogResponse
@@ -6272,10 +6274,10 @@ DescribeFirewallTrafficTrendResponse Client::describeFirewallTrafficTrend(const 
 }
 
 /**
- * @summary Queries the vSwitches created by the firewall.
+ * @summary Retrieves the vSwitches created by the firewall.
  *
- * @description ### QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+ * @description ### Rate limit
+ * The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request DescribeFirewallVSwitchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6338,10 +6340,10 @@ DescribeFirewallVSwitchResponse Client::describeFirewallVSwitchWithOptions(const
 }
 
 /**
- * @summary Queries the vSwitches created by the firewall.
+ * @summary Retrieves the vSwitches created by the firewall.
  *
- * @description ### QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+ * @description ### Rate limit
+ * The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request DescribeFirewallVSwitchRequest
  * @return DescribeFirewallVSwitchResponse
@@ -7470,7 +7472,10 @@ DescribeInternetTimeTopResponse Client::describeInternetTimeTop(const DescribeIn
 }
 
 /**
- * @summary Queries the top Internet traffic trend charts.
+ * @summary Queries the top trend chart for Internet traffic.
+ *
+ * @description Queries the top trend data for Internet traffic.
+ * **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
  *
  * @param request DescribeInternetTrafficTopRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7549,7 +7554,10 @@ DescribeInternetTrafficTopResponse Client::describeInternetTrafficTopWithOptions
 }
 
 /**
- * @summary Queries the top Internet traffic trend charts.
+ * @summary Queries the top trend chart for Internet traffic.
+ *
+ * @description Queries the top trend data for Internet traffic.
+ * **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
  *
  * @param request DescribeInternetTrafficTopRequest
  * @return DescribeInternetTrafficTopResponse
@@ -16227,11 +16235,11 @@ ModifyControlPolicyResponse Client::modifyControlPolicy(const ModifyControlPolic
 /**
  * @deprecated OpenAPI ModifyControlPolicyPosition is deprecated, please use Cloudfw::2017-12-07::ModifyControlPolicyPriority instead.
  *
- * @summary Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+ * @summary Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
  *
- * @description You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+ * @description This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
  * ## QPS limit
- * The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+ * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
  *
  * @param request ModifyControlPolicyPositionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16280,11 +16288,11 @@ ModifyControlPolicyPositionResponse Client::modifyControlPolicyPositionWithOptio
 /**
  * @deprecated OpenAPI ModifyControlPolicyPosition is deprecated, please use Cloudfw::2017-12-07::ModifyControlPolicyPriority instead.
  *
- * @summary Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+ * @summary Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
  *
- * @description You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+ * @description This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
  * ## QPS limit
- * The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+ * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
  *
  * @param request ModifyControlPolicyPositionRequest
  * @return ModifyControlPolicyPositionResponse

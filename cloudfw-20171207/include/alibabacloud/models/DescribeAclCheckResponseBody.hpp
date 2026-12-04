@@ -73,6 +73,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
           DARABONBA_PTR_TO_JSON(ActionType, actionType_);
           DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
+          DARABONBA_PTR_TO_JSON(ProcessEndTime, processEndTime_);
           DARABONBA_PTR_TO_JSON(ProcessStatus, processStatus_);
           DARABONBA_PTR_TO_JSON(RecommendOptions, recommendOptions_);
         };
@@ -82,6 +83,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
           DARABONBA_PTR_FROM_JSON(ActionType, actionType_);
           DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
+          DARABONBA_PTR_FROM_JSON(ProcessEndTime, processEndTime_);
           DARABONBA_PTR_FROM_JSON(ProcessStatus, processStatus_);
           DARABONBA_PTR_FROM_JSON(RecommendOptions, recommendOptions_);
         };
@@ -313,91 +315,61 @@ namespace Models
 
 
           protected:
-            // The action that Cloud Firewall performs on traffic in an access control policy. Valid values:
+            // The action that Cloud Firewall performs on traffic in the access control policy. Valid values:
             // - accept: Allows the traffic.
             // - drop: Denies the traffic.
             // - log: Monitors the traffic.
             shared_ptr<string> aclAction_ {};
-            // The address book.
+            // The address books.
             shared_ptr<vector<RecommendContent::Addresses>> addresses_ {};
             // The list of application types supported by the access control policy.
             shared_ptr<vector<string>> applicationNameList_ {};
             // The description of the rule.
             shared_ptr<string> description_ {};
-            // The destination port for traffic in the access control policy. Valid values:
-            // 
+            // The destination port of traffic in the access control policy. Valid values:
             // - If the protocol type is ICMP, DestPort is left empty.
-            // 
-            // 
-            // > When the protocol type is ICMP, access control on destination ports is not supported.
-            // 
+            // > Access control on destination ports is not supported when the protocol type is ICMP.
             // - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.
-            // 
-            // 
-            // > If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports that you want the access control policy to manage are included in the destination port address book.
-            // 
+            // > If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports managed by the access control policy are included in the destination port address book.
             // - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is port, DestPort is the destination port number.
             shared_ptr<string> destPort_ {};
             // The name of the destination port address book for traffic in the access control policy.
-            // 
-            // 
             // > If DestPortType is set to group, you must specify the name of the destination port address book.
             shared_ptr<string> destPortGroup_ {};
-            // The type of the destination port for traffic in the access control policy. Valid values:
-            // 
+            // The destination port type of traffic in the access control policy. Valid values:
             // - port: Port.
             // - group: Port address book.
             shared_ptr<string> destPortType_ {};
-            // The destination address in the access control policy. Valid values:
-            // 
-            // If DestinationType is set to net, Destination is the destination CIDR block.
-            // Example: 1.2.XX.XX/24
-            // 
-            // If DestinationType is set to group, Destination is the name of the destination address book.
-            // Example: db_group
-            // 
-            // If DestinationType is set to domain, Destination is the destination domain name.
-            // Example: *.aliyuncs.com
-            // 
-            // If DestinationType is set to location, Destination is the destination region.
-            // Example: ["BJ11", "ZB"]
+            // The destination address in the access control policy.
+            // If DestinationType is set to net, Destination is the destination CIDR block. Example: 1.2.XX.XX/24.
+            // If DestinationType is set to group, Destination is the name of the destination address book. Example: db_group.
+            // If DestinationType is set to domain, Destination is the destination domain name. Example: *.aliyuncs.com.
+            // If DestinationType is set to location, Destination is the destination region. Example: ["BJ11", "ZB"].
             shared_ptr<string> destination_ {};
-            // The type of the destination address in the access control policy. Valid values:
-            // 
+            // The destination address type in the access control policy. Valid values:
             // - net: Destination CIDR block.
             // - group: Destination address book.
-            // 
             // - domain: Destination domain name.
-            // 
             // - location: Destination region.
             shared_ptr<string> destinationType_ {};
-            // The priority of the access control policy. The priority value starts from 1 and increases sequentially. A smaller value indicates a higher priority.
+            // The priority of the access control policy. The priority value starts from 1 and increments sequentially. A smaller value indicates a higher priority.
             shared_ptr<int64_t> order_ {};
-            // The protocol type of traffic in an access control policy. Valid values:
-            // 
+            // The protocol type of traffic in the access control policy. Valid values:
             // - ANY (any protocol)
             // - TCP
             // - UDP
             // - ICMP
             shared_ptr<string> proto_ {};
-            // The status of the access control policy. By default, a policy is enabled after it is created. Valid values:
-            // 
-            // - true: Enables the access control policy.
-            // - false: Disables the access control policy.
+            // Specifies whether the access control policy is enabled. By default, a policy is enabled after it is created. Valid values:
+            // - true: The access control policy is enabled.
+            // - false: The access control policy is not enabled.
             shared_ptr<string> release_ {};
-            // The source address in the access control policy. Valid values:
-            // 
-            // If SourceType is set to net, Source is the source CIDR block.
-            // Example: 1.1.XX.XX/24
-            // 
-            // If SourceType is set to group, Source is the name of the source address book.
-            // Example: db_group
-            // 
-            // If SourceType is set to location, Source is the source region.
-            // Example: ["BJ11", "ZB"]
+            // The source address in the access control policy. 
+            // If SourceType is set to net, Source is the source CIDR block. Example: 1.1.XX.XX/24.
+            // If SourceType is set to group, Source is the name of the source address book. Example: db_group.
+            // If SourceType is set to location, Source is the source region. Example: ["BJ11", "ZB"].
             shared_ptr<string> source_ {};
-            // The type of the source address in the access control policy. Valid values:
-            // 
+            // The source address type in the access control policy. Valid values:
             // - net: Source CIDR block.
             // - group: Source address book.
             // - location: Source region.
@@ -424,12 +396,11 @@ namespace Models
 
         protected:
           // The recommended action. Valid values:
-          // 
           // - CreateRule: Creates a policy.
           // - DeleteRule: Deletes a policy.
           // - DisableRule: Disables a policy.
           // - ModifyRule: Modifies a policy.
-          // - ModifyAddressGroup: Modifies an IP or domain name address book.
+          // - ModifyAddressGroup: Modifies an IP address or domain name address book.
           // - ModifyPortGroup: Modifies a port address book.
           shared_ptr<string> actionType_ {};
           // The recommended content.
@@ -635,7 +606,7 @@ namespace Models
           protected:
             // The address information in the address book.
             shared_ptr<string> address_ {};
-            // The description note.
+            // The note.
             shared_ptr<string> note_ {};
           };
 
@@ -1010,7 +981,7 @@ namespace Models
 
 
         protected:
-          // The action that Cloud Firewall performs on the traffic that matches the access control policy. Valid values:
+          // The action that Cloud Firewall performs on the traffic in the access control policy. Valid values:
           // 
           // - **accept**: allows the traffic.
           // - **drop**: blocks the traffic.
@@ -1022,11 +993,11 @@ namespace Models
           shared_ptr<vector<string>> addressList_ {};
           // The number of addresses in the address book.
           shared_ptr<int32_t> addressListCount_ {};
-          // The list of addresses and description notes.
+          // The list of addresses and notes.
           shared_ptr<vector<Acl::Addresses>> addresses_ {};
-          // The ID of the application for the traffic in the access control policy.
+          // The ID of the application in the access control policy.
           shared_ptr<string> applicationId_ {};
-          // The application types supported by the access control policies for VPC border firewalls. Use ApplicationNameList. Valid values:
+          // The application types supported by the access control policies of VPC border firewalls. Use ApplicationNameList. Valid values:
           // 
           // - **HTTP**
           // - **HTTPS**
@@ -1062,33 +1033,33 @@ namespace Models
           shared_ptr<vector<string>> applicationNameList_ {};
           // Specifies whether to automatically add the public IP addresses of newly matched ECS instances to the address book. Newly matched ECS instances refer to newly purchased ECS instances with tags configured or ECS instances with modified tags.
           shared_ptr<int32_t> autoAddTagEcs_ {};
-          // The creation time of the policy. The value is a UNIX timestamp in seconds.
+          // The time when the policy was created. The value is a UNIX timestamp measured in seconds.
           shared_ptr<int64_t> createTime_ {};
           // The description of the access control policy.
           shared_ptr<string> description_ {};
           // The destination port of the traffic in the access control policy.
           shared_ptr<string> destPort_ {};
-          // The type of the destination port for traffic access in the access control policy. Valid values:
+          // The type of the destination port in the access control policy. Valid values:
           // - **port**: port.
           // - **group**: port address book.
           shared_ptr<string> destPortGroup_ {};
           // The ports in the destination port address book.
           shared_ptr<vector<string>> destPortGroupPorts_ {};
-          // The type of the destination port for traffic access in the access control policy. Valid values:
+          // The type of the destination port in the access control policy. Valid values:
           // - **port**: port.
           // - **group**: port address book.
           shared_ptr<string> destPortType_ {};
           // The destination address in the access control policy. Fuzzy match is supported. The value of this parameter varies based on the destination type.
           // 
-          // - If the destination type is `net`, the destination address is a CIDR block. Example: 10.0.3.0/24.
+          // - If DestinationType is net, the destination address is an IP address block in CIDR format. Example: 10.0.3.0/24.
           // 
-          // - If the destination type is `domain`, the destination address is a domain name. Example: aliyun.
+          // - If DestinationType is domain, the destination address is a domain name. Example: aliyun.
           // 
-          // - If the destination type is `group`, the destination address is the name of an address book. Example: db_group.
+          // - If DestinationType is group, the destination address is the name of an address book. Example: db_group.
           // 
-          // - If the destination type is `location`, the destination address is an area name. For more information about the positional encoding of specific areas, see AddControlPolicy. Example: ["BJ11", "ZB"].
+          // - If DestinationType is location, the destination address is the area name (for specific area positional encoding, see AddControlPolicy). Example: ["BJ11", "ZB"].
           // 
-          // > If you do not specify this parameter, all types of destination addresses are queried.
+          // > If you do not specify this parameter, destination addresses of all types are queried.
           shared_ptr<string> destination_ {};
           // The CIDR blocks in the destination address book of the access control policy.
           shared_ptr<vector<string>> destinationGroupCidrs_ {};
@@ -1096,13 +1067,13 @@ namespace Models
           // 
           // - **ip**: IP address book, which contains one or more CIDR blocks.
           // 
-          // - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+          // - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
           // 
           // - **domain**: domain name address book, which contains one or more domain names.
           // 
           // - **threat**: threat intelligence address book, which contains one or more malicious IP addresses or domain names.
           // 
-          // - **backsrc**: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.
+          // - **backsrc**: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.
           shared_ptr<string> destinationGroupType_ {};
           // The type of the destination address in the access control policy. Valid values:
           // 
@@ -1118,7 +1089,7 @@ namespace Models
           shared_ptr<string> direction_ {};
           // The DNS resolution result.
           shared_ptr<string> dnsResult_ {};
-          // The timestamp of DNS resolution. The value is a UNIX timestamp in seconds.
+          // The timestamp of the DNS resolution. The value is a UNIX timestamp measured in seconds.
           shared_ptr<int64_t> dnsResultTime_ {};
           // The domain name resolution mode of the access control policy. Valid values:
           // 
@@ -1126,8 +1097,8 @@ namespace Models
           // * **DNS**: DNS-based dynamic resolution.
           // * **FQDN_AND_DNS**: FQDN- and DNS-based dynamic resolution.
           shared_ptr<int32_t> domainResolveType_ {};
-          // The end time of the Policy Validity Period for the access control policy. The value is a UNIX timestamp in the seconds format. The time must be on the hour or half-hour, and must be at least 30 minutes later than the start time.
-          // > If RepeatType is Permanent, EndTime is empty. If RepeatType is None, Daily, Weekly, or Monthly, EndTime must have a value, and you must specify the end time.
+          // The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour and must be at least 30 minutes later than the start time.
+          // > If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime is required.
           shared_ptr<int64_t> endTime_ {};
           // The name of the address book.
           shared_ptr<string> groupName_ {};
@@ -1149,7 +1120,7 @@ namespace Models
           // 
           // To delete an address book for access control, you must provide the UUID of the address book. You can call the [DescribeAddressBook](https://help.aliyun.com/document_detail/138869.html) operation to obtain the UUID.
           shared_ptr<string> groupUuid_ {};
-          // The latest time of hits. The value is a UNIX timestamp in the seconds format.
+          // The UNIX timestamp of the latest hit. The value is a UNIX timestamp measured in seconds.
           shared_ptr<int64_t> hitLastTime_ {};
           // The number of hits of the access control policy.
           shared_ptr<int64_t> hitTimes_ {};
@@ -1158,13 +1129,13 @@ namespace Models
           // - **4**: IPv4.
           // - **6**: IPv6.
           shared_ptr<int32_t> ipVersion_ {};
-          // The last modification time of the policy. The value is a UNIX timestamp in seconds.
+          // The time when the policy was last modified. The value is a UNIX timestamp measured in seconds.
           shared_ptr<int64_t> modifyTime_ {};
           // The ID of the NAT gateway.
           shared_ptr<string> natGatewayId_ {};
           // The priority of the access control policy.
           // 
-          // The priority starts from 1 and increments sequentially. A smaller priority number indicates a higher priority.
+          // The priority starts from 1 and increases in ascending order. A smaller value indicates a higher priority.
           shared_ptr<int32_t> order_ {};
           // The protocol type of the traffic in the access control policy. Valid values:
           // 
@@ -1182,19 +1153,19 @@ namespace Models
           // 
           // - **false**: The access control policy is disabled.
           shared_ptr<string> release_ {};
-          // The recurrence days of the Policy Validity Period for the access control policy.
-          // > If RepeatType is set to Weekly, valid values are 0 to 6, where 0 indicates Sunday.
+          // The recurrence days of the policy validity period for the access control policy.
+          // > If RepeatType is set to Weekly, valid values are 0 to 6. A week starts on Sunday.
           // > If RepeatType is set to Monthly, valid values are 1 to 31.
           shared_ptr<vector<int64_t>> repeatDays_ {};
-          // The recurrence end time of the Policy Validity Period for the access control policy. Example: 23:30. The time must be on the hour or half-hour, and must be at least 30 minutes later than the recurrence start time.
-          // > If RepeatType is Permanent or None, RepeatEndTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatEndTime must have a value, and you must specify the recurrence end time.
+          // The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour and must be at least 30 minutes later than the recurrence start time.
+          // > If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime is required.
           // > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
           shared_ptr<string> repeatEndTime_ {};
-          // The recurrence start time of the Policy Validity Period for the access control policy. Example: 08:00. The time must be on the hour or half-hour, and must be at least 30 minutes earlier than the recurrence end time.
-          // > If RepeatType is Permanent or None, RepeatStartTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatStartTime must have a value, and you must specify the recurrence start time.
+          // The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour and must be at least 30 minutes earlier than the recurrence end time.
+          // > If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime is required.
           // > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
           shared_ptr<string> repeatStartTime_ {};
-          // The recurrence type of the Policy Validity Period for the access control policy. Valid values:
+          // The recurrence type of the policy validity period for the access control policy. Valid values:
           // - **Permanent** (default): always.
           // - **None**: specified single time.
           // - **Daily**: every day.
@@ -1203,9 +1174,9 @@ namespace Models
           shared_ptr<string> repeatType_ {};
           // The source address in the access control policy. Valid values:
           // 
-          // - If **SourceType** is set to `net`, the source address is a CIDR block. Example: 192.0.XX.XX/24.
-          // - If **SourceType** is set to `group`, the source address is the name of a source address book. Example: db_group.
-          // - If **SourceType** is set to `location`, the source address is an area. For more information about the positional encoding of specific areas, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html). Example: ["BJ11", "ZB"\].
+          // - If SourceType is net, the source address is an IP address block in CIDR format. Example: 192.0.XX.XX/24.
+          // - If SourceType is group, the source address is the name of a source address book. Example: db_group.
+          // - If SourceType is location, the source address is an area (for specific area positional encoding, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html)). Example: ["BJ11", "ZB"\].
           shared_ptr<string> source_ {};
           // The CIDR blocks in the source address book of the access control policy.
           shared_ptr<vector<string>> sourceGroupCidrs_ {};
@@ -1213,13 +1184,13 @@ namespace Models
           // 
           // - **ip**: IP address book, which contains one or more CIDR blocks.
           // 
-          // - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+          // - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
           // 
           // - **domain**: domain name address book, which contains one or more domain names.
           // 
           // - **threat**: threat intelligence address book, which contains one or more malicious IP addresses or domain names.
           // 
-          // - **backsrc**: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.
+          // - **backsrc**: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.
           shared_ptr<string> sourceGroupType_ {};
           // The type of the source address in the access control policy. Valid values:
           // 
@@ -1227,26 +1198,25 @@ namespace Models
           // - **group**: source address book.
           // - **location**: source location.
           shared_ptr<string> sourceType_ {};
-          // The quota consumed by the access control policy, which is the sum of the quota consumed by each policy.
-          // Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
+          // The quota consumed by the access control policy, which is the sum of the quota consumed by each policy. Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
           shared_ptr<int32_t> spreadCnt_ {};
-          // The start time of the query. The value is a UNIX timestamp in seconds.
+          // The start time of the query. The value is a UNIX timestamp measured in seconds.
           shared_ptr<int64_t> startTime_ {};
           // The list of ECS tags.
           shared_ptr<vector<Acl::TagList>> tagList_ {};
-          // The relationship between multiple ECS tags. Valid values:
+          // The relationship between multiple ECS labels. Valid values:
           // 
-          // - **and**: The logical AND relation. The public IP addresses of Elastic Compute Service (ECS) instances that match all specified tags are added to the address book.
+          // - **and**: The logical AND relation is used. Only the public IP addresses of Elastic Compute Service (ECS) instances that match multiple labels at the same time are added to the address book.
           // 
-          // - **or**: The logical OR relation. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the specified tags are added to the address book.
+          // - **or**: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the labels are added to the address book.
           shared_ptr<string> tagRelation_ {};
           // The instance ID of the VPC border firewall.
           shared_ptr<string> vpcFirewallId_ {};
         };
 
         virtual bool empty() const override { return this->acl_ == nullptr
-        && this->aclAssessmentDetail_ == nullptr && this->aclStatus_ == nullptr && this->actionType_ == nullptr && this->errorMessage_ == nullptr && this->processStatus_ == nullptr
-        && this->recommendOptions_ == nullptr; };
+        && this->aclAssessmentDetail_ == nullptr && this->aclStatus_ == nullptr && this->actionType_ == nullptr && this->errorMessage_ == nullptr && this->processEndTime_ == nullptr
+        && this->processStatus_ == nullptr && this->recommendOptions_ == nullptr; };
         // acl Field Functions 
         bool hasAcl() const { return this->acl_ != nullptr;};
         void deleteAcl() { this->acl_ = nullptr;};
@@ -1284,6 +1254,13 @@ namespace Models
         inline Acls& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
 
 
+        // processEndTime Field Functions 
+        bool hasProcessEndTime() const { return this->processEndTime_ != nullptr;};
+        void deleteProcessEndTime() { this->processEndTime_ = nullptr;};
+        inline int64_t getProcessEndTime() const { DARABONBA_PTR_GET_DEFAULT(processEndTime_, 0L) };
+        inline Acls& setProcessEndTime(int64_t processEndTime) { DARABONBA_PTR_SET_VALUE(processEndTime_, processEndTime) };
+
+
         // processStatus Field Functions 
         bool hasProcessStatus() const { return this->processStatus_ != nullptr;};
         void deleteProcessStatus() { this->processStatus_ = nullptr;};
@@ -1305,27 +1282,28 @@ namespace Models
         shared_ptr<Acls::Acl> acl_ {};
         // The assessment details of the access control policy.
         shared_ptr<string> aclAssessmentDetail_ {};
-        // The access control policy check status.
+        // The check status of the access control policy.
         shared_ptr<string> aclStatus_ {};
-        // The action taken for rules that are being processed or have been processed.
-        // 
-        // 1. CreateRule: Creates a policy.
-        // 2. DeleteRule: Deletes a policy.
-        // 3. DisableRule: Disables a policy.
-        // 4. ModifyRule: Modifies a policy.
-        // 5. ModifyAddressGroup: Modifies an IP or domain name address book.
-        // 6. ModifyPortGroup: Modifies a port address book.
+        // The action taken for rules that are being processed or have been processed. Valid values:
+        // - CreateRule: Creates a policy.
+        // - DeleteRule: Deletes a policy.
+        // - DisableRule: Disables a policy.
+        // - ModifyRule: Modifies a policy.
+        // - ModifyAddressGroup: Modifies an IP address or domain name address book.
+        // - ModifyPortGroup: Modifies a port address book.
         shared_ptr<string> actionType_ {};
         // The error message.
         shared_ptr<string> errorMessage_ {};
+        // The time when the processing was completed.
+        shared_ptr<int64_t> processEndTime_ {};
         // The processing status. Valid values:
         // 
-        // 1. Pending: unprocessed
-        // 2. Success: processed successfully
-        // 3. Processing: being processed
-        // 4. Ignored: ignored
-        // 5. Failed: processing failed
-        // 6. PendingOrFailed: unprocessed or processing failed
+        // 1. Pending: unprocessed.
+        // 2. Success: processed.
+        // 3. Processing: being processed.
+        // 4. Ignored: ignored.
+        // 5. Failed: failed to process.
+        // 6. PendingOrFailed: unprocessed or failed to process.
         shared_ptr<string> processStatus_ {};
         // The recommended options.
         shared_ptr<vector<Acls::RecommendOptions>> recommendOptions_ {};

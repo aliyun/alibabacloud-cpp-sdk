@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The language in which messages are received.
+    // The language type for receiving messages.
     shared_ptr<string> lang_ {};
     // The page number.
     // 
@@ -89,7 +89,7 @@ namespace Models
     // 
     // - Pending: Unprocessed.
     // - Success: Processed successfully.
-    // - Processing: Processing.
+    // - Processing: In progress.
     // - Ignored: Ignored.
     // - Failed: Processing failed.
     // - PendingOrFailed: Unprocessed or processing failed.
