@@ -165,23 +165,25 @@ namespace Models
 
 
       protected:
-        // The compute unit (CU) snapshot proportion of the job.
+        // The CU snapshot ratio of the job.
         shared_ptr<double> cuSnapshot_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The account that submits the job.
+        // The account that submitted the job.
         shared_ptr<string> jobOwner_ {};
-        // The memory snapshot proportion of the job.
+        // The memory snapshot ratio of the job.
         shared_ptr<double> memorySnapshot_ {};
-        // The progress of the job.
+        // The job progress.
         shared_ptr<double> progress_ {};
-        // The name of the MaxCompute project.
+        // The MaxCompute project name.
         shared_ptr<string> project_ {};
-        // The nickname of the quota that is used by the job.
+        // The quota nickname used by the job.
         shared_ptr<string> quotaNickname_ {};
-        // The time when the job starts to run.
+        // The start time of the job.
+        // The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> runningAtTime_ {};
-        // The time when the job is submitted.
+        // The submission time of the job.
+        // The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> submittedAtTime_ {};
       };
 
@@ -218,11 +220,11 @@ namespace Models
 
 
     protected:
-      // The page number.
+      // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The list of jobs in the running state.
+      // The list of running jobs.
       shared_ptr<vector<Data::RunningJobInfoList>> runningJobInfoList_ {};
       // The total number of returned entries.
       shared_ptr<int64_t> totalCount_ {};
@@ -270,15 +272,16 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<GetRunningJobsResponseBody::Data> data_ {};
-    // - If the value of success was false, an error code was returned.
-    // 
-    // - If the value of success was true, a null value was returned.
+    // The business error code or a null value.
+    // - If success is false, a business error code is returned.
+    //  
+    // - If success is true, a null value is returned.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // Indicates whether the request was successful. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+    // The HTTP status code. If the value is not empty and is not 200, the request failed.
     shared_ptr<int32_t> httpCode_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

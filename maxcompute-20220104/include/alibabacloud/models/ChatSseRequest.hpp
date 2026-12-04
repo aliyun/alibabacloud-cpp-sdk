@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(schemaName, schemaName_);
       DARABONBA_PTR_TO_JSON(semanticPackId, semanticPackId_);
       DARABONBA_PTR_TO_JSON(source, source_);
+      DARABONBA_PTR_TO_JSON(workflowRequest, workflowRequest_);
     };
     friend void from_json(const Darabonba::Json& j, ChatSseRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(agentType, agentType_);
@@ -41,6 +42,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(schemaName, schemaName_);
       DARABONBA_PTR_FROM_JSON(semanticPackId, semanticPackId_);
       DARABONBA_PTR_FROM_JSON(source, source_);
+      DARABONBA_PTR_FROM_JSON(workflowRequest, workflowRequest_);
     };
     ChatSseRequest() = default ;
     ChatSseRequest(const ChatSseRequest &) = default ;
@@ -56,7 +58,7 @@ namespace Models
     virtual bool empty() const override { return this->agentType_ == nullptr
         && this->analysisMode_ == nullptr && this->analysisRunId_ == nullptr && this->chatId_ == nullptr && this->commandId_ == nullptr && this->dashboardContext_ == nullptr
         && this->projectName_ == nullptr && this->projectSchemaModel_ == nullptr && this->prompt_ == nullptr && this->reportOnCompletion_ == nullptr && this->schemaName_ == nullptr
-        && this->semanticPackId_ == nullptr && this->source_ == nullptr; };
+        && this->semanticPackId_ == nullptr && this->source_ == nullptr && this->workflowRequest_ == nullptr; };
     // agentType Field Functions 
     bool hasAgentType() const { return this->agentType_ != nullptr;};
     void deleteAgentType() { this->agentType_ = nullptr;};
@@ -148,6 +150,13 @@ namespace Models
     inline ChatSseRequest& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
 
 
+    // workflowRequest Field Functions 
+    bool hasWorkflowRequest() const { return this->workflowRequest_ != nullptr;};
+    void deleteWorkflowRequest() { this->workflowRequest_ = nullptr;};
+    inline string getWorkflowRequest() const { DARABONBA_PTR_GET_DEFAULT(workflowRequest_, "") };
+    inline ChatSseRequest& setWorkflowRequest(string workflowRequest) { DARABONBA_PTR_SET_VALUE(workflowRequest_, workflowRequest) };
+
+
   protected:
     // The agent type. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).
     shared_ptr<string> agentType_ {};
@@ -177,6 +186,8 @@ namespace Models
     shared_ptr<string> semanticPackId_ {};
     // The identifier of the call source. This parameter is passed to the agent context along with the request to mark the channel from which the current conversation is initiated.
     shared_ptr<string> source_ {};
+    // The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.
+    shared_ptr<string> workflowRequest_ {};
   };
 
   } // namespace Models

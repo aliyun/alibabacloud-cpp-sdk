@@ -142,6 +142,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(status, status_);
           DARABONBA_PTR_TO_JSON(timeline, timeline_);
           DARABONBA_PTR_TO_JSON(turnId, turnId_);
+          DARABONBA_ANY_TO_JSON(workflowResult, workflowResult_);
+          DARABONBA_PTR_TO_JSON(workflowResultVersion, workflowResultVersion_);
         };
         friend void from_json(const Darabonba::Json& j, Messages& obj) { 
           DARABONBA_ANY_FROM_JSON(answerPresentation, answerPresentation_);
@@ -155,6 +157,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(status, status_);
           DARABONBA_PTR_FROM_JSON(timeline, timeline_);
           DARABONBA_PTR_FROM_JSON(turnId, turnId_);
+          DARABONBA_ANY_FROM_JSON(workflowResult, workflowResult_);
+          DARABONBA_PTR_FROM_JSON(workflowResultVersion, workflowResultVersion_);
         };
         Messages() = default ;
         Messages(const Messages &) = default ;
@@ -176,6 +180,8 @@ namespace Models
             DARABONBA_PTR_TO_JSON(skillName, skillName_);
             DARABONBA_PTR_TO_JSON(status, status_);
             DARABONBA_PTR_TO_JSON(turnId, turnId_);
+            DARABONBA_ANY_TO_JSON(workflowDraft, workflowDraft_);
+            DARABONBA_ANY_TO_JSON(workflowExecution, workflowExecution_);
             DARABONBA_PTR_TO_JSON(workflowId, workflowId_);
           };
           friend void from_json(const Darabonba::Json& j, CommandSelection& obj) { 
@@ -185,6 +191,8 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(skillName, skillName_);
             DARABONBA_PTR_FROM_JSON(status, status_);
             DARABONBA_PTR_FROM_JSON(turnId, turnId_);
+            DARABONBA_ANY_FROM_JSON(workflowDraft, workflowDraft_);
+            DARABONBA_ANY_FROM_JSON(workflowExecution, workflowExecution_);
             DARABONBA_PTR_FROM_JSON(workflowId, workflowId_);
           };
           CommandSelection() = default ;
@@ -200,7 +208,7 @@ namespace Models
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->analysisMode_ == nullptr
         && this->commandId_ == nullptr && this->domainId_ == nullptr && this->skillName_ == nullptr && this->status_ == nullptr && this->turnId_ == nullptr
-        && this->workflowId_ == nullptr; };
+        && this->workflowDraft_ == nullptr && this->workflowExecution_ == nullptr && this->workflowId_ == nullptr; };
           // analysisMode Field Functions 
           bool hasAnalysisMode() const { return this->analysisMode_ != nullptr;};
           void deleteAnalysisMode() { this->analysisMode_ = nullptr;};
@@ -243,6 +251,24 @@ namespace Models
           inline CommandSelection& setTurnId(string turnId) { DARABONBA_PTR_SET_VALUE(turnId_, turnId) };
 
 
+          // workflowDraft Field Functions 
+          bool hasWorkflowDraft() const { return this->workflowDraft_ != nullptr;};
+          void deleteWorkflowDraft() { this->workflowDraft_ = nullptr;};
+          inline           const Darabonba::Json & getWorkflowDraft() const { DARABONBA_GET(workflowDraft_) };
+          Darabonba::Json & getWorkflowDraft() { DARABONBA_GET(workflowDraft_) };
+          inline CommandSelection& setWorkflowDraft(const Darabonba::Json & workflowDraft) { DARABONBA_SET_VALUE(workflowDraft_, workflowDraft) };
+          inline CommandSelection& setWorkflowDraft(Darabonba::Json && workflowDraft) { DARABONBA_SET_RVALUE(workflowDraft_, workflowDraft) };
+
+
+          // workflowExecution Field Functions 
+          bool hasWorkflowExecution() const { return this->workflowExecution_ != nullptr;};
+          void deleteWorkflowExecution() { this->workflowExecution_ = nullptr;};
+          inline           const Darabonba::Json & getWorkflowExecution() const { DARABONBA_GET(workflowExecution_) };
+          Darabonba::Json & getWorkflowExecution() { DARABONBA_GET(workflowExecution_) };
+          inline CommandSelection& setWorkflowExecution(const Darabonba::Json & workflowExecution) { DARABONBA_SET_VALUE(workflowExecution_, workflowExecution) };
+          inline CommandSelection& setWorkflowExecution(Darabonba::Json && workflowExecution) { DARABONBA_SET_RVALUE(workflowExecution_, workflowExecution) };
+
+
           // workflowId Field Functions 
           bool hasWorkflowId() const { return this->workflowId_ != nullptr;};
           void deleteWorkflowId() { this->workflowId_ = nullptr;};
@@ -268,6 +294,10 @@ namespace Models
           shared_ptr<string> status_ {};
           // The ID of the turn to which the command selection belongs.
           shared_ptr<string> turnId_ {};
+          // The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+          Darabonba::Json workflowDraft_ {};
+          // The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+          Darabonba::Json workflowExecution_ {};
           // The ID of the Solutions workflow associated with the command.
           shared_ptr<string> workflowId_ {};
         };
@@ -412,7 +442,8 @@ namespace Models
 
         virtual bool empty() const override { return this->answerPresentation_ == nullptr
         && this->blocks_ == nullptr && this->commandSelection_ == nullptr && this->content_ == nullptr && this->createdAt_ == nullptr && this->id_ == nullptr
-        && this->projectName_ == nullptr && this->role_ == nullptr && this->status_ == nullptr && this->timeline_ == nullptr && this->turnId_ == nullptr; };
+        && this->projectName_ == nullptr && this->role_ == nullptr && this->status_ == nullptr && this->timeline_ == nullptr && this->turnId_ == nullptr
+        && this->workflowResult_ == nullptr && this->workflowResultVersion_ == nullptr; };
         // answerPresentation Field Functions 
         bool hasAnswerPresentation() const { return this->answerPresentation_ != nullptr;};
         void deleteAnswerPresentation() { this->answerPresentation_ = nullptr;};
@@ -498,6 +529,22 @@ namespace Models
         inline Messages& setTurnId(string turnId) { DARABONBA_PTR_SET_VALUE(turnId_, turnId) };
 
 
+        // workflowResult Field Functions 
+        bool hasWorkflowResult() const { return this->workflowResult_ != nullptr;};
+        void deleteWorkflowResult() { this->workflowResult_ = nullptr;};
+        inline         const Darabonba::Json & getWorkflowResult() const { DARABONBA_GET(workflowResult_) };
+        Darabonba::Json & getWorkflowResult() { DARABONBA_GET(workflowResult_) };
+        inline Messages& setWorkflowResult(const Darabonba::Json & workflowResult) { DARABONBA_SET_VALUE(workflowResult_, workflowResult) };
+        inline Messages& setWorkflowResult(Darabonba::Json && workflowResult) { DARABONBA_SET_RVALUE(workflowResult_, workflowResult) };
+
+
+        // workflowResultVersion Field Functions 
+        bool hasWorkflowResultVersion() const { return this->workflowResultVersion_ != nullptr;};
+        void deleteWorkflowResultVersion() { this->workflowResultVersion_ = nullptr;};
+        inline int32_t getWorkflowResultVersion() const { DARABONBA_PTR_GET_DEFAULT(workflowResultVersion_, 0) };
+        inline Messages& setWorkflowResultVersion(int32_t workflowResultVersion) { DARABONBA_PTR_SET_VALUE(workflowResultVersion_, workflowResultVersion) };
+
+
       protected:
         // The presentation snapshot of the final reply, which includes segmented content and reference information used to render the final answer.
         Darabonba::Json answerPresentation_ {};
@@ -528,6 +575,10 @@ namespace Models
         shared_ptr<vector<Darabonba::Json>> timeline_ {};
         // The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
         shared_ptr<string> turnId_ {};
+        // The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+        Darabonba::Json workflowResult_ {};
+        // The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+        shared_ptr<int32_t> workflowResultVersion_ {};
       };
 
       virtual bool empty() const override { return this->maxResults_ == nullptr
