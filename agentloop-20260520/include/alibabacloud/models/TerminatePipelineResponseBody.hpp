@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The name of the AgentSpace where the pipeline is located.
+    // The name of the AgentSpace.
     shared_ptr<string> agentSpaceName_ {};
     // The name of the pipeline.
     shared_ptr<string> pipelineName_ {};
-    // The request ID, which is used to locate the request during troubleshooting.
+    // The request ID used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
     // The scheduling status. The value is fixed to Terminated, which is an irreversible desired state.
     shared_ptr<string> scheduleStatus_ {};

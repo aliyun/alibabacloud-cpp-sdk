@@ -125,9 +125,9 @@ namespace Models
 
 
   protected:
-    // The scheduling checkpoint that stores states such as the general scheduling watermark.
+    // The scheduling checkpoint, which stores states such as the general scheduling watermark.
     Darabonba::Json checkpoint_ {};
-    // The type-specific configuration. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The main text is stored in inputs.prompt.content, which must be non-empty UTF-8 and up to 16 KiB in size.
+    // The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
     Darabonba::Json config_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
@@ -139,7 +139,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The task status. Valid values: Enabled and Disabled.
+    // The status of the task. Valid values: Enabled and Disabled.
     shared_ptr<string> status_ {};
     // The type of the optimization task.
     shared_ptr<string> type_ {};

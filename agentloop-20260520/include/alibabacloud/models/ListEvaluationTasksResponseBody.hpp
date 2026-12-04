@@ -178,7 +178,7 @@ namespace Models
     protected:
       // The data source and execution configuration summary.
       shared_ptr<map<string, string>> config_ {};
-      // The creation time, represented as a UNIX timestamp in seconds.
+      // The creation time, in seconds as a UNIX timestamp.
       shared_ptr<int64_t> createdAt_ {};
       // The data source type of the evaluation object.
       shared_ptr<string> dataType_ {};
@@ -198,7 +198,7 @@ namespace Models
       shared_ptr<string> taskMode_ {};
       // The task name.
       shared_ptr<string> taskName_ {};
-      // The last update time, represented as a UNIX timestamp in seconds.
+      // The last update time, in seconds as a UNIX timestamp.
       shared_ptr<int64_t> updatedAt_ {};
     };
 
@@ -246,11 +246,11 @@ namespace Models
     shared_ptr<vector<ListEvaluationTasksResponseBody::EvaluationTasks>> evaluationTasks_ {};
     // The number of entries per page used for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page. An empty value indicates that there is no next page.
+    // The pagination token for the next page. An empty value indicates that there are no more pages.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.
+    // The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.
     shared_ptr<int32_t> totalCount_ {};
   };
 

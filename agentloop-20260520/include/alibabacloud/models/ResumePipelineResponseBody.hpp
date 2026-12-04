@@ -92,9 +92,9 @@ namespace Models
     shared_ptr<int64_t> nextTriggerTime_ {};
     // The name of the pipeline.
     shared_ptr<string> pipelineName_ {};
-    // The request ID used to locate the request during troubleshooting.
+    // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The scheduling status, which is fixed to Active.
+    // The scheduling status. The value is fixed to Active.
     shared_ptr<string> scheduleStatus_ {};
   };
 

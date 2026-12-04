@@ -178,7 +178,7 @@ namespace Models
       shared_ptr<string> contextStoreName_ {};
       // The type of the context store, such as experience or memory.
       shared_ptr<string> contextType_ {};
-      // The time when the context store was created. The time is displayed in ISO 8601 UTC format.
+      // The time when the context store was created. The time is in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> createTime_ {};
@@ -188,15 +188,15 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The list of service names. This parameter has a value only for the experience type. It is used together with the data source AgentSpace to locate the trace data source.
       shared_ptr<vector<string>> serviceNames_ {};
-      // The memory data source type. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.
+      // The memory data source type, such as manual, trajectory, or dataset. This parameter has a value only for the memory type.
       shared_ptr<string> sourceType_ {};
       // The status of the context store. Valid values include ACTIVE, INITIALIZING, and FAILED.
       shared_ptr<string> status_ {};
-      // The memory storage mode. Valid values: event and upsert. This parameter has a value only for the memory type.
+      // The memory storage mode, such as event or upsert. This parameter has a value only for the memory type.
       shared_ptr<string> storageMode_ {};
       // The actual storage modes of each policy. A hybrid store includes both event and upsert.
       shared_ptr<vector<string>> storageModes_ {};
-      // The time when the context store was last updated. The time is displayed in ISO 8601 UTC format.
+      // The time when the context store was last updated. The time is in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> updateTime_ {};
@@ -242,9 +242,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page specified in the request. This value is echoed in the response.
+    // The maximum number of results per page specified in the request. This value is echoed in the response.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page. An empty string indicates that the current page is the last page.
+    // The token for the next page. An empty string indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};
     // The request ID, which can be used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};

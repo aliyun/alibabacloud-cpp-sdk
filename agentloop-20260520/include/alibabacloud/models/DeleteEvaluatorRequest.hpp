@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The version to delete. If this parameter is not specified, the entire evaluator is deleted.
+    // Specifies the version to delete. If this parameter is not specified, the entire evaluator is deleted.
     shared_ptr<string> version_ {};
   };
 

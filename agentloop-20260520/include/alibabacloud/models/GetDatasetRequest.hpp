@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The version number of the dataset to read. If this parameter is omitted, the current dataset is read.
+    // The version number of the dataset to read. If omitted, the current dataset is read.
     shared_ptr<string> version_ {};
   };
 

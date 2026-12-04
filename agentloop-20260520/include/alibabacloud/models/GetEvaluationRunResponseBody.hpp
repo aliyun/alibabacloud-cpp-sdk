@@ -116,7 +116,7 @@ namespace Models
 
 
     protected:
-      // The name of the evaluator.
+      // The evaluator name.
       shared_ptr<string> evaluatorName_ {};
       // The number of failed items for the evaluator.
       shared_ptr<int32_t> failedCount_ {};
@@ -247,37 +247,37 @@ namespace Models
 
 
   protected:
-    // The creation time. The value is a UNIX timestamp in seconds.
+    // The creation time, specified as a UNIX timestamp in seconds.
     shared_ptr<int64_t> createdAt_ {};
-    // The end time of the run data window. The value is a UNIX timestamp in seconds.
+    // The end time of the data window for the run, specified as a UNIX timestamp in seconds.
     shared_ptr<int64_t> dataEndTime_ {};
-    // The start time of the run data window. The value is a UNIX timestamp in seconds.
+    // The start time of the data window for the run, specified as a UNIX timestamp in seconds.
     shared_ptr<int64_t> dataStartTime_ {};
-    // The progress list by evaluator dimension.
+    // The progress list for each evaluator.
     shared_ptr<vector<GetEvaluationRunResponseBody::EvaluatorProgress>> evaluatorProgress_ {};
-    // The snapshot of the evaluator configuration when the run is created. The value is a JSON string.
+    // The snapshot of the evaluator configuration when the run was created. The value is a JSON string.
     shared_ptr<string> evaluators_ {};
     // The number of failed items.
     shared_ptr<int32_t> failedCount_ {};
-    // The snapshot of the evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
+    // The snapshot of evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
     Darabonba::Json qualityMetrics_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the run.
+    // The run ID.
     shared_ptr<string> runId_ {};
-    // The name of the run.
+    // The run name.
     shared_ptr<string> runName_ {};
-    // The type of the run.
+    // The run type.
     shared_ptr<string> runType_ {};
-    // The status of the run.
+    // The run status.
     shared_ptr<string> status_ {};
     // The number of successful items.
     shared_ptr<int32_t> successCount_ {};
-    // The ID of the evaluation task.
+    // The evaluation task ID.
     shared_ptr<string> taskId_ {};
-    // The total number of evaluated items.
+    // The total number of evaluation items.
     shared_ptr<int32_t> totalCount_ {};
-    // The update time. The value is a UNIX timestamp in seconds.
+    // The update time, specified as a UNIX timestamp in seconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

@@ -124,15 +124,15 @@ namespace Models
     protected:
       // The creation time. CloudSpec declares this field as int64, but the current backend returns the StarOps `createTime` string field.
       shared_ptr<int64_t> createdAt_ {};
-      // The skill description.
+      // The description of the skill.
       shared_ptr<string> description_ {};
       // The display name.
       shared_ptr<string> displayName_ {};
-      // Specifies whether the skill is enabled.
+      // Indicates whether the skill is enabled.
       shared_ptr<bool> enable_ {};
       // The latest version. This field is declared in CloudSpec but is not populated in the current backend response.
       shared_ptr<string> latestVersion_ {};
-      // The skill name.
+      // The name of the skill.
       shared_ptr<string> skillName_ {};
       // The update time. CloudSpec declares this field as int64, but the current backend returns the StarOps `updateTime` string field.
       shared_ptr<int64_t> updatedAt_ {};
@@ -178,7 +178,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of results per page used in this request.
+    // The maximum number of items per page used in the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};

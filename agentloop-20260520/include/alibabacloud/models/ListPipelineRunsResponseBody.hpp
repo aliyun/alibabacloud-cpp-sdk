@@ -225,19 +225,19 @@ namespace Models
 
 
     protected:
-      // The name of the AgentSpace where the run is located.
+      // The name of the AgentSpace to which the run belongs.
       shared_ptr<string> agentSpaceName_ {};
       // The current number of retries.
       shared_ptr<int32_t> attempt_ {};
       // The semantic error code.
       shared_ptr<string> errorCode_ {};
-      // The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
+      // The error message.
       shared_ptr<string> errorMessage_ {};
       // The finish time in ISO 8601 UTC format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> finishTime_ {};
-      // The start time of the data window in UNIX seconds.
+      // The start time of the data window. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> fromTime_ {};
       // The maximum number of retries.
       shared_ptr<int32_t> maxAttempts_ {};
@@ -253,15 +253,13 @@ namespace Models
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> startTime_ {};
-      // The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
-      // 
-      // For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
+      // The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens). For OSS import, row-level billing uses `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped). Package-level failures are billed separately. The value of `work_failed` can be `0` only when package-level failures occur.
       Darabonba::Json stats_ {};
       // The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
       shared_ptr<string> status_ {};
       // The frozen task version number.
       shared_ptr<int32_t> taskVersion_ {};
-      // The end time of the data window in UNIX seconds.
+      // The end time of the data window. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> toTime_ {};
       // The total number of input records.
       shared_ptr<int64_t> totalCount_ {};
@@ -313,11 +311,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page specified in the request. This is an echoed value.
+    // The maximum number of entries per page specified in the request.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page. An empty string indicates that the current page is the last page.
     shared_ptr<string> nextToken_ {};
-    // The request ID, which is used to locate the request during troubleshooting.
+    // The request ID, which can be used to locate the request when you troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The list of runs.
     shared_ptr<vector<ListPipelineRunsResponseBody::Runs>> runs_ {};

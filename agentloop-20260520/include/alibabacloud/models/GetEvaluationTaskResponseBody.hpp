@@ -213,11 +213,11 @@ namespace Models
     shared_ptr<string> agentSpace_ {};
     // The source of the task.
     shared_ptr<string> channel_ {};
-    // The data source and execution configurations. Tasks with `dataType=trace` typically include the `project`, `storeName`, and `dataScope` fields populated by the backend.
+    // The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.
     shared_ptr<map<string, string>> config_ {};
-    // The creation time, represented as a UNIX timestamp in seconds.
+    // The creation time. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> createdAt_ {};
-    // The filter conditions for evaluation data. The backend returns this value as a JSON string.
+    // The filter conditions for the evaluation data. The backend returns this value as a JSON string.
     shared_ptr<string> dataFilter_ {};
     // The data source type of the evaluation object.
     shared_ptr<string> dataType_ {};
@@ -225,7 +225,7 @@ namespace Models
     shared_ptr<string> description_ {};
     // The list of evaluator configurations.
     shared_ptr<vector<Evaluator>> evaluators_ {};
-    // The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.
+    // The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.
     Darabonba::Json qualityMetrics_ {};
     // The region to which the task belongs.
     shared_ptr<string> regionId_ {};
@@ -235,7 +235,7 @@ namespace Models
     shared_ptr<RunStrategies> runStrategyConfig_ {};
     // The status of the evaluation task.
     shared_ptr<string> status_ {};
-    // The key-value pairs of task tags. This field is empty when no tags are set.
+    // The key-value pairs of the task tags. This field is empty if no tags are set.
     shared_ptr<map<string, string>> tags_ {};
     // The ID of the evaluation task.
     shared_ptr<string> taskId_ {};
@@ -243,7 +243,7 @@ namespace Models
     shared_ptr<string> taskMode_ {};
     // The name of the task.
     shared_ptr<string> taskName_ {};
-    // The last update time, represented as a UNIX timestamp in seconds.
+    // The last update time. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

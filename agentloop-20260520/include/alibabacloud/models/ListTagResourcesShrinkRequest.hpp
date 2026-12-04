@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The pagination token. If no next page exists, this value is empty.
+    // The pagination token. An empty value indicates that no next page is available.
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<string> resourceIdShrink_ {};
@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
+    // The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
     shared_ptr<string> tagShrink_ {};
   };
 

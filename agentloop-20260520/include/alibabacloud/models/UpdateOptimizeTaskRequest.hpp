@@ -59,9 +59,9 @@ namespace Models
 
 
   protected:
-    // The type-related configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+    // The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
     Darabonba::Json config_ {};
-    // The status of the task. Valid values: Enabled and Disabled.
+    // The task status. Valid values: Enabled, Disabled.
     shared_ptr<string> status_ {};
     // The idempotency token.
     shared_ptr<string> clientToken_ {};

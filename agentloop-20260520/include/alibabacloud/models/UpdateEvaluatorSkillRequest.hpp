@@ -97,7 +97,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // The remark for the file.
+      // The remark of the file.
       shared_ptr<string> remark_ {};
     };
 
@@ -168,9 +168,9 @@ namespace Models
     shared_ptr<bool> enable_ {};
     // The target evaluator version for updating the skill. If omitted, the latestVersion of the evaluator is used.
     shared_ptr<string> evaluatorVersion_ {};
-    // The list of skill files. If specified, the content of the skill files is updated.
+    // The list of skill files. The content of the skill files is updated when this parameter is specified.
     shared_ptr<vector<UpdateEvaluatorSkillRequest::Files>> files_ {};
-    // The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
+    // The idempotency token. This query parameter is declared in CloudSpec, but the backend does not currently perform idempotency checks.
     shared_ptr<string> clientToken_ {};
   };
 

@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // The name of the AgentSpace.
+    // The AgentSpace name.
     shared_ptr<string> agentSpace_ {};
     // The filter condition for the task source. If not specified, tasks from the default source are queried.
     shared_ptr<string> channel_ {};
     // The data source type of the evaluation object. Use trace for trace evaluation.
     shared_ptr<string> dataType_ {};
-    // The number of entries to return per page. The default value is 20, and the maximum value is 100.
+    // The number of entries to return per page. The backend default is 20, and the maximum is 100.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page, obtained from the previous response.
     shared_ptr<string> nextToken_ {};
     // The filter condition for the evaluation task status.
     shared_ptr<string> status_ {};
-    // The mode of the evaluation task. If not specified, the backend defaults to batch.
+    // The evaluation task mode. If not specified, the backend defaults to batch.
     shared_ptr<string> taskMode_ {};
     // The fuzzy search condition for the task name.
     shared_ptr<string> taskName_ {};

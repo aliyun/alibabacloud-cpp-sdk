@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(regionId, regionId_);
       DARABONBA_PTR_TO_JSON(requestId, requestId_);
       DARABONBA_PTR_TO_JSON(schema, schema_);
+      DARABONBA_PTR_TO_JSON(ttlDays, ttlDays_);
       DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
     };
     friend void from_json(const Darabonba::Json& j, GetDatasetResponseBody& obj) { 
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(regionId, regionId_);
       DARABONBA_PTR_FROM_JSON(requestId, requestId_);
       DARABONBA_PTR_FROM_JSON(schema, schema_);
+      DARABONBA_PTR_FROM_JSON(ttlDays, ttlDays_);
       DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
     };
     GetDatasetResponseBody() = default ;
@@ -52,7 +54,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentSpace_ == nullptr
         && this->createTime_ == nullptr && this->datasetName_ == nullptr && this->description_ == nullptr && this->isFavorite_ == nullptr && this->labels_ == nullptr
-        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->schema_ == nullptr && this->updateTime_ == nullptr; };
+        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->schema_ == nullptr && this->ttlDays_ == nullptr && this->updateTime_ == nullptr; };
     // agentSpace Field Functions 
     bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
     void deleteAgentSpace() { this->agentSpace_ = nullptr;};
@@ -120,6 +122,13 @@ namespace Models
     inline GetDatasetResponseBody& setSchema(map<string, IndexKey> && schema) { DARABONBA_PTR_SET_RVALUE(schema_, schema) };
 
 
+    // ttlDays Field Functions 
+    bool hasTtlDays() const { return this->ttlDays_ != nullptr;};
+    void deleteTtlDays() { this->ttlDays_ = nullptr;};
+    inline int32_t getTtlDays() const { DARABONBA_PTR_GET_DEFAULT(ttlDays_, 0) };
+    inline GetDatasetResponseBody& setTtlDays(int32_t ttlDays) { DARABONBA_PTR_SET_VALUE(ttlDays_, ttlDays) };
+
+
     // updateTime Field Functions 
     bool hasUpdateTime() const { return this->updateTime_ != nullptr;};
     void deleteUpdateTime() { this->updateTime_ = nullptr;};
@@ -130,7 +139,7 @@ namespace Models
   protected:
     // The name of the agent space.
     shared_ptr<string> agentSpace_ {};
-    // The time when the resource was created, in RFC 3339 format.
+    // The time when the resource was created in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> createTime_ {};
@@ -144,11 +153,13 @@ namespace Models
     shared_ptr<map<string, vector<string>>> labels_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The table schema of the dataset.
     shared_ptr<map<string, IndexKey>> schema_ {};
-    // The time when the resource was last updated, in RFC 3339 format.
+    // The data retention period in days.
+    shared_ptr<int32_t> ttlDays_ {};
+    // The time when the resource was last updated in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> updateTime_ {};

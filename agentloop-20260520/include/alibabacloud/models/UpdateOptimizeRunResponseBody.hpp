@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the execution instance.
+    // The ID of the run instance.
     shared_ptr<string> optimizeRunId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

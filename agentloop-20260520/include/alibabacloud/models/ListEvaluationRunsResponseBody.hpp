@@ -168,13 +168,13 @@ namespace Models
 
 
     protected:
-      // The creation time, in seconds-level UNIX timestamp.
+      // The creation time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdAt_ {};
-      // The end time of the data window for this run, in seconds-level UNIX timestamp.
+      // The end time of the data window for this run. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> dataEndTime_ {};
-      // The start time of the data window for this run, in seconds-level UNIX timestamp.
+      // The start time of the data window for this run. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> dataStartTime_ {};
-      // The number of failed entries.
+      // The number of failed evaluations.
       shared_ptr<int32_t> failedCount_ {};
       // The run ID.
       shared_ptr<string> runId_ {};
@@ -184,13 +184,13 @@ namespace Models
       shared_ptr<string> runType_ {};
       // The run status.
       shared_ptr<string> status_ {};
-      // The number of successful entries.
+      // The number of successful evaluations.
       shared_ptr<int32_t> successCount_ {};
       // The evaluation task ID.
       shared_ptr<string> taskId_ {};
-      // The total number of evaluation entries.
+      // The total number of evaluations.
       shared_ptr<int32_t> totalCount_ {};
-      // The update time, in seconds-level UNIX timestamp.
+      // The update time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedAt_ {};
     };
 
@@ -236,13 +236,13 @@ namespace Models
   protected:
     // The list of run summaries.
     shared_ptr<vector<ListEvaluationRunsResponseBody::EvaluationRuns>> evaluationRuns_ {};
-    // The number of entries per page used in this request.
+    // The maximum number of results per page used in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that no more pages are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of runs that match the filter conditions.
+    // The total number of runs that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

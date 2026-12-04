@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The name of the AgentSpace where the pipeline is located.
+    // The name of the AgentSpace.
     shared_ptr<string> agentSpaceName_ {};
     // The pause time in ISO 8601 UTC format.
     // 
@@ -96,7 +96,7 @@ namespace Models
     shared_ptr<string> pipelineName_ {};
     // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The scheduling status, which is fixed to Paused.
+    // The scheduling status. The value is fixed to Paused.
     shared_ptr<string> scheduleStatus_ {};
   };
 

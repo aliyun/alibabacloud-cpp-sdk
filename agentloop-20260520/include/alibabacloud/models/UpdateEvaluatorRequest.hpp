@@ -169,7 +169,7 @@ namespace Models
       shared_ptr<bool> enable_ {};
       // The complete list of files for the skill, which must include SKILL.md in the root directory.
       shared_ptr<vector<Skills::Files>> files_ {};
-      // The name of the skill, which must be unique in the list of skills submitted in this request.
+      // The name of the skill, which must be unique within the list of skills submitted in this request.
       shared_ptr<string> skillName_ {};
     };
 
@@ -264,9 +264,9 @@ namespace Models
   protected:
     // The list of annotation tags.
     shared_ptr<vector<string>> annotations_ {};
-    // The configuration for the new version. This parameter is typically required when version is specified.
+    // The configuration for the new version. This parameter is typically required when `version` is specified.
     Darabonba::Json config_ {};
-    // Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
+    // Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
     shared_ptr<bool> createVersion_ {};
     // The description of the evaluator.
     shared_ptr<string> description_ {};

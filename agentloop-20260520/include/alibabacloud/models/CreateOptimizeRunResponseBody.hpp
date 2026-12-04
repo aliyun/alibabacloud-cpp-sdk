@@ -59,7 +59,7 @@ namespace Models
 
 
   protected:
-    // The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.
+    // The details of the created run. You can call GetOptimizeRun to query the subsequent status.
     Darabonba::Json optimizeRun_ {};
     // The run ID.
     shared_ptr<string> optimizeRunId_ {};

@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of results to return. Default value: 20. Maximum value: 100.
+    // The maximum number of entries to return. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};

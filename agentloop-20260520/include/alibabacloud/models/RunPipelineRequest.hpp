@@ -71,7 +71,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to write data to the target dataset. Default value: true.
+      // Specifies whether to write data to the destination dataset. Default value: true.
       shared_ptr<bool> dataset_ {};
       // Specifies whether to return inline results in the response. Default value: false.
       shared_ptr<bool> inline_ {};
@@ -103,11 +103,11 @@ namespace Models
 
 
   protected:
-    // The start time of the data processing window, in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
+    // The start time of the data processing window in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
     shared_ptr<int64_t> fromTime_ {};
-    // The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configuration and must retain the default values.
+    // The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configurations and must keep the default values.
     shared_ptr<RunPipelineRequest::Output> output_ {};
-    // The end time of the data processing window, in UNIX seconds. When a time window is applicable, this parameter must be provided together with fromTime and must be greater than fromTime. It can be omitted for checkpoint-based WorkItem sources.
+    // The end time of the data processing window in UNIX seconds. This parameter must be provided together with fromTime and must be greater than fromTime when a time window is applicable. It can be omitted for checkpoint-based WorkItem sources.
     shared_ptr<int64_t> toTime_ {};
   };
 

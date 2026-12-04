@@ -144,13 +144,13 @@ namespace Models
 
 
     protected:
-      // The scheduling checkpoint, which stores states such as the general scheduling watermark.
+      // The scheduling checkpoint, which stores states such as the general scheduling progress.
       Darabonba::Json checkpoint_ {};
-      // The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+      // The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
       Darabonba::Json config_ {};
-      // The time when the task was created.
+      // The creation time.
       shared_ptr<string> createTime_ {};
-      // The next scheduled trigger time.
+      // The next scheduling trigger time.
       shared_ptr<string> nextTriggerTime_ {};
       // The name of the optimization task.
       shared_ptr<string> optimizeTaskName_ {};
@@ -160,7 +160,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining.
       shared_ptr<string> type_ {};
-      // The time when the task was updated.
+      // The update time.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -204,7 +204,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of results returned per page.
+    // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.
     shared_ptr<string> nextToken_ {};
@@ -212,7 +212,7 @@ namespace Models
     shared_ptr<vector<ListOptimizeTasksResponseBody::OptimizeTasks>> optimizeTasks_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of tasks.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

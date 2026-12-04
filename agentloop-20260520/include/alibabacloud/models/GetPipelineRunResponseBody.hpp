@@ -570,7 +570,7 @@ namespace Models
     protected:
       // The number of execution attempts.
       shared_ptr<int32_t> attempt_ {};
-      // The completion event ID.
+      // The completion event identifier.
       shared_ptr<string> completionEventId_ {};
       // The node error code.
       shared_ptr<string> errorCode_ {};
@@ -814,7 +814,7 @@ namespace Models
       shared_ptr<int64_t> outputTokens_ {};
       // The total number of stage records.
       shared_ptr<int64_t> recordCount_ {};
-      // Specifies whether the node is routed to the downstream stage.
+      // Indicates whether the node has been routed to the downstream stage.
       shared_ptr<bool> routed_ {};
       // The latest signal type.
       shared_ptr<string> signalType_ {};
@@ -1036,7 +1036,7 @@ namespace Models
     shared_ptr<GetPipelineRunResponseBody::PipelineSnapshot> pipelineSnapshot_ {};
     // The request ID used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The inline run results. This field is returned only when output.inline is set to true during triggering.
+    // The inline run results. This field is returned only when output.inline is set to true during the trigger.
     Darabonba::Json results_ {};
     // Run Id
     shared_ptr<string> runId_ {};
@@ -1048,7 +1048,7 @@ namespace Models
     Darabonba::Json stats_ {};
     // The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
     shared_ptr<string> status_ {};
-    // The frozen task version number.
+    // The frozen node version number.
     shared_ptr<int32_t> taskVersion_ {};
     // The end time of the data window in UNIX seconds.
     shared_ptr<int64_t> toTime_ {};

@@ -159,9 +159,9 @@ namespace Models
       protected:
         // The time when the version was created. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> createdAt_ {};
-        // Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+        // Specifies whether this version can be selected when creating an evaluation task or experiment plan.
         shared_ptr<bool> selectable_ {};
-        // The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+        // The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
         shared_ptr<string> status_ {};
         // The time when the version was last updated. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> updatedAt_ {};
@@ -238,11 +238,11 @@ namespace Models
       protected:
         // The skill revision number used by this evaluator version.
         shared_ptr<string> currentVersion_ {};
-        // The description of the skill purpose.
+        // The skill purpose description.
         shared_ptr<string> description_ {};
         // The display name of the skill.
         shared_ptr<string> displayName_ {};
-        // Indicates whether the skill is enabled in the queried evaluator version.
+        // Specifies whether the skill is enabled in the queried evaluator version.
         shared_ptr<bool> enable_ {};
         // The skill name.
         shared_ptr<string> skillName_ {};
@@ -389,9 +389,9 @@ namespace Models
       shared_ptr<vector<string>> annotations_ {};
       // The current version configuration.
       Darabonba::Json config_ {};
-      // The creation time. The value is a UNIX timestamp in seconds.
+      // The time when the evaluator was created. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdAt_ {};
-      // The current version number.
+      // The currently returned version number.
       shared_ptr<string> currentVersion_ {};
       // The evaluator description.
       shared_ptr<string> description_ {};
@@ -405,17 +405,17 @@ namespace Models
       shared_ptr<string> name_ {};
       // The evaluator properties.
       Darabonba::Json properties_ {};
-      // Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+      // Specifies whether this version can be selected when creating an evaluation task or experiment plan.
       shared_ptr<bool> selectable_ {};
       // The list of business skill summaries for the queried evaluator version.
       shared_ptr<vector<Evaluator::Skills>> skills_ {};
-      // The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+      // The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
       shared_ptr<string> status_ {};
       // The evaluator type.
       shared_ptr<string> type_ {};
-      // The update time. The value is a UNIX timestamp in seconds.
+      // The time when the evaluator was last updated. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedAt_ {};
-      // The list of versions.
+      // The version list.
       shared_ptr<vector<Evaluator::Versions>> versions_ {};
     };
 

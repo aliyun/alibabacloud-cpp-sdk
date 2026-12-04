@@ -224,27 +224,27 @@ namespace Models
     shared_ptr<string> finishTime_ {};
     // The maximum number of attempts.
     shared_ptr<int32_t> maxAttempts_ {};
-    // The ID of the execution instance.
+    // The execution instance ID.
     shared_ptr<string> optimizeRunId_ {};
-    // The name of the optimization task.
+    // The optimization task name.
     shared_ptr<string> optimizeTaskName_ {};
     // The current execution progress. The fields are defined by the task type.
     Darabonba::Json progress_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The initial start time.
+    // The first start time.
     shared_ptr<string> startTime_ {};
     // The execution status.
     shared_ptr<string> status_ {};
-    // The number of analysis trajectories.
+    // The number of analyzed trajectories.
     shared_ptr<int64_t> trajectoryCount_ {};
     // The trigger type.
     shared_ptr<string> triggerType_ {};
     // The task type snapshot.
     shared_ptr<string> type_ {};
-    // The end time of the analysis window, in UNIX seconds.
+    // The end time of the analysis window in UNIX seconds.
     shared_ptr<int64_t> windowEndTime_ {};
-    // The start time of the analysis window, in UNIX seconds.
+    // The start time of the analysis window in UNIX seconds.
     shared_ptr<int64_t> windowStartTime_ {};
   };
 

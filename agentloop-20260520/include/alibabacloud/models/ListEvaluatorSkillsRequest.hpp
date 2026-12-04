@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The AgentSpace name.
+    // The name of the AgentSpace.
     // 
     // This parameter is required.
     shared_ptr<string> agentSpace_ {};
-    // The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+    // The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.
     shared_ptr<string> evaluatorVersion_ {};
-    // The maximum number of results per page.
+    // The maximum number of items per page.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};

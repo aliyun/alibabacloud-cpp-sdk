@@ -72,13 +72,13 @@ namespace Models
 
 
     protected:
-      // The tag key. Format requirements are as follows:
+      // The tag key. The format requirements are as follows:
       // 
       // - The length must be 1 to 128 characters.
       // - It cannot contain "http://" or "https://".
       // - It cannot start with "acs:" or "aliyun".
       shared_ptr<string> key_ {};
-      // The tag value. Format requirements are as follows:
+      // The tag value. The format requirements are as follows:
       // 
       // - The length must be 1 to 128 characters.
       // - It cannot contain "http://" or "https://".
@@ -121,7 +121,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of tags. You can specify up to 20 tag key-value pairs at a time.
+    // The list of tags. Up to 20 tag key-value pairs are supported at a time.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
   };
 

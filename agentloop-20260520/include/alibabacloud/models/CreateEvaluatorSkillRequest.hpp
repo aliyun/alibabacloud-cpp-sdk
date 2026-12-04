@@ -91,15 +91,15 @@ namespace Models
 
 
     protected:
-      // The content of the skill file.
+      // The skill file content.
       // 
       // This parameter is required.
       shared_ptr<string> content_ {};
-      // The name of the skill file.
+      // The skill file name.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // The remark of the file.
+      // The file remark.
       shared_ptr<string> remark_ {};
     };
 
@@ -165,23 +165,23 @@ namespace Models
 
 
   protected:
-    // The name of the AgentSpace.
+    // The AgentSpace name.
     // 
     // This parameter is required.
     shared_ptr<string> agentSpace_ {};
-    // The description of the skill.
+    // The skill description.
     shared_ptr<string> description_ {};
     // The display name of the skill.
     shared_ptr<string> displayName_ {};
     // Specifies whether to enable the skill.
     shared_ptr<bool> enable_ {};
-    // The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+    // The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.
     shared_ptr<string> evaluatorVersion_ {};
     // The list of skill files.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateEvaluatorSkillRequest::Files>> files_ {};
-    // The name of the skill.
+    // The skill name.
     // 
     // This parameter is required.
     shared_ptr<string> skillName_ {};

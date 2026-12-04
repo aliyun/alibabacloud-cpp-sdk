@@ -116,7 +116,7 @@ namespace Models
 
 
       protected:
-        // The creation time of the version. UNIX timestamp in seconds.
+        // The creation time of the version, as a UNIX timestamp in seconds.
         shared_ptr<int64_t> createdAt_ {};
         // The version number.
         shared_ptr<string> version_ {};
@@ -257,7 +257,7 @@ namespace Models
 
 
     protected:
-      // The creation time. UNIX timestamp in seconds.
+      // The creation time, as a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdAt_ {};
       // The current version.
       shared_ptr<string> currentVersion_ {};
@@ -273,7 +273,7 @@ namespace Models
       shared_ptr<string> latestVersion_ {};
       // The name of the skill.
       shared_ptr<string> skillName_ {};
-      // The update time. UNIX timestamp in seconds.
+      // The update time, as a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedAt_ {};
       // The list of skill versions.
       shared_ptr<vector<Skill::Versions>> versions_ {};

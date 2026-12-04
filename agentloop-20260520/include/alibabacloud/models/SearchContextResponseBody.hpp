@@ -141,23 +141,23 @@ namespace Models
   protected:
     // The audit write status. Valid values: ok and degraded.
     shared_ptr<string> auditStatus_ {};
-    // The call ID for multi-strategy recall in the experience store.
+    // The call ID for the multi-strategy recall of the experience store.
     shared_ptr<string> callId_ {};
-    // The diagnostics information for the current experience recall, including duration, model call volume, and filtering. The actual diagnostics items are determined by the running mode.
+    // The diagnostics information for the current experience recall, including execution duration, model call volume, and filtering. The actual diagnostic items are determined by the running mode.
     Darabonba::Json diagnostics_ {};
-    // The experience recall mode actually used for the current request. Valid values: direct, agentic, and hybrid.
+    // The actual experience recall mode used for the current call. Valid values: direct, agentic, or hybrid.
     shared_ptr<string> mode_ {};
-    // The ID of the recall event. You can use this ID to call GetContextStoreRecall to view audit details.
+    // The recall event ID. You can use this ID to call GetContextStoreRecall to view audit details.
     shared_ptr<string> recallEventId_ {};
     // The list of relevance judgment results for candidate experiences.
     shared_ptr<vector<Darabonba::Json>> relevance_ {};
-    // The ID of the request. You can use this ID to locate the request when troubleshooting issues.
+    // The request ID. This is used to locate the current request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The list of retrieval results, sorted by similarity in descending order. Each item contains contextId, context, metadata, score, rank, revision, strategyVersion, and strategyId.
+    // The list of retrieval results, sorted by similarity in descending order. Each item includes contextId, context, metadata, score, rank, revision, strategyVersion, and strategyId.
     shared_ptr<vector<Darabonba::Json>> results_ {};
-    // The list of rewritten queries generated based on the original retrieval query. The original query is not included.
+    // The list of rewritten queries generated based on the original retrieval question. The original query is not included.
     shared_ptr<vector<string>> rewrittenQueries_ {};
-    // The processing status of the current experience recall call. Valid values: success, degraded, failed, and error.
+    // The processing status of the current experience recall call. Examples include success, degraded, failed, or error.
     shared_ptr<string> status_ {};
     // The implementation version of the strategy used for the current experience recall. This is used for auditing and result tracing.
     shared_ptr<string> strategyVersion_ {};

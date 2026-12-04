@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The number of entries per page. Default value: 20. Maximum value: 100.
+    // The maximum number of results to return per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The run type filter condition.
+    // The run type filter.
     shared_ptr<string> runType_ {};
-    // The run status filter condition.
+    // The run status filter.
     shared_ptr<string> status_ {};
   };
 

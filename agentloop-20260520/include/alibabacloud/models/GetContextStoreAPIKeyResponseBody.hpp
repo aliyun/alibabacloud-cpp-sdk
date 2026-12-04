@@ -94,11 +94,11 @@ namespace Models
 
 
   protected:
-    // The name of the associated AgentSpace.
+    // The name of the AgentSpace to which the API key belongs.
     shared_ptr<string> agentSpace_ {};
     // The masked prefix of the API key, such as sk-abcd****. The full plaintext is not returned for security reasons.
     shared_ptr<string> apiKey_ {};
-    // The name of the associated context store.
+    // The name of the context store to which the API key belongs.
     shared_ptr<string> contextStoreName_ {};
     // The time when the API key was created, in ISO 8601 UTC format.
     // 
@@ -106,9 +106,9 @@ namespace Models
     shared_ptr<string> createTime_ {};
     // The display name of the API key.
     shared_ptr<string> name_ {};
-    // The region ID of the API key.
+    // The ID of the region where the API key resides.
     shared_ptr<string> regionId_ {};
-    // The request ID, which is used to locate the request during troubleshooting.
+    // The request ID used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

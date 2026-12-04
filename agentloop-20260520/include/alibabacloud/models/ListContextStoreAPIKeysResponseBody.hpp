@@ -159,7 +159,7 @@ namespace Models
   protected:
     // The maximum number of results per page specified in the request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page. An empty string indicates that the current page is the last page.
+    // The token for the next page. An empty string indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};
     // The request ID, which is used to locate the request for troubleshooting.
     shared_ptr<string> requestId_ {};

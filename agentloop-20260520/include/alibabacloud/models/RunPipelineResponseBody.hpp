@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<string> agentSpaceName_ {};
     // The name of the pipeline.
     shared_ptr<string> pipelineName_ {};
-    // The request ID, which is used to locate the request during troubleshooting.
+    // The request ID used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
     // The ID of the run created by this trigger.
     shared_ptr<string> runId_ {};

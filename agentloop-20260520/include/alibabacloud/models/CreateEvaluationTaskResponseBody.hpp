@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The evaluation task status. After creation, the status is typically `Pending`. After asynchronous orchestration, the status may change to `Running` or `Scheduling`.
+    // The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.
     shared_ptr<string> status_ {};
-    // The evaluation task ID.
+    // The ID of the evaluation task.
     shared_ptr<string> taskId_ {};
   };
 

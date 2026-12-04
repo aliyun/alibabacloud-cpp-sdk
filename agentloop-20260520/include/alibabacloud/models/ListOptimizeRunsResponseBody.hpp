@@ -237,7 +237,7 @@ namespace Models
       shared_ptr<string> errorCode_ {};
       // The error message.
       shared_ptr<string> errorMessage_ {};
-      // The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.
+      // The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
       Darabonba::Json extra_ {};
       // The completion time.
       shared_ptr<string> finishTime_ {};
@@ -253,11 +253,11 @@ namespace Models
       shared_ptr<string> startTime_ {};
       // The execution status.
       shared_ptr<string> status_ {};
-      // The number of analysis trajectories.
+      // The number of analyzed trajectories.
       shared_ptr<int64_t> trajectoryCount_ {};
       // The trigger type.
       shared_ptr<string> triggerType_ {};
-      // The task type snapshot.
+      // The snapshot of the task type.
       shared_ptr<string> type_ {};
       // The end time of the analysis window, in UNIX seconds.
       shared_ptr<int64_t> windowEndTime_ {};
@@ -313,7 +313,7 @@ namespace Models
     shared_ptr<vector<ListOptimizeRunsResponseBody::OptimizeRuns>> optimizeRuns_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total count.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

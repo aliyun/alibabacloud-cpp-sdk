@@ -174,7 +174,7 @@ namespace Models
     protected:
       // The list of annotation tags.
       shared_ptr<vector<string>> annotations_ {};
-      // The creation time, as a UNIX timestamp in seconds.
+      // The creation time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdAt_ {};
       // The evaluator description.
       shared_ptr<string> description_ {};
@@ -188,13 +188,13 @@ namespace Models
       shared_ptr<string> name_ {};
       // The evaluator properties.
       Darabonba::Json properties_ {};
-      // Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+      // Specifies whether the evaluator has a default version that can be selected for new evaluation tasks or experiment plans.
       shared_ptr<bool> selectable_ {};
       // The status of the latest evaluator version. DRAFT indicates a draft, PUBLISHED indicates published, and OFFLINE indicates offline.
       shared_ptr<string> status_ {};
       // The evaluator type.
       shared_ptr<string> type_ {};
-      // The update time, as a UNIX timestamp in seconds.
+      // The update time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedAt_ {};
     };
 

@@ -73,7 +73,7 @@ namespace Models
     protected:
       // Specifies whether runtime recall is allowed after the experience library is updated.
       shared_ptr<bool> runtimeRecallEnabled_ {};
-      // The version of the runtime recall attributes that takes effect after the current update.
+      // The runtime recall attribute version that takes effect after this update.
       shared_ptr<int64_t> runtimeRecallRevision_ {};
     };
 
@@ -103,11 +103,11 @@ namespace Models
 
 
   protected:
-    // The attributes returned after the runtime recall switch is updated. This block is not returned for other library update operations.
+    // The attributes after updating the runtime recall switch. This block is not returned for other library update operations.
     shared_ptr<UpdateContextStoreResponseBody::Config> config_ {};
-    // The request ID. It is used to locate the request when you troubleshoot issues.
+    // The request ID. Used to locate this request during troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The strategy version number that takes effect after the update for the memory type. If the strategy remains unchanged, the version is the same as the one before the update.
+    // The policy version number that takes effect after the update for the memory type. If the policy remains unchanged, the version number is the same as before the update.
     shared_ptr<int32_t> strategyVersion_ {};
   };
 

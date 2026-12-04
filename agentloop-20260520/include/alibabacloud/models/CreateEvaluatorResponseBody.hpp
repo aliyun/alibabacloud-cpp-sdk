@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The name of the evaluator.
+    // The evaluator name.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
