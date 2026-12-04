@@ -94,12 +94,25 @@ namespace Models
 
 
   protected:
+    // The data accessed state. Valid values:
+    // - enabled: Enabled.
+    // - disabled: Disabled.
     shared_ptr<string> dataIngestionStatus_ {};
+    // The ID of the data ingestion template.
     shared_ptr<string> dataIngestionTemplateId_ {};
+    // The name of the data source template.
     shared_ptr<string> dataIngestionTemplateName_ {};
+    // The language of the response message. Valid values:
+    // - **zh** (default): Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the normalization rule.
     shared_ptr<string> normalizationRuleId_ {};
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

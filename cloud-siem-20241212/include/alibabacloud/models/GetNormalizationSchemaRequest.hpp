@@ -79,15 +79,15 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+    // Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
     shared_ptr<string> lang_ {};
-    // The ID of the normalized rule category.
+    // The ID of the normalization rule category.
     shared_ptr<string> normalizationSchemaId_ {};
     // The type of the normalized schema. Valid values:
     // - log: Log.
-    // - entity: Entity. This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error.
+    // - entity: Entity. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
     shared_ptr<string> normalizationSchemaType_ {};
-    // The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland.
     // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};

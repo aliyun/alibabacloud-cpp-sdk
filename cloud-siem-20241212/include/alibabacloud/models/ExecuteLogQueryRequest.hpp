@@ -151,7 +151,7 @@ namespace Models
   protected:
     // The end time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<string> endTime_ {};
-    // Specifies whether to pack non-standard fields into the extend_content field. Valid values:
+    // Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:
     // - enabled: Enabled.
     // - disabled: Disabled.
     shared_ptr<string> extendContentPacked_ {};
@@ -161,21 +161,21 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The log query conditions.
     shared_ptr<string> logCondition_ {};
-    // The name of the Simple Log Service project. This parameter is required when executing a log query.
+    // The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
     shared_ptr<string> logProjectName_ {};
     // The Simple Log Service query statement.
     shared_ptr<string> logQuery_ {};
     // The ID of the log storage region. This parameter is actually required when you execute a log query.
     shared_ptr<string> logRegionId_ {};
-    // The name of the Simple Log Service project. This parameter is required when executing a log query.
+    // The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
     shared_ptr<string> logStoreName_ {};
     // The ID of the user for data ingestion.
     shared_ptr<int64_t> logUserId_ {};
-    // The normalization schema ID. This parameter is required if packing is enabled.
+    // The ID of the normalization schema. This parameter is required if packing is enabled.
     shared_ptr<string> normalizationSchemaId_ {};
     // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside the Chinese mainland.
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

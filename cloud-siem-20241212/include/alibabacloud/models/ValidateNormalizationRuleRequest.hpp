@@ -142,13 +142,13 @@ namespace Models
   protected:
     // The ID of the rule.
     shared_ptr<string> data_ {};
-    // The storage mode for extended fields. Valid values: flat, pack, and reject.
+    // The storage mode of extended fields. Valid values: flat, pack, and reject.
     shared_ptr<string> extendFieldStoreMode_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+    // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty.". Explicitly specify the language code.
     shared_ptr<string> lang_ {};
     // The log sample in JSON format.
     shared_ptr<string> logSample_ {};
@@ -158,7 +158,7 @@ namespace Models
     shared_ptr<string> normalizationRuleExpression_ {};
     // The mode of the normalization rule. Valid values: both and realtime.
     shared_ptr<string> normalizationRuleMode_ {};
-    // The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.
+    // The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
     shared_ptr<string> normalizationSchemaId_ {};
     // The ID of the product.
     shared_ptr<string> productId_ {};

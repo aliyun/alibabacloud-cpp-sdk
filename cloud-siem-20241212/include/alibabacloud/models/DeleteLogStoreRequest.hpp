@@ -97,10 +97,10 @@ namespace Models
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
-    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "The specified Lang can not be empty.".
+    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty."
     shared_ptr<string> lang_ {};
-    // The name of the Simple Log Service project.
-    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "SLS log project name is empty.".
+    // The name of the Simple Log Service project. Only channel-type projects are supported. The format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects.
+    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "SLS log project name is empty."
     shared_ptr<string> logProjectName_ {};
     // The ID of the log storage region.
     shared_ptr<string> logRegionId_ {};
@@ -108,9 +108,9 @@ namespace Models
     shared_ptr<string> logStoreName_ {};
     // The ID of the user for data ingestion.
     shared_ptr<int64_t> logUserId_ {};
-    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // The region where the data management center of Cloud Threat Detection and Response is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

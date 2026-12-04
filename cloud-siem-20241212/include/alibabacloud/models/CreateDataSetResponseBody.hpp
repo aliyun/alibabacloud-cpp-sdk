@@ -69,7 +69,9 @@ namespace Models
 
 
     protected:
+      // The ID of the dataset.
       shared_ptr<string> dataSetId_ {};
+      // The number of new dataset records.
       shared_ptr<int32_t> newDataSetRecordCount_ {};
     };
 
@@ -92,7 +94,9 @@ namespace Models
 
 
   protected:
+    // The result of the dataset creation.
     shared_ptr<CreateDataSetResponseBody::DataSetRecordStatistic> dataSetRecordStatistic_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -315,7 +315,7 @@ namespace Models
       // The value corresponding to the secondary query condition.
       shared_ptr<string> secondaryValue_ {};
       // The collection of event source codes.
-      // > Example: [\\\\\\"MRM\\\\\\"]
+      // > Example: [\\\"MRM\\\"]
       shared_ptr<vector<string>> sourceCodes_ {};
       // The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.
       shared_ptr<vector<AlertAggregations::StatusCounts>> statusCounts_ {};

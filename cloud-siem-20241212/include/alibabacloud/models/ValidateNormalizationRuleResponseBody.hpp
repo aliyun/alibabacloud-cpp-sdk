@@ -186,26 +186,28 @@ namespace Models
       // - OperationDenied.TheValueLessThanMin: The field value is less than the specified minimum value.
       // - OperationDenied.TheValueMoreThanMax: The field value is greater than the specified maximum value.
       // - OperationDenied.TheValueNotMatchRegularExpression: The field value fails the regular expression match.
-      // - success: The validation passed.
+      // - success: Validation passed.
       shared_ptr<string> message_ {};
-      // The source of the normalized field. Valid values: preset and custom.
+      // The source of the normalized field. Valid values:
+      // - preset: Built-in.
+      // - custom: Custom.
       shared_ptr<string> normalizationFieldFrom_ {};
       // The name of the normalized field.
       shared_ptr<string> normalizationFieldName_ {};
       // Specifies whether the normalized field is required.
       shared_ptr<bool> normalizationFieldRequired_ {};
-      // Indicates whether the normalized field name is built into the system.
+      // Specifies whether the normalized field name is a system built-in name.
       shared_ptr<bool> normalizationFieldReserved_ {};
       // The type of the normalized field. Valid values: text, long, double, and json.
       shared_ptr<string> normalizationFieldType_ {};
-      // The reason why the normalized field fails the validation.
+      // The reason why the normalized field fails validation.
       shared_ptr<string> normalizationFieldValidationReason_ {};
       // The validation status of the normalized field. Valid values: pass and fail.
       shared_ptr<string> normalizationFieldValidationStatus_ {};
       // The validation result. Valid values:
-      // - 1: The validation passed.
-      // - 0: A warning is returned.
-      // - 1: The validation failed.
+      // - 1: Validation passed.
+      // - 0: Warning.
+      // - 1: Validation failed.
       shared_ptr<int32_t> result_ {};
     };
 

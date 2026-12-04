@@ -523,7 +523,12 @@ CreateCopilotConversationResponse Client::createCopilotConversation(const Create
 }
 
 /**
- * @summary 创建数据源
+ * @summary Creates a data ingestion policy.
+ *
+ * @description Creates a data ingestion policy to ingest log data from a data source into threat analysis.
+ * Prerequisites:
+ * 1. Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).
+ * 2. Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).
  *
  * @param request CreateDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -610,7 +615,12 @@ CreateDataIngestionResponse Client::createDataIngestionWithOptions(const CreateD
 }
 
 /**
- * @summary 创建数据源
+ * @summary Creates a data ingestion policy.
+ *
+ * @description Creates a data ingestion policy to ingest log data from a data source into threat analysis.
+ * Prerequisites:
+ * 1. Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).
+ * 2. Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).
  *
  * @param request CreateDataIngestionRequest
  * @return CreateDataIngestionResponse
@@ -621,7 +631,7 @@ CreateDataIngestionResponse Client::createDataIngestion(const CreateDataIngestio
 }
 
 /**
- * @summary 创建数据集
+ * @summary Creates a dataset.
  *
  * @param request CreateDataSetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -692,7 +702,7 @@ CreateDataSetResponse Client::createDataSetWithOptions(const CreateDataSetReques
 }
 
 /**
- * @summary 创建数据集
+ * @summary Creates a dataset.
  *
  * @param request CreateDataSetRequest
  * @return CreateDataSetResponse
@@ -1367,7 +1377,9 @@ CreateNormalizationSchemaResponse Client::createNormalizationSchema(const Create
 }
 
 /**
- * @summary 创建产品
+ * @summary Creates a product.
+ *
+ * @description The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request CreateProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1414,7 +1426,9 @@ CreateProductResponse Client::createProductWithOptions(const CreateProductReques
 }
 
 /**
- * @summary 创建产品
+ * @summary Creates a product.
+ *
+ * @description The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request CreateProductRequest
  * @return CreateProductResponse
@@ -1519,7 +1533,10 @@ CreateResponseRuleResponse Client::createResponseRule(const CreateResponseRuleRe
 }
 
 /**
- * @summary 创建厂商
+ * @summary Creates a vendor.
+ *
+ * @description Creates a vendor.
+ * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
  *
  * @param request CreateVendorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1562,7 +1579,10 @@ CreateVendorResponse Client::createVendorWithOptions(const CreateVendorRequest &
 }
 
 /**
- * @summary 创建厂商
+ * @summary Creates a vendor.
+ *
+ * @description Creates a vendor.
+ * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
  *
  * @param request CreateVendorRequest
  * @return CreateVendorResponse
@@ -1573,7 +1593,9 @@ CreateVendorResponse Client::createVendor(const CreateVendorRequest &request) {
 }
 
 /**
- * @summary 删除数据接入
+ * @summary Deletes an ingestion policy.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request DeleteDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1616,7 +1638,9 @@ DeleteDataIngestionResponse Client::deleteDataIngestionWithOptions(const DeleteD
 }
 
 /**
- * @summary 删除数据接入
+ * @summary Deletes an ingestion policy.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request DeleteDataIngestionRequest
  * @return DeleteDataIngestionResponse
@@ -1627,7 +1651,7 @@ DeleteDataIngestionResponse Client::deleteDataIngestion(const DeleteDataIngestio
 }
 
 /**
- * @summary 删除数据集
+ * @summary Deletes a dataset.
  *
  * @param request DeleteDataSetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1670,7 +1694,7 @@ DeleteDataSetResponse Client::deleteDataSetWithOptions(const DeleteDataSetReques
 }
 
 /**
- * @summary 删除数据集
+ * @summary Deletes a dataset.
  *
  * @param request DeleteDataSetRequest
  * @return DeleteDataSetResponse
@@ -1739,7 +1763,10 @@ DeleteDataSetRecordResponse Client::deleteDataSetRecord(const DeleteDataSetRecor
 }
 
 /**
- * @summary 删除数据源
+ * @summary Deletes a data source.
+ *
+ * @description Deletes a specified data source.
+ * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
  *
  * @param request DeleteDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1782,7 +1809,10 @@ DeleteDataSourceResponse Client::deleteDataSourceWithOptions(const DeleteDataSou
 }
 
 /**
- * @summary 删除数据源
+ * @summary Deletes a data source.
+ *
+ * @description Deletes a specified data source.
+ * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
  *
  * @param request DeleteDataSourceRequest
  * @return DeleteDataSourceResponse
@@ -1793,7 +1823,7 @@ DeleteDataSourceResponse Client::deleteDataSource(const DeleteDataSourceRequest 
 }
 
 /**
- * @summary 删除检测规则
+ * @summary Deletes a detection rule.
  *
  * @param request DeleteDetectionRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1836,7 +1866,7 @@ DeleteDetectionRuleResponse Client::deleteDetectionRuleWithOptions(const DeleteD
 }
 
 /**
- * @summary 删除检测规则
+ * @summary Deletes a detection rule.
  *
  * @param request DeleteDetectionRuleRequest
  * @return DeleteDetectionRuleResponse
@@ -1849,7 +1879,11 @@ DeleteDetectionRuleResponse Client::deleteDetectionRule(const DeleteDetectionRul
 /**
  * @summary Deletes a Logstore.
  *
- * @description The JsonConfig request parameter is a complex JSON Configurations. We provide a utility class as a supporting tool to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description Deletes a Logstore in a Simple Log Service project.
+ * Before you begin:
+ * - LogProjectName and LogStoreName are required parameters.
+ * - Only channel-type projects are supported. The project name format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects. Logstores in data-type projects cannot be deleted.
+ * - The target Logstore must have been created by calling CreateLogStore.
  *
  * @param request DeleteLogStoreRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1906,7 +1940,11 @@ DeleteLogStoreResponse Client::deleteLogStoreWithOptions(const DeleteLogStoreReq
 /**
  * @summary Deletes a Logstore.
  *
- * @description The JsonConfig request parameter is a complex JSON Configurations. We provide a utility class as a supporting tool to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description Deletes a Logstore in a Simple Log Service project.
+ * Before you begin:
+ * - LogProjectName and LogStoreName are required parameters.
+ * - Only channel-type projects are supported. The project name format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects. Logstores in data-type projects cannot be deleted.
+ * - The target Logstore must have been created by calling CreateLogStore.
  *
  * @param request DeleteLogStoreRequest
  * @return DeleteLogStoreResponse
@@ -1917,7 +1955,9 @@ DeleteLogStoreResponse Client::deleteLogStore(const DeleteLogStoreRequest &reque
 }
 
 /**
- * @summary 删除标准化规则
+ * @summary Deletes a normalization rule.
+ *
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteNormalizationRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1960,7 +2000,9 @@ DeleteNormalizationRuleResponse Client::deleteNormalizationRuleWithOptions(const
 }
 
 /**
- * @summary 删除标准化规则
+ * @summary Deletes a normalization rule.
+ *
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteNormalizationRuleRequest
  * @return DeleteNormalizationRuleResponse
@@ -1971,7 +2013,9 @@ DeleteNormalizationRuleResponse Client::deleteNormalizationRule(const DeleteNorm
 }
 
 /**
- * @summary 删除标准化规则版本
+ * @summary Deletes a normalization rule version.
+ *
+ * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteNormalizationRuleVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2018,7 +2062,9 @@ DeleteNormalizationRuleVersionResponse Client::deleteNormalizationRuleVersionWit
 }
 
 /**
- * @summary 删除标准化规则版本
+ * @summary Deletes a normalization rule version.
+ *
+ * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteNormalizationRuleVersionRequest
  * @return DeleteNormalizationRuleVersionResponse
@@ -2091,7 +2137,9 @@ DeleteNormalizationSchemaResponse Client::deleteNormalizationSchema(const Delete
 }
 
 /**
- * @summary 删除产品
+ * @summary Deletes a product.
+ *
+ * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2134,7 +2182,9 @@ DeleteProductResponse Client::deleteProductWithOptions(const DeleteProductReques
 }
 
 /**
- * @summary 删除产品
+ * @summary Deletes a product.
+ *
+ * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request DeleteProductRequest
  * @return DeleteProductResponse
@@ -2207,7 +2257,9 @@ DeleteResponseRuleResponse Client::deleteResponseRule(const DeleteResponseRuleRe
 }
 
 /**
- * @summary 删除厂商
+ * @summary Deletes a vendor.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request DeleteVendorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2254,7 +2306,9 @@ DeleteVendorResponse Client::deleteVendorWithOptions(const DeleteVendorRequest &
 }
 
 /**
- * @summary 删除厂商
+ * @summary Deletes a vendor.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request DeleteVendorRequest
  * @return DeleteVendorResponse
@@ -2265,7 +2319,10 @@ DeleteVendorResponse Client::deleteVendor(const DeleteVendorRequest &request) {
 }
 
 /**
- * @summary 停止数据接入
+ * @summary Stops a collection policy.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
  *
  * @param request DisableDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2308,7 +2365,10 @@ DisableDataIngestionResponse Client::disableDataIngestionWithOptions(const Disab
 }
 
 /**
- * @summary 停止数据接入
+ * @summary Stops a collection policy.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
  *
  * @param request DisableDataIngestionRequest
  * @return DisableDataIngestionResponse
@@ -2319,7 +2379,9 @@ DisableDataIngestionResponse Client::disableDataIngestion(const DisableDataInges
 }
 
 /**
- * @summary 启动数据接入
+ * @summary Starts the access policy.
+ *
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request EnableDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2366,7 +2428,9 @@ EnableDataIngestionResponse Client::enableDataIngestionWithOptions(const EnableD
 }
 
 /**
- * @summary 启动数据接入
+ * @summary Starts the access policy.
+ *
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request EnableDataIngestionRequest
  * @return EnableDataIngestionResponse
@@ -2437,7 +2501,7 @@ ExecuteAutoDisposeRecordsResponse Client::executeAutoDisposeRecords(const Execut
 /**
  * @summary Executes a data query.
  *
- * @description The request parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ExecuteLogQueryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2518,7 +2582,7 @@ ExecuteLogQueryResponse Client::executeLogQueryWithOptions(const ExecuteLogQuery
 /**
  * @summary Executes a data query.
  *
- * @description The request parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ExecuteLogQueryRequest
  * @return ExecuteLogQueryResponse
@@ -2939,9 +3003,9 @@ GetDataBatchIngestionResponse Client::getDataBatchIngestion(const GetDataBatchIn
 }
 
 /**
- * @summary Retrieves the details of user logs in log management.
+ * @summary Queries the details of user logs in log management.
  *
- * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
+ * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.
  *
  * @param request GetDataStorageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2984,9 +3048,9 @@ GetDataStorageResponse Client::getDataStorageWithOptions(const GetDataStorageReq
 }
 
 /**
- * @summary Retrieves the details of user logs in log management.
+ * @summary Queries the details of user logs in log management.
  *
- * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
+ * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.
  *
  * @param request GetDataStorageRequest
  * @return GetDataStorageResponse
@@ -3047,7 +3111,7 @@ GetDetectionStatisticResponse Client::getDetectionStatistic(const GetDetectionSt
 }
 
 /**
- * @summary Retrieves the progress of an export task.
+ * @summary Queries the progress of an export task.
  *
  * @param request GetExportTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3090,7 +3154,7 @@ GetExportTaskResponse Client::getExportTaskWithOptions(const GetExportTaskReques
 }
 
 /**
- * @summary Retrieves the progress of an export task.
+ * @summary Queries the progress of an export task.
  *
  * @param request GetExportTaskRequest
  * @return GetExportTaskResponse
@@ -3239,7 +3303,7 @@ GetIncidentInvestigationResponse Client::getIncidentInvestigation(const GetIncid
 /**
  * @summary Retrieves log credentials.
  *
- * @description The input parameter JsonConfig is a complex JSON configuration string. A utility class is provided to help with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter contains highly complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetLogTicketRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3284,7 +3348,7 @@ GetLogTicketResponse Client::getLogTicketWithOptions(const GetLogTicketRequest &
 /**
  * @summary Retrieves log credentials.
  *
- * @description The input parameter JsonConfig is a complex JSON configuration string. A utility class is provided to help with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter contains highly complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetLogTicketRequest
  * @return GetLogTicketResponse
@@ -3357,7 +3421,9 @@ GetNormalizationRuleResponse Client::getNormalizationRule(const GetNormalization
 }
 
 /**
- * @summary 获取标准化规则指定版本信息
+ * @summary Retrieves the normalization rule version information.
+ *
+ * @description The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetNormalizationRuleVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3404,7 +3470,9 @@ GetNormalizationRuleVersionResponse Client::getNormalizationRuleVersionWithOptio
 }
 
 /**
- * @summary 获取标准化规则指定版本信息
+ * @summary Retrieves the normalization rule version information.
+ *
+ * @description The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetNormalizationRuleVersionRequest
  * @return GetNormalizationRuleVersionResponse
@@ -3417,7 +3485,7 @@ GetNormalizationRuleVersionResponse Client::getNormalizationRuleVersion(const Ge
 /**
  * @summary Retrieves the normalized schema.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetNormalizationSchemaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3466,7 +3534,7 @@ GetNormalizationSchemaResponse Client::getNormalizationSchemaWithOptions(const G
 /**
  * @summary Retrieves the normalized schema.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetNormalizationSchemaRequest
  * @return GetNormalizationSchemaResponse
@@ -4053,7 +4121,9 @@ ListDataConnectorsResponse Client::listDataConnectors(const ListDataConnectorsRe
 }
 
 /**
- * @summary 查询接入模板
+ * @summary Queries data ingestion templates.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListDataIngestionTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4112,7 +4182,9 @@ ListDataIngestionTemplatesResponse Client::listDataIngestionTemplatesWithOptions
 }
 
 /**
- * @summary 查询接入模板
+ * @summary Queries data ingestion templates.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListDataIngestionTemplatesRequest
  * @return ListDataIngestionTemplatesResponse
@@ -4123,10 +4195,10 @@ ListDataIngestionTemplatesResponse Client::listDataIngestionTemplates(const List
 }
 
 /**
- * @summary Retrieves a list of data ingestion policies.
+ * @summary Queries the list of data ingestion policies.
  *
- * @description Notifications are subject to frequency and time restrictions.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param tmpReq ListDataIngestionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4199,10 +4271,10 @@ ListDataIngestionsResponse Client::listDataIngestionsWithOptions(const ListDataI
 }
 
 /**
- * @summary Retrieves a list of data ingestion policies.
+ * @summary Queries the list of data ingestion policies.
  *
- * @description Notifications are subject to frequency and time restrictions.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request ListDataIngestionsRequest
  * @return ListDataIngestionsResponse
@@ -4295,7 +4367,7 @@ ListDataSetRecordsResponse Client::listDataSetRecords(const ListDataSetRecordsRe
 }
 
 /**
- * @summary 获取数据集列表
+ * @summary Retrieves a list of datasets.
  *
  * @param tmpReq ListDataSetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4384,7 +4456,7 @@ ListDataSetsResponse Client::listDataSetsWithOptions(const ListDataSetsRequest &
 }
 
 /**
- * @summary 获取数据集列表
+ * @summary Retrieves a list of datasets.
  *
  * @param request ListDataSetsRequest
  * @return ListDataSetsResponse
@@ -4395,7 +4467,10 @@ ListDataSetsResponse Client::listDataSets(const ListDataSetsRequest &request) {
 }
 
 /**
- * @summary 查询数据源模板
+ * @summary Queries data source templates.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param tmpReq ListDataSourceTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4452,7 +4527,10 @@ ListDataSourceTemplatesResponse Client::listDataSourceTemplatesWithOptions(const
 }
 
 /**
- * @summary 查询数据源模板
+ * @summary Queries data source templates.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request ListDataSourceTemplatesRequest
  * @return ListDataSourceTemplatesResponse
@@ -4601,7 +4679,8 @@ ListDataSourcesResponse Client::listDataSources(const ListDataSourcesRequest &re
 /**
  * @summary Queries a list of detection rules.
  *
- * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notification delivery is subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param tmpReq ListDetectionRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4732,7 +4811,8 @@ ListDetectionRulesResponse Client::listDetectionRulesWithOptions(const ListDetec
 /**
  * @summary Queries a list of detection rules.
  *
- * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notification delivery is subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListDetectionRulesRequest
  * @return ListDetectionRulesResponse
@@ -4887,7 +4967,7 @@ ListIncidentsResponse Client::listIncidents(const ListIncidentsRequest &request)
 /**
  * @summary Retrieves a list of log projects.
  *
- * @description Retrieves a list of log projects associated with threat detection and response.
+ * @description This operation retrieves a list of log projects associated with threat analysis.
  *
  * @param request ListLogProjectsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4944,7 +5024,7 @@ ListLogProjectsResponse Client::listLogProjectsWithOptions(const ListLogProjects
 /**
  * @summary Retrieves a list of log projects.
  *
- * @description Retrieves a list of log projects associated with threat detection and response.
+ * @description This operation retrieves a list of log projects associated with threat analysis.
  *
  * @param request ListLogProjectsRequest
  * @return ListLogProjectsResponse
@@ -5297,7 +5377,9 @@ ListNormalizationRuleCapacitiesResponse Client::listNormalizationRuleCapacities(
 }
 
 /**
- * @summary 获取标准化规则版本列表
+ * @summary Retrieves a list of normalization rule versions.
+ *
+ * @description The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ListNormalizationRuleVersionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5348,7 +5430,9 @@ ListNormalizationRuleVersionsResponse Client::listNormalizationRuleVersionsWithO
 }
 
 /**
- * @summary 获取标准化规则版本列表
+ * @summary Retrieves a list of normalization rule versions.
+ *
+ * @description The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ListNormalizationRuleVersionsRequest
  * @return ListNormalizationRuleVersionsResponse
@@ -5617,7 +5701,9 @@ ListNormalizationSecurityDomainsResponse Client::listNormalizationSecurityDomain
 }
 
 /**
- * @summary 获取产品列表
+ * @summary Retrieves a list of products.
+ *
+ * @description The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param tmpReq ListProductsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5686,7 +5772,9 @@ ListProductsResponse Client::listProductsWithOptions(const ListProductsRequest &
 }
 
 /**
- * @summary 获取产品列表
+ * @summary Retrieves a list of products.
+ *
+ * @description The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ListProductsRequest
  * @return ListProductsResponse
@@ -6163,7 +6251,10 @@ ListUpgradeItemsResponse Client::listUpgradeItems(const ListUpgradeItemsRequest 
 }
 
 /**
- * @summary 获取厂商列表
+ * @summary Retrieves the list of vendors.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
  *
  * @param tmpReq ListVendorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6228,7 +6319,10 @@ ListVendorsResponse Client::listVendorsWithOptions(const ListVendorsRequest &tmp
 }
 
 /**
- * @summary 获取厂商列表
+ * @summary Retrieves the list of vendors.
+ *
+ * @description Notifications are subject to frequency and time restrictions.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
  *
  * @param request ListVendorsRequest
  * @return ListVendorsResponse
@@ -6902,7 +6996,9 @@ UpdateDataConnectorResponse Client::updateDataConnector(const UpdateDataConnecto
 }
 
 /**
- * @summary 更新数据接入信息
+ * @summary Updates a data ingestion policy.
+ *
+ * @description Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
  *
  * @param request UpdateDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6957,7 +7053,9 @@ UpdateDataIngestionResponse Client::updateDataIngestionWithOptions(const UpdateD
 }
 
 /**
- * @summary 更新数据接入信息
+ * @summary Updates a data ingestion policy.
+ *
+ * @description Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
  *
  * @param request UpdateDataIngestionRequest
  * @return UpdateDataIngestionResponse
@@ -6968,7 +7066,9 @@ UpdateDataIngestionResponse Client::updateDataIngestion(const UpdateDataIngestio
 }
 
 /**
- * @summary 更新接入模板
+ * @summary Updates a data ingestion template.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
  *
  * @param request UpdateDataIngestionTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7023,7 +7123,9 @@ UpdateDataIngestionTemplateResponse Client::updateDataIngestionTemplateWithOptio
 }
 
 /**
- * @summary 更新接入模板
+ * @summary Updates a data ingestion template.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
  *
  * @param request UpdateDataIngestionTemplateRequest
  * @return UpdateDataIngestionTemplateResponse
@@ -7034,7 +7136,9 @@ UpdateDataIngestionTemplateResponse Client::updateDataIngestionTemplate(const Up
 }
 
 /**
- * @summary 更新数据集
+ * @summary Updates a dataset.
+ *
+ * @description Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
  *
  * @param request UpdateDataSetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7101,7 +7205,9 @@ UpdateDataSetResponse Client::updateDataSetWithOptions(const UpdateDataSetReques
 }
 
 /**
- * @summary 更新数据集
+ * @summary Updates a dataset.
+ *
+ * @description Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
  *
  * @param request UpdateDataSetRequest
  * @return UpdateDataSetResponse
@@ -7178,7 +7284,9 @@ UpdateDataSetRecordResponse Client::updateDataSetRecord(const UpdateDataSetRecor
 }
 
 /**
- * @summary 更新数据源
+ * @summary Updates a data source.
+ *
+ * @description The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7261,7 +7369,9 @@ UpdateDataSourceResponse Client::updateDataSourceWithOptions(const UpdateDataSou
 }
 
 /**
- * @summary 更新数据源
+ * @summary Updates a data source.
+ *
+ * @description The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDataSourceRequest
  * @return UpdateDataSourceResponse
@@ -7272,7 +7382,9 @@ UpdateDataSourceResponse Client::updateDataSource(const UpdateDataSourceRequest 
 }
 
 /**
- * @summary 修改数据源模板
+ * @summary Modifies a data source template.
+ *
+ * @description The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param tmpReq UpdateDataSourceTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7351,7 +7463,9 @@ UpdateDataSourceTemplateResponse Client::updateDataSourceTemplateWithOptions(con
 }
 
 /**
- * @summary 修改数据源模板
+ * @summary Modifies a data source template.
+ *
+ * @description The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDataSourceTemplateRequest
  * @return UpdateDataSourceTemplateResponse
@@ -7592,7 +7706,7 @@ UpdateDataStorageTtlResponse Client::updateDataStorageTtl(const UpdateDataStorag
 /**
  * @summary Updates a detection rule.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDetectionRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7677,6 +7791,14 @@ UpdateDetectionRuleResponse Client::updateDetectionRuleWithOptions(const UpdateD
     body["DetectionRuleStatus"] = request.getDetectionRuleStatus();
   }
 
+  if (!!request.hasDetectionRuleTemplateId()) {
+    body["DetectionRuleTemplateId"] = request.getDetectionRuleTemplateId();
+  }
+
+  if (!!request.hasDetectionRuleTemplateVersion()) {
+    body["DetectionRuleTemplateVersion"] = request.getDetectionRuleTemplateVersion();
+  }
+
   if (!!request.hasDetectionRuleType()) {
     body["DetectionRuleType"] = request.getDetectionRuleType();
   }
@@ -7715,6 +7837,10 @@ UpdateDetectionRuleResponse Client::updateDetectionRuleWithOptions(const UpdateD
 
   if (!!request.hasRegionId()) {
     body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
   }
 
   if (!!request.hasScheduleBeginTime()) {
@@ -7761,7 +7887,7 @@ UpdateDetectionRuleResponse Client::updateDetectionRuleWithOptions(const UpdateD
 /**
  * @summary Updates a detection rule.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDetectionRuleRequest
  * @return UpdateDetectionRuleResponse
@@ -7970,7 +8096,9 @@ UpdateNormalizationSchemaResponse Client::updateNormalizationSchema(const Update
 }
 
 /**
- * @summary 更新产品品
+ * @summary Updates a product.
+ *
+ * @description The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8021,7 +8149,9 @@ UpdateProductResponse Client::updateProductWithOptions(const UpdateProductReques
 }
 
 /**
- * @summary 更新产品品
+ * @summary Updates a product.
+ *
+ * @description The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateProductRequest
  * @return UpdateProductResponse
@@ -8126,7 +8256,9 @@ UpdateResponseRuleResponse Client::updateResponseRule(const UpdateResponseRuleRe
 }
 
 /**
- * @summary 更新厂商
+ * @summary Updates a vendor.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request UpdateVendorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8173,7 +8305,9 @@ UpdateVendorResponse Client::updateVendorWithOptions(const UpdateVendorRequest &
 }
 
 /**
- * @summary 更新厂商
+ * @summary Updates a vendor.
+ *
+ * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request UpdateVendorRequest
  * @return UpdateVendorResponse
@@ -8256,7 +8390,7 @@ ValidateLogStoreResponse Client::validateLogStore(const ValidateLogStoreRequest 
 /**
  * @summary Validates normalization rules.
  *
- * @description The input parameter JsonConfig is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter involves complex JSON configurations. To simplify the configuration process, a supporting utility class is provided with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ValidateNormalizationRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8333,7 +8467,7 @@ ValidateNormalizationRuleResponse Client::validateNormalizationRuleWithOptions(c
 /**
  * @summary Validates normalization rules.
  *
- * @description The input parameter JsonConfig is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter involves complex JSON configurations. To simplify the configuration process, a supporting utility class is provided with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request ValidateNormalizationRuleRequest
  * @return ValidateNormalizationRuleResponse

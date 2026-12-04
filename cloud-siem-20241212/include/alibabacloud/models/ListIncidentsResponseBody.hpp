@@ -279,10 +279,10 @@ namespace Models
       // The remark for the incident.
       shared_ptr<string> incidentRemark_ {};
       // The status of the incident. Valid values:
-      // - 0: Unprocessed.
+      // - 0: Unhandled.
       // - 1: Processing.
       // - 5: Processing failed.
-      // - 10: Processed.
+      // - 10: Handled.
       shared_ptr<int32_t> incidentStatus_ {};
       // The tags of the incident.
       shared_ptr<string> incidentTags_ {};
@@ -368,15 +368,15 @@ namespace Models
   protected:
     // The list of incidents.
     shared_ptr<vector<ListIncidentsResponseBody::Incidents>> incidents_ {};
-    // The maximum number of entries to return in this call.
+    // The maximum number of entries to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+    // The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The current page number.
+    // The page number of the current page.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request message ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

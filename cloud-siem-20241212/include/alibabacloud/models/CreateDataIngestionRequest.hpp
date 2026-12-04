@@ -167,20 +167,48 @@ namespace Models
 
 
   protected:
+    // The number of associated security capabilities.
     shared_ptr<int32_t> capacityCount_ {};
+    // The data ingestion mode. Valid values:
+    // - realtime
+    // - scan
     shared_ptr<string> dataIngestionMode_ {};
+    // The status code of the data ingestion exception.
     shared_ptr<string> dataIngestionStateCode_ {};
+    // The data ingestion type. Valid values:
+    // - preset
+    // - custom
     shared_ptr<string> dataIngestionType_ {};
+    // Specifies whether the data source can be edited.
     shared_ptr<bool> dataSourceEditable_ {};
+    // The ID of the data source.
+    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified DataSourceId is invalid.".
+    // Before calling this operation, call the CreateDataSource operation to create a data source and obtain the data source ID.
     shared_ptr<string> dataSourceId_ {};
+    // The language of the response message. Valid values:
+    // - **zh** (default): Chinese.
+    // - **en**: English.
+    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty.".
     shared_ptr<string> lang_ {};
+    // Specifies whether the normalization rule can be edited.
     shared_ptr<bool> normalizationRuleEditable_ {};
+    // The ID of the normalization rule.
+    // Before calling this operation, call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.
     shared_ptr<string> normalizationRuleId_ {};
+    // The ID of the product.
     shared_ptr<string> productId_ {};
+    // The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside China.
+    // - cn-shanghai: The actual valid value. RegionId represents the concept of the management center location, which is a different dimension from the API endpoint region (cn-shanghai).
     shared_ptr<string> regionId_ {};
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
+    // The ID of the data source in scan mode.
     shared_ptr<string> scanDataSourceId_ {};
+    // The ID of the stream job.
     shared_ptr<string> streamJobId_ {};
+    // The update time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

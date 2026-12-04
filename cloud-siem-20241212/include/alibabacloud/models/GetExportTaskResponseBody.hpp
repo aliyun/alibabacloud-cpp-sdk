@@ -103,24 +103,24 @@ namespace Models
 
 
   protected:
-    // The task status. Valid values:
+    // The status of the task. Valid values:
     // - success: The export is successful.
     // - exporting: The export is in progress.
     shared_ptr<string> exportStatus_ {};
     // The export type. Valid values:
-    // - incident_list: incident list.
+    // - incident_list: Event list.
     shared_ptr<string> exportType_ {};
-    // The file name.
+    // The name of the file.
     shared_ptr<string> fileName_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};
-    // The export task ID.
+    // The ID of the export task.
     shared_ptr<int64_t> id_ {};
-    // The download URL of the exported Excel file.
+    // The download link for the exported Excel file.
     shared_ptr<string> link_ {};
     // The export progress.
     shared_ptr<int32_t> progress_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

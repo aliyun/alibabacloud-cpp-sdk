@@ -94,22 +94,24 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
-    // Note: Although this parameter is marked as optional in the schema, the API returns a 400 error if it is not provided. Therefore, this parameter is required in practice. Set the value to zh (Chinese) or en (English).
+    // Note: Although this parameter is marked as optional in the schema, the API returns a 400 error if it is not provided. Therefore, it is actually required. Valid values are zh (Chinese) and en (English).
     shared_ptr<string> lang_ {};
     // The log storage region ID.
+    // 
+    // This parameter is actually required. If it is not provided, the server cannot construct the log storage endpoint (it will be concatenated as null.log.aliyuncs.com), and the API returns a 400 fault.
     shared_ptr<string> logRegionId_ {};
-    // The ID of the data access user.
+    // The ID of the data ingestion user.
     shared_ptr<int64_t> logUserId_ {};
     // The maximum number of entries to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+    // The pagination token for the next query. If this is the first query or no subsequent query is required, leave this parameter empty. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The region where the threat detection and response data management center resides. Specify the management center region based on the region of your assets. Valid values:
-    // - cn-hangzhou: Your assets reside in the Chinese mainland.
-    // - ap-southeast-1: Your assets reside outside China.
+    // The region where the data management center of threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the member accounts in the resource folder.
     shared_ptr<int64_t> roleFor_ {};

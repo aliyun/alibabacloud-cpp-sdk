@@ -278,24 +278,24 @@ namespace Models
     // - none: No events are generated.
     // - graph_compute: Graph computing (supported by preset rules).
     // - expert: Expert rules.
-    // - passthrough: alerting pass-through (one-to-one).
-    // - window: Similar aggregation (window).
+    // - passthrough: Alerting pass-through (one-to-one).
+    // - window: Same-type aggregation (window).
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+    // Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
     shared_ptr<string> lang_ {};
     // The ID of the log normalization category.
     shared_ptr<string> logCategoryId_ {};
     // The ID of the log normalization schema.
     shared_ptr<string> logSchemaId_ {};
-    // The collection of log schema IDs, which matches any schema by its full ID. If this parameter is not provided, this condition is not applied. If an explicit empty array is provided, zero records are returned. If both this parameter and LogSchemaId are provided, the intersection is used.
+    // The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.
     shared_ptr<vector<string>> logSchemaIds_ {};
     // The maximum number of results to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token used to start the next query.
+    // The token for the next query.
     shared_ptr<string> nextToken_ {};
     // The sorting direction. Valid values:
     // - **asc**: Ascending order. This is the default value.
@@ -309,11 +309,11 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: The assets are located in the Chinese mainland.
     // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose perspective the administrator assumes.
+    // The ID of the user whose view the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

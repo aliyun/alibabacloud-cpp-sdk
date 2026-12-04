@@ -136,7 +136,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The region.
     shared_ptr<int32_t> regionTag_ {};
-    // The user ID that the administrator switches to when viewing from another member\\"s perspective.
+    // The user ID that the administrator switches to when viewing from another member\"s perspective.
     shared_ptr<int64_t> roleFor_ {};
     // The statistical period.
     shared_ptr<string> trafficStatisticPeriod_ {};

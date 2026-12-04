@@ -226,11 +226,11 @@ namespace Models
 
 
     protected:
-      // The activation time. This value is a UNIX timestamp in milliseconds.
+      // The activation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> activeTime_ {};
       // The number of associated security capabilities.
       shared_ptr<int32_t> capacityCount_ {};
-      // The creation time. This value is a UNIX timestamp in milliseconds.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The data ingestion ID.
       shared_ptr<string> dataIngestionId_ {};
@@ -238,16 +238,16 @@ namespace Models
       // - realtime
       // - scan
       shared_ptr<string> dataIngestionMode_ {};
-      // Indicates whether the data ingestion mode is editable.
+      // Indicates whether the data ingestion mode can be edited.
       shared_ptr<bool> dataIngestionModeEditable_ {};
       // The data ingestion state. Valid values:
       // - ingested
       // - uningested
       // - abnormal
       shared_ptr<string> dataIngestionState_ {};
-      // The error code for the data ingestion exception state.
+      // The data ingestion exception status code.
       shared_ptr<string> dataIngestionStateCode_ {};
-      // The accessed state of data ingestion. Valid values:
+      // The data accessed state. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> dataIngestionStatus_ {};
@@ -257,11 +257,11 @@ namespace Models
       // - preset
       // - custom
       shared_ptr<string> dataIngestionType_ {};
-      // Indicates whether the data source is editable.
+      // Indicates whether the data source can be edited.
       shared_ptr<bool> dataSourceEditable_ {};
       // The data source ID.
       shared_ptr<string> dataSourceId_ {};
-      // Indicates whether the normalization rule is editable.
+      // Indicates whether the normalization rule can be edited.
       shared_ptr<bool> normalizationRuleEditable_ {};
       // The normalization rule ID.
       shared_ptr<string> normalizationRuleId_ {};
@@ -271,7 +271,7 @@ namespace Models
       shared_ptr<string> scanDataSourceId_ {};
       // The stream job ID.
       shared_ptr<string> streamJobId_ {};
-      // The update time. This value is a UNIX timestamp in milliseconds.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 

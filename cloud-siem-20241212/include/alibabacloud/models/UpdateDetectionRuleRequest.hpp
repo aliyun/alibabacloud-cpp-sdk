@@ -32,6 +32,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DetectionRuleId, detectionRuleId_);
       DARABONBA_PTR_TO_JSON(DetectionRuleName, detectionRuleName_);
       DARABONBA_PTR_TO_JSON(DetectionRuleStatus, detectionRuleStatus_);
+      DARABONBA_PTR_TO_JSON(DetectionRuleTemplateId, detectionRuleTemplateId_);
+      DARABONBA_PTR_TO_JSON(DetectionRuleTemplateVersion, detectionRuleTemplateVersion_);
       DARABONBA_PTR_TO_JSON(DetectionRuleType, detectionRuleType_);
       DARABONBA_PTR_TO_JSON(EntityMappings, entityMappings_);
       DARABONBA_PTR_TO_JSON(IncidentAggregationExpression, incidentAggregationExpression_);
@@ -42,6 +44,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PlaybookParameters, playbookParameters_);
       DARABONBA_PTR_TO_JSON(PlaybookUuid, playbookUuid_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_TO_JSON(ScheduleBeginTime, scheduleBeginTime_);
       DARABONBA_PTR_TO_JSON(ScheduleExpression, scheduleExpression_);
       DARABONBA_PTR_TO_JSON(ScheduleMaxRetries, scheduleMaxRetries_);
@@ -69,6 +72,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DetectionRuleId, detectionRuleId_);
       DARABONBA_PTR_FROM_JSON(DetectionRuleName, detectionRuleName_);
       DARABONBA_PTR_FROM_JSON(DetectionRuleStatus, detectionRuleStatus_);
+      DARABONBA_PTR_FROM_JSON(DetectionRuleTemplateId, detectionRuleTemplateId_);
+      DARABONBA_PTR_FROM_JSON(DetectionRuleTemplateVersion, detectionRuleTemplateVersion_);
       DARABONBA_PTR_FROM_JSON(DetectionRuleType, detectionRuleType_);
       DARABONBA_PTR_FROM_JSON(EntityMappings, entityMappings_);
       DARABONBA_PTR_FROM_JSON(IncidentAggregationExpression, incidentAggregationExpression_);
@@ -79,6 +84,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PlaybookParameters, playbookParameters_);
       DARABONBA_PTR_FROM_JSON(PlaybookUuid, playbookUuid_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_FROM_JSON(ScheduleBeginTime, scheduleBeginTime_);
       DARABONBA_PTR_FROM_JSON(ScheduleExpression, scheduleExpression_);
       DARABONBA_PTR_FROM_JSON(ScheduleMaxRetries, scheduleMaxRetries_);
@@ -101,10 +107,11 @@ namespace Models
         && this->alertAttCkMapping_ == nullptr && this->alertDescription_ == nullptr && this->alertLevel_ == nullptr && this->alertLevelMapping_ == nullptr && this->alertName_ == nullptr
         && this->alertSchemaId_ == nullptr && this->alertTacticId_ == nullptr && this->alertThresholdCount_ == nullptr && this->alertThresholdGroup_ == nullptr && this->alertThresholdPeriod_ == nullptr
         && this->alertType_ == nullptr && this->alertTypeMapping_ == nullptr && this->detectionExpressionContent_ == nullptr && this->detectionExpressionType_ == nullptr && this->detectionRuleDescription_ == nullptr
-        && this->detectionRuleId_ == nullptr && this->detectionRuleName_ == nullptr && this->detectionRuleStatus_ == nullptr && this->detectionRuleType_ == nullptr && this->entityMappings_ == nullptr
-        && this->incidentAggregationExpression_ == nullptr && this->incidentAggregationType_ == nullptr && this->lang_ == nullptr && this->logCategoryId_ == nullptr && this->logSchemaId_ == nullptr
-        && this->playbookParameters_ == nullptr && this->playbookUuid_ == nullptr && this->regionId_ == nullptr && this->scheduleBeginTime_ == nullptr && this->scheduleExpression_ == nullptr
-        && this->scheduleMaxRetries_ == nullptr && this->scheduleMaxTimeout_ == nullptr && this->scheduleType_ == nullptr && this->scheduleWindow_ == nullptr; };
+        && this->detectionRuleId_ == nullptr && this->detectionRuleName_ == nullptr && this->detectionRuleStatus_ == nullptr && this->detectionRuleTemplateId_ == nullptr && this->detectionRuleTemplateVersion_ == nullptr
+        && this->detectionRuleType_ == nullptr && this->entityMappings_ == nullptr && this->incidentAggregationExpression_ == nullptr && this->incidentAggregationType_ == nullptr && this->lang_ == nullptr
+        && this->logCategoryId_ == nullptr && this->logSchemaId_ == nullptr && this->playbookParameters_ == nullptr && this->playbookUuid_ == nullptr && this->regionId_ == nullptr
+        && this->roleFor_ == nullptr && this->scheduleBeginTime_ == nullptr && this->scheduleExpression_ == nullptr && this->scheduleMaxRetries_ == nullptr && this->scheduleMaxTimeout_ == nullptr
+        && this->scheduleType_ == nullptr && this->scheduleWindow_ == nullptr; };
     // alertAttCk Field Functions 
     bool hasAlertAttCk() const { return this->alertAttCk_ != nullptr;};
     void deleteAlertAttCk() { this->alertAttCk_ = nullptr;};
@@ -238,6 +245,20 @@ namespace Models
     inline UpdateDetectionRuleRequest& setDetectionRuleStatus(string detectionRuleStatus) { DARABONBA_PTR_SET_VALUE(detectionRuleStatus_, detectionRuleStatus) };
 
 
+    // detectionRuleTemplateId Field Functions 
+    bool hasDetectionRuleTemplateId() const { return this->detectionRuleTemplateId_ != nullptr;};
+    void deleteDetectionRuleTemplateId() { this->detectionRuleTemplateId_ = nullptr;};
+    inline string getDetectionRuleTemplateId() const { DARABONBA_PTR_GET_DEFAULT(detectionRuleTemplateId_, "") };
+    inline UpdateDetectionRuleRequest& setDetectionRuleTemplateId(string detectionRuleTemplateId) { DARABONBA_PTR_SET_VALUE(detectionRuleTemplateId_, detectionRuleTemplateId) };
+
+
+    // detectionRuleTemplateVersion Field Functions 
+    bool hasDetectionRuleTemplateVersion() const { return this->detectionRuleTemplateVersion_ != nullptr;};
+    void deleteDetectionRuleTemplateVersion() { this->detectionRuleTemplateVersion_ = nullptr;};
+    inline string getDetectionRuleTemplateVersion() const { DARABONBA_PTR_GET_DEFAULT(detectionRuleTemplateVersion_, "") };
+    inline UpdateDetectionRuleRequest& setDetectionRuleTemplateVersion(string detectionRuleTemplateVersion) { DARABONBA_PTR_SET_VALUE(detectionRuleTemplateVersion_, detectionRuleTemplateVersion) };
+
+
     // detectionRuleType Field Functions 
     bool hasDetectionRuleType() const { return this->detectionRuleType_ != nullptr;};
     void deleteDetectionRuleType() { this->detectionRuleType_ = nullptr;};
@@ -308,6 +329,13 @@ namespace Models
     inline UpdateDetectionRuleRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // roleFor Field Functions 
+    bool hasRoleFor() const { return this->roleFor_ != nullptr;};
+    void deleteRoleFor() { this->roleFor_ = nullptr;};
+    inline int64_t getRoleFor() const { DARABONBA_PTR_GET_DEFAULT(roleFor_, 0L) };
+    inline UpdateDetectionRuleRequest& setRoleFor(int64_t roleFor) { DARABONBA_PTR_SET_VALUE(roleFor_, roleFor) };
+
+
     // scheduleBeginTime Field Functions 
     bool hasScheduleBeginTime() const { return this->scheduleBeginTime_ != nullptr;};
     void deleteScheduleBeginTime() { this->scheduleBeginTime_ = nullptr;};
@@ -374,7 +402,7 @@ namespace Models
     shared_ptr<string> alertTacticId_ {};
     // The alert threshold count.
     shared_ptr<int32_t> alertThresholdCount_ {};
-    // The list of fields for the alert threshold. Separate multiple fields with commas (,).
+    // The list of alert threshold fields, separated by commas.
     shared_ptr<string> alertThresholdGroup_ {};
     // The length of the alert threshold period.
     shared_ptr<string> alertThresholdPeriod_ {};
@@ -396,6 +424,10 @@ namespace Models
     shared_ptr<string> detectionRuleName_ {};
     // The status of the detection rule.
     shared_ptr<string> detectionRuleStatus_ {};
+    // The ID of the detection rule template.
+    shared_ptr<string> detectionRuleTemplateId_ {};
+    // The version of the detection rule template.
+    shared_ptr<string> detectionRuleTemplateVersion_ {};
     // The type of the detection rule. Valid values:
     // - preset: preset detection rule
     // - custom: custom detection rule
@@ -408,11 +440,11 @@ namespace Models
     // The event aggregation period configuration.
     shared_ptr<string> incidentAggregationExpression_ {};
     // The event summaries type. Valid values:
-    // - none: No event is generated.
-    // - graph_compute: graph computing (supported by preset rules)
+    // - none: No events are generated.
+    // - graph_compute: graph computing (supported by predefined rules)
     // - expert: expert rule
     // - passthrough: alerting pass-through (one-to-one)
-    // - window: homogeneous aggregation (window)
+    // - window: similar aggregation (window)
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
@@ -426,11 +458,13 @@ namespace Models
     shared_ptr<string> playbookParameters_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside the Chinese mainland.
+    // The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+    // - cn-hangzhou: Assets are deployed in the Chinese mainland.
+    // - ap-southeast-1: Assets are deployed outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The start time of the schedule. The value is a 13-digit timestamp.
+    // The ID of the user whose perspective the administrator switches to.
+    shared_ptr<int64_t> roleFor_ {};
+    // The start time of the scheduling. The value is a 13-digit timestamp.
     shared_ptr<int64_t> scheduleBeginTime_ {};
     // The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
     shared_ptr<string> scheduleExpression_ {};

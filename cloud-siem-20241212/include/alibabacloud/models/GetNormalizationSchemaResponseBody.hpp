@@ -279,11 +279,11 @@ namespace Models
           shared_ptr<string> normalizationFieldFrom_ {};
           // The name of the key for a JSON normalization field.
           shared_ptr<string> normalizationFieldName_ {};
-          // Specifies whether the key of a JSON normalization field is required.
+          // Indicates whether the key for a JSON normalization field is required.
           shared_ptr<bool> normalizationFieldRequired_ {};
-          // Specifies whether the normalization field name is a system built-in name.
+          // Indicates whether the key is a system built-in standard field name.
           shared_ptr<bool> normalizationFieldReserved_ {};
-          // Specifies whether the key of a JSON normalization field is tokenized.
+          // Indicates whether the key for a JSON normalization field is tokenized.
           shared_ptr<bool> normalizationFieldTokenize_ {};
           // The type of the key for a JSON normalization field.
           shared_ptr<string> normalizationFieldType_ {};
@@ -395,23 +395,21 @@ namespace Models
         shared_ptr<string> normalizationFieldDescription_ {};
         // The example of the normalization field.
         shared_ptr<string> normalizationFieldExample_ {};
-        // The source of the normalization field. Valid values:
-        // - preset: built-in.
-        // - custom: custom.
+        // The source of the normalization field. Valid values: preset and custom.
         shared_ptr<string> normalizationFieldFrom_ {};
-        // Specifies whether indexes are created for all keys of a JSON normalization field.
+        // Indicates whether indexes are created for all keys of a JSON normalization field.
         shared_ptr<bool> normalizationFieldJsonIndexAll_ {};
         // The list of keys for a JSON normalization field.
         shared_ptr<vector<NormalizationFields::NormalizationFieldJsonKeys>> normalizationFieldJsonKeys_ {};
         // The name of the normalization field.
         shared_ptr<string> normalizationFieldName_ {};
-        // Specifies whether the field is required.
+        // Indicates whether the field is required.
         shared_ptr<bool> normalizationFieldRequired_ {};
-        // Specifies whether the normalization field is required.
+        // Indicates whether the normalization field is required.
         shared_ptr<bool> normalizationFieldRequirement_ {};
-        // Specifies whether the normalization field is reserved.
+        // Indicates whether the normalization field is reserved.
         shared_ptr<bool> normalizationFieldReserved_ {};
-        // Specifies whether the normalization field is tokenized.
+        // Indicates whether the normalization field is tokenized.
         shared_ptr<bool> normalizationFieldTokenize_ {};
         // The type of the normalization field. Valid values:
         // - varchar
@@ -555,17 +553,15 @@ namespace Models
     protected:
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The ID of the normalized rule category.
+      // The ID of the normalization rule category.
       shared_ptr<string> normalizationCategoryId_ {};
-      // The source of the field. Valid values: normalized: normalized field, native: native field.
+      // The field source. Valid values: normalized: Normalized field, native: Native field.
       shared_ptr<string> normalizationFieldSource_ {};
       // The list of normalization fields.
       shared_ptr<vector<NormalizationSchema::NormalizationFields>> normalizationFields_ {};
-      // The description of the normalization schema.
+      // The normalization schema description.
       shared_ptr<string> normalizationSchemaDescription_ {};
-      // The source of the normalization schema. Valid values:
-      // - preset: predefined.
-      // - custom: custom.
+      // The source of the normalization schema. Valid values: preset and custom.
       shared_ptr<string> normalizationSchemaFrom_ {};
       // The ID of the normalization schema.
       shared_ptr<string> normalizationSchemaId_ {};

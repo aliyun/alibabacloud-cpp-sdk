@@ -75,10 +75,20 @@ namespace Models
 
 
   protected:
+    // The language of the response message. Valid values:
+    // - **zh** (default): Chinese.
+    // - **en**: English.
+    // Note: This parameter is required. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty."
     shared_ptr<string> lang_ {};
+    // The name of the product.
     shared_ptr<string> productName_ {};
+    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
+    // The name of the vendor.
     shared_ptr<string> vendorName_ {};
   };
 
