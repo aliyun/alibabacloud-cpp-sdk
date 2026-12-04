@@ -121,11 +121,11 @@ namespace Models
       shared_ptr<string> agentId_ {};
       // The authorization callback domain.
       shared_ptr<string> authorizeCallbackDomain_ {};
-      // The WeCom contacts secret.
+      // The WeCom address book secret.
       shared_ptr<string> contactSecret_ {};
       // The CorpSecret of the WeCom self-built application.
       shared_ptr<string> corpSecret_ {};
-      // The trusted domain.
+      // The trusted domain name.
       shared_ptr<string> trustableDomain_ {};
     };
 
@@ -260,7 +260,7 @@ namespace Models
       shared_ptr<string> bindingMethod_ {};
       // The list of certificates for the IdP.
       shared_ptr<vector<SamlConfig::Certificates>> certificates_ {};
-      // The EntityId of the IdP.
+      // The entity ID of the IdP.
       shared_ptr<string> idPEntityId_ {};
       // The logon URL of the IdP.
       shared_ptr<string> idPSsoUrl_ {};
@@ -492,7 +492,7 @@ namespace Models
       // 
       // - plain: Plaintext.
       shared_ptr<string> pkceChallengeMethod_ {};
-      // Specifies whether to use PKCE in authorization code mode.
+      // Specifies whether to use PKCE in the authorization code mode.
       shared_ptr<bool> pkceRequired_ {};
     };
 
@@ -609,7 +609,7 @@ namespace Models
       shared_ptr<string> ldapServerHost_ {};
       // The port number.
       shared_ptr<int32_t> ldapServerPort_ {};
-      // Specifies whether to enable StartTLS. Valid values:
+      // Specifies whether StartTLS is enabled. Valid values:
       // - disabled: Disabled.
       // 
       // - enabled: Enabled.
@@ -676,15 +676,16 @@ namespace Models
       shared_ptr<string> appId_ {};
       // The AppSecret of the Lark application.
       shared_ptr<string> appSecret_ {};
-      // The encryptKey of the custom Lark application.
+      // The EncryptKey of the custom Lark application.
       shared_ptr<string> encryptKey_ {};
-      // The verificationToken of the custom Lark application.
+      // The VerificationToken of the custom Lark application.
       shared_ptr<string> verificationToken_ {};
     };
 
     class DingtalkAppConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const DingtalkAppConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
         DARABONBA_PTR_TO_JSON(AppKey, appKey_);
         DARABONBA_PTR_TO_JSON(AppSecret, appSecret_);
         DARABONBA_PTR_TO_JSON(DingtalkLoginVersion, dingtalkLoginVersion_);
@@ -692,6 +693,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(VerificationToken, verificationToken_);
       };
       friend void from_json(const Darabonba::Json& j, DingtalkAppConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
         DARABONBA_PTR_FROM_JSON(AppKey, appKey_);
         DARABONBA_PTR_FROM_JSON(AppSecret, appSecret_);
         DARABONBA_PTR_FROM_JSON(DingtalkLoginVersion, dingtalkLoginVersion_);
@@ -709,8 +711,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->appKey_ == nullptr
-        && this->appSecret_ == nullptr && this->dingtalkLoginVersion_ == nullptr && this->encryptKey_ == nullptr && this->verificationToken_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->appKey_ == nullptr && this->appSecret_ == nullptr && this->dingtalkLoginVersion_ == nullptr && this->encryptKey_ == nullptr && this->verificationToken_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline DingtalkAppConfig& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
       // appKey Field Functions 
       bool hasAppKey() const { return this->appKey_ != nullptr;};
       void deleteAppKey() { this->appKey_ = nullptr;};
@@ -747,11 +756,13 @@ namespace Models
 
 
     protected:
+      // The AgentId of the DingTalk first-party inbound application. This parameter is optional. If this parameter is not specified or is left empty, the original value is retained.
+      shared_ptr<string> agentId_ {};
       // The AppKey of the DingTalk first-party application.
       shared_ptr<string> appKey_ {};
       // The AppSecret of the DingTalk first-party application.
       shared_ptr<string> appSecret_ {};
-      // The DingTalk scan-to-logon version.
+      // The DingTalk QR code logon version.
       shared_ptr<string> dingtalkLoginVersion_ {};
       // The EncryptKey of the DingTalk application.
       shared_ptr<string> encryptKey_ {};
@@ -860,7 +871,7 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. The value is generated by the client and must be unique across different requests.
+    // Ensures the idempotence of the request. The client generates this parameter value, which must be unique across different requests.
     shared_ptr<string> clientToken_ {};
     // The basic DingTalk configuration information.
     shared_ptr<UpdateIdentityProviderRequest::DingtalkAppConfig> dingtalkAppConfig_ {};
@@ -886,7 +897,7 @@ namespace Models
     shared_ptr<UpdateIdentityProviderRequest::OidcConfig> oidcConfig_ {};
     // The SAML IdP configuration.
     shared_ptr<UpdateIdentityProviderRequest::SamlConfig> samlConfig_ {};
-    // The basic WeCom information.
+    // The basic WeCom configuration information.
     shared_ptr<UpdateIdentityProviderRequest::WeComConfig> weComConfig_ {};
   };
 

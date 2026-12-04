@@ -2970,7 +2970,7 @@ namespace Eiam20211201
       Models::GetCloudAccountRoleResponse getCloudAccountRole(const Models::GetCloudAccountRoleRequest &request);
 
       /**
-       * @summary Queries a permission template.
+       * @summary Queries permission templates.
        *
        * @param request GetCloudPermissionTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2979,7 +2979,7 @@ namespace Eiam20211201
       Models::GetCloudPermissionTemplateResponse getCloudPermissionTemplateWithOptions(const Models::GetCloudPermissionTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a permission template.
+       * @summary Queries permission templates.
        *
        * @param request GetCloudPermissionTemplateRequest
        * @return GetCloudPermissionTemplateResponse
@@ -4133,7 +4133,7 @@ namespace Eiam20211201
       Models::ListCloudAccountsResponse listCloudAccounts(const Models::ListCloudAccountsRequest &request);
 
       /**
-       * @summary Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+       * @summary Queries the information of one or more permission templates by using paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4142,7 +4142,7 @@ namespace Eiam20211201
       Models::ListCloudPermissionTemplatesResponse listCloudPermissionTemplatesWithOptions(const Models::ListCloudPermissionTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+       * @summary Queries the information of one or more permission templates by using paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @return ListCloudPermissionTemplatesResponse
@@ -4479,7 +4479,7 @@ namespace Eiam20211201
       Models::ListGroupsForUserResponse listGroupsForUser(const Models::ListGroupsForUserRequest &request);
 
       /**
-       * @summary Queries the list of identity providers.
+       * @summary Queries a list of identity providers.
        *
        * @param request ListIdentityProvidersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4488,7 +4488,7 @@ namespace Eiam20211201
       Models::ListIdentityProvidersResponse listIdentityProvidersWithOptions(const Models::ListIdentityProvidersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of identity providers.
+       * @summary Queries a list of identity providers.
        *
        * @param request ListIdentityProvidersRequest
        * @return ListIdentityProvidersResponse
@@ -6337,7 +6337,7 @@ namespace Eiam20211201
       Models::UpdateGroupDescriptionResponse updateGroupDescription(const Models::UpdateGroupDescriptionRequest &request);
 
       /**
-       * @summary Updates the basic configuration of an identity provider.
+       * @summary Updates the basic configuration information of an identity provider.
        *
        * @param request UpdateIdentityProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6346,7 +6346,7 @@ namespace Eiam20211201
       Models::UpdateIdentityProviderResponse updateIdentityProviderWithOptions(const Models::UpdateIdentityProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the basic configuration of an identity provider.
+       * @summary Updates the basic configuration information of an identity provider.
        *
        * @param request UpdateIdentityProviderRequest
        * @return UpdateIdentityProviderResponse

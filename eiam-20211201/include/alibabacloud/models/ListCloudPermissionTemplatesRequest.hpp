@@ -119,9 +119,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of entries to return per page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
+    // The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.
     shared_ptr<int64_t> maxResults_ {};
-    // The query token, which is the value of the NextToken parameter returned by the previous API call.
+    // The query token. The value is the NextToken parameter value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
   };
 

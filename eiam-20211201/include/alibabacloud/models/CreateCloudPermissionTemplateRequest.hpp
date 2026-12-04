@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateCloudPermissionTemplateRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AllowRequest, allowRequest_);
       DARABONBA_PTR_TO_JSON(ApplicableScope, applicableScope_);
+      DARABONBA_PTR_TO_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_TO_JSON(CloudAccountResources, cloudAccountResources_);
@@ -27,6 +28,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateCloudPermissionTemplateRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AllowRequest, allowRequest_);
       DARABONBA_PTR_FROM_JSON(ApplicableScope, applicableScope_);
+      DARABONBA_PTR_FROM_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_FROM_JSON(CloudAccountResources, cloudAccountResources_);
@@ -151,8 +153,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->allowRequest_ == nullptr
-        && this->applicableScope_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr && this->cloudPermissionTemplateName_ == nullptr
-        && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr; };
+        && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr
+        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr; };
     // allowRequest Field Functions 
     bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
     void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -167,6 +169,13 @@ namespace Models
     inline CreateCloudPermissionTemplateRequest::ApplicableScope getApplicableScope() { DARABONBA_PTR_GET(applicableScope_, CreateCloudPermissionTemplateRequest::ApplicableScope) };
     inline CreateCloudPermissionTemplateRequest& setApplicableScope(const CreateCloudPermissionTemplateRequest::ApplicableScope & applicableScope) { DARABONBA_PTR_SET_VALUE(applicableScope_, applicableScope) };
     inline CreateCloudPermissionTemplateRequest& setApplicableScope(CreateCloudPermissionTemplateRequest::ApplicableScope && applicableScope) { DARABONBA_PTR_SET_RVALUE(applicableScope_, applicableScope) };
+
+
+    // approvalExemptStatus Field Functions 
+    bool hasApprovalExemptStatus() const { return this->approvalExemptStatus_ != nullptr;};
+    void deleteApprovalExemptStatus() { this->approvalExemptStatus_ = nullptr;};
+    inline string getApprovalExemptStatus() const { DARABONBA_PTR_GET_DEFAULT(approvalExemptStatus_, "") };
+    inline CreateCloudPermissionTemplateRequest& setApprovalExemptStatus(string approvalExemptStatus) { DARABONBA_PTR_SET_VALUE(approvalExemptStatus_, approvalExemptStatus) };
 
 
     // clientToken Field Functions 
@@ -221,11 +230,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether users are allowed to apply for the permission template. Default value: true.
+    // Specifies whether users can apply for the template. Default value: true.
     shared_ptr<bool> allowRequest_ {};
-    // The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
+    // The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
     shared_ptr<CreateCloudPermissionTemplateRequest::ApplicableScope> applicableScope_ {};
-    // Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
+    // The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+    shared_ptr<string> approvalExemptStatus_ {};
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // The cloud account ID.
     // 

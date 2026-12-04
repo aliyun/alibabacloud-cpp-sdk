@@ -37,6 +37,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const CloudPermissionTemplate& obj) { 
         DARABONBA_PTR_TO_JSON(AllowRequest, allowRequest_);
         DARABONBA_PTR_TO_JSON(ApplicableScope, applicableScope_);
+        DARABONBA_PTR_TO_JSON(ApprovalExemptStatus, approvalExemptStatus_);
         DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_TO_JSON(CloudPermissionTemplateCreator, cloudPermissionTemplateCreator_);
         DARABONBA_PTR_TO_JSON(CloudPermissionTemplateId, cloudPermissionTemplateId_);
@@ -58,6 +59,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, CloudPermissionTemplate& obj) { 
         DARABONBA_PTR_FROM_JSON(AllowRequest, allowRequest_);
         DARABONBA_PTR_FROM_JSON(ApplicableScope, applicableScope_);
+        DARABONBA_PTR_FROM_JSON(ApprovalExemptStatus, approvalExemptStatus_);
         DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateCreator, cloudPermissionTemplateCreator_);
         DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateId, cloudPermissionTemplateId_);
@@ -138,9 +140,7 @@ namespace Models
         shared_ptr<string> errorCode_ {};
         // The error message returned when initialization fails.
         shared_ptr<string> errorMessage_ {};
-        // The initialization result. Valid values:
-        // - success
-        // - failed
+        // The initialization result. Valid values: success and failed.
         shared_ptr<string> result_ {};
       };
 
@@ -195,9 +195,7 @@ namespace Models
         shared_ptr<string> creatorId_ {};
         // The name of the creator.
         shared_ptr<string> creatorName_ {};
-        // The creator type. Valid values:
-        // - idaas_admin: Created by an administrator.
-        // - idaas_user: Created by a user.
+        // The type of the creator. Valid values: idaas_admin and idaas_user.
         shared_ptr<string> creatorType_ {};
       };
 
@@ -263,23 +261,21 @@ namespace Models
 
 
       protected:
-        // The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
+        // The list of specified group IDs. This field has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> groupIds_ {};
-        // The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
+        // The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> organizationalUnitIds_ {};
-        // The scope type. Valid values:
-        // - global
-        // - custom
+        // The type of the applicable scope. Valid values: global and custom.
         shared_ptr<string> scopeType_ {};
-        // The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
+        // The list of specified user IDs. This field has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> userIds_ {};
       };
 
       virtual bool empty() const override { return this->allowRequest_ == nullptr
-        && this->applicableScope_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudPermissionTemplateCreator_ == nullptr && this->cloudPermissionTemplateId_ == nullptr && this->cloudPermissionTemplateInitResult_ == nullptr
-        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateOwnerId_ == nullptr && this->cloudPermissionTemplateOwnerType_ == nullptr && this->cloudPermissionTemplateSharingMode_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->permissionEntityExternalId_ == nullptr && this->permissionEntityId_ == nullptr
-        && this->permissionEntityType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
+        && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudPermissionTemplateCreator_ == nullptr && this->cloudPermissionTemplateId_ == nullptr
+        && this->cloudPermissionTemplateInitResult_ == nullptr && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateOwnerId_ == nullptr && this->cloudPermissionTemplateOwnerType_ == nullptr && this->cloudPermissionTemplateSharingMode_ == nullptr
+        && this->cloudPermissionTemplateUsageType_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->permissionEntityExternalId_ == nullptr
+        && this->permissionEntityId_ == nullptr && this->permissionEntityType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
       // allowRequest Field Functions 
       bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
       void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -294,6 +290,13 @@ namespace Models
       inline CloudPermissionTemplate::ApplicableScope getApplicableScope() { DARABONBA_PTR_GET(applicableScope_, CloudPermissionTemplate::ApplicableScope) };
       inline CloudPermissionTemplate& setApplicableScope(const CloudPermissionTemplate::ApplicableScope & applicableScope) { DARABONBA_PTR_SET_VALUE(applicableScope_, applicableScope) };
       inline CloudPermissionTemplate& setApplicableScope(CloudPermissionTemplate::ApplicableScope && applicableScope) { DARABONBA_PTR_SET_RVALUE(applicableScope_, applicableScope) };
+
+
+      // approvalExemptStatus Field Functions 
+      bool hasApprovalExemptStatus() const { return this->approvalExemptStatus_ != nullptr;};
+      void deleteApprovalExemptStatus() { this->approvalExemptStatus_ = nullptr;};
+      inline string getApprovalExemptStatus() const { DARABONBA_PTR_GET_DEFAULT(approvalExemptStatus_, "") };
+      inline CloudPermissionTemplate& setApprovalExemptStatus(string approvalExemptStatus) { DARABONBA_PTR_SET_VALUE(approvalExemptStatus_, approvalExemptStatus) };
 
 
       // cloudAccountId Field Functions 
@@ -420,34 +423,29 @@ namespace Models
 
 
     protected:
-      // Specifies whether users are allowed to apply for the permission template.
+      // Specifies whether users are allowed to apply.
       shared_ptr<bool> allowRequest_ {};
       // The applicable scope of the permission template.
       shared_ptr<CloudPermissionTemplate::ApplicableScope> applicableScope_ {};
-      // The cloud account ID.
+      // The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.
+      shared_ptr<string> approvalExemptStatus_ {};
+      // The ID of the cloud account.
       shared_ptr<string> cloudAccountId_ {};
       // The creator information of the permission template.
       shared_ptr<CloudPermissionTemplate::CloudPermissionTemplateCreator> cloudPermissionTemplateCreator_ {};
       // The unique identifier of the permission template.
       shared_ptr<string> cloudPermissionTemplateId_ {};
-      // The initialization result. This parameter is returned only when the status is init_failed.
+      // The initialization result. This field is returned only when the status is init_failed.
       shared_ptr<CloudPermissionTemplate::CloudPermissionTemplateInitResult> cloudPermissionTemplateInitResult_ {};
       // The name of the permission template.
       shared_ptr<string> cloudPermissionTemplateName_ {};
-      // The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+      // The ID of the application to which the exclusive template belongs. This field is empty for shared templates.
       shared_ptr<string> cloudPermissionTemplateOwnerId_ {};
-      // The owner type of the exclusive template. Valid values:
-      // - application: M2M application.
-      // - user: Human user.
-      // This parameter is empty for shared templates.
+      // The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.
       shared_ptr<string> cloudPermissionTemplateOwnerType_ {};
-      // The sharing mode of the permission template. Valid values:
-      // - shared: Shared.
-      // - exclusive: Exclusive.
+      // The sharing mode of the permission template. Valid values: shared and exclusive.
       shared_ptr<string> cloudPermissionTemplateSharingMode_ {};
-      // The usage type of the permission template. Valid values:
-      // - user: Privilege escalation for human users.
-      // - application: Privilege escalation for M2M applications.
+      // The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
       shared_ptr<string> cloudPermissionTemplateUsageType_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
@@ -459,13 +457,9 @@ namespace Models
       shared_ptr<string> permissionEntityExternalId_ {};
       // The ID of the associated CloudAccountRole.
       shared_ptr<string> permissionEntityId_ {};
-      // The permission entity type. Fixed value: cloud_account_role.
+      // The type of the permission entity. Fixed value: cloud_account_role.
       shared_ptr<string> permissionEntityType_ {};
-      // The status of the permission template. Valid values:
-      // - initializing
-      // - init_failed
-      // - enabled
-      // - disabled
+      // The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
       shared_ptr<string> status_ {};
       // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};

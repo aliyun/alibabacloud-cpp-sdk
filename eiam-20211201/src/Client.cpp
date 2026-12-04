@@ -1860,6 +1860,10 @@ CreateCloudPermissionTemplateResponse Client::createCloudPermissionTemplateWithO
     query["ApplicableScope"] = request.getApplicableScope();
   }
 
+  if (!!request.hasApprovalExemptStatus()) {
+    query["ApprovalExemptStatus"] = request.getApprovalExemptStatus();
+  }
+
   if (!!request.hasClientToken()) {
     query["ClientToken"] = request.getClientToken();
   }
@@ -8893,7 +8897,7 @@ GetCloudAccountRoleResponse Client::getCloudAccountRole(const GetCloudAccountRol
 }
 
 /**
- * @summary Queries a permission template.
+ * @summary Queries permission templates.
  *
  * @param request GetCloudPermissionTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8932,7 +8936,7 @@ GetCloudPermissionTemplateResponse Client::getCloudPermissionTemplateWithOptions
 }
 
 /**
- * @summary Queries a permission template.
+ * @summary Queries permission templates.
  *
  * @param request GetCloudPermissionTemplateRequest
  * @return GetCloudPermissionTemplateResponse
@@ -12268,7 +12272,7 @@ ListCloudAccountsResponse Client::listCloudAccounts(const ListCloudAccountsReque
 }
 
 /**
- * @summary Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+ * @summary Queries the information of one or more permission templates by using paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12327,7 +12331,7 @@ ListCloudPermissionTemplatesResponse Client::listCloudPermissionTemplatesWithOpt
 }
 
 /**
- * @summary Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+ * @summary Queries the information of one or more permission templates by using paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @return ListCloudPermissionTemplatesResponse
@@ -13374,7 +13378,7 @@ ListGroupsForUserResponse Client::listGroupsForUser(const ListGroupsForUserReque
 }
 
 /**
- * @summary Queries the list of identity providers.
+ * @summary Queries a list of identity providers.
  *
  * @param request ListIdentityProvidersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13385,6 +13389,10 @@ ListIdentityProvidersResponse Client::listIdentityProvidersWithOptions(const Lis
   json query = {};
   if (!!request.hasDirection()) {
     query["Direction"] = request.getDirection();
+  }
+
+  if (!!request.hasIdentityProviderType()) {
+    query["IdentityProviderType"] = request.getIdentityProviderType();
   }
 
   if (!!request.hasInstanceId()) {
@@ -13417,7 +13425,7 @@ ListIdentityProvidersResponse Client::listIdentityProvidersWithOptions(const Lis
 }
 
 /**
- * @summary Queries the list of identity providers.
+ * @summary Queries a list of identity providers.
  *
  * @param request ListIdentityProvidersRequest
  * @return ListIdentityProvidersResponse
@@ -18455,6 +18463,10 @@ UpdateCloudAccountResponse Client::updateCloudAccountWithOptions(const UpdateClo
     query["CloudAccountName"] = request.getCloudAccountName();
   }
 
+  if (!!request.hasCloudAccountOwner()) {
+    query["CloudAccountOwner"] = request.getCloudAccountOwner();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -18617,6 +18629,10 @@ UpdateCloudPermissionTemplateResponse Client::updateCloudPermissionTemplateWithO
 
   if (!!request.hasApplicableScope()) {
     query["ApplicableScope"] = request.getApplicableScope();
+  }
+
+  if (!!request.hasApprovalExemptStatus()) {
+    query["ApprovalExemptStatus"] = request.getApprovalExemptStatus();
   }
 
   if (!!request.hasClientToken()) {
@@ -19412,7 +19428,7 @@ UpdateGroupDescriptionResponse Client::updateGroupDescription(const UpdateGroupD
 }
 
 /**
- * @summary Updates the basic configuration of an identity provider.
+ * @summary Updates the basic configuration information of an identity provider.
  *
  * @param request UpdateIdentityProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19487,7 +19503,7 @@ UpdateIdentityProviderResponse Client::updateIdentityProviderWithOptions(const U
 }
 
 /**
- * @summary Updates the basic configuration of an identity provider.
+ * @summary Updates the basic configuration information of an identity provider.
  *
  * @param request UpdateIdentityProviderRequest
  * @return UpdateIdentityProviderResponse

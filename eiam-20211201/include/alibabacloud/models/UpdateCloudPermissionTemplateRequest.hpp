@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateCloudPermissionTemplateRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AllowRequest, allowRequest_);
       DARABONBA_PTR_TO_JSON(ApplicableScope, applicableScope_);
+      DARABONBA_PTR_TO_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_TO_JSON(CloudAccountResources, cloudAccountResources_);
@@ -27,6 +28,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, UpdateCloudPermissionTemplateRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AllowRequest, allowRequest_);
       DARABONBA_PTR_FROM_JSON(ApplicableScope, applicableScope_);
+      DARABONBA_PTR_FROM_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_FROM_JSON(CloudAccountResources, cloudAccountResources_);
@@ -144,15 +146,15 @@ namespace Models
       shared_ptr<vector<string>> groupIds_ {};
       // The list of organizational unit IDs.
       shared_ptr<vector<string>> organizationalUnitIds_ {};
-      // The application scope type. Valid values: global and custom.
+      // The type of the application scope. Valid values: global and custom.
       shared_ptr<string> scopeType_ {};
       // The list of account IDs.
       shared_ptr<vector<string>> userIds_ {};
     };
 
     virtual bool empty() const override { return this->allowRequest_ == nullptr
-        && this->applicableScope_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr && this->cloudPermissionTemplateId_ == nullptr
-        && this->cloudPermissionTemplateName_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr; };
+        && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr
+        && this->cloudPermissionTemplateId_ == nullptr && this->cloudPermissionTemplateName_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr; };
     // allowRequest Field Functions 
     bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
     void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -167,6 +169,13 @@ namespace Models
     inline UpdateCloudPermissionTemplateRequest::ApplicableScope getApplicableScope() { DARABONBA_PTR_GET(applicableScope_, UpdateCloudPermissionTemplateRequest::ApplicableScope) };
     inline UpdateCloudPermissionTemplateRequest& setApplicableScope(const UpdateCloudPermissionTemplateRequest::ApplicableScope & applicableScope) { DARABONBA_PTR_SET_VALUE(applicableScope_, applicableScope) };
     inline UpdateCloudPermissionTemplateRequest& setApplicableScope(UpdateCloudPermissionTemplateRequest::ApplicableScope && applicableScope) { DARABONBA_PTR_SET_RVALUE(applicableScope_, applicableScope) };
+
+
+    // approvalExemptStatus Field Functions 
+    bool hasApprovalExemptStatus() const { return this->approvalExemptStatus_ != nullptr;};
+    void deleteApprovalExemptStatus() { this->approvalExemptStatus_ = nullptr;};
+    inline string getApprovalExemptStatus() const { DARABONBA_PTR_GET_DEFAULT(approvalExemptStatus_, "") };
+    inline UpdateCloudPermissionTemplateRequest& setApprovalExemptStatus(string approvalExemptStatus) { DARABONBA_PTR_SET_VALUE(approvalExemptStatus_, approvalExemptStatus) };
 
 
     // clientToken Field Functions 
@@ -225,7 +234,9 @@ namespace Models
     shared_ptr<bool> allowRequest_ {};
     // The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
     shared_ptr<UpdateCloudPermissionTemplateRequest::ApplicableScope> applicableScope_ {};
-    // The idempotency token.
+    // The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+    shared_ptr<string> approvalExemptStatus_ {};
+    // The client token that is used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
     // The cloud account ID.
     // 

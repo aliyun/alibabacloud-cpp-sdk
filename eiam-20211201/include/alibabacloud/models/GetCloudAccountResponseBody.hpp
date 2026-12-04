@@ -40,6 +40,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CloudAccountHealthCheckResult, cloudAccountHealthCheckResult_);
         DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_TO_JSON(CloudAccountName, cloudAccountName_);
+        DARABONBA_PTR_TO_JSON(CloudAccountOwner, cloudAccountOwner_);
         DARABONBA_PTR_TO_JSON(CloudAccountProviderConfig, cloudAccountProviderConfig_);
         DARABONBA_PTR_TO_JSON(CloudAccountProviderName, cloudAccountProviderName_);
         DARABONBA_PTR_TO_JSON(CloudAccountSite, cloudAccountSite_);
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CloudAccountHealthCheckResult, cloudAccountHealthCheckResult_);
         DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_FROM_JSON(CloudAccountName, cloudAccountName_);
+        DARABONBA_PTR_FROM_JSON(CloudAccountOwner, cloudAccountOwner_);
         DARABONBA_PTR_FROM_JSON(CloudAccountProviderConfig, cloudAccountProviderConfig_);
         DARABONBA_PTR_FROM_JSON(CloudAccountProviderName, cloudAccountProviderName_);
         DARABONBA_PTR_FROM_JSON(CloudAccountSite, cloudAccountSite_);
@@ -189,8 +191,42 @@ namespace Models
         shared_ptr<string> authorizationServerId_ {};
         // The issuer.
         shared_ptr<string> issuer_ {};
-        // The public key endpoint for signature verification.
+        // The signature verification public key endpoint.
         shared_ptr<string> oidcJwksEndpoint_ {};
+      };
+
+      class CloudAccountOwner : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const CloudAccountOwner& obj) { 
+          DARABONBA_PTR_TO_JSON(UserIds, userIds_);
+        };
+        friend void from_json(const Darabonba::Json& j, CloudAccountOwner& obj) { 
+          DARABONBA_PTR_FROM_JSON(UserIds, userIds_);
+        };
+        CloudAccountOwner() = default ;
+        CloudAccountOwner(const CloudAccountOwner &) = default ;
+        CloudAccountOwner(CloudAccountOwner &&) = default ;
+        CloudAccountOwner(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~CloudAccountOwner() = default ;
+        CloudAccountOwner& operator=(const CloudAccountOwner &) = default ;
+        CloudAccountOwner& operator=(CloudAccountOwner &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->userIds_ == nullptr; };
+        // userIds Field Functions 
+        bool hasUserIds() const { return this->userIds_ != nullptr;};
+        void deleteUserIds() { this->userIds_ = nullptr;};
+        inline const vector<string> & getUserIds() const { DARABONBA_PTR_GET_CONST(userIds_, vector<string>) };
+        inline vector<string> getUserIds() { DARABONBA_PTR_GET(userIds_, vector<string>) };
+        inline CloudAccountOwner& setUserIds(const vector<string> & userIds) { DARABONBA_PTR_SET_VALUE(userIds_, userIds) };
+        inline CloudAccountOwner& setUserIds(vector<string> && userIds) { DARABONBA_PTR_SET_RVALUE(userIds_, userIds) };
+
+
+      protected:
+        // The user IDs of the owners. If not configured, an empty array is returned.
+        shared_ptr<vector<string>> userIds_ {};
       };
 
       class CloudAccountHealthCheckResult : public Darabonba::Model {
@@ -286,22 +322,22 @@ namespace Models
 
 
       protected:
-        // The error reason. This field returns a value when the health check status is unhealthy.
+        // The error cause. This field returns a value when the health check status is unhealthy.
         shared_ptr<CloudAccountHealthCheckResult::ErrorReason> errorReason_ {};
-        // The last check time in UNIX timestamp format. Unit: milliseconds.
+        // The last check time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastCheckTime_ {};
-        // The cloud account health check result. Valid values:
+        // The health check result of the cloud account. Valid values:
         // 
-        // - success: Success.
-        // - failed: Failure.
+        // - success: Succeeded.
+        // - failed: Failed.
         shared_ptr<string> result_ {};
       };
 
       virtual bool empty() const override { return this->cloudAccountExternalId_ == nullptr
-        && this->cloudAccountHealth_ == nullptr && this->cloudAccountHealthCheckResult_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountName_ == nullptr && this->cloudAccountProviderConfig_ == nullptr
-        && this->cloudAccountProviderName_ == nullptr && this->cloudAccountSite_ == nullptr && this->cloudAccountVendorType_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr
-        && this->instanceId_ == nullptr && this->privilegeApplicationIds_ == nullptr && this->privilegeHostingError_ == nullptr && this->privilegeHostingState_ == nullptr && this->privilegeStatus_ == nullptr
-        && this->updateTime_ == nullptr; };
+        && this->cloudAccountHealth_ == nullptr && this->cloudAccountHealthCheckResult_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountName_ == nullptr && this->cloudAccountOwner_ == nullptr
+        && this->cloudAccountProviderConfig_ == nullptr && this->cloudAccountProviderName_ == nullptr && this->cloudAccountSite_ == nullptr && this->cloudAccountVendorType_ == nullptr && this->createTime_ == nullptr
+        && this->description_ == nullptr && this->instanceId_ == nullptr && this->privilegeApplicationIds_ == nullptr && this->privilegeHostingError_ == nullptr && this->privilegeHostingState_ == nullptr
+        && this->privilegeStatus_ == nullptr && this->updateTime_ == nullptr; };
       // cloudAccountExternalId Field Functions 
       bool hasCloudAccountExternalId() const { return this->cloudAccountExternalId_ != nullptr;};
       void deleteCloudAccountExternalId() { this->cloudAccountExternalId_ = nullptr;};
@@ -337,6 +373,15 @@ namespace Models
       void deleteCloudAccountName() { this->cloudAccountName_ = nullptr;};
       inline string getCloudAccountName() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountName_, "") };
       inline CloudAccount& setCloudAccountName(string cloudAccountName) { DARABONBA_PTR_SET_VALUE(cloudAccountName_, cloudAccountName) };
+
+
+      // cloudAccountOwner Field Functions 
+      bool hasCloudAccountOwner() const { return this->cloudAccountOwner_ != nullptr;};
+      void deleteCloudAccountOwner() { this->cloudAccountOwner_ = nullptr;};
+      inline const CloudAccount::CloudAccountOwner & getCloudAccountOwner() const { DARABONBA_PTR_GET_CONST(cloudAccountOwner_, CloudAccount::CloudAccountOwner) };
+      inline CloudAccount::CloudAccountOwner getCloudAccountOwner() { DARABONBA_PTR_GET(cloudAccountOwner_, CloudAccount::CloudAccountOwner) };
+      inline CloudAccount& setCloudAccountOwner(const CloudAccount::CloudAccountOwner & cloudAccountOwner) { DARABONBA_PTR_SET_VALUE(cloudAccountOwner_, cloudAccountOwner) };
+      inline CloudAccount& setCloudAccountOwner(CloudAccount::CloudAccountOwner && cloudAccountOwner) { DARABONBA_PTR_SET_RVALUE(cloudAccountOwner_, cloudAccountOwner) };
 
 
       // cloudAccountProviderConfig Field Functions 
@@ -432,17 +477,19 @@ namespace Models
     protected:
       // The external unique identifier of the cloud account.
       shared_ptr<string> cloudAccountExternalId_ {};
-      // The cloud account health status. Valid values:
+      // The health status of the cloud account. Valid values:
       // - healthy: Healthy.
       // - unhealthy: Unhealthy.
       // - unknown: Unknown.
       shared_ptr<string> cloudAccountHealth_ {};
-      // The cloud account health check result.
+      // The health check result of the cloud account.
       shared_ptr<CloudAccount::CloudAccountHealthCheckResult> cloudAccountHealthCheckResult_ {};
       // The cloud account ID.
       shared_ptr<string> cloudAccountId_ {};
       // The cloud account name.
       shared_ptr<string> cloudAccountName_ {};
+      // The approval owner of the cloud account.
+      shared_ptr<CloudAccount::CloudAccountOwner> cloudAccountOwner_ {};
       // The identity provider configuration information.
       shared_ptr<CloudAccount::CloudAccountProviderConfig> cloudAccountProviderConfig_ {};
       // The identity provider name.
@@ -455,9 +502,9 @@ namespace Models
       // 
       // - alibaba_cloud: Alibaba Cloud.
       shared_ptr<string> cloudAccountVendorType_ {};
-      // The creation time in UNIX timestamp format. Unit: milliseconds.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The cloud account description.
+      // The description of the cloud account.
       shared_ptr<string> description_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -465,19 +512,19 @@ namespace Models
       shared_ptr<vector<string>> privilegeApplicationIds_ {};
       // The cause of the privilege hosting or removal failure.
       shared_ptr<CloudAccount::PrivilegeHostingError> privilegeHostingError_ {};
-      // The cloud account hosting state. Default value: hosting_unmanaged. Valid values:
+      // The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
       // - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-      // - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
-      // - hosting_completed: Hosting completed. The cloud account hosting process is executed successfully, and the related permission templates and hosting bindings are in effect.
+      // - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+      // - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
       // - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-      // - hosting_removing: Removing. The remove hosting task is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
-      // - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+      // - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
+      // - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
       shared_ptr<string> privilegeHostingState_ {};
-      // The privilege status. Valid values:
-      // - enabled: Enabled. The resource is in effect and can be used normally.
-      // - disabled: Disabled. The resource is deactivated and no longer in effect. You can re-enable it to restore it.
+      // The privilege switch status. Valid values:
+      // - enabled: Enabled. The resource is in the effective state and can be used normally.
+      // - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
       shared_ptr<string> privilegeStatus_ {};
-      // The last update time in UNIX timestamp format. Unit: milliseconds.
+      // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 

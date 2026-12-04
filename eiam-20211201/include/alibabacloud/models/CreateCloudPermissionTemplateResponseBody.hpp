@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The permission template ID.
+    // The ID of the permission template.
     shared_ptr<string> cloudPermissionTemplateId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

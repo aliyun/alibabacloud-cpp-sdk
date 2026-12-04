@@ -237,13 +237,13 @@ namespace Models
 
 
     protected:
-      // Specifies whether the advanced configuration capability is enabled. Valid values:
+      // Specifies whether the advanced configuration feature is enabled. Valid values:
       // 
       // - disabled: Disabled.
       // 
       // - enabled: Enabled.
       shared_ptr<string> advancedStatus_ {};
-      // The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+      // The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:
       // 
       // - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
       // 
@@ -261,13 +261,13 @@ namespace Models
       // 
       // - urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.
       shared_ptr<string> authnSourceSupplier_ {};
-      // The authentication method type, which can be OIDC or SAML. Valid values:
+      // The authentication method type, such as OIDC or SAML. Valid values:
       // 
       // - urn:alibaba:idaas:authntype:oidc: OIDC.
       // 
       // - urn:alibaba:idaas:authntype:saml2: SAML.
       shared_ptr<string> authnSourceType_ {};
-      // Specifies whether the IdP supports authentication. Valid values:
+      // Specifies whether the corresponding IdP supports authentication. Valid values:
       // 
       // - disabled: Disabled.
       // 
@@ -283,7 +283,7 @@ namespace Models
       shared_ptr<string> identityProviderId_ {};
       // The name of the identity provider.
       shared_ptr<string> identityProviderName_ {};
-      // The identity provider synchronization type. Valid values:
+      // The synchronization type of the identity provider. Valid values:
       // 
       // - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
       // 
@@ -293,7 +293,7 @@ namespace Models
       // 
       // - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
       // 
-      // - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.
+      // - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
       // 
       // - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
       // 
@@ -301,7 +301,7 @@ namespace Models
       // 
       // - urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.
       shared_ptr<string> identityProviderType_ {};
-      // The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
+      // The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:
       // 
       // - disabled: Disabled.
       // 
@@ -311,11 +311,11 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The result of the last status check. A synchronization task can be triggered only when the identity provider status check result is success before synchronization.
       shared_ptr<string> lastStatusCheckJobResult_ {};
-      // The lock reason.
+      // The reason for locking.
       shared_ptr<string> lockReason_ {};
       // The custom logo URL of the identity provider.
       shared_ptr<string> logoUrl_ {};
-      // The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.
+      // The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.
       shared_ptr<string> periodicSyncStatus_ {};
       // Specifies whether the inbound synchronization feature is supported. Valid values:
       // 
@@ -325,7 +325,7 @@ namespace Models
       shared_ptr<string> udPullStatus_ {};
       // The synchronization target node.
       shared_ptr<string> udPullTargetScope_ {};
-      // Specifies whether the outbound synchronization capability is enabled. Valid values:
+      // Specifies whether the outbound synchronization feature is enabled. Valid values:
       // 
       // - disabled: Disabled.
       // 

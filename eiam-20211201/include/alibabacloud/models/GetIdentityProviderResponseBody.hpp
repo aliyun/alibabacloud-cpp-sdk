@@ -179,15 +179,15 @@ namespace Models
 
 
       protected:
-        // The ID of the WeCom custom application.
+        // The ID of the WeCom self-built application.
         shared_ptr<string> agentId_ {};
         // The authorization callback domain.
         shared_ptr<string> authorizeCallbackDomain_ {};
-        // The WeCom address book secret.
+        // The secret of the WeCom address book.
         shared_ptr<string> contactSecret_ {};
-        // The CorpId of the WeCom custom application.
+        // The corpId of the WeCom self-built application.
         shared_ptr<string> corpId_ {};
-        // The CorpSecret of the WeCom custom application.
+        // The corpSecret of the WeCom self-built application.
         shared_ptr<string> corpSecret_ {};
         // The trusted domain.
         shared_ptr<string> trustableDomain_ {};
@@ -392,7 +392,7 @@ namespace Models
         // 
         // - enabled: Enabled.
         shared_ptr<string> incrementalCallbackStatus_ {};
-        // The synchronization scope configuration information.
+        // The synchronization scope configuration.
         shared_ptr<UdPullConfig::UdSyncScopeConfig> udSyncScopeConfig_ {};
       };
 
@@ -591,11 +591,11 @@ namespace Models
         shared_ptr<string> idPSsoUrl_ {};
         // The maximum clock skew.
         shared_ptr<int64_t> maxClockSkew_ {};
-        // Specifies whether requests are required to be signed.
+        // Specifies whether requests must be signed.
         shared_ptr<bool> requireRequestSigned_ {};
-        // Specifies whether the external IdP is required to sign the assertion.
+        // Specifies whether the external IdP must sign assertions.
         shared_ptr<bool> wantAssertionsSigned_ {};
-        // Specifies whether the external IdP is required to sign the response.
+        // Specifies whether the external IdP must sign responses.
         shared_ptr<bool> wantResponseSigned_ {};
       };
 
@@ -697,11 +697,11 @@ namespace Models
           shared_ptr<string> authorizationEndpoint_ {};
           // The OIDC issuer information.
           shared_ptr<string> issuer_ {};
-          // The OIDC JWKS URI.
+          // The URI of the OIDC JWKS.
           shared_ptr<string> jwksUri_ {};
           // The OIDC token endpoint.
           shared_ptr<string> tokenEndpoint_ {};
-          // The OIDC userinfo endpoint.
+          // The OIDC user information endpoint.
           shared_ptr<string> userinfoEndpoint_ {};
         };
 
@@ -754,9 +754,9 @@ namespace Models
         protected:
           // The OIDC authentication method.
           shared_ptr<string> authnMethod_ {};
-          // The OIDC client ID.
+          // The ID of the OIDC client.
           shared_ptr<string> clientId_ {};
-          // The OIDC client secret.
+          // The secret of the OIDC client.
           shared_ptr<string> clientSecret_ {};
         };
 
@@ -811,9 +811,9 @@ namespace Models
 
 
       protected:
-        // The OIDC client authentication configuration.
+        // The authentication configuration for the OIDC client.
         shared_ptr<OidcConfig::AuthnParam> authnParam_ {};
-        // The OIDC endpoint configuration.
+        // The endpoint configuration for OIDC.
         shared_ptr<OidcConfig::EndpointConfig> endpointConfig_ {};
         // The list of OIDC grant scopes.
         shared_ptr<vector<string>> grantScopes_ {};
@@ -821,11 +821,11 @@ namespace Models
         shared_ptr<string> grantType_ {};
         // The PKCE algorithm. Valid values:
         // 
-        // - S256: SHA-256.
+        // - SHA256: S256.
         // 
         // - plain: Plaintext.
         shared_ptr<string> pkceChallengeMethod_ {};
-        // Specifies whether to use PKCE in the authorization code mode.
+        // Specifies whether PKCE is used in the Authorization Code grant mode.
         shared_ptr<bool> pkceRequired_ {};
       };
 
@@ -928,17 +928,19 @@ namespace Models
         shared_ptr<string> administratorPassword_ {};
         // The username of the AD/LDAP administrator.
         shared_ptr<string> administratorUsername_ {};
-        // Specifies whether to verify the certificate fingerprint. Valid values:
+        // Specifies whether the certificate fingerprint is verified. Valid values:
+        // 
         // - disabled: Disabled.
+        // 
         // - enabled: Enabled.
         shared_ptr<string> certificateFingerprintStatus_ {};
         // The list of certificate fingerprints.
         shared_ptr<vector<string>> certificateFingerprints_ {};
         // The communication protocol for AD/LDAP.
         shared_ptr<string> ldapProtocol_ {};
-        // The AD/LDAP server address.
+        // The address of the AD/LDAP server.
         shared_ptr<string> ldapServerHost_ {};
-        // The AD/LDAP server address.
+        // The address of the AD/LDAP server.
         shared_ptr<int32_t> ldapServerPort_ {};
         // Specifies whether StartTLS is enabled. Valid values:
         // 
@@ -1013,7 +1015,7 @@ namespace Models
 
 
       protected:
-        // The App ID of the Lark custom application.
+        // The CorpId of the Lark custom application.
         shared_ptr<string> appId_ {};
         // The AppSecret of the Lark custom application.
         shared_ptr<string> appSecret_ {};
@@ -1145,7 +1147,7 @@ namespace Models
         protected:
           // The name of the DingTalk user.
           shared_ptr<string> name_ {};
-          // The ID of the DingTalk user.
+          // The user ID of the DingTalk user.
           shared_ptr<string> userId_ {};
         };
 
@@ -1241,6 +1243,7 @@ namespace Models
       class DingtalkAppConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const DingtalkAppConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(AgentId, agentId_);
           DARABONBA_PTR_TO_JSON(AppKey, appKey_);
           DARABONBA_PTR_TO_JSON(AppSecret, appSecret_);
           DARABONBA_PTR_TO_JSON(CorpId, corpId_);
@@ -1250,6 +1253,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(VerificationToken, verificationToken_);
         };
         friend void from_json(const Darabonba::Json& j, DingtalkAppConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
           DARABONBA_PTR_FROM_JSON(AppKey, appKey_);
           DARABONBA_PTR_FROM_JSON(AppSecret, appSecret_);
           DARABONBA_PTR_FROM_JSON(CorpId, corpId_);
@@ -1269,9 +1273,16 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->appKey_ == nullptr
-        && this->appSecret_ == nullptr && this->corpId_ == nullptr && this->dingtalkLoginVersion_ == nullptr && this->dingtalkVersion_ == nullptr && this->encryptKey_ == nullptr
-        && this->verificationToken_ == nullptr; };
+        virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->appKey_ == nullptr && this->appSecret_ == nullptr && this->corpId_ == nullptr && this->dingtalkLoginVersion_ == nullptr && this->dingtalkVersion_ == nullptr
+        && this->encryptKey_ == nullptr && this->verificationToken_ == nullptr; };
+        // agentId Field Functions 
+        bool hasAgentId() const { return this->agentId_ != nullptr;};
+        void deleteAgentId() { this->agentId_ = nullptr;};
+        inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+        inline DingtalkAppConfig& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
         // appKey Field Functions 
         bool hasAppKey() const { return this->appKey_ != nullptr;};
         void deleteAppKey() { this->appKey_ = nullptr;};
@@ -1322,16 +1333,20 @@ namespace Models
 
 
       protected:
+        // The AgentId of the DingTalk first-party inbound application.
+        shared_ptr<string> agentId_ {};
         // The AppKey of the DingTalk first-party application.
         shared_ptr<string> appKey_ {};
         // The AppSecret of the DingTalk first-party application.
         shared_ptr<string> appSecret_ {};
         // The CorpId of the DingTalk first-party application.
         shared_ptr<string> corpId_ {};
-        // The DingTalk scan-to-logon version.
+        // The DingTalk QR code logon version.
         shared_ptr<string> dingtalkLoginVersion_ {};
         // The DingTalk version. Valid values:
+        // 
         // - public_dingtalk: Standard DingTalk.
+        // 
         // - private_dingtalk: Exclusive DingTalk.
         shared_ptr<string> dingtalkVersion_ {};
         // The EncryptKey of the DingTalk application.
@@ -1565,25 +1580,39 @@ namespace Models
 
     protected:
       // The advanced configuration capabilities. Valid values:
+      // 
       // - disabled: Disabled.
+      // 
       // - enabled: Enabled.
       shared_ptr<string> advancedStatus_ {};
       // The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+      // 
       // - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
+      // 
       // - urn:alibaba:idaas:idp:unknown:ldap: LDAP.
+      // 
       // - urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.
+      // 
       // - urn:alibaba:idaas:idp:tencent:wecom: WeCom.
+      // 
       // - urn:alibaba:idaas:idp:bytedance:lark: Lark.
+      // 
       // - urn:alibaba:idaas:idp:microsoft:ad: Active Directory.
+      // 
       // - urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.
+      // 
       // - urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.
       shared_ptr<string> authnSourceSupplier_ {};
       // The authentication method type, such as OIDC or SAML. Valid values:
+      // 
       // - urn:alibaba:idaas:authntype:oidc: OIDC.
+      // 
       // - urn:alibaba:idaas:authntype:saml2: SAML.
       shared_ptr<string> authnSourceType_ {};
       // Specifies whether the corresponding IdP supports authentication. Valid values:
+      // 
       // - disabled: Disabled.
+      // 
       // - enabled: Enabled.
       shared_ptr<string> authnStatus_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
@@ -1603,13 +1632,21 @@ namespace Models
       // The name of the identity provider.
       shared_ptr<string> identityProviderName_ {};
       // The synchronization type of the identity provider. Valid values:
+      // 
       // - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
+      // 
       // - urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.
+      // 
       // - urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.
+      // 
       // - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
+      // 
       // - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
+      // 
       // - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
+      // 
       // - urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.
+      // 
       // - urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.
       shared_ptr<string> identityProviderType_ {};
       // The instance ID.
@@ -1620,11 +1657,11 @@ namespace Models
       shared_ptr<string> lastStatusCheckJobResult_ {};
       // The information about the AD/LDAP identity provider.
       shared_ptr<IdentityProviderDetail::LdapConfig> ldapConfig_ {};
-      // The lock reason.
+      // The reason for the lock.
       shared_ptr<string> lockReason_ {};
       // The custom logo URL of the identity provider.
       shared_ptr<string> logoUrl_ {};
-      // The network endpoint ID.
+      // The ID of the network endpoint.
       shared_ptr<string> networkAccessEndpointId_ {};
       // The OIDC IdP configuration.
       shared_ptr<IdentityProviderDetail::OidcConfig> oidcConfig_ {};
