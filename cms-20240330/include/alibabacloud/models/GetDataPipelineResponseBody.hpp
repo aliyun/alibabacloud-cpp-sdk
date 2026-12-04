@@ -366,9 +366,15 @@ namespace Models
           class Target : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const Target& obj) { 
+              DARABONBA_PTR_TO_JSON(licenseKey, licenseKey_);
+              DARABONBA_PTR_TO_JSON(regionId, regionId_);
+              DARABONBA_PTR_TO_JSON(userId, userId_);
               DARABONBA_PTR_TO_JSON(workspace, workspace_);
             };
             friend void from_json(const Darabonba::Json& j, Target& obj) { 
+              DARABONBA_PTR_FROM_JSON(licenseKey, licenseKey_);
+              DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+              DARABONBA_PTR_FROM_JSON(userId, userId_);
               DARABONBA_PTR_FROM_JSON(workspace, workspace_);
             };
             Target() = default ;
@@ -382,7 +388,29 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->workspace_ == nullptr; };
+            virtual bool empty() const override { return this->licenseKey_ == nullptr
+        && this->regionId_ == nullptr && this->userId_ == nullptr && this->workspace_ == nullptr; };
+            // licenseKey Field Functions 
+            bool hasLicenseKey() const { return this->licenseKey_ != nullptr;};
+            void deleteLicenseKey() { this->licenseKey_ = nullptr;};
+            inline string getLicenseKey() const { DARABONBA_PTR_GET_DEFAULT(licenseKey_, "") };
+            inline Target& setLicenseKey(string licenseKey) { DARABONBA_PTR_SET_VALUE(licenseKey_, licenseKey) };
+
+
+            // regionId Field Functions 
+            bool hasRegionId() const { return this->regionId_ != nullptr;};
+            void deleteRegionId() { this->regionId_ = nullptr;};
+            inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+            inline Target& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+            // userId Field Functions 
+            bool hasUserId() const { return this->userId_ != nullptr;};
+            void deleteUserId() { this->userId_ = nullptr;};
+            inline string getUserId() const { DARABONBA_PTR_GET_DEFAULT(userId_, "") };
+            inline Target& setUserId(string userId) { DARABONBA_PTR_SET_VALUE(userId_, userId) };
+
+
             // workspace Field Functions 
             bool hasWorkspace() const { return this->workspace_ != nullptr;};
             void deleteWorkspace() { this->workspace_ = nullptr;};
@@ -391,6 +419,12 @@ namespace Models
 
 
           protected:
+            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+            shared_ptr<string> licenseKey_ {};
+            // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+            shared_ptr<string> regionId_ {};
+            // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+            shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
           };
@@ -797,7 +831,7 @@ namespace Models
             shared_ptr<string> maskChar_ {};
             // The data masking mode.
             shared_ptr<string> mode_ {};
-            // The built-in sensitive data type.
+            // The built-in sensitive types.
             shared_ptr<vector<string>> types_ {};
           };
 
@@ -1002,7 +1036,7 @@ namespace Models
           shared_ptr<vector<Config::Projections>> projections_ {};
           // The data masking rule list.
           shared_ptr<vector<Config::Rules>> rules_ {};
-          // The effective scope of pipeline processing.
+          // The effective scope of the pipeline processing.
           shared_ptr<Config::Scope> scope_ {};
           // The SPL script.
           shared_ptr<string> script_ {};
@@ -1132,9 +1166,15 @@ namespace Models
             class Target : public Darabonba::Model {
             public:
               friend void to_json(Darabonba::Json& j, const Target& obj) { 
+                DARABONBA_PTR_TO_JSON(licenseKey, licenseKey_);
+                DARABONBA_PTR_TO_JSON(regionId, regionId_);
+                DARABONBA_PTR_TO_JSON(userId, userId_);
                 DARABONBA_PTR_TO_JSON(workspace, workspace_);
               };
               friend void from_json(const Darabonba::Json& j, Target& obj) { 
+                DARABONBA_PTR_FROM_JSON(licenseKey, licenseKey_);
+                DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+                DARABONBA_PTR_FROM_JSON(userId, userId_);
                 DARABONBA_PTR_FROM_JSON(workspace, workspace_);
               };
               Target() = default ;
@@ -1148,7 +1188,29 @@ namespace Models
               };
               virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
               virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-              virtual bool empty() const override { return this->workspace_ == nullptr; };
+              virtual bool empty() const override { return this->licenseKey_ == nullptr
+        && this->regionId_ == nullptr && this->userId_ == nullptr && this->workspace_ == nullptr; };
+              // licenseKey Field Functions 
+              bool hasLicenseKey() const { return this->licenseKey_ != nullptr;};
+              void deleteLicenseKey() { this->licenseKey_ = nullptr;};
+              inline string getLicenseKey() const { DARABONBA_PTR_GET_DEFAULT(licenseKey_, "") };
+              inline Target& setLicenseKey(string licenseKey) { DARABONBA_PTR_SET_VALUE(licenseKey_, licenseKey) };
+
+
+              // regionId Field Functions 
+              bool hasRegionId() const { return this->regionId_ != nullptr;};
+              void deleteRegionId() { this->regionId_ = nullptr;};
+              inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+              inline Target& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+              // userId Field Functions 
+              bool hasUserId() const { return this->userId_ != nullptr;};
+              void deleteUserId() { this->userId_ = nullptr;};
+              inline string getUserId() const { DARABONBA_PTR_GET_DEFAULT(userId_, "") };
+              inline Target& setUserId(string userId) { DARABONBA_PTR_SET_VALUE(userId_, userId) };
+
+
               // workspace Field Functions 
               bool hasWorkspace() const { return this->workspace_ != nullptr;};
               void deleteWorkspace() { this->workspace_ = nullptr;};
@@ -1157,6 +1219,12 @@ namespace Models
 
 
             protected:
+              // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+              shared_ptr<string> licenseKey_ {};
+              // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+              shared_ptr<string> regionId_ {};
+              // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+              shared_ptr<string> userId_ {};
               // The target workspace.
               shared_ptr<string> workspace_ {};
             };
@@ -1563,7 +1631,7 @@ namespace Models
               shared_ptr<string> maskChar_ {};
               // The data masking mode.
               shared_ptr<string> mode_ {};
-              // The built-in sensitive data type.
+              // The built-in sensitive types.
               shared_ptr<vector<string>> types_ {};
             };
 
@@ -1941,7 +2009,7 @@ namespace Models
 
 
     protected:
-      // The creation time in UTC, following the ISO 8601 format, such as 2026-08-10T05:00:00Z.
+      // The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
       // 
       // This parameter is required.
       // 
@@ -1953,7 +2021,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> kind_ {};
-      // The named outputs.
+      // The named output.
       // 
       // This parameter is required.
       shared_ptr<vector<Pipeline::Outputs>> outputs_ {};
@@ -1983,7 +2051,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The status message.
       shared_ptr<string> statusMessage_ {};
-      // The update time in UTC, following the ISO 8601 format, such as 2026-08-10T05:10:00Z.
+      // The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
       // 
       // This parameter is required.
       // 

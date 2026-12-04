@@ -2863,9 +2863,9 @@ namespace Cms20240330
       Models::ListContextStoresResponse listContextStores(const string &workspace, const Models::ListContextStoresRequest &request);
 
       /**
-       * @summary Queries a list of data pipelines.
+       * @summary Queries the list of DataPipelines.
        *
-       * @description Performs a paged query of data streams in a specified workspace. Supports paging.
+       * @description Queries data pipelines in a specified workspace by using paging.
        *
        * @param request ListDataPipelinesRequest
        * @param headers map
@@ -2875,9 +2875,9 @@ namespace Cms20240330
       Models::ListDataPipelinesResponse listDataPipelinesWithOptions(const string &workspace, const Models::ListDataPipelinesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of data pipelines.
+       * @summary Queries the list of DataPipelines.
        *
-       * @description Performs a paged query of data streams in a specified workspace. Supports paging.
+       * @description Queries data pipelines in a specified workspace by using paging.
        *
        * @param request ListDataPipelinesRequest
        * @return ListDataPipelinesResponse
@@ -3917,7 +3917,7 @@ namespace Cms20240330
       /**
        * @summary Updates a data pipeline.
        *
-       * @description Modifies the specified data pipeline by using a complete candidate configuration.
+       * @description Updates the specified data pipeline with the full candidate configuration.
        *
        * @param request UpdateDataPipelineRequest
        * @param headers map
@@ -3929,7 +3929,7 @@ namespace Cms20240330
       /**
        * @summary Updates a data pipeline.
        *
-       * @description Modifies the specified data pipeline by using a complete candidate configuration.
+       * @description Updates the specified data pipeline with the full candidate configuration.
        *
        * @param request UpdateDataPipelineRequest
        * @return UpdateDataPipelineResponse

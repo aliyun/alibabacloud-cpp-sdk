@@ -99,9 +99,9 @@ namespace Models
 
 
       protected:
-        // The field name.
+        // The name of the field.
         shared_ptr<string> name_ {};
-        // The field type.
+        // The type of the field.
         shared_ptr<string> type_ {};
       };
 
@@ -144,9 +144,9 @@ namespace Models
       shared_ptr<vector<Darabonba::Json>> data_ {};
       // The field metadata.
       shared_ptr<vector<Datasets::Meta>> meta_ {};
-      // The dataset name.
+      // The name of the dataset.
       shared_ptr<string> name_ {};
-      // The sample count.
+      // The number of samples.
       shared_ptr<int64_t> sampleCount_ {};
     };
 

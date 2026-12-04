@@ -162,7 +162,7 @@ namespace Models
       protected:
         // The run mode.
         shared_ptr<string> runMode_ {};
-        // The read start position.
+        // The read start point.
         shared_ptr<string> startFrom_ {};
         // The backfill time range.
         shared_ptr<Config::TimeRange> timeRange_ {};
@@ -189,7 +189,7 @@ namespace Models
     protected:
       // The datasource config.
       shared_ptr<Source::Config> config_ {};
-      // The data source type.
+      // The type of the data source.
       shared_ptr<string> type_ {};
     };
 
@@ -260,15 +260,15 @@ namespace Models
 
 
     protected:
-      // The dataset list.
+      // The list of datasets.
       shared_ptr<vector<string>> datasets_ {};
       // SLS Logstore
       shared_ptr<string> logstore_ {};
-      // The output destination name.
+      // The name of the output destination.
       shared_ptr<string> name_ {};
       // SLS Project
       shared_ptr<string> project_ {};
-      // The output destination type.
+      // The type of the output destination.
       shared_ptr<string> type_ {};
     };
 
@@ -337,9 +337,15 @@ namespace Models
         class Target : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Target& obj) { 
+            DARABONBA_PTR_TO_JSON(licenseKey, licenseKey_);
+            DARABONBA_PTR_TO_JSON(regionId, regionId_);
+            DARABONBA_PTR_TO_JSON(userId, userId_);
             DARABONBA_PTR_TO_JSON(workspace, workspace_);
           };
           friend void from_json(const Darabonba::Json& j, Target& obj) { 
+            DARABONBA_PTR_FROM_JSON(licenseKey, licenseKey_);
+            DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+            DARABONBA_PTR_FROM_JSON(userId, userId_);
             DARABONBA_PTR_FROM_JSON(workspace, workspace_);
           };
           Target() = default ;
@@ -353,7 +359,29 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->workspace_ == nullptr; };
+          virtual bool empty() const override { return this->licenseKey_ == nullptr
+        && this->regionId_ == nullptr && this->userId_ == nullptr && this->workspace_ == nullptr; };
+          // licenseKey Field Functions 
+          bool hasLicenseKey() const { return this->licenseKey_ != nullptr;};
+          void deleteLicenseKey() { this->licenseKey_ = nullptr;};
+          inline string getLicenseKey() const { DARABONBA_PTR_GET_DEFAULT(licenseKey_, "") };
+          inline Target& setLicenseKey(string licenseKey) { DARABONBA_PTR_SET_VALUE(licenseKey_, licenseKey) };
+
+
+          // regionId Field Functions 
+          bool hasRegionId() const { return this->regionId_ != nullptr;};
+          void deleteRegionId() { this->regionId_ = nullptr;};
+          inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+          inline Target& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+          // userId Field Functions 
+          bool hasUserId() const { return this->userId_ != nullptr;};
+          void deleteUserId() { this->userId_ = nullptr;};
+          inline string getUserId() const { DARABONBA_PTR_GET_DEFAULT(userId_, "") };
+          inline Target& setUserId(string userId) { DARABONBA_PTR_SET_VALUE(userId_, userId) };
+
+
           // workspace Field Functions 
           bool hasWorkspace() const { return this->workspace_ != nullptr;};
           void deleteWorkspace() { this->workspace_ = nullptr;};
@@ -362,6 +390,12 @@ namespace Models
 
 
         protected:
+          // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+          shared_ptr<string> licenseKey_ {};
+          // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+          shared_ptr<string> regionId_ {};
+          // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+          shared_ptr<string> userId_ {};
           // The target workspace.
           shared_ptr<string> workspace_ {};
         };
@@ -396,7 +430,7 @@ namespace Models
 
 
         protected:
-          // The service name list.
+          // The list of service names.
           shared_ptr<vector<string>> serviceNames_ {};
         };
 
@@ -511,7 +545,7 @@ namespace Models
           protected:
             // The match type.
             shared_ptr<string> matchType_ {};
-            // The metric names.
+            // The metric name.
             shared_ptr<vector<string>> values_ {};
           };
 
@@ -600,7 +634,7 @@ namespace Models
               shared_ptr<string> container_ {};
               // The reference data type.
               shared_ptr<string> kind_ {};
-              // The name of the field or dimension.
+              // The field or dimension name.
               shared_ptr<string> name_ {};
               // The JSON literal key path.
               shared_ptr<vector<string>> path_ {};
@@ -674,7 +708,7 @@ namespace Models
         protected:
           // The additional field conditions.
           shared_ptr<vector<Scope::Conditions>> conditions_ {};
-          // The metric name scope.
+          // The scope of the metric name.
           shared_ptr<Scope::MetricName> metricName_ {};
           // The service name scope.
           shared_ptr<Scope::ServiceName> serviceName_ {};
@@ -1009,11 +1043,11 @@ namespace Models
 
 
     protected:
-      // The processor configuration.
+      // The configuration of the processor.
       shared_ptr<Processors::Config> config_ {};
-      // The processor name.
+      // The name of the processor.
       shared_ptr<string> name_ {};
-      // The processor type.
+      // The type of the processor.
       shared_ptr<string> type_ {};
     };
 
@@ -1103,9 +1137,15 @@ namespace Models
           class Target : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const Target& obj) { 
+              DARABONBA_PTR_TO_JSON(licenseKey, licenseKey_);
+              DARABONBA_PTR_TO_JSON(regionId, regionId_);
+              DARABONBA_PTR_TO_JSON(userId, userId_);
               DARABONBA_PTR_TO_JSON(workspace, workspace_);
             };
             friend void from_json(const Darabonba::Json& j, Target& obj) { 
+              DARABONBA_PTR_FROM_JSON(licenseKey, licenseKey_);
+              DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+              DARABONBA_PTR_FROM_JSON(userId, userId_);
               DARABONBA_PTR_FROM_JSON(workspace, workspace_);
             };
             Target() = default ;
@@ -1119,7 +1159,29 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->workspace_ == nullptr; };
+            virtual bool empty() const override { return this->licenseKey_ == nullptr
+        && this->regionId_ == nullptr && this->userId_ == nullptr && this->workspace_ == nullptr; };
+            // licenseKey Field Functions 
+            bool hasLicenseKey() const { return this->licenseKey_ != nullptr;};
+            void deleteLicenseKey() { this->licenseKey_ = nullptr;};
+            inline string getLicenseKey() const { DARABONBA_PTR_GET_DEFAULT(licenseKey_, "") };
+            inline Target& setLicenseKey(string licenseKey) { DARABONBA_PTR_SET_VALUE(licenseKey_, licenseKey) };
+
+
+            // regionId Field Functions 
+            bool hasRegionId() const { return this->regionId_ != nullptr;};
+            void deleteRegionId() { this->regionId_ = nullptr;};
+            inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+            inline Target& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+            // userId Field Functions 
+            bool hasUserId() const { return this->userId_ != nullptr;};
+            void deleteUserId() { this->userId_ = nullptr;};
+            inline string getUserId() const { DARABONBA_PTR_GET_DEFAULT(userId_, "") };
+            inline Target& setUserId(string userId) { DARABONBA_PTR_SET_VALUE(userId_, userId) };
+
+
             // workspace Field Functions 
             bool hasWorkspace() const { return this->workspace_ != nullptr;};
             void deleteWorkspace() { this->workspace_ = nullptr;};
@@ -1128,6 +1190,12 @@ namespace Models
 
 
           protected:
+            // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+            shared_ptr<string> licenseKey_ {};
+            // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+            shared_ptr<string> regionId_ {};
+            // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+            shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
           };
@@ -1162,7 +1230,7 @@ namespace Models
 
 
           protected:
-            // The service name list.
+            // The list of service names.
             shared_ptr<vector<string>> serviceNames_ {};
           };
 
@@ -1277,7 +1345,7 @@ namespace Models
             protected:
               // The match type.
               shared_ptr<string> matchType_ {};
-              // The metric names.
+              // The metric name.
               shared_ptr<vector<string>> values_ {};
             };
 
@@ -1366,7 +1434,7 @@ namespace Models
                 shared_ptr<string> container_ {};
                 // The reference data type.
                 shared_ptr<string> kind_ {};
-                // The name of the field or dimension.
+                // The field or dimension name.
                 shared_ptr<string> name_ {};
                 // The JSON literal key path.
                 shared_ptr<vector<string>> path_ {};
@@ -1440,7 +1508,7 @@ namespace Models
           protected:
             // The additional field conditions.
             shared_ptr<vector<Scope::Conditions>> conditions_ {};
-            // The metric name scope.
+            // The scope of the metric name.
             shared_ptr<Scope::MetricName> metricName_ {};
             // The service name scope.
             shared_ptr<Scope::ServiceName> serviceName_ {};
@@ -1775,11 +1843,11 @@ namespace Models
 
 
       protected:
-        // The processor configuration.
+        // The configuration of the processor.
         shared_ptr<Processors::Config> config_ {};
-        // The processor name.
+        // The name of the processor.
         shared_ptr<string> name_ {};
-        // The processor type.
+        // The type of the processor.
         shared_ptr<string> type_ {};
       };
 
@@ -1891,7 +1959,7 @@ namespace Models
     shared_ptr<string> kind_ {};
     // The named outputs.
     shared_ptr<vector<PreviewDataPipelineRequest::Outputs>> outputs_ {};
-    // The pipeline name.
+    // The name of the pipeline.
     shared_ptr<string> pipelineName_ {};
     // The common processors.
     shared_ptr<vector<PreviewDataPipelineRequest::Processors>> processors_ {};
@@ -1899,7 +1967,7 @@ namespace Models
     shared_ptr<vector<PreviewDataPipelineRequest::Sinks>> sinks_ {};
     // The data source.
     shared_ptr<PreviewDataPipelineRequest::Source> source_ {};
-    // The end time for the preview, specified as a UNIX timestamp in seconds.
+    // The end time of the preview. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> toTime_ {};
   };
 

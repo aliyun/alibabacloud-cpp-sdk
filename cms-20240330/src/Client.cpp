@@ -7877,9 +7877,9 @@ ListContextStoresResponse Client::listContextStores(const string &workspace, con
 }
 
 /**
- * @summary Queries a list of data pipelines.
+ * @summary Queries the list of DataPipelines.
  *
- * @description Performs a paged query of data streams in a specified workspace. Supports paging.
+ * @description Queries data pipelines in a specified workspace by using paging.
  *
  * @param request ListDataPipelinesRequest
  * @param headers map
@@ -7916,9 +7916,9 @@ ListDataPipelinesResponse Client::listDataPipelinesWithOptions(const string &wor
 }
 
 /**
- * @summary Queries a list of data pipelines.
+ * @summary Queries the list of DataPipelines.
  *
- * @description Performs a paged query of data streams in a specified workspace. Supports paging.
+ * @description Queries data pipelines in a specified workspace by using paging.
  *
  * @param request ListDataPipelinesRequest
  * @return ListDataPipelinesResponse
@@ -11370,7 +11370,7 @@ UpdateContextStoreResponse Client::updateContextStore(const string &workspace, c
 /**
  * @summary Updates a data pipeline.
  *
- * @description Modifies the specified data pipeline by using a complete candidate configuration.
+ * @description Updates the specified data pipeline with the full candidate configuration.
  *
  * @param request UpdateDataPipelineRequest
  * @param headers map
@@ -11429,7 +11429,7 @@ UpdateDataPipelineResponse Client::updateDataPipelineWithOptions(const string &w
 /**
  * @summary Updates a data pipeline.
  *
- * @description Modifies the specified data pipeline by using a complete candidate configuration.
+ * @description Updates the specified data pipeline with the full candidate configuration.
  *
  * @param request UpdateDataPipelineRequest
  * @return UpdateDataPipelineResponse
