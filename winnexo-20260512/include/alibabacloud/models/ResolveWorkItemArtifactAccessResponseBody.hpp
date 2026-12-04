@@ -77,13 +77,13 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The short-term signed download URL of the artifact. You can send a GET request directly to this URL before it expires.
+    // The short-term signed download URL for the artifact. You can send a GET request to this URL before it expires.
     shared_ptr<string> downloadUrl_ {};
     // The expiration time of the URL in ISO 8601 format.
     shared_ptr<string> expiresAt_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

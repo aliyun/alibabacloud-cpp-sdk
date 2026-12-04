@@ -153,15 +153,15 @@ namespace Models
 
 
     protected:
-      // The hash of the draft content itself, a 64-character SHA-256 hexadecimal string.
+      // The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> baseContentHash_ {};
-      // The active schema version number on which the draft is based.
+      // The version number of the active schema on which the draft is based.
       shared_ptr<string> baseSchemaVersion_ {};
-      // The unique draft change ID, referenced when revoking drafts or publishing.
+      // The unique ID of the draft change, which is referenced when revoking or publishing the draft.
       shared_ptr<int64_t> draftChangeId_ {};
-      // The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+      // The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> draftContentHash_ {};
-      // The element type. Currently, only text is supported.
+      // The element type. Only text is supported.
       // 
       // This parameter is required.
       shared_ptr<string> elementType_ {};
@@ -169,7 +169,7 @@ namespace Models
       shared_ptr<string> gmtModified_ {};
       // The operation type.
       shared_ptr<string> operationType_ {};
-      // The resource name of the agent runtime.
+      // The resource name during agent runtime.
       // 
       // This parameter is required.
       shared_ptr<string> resourceName_ {};
@@ -244,7 +244,7 @@ namespace Models
     shared_ptr<vector<SaveGraphDraftBatchDefineResponseBody::Items>> items_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The save mode.
     shared_ptr<string> saveMode_ {};

@@ -95,9 +95,9 @@ namespace Models
     protected:
       // The file name.
       shared_ptr<string> name_ {};
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<string> sourceId_ {};
-      // The data source type.
+      // The type of the data source.
       shared_ptr<string> sourceType_ {};
     };
 
@@ -172,23 +172,23 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
     shared_ptr<string> code_ {};
     // The ID of the enterprise knowledge base directory.
     shared_ptr<string> directoryId_ {};
-    // The number of data sources successfully enqueued for retry.
+    // The number of resources successfully enqueued for retry.
     shared_ptr<int64_t> enqueuedCount_ {};
-    // The list of knowledge base source IDs that have been re-enqueued.
+    // The list of IDs of the knowledge base sources that have been re-enqueued.
     shared_ptr<vector<string>> enqueuedIds_ {};
-    // The total number of failed resources under the directory.
+    // The total number of failed resources in the directory.
     shared_ptr<int64_t> failedCount_ {};
     // The list of failed data sources.
     shared_ptr<vector<RetryKnowledgeBaseFailedSourcesResponseBody::FailedSources>> failedSources_ {};
-    // The error description. This value is empty on success.
+    // The error message. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of data sources skipped because they are not in FAILED status.
+    // The number of skipped resources that are not in the FAILED state.
     shared_ptr<int64_t> skippedCount_ {};
   };
 

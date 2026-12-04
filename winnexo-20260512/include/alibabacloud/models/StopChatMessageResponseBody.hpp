@@ -105,7 +105,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The reason for stopping.
+    // The termination reason.
     shared_ptr<string> finishReason_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

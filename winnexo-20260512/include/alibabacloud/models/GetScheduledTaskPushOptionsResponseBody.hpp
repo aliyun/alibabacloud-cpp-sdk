@@ -119,9 +119,9 @@ namespace Models
 
 
       protected:
-        // The reason why the option is grayed out.
+        // The reason why the option is disabled.
         shared_ptr<string> disabledReason_ {};
-        // Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.
+        // Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
         // 
         // This parameter is required.
         shared_ptr<bool> enabled_ {};
@@ -182,13 +182,13 @@ namespace Models
 
 
       protected:
-        // The external IM group ID.
+        // The ID of the external IM group.
         // 
         // This parameter is required.
         shared_ptr<string> imGroupId_ {};
-        // The external IM group name.
+        // The name of the external IM group.
         shared_ptr<string> imGroupName_ {};
-        // The binding record ID of the IM group.
+        // The ID of the IM group binding record.
         // 
         // This parameter is required.
         shared_ptr<int64_t> mappingId_ {};
@@ -235,16 +235,16 @@ namespace Models
       shared_ptr<string> channelName_ {};
       // The notification method. Valid values:
       // 
-      // - **hdm_alarm_sms**: SMS.
-      // - **dingtalk**: DingTalk chatbot.
-      // - **hdm_alarm_sms_and_email**: SMS and email.
-      // - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
+      // - **hdm_alarm_sms**: SMS
+      // - **dingtalk**: DingTalk chatbot
+      // - **hdm_alarm_sms_and_email**: SMS and email
+      // - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
       // 
       // This parameter is required.
       shared_ptr<string> channelType_ {};
-      // The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.
+      // The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.
       shared_ptr<vector<Channels::ImGroups>> imGroups_ {};
-      // The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.
+      // The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.
       shared_ptr<vector<Channels::Methods>> methods_ {};
     };
 
@@ -292,9 +292,9 @@ namespace Models
     shared_ptr<vector<GetScheduledTaskPushOptionsResponseBody::Channels>> channels_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The hint displayed when no third-party accounts are bound.
+    // The prompt message displayed when no third-party account is bound.
     shared_ptr<string> emptyHint_ {};
-    // The response message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

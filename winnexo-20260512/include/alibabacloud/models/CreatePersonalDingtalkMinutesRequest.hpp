@@ -130,29 +130,29 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The pipeline description.
     shared_ptr<string> description_ {};
-    // The directory ID.
+    // The folder ID.
     shared_ptr<string> directoryId_ {};
     // The name of the worksheet.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The meeting notes content (optional). The notes are used for auxiliary analysis.
+    // The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
     shared_ptr<string> notes_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee, which is the name of the operating object. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The original Shanji note link (required).
+    // The original Flash Notes link. This parameter is required.
     // 
     // This parameter is required.
     shared_ptr<string> shanjiUrl_ {};
-    // A list of resource tag JSON strings.
+    // The list of resource tags in JSON string format.
     shared_ptr<string> sourceTags_ {};
     // The tenant ID.
     shared_ptr<string> tenantId_ {};

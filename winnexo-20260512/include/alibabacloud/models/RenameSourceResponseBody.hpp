@@ -96,13 +96,13 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The last modified time in ISO 8601 format.
+    // The last modified time in ISO8601 format.
     shared_ptr<string> gmtModified_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The file name.
     shared_ptr<string> name_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The data source ID.
     shared_ptr<string> sourceId_ {};

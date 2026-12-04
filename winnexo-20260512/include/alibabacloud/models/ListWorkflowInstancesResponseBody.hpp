@@ -141,7 +141,7 @@ namespace Models
       protected:
         // The number of visible nodes that have succeeded or been skipped.
         shared_ptr<int64_t> completedCount_ {};
-        // The total number of visible nodes in the current graph. This number is not fixed to six.
+        // The total number of visible nodes in the current graph. This number is not fixed at six.
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -480,17 +480,17 @@ namespace Models
 
 
     protected:
-      // The unique external requirement ID in the space.
+      // The unique external requirement ID within the space.
       shared_ptr<string> businessId_ {};
-      // The collaboration space ID.
+      // The ID of the collaboration space.
       shared_ptr<string> collaborationGroupId_ {};
-      // The time when the logical instance was created. The time is in the ISO 8601 format.
+      // The time when the logical instance was created. The time follows the ISO 8601 standard.
       shared_ptr<string> createdAt_ {};
-      // The first active node. This value is null if the instance is in a terminal state.
+      // The first active node. The value is null if the instance is in a terminal state.
       shared_ptr<Items::CurrentNode> currentNode_ {};
       // All active nodes. Parallel DAGs are supported.
       shared_ptr<vector<Items::CurrentNodes>> currentNodes_ {};
-      // The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+      // The time when the current plan reached a terminal state. The value is null if the plan has not ended.
       shared_ptr<string> endedAt_ {};
       // The external initiator tag. This tag is not used for authentication.
       shared_ptr<string> initiator_ {};
@@ -510,13 +510,13 @@ namespace Models
       shared_ptr<string> runId_ {};
       // The original runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
       shared_ptr<string> runtimeStatus_ {};
-      // The time when the current plan node started for the first time. This value is null if the node has not been executed.
+      // The time when the current plan node started for the first time. The value is null if the node has not been executed.
       shared_ptr<string> startedAt_ {};
       // The runtime status version.
       shared_ptr<int64_t> stateVersion_ {};
       // Running/Completed/Failed/Terminated
       shared_ptr<string> status_ {};
-      // The ID of the workflow template bound at creation.
+      // The ID of the workflow template bound during creation.
       shared_ptr<string> templateId_ {};
       // The current requirement title.
       shared_ptr<string> title_ {};
@@ -583,7 +583,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The list of instances on the current page.
     shared_ptr<vector<ListWorkflowInstancesResponseBody::Items>> items_ {};
-    // The user-visible error message from the unified POP response wrapper.
+    // The user-visible error description from the unified POP response wrapper.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int64_t> page_ {};

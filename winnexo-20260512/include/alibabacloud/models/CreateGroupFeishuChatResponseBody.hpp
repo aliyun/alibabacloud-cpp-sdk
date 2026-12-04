@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The DingTalk group chat session ID.
+    // The group chat ID.
     shared_ptr<string> chatId_ {};
     // The error code.
     shared_ptr<string> code_ {};
@@ -148,7 +148,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The original project ID.
+    // The source project ID.
     shared_ptr<string> sourceId_ {};
     // The signing status. Valid values:
     // - CREATED: Created but not signed.

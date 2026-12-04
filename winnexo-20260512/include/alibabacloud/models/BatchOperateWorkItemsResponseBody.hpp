@@ -91,7 +91,7 @@ namespace Models
       shared_ptr<string> reason_ {};
       // Indicates whether the execution was successful.
       shared_ptr<bool> success_ {};
-      // The ID of the work item.
+      // The work item ID.
       shared_ptr<string> workItemId_ {};
     };
 
@@ -144,15 +144,15 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The results for each item. The order of the results matches the order of the items in the request.
+    // The item-by-item results. The order is the same as that in the request.
     shared_ptr<vector<BatchOperateWorkItemsResponseBody::Items>> items_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of skipped or failed operations.
+    // The number of skipped or failed items.
     shared_ptr<int64_t> skipped_ {};
-    // The number of successful operations.
+    // The number of successful items.
     shared_ptr<int64_t> succeeded_ {};
   };
 

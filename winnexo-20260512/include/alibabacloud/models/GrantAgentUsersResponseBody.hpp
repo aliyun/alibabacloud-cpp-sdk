@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The number of authorization records processed in this request, including both newly created and updated records.
+    // The number of authorization records processed in this request, including newly created and updated records.
     shared_ptr<int64_t> grantedCount_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

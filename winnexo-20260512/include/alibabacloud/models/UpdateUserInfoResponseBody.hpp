@@ -239,31 +239,31 @@ namespace Models
 
 
     protected:
-      // The profile picture URL of the user.
+      // The user profile picture URL.
       shared_ptr<string> avatar_ {};
       // Indicates whether the user is a super administrator.
       shared_ptr<bool> isAdmin_ {};
-      // Indicates whether the current logged-in tenant is a system tenant.
+      // Indicates whether the current logon tenant is a system tenant.
       shared_ptr<bool> isSystemTenant_ {};
-      // The language preference of the user.
+      // The user language preference.
       shared_ptr<string> languagePreference_ {};
-      // The name of the user.
+      // The user name.
       shared_ptr<string> name_ {};
-      // The service description of the user.
+      // The user service description.
       shared_ptr<string> offering_ {};
-      // The parsed result of the user service in JSON format.
+      // The user service parsing result in JSON format.
       shared_ptr<string> parsedOffering_ {};
-      // The role of the user.
+      // The user role.
       shared_ptr<string> profileRole_ {};
-      // The role description of the user.
+      // The user role description.
       shared_ptr<string> profileRoleInfo_ {};
-      // The self-introduction of the user.
+      // The user self-introduction.
       shared_ptr<string> selfIntroduction_ {};
-      // The ID of the current tenant.
+      // The current tenant ID.
       shared_ptr<int64_t> tenantId_ {};
       // The list of tenants to which the user belongs.
       shared_ptr<vector<User::TenantList>> tenantList_ {};
-      // The name of the current tenant.
+      // The current tenant name.
       shared_ptr<string> tenantName_ {};
       // The user code.
       shared_ptr<string> userCode_ {};

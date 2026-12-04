@@ -131,9 +131,9 @@ namespace Models
       // The tenant name.
       shared_ptr<string> tenantName_ {};
       // The tenant type. Valid values:
-      // - user: individual
-      // - org: enterprise
-      // - group: group
+      // - user: Individual.
+      // - org: Enterprise.
+      // - group: Group.
       shared_ptr<string> tenantType_ {};
     };
 
@@ -293,7 +293,7 @@ namespace Models
     shared_ptr<string> crmType_ {};
     // Indicates whether the user is an enterprise administrator.
     shared_ptr<bool> isAdmin_ {};
-    // Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).
+    // Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).
     shared_ptr<bool> isSystemTenant_ {};
     // The language preference.
     shared_ptr<string> languagePreference_ {};
@@ -307,7 +307,7 @@ namespace Models
     shared_ptr<string> parsedOffering_ {};
     // The user role.
     shared_ptr<string> profileRole_ {};
-    // The personal profile.
+    // The profile summary.
     shared_ptr<string> profileRoleInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -317,12 +317,12 @@ namespace Models
     shared_ptr<int64_t> tenantId_ {};
     // The tenant list.
     shared_ptr<vector<GetUserInfoResponseBody::TenantList>> tenantList_ {};
-    // The current tenant name.
+    // The name of the current tenant.
     shared_ptr<string> tenantName_ {};
     // The tenant type. Valid values:
-    // - user: individual
-    // - org: enterprise
-    // - group: group
+    // - user: Individual.
+    // - org: Enterprise.
+    // - group: Group.
     shared_ptr<string> tenantType_ {};
     // The user code.
     shared_ptr<string> userCode_ {};

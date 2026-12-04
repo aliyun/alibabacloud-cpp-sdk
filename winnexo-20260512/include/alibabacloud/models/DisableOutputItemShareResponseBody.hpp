@@ -147,7 +147,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The output item ID.
     shared_ptr<string> outputItemId_ {};
@@ -157,13 +157,13 @@ namespace Models
     shared_ptr<string> shareAccessType_ {};
     // Indicates whether sharing is enabled.
     shared_ptr<bool> shareEnabled_ {};
-    // The time when sharing was most recently enabled, in ISO 8601 format.
+    // The ISO 8601 time when sharing was most recently enabled.
     shared_ptr<string> shareEnabledAt_ {};
-    // The relative path for internal sharing. This value is empty when sharing is disabled.
+    // The relative path for in-site sharing. Empty when sharing is disabled.
     shared_ptr<string> sharePath_ {};
-    // The sharing token. This token exists when sharing is enabled and can be used to access the public sharing preview API operation.
+    // The share token, which exists when sharing is enabled. You can use this token to access the public share preview API.
     shared_ptr<string> shareToken_ {};
-    // The current absolute sharing URL. This value is empty when sharing is disabled.
+    // The current absolute share URL. Empty when sharing is disabled.
     shared_ptr<string> shareUrl_ {};
     // The list of specified user group IDs from the most recent configuration.
     shared_ptr<vector<string>> shareUserGroupIds_ {};

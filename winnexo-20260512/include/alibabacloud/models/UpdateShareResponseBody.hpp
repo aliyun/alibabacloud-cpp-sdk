@@ -177,22 +177,22 @@ namespace Models
     shared_ptr<string> shareAccessType_ {};
     // Specifies whether sharing is enabled.
     shared_ptr<bool> shareEnabled_ {};
-    // The time when sharing was most recently enabled, in ISO 8601 format.
+    // The time when sharing was last enabled, in ISO 8601 format.
     shared_ptr<string> shareEnabledAt_ {};
     // The relative path for in-site sharing. This parameter is empty when sharing is disabled.
     shared_ptr<string> sharePath_ {};
-    // The sharing token, which is returned when sharing is enabled. You can use this token to access the public sharing preview API.
+    // The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
     shared_ptr<string> shareToken_ {};
-    // The absolute URL of the current sharing link. This parameter is empty when sharing is disabled.
+    // The current absolute sharing URL. This parameter is empty when sharing is disabled.
     shared_ptr<string> shareUrl_ {};
-    // The list of currently specified user group IDs.
+    // The current list of specified user group IDs.
     shared_ptr<vector<string>> shareUserGroupIds_ {};
-    // The list of currently specified user IDs.
+    // The current list of specified user IDs.
     shared_ptr<vector<int64_t>> shareUserIds_ {};
     // The type of the current permission. Valid values:
-    // - period: Period type.
-    // - objective: Objective type.
-    // - kr: Key result type.
+    // - period: period type
+    // - objective: objective type
+    // - kr: key result type
     shared_ptr<string> targetType_ {};
   };
 

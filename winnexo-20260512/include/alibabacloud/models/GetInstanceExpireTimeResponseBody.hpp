@@ -105,19 +105,19 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // Indicates whether a standard package instance is found.
+    // Indicates whether the standard package instance is found.
     shared_ptr<bool> found_ {};
     // The expiration time of the instance in ISO format.
     shared_ptr<string> instanceExpireTime_ {};
     // The instance ID. This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The instance status. Valid values:
-    // - RUNNING: Running.
-    // - TERMINATED: Terminated.
-    // - COMPLETED: Completed.
-    // - ERROR: Error.
+    // - RUNNING: The instance is running.
+    // - TERMINATED: The instance is terminated.
+    // - COMPLETED: The instance is completed.
+    // - ERROR: An error occurred.
     shared_ptr<string> instanceStatus_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

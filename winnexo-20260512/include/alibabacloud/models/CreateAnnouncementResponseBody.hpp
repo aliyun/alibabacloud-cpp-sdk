@@ -103,22 +103,22 @@ namespace Models
 
 
   protected:
-    // The business ID of the notice.
+    // The business ID of the announcement.
     shared_ptr<int64_t> announcementId_ {};
     // The error code.
     shared_ptr<string> code_ {};
     // The creator.
     shared_ptr<int64_t> createdBy_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
-    // The publish time in ISO 8601 format. This field is empty for drafts.
+    // The publish time in ISO 8601 format. This parameter is empty for drafts.
     shared_ptr<string> publishedAt_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.
+    // The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
     shared_ptr<string> sourceType_ {};
-    // The refund status. You need to query and confirm the refund status during the refund process. Valid values:
-    // - SUCCESS: All succeeded.
+    // The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+    // - SUCCESS: All successful.
     // - FAIL: Failed.
     // - WAIT_PAY: Waiting for refund.
     // - EXPIRE: Expired.

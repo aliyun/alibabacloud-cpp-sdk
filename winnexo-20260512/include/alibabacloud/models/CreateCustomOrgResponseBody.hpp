@@ -88,9 +88,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The enterprise ID.
     shared_ptr<string> corpId_ {};
-    // The organization name.
+    // The name of the organization.
     shared_ptr<string> corpName_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The platform type.
     shared_ptr<string> platformType_ {};

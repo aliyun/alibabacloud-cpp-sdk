@@ -101,13 +101,13 @@ namespace Models
 
 
     protected:
-      // The business error code (i18n key) returned upon failure.
+      // The business error code (i18n key), returned when the operation fails.
       shared_ptr<string> errorCode_ {};
-      // The error description returned upon failure. The description is internationalized based on the request locale.
+      // The error description, returned when the operation fails. The description is internationalized based on the requested locale.
       shared_ptr<string> errorMessage_ {};
-      // The output item ID.
+      // The deliverable detail ID.
       shared_ptr<string> itemId_ {};
-      // The sourceId of the newly created resource, returned upon success.
+      // The source ID of the newly created resource, returned when the operation is successful.
       shared_ptr<string> sourceId_ {};
       // Indicates whether the operation is successful.
       shared_ptr<bool> success_ {};
@@ -146,11 +146,11 @@ namespace Models
 
 
   protected:
-    // SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The list of results.
     shared_ptr<vector<SaveGroupOutputFileToPersonalResourceResponseBody::Results>> results_ {};

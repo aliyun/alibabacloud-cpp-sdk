@@ -277,9 +277,9 @@ namespace Models
   protected:
     // The acceptance criteria.
     shared_ptr<string> acceptanceCriteria_ {};
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The stable references for the attachments.
+    // The stable references for the input attachments.
     shared_ptr<vector<UpdateWorkItemRequest::Attachments>> attachments_ {};
     // The ID of the collaboration space.
     // 
@@ -295,11 +295,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> expectedVersion_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The user ID of the owner. If not specified, the user ID of the caller is used.
+    // The user ID of the owner. If not specified, the default value is the ID of the caller.
     shared_ptr<int64_t> ownerUserId_ {};
     // The scheduling priority.
     shared_ptr<string> priority_ {};
@@ -313,7 +313,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> workItemId_ {};
-    // The list of bound workflow template IDs. If not specified, the existing bindings are retained. If an empty array is provided, the bindings are cleared.
+    // The list of IDs of the bound workflow templates. If this parameter is not specified, the existing bindings are retained. If an empty array is passed, the bindings are cleared.
     shared_ptr<vector<string>> workflowTemplateIds_ {};
   };
 

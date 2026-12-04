@@ -180,11 +180,11 @@ namespace Models
       shared_ptr<string> grantedBy_ {};
       // The tenant filter for cross-tenant users.
       shared_ptr<string> granteeId_ {};
-      // The principal name.
+      // The grantee name.
       shared_ptr<string> granteeName_ {};
       // The permission filter.
       shared_ptr<string> granteeTenantId_ {};
-      // The principal ID filter.
+      // The grantee ID filter.
       shared_ptr<string> granteeType_ {};
       // The permission.
       shared_ptr<string> permission_ {};
@@ -257,11 +257,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The authorization records on the current page.
     shared_ptr<vector<ListAppResourcePermissionRecordsResponseBody::Items>> items_ {};
-    // The error message. This parameter is empty if the request is successful.
+    // The error description. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The number of items per page.
+    // The number of entries per page.
     shared_ptr<int64_t> page_ {};
-    // The principal type filter.
+    // The grantee type filter.
     shared_ptr<int64_t> pageSize_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

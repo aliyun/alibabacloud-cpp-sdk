@@ -88,7 +88,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // Indicates whether the session is deleted.
     shared_ptr<bool> deleted_ {};
-    // Indicates whether the session is hard-deleted.
+    // Indicates whether the session is hard deleted.
     shared_ptr<bool> hardDelete_ {};
     // The status code description.
     shared_ptr<string> message_ {};

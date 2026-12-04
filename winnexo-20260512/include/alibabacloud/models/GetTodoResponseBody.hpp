@@ -157,9 +157,9 @@ namespace Models
 
 
       protected:
-        // The processing time in UTC+8. This field is empty if the item is unprocessed.
+        // The action time in UTC+8. This field is empty if no action is taken.
         shared_ptr<string> actedAt_ {};
-        // The source of the assignee. Valid values: ORIGINAL and TRANSFERRED.
+        // The source of the assignee. Valid values: ORIGINAL, TRANSFERRED.
         shared_ptr<string> assigneeSource_ {};
         // The user ID of the assignee.
         shared_ptr<string> assigneeUserId_ {};
@@ -167,7 +167,7 @@ namespace Models
         shared_ptr<string> readAt_ {};
         // The action status of the assignee.
         shared_ptr<string> status_ {};
-        // The user ID of the person who transferred the task. This field is populated only when the task is transferred.
+        // The user ID of the transferor. This field is populated only when the to-do item is transferred.
         shared_ptr<string> transferredFromUserId_ {};
       };
 
@@ -282,7 +282,7 @@ namespace Models
 
 
     protected:
-      // The assignees.
+      // All assignees.
       shared_ptr<vector<Todos::Assignees>> assignees_ {};
       // The completion time in UTC+8.
       shared_ptr<string> completedAt_ {};
@@ -292,15 +292,15 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       // The last modification time in UTC+8.
       shared_ptr<string> gmtModified_ {};
-      // The ID of the assistant message. This field is empty if there is no conversation source.
+      // The assistant message ID. This field is empty if there is no conversation source.
       shared_ptr<string> messageId_ {};
       // The priority.
       shared_ptr<string> priority_ {};
-      // The list of questions in the original JSONB format.
+      // The question list in raw JSONB format.
       Darabonba::Json questions_ {};
-      // The response content in the original JSONB format.
+      // The answer payload in raw JSONB format.
       Darabonba::Json resultPayload_ {};
-      // The source context passed through in its original format.
+      // The source context passed through as-is.
       Darabonba::Json sourceContext_ {};
       // The primary status of the to-do item.
       shared_ptr<string> status_ {};
@@ -308,7 +308,7 @@ namespace Models
       shared_ptr<string> summary_ {};
       // The title of the to-do item.
       shared_ptr<string> title_ {};
-      // The ID of the to-do item.
+      // The to-do item ID.
       shared_ptr<string> todoId_ {};
     };
 
@@ -358,11 +358,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The single result returned when you query by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
+    // The single result returned when querying by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
     Darabonba::Json todo_ {};
-    // The multiple results returned when you query by workItemId or messageId. This field is empty for todoId queries.
+    // The multiple results returned when querying by workItemId or messageId. This field is empty when querying by todoId.
     shared_ptr<vector<GetTodoResponseBody::Todos>> todos_ {};
   };
 

@@ -99,21 +99,21 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The name of the digital human.
+    // The name of the digital employee.
     // 
     // This parameter is required.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
-    // The list of user group IDs to be revoked (16-character hex strings).
+    // The list of user group IDs whose permissions are to be revoked. Each ID is a 16-character hexadecimal string.
     shared_ptr<vector<string>> userGroupIds_ {};
-    // The list of user IDs to be revoked.
+    // The list of user IDs whose permissions are to be revoked.
     shared_ptr<vector<string>> userIds_ {};
   };
 

@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The batch text to be translated.
     shared_ptr<string> text_ {};

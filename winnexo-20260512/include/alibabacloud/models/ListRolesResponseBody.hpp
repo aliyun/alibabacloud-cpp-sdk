@@ -98,7 +98,7 @@ namespace Models
       shared_ptr<string> roleCode_ {};
       // The role name.
       shared_ptr<string> roleName_ {};
-      // Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.
+      // Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.
       shared_ptr<bool> toggleable_ {};
     };
 
@@ -137,11 +137,11 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The list of MCP cards.
+    // The MCP card list.
     shared_ptr<vector<ListRolesResponseBody::Items>> items_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

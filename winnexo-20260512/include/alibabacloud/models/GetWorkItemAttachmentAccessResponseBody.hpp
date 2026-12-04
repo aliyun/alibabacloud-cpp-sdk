@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

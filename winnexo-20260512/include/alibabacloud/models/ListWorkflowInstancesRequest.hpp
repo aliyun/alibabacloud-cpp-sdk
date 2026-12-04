@@ -149,33 +149,33 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The exact requirement ID.
     shared_ptr<string> businessId_ {};
-    // The collaboration space ID.
+    // The ID of the collaboration space.
     // 
     // This parameter is required.
     shared_ptr<string> collaborationGroupId_ {};
     // The exact external initiator tag.
     shared_ptr<string> initiator_ {};
-    // The keyword for the title or requirement ID.
+    // The keyword used to search titles or requirement IDs.
     shared_ptr<string> keyword_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The page number. Pages start from 1.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page. Valid values: 1 to 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The sort field.
+    // The field used for sorting.
     shared_ptr<string> sortBy_ {};
-    // The sort order.
+    // The sorting direction.
     shared_ptr<string> sortOrder_ {};
-    // Filters the instances by status. Valid values: Running, Completed, Failed, and Terminated.
+    // The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.
     shared_ptr<string> status_ {};
-    // The tenant ID. This is a common parameter. If you use winnexo-cli, pass this parameter explicitly by using --tenant-id.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

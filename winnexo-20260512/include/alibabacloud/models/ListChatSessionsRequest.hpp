@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The list of digital employee names. A single string can be passed for backward compatibility with the legacy format.
+    // The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.
     shared_ptr<string> digitalEmployeeName_ {};
-    // The rule name keyword for fuzzy match.
+    // The keyword for the rule name, used for fuzzy match.
     shared_ptr<string> keyword_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The page number. Default value: 1. Pages start from page 1.
+    // The page number. Default value: 1. The pages start from page 1.
     shared_ptr<int32_t> page_ {};
-    // The maximum number of data records to read in this request.
+    // The maximum number of data records to return in this request.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the tenant to which the node belongs.
     shared_ptr<string> tenantId_ {};

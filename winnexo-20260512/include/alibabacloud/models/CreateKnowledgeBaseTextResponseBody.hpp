@@ -114,7 +114,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};

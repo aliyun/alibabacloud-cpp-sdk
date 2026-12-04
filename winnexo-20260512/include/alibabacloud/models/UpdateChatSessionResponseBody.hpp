@@ -170,25 +170,25 @@ namespace Models
 
 
     protected:
-      // 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+      // The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
       shared_ptr<string> conversationArchiveStatus_ {};
-      // 会话归档完成时间戳（秒）
+      // The timestamp when the session archiving is completed, in seconds.
       shared_ptr<int64_t> conversationArchivedTime_ {};
       // The creation time.
       shared_ptr<int64_t> createdAt_ {};
       // The message ID.
       shared_ptr<string> id_ {};
-      // Indicates whether the creation time exceeds 30 days.
+      // Indicates whether the session has expired, which means the creation time is more than 30 days ago.
       shared_ptr<bool> isExpired_ {};
       // The associated object ID.
       Darabonba::Json metadata_ {};
-      // The abstract model name used by the session (quick/standard/flagship).
+      // The abstract model name used by the session, such as quick, standard, or flagship.
       shared_ptr<string> model_ {};
       // The type.
       shared_ptr<string> object_ {};
       // The associated object ID.
       shared_ptr<string> objectId_ {};
-      // The operating object name.
+      // The operation object name.
       shared_ptr<vector<string>> operatingObjectName_ {};
       // The title.
       shared_ptr<string> title_ {};
@@ -229,11 +229,11 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
     shared_ptr<string> code_ {};
-    // The error description. This is empty when the request is successful.
+    // The error description. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The session ID.
     shared_ptr<UpdateChatSessionResponseBody::Session> session_ {};

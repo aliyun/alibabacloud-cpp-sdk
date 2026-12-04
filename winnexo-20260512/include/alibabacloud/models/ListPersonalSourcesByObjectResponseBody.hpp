@@ -126,19 +126,19 @@ namespace Models
 
 
     protected:
-      // 资源描述，可为空
+      // The pipeline description.
       shared_ptr<string> description_ {};
-      // 权限过滤后选择的代表目录 ID；不暴露不可读目录
+      // The ID of the enterprise knowledge base directory, which recursively includes failed resources in subdirectories.
       shared_ptr<string> directoryId_ {};
-      // 资源名称
+      // The updated name of the filter view.
       shared_ptr<string> name_ {};
-      // 资源范围，固定为 PERSONAL
+      // The business travel scale of the integrated party.
       shared_ptr<string> scope_ {};
-      // 资源 ID
+      // The ID of the data source.
       shared_ptr<string> sourceId_ {};
-      // 资源类型，如 TEXT、FILE、ONLINE_DOC、VOICE_MEETING 等
+      // The type of the skill source.
       shared_ptr<string> sourceType_ {};
-      // 资源实际处理状态，如 READY、RUNNING、PENDING、FAILED 等
+      // The status.
       shared_ptr<string> status_ {};
     };
 
@@ -197,19 +197,19 @@ namespace Models
 
 
   protected:
-    // 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+    // The status code.
     shared_ptr<string> code_ {};
-    // 错误描述，成功时为 success
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // 当前页码
+    // The current page number.
     shared_ptr<int64_t> page_ {};
-    // 每页条数
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
-    // 请求追踪 ID
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // 当前页资源列表；空数组表示当前页没有可见匹配资源
+    // The referenced sources. The key is the project name, and the value is the list of selected Logstores under the project, which is consistent with the structure submitted during creation. `["*"]` indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no source is referenced, an empty object `{}` is returned.
     shared_ptr<vector<ListPersonalSourcesByObjectResponseBody::Sources>> sources_ {};
-    // 权限过滤并按 Source ID 去重后的匹配总数
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

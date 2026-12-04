@@ -195,33 +195,35 @@ namespace Models
     protected:
       // The hash of the draft content itself. The value is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> baseContentHash_ {};
-      // The active schema version number on which the draft is based.
+      // The version number of the active schema on which the draft is based.
       shared_ptr<string> baseSchemaVersion_ {};
-      // The unique ID of the draft change. This ID is referenced when you revoke a draft or publish changes.
+      // The unique ID of the draft change, which is referenced when revoking or publishing the draft.
       // 
       // This parameter is required.
       shared_ptr<int64_t> draftChangeId_ {};
-      // The hash of the online content on which the draft was based when it was saved (draft starting point). The value is a 64-character SHA-256 hexadecimal string.
+      // The online content hash on which the draft was based when it was saved, which serves as the starting point of the draft. The value is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> draftContentHash_ {};
-      // The edit mode. In the current implementation, the value is always YAML, which corresponds to sourceType.
+      // The edit mode. The current implementation is always YAML, which corresponds to sourceType.
       shared_ptr<string> editMode_ {};
-      // The actual publish effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
+      // The actual publishing effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
       shared_ptr<string> effectiveOperation_ {};
-      // The element type. Currently, only text is supported.
+      // The element type. Only text is supported.
       // 
       // This parameter is required.
       shared_ptr<string> elementType_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The last modification time in ISO 8601 format.
+      // The update time in ISO 8601 format.
       shared_ptr<string> gmtModified_ {};
-      // Indicates whether the draft baseline has expired. The value is true if the hash of the online content at the time the draft was saved is inconsistent with the hash of the current active content. The ONLINE_CHANGED risk is prompted during publishing.
+      // Specifies whether the draft baseline has expired. If the online content hash when the draft was saved is inconsistent with the current active content hash, the value is true, which indicates an ONLINE_CHANGED risk during publishing. Valid values:
+      // - true: The draft baseline has expired.
+      // - false: The draft baseline has not expired.
       // 
       // This parameter is required.
       shared_ptr<bool> hasOnlineChanged_ {};
       // The operation type.
       shared_ptr<string> operationType_ {};
-      // The resource name of the agent at runtime.
+      // The resource name in the agent runtime.
       // 
       // This parameter is required.
       shared_ptr<string> resourceName_ {};
@@ -229,7 +231,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> resourceType_ {};
-      // The online risk aggregation JSON text (risk_code / risk_message). The value is null if no risk exists.
+      // The aggregated JSON text of online risks, including risk_code and risk_message. If no risk exists, the value is null.
       shared_ptr<string> risk_ {};
       // The skill source type.
       shared_ptr<string> sourceType_ {};
@@ -270,11 +272,11 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The MCP card list.
+    // The list of MCP cards.
     shared_ptr<vector<ListGraphDraftResourcesResponseBody::Items>> items_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

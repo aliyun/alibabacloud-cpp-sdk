@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The user ID of the task initiator.
     shared_ptr<string> initiatorUserId_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The page number. Default value: 1.
+    // The page number for pagination. Default value: 1.
     shared_ptr<int32_t> page_ {};
-    // The maximum number of data records to return in this request.
+    // The maximum number of data records to read in this request.
     shared_ptr<int32_t> pageSize_ {};
     // The running status of the task.
     shared_ptr<string> status_ {};
-    // The execution status filter in lowercase. Valid values: pending (queued), running (running), success (successful), failed (failed), timeout (timed out), and cancelled (cancelled). If you do not specify this parameter, no filtering is applied. If you specify this parameter, future scheduled items are not generated.
+    // The execution status filter in lowercase. Valid values: pending (queued), running (running), success (successful), failed (failed), timeout (timed out), and cancelled (cancelled). If this parameter is not passed, no filtering is applied. If this parameter is passed, future planned items are no longer generated.
     shared_ptr<string> taskId_ {};
-    // The tenant ID. This is a common parameter. If you do not specify this parameter, the default tenant of the caller is used.
+    // The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
   };
 

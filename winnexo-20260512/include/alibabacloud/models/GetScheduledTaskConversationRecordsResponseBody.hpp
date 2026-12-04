@@ -245,15 +245,15 @@ namespace Models
 
 
     protected:
-      // Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.
+      // Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
       shared_ptr<string> collaborationGroupId_ {};
-      // The list of sessions.
+      // The session list.
       shared_ptr<vector<Tasks::Conversations>> conversations_ {};
       // The cron expression.
       shared_ptr<string> cronExpression_ {};
       // The description of the to-do card type.
       shared_ptr<string> description_ {};
-      // Indicates whether public access is enabled.
+      // Indicates whether public access is allowed.
       shared_ptr<bool> isOpen_ {};
       // The execution model tier. Valid values: flagship (Flagship), standard (Standard), and quick (Lightweight).
       shared_ptr<string> model_ {};
@@ -335,17 +335,17 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // Indicates whether a next page exists.
+    // Indicates whether there is a next page.
     shared_ptr<bool> hasMore_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The page number. Default value: 1. Minimum value: 1. Maximum value: 200.
     shared_ptr<int32_t> page_ {};
-    // The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.
+    // The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of tasks.
+    // The task list.
     shared_ptr<vector<GetScheduledTaskConversationRecordsResponseBody::Tasks>> tasks_ {};
     // The total number of Logtail pipeline configurations in the current project.
     shared_ptr<int64_t> total_ {};

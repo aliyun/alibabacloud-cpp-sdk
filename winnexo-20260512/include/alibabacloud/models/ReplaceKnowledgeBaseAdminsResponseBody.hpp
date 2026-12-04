@@ -107,15 +107,17 @@ namespace Models
 
 
     protected:
-      // 是否为不可移除的创建者
+      // The mutable property.
       shared_ptr<bool> immutable_ {};
-      // 用户 ID 或用户组 ID
+      // The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.
       shared_ptr<string> principalId_ {};
-      // 主体显示名称，无法解析时为空
+      // The principal name.
       shared_ptr<string> principalName_ {};
-      // 主体类型：USER 或 USER_GROUP
+      // The principal type.
       shared_ptr<string> principalType_ {};
-      // 权限来源：CREATOR 或 DIRECT
+      // The source of the knowledge base.
+      // 
+      // **XMD** represents a service group knowledge base.
       shared_ptr<string> source_ {};
     };
 
@@ -168,11 +170,11 @@ namespace Models
 
 
     protected:
-      // 产生该审批权限的主体 ID 列表
+      // The list of principal IDs that grant the permissions.
       shared_ptr<vector<string>> sourcePrincipalIds_ {};
-      // 有效审批用户 ID
+      // The user ID.
       shared_ptr<int64_t> userId_ {};
-      // 租户内显示名称，无法解析时为空
+      // The username.
       shared_ptr<string> userName_ {};
     };
 
@@ -241,15 +243,15 @@ namespace Models
 
 
     protected:
-      // 是否为不可移除的创建者
+      // The mutable property.
       shared_ptr<bool> immutable_ {};
-      // 用户 ID 或用户组 ID
+      // The principal ID.
       shared_ptr<string> principalId_ {};
-      // 主体显示名称，无法解析时为空
+      // The principal name.
       shared_ptr<string> principalName_ {};
-      // 主体类型：USER 或 USER_GROUP
+      // The principal type.
       shared_ptr<string> principalType_ {};
-      // 权限来源：CREATOR 或 DIRECT
+      // The content of the readme file.
       shared_ptr<string> source_ {};
     };
 
@@ -312,19 +314,19 @@ namespace Models
 
 
   protected:
-    // 业务状态码：成功为 200，失败为后端错误码
+    // The response status code.
     shared_ptr<string> code_ {};
-    // 知识库创建者
+    // The creator.
     shared_ptr<ReplaceKnowledgeBaseAdminsResponseBody::Creator> creator_ {};
-    // 已配置的知识库根目录业务 ID
+    // The folder ID.
     shared_ptr<string> directoryId_ {};
-    // 用户组展开和去重后的有效审批人
+    // The effective approvers after user groups are expanded and deduplicated.
     shared_ptr<vector<ReplaceKnowledgeBaseAdminsResponseBody::EffectiveApprovers>> effectiveApprovers_ {};
-    // 错误描述，成功时为空
+    // The returned message.
     shared_ptr<string> message_ {};
-    // 配置完成后的管理员主体列表，包含创建者
+    // The configured administrator principals.
     shared_ptr<vector<ReplaceKnowledgeBaseAdminsResponseBody::Principals>> principals_ {};
-    // 请求追踪 ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The unique identifier on the business system side, that is, the business ID.
+    // The unique identifier on the business system side, which is the business ID.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};
@@ -112,7 +112,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};
-    // The task running status.
+    // The running status of the task.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

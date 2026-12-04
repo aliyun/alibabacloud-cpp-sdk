@@ -191,27 +191,25 @@ namespace Models
       protected:
         // The model tier.
         shared_ptr<string> modelMode_ {};
-        // The step name.
+        // The name of the step.
         shared_ptr<string> name_ {};
         // The name of the agent owner.
         shared_ptr<string> ownerAgentName_ {};
-        // The owner type. Valid values:
-        // - MEMBER: Human.
-        // - AGENT: Agent.
+        // The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
         shared_ptr<string> ownerType_ {};
         // The user ID of the human owner.
         shared_ptr<int64_t> ownerUserId_ {};
-        // Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+        // Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
         shared_ptr<bool> reviewOutput_ {};
-        // The list of user IDs of the reviewers.
+        // The list of user IDs for the reviewers.
         shared_ptr<vector<int64_t>> reviewerUserIds_ {};
-        // The step order.
+        // The sort order of the step.
         shared_ptr<int64_t> sortOrder_ {};
-        // The step processing instructions.
+        // The processing instructions for the step.
         shared_ptr<string> specification_ {};
-        // An ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+        // An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
         shared_ptr<vector<Darabonba::Json>> specificationJson_ {};
-        // The step ID.
+        // The ID of the step.
         shared_ptr<string> stepId_ {};
       };
 
@@ -266,13 +264,13 @@ namespace Models
 
 
     protected:
-      // The template description.
+      // The description of the template.
       shared_ptr<string> description_ {};
-      // The node dependency edges. Each item contains from and to fields that reference stable step IDs.
+      // The node dependency edges. Each item contains from and to fields that reference stable stepIds.
       shared_ptr<vector<Darabonba::Json>> edges_ {};
-      // The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
+      // The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
       Darabonba::Json layout_ {};
-      // The template name.
+      // The name of the template.
       shared_ptr<string> name_ {};
       // The schema version of the template. The current value is 2, which is independent of the business version vN.
       shared_ptr<int64_t> schemaVersion_ {};
@@ -315,7 +313,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

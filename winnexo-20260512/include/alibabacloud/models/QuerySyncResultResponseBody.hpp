@@ -338,29 +338,29 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The time when the task was completed (ISO 8601 format).
+    // The task completion time in ISO 8601 format.
     shared_ptr<string> completedAt_ {};
     // The enterprise identifier.
     shared_ptr<string> corpId_ {};
     // The department synchronization statistics. This field has a value when the task is completed.
     shared_ptr<QuerySyncResultResponseBody::DeptStats> deptStats_ {};
-    // The execution duration, in seconds.
+    // The execution duration in seconds.
     shared_ptr<int64_t> durationSeconds_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
     // The member synchronization statistics. This field has a value when syncMembers is set to true and the task is completed.
     shared_ptr<QuerySyncResultResponseBody::MemberStats> memberStats_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The platform type.
     shared_ptr<string> platformType_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The time when the task started (ISO 8601 format).
+    // The task execution start time in ISO 8601 format.
     shared_ptr<string> startedAt_ {};
     // The task status. Valid values: PENDING, RUNNING, COMPLETED, FAILED, TIMEOUT, and CANCELED.
     shared_ptr<string> status_ {};
-    // The time when the task was submitted (ISO 8601 format).
+    // The task submission time in ISO 8601 format.
     shared_ptr<string> submittedAt_ {};
     // The intelligent meeting summary content.
     shared_ptr<string> summary_ {};

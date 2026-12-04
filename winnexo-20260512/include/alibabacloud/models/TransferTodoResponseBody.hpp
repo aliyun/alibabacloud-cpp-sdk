@@ -130,7 +130,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The processing results for each target.
     shared_ptr<vector<TransferTodoResponseBody::Targets>> targets_ {};
-    // The list of target user IDs for the transfer (1 to 100).
+    // The list of target user IDs for the transfer. Valid values: 1 to 100.
     shared_ptr<string> todoId_ {};
   };
 

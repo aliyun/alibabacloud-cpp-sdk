@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. Other values indicate backend error codes.
+    // The business status code. The value is 200 for success, or a backend error code for failure.
     shared_ptr<string> code_ {};
     // The error description. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The ID of the assistant message. The reply is generated asynchronously in the background.
+    // The assistant message ID. The reply is generated asynchronously in the background.
     shared_ptr<string> messageId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the existing topic session.
     shared_ptr<string> sessionId_ {};
-    // The ID of the user message.
+    // The user message ID.
     shared_ptr<string> userMessageId_ {};
     // The work item ID in the request. If only conversationId is specified, a compatible ID in the legacy-topic:<conversationId> format is returned.
     shared_ptr<string> workItemId_ {};

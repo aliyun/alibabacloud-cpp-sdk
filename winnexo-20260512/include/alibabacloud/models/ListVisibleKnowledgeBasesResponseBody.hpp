@@ -153,7 +153,7 @@ namespace Models
       shared_ptr<string> creatorName_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.
+      // The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
       shared_ptr<string> directoryId_ {};
       // The creation time. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreate_ {};
@@ -163,11 +163,11 @@ namespace Models
       shared_ptr<string> name_ {};
       // The file directory information.
       shared_ptr<string> path_ {};
-      // The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.
+      // The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceFailedCount_ {};
-      // The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.
+      // The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceReadyCount_ {};
-      // The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.
+      // The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceTotalCount_ {};
     };
 

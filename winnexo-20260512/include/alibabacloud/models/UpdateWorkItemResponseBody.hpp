@@ -212,7 +212,7 @@ namespace Models
       shared_ptr<string> attachmentId_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
-      // The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+      // The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
       shared_ptr<string> refUrl_ {};
       // The resource ID of the attachment.
       shared_ptr<string> resourceId_ {};
@@ -608,7 +608,7 @@ namespace Models
     shared_ptr<string> createdAt_ {};
     // The user ID of the creator.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The creation source. Valid values: DEFAULT and TASK.
+    // The creation source. Valid values: DEFAULT, TASK.
     shared_ptr<string> creationType_ {};
     // The current physical plan ID.
     shared_ptr<string> currentPlanId_ {};
@@ -628,7 +628,7 @@ namespace Models
     shared_ptr<string> itemType_ {};
     // The time when the item last entered the processing state (ISO 8601).
     shared_ptr<string> lastProcessingAt_ {};
-    // Indicates whether it is a free exploration topic during the compatibility period.
+    // Indicates whether the topic is a free exploration topic during the compatibility period.
     shared_ptr<bool> legacyTopic_ {};
     // The list of user IDs of visible members.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
@@ -638,7 +638,7 @@ namespace Models
     shared_ptr<string> modifiedAt_ {};
     // The user ID of the owner.
     shared_ptr<int64_t> ownerUserId_ {};
-    // The personal pin status of the caller.
+    // The personal pin status for the caller.
     shared_ptr<bool> pinned_ {};
     // The priority.
     shared_ptr<string> priority_ {};
@@ -660,21 +660,21 @@ namespace Models
     shared_ptr<string> sourceType_ {};
     // The title.
     shared_ptr<string> title_ {};
-    // The task trigger time zone.
+    // The time zone for the task trigger.
     shared_ptr<string> triggerTimezone_ {};
-    // The task trigger time (ISO 8601).
+    // The time when the task was triggered (ISO 8601).
     shared_ptr<string> triggeredAt_ {};
     // The optimistic version number.
     shared_ptr<int64_t> version_ {};
     // The visibility scope.
     shared_ptr<string> visibility_ {};
-    // The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+    // The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
     shared_ptr<string> visibilitySource_ {};
     // The work item ID.
     shared_ptr<string> workItemId_ {};
-    // The workflow status projection (four states).
+    // The four-state projection of the workflow status.
     shared_ptr<string> workflowStatus_ {};
-    // The list of IDs for the bound workflow templates.
+    // The list of associated workflow template IDs.
     shared_ptr<vector<string>> workflowTemplateIds_ {};
   };
 

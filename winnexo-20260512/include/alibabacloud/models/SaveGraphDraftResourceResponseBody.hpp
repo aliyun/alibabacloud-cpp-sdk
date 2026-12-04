@@ -130,23 +130,23 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
     shared_ptr<string> code_ {};
-    // The draft change ID (the draftChangeId returned by listGraphDraftResources).
+    // The draft change ID, which is the draftChangeId returned by listGraphDraftResources.
     shared_ptr<int64_t> draftChangeId_ {};
-    // The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+    // The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.
     shared_ptr<string> draftContentHash_ {};
     // The element type. Currently, only text is supported.
     shared_ptr<string> elementType_ {};
-    // The last modified time in ISO 8601 format.
+    // The last modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
     // The graph name.
     shared_ptr<string> graphName_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The operation type.
     shared_ptr<string> operationType_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The resource name.
     shared_ptr<string> resourceName_ {};

@@ -181,20 +181,31 @@ namespace Models
 
 
     protected:
-      // 任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先
+      // The AUTO preference for the task.
       shared_ptr<string> autoPreference_ {};
+      // The billing ID used for the Chat callback to end billing. The format is BL-{tenantId}-{32-character hexadecimal string}. This field may be empty.
       shared_ptr<string> billingId_ {};
+      // The ID of the collaboration group to which the task belongs. An empty value indicates a personal task.
       shared_ptr<string> collaborationGroupId_ {};
+      // Indicates whether web search is enabled.
       shared_ptr<bool> enableWebSearch_ {};
+      // The execution record ID.
       shared_ptr<string> executionId_ {};
-      // 执行模型档位
+      // The execution model tier. Valid values: flagship, standard, and quick.
       shared_ptr<string> model_ {};
+      // The list of digital employee names.
       shared_ptr<vector<string>> operatingObjectName_ {};
+      // The list of associated skill codes.
       shared_ptr<vector<string>> skillCodes_ {};
+      // The task ID.
       shared_ptr<string> taskId_ {};
+      // The task name.
       shared_ptr<string> taskName_ {};
+      // The task understanding content.
       shared_ptr<string> taskUnderstand_ {};
+      // The ID of the tenant to which the task belongs.
       shared_ptr<string> tenantId_ {};
+      // The ID of the user who owns the task.
       shared_ptr<string> userId_ {};
     };
 
@@ -238,14 +249,15 @@ namespace Models
 
 
   protected:
-    // 业务状态码：成功为 200，失败为后端错误码
+    // The business status code. A value of 200 indicates success, and other values indicate backend error codes.
     shared_ptr<string> code_ {};
-    // 执行记录 ID
+    // The execution record ID.
     shared_ptr<string> executionId_ {};
-    // 错误描述，成功时为空
+    // The error description. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // 请求追踪 ID
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
+    // The task execution metadata. This metadata can be passed through to the Chat pipeline to continue execution.
     shared_ptr<ExecuteScheduledTaskResponseBody::TaskExecution> taskExecution_ {};
   };
 

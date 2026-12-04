@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The number of closed to-do items. The value is 0 for idempotent repeated calls.
+    // The number of closed to-do items. For idempotent repeated calls, the value is 0.
     shared_ptr<int64_t> cancelledCount_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
@@ -83,7 +83,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The workflow ID, returned as provided.
+    // The workflow ID, returned as is.
     shared_ptr<string> sourceWorkflowId_ {};
   };
 

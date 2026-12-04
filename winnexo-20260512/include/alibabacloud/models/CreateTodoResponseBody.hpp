@@ -145,9 +145,9 @@ namespace Models
     shared_ptr<vector<CreateTodoResponseBody::Assignees>> assignees_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.
+    // The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.
     shared_ptr<string> gmtCreate_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

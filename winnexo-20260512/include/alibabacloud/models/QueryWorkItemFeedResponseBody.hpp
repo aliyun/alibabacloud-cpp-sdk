@@ -276,15 +276,15 @@ namespace Models
           shared_ptr<string> attachmentId_ {};
           // The content type.
           shared_ptr<string> contentType_ {};
-          // The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+          // The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
           shared_ptr<string> refUrl_ {};
-          // The attachment resource ID.
+          // The resource ID of the attachment.
           shared_ptr<string> resourceId_ {};
-          // The attachment resource type.
+          // The resource type of the attachment.
           shared_ptr<string> resourceKind_ {};
-          // The attachment size in bytes.
+          // The size of the attachment in bytes.
           shared_ptr<int64_t> sizeBytes_ {};
-          // The attachment title.
+          // The title of the attachment.
           shared_ptr<string> title_ {};
         };
 
@@ -628,7 +628,7 @@ namespace Models
         shared_ptr<int64_t> appliedStatusVersion_ {};
         // The list of input attachments.
         shared_ptr<vector<Items::Attachments>> attachments_ {};
-        // The business status (seven states).
+        // The business status, which includes seven states.
         shared_ptr<string> businessStatus_ {};
         // Indicates whether the caller can delete the item.
         shared_ptr<bool> canDelete_ {};
@@ -642,7 +642,7 @@ namespace Models
         shared_ptr<string> collaborationGroupId_ {};
         // The list of user IDs of the collaborators.
         shared_ptr<vector<int64_t>> collaboratorUserIds_ {};
-        // The associated conversation ID.
+        // The ID of the associated conversation.
         shared_ptr<string> conversationId_ {};
         // The creation time, in ISO 8601 format.
         shared_ptr<string> createdAt_ {};
@@ -670,13 +670,13 @@ namespace Models
         shared_ptr<string> lastProcessingAt_ {};
         // Indicates whether the topic is a free exploration topic during the compatibility period.
         shared_ptr<bool> legacyTopic_ {};
-        // The list of user IDs of visible members.
+        // The list of user IDs of the visible members.
         shared_ptr<vector<int64_t>> memberUserIds_ {};
         // The modification time, in ISO 8601 format.
         shared_ptr<string> modifiedAt_ {};
         // The user ID of the owner.
         shared_ptr<int64_t> ownerUserId_ {};
-        // The pinned status for the caller.
+        // The personal pinning status for the caller.
         shared_ptr<bool> pinned_ {};
         // The priority.
         shared_ptr<string> priority_ {};
@@ -684,21 +684,21 @@ namespace Models
         shared_ptr<int64_t> progressCompleted_ {};
         // The total progress.
         shared_ptr<int64_t> progressTotal_ {};
-        // The task execution ID.
+        // The execution ID of the task.
         shared_ptr<string> sourceExecutionId_ {};
-        // The task source ID.
+        // The source ID of the task.
         shared_ptr<string> sourceTaskId_ {};
-        // The task source name.
+        // The source name of the task.
         shared_ptr<string> sourceTaskName_ {};
-        // The task trigger key.
+        // The trigger key of the task.
         shared_ptr<string> sourceTriggerKey_ {};
-        // The task source type.
+        // The source type of the task.
         shared_ptr<string> sourceType_ {};
         // The title.
         shared_ptr<string> title_ {};
         // The time zone when the task is triggered.
         shared_ptr<string> triggerTimezone_ {};
-        // The task trigger time, in ISO 8601 format.
+        // The trigger time of the task, in ISO 8601 format.
         shared_ptr<string> triggeredAt_ {};
         // The optimistic version number.
         shared_ptr<int64_t> version_ {};
@@ -708,9 +708,9 @@ namespace Models
         shared_ptr<string> visibilitySource_ {};
         // The work item ID.
         shared_ptr<string> workItemId_ {};
-        // The workflow status projection (four states).
+        // The four-state projection of the workflow status.
         shared_ptr<string> workflowStatus_ {};
-        // The list of bound workflow template IDs.
+        // The list of IDs of the bound workflow templates.
         shared_ptr<vector<string>> workflowTemplateIds_ {};
       };
 
@@ -909,15 +909,15 @@ namespace Models
           shared_ptr<string> attachmentId_ {};
           // The content type.
           shared_ptr<string> contentType_ {};
-          // The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+          // The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
           shared_ptr<string> refUrl_ {};
-          // The attachment resource ID.
+          // The resource ID of the attachment.
           shared_ptr<string> resourceId_ {};
-          // The attachment resource type.
+          // The resource type of the attachment.
           shared_ptr<string> resourceKind_ {};
-          // The attachment size in bytes.
+          // The size of the attachment in bytes.
           shared_ptr<int64_t> sizeBytes_ {};
-          // The attachment title.
+          // The title of the attachment.
           shared_ptr<string> title_ {};
         };
 
@@ -1261,7 +1261,7 @@ namespace Models
         shared_ptr<int64_t> appliedStatusVersion_ {};
         // The list of input attachments.
         shared_ptr<vector<Item::Attachments>> attachments_ {};
-        // The business status (seven states).
+        // The business status, which includes seven states.
         shared_ptr<string> businessStatus_ {};
         // Indicates whether the caller can delete the item.
         shared_ptr<bool> canDelete_ {};
@@ -1275,7 +1275,7 @@ namespace Models
         shared_ptr<string> collaborationGroupId_ {};
         // The list of user IDs of the collaborators.
         shared_ptr<vector<int64_t>> collaboratorUserIds_ {};
-        // The associated conversation ID.
+        // The ID of the associated conversation.
         shared_ptr<string> conversationId_ {};
         // The creation time, in ISO 8601 format.
         shared_ptr<string> createdAt_ {};
@@ -1303,13 +1303,13 @@ namespace Models
         shared_ptr<string> lastProcessingAt_ {};
         // Indicates whether the topic is a free exploration topic during the compatibility period.
         shared_ptr<bool> legacyTopic_ {};
-        // The list of user IDs of visible members.
+        // The list of user IDs of the visible members.
         shared_ptr<vector<int64_t>> memberUserIds_ {};
         // The modification time, in ISO 8601 format.
         shared_ptr<string> modifiedAt_ {};
         // The user ID of the owner.
         shared_ptr<int64_t> ownerUserId_ {};
-        // The pinned status for the caller.
+        // The personal pinning status for the caller.
         shared_ptr<bool> pinned_ {};
         // The priority.
         shared_ptr<string> priority_ {};
@@ -1317,21 +1317,21 @@ namespace Models
         shared_ptr<int64_t> progressCompleted_ {};
         // The total progress.
         shared_ptr<int64_t> progressTotal_ {};
-        // The task execution ID.
+        // The execution ID of the task.
         shared_ptr<string> sourceExecutionId_ {};
-        // The task source ID.
+        // The source ID of the task.
         shared_ptr<string> sourceTaskId_ {};
-        // The task source name.
+        // The source name of the task.
         shared_ptr<string> sourceTaskName_ {};
-        // The task trigger key.
+        // The trigger key of the task.
         shared_ptr<string> sourceTriggerKey_ {};
-        // The task source type.
+        // The source type of the task.
         shared_ptr<string> sourceType_ {};
         // The title.
         shared_ptr<string> title_ {};
         // The time zone when the task is triggered.
         shared_ptr<string> triggerTimezone_ {};
-        // The task trigger time, in ISO 8601 format.
+        // The trigger time of the task, in ISO 8601 format.
         shared_ptr<string> triggeredAt_ {};
         // The optimistic version number.
         shared_ptr<int64_t> version_ {};
@@ -1341,9 +1341,9 @@ namespace Models
         shared_ptr<string> visibilitySource_ {};
         // The work item ID.
         shared_ptr<string> workItemId_ {};
-        // The workflow status projection (four states).
+        // The four-state projection of the workflow status.
         shared_ptr<string> workflowStatus_ {};
-        // The list of bound workflow template IDs.
+        // The list of IDs of the bound workflow templates.
         shared_ptr<vector<string>> workflowTemplateIds_ {};
       };
 
@@ -1413,7 +1413,7 @@ namespace Models
     protected:
       // The entry type.
       shared_ptr<string> entryType_ {};
-      // Indicates whether more child items are available.
+      // Indicates whether there are more child items to be displayed.
       shared_ptr<bool> hasMoreChildren_ {};
       // The content of a regular work item row.
       shared_ptr<Entries::Item> item_ {};
@@ -1511,7 +1511,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The entries on the current page. The entryType determines the effective fields: WORK_ITEM maps to item, and TASK_GROUP maps to aggregation fields.
+    // The entries on the current page. The entryType field determines which fields take effect: item for WORK_ITEM, and aggregation fields for TASK_GROUP.
     shared_ptr<vector<QueryWorkItemFeedResponseBody::Entries>> entries_ {};
     // Indicates whether more data is available.
     shared_ptr<bool> hasMore_ {};
@@ -1521,9 +1521,9 @@ namespace Models
     shared_ptr<string> nextCursor_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of items in the visible pool by personal scope.
+    // The counts of items in the visible pool by personal scope.
     Darabonba::Json scopeCounts_ {};
-    // The number of items in the visible pool by business status.
+    // The counts of items in the visible pool by business status.
     Darabonba::Json statusCounts_ {};
     // The total number of entries in the visible pool.
     shared_ptr<int64_t> totalEntryCount_ {};

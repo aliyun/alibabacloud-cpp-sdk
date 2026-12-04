@@ -117,13 +117,13 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // Indicates whether more pages are available.
+    // Indicates whether there is a next page.
     shared_ptr<bool> hasMore_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int32_t> page_ {};
-    // The number of entries per page. Default value: 10.
+    // The number of entries returned per page. Default value: 10.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

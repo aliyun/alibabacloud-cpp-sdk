@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The user ID in the WINNEXO platform.
+    // The WINNEXO platform user ID.
     shared_ptr<string> wnUserId_ {};
   };
 

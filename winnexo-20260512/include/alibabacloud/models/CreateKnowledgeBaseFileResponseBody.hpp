@@ -124,11 +124,9 @@ namespace Models
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The export scope. Valid values:
-    // - ALL: all.
-    // - SELECT: selected rows.
+    // The export scope. Valid values: ALL: all data. SELECT: selected rows.
     shared_ptr<string> scope_ {};
-    // The unique identifier on the business system side, which is the business ID.
+    // The unique identifier in the business system, which is the business ID.
     shared_ptr<string> sourceId_ {};
     // The store status.
     shared_ptr<string> status_ {};

@@ -121,11 +121,11 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.
+    // The name of the new file. This parameter is optional. If this parameter is not specified or is left empty, the original file name is retained.
     shared_ptr<string> fileName_ {};
-    // The OSS persistent address of the new file, returned by the upload signing operation.
+    // The OSS persistence address of the new file, which is returned by the upload signature operation.
     // 
     // This parameter is required.
     shared_ptr<string> filePath_ {};
@@ -137,17 +137,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fileRecordId_ {};
-    // Specifies whether to synchronously wait for re-parsing to complete. Default value: false, which indicates asynchronous queuing.
+    // Specifies whether to synchronously wait for the reparsing to complete. Default value: false, which indicates asynchronous queuing.
     shared_ptr<bool> forceSync_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The ID of the personal FILE data source to be replaced. This ID is unique within the tenant.
+    // The ID of the personal FILE data source to be replaced. The ID is unique within the tenant.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};
-    // The tenant ID. This is a common parameter. In winnexo-cli, pass this value explicitly by using --tenant-id.
+    // The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
     shared_ptr<string> tenantId_ {};
   };
 

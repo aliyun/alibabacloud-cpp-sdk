@@ -106,7 +106,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The skill code.
       shared_ptr<string> skillCode_ {};
-      // The list of related skill source IDs.
+      // The source ID list of the related skill.
       shared_ptr<vector<string>> sourceIds_ {};
     };
 
@@ -214,11 +214,11 @@ namespace Models
       shared_ptr<string> mentionType_ {};
       // The name.
       shared_ptr<string> name_ {};
-      // The object ID. Set this parameter to the project task ID.
+      // The object ID. Pass the project task ID.
       // 
-      // - For internal enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation.
+      // - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation to obtain the taskId.
       // 
-      // - For third-party enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation.
+      // - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation to obtain the taskId.
       shared_ptr<string> objectId_ {};
       // The object type, such as customer. This parameter has a value when type is set to mention.
       shared_ptr<string> objectType_ {};
@@ -285,7 +285,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The related objects.
     shared_ptr<vector<GetScheduledTaskUnderstandDetailResponseBody::RelatedObjects>> relatedObjects_ {};

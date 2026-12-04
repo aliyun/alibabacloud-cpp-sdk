@@ -88,13 +88,13 @@ namespace Models
     shared_ptr<int64_t> cancelledCount_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The status after cancellation.
     shared_ptr<string> status_ {};
-    // The ID of the canceled to-do item. This parameter is empty if the to-do item is located by workItemId.
+    // The ID of the canceled to-do item. This field is empty when the to-do item is located by workItemId.
     shared_ptr<string> todoId_ {};
   };
 

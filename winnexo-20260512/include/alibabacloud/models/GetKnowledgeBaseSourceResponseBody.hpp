@@ -171,37 +171,37 @@ namespace Models
     shared_ptr<string> code_ {};
     // The description of the to-do card type.
     shared_ptr<string> description_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The full path of the category to which the knowledge item belongs.
+    // The full path of the categorization.
     shared_ptr<string> directoryPath_ {};
     // The creation time.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The last modification time.
+    // The last update time.
     shared_ptr<int64_t> gmtModified_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The name.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The unique identifier on the business system side, that is, the business ID.
+    // The unique identifier on the business system side, which is the business ID.
     shared_ptr<string> sourceId_ {};
-    // The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+    // The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).
     shared_ptr<string> sourceKind_ {};
-    // The resource tags. This is optional and is a JSON string list, such as ["tagA","tagB"].
+    // The resource tags. This parameter is optional and is a JSON string list, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
     // The type of the resource source. Valid values:
     // 
-    // - ExportTaskId: the resource export ID.
+    // - ExportTaskId: the resource export ID
     // 
-    // - TaskId: the Module execution task ID.
+    // - TaskId: the Module execution task ID
     // 
-    // - StatePath: the OSS path where the resource state is stored.
+    // - StatePath: the OSS address where the resource status is stored
     shared_ptr<string> sourceType_ {};
     // The data source status. Valid values:
-    // - **1**: online.
-    // - **0**: offline.
+    // - **1**: online
+    // - **0**: offline
     shared_ptr<string> status_ {};
     // The status message.
     shared_ptr<string> statusMessage_ {};

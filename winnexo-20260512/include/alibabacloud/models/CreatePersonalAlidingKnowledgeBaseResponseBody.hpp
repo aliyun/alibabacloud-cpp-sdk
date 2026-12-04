@@ -116,22 +116,22 @@ namespace Models
     shared_ptr<string> code_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The creation time in ISO 8601 format.
+    // The creation time in ISO8601 format.
     shared_ptr<string> gmtCreate_ {};
-    // The knowledge base URL. This echoes the input parameter for the caller to verify alignment.
+    // The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
     shared_ptr<string> kbUrl_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The name of the AI assistant.
     shared_ptr<string> name_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee, which is the operating object name. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The status. Valid values:
     // 
-    // - 200: Succeeded.
-    // - 500: Failed.
+    // - 200: Success.
+    // - 500: Failure.
     shared_ptr<string> status_ {};
   };
 

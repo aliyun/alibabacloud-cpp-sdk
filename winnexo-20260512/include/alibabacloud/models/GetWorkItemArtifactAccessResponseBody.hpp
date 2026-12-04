@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request trace ID.
     shared_ptr<string> requestId_ {};
   };
 

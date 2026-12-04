@@ -112,25 +112,25 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the request is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The keyword for search. The keyword is matched against the name field. If the schema defines a description field, the keyword is also matched against the description field.
+    // The keyword for search. It matches the name field by default. If the description field is defined in the schema, it also matches the description field.
     shared_ptr<string> keyword_ {};
-    // Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited flag.
+    // Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited identifier.
     shared_ptr<bool> onlyFavorites_ {};
     // The operating object name, such as customer_1.
     // 
     // This parameter is required.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The page number. Pages start from page 1.
+    // The page number, starting from 1.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page. Valid values: 1 to 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The tenant ID. This is a common parameter. You can explicitly pass this parameter by using --tenant-id in winnexo-cli.
+    // The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
     shared_ptr<string> tenantId_ {};
   };
 

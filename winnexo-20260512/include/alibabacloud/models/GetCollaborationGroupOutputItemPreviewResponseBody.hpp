@@ -134,7 +134,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The text content or preview prompt. This field can be empty.
     shared_ptr<string> content_ {};
-    // Indicates whether the preview is downgraded to a download preview.
+    // Indicates whether the preview is degraded to a download preview.
     shared_ptr<bool> degraded_ {};
     // The short-term signed download URL. This field can be empty. If the URL expires, call this operation again.
     shared_ptr<string> downloadUrl_ {};

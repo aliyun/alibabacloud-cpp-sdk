@@ -130,29 +130,29 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The resource description.
+    // The description of the resource.
     shared_ptr<string> description_ {};
-    // The ID of the target personal directory. If not specified, the current user\"s default personal root directory is used.
+    // The ID of the destination personal directory. If this parameter is not specified, the default personal root directory of the current user is used.
     shared_ptr<string> directoryId_ {};
-    // The resource name. If omitted, the URL is used.
+    // The name of the resource. If this parameter is omitted, the URL is used.
     shared_ptr<string> name_ {};
-    // The analysis instruction.
+    // The analysis instructions.
     shared_ptr<string> notes_ {};
     // The name of the operating object.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The URL of the public HTTP/HTTPS web page.
+    // The URL of the public HTTP or HTTPS web page.
     // 
     // This parameter is required.
     shared_ptr<string> originalUrl_ {};
-    // The list of resource tag JSON strings.
+    // The list of resource tags in JSON string format.
     shared_ptr<string> sourceTags_ {};
-    // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+    // The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
   };
 

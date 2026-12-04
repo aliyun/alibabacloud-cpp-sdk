@@ -123,11 +123,11 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
     // The creation timestamp of the customer group, in milliseconds.
     shared_ptr<string> gmtCreate_ {};
-    // The project group ID.
+    // The group ID.
     shared_ptr<string> groupId_ {};
     // The error details.
     shared_ptr<string> message_ {};
@@ -139,10 +139,10 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The source ID.
     shared_ptr<string> sourceId_ {};
-    // The signing status. Valid values:
+    // The signing status.
     // - CREATED: Created but not signed.
-    // - SUCCESS: Signed successfully.
-    // - STOP: Terminated.
+    // - SUCCESS: Signing succeeded.
+    // - STOP: Unsigned (terminated).
     shared_ptr<string> status_ {};
   };
 

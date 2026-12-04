@@ -145,13 +145,13 @@ namespace Models
 
 
   protected:
-    // The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the source one-on-one session.
+    // The source one-on-one session ID.
     shared_ptr<string> sessionId_ {};
     // The share access type.
     shared_ptr<string> shareAccessType_ {};
@@ -161,13 +161,13 @@ namespace Models
     shared_ptr<string> shareEnabledAt_ {};
     // The share path.
     shared_ptr<string> sharePath_ {};
-    // The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.
+    // The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.
     shared_ptr<string> shareToken_ {};
     // The share URL.
     shared_ptr<string> shareUrl_ {};
-    // The currently specified user group IDs.
+    // The currently specified user group ID.
     shared_ptr<vector<string>> shareUserGroupIds_ {};
-    // The list of most recently specified user IDs.
+    // The list of recently specified user IDs.
     shared_ptr<vector<int64_t>> shareUserIds_ {};
   };
 

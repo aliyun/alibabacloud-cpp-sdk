@@ -144,15 +144,15 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
     shared_ptr<string> code_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The next-step recommendations.
     shared_ptr<vector<RecommendNextActionsResponseBody::NextActions>> nextActions_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The scheduled meeting title.
+    // The title of the scheduled meeting.
     shared_ptr<string> title_ {};
   };
 

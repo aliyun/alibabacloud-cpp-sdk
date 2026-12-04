@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // **Direct child user group list**
+    // **The list of direct child user groups.**
     shared_ptr<vector<Darabonba::Json>> childGroups_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // **Direct member list of the current user group**
+    // **The list of direct members in the current user group.**
     shared_ptr<vector<Darabonba::Json>> members_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // **Parent user group information. This value is empty for the root node.**
+    // **The parent user group information. This field is empty for the root node.**
     Darabonba::Json parentGroup_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // **Target user group information**
+    // **The target user group information.**
     Darabonba::Json userGroup_ {};
   };
 

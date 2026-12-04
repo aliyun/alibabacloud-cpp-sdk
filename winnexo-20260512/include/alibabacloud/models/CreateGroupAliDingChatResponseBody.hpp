@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The session ID, typically used for JSSDK.
+    // The chat ID, typically used for JSSDK.
     shared_ptr<string> chatId_ {};
     // The response code.
     shared_ptr<string> code_ {};
@@ -142,17 +142,17 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The error details.
     shared_ptr<string> message_ {};
-    // The bot name.
+    // The name of the bot.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The unique identifier on the business system side, that is, the business ID.
+    // The unique identifier in the business system, which is the business ID.
     shared_ptr<string> sourceId_ {};
     // The signing status. Valid values:
     // - CREATED: Created but not signed.
-    // - SUCCESS: Signed.
+    // - SUCCESS: Signed successfully.
     // - STOP: Terminated.
     shared_ptr<string> status_ {};
   };

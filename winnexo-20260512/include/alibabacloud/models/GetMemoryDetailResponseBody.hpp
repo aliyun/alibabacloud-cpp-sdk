@@ -85,11 +85,11 @@ namespace Models
 
 
     protected:
-      // The full body of the manual memory. If the memory has never been saved, an empty string is returned.
+      // The full body of the manual memory. If the memory has never been saved, this is an empty string.
       shared_ptr<string> content_ {};
-      // Indicates whether profile.md exists. If the memory has never been saved, false is returned.
+      // Indicates whether profile.md exists. If the memory has never been saved, the value is false.
       shared_ptr<bool> exists_ {};
-      // The last modification time of profile.md. The value is a UNIX timestamp in seconds. If the file does not exist or its metadata cannot be obtained, null is returned.
+      // The last modification time of profile.md, in UNIX seconds. If the file does not exist or its metadata cannot be retrieved, the value is null.
       shared_ptr<int64_t> gmtModified_ {};
     };
 
@@ -174,11 +174,11 @@ namespace Models
       protected:
         // The body of the automatic memory, excluding the YAML frontmatter.
         shared_ptr<string> content_ {};
-        // The additional description of the automatic memory. If no description is available, an empty string is returned.
+        // The additional description of the automatic memory. If no description is available, this is an empty string.
         shared_ptr<string> description_ {};
-        // The unique identifier of the automatic memory entry, which is a relative OSS path.
+        // The unique identifier of the automatic memory entry, which is the relative OSS path.
         shared_ptr<string> id_ {};
-        // The title of the automatic memory, which is derived from the file metadata or file name.
+        // The title of the automatic memory, derived from the file metadata or file name.
         shared_ptr<string> title_ {};
       };
 
@@ -208,11 +208,11 @@ namespace Models
 
 
     protected:
-      // The last modification time of the group. The value is a UNIX timestamp in seconds. If no files exist, null is returned.
+      // The last modification time of the group, in UNIX seconds. If no files exist, the value is null.
       shared_ptr<int64_t> gmtModified_ {};
-      // The list of automatic memory entries under this type. If no entries exist, an empty array is returned.
+      // The list of automatic memory entries under this type. If no entries exist, this is an empty array.
       shared_ptr<vector<Groups::Items>> items_ {};
-      // The type of the automatic memory. Valid values: user, feedback, reference, and project.
+      // The automatic memory type. Valid values: user, feedback, reference, and project.
       shared_ptr<string> type_ {};
     };
 
@@ -260,7 +260,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The list of groups for automatically collected memories. If no automatic memories exist, an empty array is returned.
+    // The list of groups for automatically collected memories. If no automatic memories exist, this is an empty array.
     shared_ptr<vector<GetMemoryDetailResponseBody::Groups>> groups_ {};
     // The error description.
     shared_ptr<string> message_ {};

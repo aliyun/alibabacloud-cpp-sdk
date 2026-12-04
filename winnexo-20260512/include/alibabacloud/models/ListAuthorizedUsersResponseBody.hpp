@@ -181,39 +181,39 @@ namespace Models
 
 
     protected:
-      // The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.
+      // The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.
       shared_ptr<int64_t> expireDate_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The last modification time.
+      // The last update time.
       shared_ptr<string> gmtModified_ {};
       // The user ID of the grantor.
       shared_ptr<int64_t> grantedBy_ {};
       // The ID of the grantee.
       shared_ptr<string> granteeId_ {};
-      // The object type of the authorization target. Valid values:
-      // - USER
-      // - USER_GROUP
+      // The authorization object type. Valid values:
+      // - USER: User.
+      // - USER_GROUP: User group.
       shared_ptr<string> granteeType_ {};
       // The Operation logs ID.
       shared_ptr<int64_t> id_ {};
       // The number of members.
       shared_ptr<int64_t> memberCount_ {};
-      // The permission member type. Valid values:
+      // The permission member types. Valid values:
       // 
-      // - **ORG**: enterprise.
+      // - **ORG**: Enterprise.
       // 
-      // - **DEPT**: department.
+      // - **DEPT**: Department.
       // 
-      // - **TAG**: custom tag.
+      // - **TAG**: Custom tag.
       // 
-      // - **CONVERSATION**: conversation.
+      // - **CONVERSATION**: Conversation.
       // 
-      // - **USER**: user.
+      // - **USER**: User.
       shared_ptr<vector<string>> permissions_ {};
       // The user group ID. This parameter has a value only when granteeType is set to USER_GROUP.
       shared_ptr<string> userGroupId_ {};
-      // The name of the user group.
+      // The user group name.
       shared_ptr<string> userGroupName_ {};
       // The user ID. This parameter has a value only when granteeType is set to USER.
       shared_ptr<int64_t> userId_ {};
@@ -274,7 +274,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The details.
     shared_ptr<vector<ListAuthorizedUsersResponseBody::Items>> items_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

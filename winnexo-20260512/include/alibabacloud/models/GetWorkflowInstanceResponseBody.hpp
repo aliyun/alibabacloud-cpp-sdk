@@ -116,7 +116,7 @@ namespace Models
     protected:
       // The number of visible nodes that have succeeded or been skipped.
       shared_ptr<int64_t> completedCount_ {};
-      // The total number of visible nodes in the current graph. This number is not fixed to six.
+      // The total number of visible nodes in the current graph, which is not fixed at six.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -196,7 +196,7 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital worker.
+      // The identifier of the handler or digital employee.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
@@ -284,7 +284,7 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital worker.
+      // The identifier of the handler or digital employee.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
@@ -485,15 +485,15 @@ namespace Models
     shared_ptr<string> collaborationGroupId_ {};
     // The creation time of the logical instance in ISO 8601 format.
     shared_ptr<string> createdAt_ {};
-    // The first active node. This value is null when the instance reaches a terminal state.
+    // The first active node. This value is null in the terminal state.
     shared_ptr<GetWorkflowInstanceResponseBody::CurrentNode> currentNode_ {};
-    // All active nodes. Parallel DAGs are supported.
+    // All active nodes, which support parallel DAGs.
     shared_ptr<vector<GetWorkflowInstanceResponseBody::CurrentNodes>> currentNodes_ {};
-    // The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+    // The time when the current plan reached the terminal state. This value is null if the plan has not ended.
     shared_ptr<string> endedAt_ {};
-    // The external initiator label. This label is not used for authentication.
+    // The external initiator label, which is not used for authentication.
     shared_ptr<string> initiator_ {};
-    // The stable logical instance ID. This ID does not change when the work item is restarted.
+    // The stable logical instance ID, which remains unchanged when the work item is restarted.
     shared_ptr<string> instanceId_ {};
     // The user-visible error description from the unified POP response wrapper.
     shared_ptr<string> message_ {};
@@ -509,11 +509,11 @@ namespace Models
     shared_ptr<string> reviewStatus_ {};
     // The revision number of the current physical plan.
     shared_ptr<int64_t> revision_ {};
-    // The current run ID. This ID changes after a restart.
+    // The current run ID, which changes after a restart.
     shared_ptr<string> runId_ {};
-    // The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+    // The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
     shared_ptr<string> runtimeStatus_ {};
-    // The time when the current plan node started for the first time. This value is null if the node has not been executed.
+    // The time when the current plan node was first started. This value is null if the node has not been executed.
     shared_ptr<string> startedAt_ {};
     // The runtime status version.
     shared_ptr<int64_t> stateVersion_ {};

@@ -134,11 +134,11 @@ namespace Models
 
 
       protected:
-        // The artifact ID.
+        // The ID of the artifact.
         shared_ptr<string> id_ {};
         // The reference data type.
         shared_ptr<string> kind_ {};
-        // The OpenAPI artifact access endpoint.
+        // The OpenAPI access URL for the artifact.
         shared_ptr<string> url_ {};
       };
 
@@ -261,11 +261,11 @@ namespace Models
 
 
     protected:
-      // The artifact ID.
+      // The ID of the artifact.
       shared_ptr<string> artifactId_ {};
       // The artifact key.
       shared_ptr<string> artifactKey_ {};
-      // The node attempt sequence number.
+      // The attempt sequence number of the node.
       shared_ptr<int64_t> attemptSeq_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
@@ -273,25 +273,25 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The node key.
       shared_ptr<string> nodeKey_ {};
-      // The plan ID.
+      // The ID of the plan.
       shared_ptr<string> planId_ {};
       // The reference information.
       shared_ptr<Items::Ref> ref_ {};
-      // The run ID.
+      // The ID of the run.
       shared_ptr<string> runId_ {};
       // The SHA-256 hash of the content.
       shared_ptr<string> sha256_ {};
-      // The artifact size in bytes.
+      // The size of the artifact in bytes.
       shared_ptr<int64_t> sizeBytes_ {};
       // The artifact summary.
       shared_ptr<string> summary_ {};
       // The artifact title.
       shared_ptr<string> title_ {};
-      // The session turn sequence number.
+      // The turn sequence number of the session.
       shared_ptr<int64_t> turnSeq_ {};
       // The artifact type.
       shared_ptr<string> type_ {};
-      // The work item ID.
+      // The ID of the work item.
       shared_ptr<string> workItemId_ {};
     };
 
@@ -339,9 +339,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The list of historical artifacts.
     shared_ptr<vector<ListWorkItemArtifactsResponseBody::Items>> items_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The total number of returned artifacts.
     shared_ptr<int64_t> totalCount_ {};

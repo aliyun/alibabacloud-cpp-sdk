@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the draft is actually revoked (true / false).
+    // Indicates whether the draft was actually reverted.
     // 
     // This parameter is required.
     shared_ptr<bool> reverted_ {};

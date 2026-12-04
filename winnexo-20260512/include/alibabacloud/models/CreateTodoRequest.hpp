@@ -134,9 +134,9 @@ namespace Models
 
 
       protected:
-        // The supplementary description of the option.
+        // The additional description of the option.
         shared_ptr<string> description_ {};
-        // The option text. This is a reference key.
+        // The text of the option. This is a reference key.
         // 
         // This parameter is required.
         shared_ptr<string> label_ {};
@@ -224,9 +224,9 @@ namespace Models
       shared_ptr<bool> allowCustom_ {};
       // The text for the custom input item.
       shared_ptr<string> customLabel_ {};
-      // The maximum length of the custom input.
+      // The maximum length of custom input.
       shared_ptr<int64_t> customMaxLength_ {};
-      // The placeholder for the custom input.
+      // The placeholder for custom input.
       shared_ptr<string> customPlaceholder_ {};
       // The maximum length for text questions.
       shared_ptr<int64_t> maxLength_ {};
@@ -234,11 +234,11 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> mode_ {};
-      // The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), supplementary description (description), and whether it is recommended (recommended).
+      // The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), additional description (description), and whether it is recommended (recommended).
       shared_ptr<vector<Questions::Options>> options_ {};
       // The placeholder for text questions.
       shared_ptr<string> placeholder_ {};
-      // The question text. This is a reference key and must be unique within the list.
+      // The text of the question. This is a reference key and must be unique within the list.
       // 
       // This parameter is required.
       shared_ptr<string> question_ {};
@@ -333,25 +333,25 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.
+    // The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> assigneeUserIds_ {};
     // The ID of the collaboration workspace. This parameter is optional.
     shared_ptr<string> collaborationGroupId_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The priority.
     shared_ptr<string> priority_ {};
-    // The list of questions.
+    // The list of questions. You can specify 1 to N questions.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateTodoRequest::Questions>> questions_ {};
-    // The source context. The value is passed through and stored in the database as-is without validation.
+    // The source context. The value is passed through and stored in the database as-is without verification.
     // 
     // This parameter is required.
     Darabonba::Json sourceContext_ {};
@@ -361,7 +361,7 @@ namespace Models
     shared_ptr<string> sourceType_ {};
     // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
-    // The title of the to-do item. The maximum length is 200 characters.
+    // The title of the to-do item. The title can be up to 200 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> title_ {};

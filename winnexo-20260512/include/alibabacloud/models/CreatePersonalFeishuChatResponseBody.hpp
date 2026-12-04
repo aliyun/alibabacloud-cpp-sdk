@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The group chat session ID.
+    // The group chat ID.
     shared_ptr<string> chatId_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -139,10 +139,10 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The source ID.
     shared_ptr<string> sourceId_ {};
-    // The signing status. Valid values:
-    // - CREATED: Created but not signed.
-    // - SUCCESS: Signed successfully.
-    // - STOP: Terminated.
+    // The subscription status. Valid values:
+    // - CREATED: Created but not subscribed.
+    // - SUCCESS: Subscribed.
+    // - STOP: Unsubscribed.
     shared_ptr<string> status_ {};
   };
 

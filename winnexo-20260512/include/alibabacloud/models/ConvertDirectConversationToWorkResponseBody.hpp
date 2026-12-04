@@ -153,7 +153,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The session conversion record ID.
     shared_ptr<string> conversionId_ {};
-    // The number of converted conversation turns.
+    // The number of converted session rounds.
     shared_ptr<int32_t> convertedRounds_ {};
     // The scope of the converted historical messages.
     shared_ptr<string> historyScope_ {};
@@ -161,7 +161,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Specifies whether retries are supported.
+    // Indicates whether retries are supported.
     shared_ptr<bool> retryable_ {};
     // The source session version identifier.
     shared_ptr<int64_t> sourceEpoch_ {};
@@ -171,7 +171,7 @@ namespace Models
     shared_ptr<string> status_ {};
     // The target work session ID.
     shared_ptr<string> targetSessionId_ {};
-    // The cutoff message sequence number for the conversion.
+    // The message sequence number up to which the conversion is performed.
     shared_ptr<int64_t> throughSequence_ {};
     // The work session mode.
     shared_ptr<string> workMode_ {};

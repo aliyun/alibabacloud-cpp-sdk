@@ -121,19 +121,19 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
     shared_ptr<string> code_ {};
-    // The OSS persistent storage path of the replacement file.
+    // The OSS persistence address of the replaced file.
     shared_ptr<string> filePath_ {};
-    // The OSS persistent storage path of the replacement file.
+    // The OSS persistence address of the replaced file.
     shared_ptr<string> filePublicUrl_ {};
-    // The file record ID of the replacement file.
+    // The record ID of the replaced file.
     shared_ptr<string> fileRecordId_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The image name.
     shared_ptr<string> name_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The data source ID.
     shared_ptr<string> sourceId_ {};

@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The last modified time in ISO 8601 format.
+    // The last modified time in ISO8601 format.
     shared_ptr<string> gmtModified_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

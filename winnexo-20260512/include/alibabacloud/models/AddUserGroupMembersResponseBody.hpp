@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The number of user group member relationships that were actually added.
+    // The actual number of user group member relationships added.
     shared_ptr<int64_t> affectedCount_ {};
     // The status code.
     shared_ptr<string> code_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of requested members before deduplication.
+    // **The number of requested members before deduplication.**
     shared_ptr<int64_t> requestedCount_ {};
-    // The ID of the target user group.
+    // **The ID of the target user group.**
     shared_ptr<string> userGroupId_ {};
   };
 

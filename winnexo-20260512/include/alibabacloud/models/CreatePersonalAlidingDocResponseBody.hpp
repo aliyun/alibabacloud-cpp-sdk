@@ -123,11 +123,11 @@ namespace Models
   protected:
     // The response code.
     shared_ptr<string> code_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
     // The publicly accessible URL of the AliDing online document.
     shared_ptr<string> filePublicUrl_ {};
-    // The timestamp when the customer group was created. Unit: milliseconds.
+    // The timestamp when the customer group was created, in milliseconds.
     shared_ptr<string> gmtCreate_ {};
     // The response message.
     shared_ptr<string> message_ {};
@@ -137,11 +137,10 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The unique ID on the business system side, which is the business ID.
+    // The unique identifier on the business system side, which is the business ID.
     shared_ptr<string> sourceId_ {};
     // The call status. Valid values:
-    // 
-    // - **PENDING**: Waiting for a receipt.
+    // - **PENDING**: Waiting for receipt.
     // - **SUCCESS**: Successful.
     // - **FAILED**: Failed.
     // - **TIMEOUT**: Timed out.

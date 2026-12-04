@@ -121,25 +121,25 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The profile picture URL.
+    // The avatar URL.
     shared_ptr<string> avatar_ {};
-    // The language preference: zh-CN or en-US.
+    // The language preference. Valid values: zh-CN and en-US.
     shared_ptr<string> languagePreference_ {};
     // The name.
     shared_ptr<string> name_ {};
-    // The user service description. Maximum length: 1000 characters.
+    // The user service description. Maximum length: 1,000 characters.
     shared_ptr<string> offering_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The user role description. This parameter is used when profileRole is set to Others. Maximum length: 100 characters.
     shared_ptr<string> profileRoleInfo_ {};
-    // The user self-introduction. Maximum length: 1000 characters.
+    // The user self-introduction. Maximum length: 1,000 characters.
     shared_ptr<string> selfIntroduction_ {};
-    // The ID of the effective tenant.
+    // The effective tenant ID.
     shared_ptr<string> tenantId_ {};
   };
 

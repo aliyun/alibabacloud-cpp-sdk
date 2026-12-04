@@ -385,11 +385,11 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The completion time (ISO 8601).
+    // The completion time (ISO8601).
     shared_ptr<string> completedAt_ {};
-    // The complete execution content.
+    // The full execution content.
     shared_ptr<string> content_ {};
-    // The ID of the actual session used for this task execution.
+    // The actual session ID used for this task execution.
     shared_ptr<string> conversationId_ {};
     // The creator.
     shared_ptr<string> creator_ {};
@@ -401,7 +401,7 @@ namespace Models
     shared_ptr<string> executionId_ {};
     // The list of output files.
     shared_ptr<vector<GetScheduledTaskExecutionDetailResponseBody::Files>> files_ {};
-    // The creation time (ISO 8601).
+    // The creation time (ISO8601).
     shared_ptr<string> gmtCreate_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
@@ -413,11 +413,11 @@ namespace Models
     shared_ptr<string> outputContent_ {};
     // The push status of the execution result.
     shared_ptr<string> pushResult_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of associated skill codes.
     shared_ptr<vector<string>> skillCodes_ {};
-    // The start time (ISO 8601).
+    // The start time (ISO8601).
     shared_ptr<string> startedAt_ {};
     // The execution status.
     shared_ptr<string> status_ {};

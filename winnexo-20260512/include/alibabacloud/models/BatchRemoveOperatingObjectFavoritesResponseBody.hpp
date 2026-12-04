@@ -99,7 +99,7 @@ namespace Models
       shared_ptr<bool> isFavorited_ {};
       // The ID of the aligned object, which is the target ID or KR ID.
       shared_ptr<string> objectId_ {};
-      // Indicates whether the request has been processed.
+      // Indicates whether the request is processed.
       shared_ptr<bool> processed_ {};
     };
 
@@ -181,13 +181,13 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The graph name.
+    // The name of the graph.
     shared_ptr<string> graphName_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The object type, such as customer. This parameter has a value when type is set to mention.
     shared_ptr<string> objectType_ {};
-    // The digital worker name, which is the name of the operating object. This parameter is optional.
+    // The name of the digital worker, which is the name of the operating object. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
     // The number of remaining favorited objects within the exact scope.
     shared_ptr<int64_t> remainingCount_ {};
@@ -195,7 +195,7 @@ namespace Models
     shared_ptr<int64_t> removedCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // **The number of requested members before deduplication.**
+    // **The number of requested items before deduplication.**
     shared_ptr<int64_t> requestedCount_ {};
     // The internal and external DingTalk user relationships that failed to be created.
     shared_ptr<vector<BatchRemoveOperatingObjectFavoritesResponseBody::Results>> results_ {};

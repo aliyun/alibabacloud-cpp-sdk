@@ -101,13 +101,13 @@ namespace Models
 
 
     protected:
-      // The business error code (i18n key) returned on failure.
+      // The business error code, which is an i18n key. This field is returned only when the operation fails.
       shared_ptr<string> errorCode_ {};
-      // The error description returned on failure, localized based on the request locale.
+      // The error description, internationalized based on the request locale. This field is returned only when the operation fails.
       shared_ptr<string> errorMessage_ {};
-      // The output detail ID.
+      // The ID of the output detail.
       shared_ptr<string> itemId_ {};
-      // The sourceId of the newly created resource, returned on success.
+      // The sourceId of the newly created resource. This field is returned only when the operation is successful.
       shared_ptr<string> sourceId_ {};
       // Indicates whether the operation is successful.
       shared_ptr<bool> success_ {};
@@ -146,13 +146,13 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* or InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
     shared_ptr<string> code_ {};
-    // The error description. This value is empty when the operation succeeds.
+    // The error description. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The per-record results, in the same order as the input itemIds. A failure of a single record does not affect other records.
+    // The results for each record, in the same order as the itemIds input parameter. The failure of a single record does not affect other records.
     shared_ptr<vector<SaveOutputFileToResourceResponseBody::Results>> results_ {};
   };
 

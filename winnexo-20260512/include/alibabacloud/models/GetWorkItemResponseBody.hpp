@@ -212,7 +212,7 @@ namespace Models
       shared_ptr<string> attachmentId_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
-      // The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
+      // The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
       shared_ptr<string> refUrl_ {};
       // The resource ID of the attachment.
       shared_ptr<string> resourceId_ {};
@@ -584,9 +584,9 @@ namespace Models
     shared_ptr<string> acceptanceCriteria_ {};
     // The applied status version.
     shared_ptr<int64_t> appliedStatusVersion_ {};
-    // The list of input attachments.
+    // The list of attachments.
     shared_ptr<vector<GetWorkItemResponseBody::Attachments>> attachments_ {};
-    // The business status (seven states).
+    // The business status, which consists of seven states.
     shared_ptr<string> businessStatus_ {};
     // Indicates whether the caller can delete the work item.
     shared_ptr<bool> canDelete_ {};
@@ -602,13 +602,13 @@ namespace Models
     shared_ptr<string> collaborationGroupId_ {};
     // The list of user IDs of the collaborators.
     shared_ptr<vector<int64_t>> collaboratorUserIds_ {};
-    // The ID of the associated session.
+    // The ID of the associated conversation.
     shared_ptr<string> conversationId_ {};
     // The creation time, in ISO 8601 format.
     shared_ptr<string> createdAt_ {};
     // The user ID of the creator.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The creation source. Valid values: DEFAULT, TASK.
+    // The creation source. Valid values: DEFAULT and TASK.
     shared_ptr<string> creationType_ {};
     // The ID of the current physical plan.
     shared_ptr<string> currentPlanId_ {};
@@ -628,7 +628,7 @@ namespace Models
     shared_ptr<string> itemType_ {};
     // The time when the work item last entered the processing state, in ISO 8601 format.
     shared_ptr<string> lastProcessingAt_ {};
-    // Indicates whether it is a legacy free exploration topic.
+    // Indicates whether the work item is a legacy free exploration topic during the compatibility period.
     shared_ptr<bool> legacyTopic_ {};
     // The list of user IDs of the visible members.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
@@ -638,7 +638,7 @@ namespace Models
     shared_ptr<string> modifiedAt_ {};
     // The user ID of the owner.
     shared_ptr<int64_t> ownerUserId_ {};
-    // The personal pin status for the caller.
+    // The pin status for the caller.
     shared_ptr<bool> pinned_ {};
     // The priority.
     shared_ptr<string> priority_ {};
@@ -664,15 +664,15 @@ namespace Models
     shared_ptr<string> triggerTimezone_ {};
     // The trigger time of the task, in ISO 8601 format.
     shared_ptr<string> triggeredAt_ {};
-    // The optimistic version number.
+    // The optimistic lock version number.
     shared_ptr<int64_t> version_ {};
     // The visibility scope.
     shared_ptr<string> visibility_ {};
-    // The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
+    // The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
     shared_ptr<string> visibilitySource_ {};
     // The ID of the work item.
     shared_ptr<string> workItemId_ {};
-    // The four-state projection of the workflow status.
+    // The workflow status projection, which consists of four states.
     shared_ptr<string> workflowStatus_ {};
     // The list of IDs of the bound workflow templates.
     shared_ptr<vector<string>> workflowTemplateIds_ {};

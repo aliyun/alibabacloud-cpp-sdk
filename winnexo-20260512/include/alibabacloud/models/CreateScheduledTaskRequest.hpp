@@ -191,13 +191,13 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The file format, such as Excel or CSV.
         shared_ptr<string> fileFormat_ {};
-        // The name of the digital employee (the name of the operating object, optional).
+        // The name of the digital employee, which is the name of the operating object. This parameter is optional.
         shared_ptr<string> operatingObjectName_ {};
-        // The type of the file receiver. Valid values:
+        // The type of the file recipient. Valid values:
         // 
         // - 0: Private chat.
         // - 1: Group chat.
-        // - 2: DingTalk Drive.
+        // - 2: DingDrive.
         // - 3: Document.
         shared_ptr<string> receiverType_ {};
       };
@@ -242,14 +242,14 @@ namespace Models
 
 
     protected:
-      // The periodic training information. The cron syntax is used (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.
+      // The periodic training information in cron syntax (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.
       shared_ptr<string> cron_ {};
       // The language. Valid values:
       // 
       // - zh_CN: Chinese. This is the default value.
       // - en_US: English.
       shared_ptr<string> language_ {};
-      // The list of task push channels. If this parameter is empty or no channel is enabled, no push is performed.
+      // The list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.
       shared_ptr<vector<TriggerConfig::PushConfig>> pushConfig_ {};
       // The time zone.
       shared_ptr<string> timezone_ {};
@@ -460,10 +460,10 @@ namespace Models
         shared_ptr<string> mentionType_ {};
         // The name.
         shared_ptr<string> name_ {};
-        // The object ID. Pass the project task ID.
+        // The object ID. Set this parameter to the project task ID.
         // 
-        // - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API to obtain the taskId.
-        // - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API to obtain the taskId.
+        // - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API operation to obtain the taskId.
+        // - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API operation to obtain the taskId.
         shared_ptr<string> objectId_ {};
         // The relationship type. Valid values:
         // - crm_customer: Enterprise customer.
@@ -604,17 +604,17 @@ namespace Models
     protected:
       // The card callback content.
       shared_ptr<string> content_ {};
-      // Specifies whether to enable the feature.
+      // Specifies whether the feature is enabled.
       shared_ptr<bool> enabled_ {};
       // The name.
       shared_ptr<string> name_ {};
-      // The ID of the recommended item. The value can be a **feedId** or a mini-app ID.
+      // The ID of the recommended item, which can be a **feedId** or a micro-application ID.
       shared_ptr<string> objectId_ {};
       // The saved customer type.
       shared_ptr<string> objectType_ {};
       // The skill code. This parameter has a value when type is set to skill.
       shared_ptr<string> skillCode_ {};
-      // The billing type. Currently, only fixed is supported.
+      // The billing type. Only fixed is supported.
       shared_ptr<string> type_ {};
     };
 
@@ -708,12 +708,12 @@ namespace Models
       shared_ptr<bool> enabled_ {};
       // The name.
       shared_ptr<string> name_ {};
-      // The object ID. Pass the project task ID.
+      // The object ID. Set this parameter to the project task ID.
       // 
-      // - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API to obtain the taskId.
-      // - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API to obtain the taskId.
+      // - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API operation to obtain the taskId.
+      // - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API operation to obtain the taskId.
       shared_ptr<string> objectId_ {};
-      // The object type. Set the value to task, which indicates a project task.
+      // The object type. Set this parameter to the fixed value task, which indicates a project task.
       shared_ptr<string> objectType_ {};
       // The skill code. This parameter has a value when type is set to skill.
       shared_ptr<string> skillCode_ {};
@@ -858,11 +858,11 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；创建缺省为 none，固定模型可保存但不生效
+    // The AUTO preference. Valid values: none (default), performance (performance first), and credit (cost first). The default value upon creation is none. This parameter can be saved for fixed models but does not take effect.
     shared_ptr<string> autoPreference_ {};
-    // The ID of the associated collaboration group (such as cg_101). If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+    // The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
     shared_ptr<string> collaborationGroupId_ {};
     // The description of the to-do card type.
     shared_ptr<vector<CreateScheduledTaskRequest::Description>> description_ {};
@@ -876,9 +876,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The output conversation mode. Default value: NEW_CONVERSATION.
     shared_ptr<string> outputMode_ {};
@@ -888,11 +888,11 @@ namespace Models
     shared_ptr<CreateScheduledTaskRequest::TaskDetail> taskDetail_ {};
     // The ID of the effective tenant.
     shared_ptr<string> tenantId_ {};
-    // The trigger configuration of the scheduled task. triggerMode supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, cron must be specified. timezone and language are injected by the server, and the client does not need to pass them. pushConfig is the list of task push channels. If it is empty or no channel is enabled, no push is performed.
+    // The trigger configuration of the scheduled task. The triggerMode parameter supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, the cron parameter must be specified. The timezone and language parameters are injected by the server, and the client does not need to pass them. The pushConfig parameter is the list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.
     shared_ptr<CreateScheduledTaskRequest::TriggerConfig> triggerConfig_ {};
-    // The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.
+    // The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This parameter is ignored for personal tasks.
     shared_ptr<string> visibility_ {};
-    // The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This field is ignored for personal tasks.
+    // The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This parameter is ignored for personal tasks.
     shared_ptr<vector<string>> visibleMemberUserIds_ {};
   };
 

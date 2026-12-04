@@ -96,9 +96,9 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The username.
+    // The user name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
@@ -110,7 +110,7 @@ namespace Models
     shared_ptr<string> sourceId_ {};
     // The source type of the dictionary file. Valid values:
     // - OSS: Object Storage Service (OSS).
-    // - ORIGIN: retains the previously uploaded dictionary.
+    // - ORIGIN: The previously uploaded dictionary is retained.
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};

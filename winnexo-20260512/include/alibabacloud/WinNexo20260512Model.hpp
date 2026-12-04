@@ -206,6 +206,12 @@
 #include <alibabacloud/models/CreateWorkflowTemplateDraftVersionRequest.hpp>
 #include <alibabacloud/models/CreateWorkflowTemplateDraftVersionResponseBody.hpp>
 #include <alibabacloud/models/CreateWorkflowTemplateDraftVersionResponse.hpp>
+#include <alibabacloud/models/DeleteAgentRequest.hpp>
+#include <alibabacloud/models/DeleteAgentResponseBody.hpp>
+#include <alibabacloud/models/DeleteAgentResponse.hpp>
+#include <alibabacloud/models/DeleteAgentSessionRequest.hpp>
+#include <alibabacloud/models/DeleteAgentSessionResponseBody.hpp>
+#include <alibabacloud/models/DeleteAgentSessionResponse.hpp>
 #include <alibabacloud/models/DeleteAppResourcePermissionsRequest.hpp>
 #include <alibabacloud/models/DeleteAppResourcePermissionsShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteAppResourcePermissionsResponseBody.hpp>
@@ -452,6 +458,9 @@
 #include <alibabacloud/models/ListGroupDirectoryShrinkRequest.hpp>
 #include <alibabacloud/models/ListGroupDirectoryResponseBody.hpp>
 #include <alibabacloud/models/ListGroupDirectoryResponse.hpp>
+#include <alibabacloud/models/ListImGroupConversationMessagesRequest.hpp>
+#include <alibabacloud/models/ListImGroupConversationMessagesResponseBody.hpp>
+#include <alibabacloud/models/ListImGroupConversationMessagesResponse.hpp>
 #include <alibabacloud/models/ListInstanceNodesRequest.hpp>
 #include <alibabacloud/models/ListInstanceNodesResponseBody.hpp>
 #include <alibabacloud/models/ListInstanceNodesResponse.hpp>
@@ -461,6 +470,9 @@
 #include <alibabacloud/models/ListKnowledgeBaseSourcesByObjectRequest.hpp>
 #include <alibabacloud/models/ListKnowledgeBaseSourcesByObjectResponseBody.hpp>
 #include <alibabacloud/models/ListKnowledgeBaseSourcesByObjectResponse.hpp>
+#include <alibabacloud/models/ListManagedAgentsRequest.hpp>
+#include <alibabacloud/models/ListManagedAgentsResponseBody.hpp>
+#include <alibabacloud/models/ListManagedAgentsResponse.hpp>
 #include <alibabacloud/models/ListOperatingObjectFavoritesRequest.hpp>
 #include <alibabacloud/models/ListOperatingObjectFavoritesResponseBody.hpp>
 #include <alibabacloud/models/ListOperatingObjectFavoritesResponse.hpp>

@@ -195,25 +195,25 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The task creation time in ISO 8601 format.
+    // The time when the task was created. The time is in the ISO 8601 format.
     shared_ptr<string> createdAt_ {};
     // The error code. This parameter is returned only when the status is Failed.
     shared_ptr<string> errorCode_ {};
     // The error description. This parameter is returned only when the status is Failed.
     shared_ptr<string> errorMessage_ {};
-    // The task end time in ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
+    // The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
     shared_ptr<string> finishedAt_ {};
     // The list of execution logs. This parameter is returned only when IncludeLogs is set to true.
     shared_ptr<vector<Darabonba::Json>> logs_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // The progress percentage. This parameter is meaningful only when the status is Running.
+    // The progress percentage. This parameter is valid only when the status is Running.
     shared_ptr<int64_t> progress_ {};
     // The progress description.
     shared_ptr<string> progressMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.
+    // The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.
     Darabonba::Json result_ {};
     // The ID of the asynchronous task.
     shared_ptr<string> runId_ {};
@@ -221,7 +221,7 @@ namespace Models
     shared_ptr<string> skillCode_ {};
     // The skill name.
     shared_ptr<string> skillName_ {};
-    // The task start time in ISO 8601 format.
+    // The time when the task started. The time is in the ISO 8601 format.
     shared_ptr<string> startedAt_ {};
     // The execution status. Valid values: Running, Succeeded, Failed, and Cancelled.
     shared_ptr<string> status_ {};

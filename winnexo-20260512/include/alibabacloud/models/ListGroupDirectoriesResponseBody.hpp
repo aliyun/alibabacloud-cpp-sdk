@@ -114,15 +114,15 @@ namespace Models
     protected:
       // The directory description.
       shared_ptr<string> description_ {};
-      // The directory ID, including the query root itself and its descendants.
+      // The directory ID, which includes the queried root directory and its descendants.
       shared_ptr<string> directoryId_ {};
-      // The original directory type. The value is GROUP for physical directories in the space. Referenced directories retain their original type.
+      // The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
       shared_ptr<string> directoryType_ {};
       // The directory name.
       shared_ptr<string> name_ {};
-      // The parent directory ID. This value is empty for the internal root of the space.
+      // The parent directory ID. This value is empty for the internal root directory of the workspace.
       shared_ptr<string> parentDirectoryId_ {};
-      // Indicates whether the directory is a read-only referenced directory. A value of false still requires creator or administrator permissions to modify the directory. The internal root is always unmodifiable.
+      // Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
       shared_ptr<bool> readOnly_ {};
     };
 
@@ -168,13 +168,13 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The query root itself and all its descendant directories, including visible referenced directories in the space. The results are not paginated.
+    // The root directory and all its descendant directories, including visible referenced directories in the workspace. The results are not paginated.
     shared_ptr<vector<ListGroupDirectoriesResponseBody::Directories>> directories_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of returned directories, which equals the length of the directories array.
+    // The number of returned directories, which is equal to the length of the directories array.
     shared_ptr<int64_t> totalCount_ {};
   };
 

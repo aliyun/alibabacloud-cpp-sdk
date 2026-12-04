@@ -141,17 +141,17 @@ namespace Models
     shared_ptr<string> code_ {};
     // The ID of the collaboration workspace to which the work item belongs.
     shared_ptr<string> collaborationGroupId_ {};
-    // The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.
+    // The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
     shared_ptr<string> conversationId_ {};
-    // The user ID of the creator on the platform.
+    // The platform user ID of the creator.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The work item mode. The value is fixed to FREE_EXPLORATION.
+    // The work item mode. The value is fixed as FREE_EXPLORATION.
     shared_ptr<string> itemType_ {};
-    // The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
+    // The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The title of the work item.
     shared_ptr<string> title_ {};

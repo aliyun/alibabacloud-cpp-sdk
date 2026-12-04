@@ -105,19 +105,19 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The task creation time in ISO 8601 UTC format.
+    // The time when the task was created, in ISO 8601 UTC format.
     shared_ptr<string> createdAt_ {};
     // The prompt message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The asynchronous task ID, used for querying with getSkillRun.
+    // The asynchronous task ID, which is used to query the task by calling getSkillRun.
     shared_ptr<string> runId_ {};
-    // The skill code that was actually executed.
+    // The code of the executed skill.
     shared_ptr<string> skillCode_ {};
     // The skill name.
     shared_ptr<string> skillName_ {};
-    // The task status. Returns Running immediately upon submission.
+    // The task status. The value Running is returned immediately upon submission.
     shared_ptr<string> status_ {};
   };
 

@@ -114,21 +114,21 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The text content. This is used for the CONTENT type.
+    // The text content. This parameter is used for the CONTENT type.
     shared_ptr<string> content_ {};
-    // The file name extension. This is used for the OSS_IMM type.
+    // The file name extension. This parameter is used for the OSS_IMM type.
     shared_ptr<string> fileExt_ {};
-    // The file name. This is used for the OSS_IMM type.
+    // The file name. This parameter is used for the OSS_IMM type.
     shared_ptr<string> fileName_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, CONTENT.
+    // The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.
     shared_ptr<string> previewType_ {};
-    // The preview URL. This is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
+    // The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
     shared_ptr<string> previewUrl_ {};
-    // The public download URL of the file.
+    // The public download URL, which is the URL of the downloadable file.
     shared_ptr<string> publicUrl_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // The status code. SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
-    // The graph name. You can call listGraphs to obtain the value.
+    // The name of the graph. You can call listGraphs to obtain the graph name.
     shared_ptr<string> graphName_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The object type, such as customer. This parameter has a value when type is set to mention.
     shared_ptr<string> objectType_ {};
-    // The digital employee name (operating object name, optional).
+    // The name of the digital employee, which is the name of the operating object. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
-    // The number of remaining followed objects within the specified scope.
+    // The number of remaining subscribed objects in the exact scope.
     shared_ptr<int64_t> remainingCount_ {};
-    // The number of physical follow records that were actually deleted.
+    // The number of physical subscription records that are actually deleted.
     shared_ptr<int64_t> removedCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the remaining record count has been verified as zero within the same transaction.
+    // Specifies whether the remaining records have been verified to be zero within the same transaction.
     shared_ptr<bool> verified_ {};
   };
 

@@ -174,11 +174,11 @@ namespace Models
       shared_ptr<string> displayType_ {};
       // The custom effective end time.
       shared_ptr<string> effectiveEnd_ {};
-      // The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the announcement takes effect immediately.
+      // The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
       shared_ptr<string> effectiveStart_ {};
-      // The task priority.
+      // The priority of the free task.
       // 
-      // - Use the default priority of the project, as shown in the following figure. The default priority values are as follows:
+      // - Use the default priority of the project, as shown in the following figure. The default priorities are as follows:
       // 
       //      - **-10**: Low. This is the default value.
       // 
@@ -190,17 +190,17 @@ namespace Models
       // 
       // ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
       // 
-      // - Custom priority, as shown in the following figure, with an additional "Generally urgent" level.
+      // - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
       // 
-      // The actual value of this parameter is subject to the API response. A higher priority corresponds to a larger value.
+      // The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
       // 
       // ![](https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png)
       shared_ptr<string> priority_ {};
       // The publish time in ISO 8601 format.
       shared_ptr<string> publishedAt_ {};
-      // The task status. Running is returned upon submission.
+      // The task status. A value of Running is returned immediately after submission.
       shared_ptr<string> status_ {};
-      // The meeting title.
+      // The title of the scheduled meeting.
       shared_ptr<string> title_ {};
     };
 
@@ -259,7 +259,7 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
     shared_ptr<string> code_ {};
     // The list of MCP cards.
     shared_ptr<vector<ListActiveAnnouncementsResponseBody::Items>> items_ {};
@@ -267,7 +267,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The page number, starting from 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

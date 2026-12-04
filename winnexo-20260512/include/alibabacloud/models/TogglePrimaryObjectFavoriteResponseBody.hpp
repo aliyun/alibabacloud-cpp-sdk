@@ -96,9 +96,9 @@ namespace Models
     protected:
       // Indicates whether the object is followed after the operation.
       shared_ptr<bool> isFavorited_ {};
-      // The description of the status code.
+      // The status code description.
       shared_ptr<string> message_ {};
-      // The ID of the aligned object: target ID or KR ID.
+      // The ID of the aligned object, which is the objective ID or KR ID.
       shared_ptr<string> objectId_ {};
       // Indicates whether the operation is successful.
       shared_ptr<bool> success_ {};
@@ -146,9 +146,9 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The total number of follows by the user for the specified object type.
+    // The total number of follows for the user for this object type.
     shared_ptr<int64_t> favoriteCount_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

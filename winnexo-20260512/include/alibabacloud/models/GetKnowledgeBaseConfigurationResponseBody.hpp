@@ -97,19 +97,19 @@ namespace Models
 
 
   protected:
-    // 是否开启后续内容更新的 AI 版本摘要
+    // Specifies whether to enable the AI version summary for subsequent content updates. If this parameter was not configured historically, false is returned.
     shared_ptr<bool> changeRecordEnabled_ {};
-    // 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+    // The business status code. A value of 200 indicates success. If the call fails, a specific business error code is returned.
     shared_ptr<string> code_ {};
-    // 企业知识库根目录 ID
+    // The business ID of the root directory for the enterprise knowledge base. Subsequent configuration operations use this ID.
     shared_ptr<string> directoryId_ {};
-    // 错误描述，成功时为 success
+    // The response message. The value is success if the call is successful. If the call fails, this parameter describes the cause of the error.
     shared_ptr<string> message_ {};
-    // 数字员工可见模式；历史未显式设置 ALL 的配置按 SPECIFIED 返回
+    // The digital employee association mode. A value of ALL indicates that the knowledge base is visible to all digital employees. A value of SPECIFIED indicates that the knowledge base is associated based on an explicit list. If ALL was not explicitly configured historically, SPECIFIED is returned. You cannot infer the mode solely based on whether the list is empty.
     shared_ptr<string> ooVisibilityMode_ {};
-    // 显式关联的数字员工名称；ALL 返回空数组，SPECIFIED 空数组表示没有关联员工
+    // The internal names of the explicitly associated digital employees. The names are deduplicated and sorted. If the mode is ALL, an empty array is returned. If the mode is SPECIFIED, an empty array indicates that no employees are associated.
     shared_ptr<vector<string>> operatingObjectNames_ {};
-    // 请求追踪 ID
+    // The request tracking ID. You can use this ID to troubleshoot issues related to this call.
     shared_ptr<string> requestId_ {};
   };
 

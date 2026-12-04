@@ -86,15 +86,15 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The knowledge graph name.
+    // The graph name.
     shared_ptr<string> graphName_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The version.
     shared_ptr<string> schemaVersion_ {};
-    // The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.
+    // The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
     // 
     // This parameter is required.
     shared_ptr<string> yamlEdit_ {};

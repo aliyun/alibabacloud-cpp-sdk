@@ -149,13 +149,13 @@ namespace Models
 
 
     protected:
-      // The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.
+      // The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.
       shared_ptr<string> activeVersion_ {};
-      // The business description of the graph. An empty string is returned if this parameter is not configured.
+      // The business description of the graph. If not configured, an empty string is returned.
       shared_ptr<string> businessProfile_ {};
       // The display name of the tool.
       shared_ptr<string> displayName_ {};
-      // The graph name.
+      // The name of the graph.
       // 
       // This parameter is required.
       shared_ptr<string> graphName_ {};
@@ -163,23 +163,23 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> graphStatus_ {};
-      // Indicates whether the graph contains a draft.
+      // Specifies whether a draft is included.
       // 
       // This parameter is required.
       shared_ptr<bool> hasDraft_ {};
-      // Indicates whether this is the default group.
+      // Specifies whether it is the default group.
       // 
       // This parameter is required.
       shared_ptr<bool> isDefault_ {};
-      // The number of object types. The value falls back to 0 if parsing fails.
+      // The number of object_type objects. If parsing fails, the default value is 0.
       // 
       // This parameter is required.
       shared_ptr<int64_t> objectTypeCount_ {};
-      // The number of relations. The value falls back to 0 if parsing fails.
+      // The number of relations. If parsing fails, the default value is 0.
       // 
       // This parameter is required.
       shared_ptr<int64_t> relationCount_ {};
-      // The list of semantic tags. An empty array [] is returned if this parameter is not configured.
+      // The list of semantic tags. If not configured, an empty array [] is returned.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> semanticTags_ {};
@@ -222,7 +222,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The location clustering.
     shared_ptr<vector<ListGraphSchemasResponseBody::Items>> items_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The array of answer values.
     shared_ptr<string> code_ {};
-    // The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.
+    // The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.
     shared_ptr<string> completedAt_ {};
     // The user ID of the user who completed the task.
     shared_ptr<string> completedByUserId_ {};
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status after submission. The value is always COMPLETED.
     shared_ptr<string> status_ {};
-    // The answer array. The original text of the question must align with the to-do question.
+    // The answer array. The original text of the question must align with the to-do task question.
     shared_ptr<string> todoId_ {};
   };
 

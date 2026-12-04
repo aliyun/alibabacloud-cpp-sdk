@@ -129,7 +129,7 @@ namespace Models
 
 
       protected:
-        // The name of the tool.
+        // The tool name.
         shared_ptr<string> name_ {};
         // The tool type, such as SKILL or MCP.
         shared_ptr<string> type_ {};
@@ -282,43 +282,43 @@ namespace Models
 
 
     protected:
-      // The ID of the node attempt.
+      // The node attempt ID.
       shared_ptr<string> attemptId_ {};
-      // The sequence number of the node attempt, starting from 1.
+      // The node attempt sequence number, starting from 1.
       shared_ptr<int64_t> attemptSeq_ {};
-      // The ID of the executor.
+      // The executor ID.
       shared_ptr<string> executorId_ {};
-      // The name of the executor.
+      // The executor name.
       shared_ptr<string> executorName_ {};
       // The executor type, such as AGENT or HUMAN.
       shared_ptr<string> executorType_ {};
-      // The end time of the node, in ISO 8601 format.
+      // The end time of the node, in ISO8601 format.
       shared_ptr<string> finishedAt_ {};
       // The node key.
       shared_ptr<string> nodeKey_ {};
-      // The name of the node.
+      // The node name.
       shared_ptr<string> nodeName_ {};
       // The node status, such as COMPLETED or FAILED.
       shared_ptr<string> nodeStatus_ {};
       // The ID of the associated physical plan.
       shared_ptr<string> planId_ {};
-      // The execution result of the node, as a JSON object.
+      // The node execution result, as a JSON object.
       Darabonba::Json result_ {};
-      // The content of the execution summary. This field is empty if the summary is not generated.
+      // The body of the run summary. This field is empty if the summary is not generated.
       Darabonba::Json runSummary_ {};
-      // The reason for the execution summary failure. This field is empty if the generation is successful.
+      // The reason for the run summary failure. This field is empty if the generation is successful.
       shared_ptr<string> runSummaryError_ {};
-      // The generation time of the execution summary, in ISO 8601 format.
+      // The generation time of the run summary, in ISO8601 format.
       shared_ptr<string> runSummaryGeneratedAt_ {};
-      // The list of data sources referenced in the execution summary.
+      // The list of data sources referenced by the run summary.
       shared_ptr<vector<Darabonba::Json>> runSummarySources_ {};
-      // The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.
+      // The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.
       shared_ptr<string> runSummaryStatus_ {};
-      // The list of tools used in the execution summary.
+      // The list of tools used by the run summary.
       shared_ptr<vector<Items::RunSummaryTools>> runSummaryTools_ {};
-      // The start time of the node, in ISO 8601 format.
+      // The start time of the node, in ISO8601 format.
       shared_ptr<string> startedAt_ {};
-      // The sequence number of the node turn, starting from 1.
+      // The node turn sequence number, starting from 1.
       shared_ptr<int64_t> turnSeq_ {};
     };
 
@@ -357,7 +357,7 @@ namespace Models
   protected:
     // The common business status code.
     shared_ptr<string> code_ {};
-    // The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.
+    // The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.
     shared_ptr<vector<GetWorkItemRunSummariesResponseBody::Items>> items_ {};
     // The common error description.
     shared_ptr<string> message_ {};

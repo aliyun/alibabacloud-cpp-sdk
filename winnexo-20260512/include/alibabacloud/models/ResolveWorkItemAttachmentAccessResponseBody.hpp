@@ -81,9 +81,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The expiration time of the URL in ISO 8601 format.
     shared_ptr<string> expiresAt_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

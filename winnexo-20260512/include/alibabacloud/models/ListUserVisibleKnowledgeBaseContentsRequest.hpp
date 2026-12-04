@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If you specify this parameter, the operation is executed with the user identity specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The directory ID.
     // 
@@ -138,9 +138,9 @@ namespace Models
     shared_ptr<string> directoryId_ {};
     // The search keyword. Fuzzy search on version names is supported.
     shared_ptr<string> keyword_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The page number.
     shared_ptr<int64_t> page_ {};
@@ -148,15 +148,15 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The field by which to sort the returned results. Valid values:
     // 
-    // - event_time: the event creation time
-    // - event_execute_start_time: the event execution start time
-    // - event_execute_finish_time: the event execution completion time
+    // - event_time: the creation time of the event
+    // - event_execute_start_time: the execution start time of the event
+    // - event_execute_finish_time: the completion time of the event
     shared_ptr<string> sortField_ {};
-    // Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.
+    // Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
     shared_ptr<string> sortOrder_ {};
     // The list of service source types.
     shared_ptr<string> sourceTypes_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
+    // The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
     shared_ptr<string> tenantId_ {};
   };
 

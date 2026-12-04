@@ -102,7 +102,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The data source ID.
     // 
@@ -112,7 +112,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};
-    // The data source status after re-parsing.
+    // The data source status after reparsing.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

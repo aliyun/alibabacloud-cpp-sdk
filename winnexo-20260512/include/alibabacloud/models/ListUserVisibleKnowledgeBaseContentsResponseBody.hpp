@@ -189,7 +189,7 @@ namespace Models
       protected:
         // The ID of the Ray job.
         shared_ptr<string> submissionId_ {};
-        // The user ID of the timesheet submitter.
+        // The user ID of the submitter.
         shared_ptr<int64_t> submitterId_ {};
         // The name of the submitter.
         shared_ptr<string> submitterName_ {};
@@ -384,7 +384,7 @@ namespace Models
       shared_ptr<string> itemId_ {};
       // The item type.
       shared_ptr<string> itemType_ {};
-      // Indicates whether the resource has a pending knowledge base submission record.
+      // Indicates whether the resource has a pending knowledge base submission record for approval.
       shared_ptr<bool> kbSubmissionPending_ {};
       // The name of the modifier.
       shared_ptr<string> modifierName_ {};
@@ -392,9 +392,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The object bindings.
       shared_ptr<vector<Darabonba::Json>> objectBindings_ {};
-      // The visibility mode of the knowledge base for digital employees.
+      // The visibility mode of the knowledge base for digital workers.
       shared_ptr<string> ooVisibilityMode_ {};
-      // Indicates whether the item is read-only.
+      // Indicates whether the resource is read-only.
       shared_ptr<bool> readOnly_ {};
       // The sharing information.
       shared_ptr<vector<Items::ShareInfos>> shareInfos_ {};
@@ -473,7 +473,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The list of skill cards.
     shared_ptr<vector<ListUserVisibleKnowledgeBaseContentsResponseBody::Items>> items_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The page number. Default value: 1. The pages start from page 1.
     shared_ptr<int64_t> page_ {};

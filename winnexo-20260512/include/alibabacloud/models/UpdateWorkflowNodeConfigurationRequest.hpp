@@ -88,11 +88,11 @@ namespace Models
 
 
     protected:
-      // The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+      // The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
       // 
       // This parameter is required.
       shared_ptr<string> id_ {};
-      // The executor type. Valid values: USER (a human user) and AGENT (a digital worker).
+      // The type of the executor. Valid values: USER for a human user and AGENT for a digital worker.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -183,13 +183,13 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The ID of the collaboration workspace.
+    // The collaboration workspace ID.
     // 
     // This parameter is required.
     shared_ptr<string> collaborationGroupId_ {};
-    // The executor of the node. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored. You must modify at least one of the owner, model, or executor.
+    // The executor of the node. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored. You must modify at least one of the owner, model, and executor.
     shared_ptr<UpdateWorkflowNodeConfigurationRequest::Executor> executor_ {};
     // The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
     // 
@@ -199,15 +199,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The model mode. The quick value is normalized to standard. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored.
+    // The model mode. The value quick is normalized to standard. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored.
     shared_ptr<string> model_ {};
     // The key of the business node.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The list of user IDs for the node owners. The value must be a non-empty array of positive integers. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored.
     shared_ptr<vector<int64_t>> responsibleUserIds_ {};

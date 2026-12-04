@@ -194,31 +194,31 @@ namespace Models
 
 
     protected:
-      // 任务账单标识
+      // The bill ID corresponding to the task. The presence of a bill ID does not indicate that the deduction is complete.
       shared_ptr<string> billingId_ {};
-      // 任务计费状态
+      // The billing status of the task, such as PENDING (settlement is not complete) and ENDED (the billing process has ended). This status is returned separately from the task execution status.
       shared_ptr<string> billingStatus_ {};
-      // 任务执行状态
+      // The execution status of the task, such as QUEUED (queued), RUNNING (running), SUCCEEDED (succeeded), and FAILED (failed). Evaluate the build result based on the task status. A successful configuration save does not indicate a successful task.
       shared_ptr<string> executionStatus_ {};
-      // 任务创建时间，ISO 8601 格式
+      // The creation time of the task in ISO 8601 format.
       shared_ptr<string> gmtCreate_ {};
-      // 任务更新时间，ISO 8601 格式
+      // The update time of the task in ISO 8601 format.
       shared_ptr<string> gmtModified_ {};
-      // 最近一次任务错误
+      // The description of the most recent task error. This value is empty if no errors occurred.
       shared_ptr<string> lastError_ {};
-      // 任务操作类型
+      // The operation type of the smart index task. Valid values: full (full build) and incremental (incremental update).
       shared_ptr<string> operation_ {};
-      // 任务执行进度
+      // The execution progress reported by the task. This value is empty if the task has not yet provided progress.
       shared_ptr<int64_t> progress_ {};
-      // 任务结果上报状态
+      // The reporting status of the task result, such as pending (waiting to be reported) and not_required (no reporting required).
       shared_ptr<string> reportStatus_ {};
-      // 是否复用已有任务
+      // Specifies whether an existing task is reused. The value is false if no task is reused.
       shared_ptr<bool> reused_ {};
-      // 任务业务标识
+      // The business ID of the smart index task.
       shared_ptr<string> taskKey_ {};
-      // 任务触发类型
+      // The trigger type of the task. Valid values: manual (manually triggered) and scheduled (triggered by an automatic plan). The build task generated upon initial enabling uses manual.
       shared_ptr<string> triggerType_ {};
-      // 用量统计是否完成
+      // Specifies whether the task usage statistics are complete. This is independent of the task execution status and billing status.
       shared_ptr<bool> usageComplete_ {};
     };
 
@@ -269,11 +269,11 @@ namespace Models
 
 
     protected:
-      // Cron 表达式；空表示手动执行
+      // The current five-part cron expression for the automatic execution plan. An empty value indicates manual execution.
       shared_ptr<string> cronExpression_ {};
-      // 下次计划执行时间，ISO 8601 格式
+      // The next scheduled execution time in ISO 8601 format. This value is empty if no automatic plan is configured.
       shared_ptr<string> nextRunAt_ {};
-      // 计划使用的 IANA 时区
+      // The IANA time zone name for the execution plan. The default value is Asia/Shanghai if not configured.
       shared_ptr<string> timezone_ {};
     };
 
@@ -330,7 +330,7 @@ namespace Models
 
 
       protected:
-        // 产物资源业务 ID
+        // The business ID of the topic overview resource.
         shared_ptr<string> sourceId_ {};
       };
 
@@ -362,7 +362,7 @@ namespace Models
 
 
       protected:
-        // 产物资源业务 ID
+        // The business ID of the topic graph resource.
         shared_ptr<string> sourceId_ {};
       };
 
@@ -394,7 +394,7 @@ namespace Models
 
 
       protected:
-        // 产物目录业务 ID
+        // The business ID of the topic cards artifact directory.
         shared_ptr<string> directoryId_ {};
       };
 
@@ -426,7 +426,7 @@ namespace Models
 
 
       protected:
-        // 产物资源业务 ID
+        // The business ID of the knowledge insights resource.
         shared_ptr<string> sourceId_ {};
       };
 
@@ -469,13 +469,13 @@ namespace Models
 
 
     protected:
-      // 知识洞察
+      // The resource reference for knowledge insights. This value is empty if the artifact is not yet available.
       shared_ptr<Artifacts::KnowledgeInsights> knowledgeInsights_ {};
-      // 主题卡片目录
+      // The reference to the directory where topic cards are located. This value is empty if the artifact is not yet available.
       shared_ptr<Artifacts::TopicCards> topicCards_ {};
-      // 主题关系图
+      // The resource reference for the topic graph. This value is empty if the artifact is not yet available.
       shared_ptr<Artifacts::TopicGraph> topicGraph_ {};
-      // 主题概览
+      // The resource reference for the topic overview. This value is empty if the artifact is not yet available.
       shared_ptr<Artifacts::TopicOverview> topicOverview_ {};
     };
 
@@ -588,33 +588,36 @@ namespace Models
 
 
   protected:
-    // 已发布产物引用
+    // The references to published smart index artifacts. This value is empty if no artifacts are available or if the configuration is disabled. Internal storage credentials are not included.
     shared_ptr<GetKnowledgeBaseSmartIndexConfigurationResponseBody::Artifacts> artifacts_ {};
-    // 当前或最近任务账单标识
+    // The bill ID of the current or most recent task. This value is empty if no corresponding task exists. The presence of a bill ID does not indicate that the deduction is complete.
     shared_ptr<string> billingId_ {};
-    // 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+    // The business status code. A value of 200 indicates success. If the request fails, a specific business error code is returned.
     shared_ptr<string> code_ {};
-    // 企业知识库根目录业务 ID
+    // The business ID of the root directory of the enterprise knowledge base. Subsequent configuration operations use this ID.
     shared_ptr<string> directoryId_ {};
-    // 是否开启 LLM Wiki 智能索引
+    // Specifies whether the LLM Wiki smart index is enabled. This parameter indicates the configuration toggle and does not indicate that the build task is complete.
     shared_ptr<bool> enabled_ {};
-    // 最近一次配置或扫描错误
+    // The description of the most recent configuration or scan error. This value is empty if no errors occurred.
     shared_ptr<string> lastError_ {};
-    // 最近成功任务标识
+    // The business ID of the most recent successful build task. This value is empty if no successful task exists.
     shared_ptr<string> lastSuccessTaskId_ {};
-    // 配置生命周期：DISABLED、ENABLED 或 DISABLING
+    // The configuration lifecycle. Valid values:
+    // - DISABLED: The configuration is disabled.
+    // - ENABLED: The configuration is enabled.
+    // - DISABLING: Artifacts are being cleaned up after the configuration is disabled.
     shared_ptr<string> lifecycle_ {};
-    // 错误描述，成功时为 success
+    // The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.
     shared_ptr<string> message_ {};
-    // 请求追踪 ID
+    // The request tracking ID. You can use this ID to troubleshoot issues with the current call.
     shared_ptr<string> requestId_ {};
-    // 配置版本；更新时作为 expectedRevision 提交
+    // The current configuration version. Submit this value as expectedRevision during the next update. The value is 0 if not configured, and increments by 1 after each successful save.
     shared_ptr<int64_t> revision_ {};
-    // 自动执行计划
+    // The automatic execution plan. If cronExpression is empty, manual execution is used.
     shared_ptr<GetKnowledgeBaseSmartIndexConfigurationResponseBody::Schedule> schedule_ {};
-    // 智能索引产物目录业务 ID
+    // The business ID of the smart index artifact directory. This value is empty if no artifact directory exists or if the configuration is disabled.
     shared_ptr<string> targetDirId_ {};
-    // 当前或最近任务状态
+    // The task status generated by the current save operation, or the current or most recent task status returned by the read operation. This value is empty if no corresponding task exists.
     shared_ptr<GetKnowledgeBaseSmartIndexConfigurationResponseBody::Task> task_ {};
   };
 

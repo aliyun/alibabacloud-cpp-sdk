@@ -172,13 +172,13 @@ namespace Models
 
 
     protected:
-      // The list of field change details. Each item includes the changed field and its values before and after the change.
+      // The list of field change details. Each item contains the changed field and its values before and after the change.
       Darabonba::Json changes_ {};
-      // The event description.
+      // The description of the event.
       shared_ptr<string> description_ {};
       // The unique identifier of the audit event.
       shared_ptr<string> eventId_ {};
-      // The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
+      // The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
       shared_ptr<string> eventType_ {};
       // The time when the event occurred, in ISO 8601 format.
       shared_ptr<string> occurredAt_ {};
@@ -186,15 +186,15 @@ namespace Models
       shared_ptr<string> operatorName_ {};
       // The user ID of the operator.
       shared_ptr<string> operatorUserId_ {};
-      // The list of questions to be confirmed related to the event.
+      // The list of pending questions involved in the event.
       shared_ptr<vector<Darabonba::Json>> questions_ {};
-      // The event result payload as a JSON object. If no result is available, this field is empty.
+      // The result payload of the event, which is a JSON object. If no result is available, this value is empty.
       Darabonba::Json resultPayload_ {};
-      // The event status.
+      // The status of the event.
       shared_ptr<string> status_ {};
-      // The event title.
+      // The title of the event.
       shared_ptr<string> title_ {};
-      // The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.
+      // The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.
       shared_ptr<string> todoId_ {};
     };
 
@@ -237,7 +237,7 @@ namespace Models
     shared_ptr<vector<GetWorkItemAuditResponseBody::Items>> items_ {};
     // The common error description.
     shared_ptr<string> message_ {};
-    // The request tracking ID.
+    // The request trace ID.
     shared_ptr<string> requestId_ {};
   };
 

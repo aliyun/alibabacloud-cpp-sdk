@@ -116,7 +116,7 @@ namespace Models
     protected:
       // The number of visible nodes that have succeeded or been skipped.
       shared_ptr<int64_t> completedCount_ {};
-      // The total number of visible nodes in the current graph. This is not fixed to six nodes.
+      // The total number of visible nodes in the current graph. This value is not fixed to six nodes.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -196,7 +196,7 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital worker.
+      // The identifier of the handler or digital employee.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
@@ -284,7 +284,7 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital worker.
+      // The identifier of the handler or digital employee.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
@@ -477,21 +477,21 @@ namespace Models
 
 
   protected:
-    // The unique external requirement ID in the workspace.
+    // The unique external requirement ID within the workspace.
     shared_ptr<string> businessId_ {};
     // The business status code from the unified POP response wrapper.
     shared_ptr<string> code_ {};
-    // The collaboration workspace ID.
+    // The ID of the collaboration workspace.
     shared_ptr<string> collaborationGroupId_ {};
     // The creation time of the logical instance in ISO 8601 format.
     shared_ptr<string> createdAt_ {};
-    // The first active node. This value is null in the desired state.
+    // The first active node. This value is null in the terminal state.
     shared_ptr<CreateWorkflowInstanceResponseBody::CurrentNode> currentNode_ {};
     // All active nodes. Parallel DAGs are supported.
     shared_ptr<vector<CreateWorkflowInstanceResponseBody::CurrentNodes>> currentNodes_ {};
-    // The time when the current plan reached the desired state. This value is null if the plan has not ended.
+    // The time when the current plan reached the terminal state. This value is null if the plan has not ended.
     shared_ptr<string> endedAt_ {};
-    // The external initiator label. This label is not used for authentication.
+    // The label of the external initiator. This field is not used for authentication.
     shared_ptr<string> initiator_ {};
     // The stable logical instance ID. This ID does not change when the work item is restarted.
     shared_ptr<string> instanceId_ {};
@@ -499,31 +499,31 @@ namespace Models
     shared_ptr<string> message_ {};
     // The raw plan pause scope.
     shared_ptr<string> pauseScope_ {};
-    // The current physical plan revision ID.
+    // The revision ID of the current physical plan.
     shared_ptr<string> planId_ {};
-    // The visible graph progress.
+    // The progress of the visible graph.
     shared_ptr<CreateWorkflowInstanceResponseBody::Progress> progress_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The raw plan review status.
     shared_ptr<string> reviewStatus_ {};
-    // The current physical plan revision number.
+    // The revision number of the current physical plan.
     shared_ptr<int64_t> revision_ {};
-    // The current run ID. This ID changes after a restart.
+    // The ID of the current run. This ID changes after a restart.
     shared_ptr<string> runId_ {};
     // The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
     shared_ptr<string> runtimeStatus_ {};
-    // The time when the current plan node started for the first time. This value is null if the node has not been executed.
+    // The time when the current plan node was first started. This value is null if the node has not been executed.
     shared_ptr<string> startedAt_ {};
     // The runtime status version.
     shared_ptr<int64_t> stateVersion_ {};
     // Running/Completed/Failed/Terminated
     shared_ptr<string> status_ {};
-    // The workflow template ID bound during creation.
+    // The ID of the workflow template bound at creation.
     shared_ptr<string> templateId_ {};
-    // The current requirement title.
+    // The current title of the requirement.
     shared_ptr<string> title_ {};
-    // The associated work item ID.
+    // The ID of the associated work item.
     shared_ptr<string> workItemId_ {};
   };
 

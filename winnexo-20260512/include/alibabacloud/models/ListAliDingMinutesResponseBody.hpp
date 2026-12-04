@@ -130,11 +130,11 @@ namespace Models
       shared_ptr<int64_t> durationMs_ {};
       // The end timestamp, in milliseconds.
       shared_ptr<string> endTime_ {};
-      // The DingTalk meeting minutes ID.
+      // The ID of the DingTalk meeting transcript.
       shared_ptr<string> minutesId_ {};
       // The start timestamp, in milliseconds.
       shared_ptr<string> startTime_ {};
-      // The task status. Running is returned upon submission.
+      // The task status. The value Running is returned immediately after the task is submitted.
       shared_ptr<string> status_ {};
       // The title of the scheduled meeting.
       shared_ptr<string> title_ {};
@@ -189,11 +189,11 @@ namespace Models
   protected:
     // The response code.
     shared_ptr<string> code_ {};
-    // Indicates whether more pages are available.
+    // Indicates whether there is a next page.
     shared_ptr<bool> hasMore_ {};
-    // The location clusters.
+    // The location clustering.
     shared_ptr<vector<ListAliDingMinutesResponseBody::Items>> items_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The token for the next retrieval.
     shared_ptr<string> nextCursor_ {};

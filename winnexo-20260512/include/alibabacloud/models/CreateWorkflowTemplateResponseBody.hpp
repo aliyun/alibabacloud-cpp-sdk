@@ -192,21 +192,21 @@ namespace Models
       shared_ptr<string> name_ {};
       // The name of the agent assignee.
       shared_ptr<string> ownerAgentName_ {};
-      // The type of the assignee. Valid values:
+      // The assignee type. Valid values:
       // - MEMBER: Human.
       // - AGENT: Agent.
       shared_ptr<string> ownerType_ {};
       // The user ID of the human assignee.
       shared_ptr<int64_t> ownerUserId_ {};
-      // Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.
+      // Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.
       shared_ptr<bool> reviewOutput_ {};
-      // The list of user IDs of the reviewers.
+      // The list of reviewer user IDs.
       shared_ptr<vector<int64_t>> reviewerUserIds_ {};
       // The step order.
       shared_ptr<int64_t> sortOrder_ {};
-      // The processing instructions for the step.
+      // The step processing instructions.
       shared_ptr<string> specification_ {};
-      // The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+      // The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
       shared_ptr<vector<Darabonba::Json>> specificationJson_ {};
       // The step ID.
       shared_ptr<string> stepId_ {};
@@ -349,7 +349,7 @@ namespace Models
     shared_ptr<int64_t> createdByUserId_ {};
     // The template description.
     shared_ptr<string> description_ {};
-    // The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+    // The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.
     shared_ptr<vector<Darabonba::Json>> edges_ {};
     // The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
     shared_ptr<string> effectiveVersion_ {};
@@ -357,9 +357,9 @@ namespace Models
     shared_ptr<string> gmtCreate_ {};
     // The modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
-    // The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
+    // The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
     Darabonba::Json layout_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The template name.
     shared_ptr<string> name_ {};
@@ -373,7 +373,7 @@ namespace Models
     shared_ptr<string> templateId_ {};
     // The version number of the returned content.
     shared_ptr<string> version_ {};
-    // The change description of the version. If the description for v1 is empty, the template description can be displayed.
+    // The change description of the version. If this field is empty for v1, the template description can be displayed.
     shared_ptr<string> versionDescription_ {};
     // The version status. Valid values:
     // - DRAFT: Draft.

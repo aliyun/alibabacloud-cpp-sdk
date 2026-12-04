@@ -185,19 +185,19 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The DingTalk minutes ID.
+    // The DingTalk meeting minutes ID.
     shared_ptr<string> minutesId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The intelligent meeting summary content.
+    // The content of the intelligent meeting summary.
     shared_ptr<string> summary_ {};
     // The new session title.
     shared_ptr<string> title_ {};
-    // The to-do item details.
+    // The content of the to-do details.
     shared_ptr<string> todoContent_ {};
-    // The speech-type execution parameters.
+    // The execution parameters for the speech type.
     shared_ptr<vector<GetAliDingMinutesContentResponseBody::Transcription>> transcription_ {};
   };
 

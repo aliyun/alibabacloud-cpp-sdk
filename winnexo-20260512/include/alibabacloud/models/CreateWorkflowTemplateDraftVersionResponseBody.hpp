@@ -188,7 +188,7 @@ namespace Models
     protected:
       // The model tier.
       shared_ptr<string> modelMode_ {};
-      // The step name. This field can be left empty for a draft and is required upon submission.
+      // The step name. This field can be empty for a draft but is required upon submission.
       shared_ptr<string> name_ {};
       // The name of the agent owner.
       shared_ptr<string> ownerAgentName_ {};
@@ -198,7 +198,7 @@ namespace Models
       shared_ptr<string> ownerType_ {};
       // The user ID of the human owner.
       shared_ptr<int64_t> ownerUserId_ {};
-      // Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+      // Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.
       shared_ptr<bool> reviewOutput_ {};
       // The list of reviewer user IDs.
       shared_ptr<vector<int64_t>> reviewerUserIds_ {};
@@ -349,7 +349,7 @@ namespace Models
     shared_ptr<int64_t> createdByUserId_ {};
     // The template description.
     shared_ptr<string> description_ {};
-    // The node dependency edges. Each item contains a from and to field, referencing stable step IDs.
+    // The node dependency edges. Each item contains from and to fields that reference stable step IDs.
     shared_ptr<vector<Darabonba::Json>> edges_ {};
     // The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
     shared_ptr<string> effectiveVersion_ {};
@@ -357,15 +357,15 @@ namespace Models
     shared_ptr<string> gmtCreate_ {};
     // The modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
-    // The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+    // The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.
     Darabonba::Json layout_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The step name. This field can be left empty for a draft and is required upon submission.
+    // The step name. This field can be empty for a draft but is required upon submission.
     shared_ptr<string> name_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The schema version of the template. The current value is 2, which is independent of the business version vN.
+    // The template schema version. The current value is 2, which is independent of the business version vN.
     shared_ptr<int64_t> schemaVersion_ {};
     // The ordered steps.
     shared_ptr<vector<CreateWorkflowTemplateDraftVersionResponseBody::Steps>> steps_ {};

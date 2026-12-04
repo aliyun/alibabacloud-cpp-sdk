@@ -121,30 +121,27 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The content type. Valid values:
-    // 
-    // - Text
-    // - Markdown
+    // The message type. Valid values: Text and Markdown.
     shared_ptr<string> contentType_ {};
     // The expiration time of the signed URL, in seconds. Default value: 3600.
     shared_ptr<int64_t> expires_ {};
-    // The file name.
+    // The name of the file.
     // 
     // This parameter is required.
     shared_ptr<string> filename_ {};
-    // The collaboration space ID passed from the frontend. This parameter is required when scope is set to group. The value must be a space accessible to the current user and is used in the OSS path for locating. The value must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). This parameter is not used for other scope values.
+    // The ID of the collaboration space passed from the frontend. This parameter is required when scope is set to group, and must be a space accessible to the current user. It is written to the OSS path for positioning. The value must be 1 to 64 characters in length and can contain only letters, digits, underscores (_), and hyphens (-). This parameter is not used for other scope values.
     shared_ptr<string> groupId_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee (operating object name). This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The tenant ID to which the task belongs.
+    // The ID of the tenant to which the task belongs.
     shared_ptr<string> tenantId_ {};
   };
 

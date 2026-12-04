@@ -110,17 +110,17 @@ namespace Models
 
 
     protected:
-      // The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.
+      // The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.
       shared_ptr<string> bucketStart_ {};
       // The number of retrieval recalls.
       shared_ptr<int64_t> retrievalCount_ {};
-      // The deduplicated number of sources with retrieval events.
+      // The deduplicated number of sources that have retrieval events.
       shared_ptr<int64_t> retrievedSourceCount_ {};
       // The number of rows in the source data.
       shared_ptr<int64_t> sourceCount_ {};
-      // The number of times used by the agent.
+      // The number of times used in agents.
       shared_ptr<int64_t> usageCount_ {};
-      // The deduplicated number of sources with usage events.
+      // The deduplicated number of sources that have usage events.
       shared_ptr<int64_t> usedSourceCount_ {};
     };
 

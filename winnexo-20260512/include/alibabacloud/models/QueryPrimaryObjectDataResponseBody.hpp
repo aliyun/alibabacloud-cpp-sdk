@@ -98,17 +98,17 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
     shared_ptr<string> code_ {};
     // The list of incremental information.
     shared_ptr<vector<map<string, string>>> items_ {};
-    // The error description. This parameter is empty if the request is successful.
+    // The error message. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int64_t> total_ {};

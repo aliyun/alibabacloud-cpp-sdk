@@ -127,19 +127,19 @@ namespace Models
     shared_ptr<string> filePath_ {};
     // The OSS persistent storage address of the replacement file.
     shared_ptr<string> filePublicUrl_ {};
-    // The file record ID of the replacement file.
+    // The ID of the replacement file record.
     shared_ptr<string> fileRecordId_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The file name.
     shared_ptr<string> name_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The data source ID.
     shared_ptr<string> sourceId_ {};
     // The data source type.
     shared_ptr<string> sourceType_ {};
-    // The task status. The value Running is returned upon submission.
+    // The task status. The value Running is returned immediately after the task is submitted.
     shared_ptr<string> status_ {};
   };
 

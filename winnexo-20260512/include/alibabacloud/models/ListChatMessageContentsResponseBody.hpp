@@ -218,9 +218,9 @@ namespace Models
 
 
       protected:
-        // The ID of the attachment.
+        // The attachment ID.
         shared_ptr<string> attachmentId_ {};
-        // The total number of characters in the content.
+        // The total number of characters in the full content.
         shared_ptr<int64_t> charCount_ {};
         // The number of chunks.
         shared_ptr<int32_t> chunkCount_ {};
@@ -237,21 +237,21 @@ namespace Models
         // 
         // This parameter is empty if the batch does not fail.
         shared_ptr<string> failureCode_ {};
-        // The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.
+        // The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.
         shared_ptr<string> failureReason_ {};
         // The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
         shared_ptr<string> fileName_ {};
-        // Specifies whether the standard package instance is found.
+        // Indicates whether the standard package instance is found.
         shared_ptr<bool> found_ {};
-        // The ID of the message.
+        // The message ID.
         shared_ptr<string> messageId_ {};
-        // The type of the attachment.
+        // The attachment type.
         shared_ptr<string> modality_ {};
-        // The status of the data source. Valid values:
+        // The data source status. Valid values:
         // - **1**: Online.
         // - **0**: Offline.
         shared_ptr<string> status_ {};
-        // Specifies whether the scan result is truncated.
+        // Indicates whether the scan result is truncated.
         shared_ptr<bool> truncated_ {};
       };
 
@@ -322,15 +322,15 @@ namespace Models
       // - 1: Image material.
       // - 2: Handwritten text.
       shared_ptr<vector<Items::Attachments>> attachments_ {};
-      // The ID of the message.
+      // The message ID.
       shared_ptr<string> messageId_ {};
       // The message type. Valid values:
       // - **MARKDOWN**: Markdown message.
       // - **ACTIONCARD**: Card message.
       // 
-      // > Message buttons cannot be used in Markdown messages.
+      // > Markdown messages do not support message buttons.
       shared_ptr<string> messageType_ {};
-      // The ID of the service record.
+      // The service record ID.
       shared_ptr<int64_t> recordId_ {};
       // The DingTalk ID of the customer service representative.
       shared_ptr<string> senderId_ {};
@@ -413,7 +413,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // Specifies whether there is a next page.
+    // Indicates whether there is a next page.
     shared_ptr<bool> hasMore_ {};
     // The list of MCP cards.
     shared_ptr<vector<ListChatMessageContentsResponseBody::Items>> items_ {};
@@ -421,11 +421,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int32_t> page_ {};
-    // The maximum number of data records returned in this request.
+    // The maximum number of data records returned in the current request.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the original project.
+    // The original project ID.
     shared_ptr<string> sourceId_ {};
     // The total number of records.
     shared_ptr<int64_t> total_ {};

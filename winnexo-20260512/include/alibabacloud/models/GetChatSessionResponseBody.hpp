@@ -172,23 +172,23 @@ namespace Models
 
 
     protected:
-      // 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+      // The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
       shared_ptr<string> conversationArchiveStatus_ {};
-      // 会话归档完成时间戳（秒）
+      // The timestamp when the conversation archiving is completed, in seconds.
       shared_ptr<int64_t> conversationArchivedTime_ {};
       // The creation time.
       shared_ptr<int64_t> createdAt_ {};
       // The message ID.
       shared_ptr<string> id_ {};
-      // Indicates whether the creation time exceeds 30 days.
+      // Indicates whether the creation time is more than 30 days ago.
       shared_ptr<bool> isExpired_ {};
-      // The session metadata.
+      // The conversation metadata.
       Darabonba::Json metadata_ {};
-      // The abstract model name used by the session. Valid values: quick, standard, and flagship.
+      // The abstract model name used for the session (quick/standard/flagship).
       shared_ptr<string> model_ {};
       // The type.
       shared_ptr<string> object_ {};
-      // The associated object ID.
+      // The ID of the associated object.
       shared_ptr<string> objectId_ {};
       // The list of digital employee names.
       shared_ptr<vector<string>> operatingObjectName_ {};
@@ -332,9 +332,9 @@ namespace Models
     protected:
       // The message content.
       shared_ptr<string> content_ {};
-      // Indicates whether the LLM context was cleared after this message.
+      // Indicates whether the large language model (LLM) context is cleared after this message.
       shared_ptr<bool> contextCleared_ {};
-      // Indicates whether the message was copied from a shared conversation.
+      // Indicates whether the message is copied from a shared continued chat.
       shared_ptr<bool> fromShare_ {};
       // The message ID.
       shared_ptr<string> id_ {};
@@ -344,7 +344,7 @@ namespace Models
       shared_ptr<string> object_ {};
       // The role.
       shared_ptr<string> role_ {};
-      // The username of the sharing source. This field has a value only when from_share is set to True.
+      // The username of the share source. This parameter has a value only when `from_share` is set to `True`.
       shared_ptr<string> shareUserName_ {};
       // The message status.
       shared_ptr<string> status_ {};
@@ -402,7 +402,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The message data details structure.
+    // The message data detail structure.
     shared_ptr<vector<GetChatSessionResponseBody::Messages>> messages_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

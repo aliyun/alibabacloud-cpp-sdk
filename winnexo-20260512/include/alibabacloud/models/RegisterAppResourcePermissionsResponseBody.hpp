@@ -168,15 +168,15 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createdAt_ {};
-      // The expiration time with a time zone. If omitted, the permissions never expire.
+      // The expiration time with time zone. If omitted, the permissions never expire.
       shared_ptr<string> expireAt_ {};
       // The platform user ID of the grantor.
       shared_ptr<string> grantedBy_ {};
-      // The principal ID. Omit this parameter for ALL_USERS.
+      // The principal ID. This parameter is omitted for ALL_USERS.
       shared_ptr<string> granteeId_ {};
       // The principal name.
       shared_ptr<string> granteeName_ {};
-      // The tenant to which the cross-tenant USER belongs.
+      // The tenant to which the cross-tenant user belongs.
       shared_ptr<string> granteeTenantId_ {};
       // The principal type.
       shared_ptr<string> granteeType_ {};
@@ -184,9 +184,9 @@ namespace Models
       shared_ptr<string> permission_ {};
       // The permission record ID.
       shared_ptr<int64_t> permissionId_ {};
-      // The dot-separated resource key with the first segment as the APP application key.
+      // The dot-separated resource key with the application key as the first segment.
       shared_ptr<string> resourceKey_ {};
-      // The resource type. Fixed to APP_RESOURCE.
+      // The resource type. Set the value to APP_RESOURCE.
       shared_ptr<string> resourceType_ {};
       // The update time.
       shared_ptr<string> updatedAt_ {};
@@ -227,11 +227,11 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The error description. Empty if the request is successful.
+    // The error description. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The created or idempotently matched permission records.
+    // The newly created or idempotently matched permission records.
     shared_ptr<vector<RegisterAppResourcePermissionsResponseBody::Records>> records_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

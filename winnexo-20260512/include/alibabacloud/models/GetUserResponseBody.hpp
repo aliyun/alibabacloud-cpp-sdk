@@ -143,7 +143,7 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};
-    // Indicates whether the account is activated. Valid values:
+    // Specifies whether the account is activated. Valid values:
     // - **true**: Activated.
     // - **false**: Not activated.
     shared_ptr<bool> isActive_ {};
@@ -157,7 +157,7 @@ namespace Models
     shared_ptr<vector<string>> roleCodes_ {};
     // The list of IDs of the user groups to which the user belongs.
     shared_ptr<vector<string>> userGroupIds_ {};
-    // The user ID on the WINNEXO platform.
+    // The WINNEXO platform user ID.
     shared_ptr<string> wnUserId_ {};
   };
 

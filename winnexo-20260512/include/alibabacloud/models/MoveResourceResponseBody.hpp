@@ -100,13 +100,13 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The source directory ID, which echoes the input parameter.
+    // The source directory ID, which is echoed back from the request parameter.
     shared_ptr<string> sourceDirectoryId_ {};
-    // The resource ID, which echoes the input parameter.
+    // The resource ID, which is echoed back from the request parameter.
     shared_ptr<string> sourceId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The target directory ID.
+    // The destination directory ID.
     shared_ptr<string> targetDirectoryId_ {};
   };
 

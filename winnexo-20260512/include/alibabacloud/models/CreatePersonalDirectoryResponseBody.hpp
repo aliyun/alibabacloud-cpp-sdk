@@ -140,27 +140,27 @@ namespace Models
 
 
   protected:
-    // SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
-    // The description.
+    // The schedule description.
     shared_ptr<string> description_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The folder type.
+    // The directory type.
     shared_ptr<string> directoryKind_ {};
     // The creation time.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The last modification time.
+    // The last update time.
     shared_ptr<int64_t> gmtModified_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The name of the worksheet.
     shared_ptr<string> name_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee (the name of the operating object, optional).
     shared_ptr<string> operatingObjectName_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> parentDirectoryId_ {};
-    // The path.
+    // The table path.
     shared_ptr<string> path_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

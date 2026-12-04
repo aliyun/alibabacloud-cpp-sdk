@@ -177,17 +177,17 @@ namespace Models
 
 
       protected:
-        // Indicates whether the version can be opened in a browser.
+        // Specifies whether the version can be opened in a browser.
         shared_ptr<bool> canBrowserOpen_ {};
-        // Indicates whether the version can be downloaded.
+        // Specifies whether the version can be downloaded.
         shared_ptr<bool> canDownload_ {};
-        // Indicates whether the course can be edited or deleted.
+        // Specifies whether the course can be edited or deleted.
         shared_ptr<bool> canEdit_ {};
-        // Indicates whether the version can be restored to the latest version.
+        // Specifies whether the version can be restored to the latest version.
         shared_ptr<bool> canRestore_ {};
-        // Indicates whether the version can be saved as knowledge.
+        // Specifies whether the version can be saved as knowledge.
         shared_ptr<bool> canSaveAsKnowledge_ {};
-        // Indicates whether the version can be shared.
+        // Specifies whether the version can be shared.
         shared_ptr<bool> canShare_ {};
       };
 
@@ -269,13 +269,13 @@ namespace Models
     protected:
       // The number of remaining seats.
       shared_ptr<string> availability_ {};
-      // Specifies whether the model supports multiple tool calls in a single response.
+      // Specifies whether the model supports initiating multiple tool calls in a single response.
       shared_ptr<Version::Capabilities> capabilities_ {};
       // The content revision number.
       shared_ptr<int64_t> contentRevision_ {};
       // Indicates whether the version is the latest version.
       shared_ptr<bool> isLatest_ {};
-      // The ID of the current latest version.
+      // The ID of the latest version.
       shared_ptr<string> latestVersionId_ {};
       // The read state of the version.
       shared_ptr<string> readState_ {};
@@ -363,9 +363,9 @@ namespace Models
       // The slide order.
       shared_ptr<int64_t> slideIndex_ {};
       // The signing status. Valid values:
-      // - CREATED: created but not signed
-      // - SUCCESS: signed successfully
-      // - STOP: terminated
+      // - CREATED: Created but not signed.
+      // - SUCCESS: Signed.
+      // - STOP: Terminated.
       shared_ptr<string> status_ {};
     };
 
@@ -524,7 +524,7 @@ namespace Models
     shared_ptr<string> downloadUrl_ {};
     // The file name extension. This parameter is used for the OSS_IMM type.
     shared_ptr<string> fileExt_ {};
-    // The modification time in ISO8601 format.
+    // The modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
     // The output name.
     shared_ptr<string> itemName_ {};

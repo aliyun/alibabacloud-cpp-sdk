@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The number of deleted permission records.
     shared_ptr<int64_t> deletedCount_ {};
-    // The error message. Empty if the request is successful.
+    // The error description. This field is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

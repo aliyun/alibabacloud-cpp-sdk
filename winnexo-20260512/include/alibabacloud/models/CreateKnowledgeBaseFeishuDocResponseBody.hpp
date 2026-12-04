@@ -123,9 +123,9 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The document URL.
+    // The URL of the document.
     shared_ptr<string> docUrl_ {};
     // The creation time in ISO 8601 format.
     shared_ptr<string> gmtCreate_ {};
@@ -139,7 +139,7 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The source ID.
     shared_ptr<string> sourceId_ {};
-    // The data source status after re-parsing.
+    // The status of the data source after re-parsing.
     shared_ptr<string> status_ {};
   };
 

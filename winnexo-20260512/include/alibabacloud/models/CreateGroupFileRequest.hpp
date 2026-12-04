@@ -121,17 +121,17 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token (issued by the console). When provided, the operation is performed on behalf of the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The description of the AI assistant.
     shared_ptr<string> description_ {};
-    // The folder ID.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The file record ID. This parameter is optional and corresponds to settings.file_record_id.
+    // The file record ID (optional, corresponding to settings.file_record_id).
     // 
     // This parameter is required.
     shared_ptr<string> fileRecordId_ {};
-    // The project group ID.
+    // The group ID.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
@@ -139,13 +139,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserId; if both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserCode; if both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The source tags.
     shared_ptr<string> sourceTags_ {};
-    // The tenant ID.
+    // The effective tenant ID.
     shared_ptr<string> tenantId_ {};
   };
 

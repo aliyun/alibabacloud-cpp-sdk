@@ -96,17 +96,17 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The last modified time.
+    // The last update time.
     shared_ptr<string> gmtModified_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The file name.
     shared_ptr<string> name_ {};
-    // The request trace ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The data source ID.
     shared_ptr<string> sourceId_ {};
-    // The data source status after re-parsing.
+    // The status of the data source after re-parsing.
     shared_ptr<string> status_ {};
   };
 

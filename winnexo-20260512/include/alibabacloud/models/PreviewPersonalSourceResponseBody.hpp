@@ -126,9 +126,9 @@ namespace Models
     shared_ptr<string> previewType_ {};
     // The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
     shared_ptr<string> previewUrl_ {};
-    // The public download URL of the file.
+    // The public download URL, which is the URL of the downloadable file.
     shared_ptr<string> publicUrl_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
   };
 

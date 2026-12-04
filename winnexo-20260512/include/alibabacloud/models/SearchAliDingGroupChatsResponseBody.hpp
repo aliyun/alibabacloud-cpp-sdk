@@ -96,15 +96,15 @@ namespace Models
 
 
     protected:
-      // The conversation ID. This ID is typically used for JSSDK.
+      // The conversation ID, which is generally used for JSSDK.
       shared_ptr<string> chatId_ {};
-      // The conversation type. Valid values:
-      // - **0**: one-on-one chat.
-      // - **1**: group chat.
+      // The type of the conversation:
+      // - **0**: One-on-one chat
+      // - **1**: Group chat
       // 
-      // > For a one-on-one chat, you do not need to specify **openConversationId**. Specify the employee ID in **receiverUserIdList**. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
+      // > For a one-on-one chat, **openConversationId** is not required. Set **receiverUserIdList** to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
       shared_ptr<string> conversationType_ {};
-      // Indicates whether the current user has enabled the Do Not Disturb mode.
+      // Indicates whether the current user has enabled the do-not-disturb mode.
       shared_ptr<bool> muted_ {};
       // The title of the scheduled meeting.
       shared_ptr<string> title_ {};
@@ -163,7 +163,7 @@ namespace Models
     shared_ptr<bool> hasMore_ {};
     // The user group tree node information.
     shared_ptr<vector<SearchAliDingGroupChatsResponseBody::Items>> items_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The starting cursor for the next page.
     shared_ptr<string> nextCursor_ {};

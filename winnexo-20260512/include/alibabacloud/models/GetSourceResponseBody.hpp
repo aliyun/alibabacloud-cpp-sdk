@@ -156,19 +156,19 @@ namespace Models
 
 
     protected:
-      // The completion time in milliseconds.
+      // The completion time, in milliseconds.
       shared_ptr<string> completionTime_ {};
       // The file name, including the file name extension.
       shared_ptr<string> fileName_ {};
-      // The ID of the file record. This field is optional and corresponds to settings.file_record_id.
+      // The file record ID. This field is optional and corresponds to settings.file_record_id.
       shared_ptr<string> fileRecordId_ {};
-      // The file type.
+      // The file type. Valid values:
       // - **file**: File.
       // - **folder**: Folder.
       shared_ptr<string> fileType_ {};
-      // The result of the session analysis in the form of an OSS URL. The URL expires in one hour.
+      // The session analysis result in the form of an OSS URL. The URL expires in one hour.
       shared_ptr<string> ossUrl_ {};
-      // The semantic ID of DocumentAgent.
+      // The DocumentAgent semantic ID.
       shared_ptr<string> semanticsId_ {};
     };
 
@@ -221,9 +221,9 @@ namespace Models
     protected:
       // The name of the semantic graph to which the object belongs.
       shared_ptr<string> graphName_ {};
-      // The ID of the recommended item. The value can be a **feedId** or a mini-app ID.
+      // The ID of the recommended item, which can be a **feedId** or a mini-app ID.
       shared_ptr<string> objectId_ {};
-      // The object type, such as customer. This field has a value only when the type is mention.
+      // The object type, such as customer. This field has a value only when type is set to mention.
       shared_ptr<string> objectType_ {};
     };
 
@@ -434,7 +434,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The completion time in milliseconds.
+    // The completion time, in milliseconds.
     shared_ptr<string> completionTime_ {};
     // The description of the to-do card type.
     shared_ptr<string> description_ {};
@@ -444,35 +444,35 @@ namespace Models
     shared_ptr<string> gmtModified_ {};
     // Indicates whether notes exist.
     shared_ptr<bool> hasNotes_ {};
-    // Indicates whether settings configurations exist.
+    // Indicates whether the settings configuration exists.
     shared_ptr<bool> hasSettings_ {};
     // Indicates whether structured tables exist.
     shared_ptr<bool> hasStructuredTables_ {};
     // Indicates whether unstructured documents exist.
     shared_ptr<bool> hasUnstructuredDocs_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The username.
+    // The user name.
     shared_ptr<string> name_ {};
-    // The content of the meeting notes. This field is optional and is used for auxiliary analysis.
+    // The meeting notes content. This field is optional and is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
     // The object bindings.
     shared_ptr<vector<GetSourceResponseBody::ObjectBindings>> objectBindings_ {};
     // The ID of the associated variable.
     shared_ptr<string> objectId_ {};
-    // The object type, such as customer. This field has a value only when the type is mention.
+    // The object type, such as customer. This field has a value only when type is set to mention.
     shared_ptr<string> objectType_ {};
-    // The name of the digital employee. This field is optional and represents the name of the operations object.
+    // The name of the digital employee (the name of the operations object, optional).
     shared_ptr<string> operatingObjectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The scope of the task.
+    // The task scope.
     shared_ptr<string> scope_ {};
     // The datasource config. This field is returned only when includeDetails is set to true. The specific fields vary based on the data source type.
     Darabonba::Json settings_ {};
-    // The ID of the skill output. This field is included when the output is saved as a resource.
+    // The skill output ID, which is included when the output is saved as a resource.
     shared_ptr<string> skillOutputId_ {};
-    // The ID of the data source.
+    // The data source ID.
     shared_ptr<string> sourceId_ {};
     // The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
     shared_ptr<string> sourceKind_ {};

@@ -114,11 +114,11 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // Indicates whether a new plan is created in this request.
+    // Indicates whether a plan is newly created in this request.
     shared_ptr<bool> created_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The ID of the physical plan.
+    // The physical plan ID.
     shared_ptr<string> planId_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
@@ -128,7 +128,7 @@ namespace Models
     shared_ptr<string> runId_ {};
     // The run sequence number.
     shared_ptr<int64_t> runSeq_ {};
-    // The ID of the work item.
+    // The work item ID.
     shared_ptr<string> workItemId_ {};
   };
 

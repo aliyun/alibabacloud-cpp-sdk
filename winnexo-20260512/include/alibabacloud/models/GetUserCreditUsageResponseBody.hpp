@@ -136,19 +136,19 @@ namespace Models
     shared_ptr<string> creditLimit_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The remaining credits in real time.
+    // The real-time remaining credits.
     shared_ptr<string> remainingCredits_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The shadow credit limit.
     shared_ptr<string> shadowCreditLimit_ {};
-    // The remaining shadow credits in real time.
+    // The real-time remaining shadow credits.
     shared_ptr<string> shadowRemainingCredits_ {};
-    // The consumed shadow credits in real time.
+    // The real-time consumed shadow credits.
     shared_ptr<string> shadowUsedCredits_ {};
     // The ID of the tenant to which the task belongs.
     shared_ptr<int64_t> tenantId_ {};
-    // The consumed credits in real time.
+    // The real-time consumed credits.
     shared_ptr<string> usedCredits_ {};
     // The user ID.
     shared_ptr<int64_t> userId_ {};

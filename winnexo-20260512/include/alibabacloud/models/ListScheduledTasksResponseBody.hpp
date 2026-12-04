@@ -294,17 +294,17 @@ namespace Models
     protected:
       // The cause of the exception. This field has a value only when status is abnormal.
       shared_ptr<string> abnormalReason_ {};
-      // 任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先
+      // The AUTO preference for the task. Valid values: none (default), performance (performance first), and credit (cost first).
       shared_ptr<string> autoPreference_ {};
-      // Indicates whether the current caller can delete the task. This is valid only for the task creator and group owner. For personal tasks, the value is always true.
+      // Indicates whether the current caller can delete the task. This is available only to the task creator and group owner. This value is always true for personal tasks.
       shared_ptr<bool> canDelete_ {};
       // Indicates whether the course can be edited or deleted.
       shared_ptr<bool> canEdit_ {};
-      // Indicates whether the current caller can immediately execute the task. Visible means operable. For abnormal tasks, the value is false. For personal tasks, the value is always true.
+      // Indicates whether the current caller can execute the task immediately. Visible tasks can be operated, and this value is false for abnormal tasks. This value is always true for personal tasks.
       shared_ptr<bool> canExecute_ {};
-      // Indicates whether the current caller can start or stop the task. This is valid only for the task creator and group owner. For abnormal tasks, the value is false. For personal tasks, the value is always true.
+      // Indicates whether the current caller can start or stop the task. This is available only to the task creator and group owner, and is false for abnormal tasks. This value is always true for personal tasks.
       shared_ptr<bool> canToggle_ {};
-      // The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
+      // The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
       shared_ptr<string> collaborationGroupId_ {};
       // The creator.
       shared_ptr<string> creator_ {};
@@ -316,7 +316,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The list of digital employee names.
       shared_ptr<vector<string>> digitalEmployeeName_ {};
-      // The cumulative number of executions.
+      // The total number of executions.
       shared_ptr<int64_t> executionCount_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
@@ -324,7 +324,7 @@ namespace Models
       shared_ptr<string> gmtModified_ {};
       // Indicates whether public access is enabled.
       shared_ptr<bool> isOpen_ {};
-      // The execution model tier. If this parameter is not specified, the model tier is not updated.
+      // The execution model tier. If this parameter is not passed, the model tier is not updated.
       shared_ptr<string> model_ {};
       // The name.
       shared_ptr<string> name_ {};
@@ -336,9 +336,9 @@ namespace Models
       shared_ptr<string> taskId_ {};
       // The type of the trigger.
       shared_ptr<string> triggerType_ {};
-      // The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). Default value for group tasks: PRIVATE. This field is ignored for personal tasks.
+      // The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.
       shared_ptr<string> visibility_ {};
-      // The list of collaboration members, excluding the task creator and group creator, which are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility scopes.
+      // The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility scopes.
       shared_ptr<vector<string>> visibleMemberUserIds_ {};
     };
 

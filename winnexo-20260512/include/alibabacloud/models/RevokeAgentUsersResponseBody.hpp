@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+    // The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
     shared_ptr<string> code_ {};
-    // The error description. This is empty when the call succeeds.
+    // The error message. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of records successfully revoked in this call.
+    // The number of records successfully revoked in this request.
     shared_ptr<int64_t> revokedCount_ {};
   };
 

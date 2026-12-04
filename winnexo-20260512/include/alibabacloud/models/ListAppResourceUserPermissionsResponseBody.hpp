@@ -91,7 +91,7 @@ namespace Models
 
 
     protected:
-      // The permission filter.
+      // The permission point filter.
       shared_ptr<vector<string>> permissions_ {};
       // The resource key.
       shared_ptr<string> resourceKey_ {};
@@ -162,7 +162,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The number of entries per page.
     shared_ptr<int64_t> page_ {};
-    // The permission filter.
+    // The permission point filter.
     shared_ptr<int64_t> pageSize_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

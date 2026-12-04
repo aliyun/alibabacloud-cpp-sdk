@@ -98,13 +98,13 @@ namespace Models
     shared_ptr<string> code_ {};
     // The physical instance ID.
     shared_ptr<string> instanceId_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
     // The key of the node scheduled for rerun.
     shared_ptr<string> nodeId_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the rerun request is accepted. A value of true indicates that the rerun is accepted, but does not mean that the AI has completed the task. Failures are returned through the Code and Message fields.
+    // Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.
     shared_ptr<bool> rerunAccepted_ {};
     // The state version.
     shared_ptr<int64_t> stateVersion_ {};

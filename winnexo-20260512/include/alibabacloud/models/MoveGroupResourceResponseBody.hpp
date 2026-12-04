@@ -96,17 +96,17 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The collaboration space ID.
+    // The ID of the collaboration workspace.
     shared_ptr<string> groupId_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The directory ID before the move.
+    // The ID of the directory before the move.
     shared_ptr<string> sourceDirectoryId_ {};
-    // The ID of the moved resource. This value remains unchanged before and after the move.
+    // The ID of the moved resource. The ID remains unchanged before and after the move.
     shared_ptr<string> sourceId_ {};
-    // The directory ID after the move.
+    // The ID of the directory after the move.
     shared_ptr<string> targetDirectoryId_ {};
   };
 

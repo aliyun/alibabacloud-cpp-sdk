@@ -52,7 +52,7 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The request trace ID.
+    // The request tracking ID.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};

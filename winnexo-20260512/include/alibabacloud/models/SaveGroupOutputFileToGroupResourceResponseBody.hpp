@@ -103,11 +103,11 @@ namespace Models
     protected:
       // The business error code (i18n key), returned when the operation fails.
       shared_ptr<string> errorCode_ {};
-      // The error description (internationalized based on the request locale), returned when the operation fails.
+      // The error description, returned when the operation fails. The description is internationalized based on the requested locale.
       shared_ptr<string> errorMessage_ {};
-      // The output item ID.
+      // The deliverable detail ID.
       shared_ptr<string> itemId_ {};
-      // The sourceId of the newly created resource, returned when the operation is successful.
+      // The source ID of the newly created resource, returned when the operation is successful.
       shared_ptr<string> sourceId_ {};
       // Indicates whether the operation is successful.
       shared_ptr<bool> success_ {};

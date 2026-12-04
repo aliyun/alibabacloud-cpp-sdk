@@ -176,9 +176,9 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If this parameter is specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The content of the notice.
+    // The returned content.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};
@@ -186,19 +186,19 @@ namespace Models
     shared_ptr<string> displayPage_ {};
     // The display type and group label.
     shared_ptr<string> displayType_ {};
-    // The effective end time.
+    // The custom effective end time.
     shared_ptr<string> effectiveEnd_ {};
-    // The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the notice takes effect immediately.
+    // The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
     shared_ptr<string> effectiveStart_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
     // The priority. Valid values:
     // 
     // This parameter is required.
     shared_ptr<string> priority_ {};
-    // Specifies whether to publish the notice immediately after creation.
+    // Specifies whether to publish the announcement immediately after creation.
     shared_ptr<bool> publishNow_ {};
     // The list of system role codes. This parameter is used when targetRoleMode is set to SPECIFIED.
     shared_ptr<string> targetRoleCodesShrink_ {};
@@ -208,9 +208,9 @@ namespace Models
     shared_ptr<string> targetTenantIdsShrink_ {};
     // The target tenant scope. Valid values: ALL and SPECIFIED.
     shared_ptr<string> targetTenantMode_ {};
-    // The ID of the tenant for which the notice takes effect.
+    // The ID of the tenant where the announcement takes effect.
     shared_ptr<string> tenantId_ {};
-    // The title of the notice.
+    // The title of the reserved meeting.
     // 
     // This parameter is required.
     shared_ptr<string> title_ {};

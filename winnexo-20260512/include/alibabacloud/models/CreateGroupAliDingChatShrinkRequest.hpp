@@ -158,13 +158,13 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The session ID, typically used for JSSDK.
+    // The chat ID, typically used for JSSDK.
     // 
     // This parameter is required.
     shared_ptr<string> chatId_ {};
-    // The group chat name.
+    // The name of the group chat.
     shared_ptr<string> chatName_ {};
     // The description of the AI assistant.
     shared_ptr<string> description_ {};
@@ -174,21 +174,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The start time for collecting chat history.
+    // The start time for collecting chat records.
     // 
     // This parameter is required.
     shared_ptr<string> historyStartTime_ {};
-    // The meeting notes content (optional). The notes are used for auxiliary analysis.
+    // The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
     shared_ptr<string> notes_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee, which is the name of the operating object. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The resource tags (optional, a JSON string list, such as ["tagA","tagB"]).
+    // The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
-    // The tenant ID.
+    // The effective tenant ID.
     shared_ptr<string> tenantId_ {};
     // The feature update frequency.
     shared_ptr<string> updateFrequencyShrink_ {};

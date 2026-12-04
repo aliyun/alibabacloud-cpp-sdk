@@ -105,19 +105,19 @@ namespace Models
   protected:
     // The business ID of the announcement.
     shared_ptr<int64_t> announcementId_ {};
-    // Indicates whether the status was changed.
+    // Indicates whether a change was made.
     shared_ptr<bool> changed_ {};
     // The status code.
     shared_ptr<string> code_ {};
     // The last update time.
     shared_ptr<string> gmtModified_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data source status after re-parsing.
+    // The status of the re-parsed data source.
     shared_ptr<string> status_ {};
-    // The user who performed the update.
+    // The updater.
     shared_ptr<int64_t> updatedBy_ {};
   };
 

@@ -152,7 +152,7 @@ namespace Models
 
 
       protected:
-        // The name of the knowledge graph to which the binding belongs.
+        // The name of the graph to which the binding belongs.
         shared_ptr<string> graphName_ {};
         // The business ID of the object.
         shared_ptr<string> objectId_ {};
@@ -269,33 +269,33 @@ namespace Models
 
 
     protected:
-      // The name of the directory creator or resource submitter.
+      // The name of the directory creator or the resource submitter.
       shared_ptr<string> creatorName_ {};
-      // The directory ownership category. This follows the service output, such as normal.
+      // The directory ownership category. The output of the service is used, such as normal.
       shared_ptr<string> directoryKind_ {};
-      // The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.
+      // The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
       shared_ptr<string> directoryType_ {};
       // The creation timestamp, in seconds.
       shared_ptr<int64_t> gmtCreate_ {};
       // The modification timestamp, in seconds.
       shared_ptr<int64_t> gmtModified_ {};
-      // The directoryId of a directory or the sourceId of a resource.
+      // The directoryId of the directory or the sourceId of the resource.
       shared_ptr<string> itemId_ {};
-      // The content type. Valid values: directory (subdirectory) and resource.
+      // The content type. Valid values: directory and resource.
       shared_ptr<string> itemType_ {};
-      // The name of the last modifier.
+      // The name of the user who last modified the item.
       shared_ptr<string> modifierName_ {};
-      // The content name.
+      // The name of the content.
       shared_ptr<string> name_ {};
-      // The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.
+      // The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.
       shared_ptr<vector<Items::ObjectBindings>> objectBindings_ {};
-      // Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.
+      // Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
       shared_ptr<bool> readOnly_ {};
-      // The resource ownership category. This follows the service output.
+      // The resource ownership category. The output of the service is used.
       shared_ptr<string> sourceKind_ {};
-      // The resource parsing status. This field has a value only for resource items.
+      // The resource parsing status. This parameter has a value for resource items.
       shared_ptr<string> sourceStatus_ {};
-      // The resource type. This field has a value only for resource items. The type display rules of the service are used.
+      // The resource type. This parameter has a value for resource items. The type display rules of the service are used.
       shared_ptr<string> sourceType_ {};
     };
 
@@ -356,17 +356,17 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.
+    // The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.
     shared_ptr<vector<ListGroupDirectoryResponseBody::Items>> items_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.
+    // The total number of items before pagination after filtering, including matched physical content and referenced content.
     shared_ptr<int64_t> totalCount_ {};
   };
 

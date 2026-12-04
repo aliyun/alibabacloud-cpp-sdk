@@ -145,13 +145,13 @@ namespace Models
 
 
   protected:
-    // The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
     // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the source single-chat session.
+    // The source single-chat session ID.
     shared_ptr<string> sessionId_ {};
     // The current sharing scope. Valid values: PUBLIC and SPECIFIED.
     shared_ptr<string> shareAccessType_ {};
@@ -159,11 +159,11 @@ namespace Models
     shared_ptr<bool> shareEnabled_ {};
     // The time when sharing was most recently enabled, in ISO 8601 format.
     shared_ptr<string> shareEnabledAt_ {};
-    // The relative path for in-site sharing. This value is empty when sharing is disabled.
+    // The relative path for in-site sharing. This field is empty when sharing is disabled.
     shared_ptr<string> sharePath_ {};
-    // The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.
+    // The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.
     shared_ptr<string> shareToken_ {};
-    // The absolute URL of the current sharing link. This value is empty when sharing is disabled.
+    // The absolute URL of the current share. This field is empty when sharing is disabled.
     shared_ptr<string> shareUrl_ {};
     // The list of currently specified user group IDs.
     shared_ptr<vector<string>> shareUserGroupIds_ {};

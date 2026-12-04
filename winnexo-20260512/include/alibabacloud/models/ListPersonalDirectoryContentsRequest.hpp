@@ -133,7 +133,7 @@ namespace Models
 
 
   protected:
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The directory ID.
     // 
@@ -141,21 +141,21 @@ namespace Models
     shared_ptr<string> directoryId_ {};
     // The name of the digital employee.
     shared_ptr<string> operatingObjectName_ {};
-    // 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // The page number. Default value: 1. Pages start from page 1.
+    // The page number. Default value: 1.
     shared_ptr<int64_t> page_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
-    // The field by which the returned results are sorted. Valid values:
+    // The field by which to sort the returned results. Valid values:
     // 
-    // - event_time: the event creation time.
-    // - event_execute_start_time: the event execution time.
-    // - event_execute_finish_time: the event completion time.
+    // - event_time: the event creation time
+    // - event_execute_start_time: the event execution time
+    // - event_execute_finish_time: the event completion time
     shared_ptr<string> sortField_ {};
-    // The sort order. This parameter takes effect when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
+    // The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.
     shared_ptr<string> sortOrder_ {};
     // The list of service source types.
     shared_ptr<vector<string>> sourceTypes_ {};
