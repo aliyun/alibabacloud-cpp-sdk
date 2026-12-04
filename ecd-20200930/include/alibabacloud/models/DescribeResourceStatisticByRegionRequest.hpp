@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether the statistical results include the number of shared desktops.
+    // Specifies whether the statistics include the number of shared desktops.
     shared_ptr<bool> includeGroupDesktops_ {};
-    // The region ID of the service. Valid values: Shanghai and Singapore.
+    // The region ID of the service. Valid values: China (Shanghai) and Singapore.
     shared_ptr<string> regionId_ {};
-    // The search region ID. This parameter is used to filter desktop information in the specified region.
+    // The search region ID. This parameter is used to filter desktop information for a specific region.
     shared_ptr<string> searchRegionId_ {};
   };
 

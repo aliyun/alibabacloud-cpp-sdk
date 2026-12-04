@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cloud computer pool.
+    // The cloud computer pool ID.
     shared_ptr<string> desktopGroupId_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

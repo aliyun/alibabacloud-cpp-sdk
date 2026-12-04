@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The desktop status.
+    // The cloud desktop status.
     shared_ptr<string> status_ {};
   };
 

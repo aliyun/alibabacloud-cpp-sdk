@@ -57,7 +57,9 @@ namespace Models
 
 
   protected:
-    // The peak Internet bandwidth. Unit: Mbps. If the type is PayByTraffic, the valid values are 10 to 200. If the type is PayByBandwidth, the valid values are 10 to 1000.
+    // The peak public network bandwidth. Unit: Mbit/s.    
+    // If the type is PayByTraffic, Internet bandwidth range is 10 to 200.
+    // If the type is PayByBandwidth, Internet bandwidth range is 10 to 1000.
     shared_ptr<int32_t> bandwidth_ {};
     // The ID of the Internet access package.
     // 

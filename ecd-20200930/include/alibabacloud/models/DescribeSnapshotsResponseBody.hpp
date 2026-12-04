@@ -283,32 +283,36 @@ namespace Models
 
 
     protected:
-      // The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+      // The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
       shared_ptr<string> creationTime_ {};
       // The creator.
       shared_ptr<string> creator_ {};
-      // The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+      // The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
       shared_ptr<string> deletionTime_ {};
-      // The snapshot description.
+      // The description of the snapshot.
       shared_ptr<string> description_ {};
       // The ID of the cloud desktop to which the snapshot belongs.
       shared_ptr<string> desktopId_ {};
       // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
-      // The cloud desktop status.
+      // The status of the cloud desktop.
       shared_ptr<string> desktopStatus_ {};
-      // The status of the disk to which the snapshot belongs.
+      // The status of the cloud disk to which the snapshot belongs.
       shared_ptr<string> diskStatus_ {};
+      // The environment ID. This parameter is not publicly available.
       shared_ptr<string> envId_ {};
+      // The environment type. This parameter is not publicly available.
       shared_ptr<string> envType_ {};
       shared_ptr<string> jvsId_ {};
       // The operating system type.
       shared_ptr<string> osType_ {};
-      // The progress of snapshot creation. Unit: %.
+      // The progress of the snapshot creation. Unit: %.
       shared_ptr<string> progress_ {};
       // The protocol type.
       shared_ptr<string> protocolType_ {};
-      // The remaining time required to create the snapshot. Unit: seconds.
+      // The remaining time required to complete the snapshot creation. Unit: seconds.
       // 
       // > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
       shared_ptr<int32_t> remainTime_ {};
@@ -318,19 +322,19 @@ namespace Models
       shared_ptr<string> restorePointName_ {};
       // The ID of the snapshot.
       shared_ptr<string> snapshotId_ {};
-      // The snapshot name.
+      // The name of the snapshot.
       shared_ptr<string> snapshotName_ {};
-      // The snapshot type.
+      // The creation type of the snapshot.
       shared_ptr<string> snapshotType_ {};
-      // The size of the source disk. Unit: GiB.
+      // The size of the source cloud disk. Unit: GiB.
       shared_ptr<string> sourceDiskSize_ {};
-      // The source disk type.
+      // The type of the source cloud disk.
       shared_ptr<string> sourceDiskType_ {};
-      // The snapshot status.
+      // The status of the snapshot.
       shared_ptr<string> status_ {};
-      // Indicates whether disk encryption is enabled.
+      // Specifies whether cloud disk encryption is enabled.
       shared_ptr<bool> volumeEncryptionEnabled_ {};
-      // The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+      // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
       shared_ptr<string> volumeEncryptionKey_ {};
     };
 
@@ -360,11 +364,11 @@ namespace Models
 
 
   protected:
-    // The token for the next query. An empty NextToken indicates that no more results are available.
+    // The token for the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of snapshots.
+    // The collection of snapshot information.
     shared_ptr<vector<DescribeSnapshotsResponseBody::Snapshots>> snapshots_ {};
   };
 

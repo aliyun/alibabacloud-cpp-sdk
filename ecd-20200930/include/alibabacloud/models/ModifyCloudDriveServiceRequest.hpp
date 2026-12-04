@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow logon to the cloud disk through a software client.
+    // Specifies whether to allow users to log on to the cloud disk by using a software client.
     shared_ptr<string> allowClientDisplay_ {};
     // Specifies whether to automatically create a personal space for a cloud disk user after the user is successfully added in user management.
     shared_ptr<string> autoCreateUserEnable_ {};

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The driver ownership type for which to set the peripheral driver enabling status.
+    // The driver ownership type for which to set the peripheral driver switch status.
     // 
     // This parameter is required.
     shared_ptr<string> driverOwnerType_ {};
-    // The enabling status of the peripheral driver. Valid values:
+    // The peripheral driver switch status to set. Valid values:
     // - ENABLED: Enabled.
     // - DISABLED: Disabled.
     // 

@@ -88,13 +88,13 @@ namespace Models
 
 
     protected:
-      // The vulnerability ID.
+      // The CVE ID.
       shared_ptr<string> cveId_ {};
-      // The CVSS score of the vulnerability, which is used to evaluate the severity of the vulnerability. A higher score indicates a higher severity. Valid values: 0 to 10.
+      // The Common Vulnerability Scoring System (CVSS) score of the vulnerability, which evaluates the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.
       shared_ptr<string> cvssScore_ {};
-      // The vulnerability description.
+      // The vulnerability summary.
       shared_ptr<string> summary_ {};
-      // The vulnerability name.
+      // The vulnerability title.
       shared_ptr<string> title_ {};
     };
 

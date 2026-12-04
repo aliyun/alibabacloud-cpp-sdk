@@ -139,13 +139,13 @@ namespace Models
         shared_ptr<int64_t> assignedEndUserCount_ {};
         // The number of connected users in the current region.
         shared_ptr<int64_t> connectedEndUserCount_ {};
-        // The number of cloud computers in the current region.
+        // The number of cloud desktops in the current region.
         shared_ptr<int64_t> desktopCount_ {};
         // The number of shared desktops in the current region.
         shared_ptr<int64_t> desktopGroupCount_ {};
         // The number of network packages in the current region.
         shared_ptr<int64_t> networkPackageCount_ {};
-        // The number of policies in the current region.
+        // The number of policy groups in the current region.
         shared_ptr<int64_t> policyGroupCount_ {};
         // The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
         shared_ptr<string> regionId_ {};

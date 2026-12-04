@@ -63,7 +63,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The rule type for directory settings.
+    // The rule type for the directory settings.
     shared_ptr<string> ruleType_ {};
   };
 

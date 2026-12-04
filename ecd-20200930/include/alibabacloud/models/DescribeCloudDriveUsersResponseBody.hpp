@@ -39,6 +39,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const CloudDriveUsers& obj) { 
         DARABONBA_PTR_TO_JSON(DriveId, driveId_);
         DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
+        DARABONBA_PTR_TO_JSON(JobNumber, jobNumber_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(TotalSize, totalSize_);
         DARABONBA_PTR_TO_JSON(UsedSize, usedSize_);
@@ -48,6 +49,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, CloudDriveUsers& obj) { 
         DARABONBA_PTR_FROM_JSON(DriveId, driveId_);
         DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
+        DARABONBA_PTR_FROM_JSON(JobNumber, jobNumber_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(TotalSize, totalSize_);
         DARABONBA_PTR_FROM_JSON(UsedSize, usedSize_);
@@ -66,8 +68,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->driveId_ == nullptr
-        && this->endUserId_ == nullptr && this->status_ == nullptr && this->totalSize_ == nullptr && this->usedSize_ == nullptr && this->userId_ == nullptr
-        && this->userName_ == nullptr; };
+        && this->endUserId_ == nullptr && this->jobNumber_ == nullptr && this->status_ == nullptr && this->totalSize_ == nullptr && this->usedSize_ == nullptr
+        && this->userId_ == nullptr && this->userName_ == nullptr; };
       // driveId Field Functions 
       bool hasDriveId() const { return this->driveId_ != nullptr;};
       void deleteDriveId() { this->driveId_ = nullptr;};
@@ -80,6 +82,13 @@ namespace Models
       void deleteEndUserId() { this->endUserId_ = nullptr;};
       inline string getEndUserId() const { DARABONBA_PTR_GET_DEFAULT(endUserId_, "") };
       inline CloudDriveUsers& setEndUserId(string endUserId) { DARABONBA_PTR_SET_VALUE(endUserId_, endUserId) };
+
+
+      // jobNumber Field Functions 
+      bool hasJobNumber() const { return this->jobNumber_ != nullptr;};
+      void deleteJobNumber() { this->jobNumber_ = nullptr;};
+      inline string getJobNumber() const { DARABONBA_PTR_GET_DEFAULT(jobNumber_, "") };
+      inline CloudDriveUsers& setJobNumber(string jobNumber) { DARABONBA_PTR_SET_VALUE(jobNumber_, jobNumber) };
 
 
       // status Field Functions 
@@ -122,11 +131,13 @@ namespace Models
       shared_ptr<string> driveId_ {};
       // The ID of the end user.
       shared_ptr<string> endUserId_ {};
+      // The employee ID of the user.
+      shared_ptr<string> jobNumber_ {};
       // The status of the user personal drive.
       shared_ptr<string> status_ {};
       // The maximum storage capacity of the user personal drive. Unit: bytes.
       shared_ptr<int64_t> totalSize_ {};
-      // The size of the used storage space. Unit: bytes.
+      // The used storage space. Unit: bytes.
       shared_ptr<int64_t> usedSize_ {};
       // The internal ID of the user.
       shared_ptr<string> userId_ {};
@@ -162,7 +173,7 @@ namespace Models
   protected:
     // The list of user personal drives.
     shared_ptr<vector<DescribeCloudDriveUsersResponseBody::CloudDriveUsers>> cloudDriveUsers_ {};
-    // The pagination token for the next query. If `NextToken` is empty, no more results are available.
+    // The pagination token for the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

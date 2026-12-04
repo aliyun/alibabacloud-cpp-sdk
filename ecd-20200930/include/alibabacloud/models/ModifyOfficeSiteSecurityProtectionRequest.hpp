@@ -55,7 +55,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> officeSiteIds_ {};
-    // The Network Security Protection Settings for an office network.
+    // The Network Security Protection Settings for the office network.
     // 
     // This parameter is required.
     shared_ptr<string> securityProtection_ {};

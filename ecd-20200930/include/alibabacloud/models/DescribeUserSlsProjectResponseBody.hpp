@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The list of Simple Log Service project names that match the conditions.
+    // The list of Simple Log Service (SLS) project names that match the specified conditions.
     shared_ptr<vector<string>> projectName_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

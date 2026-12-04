@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
+    // The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
     shared_ptr<string> baseUrl_ {};
     // The expiration time of the key.
     shared_ptr<string> expireTime_ {};

@@ -241,6 +241,23 @@ namespace Ecd20200930
       Models::ApproveFotaUpdateResponse approveFotaUpdate(const Models::ApproveFotaUpdateRequest &request);
 
       /**
+       * @summary 操作系统迁移
+       *
+       * @param request ApproveOsMigrationRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ApproveOsMigrationResponse
+       */
+      Models::ApproveOsMigrationResponse approveOsMigrationWithOptions(const Models::ApproveOsMigrationRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 操作系统迁移
+       *
+       * @param request ApproveOsMigrationRequest
+       * @return ApproveOsMigrationResponse
+       */
+      Models::ApproveOsMigrationResponse approveOsMigration(const Models::ApproveOsMigrationRequest &request);
+
+      /**
        * @summary 实例绑定公网IP
        *
        * @param request AssociateIpAddressRequest
@@ -444,6 +461,40 @@ namespace Ecd20200930
        * @return CancelCopyImageResponse
        */
       Models::CancelCopyImageResponse cancelCopyImage(const Models::CancelCopyImageRequest &request);
+
+      /**
+       * @summary Cancels the creation of a specified image based on the region ID and image ID.
+       *
+       * @param request CancelCreateImageRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CancelCreateImageResponse
+       */
+      Models::CancelCreateImageResponse cancelCreateImageWithOptions(const Models::CancelCreateImageRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Cancels the creation of a specified image based on the region ID and image ID.
+       *
+       * @param request CancelCreateImageRequest
+       * @return CancelCreateImageResponse
+       */
+      Models::CancelCreateImageResponse cancelCreateImage(const Models::CancelCreateImageRequest &request);
+
+      /**
+       * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+       *
+       * @param request CheckDcdSupportRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CheckDcdSupportResponse
+       */
+      Models::CheckDcdSupportResponse checkDcdSupportWithOptions(const Models::CheckDcdSupportRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+       *
+       * @param request CheckDcdSupportRequest
+       * @return CheckDcdSupportResponse
+       */
+      Models::CheckDcdSupportResponse checkDcdSupport(const Models::CheckDcdSupportRequest &request);
 
       /**
        * @summary Checks whether user instances have the specified tags.
@@ -1490,7 +1541,7 @@ namespace Ecd20200930
       Models::CreateTemplateResponse createTemplate(const Models::CreateTemplateRequest &request);
 
       /**
-       * @summary Creates user tags based on the region ID and tag list.
+       * @summary Creates user tags based on the region ID and a list of tags.
        *
        * @param request CreateUserTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1499,7 +1550,7 @@ namespace Ecd20200930
       Models::CreateUserTagsResponse createUserTagsWithOptions(const Models::CreateUserTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates user tags based on the region ID and tag list.
+       * @summary Creates user tags based on the region ID and a list of tags.
        *
        * @param request CreateUserTagsRequest
        * @return CreateUserTagsResponse
@@ -2338,7 +2389,7 @@ namespace Ecd20200930
       Models::DescribeCloudDrivePermissionsResponse describeCloudDrivePermissions(const Models::DescribeCloudDrivePermissionsRequest &request);
 
       /**
-       * @summary Queries the list and basic information of all personal drives in an enterprise drive.
+       * @summary Queries the list and basic information of all user personal drives in an enterprise drive.
        *
        * @param request DescribeCloudDriveUsersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2347,7 +2398,7 @@ namespace Ecd20200930
       Models::DescribeCloudDriveUsersResponse describeCloudDriveUsersWithOptions(const Models::DescribeCloudDriveUsersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list and basic information of all personal drives in an enterprise drive.
+       * @summary Queries the list and basic information of all user personal drives in an enterprise drive.
        *
        * @param request DescribeCloudDriveUsersRequest
        * @return DescribeCloudDriveUsersResponse
@@ -2717,7 +2768,7 @@ namespace Ecd20200930
       Models::DescribeEcdReportTasksResponse describeEcdReportTasks(const Models::DescribeEcdReportTasksRequest &request);
 
       /**
-       * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+       * @summary Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
        *
        * @param request DescribeEndUserApplyCoordinateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2726,7 +2777,7 @@ namespace Ecd20200930
       Models::DescribeEndUserApplyCoordinateResponse describeEndUserApplyCoordinateWithOptions(const Models::DescribeEndUserApplyCoordinateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+       * @summary Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
        *
        * @param request DescribeEndUserApplyCoordinateRequest
        * @return DescribeEndUserApplyCoordinateResponse
@@ -3089,6 +3140,23 @@ namespace Ecd20200930
        * @return DescribeOfficeSiteBridgeInfoResponse
        */
       Models::DescribeOfficeSiteBridgeInfoResponse describeOfficeSiteBridgeInfo(const Models::DescribeOfficeSiteBridgeInfoRequest &request);
+
+      /**
+       * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+       *
+       * @param request DescribeOfficeSiteIpv6InfoRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeOfficeSiteIpv6InfoResponse
+       */
+      Models::DescribeOfficeSiteIpv6InfoResponse describeOfficeSiteIpv6InfoWithOptions(const Models::DescribeOfficeSiteIpv6InfoRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+       *
+       * @param request DescribeOfficeSiteIpv6InfoRequest
+       * @return DescribeOfficeSiteIpv6InfoResponse
+       */
+      Models::DescribeOfficeSiteIpv6InfoResponse describeOfficeSiteIpv6Info(const Models::DescribeOfficeSiteIpv6InfoRequest &request);
 
       /**
        * @summary Queries all properties of an office network, including the ID, name, status, and creation time.
@@ -3505,9 +3573,26 @@ namespace Ecd20200930
       Models::DescribeResourceByCenterPolicyIdResponse describeResourceByCenterPolicyId(const Models::DescribeResourceByCenterPolicyIdRequest &request);
 
       /**
-       * @summary Queries the statistics on the number of different resources by region.
+       * @summary Queries the total and used quotas of Wuying Workspace resource plans by region ID.
        *
-       * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+       * @param request DescribeResourcePackageQuotaRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeResourcePackageQuotaResponse
+       */
+      Models::DescribeResourcePackageQuotaResponse describeResourcePackageQuotaWithOptions(const Models::DescribeResourcePackageQuotaRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the total and used quotas of Wuying Workspace resource plans by region ID.
+       *
+       * @param request DescribeResourcePackageQuotaRequest
+       * @return DescribeResourcePackageQuotaResponse
+       */
+      Models::DescribeResourcePackageQuotaResponse describeResourcePackageQuota(const Models::DescribeResourcePackageQuotaRequest &request);
+
+      /**
+       * @summary Retrieves resource count statistics by region.
+       *
+       * @description - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
        *
        * @param request DescribeResourceStatisticByRegionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3516,9 +3601,9 @@ namespace Ecd20200930
       Models::DescribeResourceStatisticByRegionResponse describeResourceStatisticByRegionWithOptions(const Models::DescribeResourceStatisticByRegionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the statistics on the number of different resources by region.
+       * @summary Retrieves resource count statistics by region.
        *
-       * @description - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+       * @description - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
        *
        * @param request DescribeResourceStatisticByRegionRequest
        * @return DescribeResourceStatisticByRegionResponse
@@ -3600,7 +3685,7 @@ namespace Ecd20200930
       Models::DescribeSessionStatisticResponse describeSessionStatistic(const Models::DescribeSessionStatisticRequest &request);
 
       /**
-       * @summary Queries the snapshots and their details for a cloud desktop.
+       * @summary Queries the snapshot list and details of a cloud desktop.
        *
        * @param request DescribeSnapshotsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3609,7 +3694,7 @@ namespace Ecd20200930
       Models::DescribeSnapshotsResponse describeSnapshotsWithOptions(const Models::DescribeSnapshotsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the snapshots and their details for a cloud desktop.
+       * @summary Queries the snapshot list and details of a cloud desktop.
        *
        * @param request DescribeSnapshotsRequest
        * @return DescribeSnapshotsResponse
@@ -3685,6 +3770,23 @@ namespace Ecd20200930
       Models::DescribeTimerGroupResponse describeTimerGroup(const Models::DescribeTimerGroupRequest &request);
 
       /**
+       * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+       *
+       * @param request DescribeUnusualDesktopUserRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeUnusualDesktopUserResponse
+       */
+      Models::DescribeUnusualDesktopUserResponse describeUnusualDesktopUserWithOptions(const Models::DescribeUnusualDesktopUserRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+       *
+       * @param request DescribeUnusualDesktopUserRequest
+       * @return DescribeUnusualDesktopUserResponse
+       */
+      Models::DescribeUnusualDesktopUserResponse describeUnusualDesktopUser(const Models::DescribeUnusualDesktopUserRequest &request);
+
+      /**
        * @summary 查询超卖组中用户连接数据
        *
        * @param request DescribeUserConnectTimeRequest
@@ -3736,7 +3838,7 @@ namespace Ecd20200930
       Models::DescribeUserProfilePathRulesResponse describeUserProfilePathRules(const Models::DescribeUserProfilePathRulesRequest &request);
 
       /**
-       * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+       * @summary Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
        *
        * @param request DescribeUserSlsProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3745,7 +3847,7 @@ namespace Ecd20200930
       Models::DescribeUserSlsProjectResponse describeUserSlsProjectWithOptions(const Models::DescribeUserSlsProjectRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+       * @summary Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
        *
        * @param request DescribeUserSlsProjectRequest
        * @return DescribeUserSlsProjectResponse
@@ -4001,7 +4103,7 @@ namespace Ecd20200930
       Models::DownloadCdsFileResponse downloadCdsFile(const Models::DownloadCdsFileRequest &request);
 
       /**
-       * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+       * @summary Enables the delivery configuration for user logs of Elastic Desktop Service.
        *
        * @param request EnableDeliveryUserLogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4010,7 +4112,7 @@ namespace Ecd20200930
       Models::EnableDeliveryUserLogResponse enableDeliveryUserLogWithOptions(const Models::EnableDeliveryUserLogRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables the delivery configuration for user logs in Wuying Workspace.
+       * @summary Enables the delivery configuration for user logs of Elastic Desktop Service.
        *
        * @param request EnableDeliveryUserLogRequest
        * @return EnableDeliveryUserLogResponse
@@ -4226,6 +4328,23 @@ namespace Ecd20200930
       Models::GetOfficeSiteSsoStatusResponse getOfficeSiteSsoStatus(const Models::GetOfficeSiteSsoStatusRequest &request);
 
       /**
+       * @summary Queries the peripheral driver switch status based on the driver owner type.
+       *
+       * @param request GetPeripheralDriverSwitchStatusRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPeripheralDriverSwitchStatusResponse
+       */
+      Models::GetPeripheralDriverSwitchStatusResponse getPeripheralDriverSwitchStatusWithOptions(const Models::GetPeripheralDriverSwitchStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the peripheral driver switch status based on the driver owner type.
+       *
+       * @param request GetPeripheralDriverSwitchStatusRequest
+       * @return GetPeripheralDriverSwitchStatusResponse
+       */
+      Models::GetPeripheralDriverSwitchStatusResponse getPeripheralDriverSwitchStatus(const Models::GetPeripheralDriverSwitchStatusRequest &request);
+
+      /**
        * @summary Obtains the metadata of a Security Assertion Markup Language (SAML) 2.0-based service provider (SP).
        *
        * @param request GetSpMetadataRequest
@@ -4241,6 +4360,23 @@ namespace Ecd20200930
        * @return GetSpMetadataResponse
        */
       Models::GetSpMetadataResponse getSpMetadata(const Models::GetSpMetadataRequest &request);
+
+      /**
+       * @summary Retrieves the URL for uploading blind watermark files.
+       *
+       * @param request GetUploadBlindWatermarkLinkRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetUploadBlindWatermarkLinkResponse
+       */
+      Models::GetUploadBlindWatermarkLinkResponse getUploadBlindWatermarkLinkWithOptions(const Models::GetUploadBlindWatermarkLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the URL for uploading blind watermark files.
+       *
+       * @param request GetUploadBlindWatermarkLinkRequest
+       * @return GetUploadBlindWatermarkLinkResponse
+       */
+      Models::GetUploadBlindWatermarkLinkResponse getUploadBlindWatermarkLink(const Models::GetUploadBlindWatermarkLinkRequest &request);
 
       /**
        * @summary Hibernates cloud computers.
@@ -5151,7 +5287,7 @@ namespace Ecd20200930
       Models::ModifyNASDefaultMountTargetResponse modifyNASDefaultMountTarget(const Models::ModifyNASDefaultMountTargetRequest &request);
 
       /**
-       * @summary Updates the bandwidth of an Internet access package (to be deprecated).
+       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
        *
        * @param request ModifyNetworkPackageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5160,7 +5296,7 @@ namespace Ecd20200930
       Models::ModifyNetworkPackageResponse modifyNetworkPackageWithOptions(const Models::ModifyNetworkPackageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the bandwidth of an Internet access package (to be deprecated).
+       * @summary Modifies the bandwidth of an Internet access package (to be deprecated).
        *
        * @param request ModifyNetworkPackageRequest
        * @return ModifyNetworkPackageResponse
@@ -5312,7 +5448,7 @@ namespace Ecd20200930
       Models::ModifyOfficeSiteMfaEnabledResponse modifyOfficeSiteMfaEnabled(const Models::ModifyOfficeSiteMfaEnabledRequest &request);
 
       /**
-       * @summary Modifies the Network Security Protection Settings for an office network.
+       * @summary Modifies the Network Security Protection Settings for office networks.
        *
        * @param request ModifyOfficeSiteSecurityProtectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5321,7 +5457,7 @@ namespace Ecd20200930
       Models::ModifyOfficeSiteSecurityProtectionResponse modifyOfficeSiteSecurityProtectionWithOptions(const Models::ModifyOfficeSiteSecurityProtectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the Network Security Protection Settings for an office network.
+       * @summary Modifies the Network Security Protection Settings for office networks.
        *
        * @param request ModifyOfficeSiteSecurityProtectionRequest
        * @return ModifyOfficeSiteSecurityProtectionResponse
@@ -5785,7 +5921,7 @@ namespace Ecd20200930
       Models::RebootDesktopsResponse rebootDesktops(const Models::RebootDesktopsRequest &request);
 
       /**
-       * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       * @summary Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
        *
        * @param request RebootDesktopsInGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5794,7 +5930,7 @@ namespace Ecd20200930
       Models::RebootDesktopsInGroupResponse rebootDesktopsInGroupWithOptions(const Models::RebootDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+       * @summary Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
        *
        * @param request RebootDesktopsInGroupRequest
        * @return RebootDesktopsInGroupResponse
@@ -5848,6 +5984,23 @@ namespace Ecd20200930
        * @return ReleaseIpAddressResponse
        */
       Models::ReleaseIpAddressResponse releaseIpAddress(const Models::ReleaseIpAddressRequest &request);
+
+      /**
+       * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+       *
+       * @param request RemoveDesktopGroupConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RemoveDesktopGroupConfigResponse
+       */
+      Models::RemoveDesktopGroupConfigResponse removeDesktopGroupConfigWithOptions(const Models::RemoveDesktopGroupConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+       *
+       * @param request RemoveDesktopGroupConfigRequest
+       * @return RemoveDesktopGroupConfigResponse
+       */
+      Models::RemoveDesktopGroupConfigResponse removeDesktopGroupConfig(const Models::RemoveDesktopGroupConfigRequest &request);
 
       /**
        * @summary Unshares a folder in a cloud disk.
@@ -6272,7 +6425,7 @@ namespace Ecd20200930
       Models::SetOfficeSiteSsoStatusResponse setOfficeSiteSsoStatus(const Models::SetOfficeSiteSsoStatusRequest &request);
 
       /**
-       * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
+       * @summary Configures the directory blacklists and whitelists for the UPM feature.
        *
        * @param tmpReq SetUserProfilePathRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6281,7 +6434,7 @@ namespace Ecd20200930
       Models::SetUserProfilePathRulesResponse setUserProfilePathRulesWithOptions(const Models::SetUserProfilePathRulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures the folder blacklists and whitelists settings for the UPM feature.
+       * @summary Configures the directory blacklists and whitelists for the UPM feature.
        *
        * @param request SetUserProfilePathRulesRequest
        * @return SetUserProfilePathRulesResponse
@@ -6348,7 +6501,7 @@ namespace Ecd20200930
       Models::StopDesktopsResponse stopDesktops(const Models::StopDesktopsRequest &request);
 
       /**
-       * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+       * @summary Stops multiple cloud computers in a specified cloud computer pool in a specified region.
        *
        * @param request StopDesktopsInGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6357,7 +6510,7 @@ namespace Ecd20200930
       Models::StopDesktopsInGroupResponse stopDesktopsInGroupWithOptions(const Models::StopDesktopsInGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+       * @summary Stops multiple cloud computers in a specified cloud computer pool in a specified region.
        *
        * @param request StopDesktopsInGroupRequest
        * @return StopDesktopsInGroupResponse
@@ -6386,7 +6539,24 @@ namespace Ecd20200930
       Models::StopInvocationResponse stopInvocation(const Models::StopInvocationRequest &request);
 
       /**
-       * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+       * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+       *
+       * @param request StopPostTransferLogToSlsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StopPostTransferLogToSlsResponse
+       */
+      Models::StopPostTransferLogToSlsResponse stopPostTransferLogToSlsWithOptions(const Models::StopPostTransferLogToSlsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+       *
+       * @param request StopPostTransferLogToSlsRequest
+       * @return StopPostTransferLogToSlsResponse
+       */
+      Models::StopPostTransferLogToSlsResponse stopPostTransferLogToSls(const Models::StopPostTransferLogToSlsRequest &request);
+
+      /**
+       * @summary Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
        *
        * @param request StopPostUserAuditLogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6395,7 +6565,7 @@ namespace Ecd20200930
       Models::StopPostUserAuditLogResponse stopPostUserAuditLogWithOptions(const Models::StopPostUserAuditLogRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+       * @summary Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
        *
        * @param request StopPostUserAuditLogRequest
        * @return StopPostUserAuditLogResponse
@@ -6530,7 +6700,7 @@ namespace Ecd20200930
       Models::UpdateFotaTaskResponse updateFotaTask(const Models::UpdateFotaTaskRequest &request);
 
       /**
-       * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+       * @summary Sets the peripheral driver switch status for a specified driver ownership type.
        *
        * @param request UpdatePeripheralDriverSwitchStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6539,7 +6709,7 @@ namespace Ecd20200930
       Models::UpdatePeripheralDriverSwitchStatusResponse updatePeripheralDriverSwitchStatusWithOptions(const Models::UpdatePeripheralDriverSwitchStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the enabling status of peripheral drivers for a specified driver ownership type.
+       * @summary Sets the peripheral driver switch status for a specified driver ownership type.
        *
        * @param request UpdatePeripheralDriverSwitchStatusRequest
        * @return UpdatePeripheralDriverSwitchStatusResponse

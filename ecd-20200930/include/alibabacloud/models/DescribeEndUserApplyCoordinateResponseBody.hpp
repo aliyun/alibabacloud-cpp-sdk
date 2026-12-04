@@ -83,7 +83,7 @@ namespace Models
     protected:
       // The time when the desktop group user requested administrator assistance.
       shared_ptr<int64_t> applyCoordinateTime_ {};
-      // The ID of the cloud desktop.
+      // The cloud desktop ID.
       shared_ptr<string> desktopId_ {};
       // The ID of the end user.
       shared_ptr<string> endUserId_ {};
@@ -136,9 +136,9 @@ namespace Models
 
 
     protected:
-      // The time when the desktop user requested administrator assistance.
+      // The time when the cloud desktop user requested administrator assistance.
       shared_ptr<int64_t> applyCoordinateTime_ {};
-      // The ID of the cloud desktop.
+      // The cloud desktop ID.
       shared_ptr<string> desktopId_ {};
       // The ID of the end user.
       shared_ptr<string> endUserId_ {};
@@ -172,7 +172,7 @@ namespace Models
 
 
   protected:
-    // The list of remote assistance requests from desktop users.
+    // The list of remote assistance requests from cloud desktop users.
     shared_ptr<vector<DescribeEndUserApplyCoordinateResponseBody::DesktopApplyCoordinateModels>> desktopApplyCoordinateModels_ {};
     // The list of remote assistance requests from desktop group users.
     shared_ptr<vector<DescribeEndUserApplyCoordinateResponseBody::DesktopGroupApplyCoordinateModels>> desktopGroupApplyCoordinateModels_ {};
