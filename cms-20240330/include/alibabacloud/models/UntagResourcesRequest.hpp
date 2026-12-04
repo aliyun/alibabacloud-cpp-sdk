@@ -71,10 +71,10 @@ namespace Models
 
 
   protected:
-    // Specifies whether to unbind all tags from the specified resource. Valid values:
-    // - true: Unbinds all tags.
-    // - false: Does not unbind all tags.
-    // Default value: false.
+    // Specifies whether to remove all tags from the specified resource. Valid values:
+    // 
+    // - false: No. This is the default value.
+    // - true: Yes.
     shared_ptr<bool> all_ {};
     // The list of resource IDs.
     // 
@@ -84,7 +84,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag keys. You can unbind up to 20 tag keys.
+    // The tag keys.
+    // 
+    // You can remove up to 20 tag keys.
     shared_ptr<vector<string>> tagKey_ {};
   };
 

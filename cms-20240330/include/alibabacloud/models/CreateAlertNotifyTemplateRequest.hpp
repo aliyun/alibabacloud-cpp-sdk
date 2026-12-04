@@ -84,7 +84,7 @@ namespace Models
     shared_ptr<string> alertNotifyTemplateName_ {};
     // The syntax type of the template. Currently, only Go is supported. The templates in the title and content fields use the Go template syntax.
     shared_ptr<string> programLang_ {};
-    // The multilingual notification templates. The key is the language code: zh for Chinese and en for English. The value is the template configuration object for the specified language. When a notification is sent, the corresponding template is selected based on the recipient\\"s language. The content format varies by type. Markdown for DING, WEIXIN, and FEISHU. HTML for EMAIL. Plain text for SMS, CALL, and SLACK. JSON for CUSTOM.
+    // The multilingual notification templates. The key is the language code: zh for Chinese and en for English. The value is the template configuration object for the specified language. When a notification is sent, the corresponding template is selected based on the recipient\"s language. The content format varies by type. Markdown for DING, WEIXIN, and FEISHU. HTML for EMAIL. Plain text for SMS, CALL, and SLACK. JSON for CUSTOM.
     shared_ptr<map<string, Darabonba::Json>> templates_ {};
     // The type of the notification channel. Valid values:
     // - DING

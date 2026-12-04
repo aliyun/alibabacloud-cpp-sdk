@@ -2026,6 +2026,11 @@ CreatePrometheusVirtualInstanceResponse Client::createPrometheusVirtualInstance(
  */
 CreateServiceResponse Client::createServiceWithOptions(const string &workspace, const CreateServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasDryRun()) {
+    query["dryRun"] = request.getDryRun();
+  }
+
   json body = {};
   if (!!request.hasAttributes()) {
     body["attributes"] = request.getAttributes();
@@ -2065,6 +2070,7 @@ CreateServiceResponse Client::createServiceWithOptions(const string &workspace, 
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -2103,8 +2109,14 @@ CreateServiceResponse Client::createService(const string &workspace, const Creat
  */
 CreateServiceObservabilityResponse Client::createServiceObservabilityWithOptions(const string &workspace, const string &type, const CreateServiceObservabilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasDryRun()) {
+    query["dryRun"] = request.getDryRun();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
     {"action" , "CreateServiceObservability"},
@@ -3169,6 +3181,49 @@ DeleteDeliveryTaskResponse Client::deleteDeliveryTask(const string &taskId, cons
 }
 
 /**
+ * @summary Deletes an architecture document from the entity portrait.
+ *
+ * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+ *
+ * @param request DeleteEntityPortraitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteEntityPortraitResponse
+ */
+DeleteEntityPortraitResponse Client::deleteEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const string &dimension, const string &docSlug, const DeleteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteEntityPortrait"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait/" , Darabonba::Encode::Encoder::percentEncode(dimension) , "/" , Darabonba::Encode::Encoder::percentEncode(docSlug))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteEntityPortraitResponse>();
+}
+
+/**
+ * @summary Deletes an architecture document from the entity portrait.
+ *
+ * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+ *
+ * @param request DeleteEntityPortraitRequest
+ * @return DeleteEntityPortraitResponse
+ */
+DeleteEntityPortraitResponse Client::deleteEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const string &dimension, const string &docSlug, const DeleteEntityPortraitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteEntityPortraitWithOptions(workspace, entityType, entityId, dimension, docSlug, request, headers, runtime);
+}
+
+/**
  * @summary Deletes an EntityStore.
  *
  * @param request DeleteEntityStoreRequest
@@ -3709,7 +3764,60 @@ DeletePrometheusVirtualInstanceResponse Client::deletePrometheusVirtualInstance(
 }
 
 /**
- * @summary Deletes an application observability service.
+ * @summary Deletes the RUM symbol files.
+ *
+ * @param request DeleteRumSymbolFilesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteRumSymbolFilesResponse
+ */
+DeleteRumSymbolFilesResponse Client::deleteRumSymbolFilesWithOptions(const DeleteRumSymbolFilesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFilePaths()) {
+    body["filePaths"] = request.getFilePaths();
+  }
+
+  if (!!request.hasServiceId()) {
+    body["serviceId"] = request.getServiceId();
+  }
+
+  if (!!request.hasWorkspace()) {
+    body["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "DeleteRumSymbolFiles"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/rum/symbolFiles/delete")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteRumSymbolFilesResponse>();
+}
+
+/**
+ * @summary Deletes the RUM symbol files.
+ *
+ * @param request DeleteRumSymbolFilesRequest
+ * @return DeleteRumSymbolFilesResponse
+ */
+DeleteRumSymbolFilesResponse Client::deleteRumSymbolFiles(const DeleteRumSymbolFilesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteRumSymbolFilesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Deletes the application observability service.
  *
  * @param request DeleteServiceRequest
  * @param headers map
@@ -3718,8 +3826,14 @@ DeletePrometheusVirtualInstanceResponse Client::deletePrometheusVirtualInstance(
  */
 DeleteServiceResponse Client::deleteServiceWithOptions(const string &workspace, const string &serviceId, const DeleteServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasDryRun()) {
+    query["dryRun"] = request.getDryRun();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
     {"action" , "DeleteService"},
@@ -3736,7 +3850,7 @@ DeleteServiceResponse Client::deleteServiceWithOptions(const string &workspace, 
 }
 
 /**
- * @summary Deletes an application observability service.
+ * @summary Deletes the application observability service.
  *
  * @param request DeleteServiceRequest
  * @return DeleteServiceResponse
@@ -5307,6 +5421,159 @@ GetDeliveryTaskResponse Client::getDeliveryTask(const string &taskId, const GetD
 }
 
 /**
+ * @summary Retrieves the profile of an entity.
+ *
+ * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+ *
+ * @param request GetEntityPortraitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetEntityPortraitResponse
+ */
+GetEntityPortraitResponse Client::getEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDims()) {
+    query["dims"] = request.getDims();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetEntityPortrait"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetEntityPortraitResponse>();
+}
+
+/**
+ * @summary Retrieves the profile of an entity.
+ *
+ * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+ *
+ * @param request GetEntityPortraitRequest
+ * @return GetEntityPortraitResponse
+ */
+GetEntityPortraitResponse Client::getEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the fact graph of an entity profile.
+ *
+ * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+ *
+ * @param request GetEntityPortraitGraphRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetEntityPortraitGraphResponse
+ */
+GetEntityPortraitGraphResponse Client::getEntityPortraitGraphWithOptions(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitGraphRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDimension()) {
+    query["dimension"] = request.getDimension();
+  }
+
+  if (!!request.hasFactType()) {
+    query["factType"] = request.getFactType();
+  }
+
+  if (!!request.hasLimit()) {
+    query["limit"] = request.getLimit();
+  }
+
+  if (!!request.hasQ()) {
+    query["q"] = request.getQ();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetEntityPortraitGraph"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait/graph")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetEntityPortraitGraphResponse>();
+}
+
+/**
+ * @summary Retrieves the fact graph of an entity profile.
+ *
+ * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+ *
+ * @param request GetEntityPortraitGraphRequest
+ * @return GetEntityPortraitGraphResponse
+ */
+GetEntityPortraitGraphResponse Client::getEntityPortraitGraph(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitGraphRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getEntityPortraitGraphWithOptions(workspace, entityType, entityId, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the status of an entity portrait.
+ *
+ * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+ *
+ * @param request GetEntityPortraitStatusRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetEntityPortraitStatusResponse
+ */
+GetEntityPortraitStatusResponse Client::getEntityPortraitStatusWithOptions(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitStatusRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetEntityPortraitStatus"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait/status")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetEntityPortraitStatusResponse>();
+}
+
+/**
+ * @summary Retrieves the status of an entity portrait.
+ *
+ * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+ *
+ * @param request GetEntityPortraitStatusRequest
+ * @return GetEntityPortraitStatusResponse
+ */
+GetEntityPortraitStatusResponse Client::getEntityPortraitStatus(const string &workspace, const string &entityType, const string &entityId, const GetEntityPortraitStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getEntityPortraitStatusWithOptions(workspace, entityType, entityId, request, headers, runtime);
+}
+
+/**
  * @summary Retrieves the storage information of an EntityStore.
  *
  * @param request GetEntityStoreRequest
@@ -6026,6 +6293,217 @@ GetPrometheusViewResponse Client::getPrometheusView(const string &prometheusView
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getPrometheusViewWithOptions(prometheusViewId, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the signature parameters required for uploading RUM symbol files.
+ *
+ * @param request GetRumSymbolFileParamsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRumSymbolFileParamsResponse
+ */
+GetRumSymbolFileParamsResponse Client::getRumSymbolFileParamsWithOptions(const GetRumSymbolFileParamsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDebugId()) {
+    body["debugId"] = request.getDebugId();
+  }
+
+  if (!!request.hasFileKind()) {
+    body["fileKind"] = request.getFileKind();
+  }
+
+  if (!!request.hasFileName()) {
+    body["fileName"] = request.getFileName();
+  }
+
+  if (!!request.hasServiceId()) {
+    body["serviceId"] = request.getServiceId();
+  }
+
+  if (!!request.hasVersion()) {
+    body["version"] = request.getVersion();
+  }
+
+  if (!!request.hasWorkspace()) {
+    body["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetRumSymbolFileParams"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/rum/symbolFile/upload/policies")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRumSymbolFileParamsResponse>();
+}
+
+/**
+ * @summary Retrieves the signature parameters required for uploading RUM symbol files.
+ *
+ * @param request GetRumSymbolFileParamsRequest
+ * @return GetRumSymbolFileParamsResponse
+ */
+GetRumSymbolFileParamsResponse Client::getRumSymbolFileParams(const GetRumSymbolFileParamsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getRumSymbolFileParamsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
+ *
+ * @param request GetRumSymbolFilesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRumSymbolFilesResponse
+ */
+GetRumSymbolFilesResponse Client::getRumSymbolFilesWithOptions(const GetRumSymbolFilesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasArtifactType()) {
+    body["artifactType"] = request.getArtifactType();
+  }
+
+  if (!!request.hasKeywords()) {
+    body["keywords"] = request.getKeywords();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPlatform()) {
+    body["platform"] = request.getPlatform();
+  }
+
+  if (!!request.hasServiceId()) {
+    body["serviceId"] = request.getServiceId();
+  }
+
+  if (!!request.hasVersion()) {
+    body["version"] = request.getVersion();
+  }
+
+  if (!!request.hasWorkspace()) {
+    body["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetRumSymbolFiles"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/rum/symbolFiles/query")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRumSymbolFilesResponse>();
+}
+
+/**
+ * @summary Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
+ *
+ * @param request GetRumSymbolFilesRequest
+ * @return GetRumSymbolFilesResponse
+ */
+GetRumSymbolFilesResponse Client::getRumSymbolFiles(const GetRumSymbolFilesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getRumSymbolFilesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
+ *
+ * @param request GetRumSymbolicStackRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRumSymbolicStackResponse
+ */
+GetRumSymbolicStackResponse Client::getRumSymbolicStackWithOptions(const GetRumSymbolicStackRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFileInfo()) {
+    body["fileInfo"] = request.getFileInfo();
+  }
+
+  if (!!request.hasImages()) {
+    body["images"] = request.getImages();
+  }
+
+  if (!!request.hasPid()) {
+    body["pid"] = request.getPid();
+  }
+
+  if (!!request.hasServiceId()) {
+    body["serviceId"] = request.getServiceId();
+  }
+
+  if (!!request.hasStack()) {
+    body["stack"] = request.getStack();
+  }
+
+  if (!!request.hasStackType()) {
+    body["stackType"] = request.getStackType();
+  }
+
+  if (!!request.hasThreadId()) {
+    body["threadId"] = request.getThreadId();
+  }
+
+  if (!!request.hasWorkspace()) {
+    body["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetRumSymbolicStack"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/rum/symbolic")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRumSymbolicStackResponse>();
+}
+
+/**
+ * @summary Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
+ *
+ * @param request GetRumSymbolicStackRequest
+ * @return GetRumSymbolicStackResponse
+ */
+GetRumSymbolicStackResponse Client::getRumSymbolicStack(const GetRumSymbolicStackRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getRumSymbolicStackWithOptions(request, headers, runtime);
 }
 
 /**
@@ -9606,7 +10084,7 @@ PutWorkspaceResponse Client::putWorkspace(const string &workspaceName, const Put
 /**
  * @summary Queries alert rules.
  *
- * @description This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+ * @description This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
  *
  * @param tmpReq QueryAlertRulesRequest
  * @param headers map
@@ -9665,7 +10143,7 @@ QueryAlertRulesResponse Client::queryAlertRulesWithOptions(const QueryAlertRules
 /**
  * @summary Queries alert rules.
  *
- * @description This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+ * @description This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
  *
  * @param request QueryAlertRulesRequest
  * @return QueryAlertRulesResponse
@@ -9674,6 +10152,136 @@ QueryAlertRulesResponse Client::queryAlertRules(const QueryAlertRulesRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return queryAlertRulesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries evidence for an entity profile.
+ *
+ * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+ *
+ * @param request QueryEntityPortraitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryEntityPortraitResponse
+ */
+QueryEntityPortraitResponse Client::queryEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const QueryEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDimension()) {
+    body["dimension"] = request.getDimension();
+  }
+
+  if (!!request.hasLookbackDays()) {
+    body["lookbackDays"] = request.getLookbackDays();
+  }
+
+  if (!!request.hasNeedRawEvidence()) {
+    body["needRawEvidence"] = request.getNeedRawEvidence();
+  }
+
+  if (!!request.hasStrictTimeFilter()) {
+    body["strictTimeFilter"] = request.getStrictTimeFilter();
+  }
+
+  if (!!request.hasSymptom()) {
+    body["symptom"] = request.getSymptom();
+  }
+
+  if (!!request.hasTokenBudget()) {
+    body["tokenBudget"] = request.getTokenBudget();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "QueryEntityPortrait"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait/query")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryEntityPortraitResponse>();
+}
+
+/**
+ * @summary Queries evidence for an entity profile.
+ *
+ * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+ *
+ * @param request QueryEntityPortraitRequest
+ * @return QueryEntityPortraitResponse
+ */
+QueryEntityPortraitResponse Client::queryEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const QueryEntityPortraitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return queryEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+}
+
+/**
+ * @summary Performs inference based on an entity profile.
+ *
+ * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+ *
+ * @param request ReflectEntityPortraitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ReflectEntityPortraitResponse
+ */
+ReflectEntityPortraitResponse Client::reflectEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const ReflectEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDimension()) {
+    body["dimension"] = request.getDimension();
+  }
+
+  if (!!request.hasMaxTokens()) {
+    body["maxTokens"] = request.getMaxTokens();
+  }
+
+  if (!!request.hasQuestion()) {
+    body["question"] = request.getQuestion();
+  }
+
+  if (!!request.hasResponseSchema()) {
+    body["responseSchema"] = request.getResponseSchema();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ReflectEntityPortrait"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait/reflect")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ReflectEntityPortraitResponse>();
+}
+
+/**
+ * @summary Performs inference based on an entity profile.
+ *
+ * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+ *
+ * @param request ReflectEntityPortraitRequest
+ * @return ReflectEntityPortraitResponse
+ */
+ReflectEntityPortraitResponse Client::reflectEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const ReflectEntityPortraitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return reflectEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
 }
 
 /**
@@ -9931,7 +10539,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Unbinds tags from resources.
+ * @summary Removes tags.
  *
  * @param tmpReq UntagResourcesRequest
  * @param headers map
@@ -9986,7 +10594,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Unbinds tags from resources.
+ * @summary Removes tags.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
@@ -11603,7 +12211,7 @@ UpdatePrometheusViewResponse Client::updatePrometheusView(const string &promethe
 }
 
 /**
- * @summary Updates an application observability service.
+ * @summary Updates the application observability service.
  *
  * @param request UpdateServiceRequest
  * @param headers map
@@ -11612,6 +12220,11 @@ UpdatePrometheusViewResponse Client::updatePrometheusView(const string &promethe
  */
 UpdateServiceResponse Client::updateServiceWithOptions(const string &workspace, const string &serviceId, const UpdateServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasDryRun()) {
+    query["dryRun"] = request.getDryRun();
+  }
+
   json body = {};
   if (!!request.hasAttributes()) {
     body["attributes"] = request.getAttributes();
@@ -11631,6 +12244,7 @@ UpdateServiceResponse Client::updateServiceWithOptions(const string &workspace, 
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -11648,7 +12262,7 @@ UpdateServiceResponse Client::updateServiceWithOptions(const string &workspace, 
 }
 
 /**
- * @summary Updates an application observability service.
+ * @summary Updates the application observability service.
  *
  * @param request UpdateServiceRequest
  * @return UpdateServiceResponse
@@ -11966,6 +12580,83 @@ ViewOncallScheduleResponse Client::viewOncallSchedule(const string &oncallSchedu
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return viewOncallScheduleWithOptions(oncallScheduleId, request, headers, runtime);
+}
+
+/**
+ * @summary Writes entity profile materials.
+ *
+ * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+ *
+ * @param request WriteEntityPortraitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return WriteEntityPortraitResponse
+ */
+WriteEntityPortraitResponse Client::writeEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const WriteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasContent()) {
+    body["content"] = request.getContent();
+  }
+
+  if (!!request.hasDimension()) {
+    body["dimension"] = request.getDimension();
+  }
+
+  if (!!request.hasDocSlug()) {
+    body["docSlug"] = request.getDocSlug();
+  }
+
+  if (!!request.hasKind()) {
+    body["kind"] = request.getKind();
+  }
+
+  if (!!request.hasOccurredAt()) {
+    body["occurredAt"] = request.getOccurredAt();
+  }
+
+  if (!!request.hasSource()) {
+    body["source"] = request.getSource();
+  }
+
+  if (!!request.hasSyncIngest()) {
+    body["syncIngest"] = request.getSyncIngest();
+  }
+
+  if (!!request.hasTitle()) {
+    body["title"] = request.getTitle();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "WriteEntityPortrait"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/entities/" , Darabonba::Encode::Encoder::percentEncode(entityType) , "/" , Darabonba::Encode::Encoder::percentEncode(entityId) , "/portrait")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<WriteEntityPortraitResponse>();
+}
+
+/**
+ * @summary Writes entity profile materials.
+ *
+ * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+ *
+ * @param request WriteEntityPortraitRequest
+ * @return WriteEntityPortraitResponse
+ */
+WriteEntityPortraitResponse Client::writeEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const WriteEntityPortraitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return writeEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Cms20240330

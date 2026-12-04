@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(displayName, displayName_);
       DARABONBA_PTR_TO_JSON(serviceStatus, serviceStatus_);
+      DARABONBA_PTR_TO_JSON(dryRun, dryRun_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateServiceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(attributes, attributes_);
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(displayName, displayName_);
       DARABONBA_PTR_FROM_JSON(serviceStatus, serviceStatus_);
+      DARABONBA_PTR_FROM_JSON(dryRun, dryRun_);
     };
     UpdateServiceRequest() = default ;
     UpdateServiceRequest(const UpdateServiceRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->attributes_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->serviceStatus_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->serviceStatus_ == nullptr && this->dryRun_ == nullptr; };
     // attributes Field Functions 
     bool hasAttributes() const { return this->attributes_ != nullptr;};
     void deleteAttributes() { this->attributes_ = nullptr;};
@@ -65,8 +67,15 @@ namespace Models
     inline UpdateServiceRequest& setServiceStatus(string serviceStatus) { DARABONBA_PTR_SET_VALUE(serviceStatus_, serviceStatus) };
 
 
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline UpdateServiceRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
   protected:
-    // The extended properties.
+    // The extended attributes.
     shared_ptr<string> attributes_ {};
     // The service description. This parameter is valid only when serviceType is set to RUM.
     shared_ptr<string> description_ {};
@@ -74,6 +83,8 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The service status. This parameter is valid only when serviceType is set to RUM.
     shared_ptr<string> serviceStatus_ {};
+    // Specifies whether to perform a dry run of the request. Valid values: true: sends a check request and does not perform the actual operation. false: sends a normal request. Default value: false.
+    shared_ptr<bool> dryRun_ {};
   };
 
   } // namespace Models

@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(serviceStatus, serviceStatus_);
       DARABONBA_PTR_TO_JSON(serviceType, serviceType_);
       DARABONBA_PTR_TO_JSON(tags, tags_);
+      DARABONBA_PTR_TO_JSON(dryRun, dryRun_);
     };
     friend void from_json(const Darabonba::Json& j, CreateServiceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(attributes, attributes_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(serviceStatus, serviceStatus_);
       DARABONBA_PTR_FROM_JSON(serviceType, serviceType_);
       DARABONBA_PTR_FROM_JSON(tags, tags_);
+      DARABONBA_PTR_FROM_JSON(dryRun, dryRun_);
     };
     CreateServiceRequest() = default ;
     CreateServiceRequest(const CreateServiceRequest &) = default ;
@@ -92,7 +94,7 @@ namespace Models
 
     virtual bool empty() const override { return this->attributes_ == nullptr
         && this->description_ == nullptr && this->displayName_ == nullptr && this->pid_ == nullptr && this->resourceGroupId_ == nullptr && this->serviceName_ == nullptr
-        && this->serviceStatus_ == nullptr && this->serviceType_ == nullptr && this->tags_ == nullptr; };
+        && this->serviceStatus_ == nullptr && this->serviceType_ == nullptr && this->tags_ == nullptr && this->dryRun_ == nullptr; };
     // attributes Field Functions 
     bool hasAttributes() const { return this->attributes_ != nullptr;};
     void deleteAttributes() { this->attributes_ = nullptr;};
@@ -158,6 +160,13 @@ namespace Models
     inline CreateServiceRequest& setTags(vector<CreateServiceRequest::Tags> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
 
 
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateServiceRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
   protected:
     // The extended attributes.
     shared_ptr<string> attributes_ {};
@@ -181,6 +190,8 @@ namespace Models
     shared_ptr<string> serviceType_ {};
     // The tag array.
     shared_ptr<vector<CreateServiceRequest::Tags>> tags_ {};
+    // Specifies whether to perform a dry run. Valid values: true: performs a dry run. The system checks the request but does not perform actual operations. false: sends a normal request. Default value: false.
+    shared_ptr<bool> dryRun_ {};
   };
 
   } // namespace Models

@@ -145,7 +145,7 @@ namespace Models
 
 
       protected:
-        // The integration key of PagerDuty.
+        // The integration key for PagerDuty.
         shared_ptr<string> key_ {};
         // The tag value.
         shared_ptr<string> value_ {};
@@ -423,21 +423,21 @@ namespace Models
 
 
     protected:
-      // The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+      // The password-free read policy, which supports CIDR blocks and VPC IDs.
       shared_ptr<string> authFreeReadPolicy_ {};
-      // The authentication token string.
+      // The auth token string.
       shared_ptr<string> authToken_ {};
-      // The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.
+      // The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
       shared_ptr<string> createTime_ {};
-      // Indicates whether authentication-free read is enabled.
+      // Specifies whether password-free read is enabled.
       shared_ptr<bool> enableAuthFreeRead_ {};
-      // Indicates whether the authentication token is enabled.
+      // Specifies whether the auth token is enabled.
       shared_ptr<bool> enableAuthToken_ {};
-      // The dashboard URL.
+      // The URL of the observability dashboard.
       shared_ptr<string> folderUrl_ {};
       // The instance ID of the attached managed Grafana instance.
       shared_ptr<string> grafanaInstanceId_ {};
-      // The name of the associated managed Grafana instance.
+      // The name of the associated Managed Service for Grafana instance.
       shared_ptr<string> grafanaInstanceName_ {};
       // The public HTTP URL.
       shared_ptr<string> httpApiInterUrl_ {};
@@ -445,9 +445,9 @@ namespace Models
       shared_ptr<string> httpApiInternalUrl_ {};
       // The internal HTTP URL.
       shared_ptr<string> httpApiIntraUrl_ {};
-      // The instance type. The value is fixed as prom-view.
+      // The instance type. Fixed value: prom-view.
       shared_ptr<string> instanceType_ {};
-      // The billing type. The value is currently fixed as FREE.
+      // The billing method. Fixed value: FREE.
       shared_ptr<string> paymentType_ {};
       // The product to which the Prometheus instance belongs.
       shared_ptr<string> product_ {};
@@ -459,17 +459,17 @@ namespace Models
       shared_ptr<string> prometheusViewName_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The public URL for remote read.
+      // The public URL for Remote Read.
       shared_ptr<string> remoteReadInterUrl_ {};
-      // The internal endpoint for remote read.
+      // The internal URL for Remote Read.
       shared_ptr<string> remoteReadInternalUrl_ {};
-      // The internal URL for remote read.
+      // The internal URL for Remote Read.
       shared_ptr<string> remoteReadIntraUrl_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
-      // The resource type. The value is fixed as PrometheusView.
+      // The resource type. Fixed value: PrometheusView.
       shared_ptr<string> resourceType_ {};
-      // The status of the backend data storage.
+      // The backend data storage status.
       shared_ptr<string> status_ {};
       // The supported authentication types.
       shared_ptr<vector<string>> supportAuthTypes_ {};

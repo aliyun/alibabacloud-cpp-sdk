@@ -28,6 +28,7 @@
 #include <alibabacloud/models/AlertRuleSend.hpp>
 #include <alibabacloud/models/AlertRuleTemplate.hpp>
 #include <alibabacloud/models/AlertRuleTemplateApplyRecord.hpp>
+#include <alibabacloud/models/AlertRuleTemplateBody.hpp>
 #include <alibabacloud/models/ArmsIntegrationConfig.hpp>
 #include <alibabacloud/models/CompareList.hpp>
 #include <alibabacloud/models/CloudMonitoringCompositeEscalationEntry.hpp>
@@ -140,6 +141,7 @@
 #include <alibabacloud/models/MetricSetNamedQueryEntry.hpp>
 #include <alibabacloud/models/MetricSetTriggerCompositeExpression.hpp>
 #include <alibabacloud/models/MigrationStatusFilter.hpp>
+#include <alibabacloud/models/MissionConnectorTarget.hpp>
 #include <alibabacloud/models/NotificationChannelsFilter.hpp>
 #include <alibabacloud/models/NotifyStrategyDetail.hpp>
 #include <alibabacloud/models/ResponsePlanDetail.hpp>
@@ -374,6 +376,9 @@
 #include <alibabacloud/models/DeleteDeliveryTaskRequest.hpp>
 #include <alibabacloud/models/DeleteDeliveryTaskResponseBody.hpp>
 #include <alibabacloud/models/DeleteDeliveryTaskResponse.hpp>
+#include <alibabacloud/models/DeleteEntityPortraitRequest.hpp>
+#include <alibabacloud/models/DeleteEntityPortraitResponseBody.hpp>
+#include <alibabacloud/models/DeleteEntityPortraitResponse.hpp>
 #include <alibabacloud/models/DeleteEntityStoreRequest.hpp>
 #include <alibabacloud/models/DeleteEntityStoreResponseBody.hpp>
 #include <alibabacloud/models/DeleteEntityStoreResponse.hpp>
@@ -411,6 +416,9 @@
 #include <alibabacloud/models/DeletePrometheusVirtualInstanceRequest.hpp>
 #include <alibabacloud/models/DeletePrometheusVirtualInstanceResponseBody.hpp>
 #include <alibabacloud/models/DeletePrometheusVirtualInstanceResponse.hpp>
+#include <alibabacloud/models/DeleteRumSymbolFilesRequest.hpp>
+#include <alibabacloud/models/DeleteRumSymbolFilesResponseBody.hpp>
+#include <alibabacloud/models/DeleteRumSymbolFilesResponse.hpp>
 #include <alibabacloud/models/DeleteServiceRequest.hpp>
 #include <alibabacloud/models/DeleteServiceResponseBody.hpp>
 #include <alibabacloud/models/DeleteServiceResponse.hpp>
@@ -509,6 +517,15 @@
 #include <alibabacloud/models/GetDeliveryTaskRequest.hpp>
 #include <alibabacloud/models/GetDeliveryTaskResponseBody.hpp>
 #include <alibabacloud/models/GetDeliveryTaskResponse.hpp>
+#include <alibabacloud/models/GetEntityPortraitRequest.hpp>
+#include <alibabacloud/models/GetEntityPortraitResponseBody.hpp>
+#include <alibabacloud/models/GetEntityPortraitResponse.hpp>
+#include <alibabacloud/models/GetEntityPortraitGraphRequest.hpp>
+#include <alibabacloud/models/GetEntityPortraitGraphResponseBody.hpp>
+#include <alibabacloud/models/GetEntityPortraitGraphResponse.hpp>
+#include <alibabacloud/models/GetEntityPortraitStatusRequest.hpp>
+#include <alibabacloud/models/GetEntityPortraitStatusResponseBody.hpp>
+#include <alibabacloud/models/GetEntityPortraitStatusResponse.hpp>
 #include <alibabacloud/models/GetEntityStoreRequest.hpp>
 #include <alibabacloud/models/GetEntityStoreResponseBody.hpp>
 #include <alibabacloud/models/GetEntityStoreResponse.hpp>
@@ -555,6 +572,15 @@
 #include <alibabacloud/models/GetPrometheusViewRequest.hpp>
 #include <alibabacloud/models/GetPrometheusViewResponseBody.hpp>
 #include <alibabacloud/models/GetPrometheusViewResponse.hpp>
+#include <alibabacloud/models/GetRumSymbolFileParamsRequest.hpp>
+#include <alibabacloud/models/GetRumSymbolFileParamsResponseBody.hpp>
+#include <alibabacloud/models/GetRumSymbolFileParamsResponse.hpp>
+#include <alibabacloud/models/GetRumSymbolFilesRequest.hpp>
+#include <alibabacloud/models/GetRumSymbolFilesResponseBody.hpp>
+#include <alibabacloud/models/GetRumSymbolFilesResponse.hpp>
+#include <alibabacloud/models/GetRumSymbolicStackRequest.hpp>
+#include <alibabacloud/models/GetRumSymbolicStackResponseBody.hpp>
+#include <alibabacloud/models/GetRumSymbolicStackResponse.hpp>
 #include <alibabacloud/models/GetServiceRequest.hpp>
 #include <alibabacloud/models/GetServiceResponseBody.hpp>
 #include <alibabacloud/models/GetServiceResponse.hpp>
@@ -739,6 +765,12 @@
 #include <alibabacloud/models/QueryAlertRulesRequest.hpp>
 #include <alibabacloud/models/QueryAlertRulesShrinkRequest.hpp>
 #include <alibabacloud/models/QueryAlertRulesResponse.hpp>
+#include <alibabacloud/models/QueryEntityPortraitRequest.hpp>
+#include <alibabacloud/models/QueryEntityPortraitResponseBody.hpp>
+#include <alibabacloud/models/QueryEntityPortraitResponse.hpp>
+#include <alibabacloud/models/ReflectEntityPortraitRequest.hpp>
+#include <alibabacloud/models/ReflectEntityPortraitResponseBody.hpp>
+#include <alibabacloud/models/ReflectEntityPortraitResponse.hpp>
 #include <alibabacloud/models/ResendVerifyActivateRequest.hpp>
 #include <alibabacloud/models/ResendVerifyActivateResponseBody.hpp>
 #include <alibabacloud/models/ResendVerifyActivateResponse.hpp>
@@ -853,5 +885,8 @@
 #include <alibabacloud/models/ViewOncallScheduleRequest.hpp>
 #include <alibabacloud/models/ViewOncallScheduleResponseBody.hpp>
 #include <alibabacloud/models/ViewOncallScheduleResponse.hpp>
+#include <alibabacloud/models/WriteEntityPortraitRequest.hpp>
+#include <alibabacloud/models/WriteEntityPortraitResponseBody.hpp>
+#include <alibabacloud/models/WriteEntityPortraitResponse.hpp>
 
 #endif

@@ -1041,6 +1041,28 @@ namespace Cms20240330
       Models::DeleteDeliveryTaskResponse deleteDeliveryTask(const string &taskId, const Models::DeleteDeliveryTaskRequest &request);
 
       /**
+       * @summary Deletes an architecture document from the entity portrait.
+       *
+       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+       *
+       * @param request DeleteEntityPortraitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteEntityPortraitResponse
+       */
+      Models::DeleteEntityPortraitResponse deleteEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const string &dimension, const string &docSlug, const Models::DeleteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an architecture document from the entity portrait.
+       *
+       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+       *
+       * @param request DeleteEntityPortraitRequest
+       * @return DeleteEntityPortraitResponse
+       */
+      Models::DeleteEntityPortraitResponse deleteEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const string &dimension, const string &docSlug, const Models::DeleteEntityPortraitRequest &request);
+
+      /**
        * @summary Deletes an EntityStore.
        *
        * @param request DeleteEntityStoreRequest
@@ -1277,7 +1299,25 @@ namespace Cms20240330
       Models::DeletePrometheusVirtualInstanceResponse deletePrometheusVirtualInstance(const string &prometheusInstanceId, const Models::DeletePrometheusVirtualInstanceRequest &request);
 
       /**
-       * @summary Deletes an application observability service.
+       * @summary Deletes the RUM symbol files.
+       *
+       * @param request DeleteRumSymbolFilesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteRumSymbolFilesResponse
+       */
+      Models::DeleteRumSymbolFilesResponse deleteRumSymbolFilesWithOptions(const Models::DeleteRumSymbolFilesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes the RUM symbol files.
+       *
+       * @param request DeleteRumSymbolFilesRequest
+       * @return DeleteRumSymbolFilesResponse
+       */
+      Models::DeleteRumSymbolFilesResponse deleteRumSymbolFiles(const Models::DeleteRumSymbolFilesRequest &request);
+
+      /**
+       * @summary Deletes the application observability service.
        *
        * @param request DeleteServiceRequest
        * @param headers map
@@ -1287,7 +1327,7 @@ namespace Cms20240330
       Models::DeleteServiceResponse deleteServiceWithOptions(const string &workspace, const string &serviceId, const Models::DeleteServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an application observability service.
+       * @summary Deletes the application observability service.
        *
        * @param request DeleteServiceRequest
        * @return DeleteServiceResponse
@@ -1957,6 +1997,72 @@ namespace Cms20240330
       Models::GetDeliveryTaskResponse getDeliveryTask(const string &taskId, const Models::GetDeliveryTaskRequest &request);
 
       /**
+       * @summary Retrieves the profile of an entity.
+       *
+       * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+       *
+       * @param request GetEntityPortraitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetEntityPortraitResponse
+       */
+      Models::GetEntityPortraitResponse getEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the profile of an entity.
+       *
+       * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+       *
+       * @param request GetEntityPortraitRequest
+       * @return GetEntityPortraitResponse
+       */
+      Models::GetEntityPortraitResponse getEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitRequest &request);
+
+      /**
+       * @summary Retrieves the fact graph of an entity profile.
+       *
+       * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+       *
+       * @param request GetEntityPortraitGraphRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetEntityPortraitGraphResponse
+       */
+      Models::GetEntityPortraitGraphResponse getEntityPortraitGraphWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitGraphRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the fact graph of an entity profile.
+       *
+       * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+       *
+       * @param request GetEntityPortraitGraphRequest
+       * @return GetEntityPortraitGraphResponse
+       */
+      Models::GetEntityPortraitGraphResponse getEntityPortraitGraph(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitGraphRequest &request);
+
+      /**
+       * @summary Retrieves the status of an entity portrait.
+       *
+       * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+       *
+       * @param request GetEntityPortraitStatusRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetEntityPortraitStatusResponse
+       */
+      Models::GetEntityPortraitStatusResponse getEntityPortraitStatusWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitStatusRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the status of an entity portrait.
+       *
+       * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+       *
+       * @param request GetEntityPortraitStatusRequest
+       * @return GetEntityPortraitStatusResponse
+       */
+      Models::GetEntityPortraitStatusResponse getEntityPortraitStatus(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitStatusRequest &request);
+
+      /**
        * @summary Retrieves the storage information of an EntityStore.
        *
        * @param request GetEntityStoreRequest
@@ -2257,6 +2363,60 @@ namespace Cms20240330
        * @return GetPrometheusViewResponse
        */
       Models::GetPrometheusViewResponse getPrometheusView(const string &prometheusViewId, const Models::GetPrometheusViewRequest &request);
+
+      /**
+       * @summary Retrieves the signature parameters required for uploading RUM symbol files.
+       *
+       * @param request GetRumSymbolFileParamsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRumSymbolFileParamsResponse
+       */
+      Models::GetRumSymbolFileParamsResponse getRumSymbolFileParamsWithOptions(const Models::GetRumSymbolFileParamsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the signature parameters required for uploading RUM symbol files.
+       *
+       * @param request GetRumSymbolFileParamsRequest
+       * @return GetRumSymbolFileParamsResponse
+       */
+      Models::GetRumSymbolFileParamsResponse getRumSymbolFileParams(const Models::GetRumSymbolFileParamsRequest &request);
+
+      /**
+       * @summary Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
+       *
+       * @param request GetRumSymbolFilesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRumSymbolFilesResponse
+       */
+      Models::GetRumSymbolFilesResponse getRumSymbolFilesWithOptions(const Models::GetRumSymbolFilesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
+       *
+       * @param request GetRumSymbolFilesRequest
+       * @return GetRumSymbolFilesResponse
+       */
+      Models::GetRumSymbolFilesResponse getRumSymbolFiles(const Models::GetRumSymbolFilesRequest &request);
+
+      /**
+       * @summary Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
+       *
+       * @param request GetRumSymbolicStackRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRumSymbolicStackResponse
+       */
+      Models::GetRumSymbolicStackResponse getRumSymbolicStackWithOptions(const Models::GetRumSymbolicStackRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
+       *
+       * @param request GetRumSymbolicStackRequest
+       * @return GetRumSymbolicStackResponse
+       */
+      Models::GetRumSymbolicStackResponse getRumSymbolicStack(const Models::GetRumSymbolicStackRequest &request);
 
       /**
        * @summary Queries the application observability service.
@@ -3373,7 +3533,7 @@ namespace Cms20240330
       /**
        * @summary Queries alert rules.
        *
-       * @description This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+       * @description This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
        *
        * @param tmpReq QueryAlertRulesRequest
        * @param headers map
@@ -3385,12 +3545,56 @@ namespace Cms20240330
       /**
        * @summary Queries alert rules.
        *
-       * @description This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+       * @description This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
        *
        * @param request QueryAlertRulesRequest
        * @return QueryAlertRulesResponse
        */
       Models::QueryAlertRulesResponse queryAlertRules(const Models::QueryAlertRulesRequest &request);
+
+      /**
+       * @summary Queries evidence for an entity profile.
+       *
+       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+       *
+       * @param request QueryEntityPortraitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryEntityPortraitResponse
+       */
+      Models::QueryEntityPortraitResponse queryEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::QueryEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries evidence for an entity profile.
+       *
+       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+       *
+       * @param request QueryEntityPortraitRequest
+       * @return QueryEntityPortraitResponse
+       */
+      Models::QueryEntityPortraitResponse queryEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::QueryEntityPortraitRequest &request);
+
+      /**
+       * @summary Performs inference based on an entity profile.
+       *
+       * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+       *
+       * @param request ReflectEntityPortraitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ReflectEntityPortraitResponse
+       */
+      Models::ReflectEntityPortraitResponse reflectEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::ReflectEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs inference based on an entity profile.
+       *
+       * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+       *
+       * @param request ReflectEntityPortraitRequest
+       * @return ReflectEntityPortraitResponse
+       */
+      Models::ReflectEntityPortraitResponse reflectEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::ReflectEntityPortraitRequest &request);
 
       /**
        * @summary Resends the activation link.
@@ -3471,7 +3675,7 @@ namespace Cms20240330
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Unbinds tags from resources.
+       * @summary Removes tags.
        *
        * @param tmpReq UntagResourcesRequest
        * @param headers map
@@ -3481,7 +3685,7 @@ namespace Cms20240330
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unbinds tags from resources.
+       * @summary Removes tags.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse
@@ -3989,7 +4193,7 @@ namespace Cms20240330
       Models::UpdatePrometheusViewResponse updatePrometheusView(const string &prometheusViewId, const Models::UpdatePrometheusViewRequest &request);
 
       /**
-       * @summary Updates an application observability service.
+       * @summary Updates the application observability service.
        *
        * @param request UpdateServiceRequest
        * @param headers map
@@ -3999,7 +4203,7 @@ namespace Cms20240330
       Models::UpdateServiceResponse updateServiceWithOptions(const string &workspace, const string &serviceId, const Models::UpdateServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates an application observability service.
+       * @summary Updates the application observability service.
        *
        * @param request UpdateServiceRequest
        * @return UpdateServiceResponse
@@ -4125,6 +4329,28 @@ namespace Cms20240330
        * @return ViewOncallScheduleResponse
        */
       Models::ViewOncallScheduleResponse viewOncallSchedule(const string &oncallScheduleId, const Models::ViewOncallScheduleRequest &request);
+
+      /**
+       * @summary Writes entity profile materials.
+       *
+       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+       *
+       * @param request WriteEntityPortraitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return WriteEntityPortraitResponse
+       */
+      Models::WriteEntityPortraitResponse writeEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::WriteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Writes entity profile materials.
+       *
+       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+       *
+       * @param request WriteEntityPortraitRequest
+       * @return WriteEntityPortraitResponse
+       */
+      Models::WriteEntityPortraitResponse writeEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::WriteEntityPortraitRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Cms20240330

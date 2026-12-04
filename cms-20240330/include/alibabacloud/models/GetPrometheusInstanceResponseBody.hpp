@@ -492,18 +492,17 @@ namespace Models
 
 
     protected:
-      // The access type. Valid values:
-      // readWrite, readOnly, httpReadOnly
+      // The access type. Valid values: readWrite, readOnly, and httpReadOnly.
       shared_ptr<string> accessType_ {};
-      // The number of days to automatically archive and retain data after the storage expires. A value of 0 indicates that data is not archived, and a value of 3650 indicates permanent retention.
+      // The number of days to automatically archive data after the storage period expires. A value of 0 indicates that data is not archived. A value of 3650 indicates that data is permanently archived.
       shared_ptr<int32_t> archiveDuration_ {};
       // The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
       shared_ptr<string> authFreeReadPolicy_ {};
       // The authentication-free write policy. IP CIDR blocks and VPC IDs are supported.
       shared_ptr<string> authFreeWritePolicy_ {};
-      // The authentication token string.
+      // The authentication token.
       shared_ptr<string> authToken_ {};
-      // The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+      // The time when the instance was created. The time is displayed in UTC+0 format: yyyy-MM-ddTHH:mmZ.
       shared_ptr<string> createTime_ {};
       // Specifies whether authentication-free read is enabled.
       shared_ptr<bool> enableAuthFreeRead_ {};
@@ -513,11 +512,11 @@ namespace Models
       shared_ptr<bool> enableAuthToken_ {};
       // The extended information.
       shared_ptr<map<string, string>> extraInfo_ {};
-      // The URL of the visualization dashboard directory.
+      // The URL of the dashboard directory.
       shared_ptr<string> folderUrl_ {};
-      // The instance ID of the attached managed Grafana instance.
+      // The instance ID of the attached Managed Service for Grafana instance.
       shared_ptr<string> grafanaInstanceId_ {};
-      // The name of the bound managed Grafana instance.
+      // The name of the bound Managed Service for Grafana instance.
       shared_ptr<string> grafanaInstanceName_ {};
       // The public HTTP endpoint.
       shared_ptr<string> httpApiInterUrl_ {};
@@ -528,8 +527,8 @@ namespace Models
       // The Prometheus instance type.
       shared_ptr<string> instanceType_ {};
       // The billing method. Valid values:
-      // POSTPAY: Pay-as-you-go based on the number of reported metrics.
-      // POSTPAY_GB: Pay-as-you-go based on the volume of written metrics.
+      // - POSTPAY: pay-as-you-go based on the number of reported metrics.
+      // - POSTPAY_GB: pay-as-you-go based on the volume of written metrics.
       shared_ptr<string> paymentType_ {};
       // The time when the billing method of the instance was updated. The time is in UTC format.
       shared_ptr<string> paymentTypeUpdateTime_ {};
@@ -547,21 +546,21 @@ namespace Models
       shared_ptr<string> pushGatewayIntraUrl_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The public read endpoint.
+      // The public remote read endpoint.
       shared_ptr<string> remoteReadInterUrl_ {};
-      // The internal RemoteRead endpoint.
+      // The internal remote read endpoint.
       shared_ptr<string> remoteReadInternalUrl_ {};
-      // The private read endpoint.
+      // The private remote read endpoint.
       shared_ptr<string> remoteReadIntraUrl_ {};
-      // The public write endpoint.
+      // The public remote write endpoint.
       shared_ptr<string> remoteWriteInterUrl_ {};
-      // The internal RemoteWrite endpoint.
+      // The internal remote write endpoint.
       shared_ptr<string> remoteWriteInternalUrl_ {};
-      // The private write endpoint.
+      // The private remote write endpoint.
       shared_ptr<string> remoteWriteIntraUrl_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
-      // The resource type. Fixed value: PrometheusInstance.
+      // The resource type. The value is fixed as PrometheusInstance.
       shared_ptr<string> resourceType_ {};
       // The instance status.
       shared_ptr<string> status_ {};
@@ -602,7 +601,7 @@ namespace Models
   protected:
     // The Prometheus instance details.
     shared_ptr<GetPrometheusInstanceResponseBody::PrometheusInstance> prometheusInstance_ {};
-    // The unique request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

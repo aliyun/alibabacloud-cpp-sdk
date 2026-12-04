@@ -83,7 +83,7 @@ namespace Models
   protected:
     // The maximum number of results to return. Maximum value: 200.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<vector<string>> resourceId_ {};
@@ -91,7 +91,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags. The filter conditions for the query.
+    // The tags used as filter conditions for the query.
     // 
     // You can specify up to 20 tags.
     shared_ptr<vector<Tag>> tag_ {};

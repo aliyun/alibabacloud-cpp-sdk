@@ -154,31 +154,31 @@ namespace Models
 
 
   protected:
-    // 实体分类（由 entityType 适配）。
+    // The entity category adapted from entityType.
     shared_ptr<string> category_ {};
-    // 监控维度键值对。
+    // The key-value pairs of the monitoring dimensions.
     shared_ptr<map<string, string>> dimension_ {};
-    // 实体域（如 acs）。
+    // The entity domain, such as acs.
     shared_ptr<string> entityDomain_ {};
-    // UModel 实体 ID，与实体域和类型共同标识成员。
+    // The UModel entity ID, which corresponds to the __entity_id__ field of the entity and identifies a member of the observation group together with entityDomain and entityType.
     shared_ptr<string> entityId_ {};
-    // 实体角色，main 为主实体、related 为关联子实体。
+    // The role of the entity in the observation group. main indicates the primary entity directly matched by the management rule. related indicates the child entity managed through associations.
     shared_ptr<string> entityRole_ {};
-    // 实体类型（如 acs.ecs.instance）。
+    // The entity type, such as acs.ecs.instance.
     shared_ptr<string> entityType_ {};
-    // 所属观测分组 ID。
+    // The ID of the observation group to which the entity belongs.
     shared_ptr<string> groupId_ {};
-    // 实例 ID。
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // 实例名称。
+    // The instance name.
     shared_ptr<string> instanceName_ {};
-    // 实例所属地域 ID。
+    // The ID of the region to which the instance belongs.
     shared_ptr<string> regionId_ {};
-    // 实例所属资源组 ID。
+    // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // 实例标签键值对。
+    // The key-value pairs of the instance tags.
     shared_ptr<map<string, string>> tags_ {};
-    // 实例归属的用户 UID。
+    // The UID of the user that owns the instance.
     shared_ptr<string> userId_ {};
   };
 
