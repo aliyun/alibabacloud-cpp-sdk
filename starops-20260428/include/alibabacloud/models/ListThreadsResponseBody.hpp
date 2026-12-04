@@ -114,7 +114,7 @@ namespace Models
 
 
       protected:
-        // SLS project。
+        // The SLS project.
         shared_ptr<string> project_ {};
         // The workspace.
         shared_ptr<string> workspace_ {};
@@ -193,19 +193,19 @@ namespace Models
     protected:
       // The properties.
       shared_ptr<map<string, string>> attributes_ {};
-      // The creation time in RFC 3339 format, including the time zone offset.
+      // The creation time. The time follows the RFC 3339 standard and includes the time zone offset.
       shared_ptr<string> createTime_ {};
       // The name of the digital employee.
       shared_ptr<string> digitalEmployeeName_ {};
       // The session status.
       shared_ptr<string> status_ {};
-      // The session ID.
+      // The thread ID.
       shared_ptr<string> threadId_ {};
       // The session title.
       shared_ptr<string> title_ {};
-      // The update time in RFC 3339 format, including the time zone offset.
+      // The update time. The time follows the RFC 3339 standard and includes the time zone offset.
       shared_ptr<string> updateTime_ {};
-      // The session properties.
+      // The session variables.
       shared_ptr<Threads::Variables> variables_ {};
       // The version number.
       shared_ptr<int64_t> version_ {};
@@ -262,13 +262,13 @@ namespace Models
     shared_ptr<int64_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The session ID.
+    // The thread ID.
     shared_ptr<string> threadId_ {};
     // The sessions.
     shared_ptr<vector<ListThreadsResponseBody::Threads>> threads_ {};
-    // The total number of sessions.
+    // The total number of entries.
     shared_ptr<int64_t> total_ {};
   };
 

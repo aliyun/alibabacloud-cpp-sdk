@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The artifact path from which to list artifacts. If this parameter is not specified, artifacts are listed from the root directory.
+    // The artifact path.
     // 
     // This parameter is required.
     shared_ptr<string> artifactPath_ {};
-    // The maximum number of results to return. If more results are available, the response includes a `nextToken` to retrieve the next page.
+    // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The token used to retrieve the next page of results. You can obtain this token from the `nextToken` parameter of a previous response.
+    // The pagination token. Omit this parameter for the first query. To query the next page in the same directory, pass the `nextToken` value returned in the previous response as is.
     shared_ptr<string> nextToken_ {};
   };
 

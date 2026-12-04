@@ -82,7 +82,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
-      // The value to set.
+      // The filter value.
       // 
       // This parameter is required.
       shared_ptr<string> value_ {};
@@ -135,9 +135,9 @@ namespace Models
 
 
   protected:
-    // The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
+    // The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.
     shared_ptr<vector<ListThreadsRequest::Filter>> filter_ {};
-    // Specifies whether to include threads created by mission.
+    // Specifies whether to include threads created by missions.
     shared_ptr<bool> includeMission_ {};
     // The maximum number of results to return. Maximum value: 200.
     shared_ptr<int64_t> maxResults_ {};
@@ -145,7 +145,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The session status.
     shared_ptr<string> status_ {};
-    // The session ID.
+    // The thread ID.
     shared_ptr<string> threadId_ {};
   };
 

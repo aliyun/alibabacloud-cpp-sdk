@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The path to the artifact.
+    // The artifact path.
     // 
     // This parameter is required.
     shared_ptr<string> artifactPath_ {};

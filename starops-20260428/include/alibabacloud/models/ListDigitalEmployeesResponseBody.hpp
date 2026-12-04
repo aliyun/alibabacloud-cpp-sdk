@@ -164,11 +164,11 @@ namespace Models
         protected:
           // The attributes of the knowledge base.
           shared_ptr<string> attributes_ {};
-          // The Model Studio index ID.
+          // The ID of the Model Studio index.
           shared_ptr<string> indexId_ {};
           // The region of the knowledge base.
           shared_ptr<string> region_ {};
-          // The Model Studio workspace ID.
+          // The ID of the Model Studio workspace.
           shared_ptr<string> workspaceId_ {};
         };
 
@@ -312,7 +312,7 @@ namespace Models
       shared_ptr<map<string, string>> attributes_ {};
       // The channel type.
       shared_ptr<string> channel_ {};
-      // The creation time in RFC 3339 format. The time zone is UTC.
+      // The creation time, in RFC 3339 format. The time zone is UTC.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> createTime_ {};
@@ -328,15 +328,15 @@ namespace Models
       shared_ptr<DigitalEmployees::Knowledges> knowledges_ {};
       // The name of the digital employee.
       shared_ptr<string> name_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
       // The ARN of the RAM role.
       shared_ptr<string> roleArn_ {};
-      // The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
+      // The status of the digital employee.
       shared_ptr<int32_t> status_ {};
       // The tags.
       shared_ptr<vector<Tag>> tags_ {};
-      // The update time in RFC 3339 format. The time zone is UTC.
+      // The update time, in RFC 3339 format. The time zone is UTC.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> updateTime_ {};
@@ -384,7 +384,7 @@ namespace Models
   protected:
     // The list of digital employees.
     shared_ptr<vector<ListDigitalEmployeesResponseBody::DigitalEmployees>> digitalEmployees_ {};
-    // The maximum number of results returned.
+    // The maximum number of returned results.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query.
     shared_ptr<string> nextToken_ {};

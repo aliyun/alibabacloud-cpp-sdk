@@ -459,6 +459,136 @@ CreateMcpServiceResponse Client::createMcpService(const string &name, const Crea
 }
 
 /**
+ * @summary Creates an environment agent.
+ *
+ * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+ *
+ * @param request CreateSatelliteRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSatelliteResponse
+ */
+CreateSatelliteResponse Client::createSatelliteWithOptions(const string &name, const CreateSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasSatelliteName()) {
+    body["satelliteName"] = request.getSatelliteName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateSatellite"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSatelliteResponse>();
+}
+
+/**
+ * @summary Creates an environment agent.
+ *
+ * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+ *
+ * @param request CreateSatelliteRequest
+ * @return CreateSatelliteResponse
+ */
+CreateSatelliteResponse Client::createSatellite(const string &name, const CreateSatelliteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createSatelliteWithOptions(name, request, headers, runtime);
+}
+
+/**
+ * @summary Creates an environment agent extension.
+ *
+ * @description Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+ *
+ * @param request CreateSatelliteExtensionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSatelliteExtensionResponse
+ */
+CreateSatelliteExtensionResponse Client::createSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const CreateSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDefaultToolMode()) {
+    body["defaultToolMode"] = request.getDefaultToolMode();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasEnabled()) {
+    body["enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasExtensionName()) {
+    body["extensionName"] = request.getExtensionName();
+  }
+
+  if (!!request.hasMcp()) {
+    body["mcp"] = request.getMcp();
+  }
+
+  if (!!request.hasToolPolicies()) {
+    body["toolPolicies"] = request.getToolPolicies();
+  }
+
+  if (!!request.hasType()) {
+    body["type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateSatelliteExtension"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extensions")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSatelliteExtensionResponse>();
+}
+
+/**
+ * @summary Creates an environment agent extension.
+ *
+ * @description Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+ *
+ * @param request CreateSatelliteExtensionRequest
+ * @return CreateSatelliteExtensionResponse
+ */
+CreateSatelliteExtensionResponse Client::createSatelliteExtension(const string &name, const string &satelliteId, const CreateSatelliteExtensionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createSatelliteExtensionWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
  * @summary Creates a thread.
  *
  * @description Creates a thread for a specified digital employee.
@@ -729,6 +859,92 @@ DeleteMcpServiceResponse Client::deleteMcpService(const string &name, const stri
 }
 
 /**
+ * @summary Deletes an environment agent.
+ *
+ * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+ *
+ * @param request DeleteSatelliteRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSatelliteResponse
+ */
+DeleteSatelliteResponse Client::deleteSatelliteWithOptions(const string &name, const string &satelliteId, const DeleteSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSatellite"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSatelliteResponse>();
+}
+
+/**
+ * @summary Deletes an environment agent.
+ *
+ * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+ *
+ * @param request DeleteSatelliteRequest
+ * @return DeleteSatelliteResponse
+ */
+DeleteSatelliteResponse Client::deleteSatellite(const string &name, const string &satelliteId, const DeleteSatelliteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
+ * @summary Deletes an environment agent extension.
+ *
+ * @description Deletes the extension configuration and tool policies under a specified environment agent.
+ *
+ * @param request DeleteSatelliteExtensionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSatelliteExtensionResponse
+ */
+DeleteSatelliteExtensionResponse Client::deleteSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const DeleteSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSatelliteExtension"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extension/" , Darabonba::Encode::Encoder::percentEncode(extensionName))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSatelliteExtensionResponse>();
+}
+
+/**
+ * @summary Deletes an environment agent extension.
+ *
+ * @description Deletes the extension configuration and tool policies under a specified environment agent.
+ *
+ * @param request DeleteSatelliteExtensionRequest
+ * @return DeleteSatelliteExtensionResponse
+ */
+DeleteSatelliteExtensionResponse Client::deleteSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const DeleteSatelliteExtensionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+}
+
+/**
  * @summary This operation deletes a thread.
  *
  * @description This operation deletes a specified thread.
@@ -822,6 +1038,59 @@ FetchRemoteMcpToolsResponse Client::fetchRemoteMcpTools(const FetchRemoteMcpTool
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return fetchRemoteMcpToolsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+ *
+ * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+ *
+ * @param request FetchSatelliteExtensionToolsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return FetchSatelliteExtensionToolsResponse
+ */
+FetchSatelliteExtensionToolsResponse Client::fetchSatelliteExtensionToolsWithOptions(const string &name, const string &satelliteId, const FetchSatelliteExtensionToolsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMcp()) {
+    body["mcp"] = request.getMcp();
+  }
+
+  if (!!request.hasType()) {
+    body["type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "FetchSatelliteExtensionTools"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extensionTools")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<FetchSatelliteExtensionToolsResponse>();
+}
+
+/**
+ * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+ *
+ * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+ *
+ * @param request FetchSatelliteExtensionToolsRequest
+ * @return FetchSatelliteExtensionToolsResponse
+ */
+FetchSatelliteExtensionToolsResponse Client::fetchSatelliteExtensionTools(const string &name, const string &satelliteId, const FetchSatelliteExtensionToolsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return fetchSatelliteExtensionToolsWithOptions(name, satelliteId, request, headers, runtime);
 }
 
 /**
@@ -1171,6 +1440,92 @@ GetMcpServiceResponse Client::getMcpService(const string &name, const string &mc
 }
 
 /**
+ * @summary Queries the details of a specified environment agent.
+ *
+ * @description Queries the configuration information and binding token of an environment agent under a specified digital worker.
+ *
+ * @param request GetSatelliteRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSatelliteResponse
+ */
+GetSatelliteResponse Client::getSatelliteWithOptions(const string &name, const string &satelliteId, const GetSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSatellite"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSatelliteResponse>();
+}
+
+/**
+ * @summary Queries the details of a specified environment agent.
+ *
+ * @description Queries the configuration information and binding token of an environment agent under a specified digital worker.
+ *
+ * @param request GetSatelliteRequest
+ * @return GetSatelliteResponse
+ */
+GetSatelliteResponse Client::getSatellite(const string &name, const string &satelliteId, const GetSatelliteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a Satellite extension.
+ *
+ * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+ *
+ * @param request GetSatelliteExtensionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSatelliteExtensionResponse
+ */
+GetSatelliteExtensionResponse Client::getSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const GetSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSatelliteExtension"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extension/" , Darabonba::Encode::Encoder::percentEncode(extensionName))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSatelliteExtensionResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a Satellite extension.
+ *
+ * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+ *
+ * @param request GetSatelliteExtensionRequest
+ * @return GetSatelliteExtensionResponse
+ */
+GetSatelliteExtensionResponse Client::getSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const GetSatelliteExtensionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+}
+
+/**
  * @summary Retrieves a session.
  *
  * @description Retrieves a session.
@@ -1267,9 +1622,9 @@ GetThreadDataResponse Client::getThreadData(const string &name, const string &th
 }
 
 /**
- * @summary Lists artifacts.
+ * @summary Lists the artifacts.
  *
- * @description Lists the artifacts for a specified digital employee.
+ * @description Lists the artifacts.
  *
  * @param request ListArtifactsRequest
  * @param headers map
@@ -1310,9 +1665,9 @@ ListArtifactsResponse Client::listArtifactsWithOptions(const string &name, const
 }
 
 /**
- * @summary Lists artifacts.
+ * @summary Lists the artifacts.
  *
- * @description Lists the artifacts for a specified digital employee.
+ * @description Lists the artifacts.
  *
  * @param request ListArtifactsRequest
  * @return ListArtifactsResponse
@@ -1560,6 +1915,155 @@ ListMcpServicesResponse Client::listMcpServices(const string &name, const ListMc
 }
 
 /**
+ * @summary Lists all extensions under the environment agent.
+ *
+ * @description Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+ *
+ * @param request ListSatelliteExtensionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSatelliteExtensionsResponse
+ */
+ListSatelliteExtensionsResponse Client::listSatelliteExtensionsWithOptions(const string &name, const string &satelliteId, const ListSatelliteExtensionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSatelliteExtensions"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extensions")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSatelliteExtensionsResponse>();
+}
+
+/**
+ * @summary Lists all extensions under the environment agent.
+ *
+ * @description Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+ *
+ * @param request ListSatelliteExtensionsRequest
+ * @return ListSatelliteExtensionsResponse
+ */
+ListSatelliteExtensionsResponse Client::listSatelliteExtensions(const string &name, const string &satelliteId, const ListSatelliteExtensionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSatelliteExtensionsWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
+ * @summary Lists the machines bound to an environment agent.
+ *
+ * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+ *
+ * @param request ListSatelliteMachinesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSatelliteMachinesResponse
+ */
+ListSatelliteMachinesResponse Client::listSatelliteMachinesWithOptions(const string &name, const string &satelliteId, const ListSatelliteMachinesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSatelliteMachines"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/machines")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSatelliteMachinesResponse>();
+}
+
+/**
+ * @summary Lists the machines bound to an environment agent.
+ *
+ * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+ *
+ * @param request ListSatelliteMachinesRequest
+ * @return ListSatelliteMachinesResponse
+ */
+ListSatelliteMachinesResponse Client::listSatelliteMachines(const string &name, const string &satelliteId, const ListSatelliteMachinesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSatelliteMachinesWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
+ * @summary Lists the environment agents of a digital worker.
+ *
+ * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+ *
+ * @param request ListSatellitesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSatellitesResponse
+ */
+ListSatellitesResponse Client::listSatellitesWithOptions(const string &name, const ListSatellitesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSatellites"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSatellitesResponse>();
+}
+
+/**
+ * @summary Lists the environment agents of a digital worker.
+ *
+ * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+ *
+ * @param request ListSatellitesRequest
+ * @return ListSatellitesResponse
+ */
+ListSatellitesResponse Client::listSatellites(const string &name, const ListSatellitesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSatellitesWithOptions(name, request, headers, runtime);
+}
+
+/**
  * @summary Lists sessions.
  *
  * @description Lists sessions.
@@ -1632,6 +2136,92 @@ ListThreadsResponse Client::listThreads(const string &name, const ListThreadsReq
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listThreadsWithOptions(name, request, headers, runtime);
+}
+
+/**
+ * @summary Triggers a recheck of the environment agent extension.
+ *
+ * @description Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+ *
+ * @param request RecheckSatelliteExtensionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RecheckSatelliteExtensionResponse
+ */
+RecheckSatelliteExtensionResponse Client::recheckSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const RecheckSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RecheckSatelliteExtension"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extension/" , Darabonba::Encode::Encoder::percentEncode(extensionName) , "/recheck")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RecheckSatelliteExtensionResponse>();
+}
+
+/**
+ * @summary Triggers a recheck of the environment agent extension.
+ *
+ * @description Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+ *
+ * @param request RecheckSatelliteExtensionRequest
+ * @return RecheckSatelliteExtensionResponse
+ */
+RecheckSatelliteExtensionResponse Client::recheckSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const RecheckSatelliteExtensionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return recheckSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+}
+
+/**
+ * @summary Dissociates a machine from an environment proxy.
+ *
+ * @description Dissociates the specified machine from the environment proxy.
+ *
+ * @param request UnbindSatelliteMachineRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UnbindSatelliteMachineResponse
+ */
+UnbindSatelliteMachineResponse Client::unbindSatelliteMachineWithOptions(const string &name, const string &satelliteId, const string &machineId, const UnbindSatelliteMachineRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UnbindSatelliteMachine"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/machine/" , Darabonba::Encode::Encoder::percentEncode(machineId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UnbindSatelliteMachineResponse>();
+}
+
+/**
+ * @summary Dissociates a machine from an environment proxy.
+ *
+ * @description Dissociates the specified machine from the environment proxy.
+ *
+ * @param request UnbindSatelliteMachineRequest
+ * @return UnbindSatelliteMachineResponse
+ */
+UnbindSatelliteMachineResponse Client::unbindSatelliteMachine(const string &name, const string &satelliteId, const string &machineId, const UnbindSatelliteMachineRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return unbindSatelliteMachineWithOptions(name, satelliteId, machineId, request, headers, runtime);
 }
 
 /**
@@ -1888,6 +2478,136 @@ UpdateMcpServiceResponse Client::updateMcpService(const string &name, const stri
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateMcpServiceWithOptions(name, mcpServiceName, request, headers, runtime);
+}
+
+/**
+ * @summary Updates the name and description of an environment agent.
+ *
+ * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+ *
+ * @param request UpdateSatelliteRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateSatelliteResponse
+ */
+UpdateSatelliteResponse Client::updateSatelliteWithOptions(const string &name, const string &satelliteId, const UpdateSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasSatelliteName()) {
+    body["satelliteName"] = request.getSatelliteName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateSatellite"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateSatelliteResponse>();
+}
+
+/**
+ * @summary Updates the name and description of an environment agent.
+ *
+ * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+ *
+ * @param request UpdateSatelliteRequest
+ * @return UpdateSatelliteResponse
+ */
+UpdateSatelliteResponse Client::updateSatellite(const string &name, const string &satelliteId, const UpdateSatelliteRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+}
+
+/**
+ * @summary Fully updates the configuration of an environment agent extension.
+ *
+ * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+ *
+ * @param request UpdateSatelliteExtensionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateSatelliteExtensionResponse
+ */
+UpdateSatelliteExtensionResponse Client::updateSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const UpdateSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDefaultToolMode()) {
+    body["defaultToolMode"] = request.getDefaultToolMode();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasEnabled()) {
+    body["enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasExtensionName()) {
+    body["extensionName"] = request.getExtensionName();
+  }
+
+  if (!!request.hasMcp()) {
+    body["mcp"] = request.getMcp();
+  }
+
+  if (!!request.hasToolPolicies()) {
+    body["toolPolicies"] = request.getToolPolicies();
+  }
+
+  if (!!request.hasType()) {
+    body["type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateSatelliteExtension"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/satellites/" , Darabonba::Encode::Encoder::percentEncode(satelliteId) , "/extension/" , Darabonba::Encode::Encoder::percentEncode(extensionName))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateSatelliteExtensionResponse>();
+}
+
+/**
+ * @summary Fully updates the configuration of an environment agent extension.
+ *
+ * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+ *
+ * @param request UpdateSatelliteExtensionRequest
+ * @return UpdateSatelliteExtensionResponse
+ */
+UpdateSatelliteExtensionResponse Client::updateSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const UpdateSatelliteExtensionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
 }
 
 /**

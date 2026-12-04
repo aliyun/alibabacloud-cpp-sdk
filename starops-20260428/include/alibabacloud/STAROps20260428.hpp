@@ -143,6 +143,50 @@ namespace STAROps20260428
       Models::CreateMcpServiceResponse createMcpService(const string &name, const Models::CreateMcpServiceRequest &request);
 
       /**
+       * @summary Creates an environment agent.
+       *
+       * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+       *
+       * @param request CreateSatelliteRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSatelliteResponse
+       */
+      Models::CreateSatelliteResponse createSatelliteWithOptions(const string &name, const Models::CreateSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an environment agent.
+       *
+       * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+       *
+       * @param request CreateSatelliteRequest
+       * @return CreateSatelliteResponse
+       */
+      Models::CreateSatelliteResponse createSatellite(const string &name, const Models::CreateSatelliteRequest &request);
+
+      /**
+       * @summary Creates an environment agent extension.
+       *
+       * @description Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+       *
+       * @param request CreateSatelliteExtensionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSatelliteExtensionResponse
+       */
+      Models::CreateSatelliteExtensionResponse createSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const Models::CreateSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an environment agent extension.
+       *
+       * @description Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+       *
+       * @param request CreateSatelliteExtensionRequest
+       * @return CreateSatelliteExtensionResponse
+       */
+      Models::CreateSatelliteExtensionResponse createSatelliteExtension(const string &name, const string &satelliteId, const Models::CreateSatelliteExtensionRequest &request);
+
+      /**
        * @summary Creates a thread.
        *
        * @description Creates a thread for a specified digital employee.
@@ -263,6 +307,50 @@ namespace STAROps20260428
       Models::DeleteMcpServiceResponse deleteMcpService(const string &name, const string &mcpServiceName, const Models::DeleteMcpServiceRequest &request);
 
       /**
+       * @summary Deletes an environment agent.
+       *
+       * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+       *
+       * @param request DeleteSatelliteRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSatelliteResponse
+       */
+      Models::DeleteSatelliteResponse deleteSatelliteWithOptions(const string &name, const string &satelliteId, const Models::DeleteSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an environment agent.
+       *
+       * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+       *
+       * @param request DeleteSatelliteRequest
+       * @return DeleteSatelliteResponse
+       */
+      Models::DeleteSatelliteResponse deleteSatellite(const string &name, const string &satelliteId, const Models::DeleteSatelliteRequest &request);
+
+      /**
+       * @summary Deletes an environment agent extension.
+       *
+       * @description Deletes the extension configuration and tool policies under a specified environment agent.
+       *
+       * @param request DeleteSatelliteExtensionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSatelliteExtensionResponse
+       */
+      Models::DeleteSatelliteExtensionResponse deleteSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const Models::DeleteSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an environment agent extension.
+       *
+       * @description Deletes the extension configuration and tool policies under a specified environment agent.
+       *
+       * @param request DeleteSatelliteExtensionRequest
+       * @return DeleteSatelliteExtensionResponse
+       */
+      Models::DeleteSatelliteExtensionResponse deleteSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const Models::DeleteSatelliteExtensionRequest &request);
+
+      /**
        * @summary This operation deletes a thread.
        *
        * @description This operation deletes a specified thread.
@@ -305,6 +393,28 @@ namespace STAROps20260428
        * @return FetchRemoteMcpToolsResponse
        */
       Models::FetchRemoteMcpToolsResponse fetchRemoteMcpTools(const Models::FetchRemoteMcpToolsRequest &request);
+
+      /**
+       * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+       *
+       * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+       *
+       * @param request FetchSatelliteExtensionToolsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FetchSatelliteExtensionToolsResponse
+       */
+      Models::FetchSatelliteExtensionToolsResponse fetchSatelliteExtensionToolsWithOptions(const string &name, const string &satelliteId, const Models::FetchSatelliteExtensionToolsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+       *
+       * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+       *
+       * @param request FetchSatelliteExtensionToolsRequest
+       * @return FetchSatelliteExtensionToolsResponse
+       */
+      Models::FetchSatelliteExtensionToolsResponse fetchSatelliteExtensionTools(const string &name, const string &satelliteId, const Models::FetchSatelliteExtensionToolsRequest &request);
 
       /**
        * @summary Retrieves the content of an artifact.
@@ -457,6 +567,50 @@ namespace STAROps20260428
       Models::GetMcpServiceResponse getMcpService(const string &name, const string &mcpServiceName, const Models::GetMcpServiceRequest &request);
 
       /**
+       * @summary Queries the details of a specified environment agent.
+       *
+       * @description Queries the configuration information and binding token of an environment agent under a specified digital worker.
+       *
+       * @param request GetSatelliteRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSatelliteResponse
+       */
+      Models::GetSatelliteResponse getSatelliteWithOptions(const string &name, const string &satelliteId, const Models::GetSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a specified environment agent.
+       *
+       * @description Queries the configuration information and binding token of an environment agent under a specified digital worker.
+       *
+       * @param request GetSatelliteRequest
+       * @return GetSatelliteResponse
+       */
+      Models::GetSatelliteResponse getSatellite(const string &name, const string &satelliteId, const Models::GetSatelliteRequest &request);
+
+      /**
+       * @summary Retrieves the details of a Satellite extension.
+       *
+       * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+       *
+       * @param request GetSatelliteExtensionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSatelliteExtensionResponse
+       */
+      Models::GetSatelliteExtensionResponse getSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const Models::GetSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a Satellite extension.
+       *
+       * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+       *
+       * @param request GetSatelliteExtensionRequest
+       * @return GetSatelliteExtensionResponse
+       */
+      Models::GetSatelliteExtensionResponse getSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const Models::GetSatelliteExtensionRequest &request);
+
+      /**
        * @summary Retrieves a session.
        *
        * @description Retrieves a session.
@@ -501,9 +655,9 @@ namespace STAROps20260428
       Models::GetThreadDataResponse getThreadData(const string &name, const string &threadId, const Models::GetThreadDataRequest &request);
 
       /**
-       * @summary Lists artifacts.
+       * @summary Lists the artifacts.
        *
-       * @description Lists the artifacts for a specified digital employee.
+       * @description Lists the artifacts.
        *
        * @param request ListArtifactsRequest
        * @param headers map
@@ -513,9 +667,9 @@ namespace STAROps20260428
       Models::ListArtifactsResponse listArtifactsWithOptions(const string &name, const Models::ListArtifactsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists artifacts.
+       * @summary Lists the artifacts.
        *
-       * @description Lists the artifacts for a specified digital employee.
+       * @description Lists the artifacts.
        *
        * @param request ListArtifactsRequest
        * @return ListArtifactsResponse
@@ -611,6 +765,72 @@ namespace STAROps20260428
       Models::ListMcpServicesResponse listMcpServices(const string &name, const Models::ListMcpServicesRequest &request);
 
       /**
+       * @summary Lists all extensions under the environment agent.
+       *
+       * @description Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+       *
+       * @param request ListSatelliteExtensionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSatelliteExtensionsResponse
+       */
+      Models::ListSatelliteExtensionsResponse listSatelliteExtensionsWithOptions(const string &name, const string &satelliteId, const Models::ListSatelliteExtensionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists all extensions under the environment agent.
+       *
+       * @description Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+       *
+       * @param request ListSatelliteExtensionsRequest
+       * @return ListSatelliteExtensionsResponse
+       */
+      Models::ListSatelliteExtensionsResponse listSatelliteExtensions(const string &name, const string &satelliteId, const Models::ListSatelliteExtensionsRequest &request);
+
+      /**
+       * @summary Lists the machines bound to an environment agent.
+       *
+       * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+       *
+       * @param request ListSatelliteMachinesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSatelliteMachinesResponse
+       */
+      Models::ListSatelliteMachinesResponse listSatelliteMachinesWithOptions(const string &name, const string &satelliteId, const Models::ListSatelliteMachinesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the machines bound to an environment agent.
+       *
+       * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+       *
+       * @param request ListSatelliteMachinesRequest
+       * @return ListSatelliteMachinesResponse
+       */
+      Models::ListSatelliteMachinesResponse listSatelliteMachines(const string &name, const string &satelliteId, const Models::ListSatelliteMachinesRequest &request);
+
+      /**
+       * @summary Lists the environment agents of a digital worker.
+       *
+       * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+       *
+       * @param request ListSatellitesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSatellitesResponse
+       */
+      Models::ListSatellitesResponse listSatellitesWithOptions(const string &name, const Models::ListSatellitesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the environment agents of a digital worker.
+       *
+       * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+       *
+       * @param request ListSatellitesRequest
+       * @return ListSatellitesResponse
+       */
+      Models::ListSatellitesResponse listSatellites(const string &name, const Models::ListSatellitesRequest &request);
+
+      /**
        * @summary Lists sessions.
        *
        * @description Lists sessions.
@@ -631,6 +851,50 @@ namespace STAROps20260428
        * @return ListThreadsResponse
        */
       Models::ListThreadsResponse listThreads(const string &name, const Models::ListThreadsRequest &request);
+
+      /**
+       * @summary Triggers a recheck of the environment agent extension.
+       *
+       * @description Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+       *
+       * @param request RecheckSatelliteExtensionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RecheckSatelliteExtensionResponse
+       */
+      Models::RecheckSatelliteExtensionResponse recheckSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const Models::RecheckSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Triggers a recheck of the environment agent extension.
+       *
+       * @description Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+       *
+       * @param request RecheckSatelliteExtensionRequest
+       * @return RecheckSatelliteExtensionResponse
+       */
+      Models::RecheckSatelliteExtensionResponse recheckSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const Models::RecheckSatelliteExtensionRequest &request);
+
+      /**
+       * @summary Dissociates a machine from an environment proxy.
+       *
+       * @description Dissociates the specified machine from the environment proxy.
+       *
+       * @param request UnbindSatelliteMachineRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UnbindSatelliteMachineResponse
+       */
+      Models::UnbindSatelliteMachineResponse unbindSatelliteMachineWithOptions(const string &name, const string &satelliteId, const string &machineId, const Models::UnbindSatelliteMachineRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Dissociates a machine from an environment proxy.
+       *
+       * @description Dissociates the specified machine from the environment proxy.
+       *
+       * @param request UnbindSatelliteMachineRequest
+       * @return UnbindSatelliteMachineResponse
+       */
+      Models::UnbindSatelliteMachineResponse unbindSatelliteMachine(const string &name, const string &satelliteId, const string &machineId, const Models::UnbindSatelliteMachineRequest &request);
 
       /**
        * @summary Updates a digital employee.
@@ -715,6 +979,50 @@ namespace STAROps20260428
        * @return UpdateMcpServiceResponse
        */
       Models::UpdateMcpServiceResponse updateMcpService(const string &name, const string &mcpServiceName, const Models::UpdateMcpServiceRequest &request);
+
+      /**
+       * @summary Updates the name and description of an environment agent.
+       *
+       * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+       *
+       * @param request UpdateSatelliteRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSatelliteResponse
+       */
+      Models::UpdateSatelliteResponse updateSatelliteWithOptions(const string &name, const string &satelliteId, const Models::UpdateSatelliteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the name and description of an environment agent.
+       *
+       * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+       *
+       * @param request UpdateSatelliteRequest
+       * @return UpdateSatelliteResponse
+       */
+      Models::UpdateSatelliteResponse updateSatellite(const string &name, const string &satelliteId, const Models::UpdateSatelliteRequest &request);
+
+      /**
+       * @summary Fully updates the configuration of an environment agent extension.
+       *
+       * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+       *
+       * @param request UpdateSatelliteExtensionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSatelliteExtensionResponse
+       */
+      Models::UpdateSatelliteExtensionResponse updateSatelliteExtensionWithOptions(const string &name, const string &satelliteId, const string &extensionName, const Models::UpdateSatelliteExtensionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Fully updates the configuration of an environment agent extension.
+       *
+       * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+       *
+       * @param request UpdateSatelliteExtensionRequest
+       * @return UpdateSatelliteExtensionResponse
+       */
+      Models::UpdateSatelliteExtensionResponse updateSatelliteExtension(const string &name, const string &satelliteId, const string &extensionName, const Models::UpdateSatelliteExtensionRequest &request);
 
       /**
        * @summary Updates a session.

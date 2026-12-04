@@ -109,13 +109,13 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The type of the digital employee.
     shared_ptr<string> employeeType_ {};
-    // The number of entries to return per page. Default value: 20. Maximum value: 100.
+    // The number of entries per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The name of the digital employee.
     shared_ptr<string> name_ {};
     // The token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The tags.
     shared_ptr<string> tagsShrink_ {};

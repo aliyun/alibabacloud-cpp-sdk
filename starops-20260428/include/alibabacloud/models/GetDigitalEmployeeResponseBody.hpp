@@ -257,11 +257,11 @@ namespace Models
       protected:
         // The auto-pass policy. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If an operation matches the policy, it is automatically allowed without manual confirmation. If this parameter is empty or not configured, built-in read-only actions (Get*, List*, and Describe*) are automatically allowed. Unmatched operations require manual confirmation (HIL).
         shared_ptr<vector<string>> autoPassPolicy_ {};
-        // The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback.
+        // The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.
         shared_ptr<vector<string>> denyPolicy_ {};
         // Specifies whether the policy is enabled.
         shared_ptr<bool> enable_ {};
-        // The list of policy statements for Alibaba Cloud CLI tools.
+        // The list of Aliyun CLI tool policy statements.
         shared_ptr<vector<Aliyun::Statements>> statements_ {};
       };
 
@@ -295,7 +295,7 @@ namespace Models
 
 
     protected:
-      // The security policy configuration for Alibaba Cloud CLI tool invocation.
+      // The security policy configuration for Aliyun CLI tool invocation.
       shared_ptr<ToolPolicy::Aliyun> aliyun_ {};
       // The global auto-pass configuration for the digital employee.
       shared_ptr<ToolPolicy::Global> global_ {};
@@ -622,11 +622,11 @@ namespace Models
     shared_ptr<map<string, string>> attributes_ {};
     // The channel type.
     shared_ptr<string> channel_ {};
-    // The creation time in RFC 3339 format. The time zone is UTC.
+    // The creation time in RFC 3339 format and the UTC time zone.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> createTime_ {};
-    // The default rules of the digital employee.
+    // The default rule of the digital employee.
     shared_ptr<string> defaultRule_ {};
     // The description of the digital employee.
     shared_ptr<string> description_ {};
@@ -638,7 +638,7 @@ namespace Models
     shared_ptr<GetDigitalEmployeeResponseBody::Knowledges> knowledges_ {};
     // The name of the digital employee.
     shared_ptr<string> name_ {};
-    // The region ID of the resource.
+    // The resource property field that represents the region ID.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -648,13 +648,13 @@ namespace Models
     shared_ptr<string> roleArn_ {};
     // The sandbox network ACL policy configuration for the digital employee.
     shared_ptr<GetDigitalEmployeeResponseBody::SandboxNetworkPolicy> sandboxNetworkPolicy_ {};
-    // The status of the digital employee. Valid values: 0 (normal) and 1 (disabled).
+    // The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
     shared_ptr<int32_t> status_ {};
     // The tags.
     shared_ptr<vector<Tag>> tags_ {};
     // The tool policy.
     shared_ptr<GetDigitalEmployeeResponseBody::ToolPolicy> toolPolicy_ {};
-    // The update time in RFC 3339 format. The time zone is UTC.
+    // The update time in RFC 3339 format and the UTC time zone.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> updateTime_ {};
