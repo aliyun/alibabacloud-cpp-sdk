@@ -37,6 +37,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SortType, sortType_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
+      DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeAndroidInstancesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AndroidInstanceIds, androidInstanceIds_);
@@ -62,6 +63,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(SortType, sortType_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
+      DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
     };
     DescribeAndroidInstancesRequest() = default ;
     DescribeAndroidInstancesRequest(const DescribeAndroidInstancesRequest &) = default ;
@@ -123,7 +125,7 @@ namespace Models
         && this->instanceGroupId_ == nullptr && this->instanceGroupIds_ == nullptr && this->instanceGroupName_ == nullptr && this->instanceVersion_ == nullptr && this->keyPairId_ == nullptr
         && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->nodeId_ == nullptr && this->nodeName_ == nullptr && this->officeSiteIds_ == nullptr
         && this->privateIpAddress_ == nullptr && this->qosRuleIds_ == nullptr && this->saleMode_ == nullptr && this->sortKey_ == nullptr && this->sortType_ == nullptr
-        && this->status_ == nullptr && this->tag_ == nullptr; };
+        && this->status_ == nullptr && this->tag_ == nullptr && this->zoneId_ == nullptr; };
     // androidInstanceIds Field Functions 
     bool hasAndroidInstanceIds() const { return this->androidInstanceIds_ != nullptr;};
     void deleteAndroidInstanceIds() { this->androidInstanceIds_ = nullptr;};
@@ -295,6 +297,13 @@ namespace Models
     inline DescribeAndroidInstancesRequest& setTag(vector<DescribeAndroidInstancesRequest::Tag> && tag) { DARABONBA_PTR_SET_RVALUE(tag_, tag) };
 
 
+    // zoneId Field Functions 
+    bool hasZoneId() const { return this->zoneId_ != nullptr;};
+    void deleteZoneId() { this->zoneId_ = nullptr;};
+    inline string getZoneId() const { DARABONBA_PTR_GET_DEFAULT(zoneId_, "") };
+    inline DescribeAndroidInstancesRequest& setZoneId(string zoneId) { DARABONBA_PTR_SET_VALUE(zoneId_, zoneId) };
+
+
   protected:
     // The list of instance IDs.
     shared_ptr<vector<string>> androidInstanceIds_ {};
@@ -302,9 +311,9 @@ namespace Models
     shared_ptr<string> androidInstanceName_ {};
     // The ID of the application control rule.
     shared_ptr<string> appManagePolicyId_ {};
-    // The ID of the user assigned to the instance, which is the Wuying convenience user ID.
+    // The ID of the user assigned to the instance, which is the Wuying convenience account ID.
     shared_ptr<string> authorizedUserId_ {};
-    // <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.
+    // <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.
     // 
     // <props="intl">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where cloud phones are available for purchase.
     shared_ptr<string> bizRegionId_ {};
@@ -322,7 +331,7 @@ namespace Models
     shared_ptr<string> keyPairId_ {};
     // The maximum number of entries per page for paging. Valid values: 1 to 100. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.
+    // The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.
     shared_ptr<string> nextToken_ {};
     // <props="china">The matrix ID.
     // <props="intl">This parameter is not publicly available.
@@ -336,24 +345,20 @@ namespace Models
     shared_ptr<string> privateIpAddress_ {};
     // The ID of the public network throttling rule group. This specifies the throttling rules for instances in the basic shared network.
     shared_ptr<vector<string>> qosRuleIds_ {};
-    // The sale mode.
+    // The sales mode.
     shared_ptr<string> saleMode_ {};
-    // The sort key used when querying resources.
-    // 
-    // This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.
-    // 
-    // If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.
-    // 
-    // By default, resources are sorted in descending order of creation time.
+    // The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.
     shared_ptr<string> sortKey_ {};
     // The sort order. Default value: DESC. Valid values:
-    // - ASC: ascending order
-    // - DESC: descending order
+    // - ASC: Ascending order.
+    // - DESC: Descending order.
     shared_ptr<string> sortType_ {};
     // The instance status.
     shared_ptr<string> status_ {};
     // The tags of the resource.
     shared_ptr<vector<DescribeAndroidInstancesRequest::Tag>> tag_ {};
+    // The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.
+    shared_ptr<string> zoneId_ {};
   };
 
   } // namespace Models

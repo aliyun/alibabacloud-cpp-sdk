@@ -111,10 +111,15 @@ namespace Models
 
 
     protected:
+      // The name of the user OSS bucket.
       shared_ptr<string> ossBucket_ {};
+      // The internal endpoint of the user OSS. The endpoint must end with -internal.aliyuncs.com.
       shared_ptr<string> ossEndpoint_ {};
+      // The object key of the user OSS, which is the path of the script in the bucket.
       shared_ptr<string> ossObjectKey_ {};
+      // The region of the user OSS bucket. The region must be the same as the region of the instance.
       shared_ptr<string> ossRegion_ {};
+      // The list of instance IDs bound to the script. This parameter is optional. The IDs must be a subset of AndroidInstanceIdList. If this parameter is not specified, the script serves as the fallback script for all instances in the current task. You can specify up to 100 instance IDs.
       shared_ptr<vector<string>> testInstanceIds_ {};
     };
 
@@ -188,15 +193,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> androidInstanceIdList_ {};
-    // Specifies whether it is a full-device backup.
+    // Specifies whether to perform a full-device backup.
     shared_ptr<bool> backupAll_ {};
     // The ID of the backup file.
     shared_ptr<string> backupFileId_ {};
-    // The OSS address to which the backup file is uploaded.
-    // <notice>Call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the path of the backup file. Concatenate them into "oss://${bucketName}/${key}".</notice>
+    // The OSS address where the backup file is uploaded.
+    // <notice>Call the DescribeBuckets operation to obtain the bucket name, and select ossObjectList to obtain the key. The key is the path of the backup file. Concatenate them into the format "oss://${bucketName}/${key}".</notice>
     shared_ptr<string> backupFilePath_ {};
+    // The custom restoration scripts. This parameter is optional. If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use the script, which must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the fallback script for all instances in the current task. A task can have at most one item without TestInstanceIds. The maximum array size is 11.
     shared_ptr<vector<RecoveryFileRequest::CustomScripts>> customScripts_ {};
-    // The list of excluded app package names for full-device restore. Matched apps are not uninstalled, and their APKs are not installed (compatible with legacy backups that contain APKs). Only user data is replaced. The empty shell must be installed by the customer using pm install. If this parameter is not specified, no apps are excluded.
+    // The list of excluded app package names for full-device restoration. Matched apps are not uninstalled and their APKs are not installed (compatible with legacy backups containing APKs), and only user data is replaced. Empty shells must be installed by the customer by running the pm install command. If this parameter is not specified, no apps are excluded.
     shared_ptr<vector<string>> excludeAppList_ {};
     // The domain name of the backup address.
     // <notice>Call the DescribeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the IntranetEndpoint field. If they are in different regions, obtain the ExtranetEndpoint field.</notice>

@@ -226,7 +226,7 @@ namespace Models
       shared_ptr<string> periodStartTime_ {};
       // The tags.
       shared_ptr<vector<PackageList::Tags>> tags_ {};
-      // The number of credits used.
+      // The number of used credits.
       shared_ptr<string> usedCredit_ {};
     };
 

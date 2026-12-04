@@ -56,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Channel, channel_);
         DARABONBA_PTR_TO_JSON(ChargeType, chargeType_);
         DARABONBA_PTR_TO_JSON(Cpu, cpu_);
+        DARABONBA_PTR_TO_JSON(DiskStatus, diskStatus_);
         DARABONBA_PTR_TO_JSON(Disks, disks_);
         DARABONBA_PTR_TO_JSON(DisplayConfig, displayConfig_);
         DARABONBA_PTR_TO_JSON(DownBandwidthLimit, downBandwidthLimit_);
@@ -90,6 +91,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SystemVersion, systemVersion_);
         DARABONBA_PTR_TO_JSON(Tags, tags_);
         DARABONBA_PTR_TO_JSON(UpBandwidthLimit, upBandwidthLimit_);
+        DARABONBA_PTR_TO_JSON(UserDiskId, userDiskId_);
         DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
         DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
       };
@@ -111,6 +113,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Channel, channel_);
         DARABONBA_PTR_FROM_JSON(ChargeType, chargeType_);
         DARABONBA_PTR_FROM_JSON(Cpu, cpu_);
+        DARABONBA_PTR_FROM_JSON(DiskStatus, diskStatus_);
         DARABONBA_PTR_FROM_JSON(Disks, disks_);
         DARABONBA_PTR_FROM_JSON(DisplayConfig, displayConfig_);
         DARABONBA_PTR_FROM_JSON(DownBandwidthLimit, downBandwidthLimit_);
@@ -145,6 +148,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SystemVersion, systemVersion_);
         DARABONBA_PTR_FROM_JSON(Tags, tags_);
         DARABONBA_PTR_FROM_JSON(UpBandwidthLimit, upBandwidthLimit_);
+        DARABONBA_PTR_FROM_JSON(UserDiskId, userDiskId_);
         DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
         DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
       };
@@ -460,14 +464,14 @@ namespace Models
         && this->androidInstanceGroupName_ == nullptr && this->androidInstanceId_ == nullptr && this->androidInstanceName_ == nullptr && this->androidInstanceStatus_ == nullptr && this->appInstanceGroupId_ == nullptr
         && this->appInstanceId_ == nullptr && this->appManagePolicy_ == nullptr && this->authorizedUserId_ == nullptr && this->bandwidthPackageId_ == nullptr && this->bandwidthPackageType_ == nullptr
         && this->bindUserId_ == nullptr && this->bizImageType_ == nullptr && this->bizTags_ == nullptr && this->channel_ == nullptr && this->chargeType_ == nullptr
-        && this->cpu_ == nullptr && this->disks_ == nullptr && this->displayConfig_ == nullptr && this->downBandwidthLimit_ == nullptr && this->errorCode_ == nullptr
-        && this->gmtCreate_ == nullptr && this->gmtExpired_ == nullptr && this->gmtModified_ == nullptr && this->imageId_ == nullptr && this->imageVersion_ == nullptr
-        && this->instanceType_ == nullptr && this->internetStatus_ == nullptr && this->keyPairId_ == nullptr && this->memory_ == nullptr && this->networkInterfaceIp_ == nullptr
-        && this->networkInterfaceIpv6Address_ == nullptr && this->networkType_ == nullptr && this->officeSiteId_ == nullptr && this->packageId_ == nullptr && this->persistentAppInstanceId_ == nullptr
-        && this->phoneDataInfo_ == nullptr && this->policyGroupId_ == nullptr && this->publicIpAddress_ == nullptr && this->publicIpv6Address_ == nullptr && this->qosRuleId_ == nullptr
-        && this->rate_ == nullptr && this->regionId_ == nullptr && this->renderingType_ == nullptr && this->serverStatus_ == nullptr && this->serverType_ == nullptr
-        && this->sessionStatus_ == nullptr && this->streamMode_ == nullptr && this->systemVersion_ == nullptr && this->tags_ == nullptr && this->upBandwidthLimit_ == nullptr
-        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->cpu_ == nullptr && this->diskStatus_ == nullptr && this->disks_ == nullptr && this->displayConfig_ == nullptr && this->downBandwidthLimit_ == nullptr
+        && this->errorCode_ == nullptr && this->gmtCreate_ == nullptr && this->gmtExpired_ == nullptr && this->gmtModified_ == nullptr && this->imageId_ == nullptr
+        && this->imageVersion_ == nullptr && this->instanceType_ == nullptr && this->internetStatus_ == nullptr && this->keyPairId_ == nullptr && this->memory_ == nullptr
+        && this->networkInterfaceIp_ == nullptr && this->networkInterfaceIpv6Address_ == nullptr && this->networkType_ == nullptr && this->officeSiteId_ == nullptr && this->packageId_ == nullptr
+        && this->persistentAppInstanceId_ == nullptr && this->phoneDataInfo_ == nullptr && this->policyGroupId_ == nullptr && this->publicIpAddress_ == nullptr && this->publicIpv6Address_ == nullptr
+        && this->qosRuleId_ == nullptr && this->rate_ == nullptr && this->regionId_ == nullptr && this->renderingType_ == nullptr && this->serverStatus_ == nullptr
+        && this->serverType_ == nullptr && this->sessionStatus_ == nullptr && this->streamMode_ == nullptr && this->systemVersion_ == nullptr && this->tags_ == nullptr
+        && this->upBandwidthLimit_ == nullptr && this->userDiskId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
       // androidInstanceGroupId Field Functions 
       bool hasAndroidInstanceGroupId() const { return this->androidInstanceGroupId_ != nullptr;};
       void deleteAndroidInstanceGroupId() { this->androidInstanceGroupId_ = nullptr;};
@@ -589,6 +593,13 @@ namespace Models
       void deleteCpu() { this->cpu_ = nullptr;};
       inline string getCpu() const { DARABONBA_PTR_GET_DEFAULT(cpu_, "") };
       inline InstanceModel& setCpu(string cpu) { DARABONBA_PTR_SET_VALUE(cpu_, cpu) };
+
+
+      // diskStatus Field Functions 
+      bool hasDiskStatus() const { return this->diskStatus_ != nullptr;};
+      void deleteDiskStatus() { this->diskStatus_ = nullptr;};
+      inline string getDiskStatus() const { DARABONBA_PTR_GET_DEFAULT(diskStatus_, "") };
+      inline InstanceModel& setDiskStatus(string diskStatus) { DARABONBA_PTR_SET_VALUE(diskStatus_, diskStatus) };
 
 
       // disks Field Functions 
@@ -837,6 +848,13 @@ namespace Models
       inline InstanceModel& setUpBandwidthLimit(int32_t upBandwidthLimit) { DARABONBA_PTR_SET_VALUE(upBandwidthLimit_, upBandwidthLimit) };
 
 
+      // userDiskId Field Functions 
+      bool hasUserDiskId() const { return this->userDiskId_ != nullptr;};
+      void deleteUserDiskId() { this->userDiskId_ = nullptr;};
+      inline string getUserDiskId() const { DARABONBA_PTR_GET_DEFAULT(userDiskId_, "") };
+      inline InstanceModel& setUserDiskId(string userDiskId) { DARABONBA_PTR_SET_VALUE(userDiskId_, userDiskId) };
+
+
       // vSwitchId Field Functions 
       bool hasVSwitchId() const { return this->vSwitchId_ != nullptr;};
       void deleteVSwitchId() { this->vSwitchId_ = nullptr;};
@@ -874,7 +892,7 @@ namespace Models
       shared_ptr<string> bandwidthPackageId_ {};
       // The bandwidth type.
       shared_ptr<string> bandwidthPackageType_ {};
-      // The user to whom the instance is bound.
+      // The bound user.
       shared_ptr<string> bindUserId_ {};
       // The image type.
       shared_ptr<string> bizImageType_ {};
@@ -882,19 +900,21 @@ namespace Models
       shared_ptr<vector<InstanceModel::BizTags>> bizTags_ {};
       // The order source. Valid values:
       // 
-      // - CLOUDPHONE (AI cloud phone)
+      // - CLOUDPHONE: AI cloud phone
       shared_ptr<string> channel_ {};
       // The billing method of the instance.
       shared_ptr<string> chargeType_ {};
       // The number of CPU cores.
       shared_ptr<string> cpu_ {};
+      // The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.
+      shared_ptr<string> diskStatus_ {};
       // The disk information.
       shared_ptr<vector<InstanceModel::Disks>> disks_ {};
       // The display settings.
       shared_ptr<InstanceModel::DisplayConfig> displayConfig_ {};
       // The downstream bandwidth throttling. Unit: Mbit/s.
       shared_ptr<int32_t> downBandwidthLimit_ {};
-      // The error cause for data backup or restoration failures of the instance.
+      // The error cause for instance data backup and restoration failures.
       shared_ptr<string> errorCode_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
@@ -910,13 +930,13 @@ namespace Models
       shared_ptr<string> instanceType_ {};
       // The network status. Valid values:
       // 
-      // - INIT: Creating.
+      // - INIT: The network is being created.
       // 
-      // - UPDATING: Updating.
+      // - UPDATING: The network is being updated.
       // 
-      // - AVAILABLE: Available.
+      // - AVAILABLE: The network is available.
       // 
-      // - UNAVAILABLE: Unavailable.
+      // - UNAVAILABLE: The network is unavailable.
       shared_ptr<string> internetStatus_ {};
       // The key pair ID.
       shared_ptr<string> keyPairId_ {};
@@ -945,7 +965,7 @@ namespace Models
       shared_ptr<string> publicIpv6Address_ {};
       // The ID of the public network throttling rule. This rule applies only to premium bandwidth.
       shared_ptr<string> qosRuleId_ {};
-      // The progress of data backup and restoration for the instance.
+      // The progress of instance data backup and restoration.
       shared_ptr<int32_t> rate_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -968,6 +988,8 @@ namespace Models
       shared_ptr<vector<InstanceModel::Tags>> tags_ {};
       // The upstream bandwidth throttling. Unit: Mbit/s.
       shared_ptr<int32_t> upBandwidthLimit_ {};
+      // The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.
+      shared_ptr<string> userDiskId_ {};
       // The vSwitch ID in the virtual private cloud (VPC).
       shared_ptr<string> vSwitchId_ {};
       // The ID of the zone to which the instance belongs.

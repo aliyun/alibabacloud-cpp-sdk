@@ -64,6 +64,7 @@
 #include <alibabacloud/models/CreateKeyPairResponseBody.hpp>
 #include <alibabacloud/models/CreateKeyPairResponse.hpp>
 #include <alibabacloud/models/CreateMobileAgentPackageRequest.hpp>
+#include <alibabacloud/models/CreateMobileAgentPackageShrinkRequest.hpp>
 #include <alibabacloud/models/CreateMobileAgentPackageResponseBody.hpp>
 #include <alibabacloud/models/CreateMobileAgentPackageResponse.hpp>
 #include <alibabacloud/models/CreateMobileAgentTaskRequest.hpp>
@@ -303,6 +304,7 @@
 #include <alibabacloud/models/ModifyInstanceGroupSpecResponseBody.hpp>
 #include <alibabacloud/models/ModifyInstanceGroupSpecResponse.hpp>
 #include <alibabacloud/models/ModifyJVSInstanceRequest.hpp>
+#include <alibabacloud/models/ModifyJVSInstanceShrinkRequest.hpp>
 #include <alibabacloud/models/ModifyJVSInstanceResponseBody.hpp>
 #include <alibabacloud/models/ModifyJVSInstanceResponse.hpp>
 #include <alibabacloud/models/ModifyKeyPairNameRequest.hpp>

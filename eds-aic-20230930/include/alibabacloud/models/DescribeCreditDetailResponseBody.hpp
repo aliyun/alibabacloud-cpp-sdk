@@ -81,6 +81,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(TaskId, taskId_);
           DARABONBA_PTR_TO_JSON(TotalTokens, totalTokens_);
           DARABONBA_PTR_TO_JSON(TtftMs, ttftMs_);
+          DARABONBA_PTR_TO_JSON(UserDiskId, userDiskId_);
         };
         friend void from_json(const Darabonba::Json& j, Details& obj) { 
           DARABONBA_PTR_FROM_JSON(AgentType, agentType_);
@@ -100,6 +101,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
           DARABONBA_PTR_FROM_JSON(TotalTokens, totalTokens_);
           DARABONBA_PTR_FROM_JSON(TtftMs, ttftMs_);
+          DARABONBA_PTR_FROM_JSON(UserDiskId, userDiskId_);
         };
         Details() = default ;
         Details(const Details &) = default ;
@@ -116,7 +118,7 @@ namespace Models
         && this->apiKeyName_ == nullptr && this->cachedTokens_ == nullptr && this->changeTime_ == nullptr && this->creditChange_ == nullptr && this->description_ == nullptr
         && this->durationMs_ == nullptr && this->inputTokens_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->modelId_ == nullptr
         && this->outputTokens_ == nullptr && this->packageId_ == nullptr && this->requestId_ == nullptr && this->taskId_ == nullptr && this->totalTokens_ == nullptr
-        && this->ttftMs_ == nullptr; };
+        && this->ttftMs_ == nullptr && this->userDiskId_ == nullptr; };
         // agentType Field Functions 
         bool hasAgentType() const { return this->agentType_ != nullptr;};
         void deleteAgentType() { this->agentType_ = nullptr;};
@@ -236,20 +238,27 @@ namespace Models
         inline Details& setTtftMs(int64_t ttftMs) { DARABONBA_PTR_SET_VALUE(ttftMs_, ttftMs) };
 
 
+        // userDiskId Field Functions 
+        bool hasUserDiskId() const { return this->userDiskId_ != nullptr;};
+        void deleteUserDiskId() { this->userDiskId_ = nullptr;};
+        inline string getUserDiskId() const { DARABONBA_PTR_GET_DEFAULT(userDiskId_, "") };
+        inline Details& setUserDiskId(string userDiskId) { DARABONBA_PTR_SET_VALUE(userDiskId_, userDiskId) };
+
+
       protected:
-        // The agent type. This field is populated only when you query by a single agent type.
+        // The agent type. This field is populated only when querying by a single agent type.
         shared_ptr<string> agentType_ {};
-        // The name of the API key.
+        // The API key name.
         shared_ptr<string> apiKeyName_ {};
         // The number of cached tokens.
         shared_ptr<int64_t> cachedTokens_ {};
         // The time when the change occurred. The time is in UTC and follows the ISO 8601 standard.
         shared_ptr<string> changeTime_ {};
-        // The amount of credit change.
+        // The credit change.
         shared_ptr<string> creditChange_ {};
         // The task description.
         shared_ptr<string> description_ {};
-        // The model inference duration in milliseconds.
+        // The model inference duration, in milliseconds.
         shared_ptr<int64_t> durationMs_ {};
         // The number of input tokens.
         shared_ptr<int64_t> inputTokens_ {};
@@ -271,6 +280,8 @@ namespace Models
         shared_ptr<int64_t> totalTokens_ {};
         // The first token response time, in milliseconds.
         shared_ptr<int64_t> ttftMs_ {};
+        // The user data disk ID. This field is returned for dual-disk instances when details are aggregated by disk, and is empty for single-disk instances.
+        shared_ptr<string> userDiskId_ {};
       };
 
       virtual bool empty() const override { return this->details_ == nullptr
@@ -326,11 +337,11 @@ namespace Models
       shared_ptr<string> nextToken_ {};
       // The page number. Default value: 1.
       shared_ptr<int32_t> pageNum_ {};
-      // The number of entries per page. Default value: 10. Maximum value: 100.
+      // The number of entries to return per page. Default value: 10. Maximum value: 100.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of detail records.
+      // The total number of records.
       shared_ptr<int32_t> totalCount_ {};
-      // The total amount of credit change.
+      // The total credit change.
       shared_ptr<string> totalCreditChange_ {};
     };
 
@@ -353,7 +364,7 @@ namespace Models
 
 
   protected:
-    // The response object.
+    // The result object.
     shared_ptr<DescribeCreditDetailResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

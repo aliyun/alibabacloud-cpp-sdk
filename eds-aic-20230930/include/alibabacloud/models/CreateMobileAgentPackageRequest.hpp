@@ -20,8 +20,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BandwidthPackageId, bandwidthPackageId_);
       DARABONBA_PTR_TO_JSON(BizRegionId, bizRegionId_);
       DARABONBA_PTR_TO_JSON(ChannelCookie, channelCookie_);
+      DARABONBA_PTR_TO_JSON(CloudPhoneType, cloudPhoneType_);
       DARABONBA_PTR_TO_JSON(CreditAmount, creditAmount_);
       DARABONBA_PTR_TO_JSON(CreditConfig, creditConfig_);
+      DARABONBA_PTR_TO_JSON(DisplayConfig, displayConfig_);
       DARABONBA_PTR_TO_JSON(ImageId, imageId_);
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(MobileAgentPackageSpec, mobileAgentPackageSpec_);
@@ -31,6 +33,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PeriodUnit, periodUnit_);
       DARABONBA_PTR_TO_JSON(PromotionId, promotionId_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
+      DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateMobileAgentPackageRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Amount, amount_);
@@ -39,8 +42,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BandwidthPackageId, bandwidthPackageId_);
       DARABONBA_PTR_FROM_JSON(BizRegionId, bizRegionId_);
       DARABONBA_PTR_FROM_JSON(ChannelCookie, channelCookie_);
+      DARABONBA_PTR_FROM_JSON(CloudPhoneType, cloudPhoneType_);
       DARABONBA_PTR_FROM_JSON(CreditAmount, creditAmount_);
       DARABONBA_PTR_FROM_JSON(CreditConfig, creditConfig_);
+      DARABONBA_PTR_FROM_JSON(DisplayConfig, displayConfig_);
       DARABONBA_PTR_FROM_JSON(ImageId, imageId_);
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(MobileAgentPackageSpec, mobileAgentPackageSpec_);
@@ -50,6 +55,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PeriodUnit, periodUnit_);
       DARABONBA_PTR_FROM_JSON(PromotionId, promotionId_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
+      DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
     };
     CreateMobileAgentPackageRequest() = default ;
     CreateMobileAgentPackageRequest(const CreateMobileAgentPackageRequest &) = default ;
@@ -106,11 +112,66 @@ namespace Models
       shared_ptr<string> value_ {};
     };
 
+    class DisplayConfig : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const DisplayConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(Dpi, dpi_);
+        DARABONBA_PTR_TO_JSON(ResolutionHeight, resolutionHeight_);
+        DARABONBA_PTR_TO_JSON(ResolutionWidth, resolutionWidth_);
+      };
+      friend void from_json(const Darabonba::Json& j, DisplayConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(Dpi, dpi_);
+        DARABONBA_PTR_FROM_JSON(ResolutionHeight, resolutionHeight_);
+        DARABONBA_PTR_FROM_JSON(ResolutionWidth, resolutionWidth_);
+      };
+      DisplayConfig() = default ;
+      DisplayConfig(const DisplayConfig &) = default ;
+      DisplayConfig(DisplayConfig &&) = default ;
+      DisplayConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~DisplayConfig() = default ;
+      DisplayConfig& operator=(const DisplayConfig &) = default ;
+      DisplayConfig& operator=(DisplayConfig &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->dpi_ == nullptr
+        && this->resolutionHeight_ == nullptr && this->resolutionWidth_ == nullptr; };
+      // dpi Field Functions 
+      bool hasDpi() const { return this->dpi_ != nullptr;};
+      void deleteDpi() { this->dpi_ = nullptr;};
+      inline int32_t getDpi() const { DARABONBA_PTR_GET_DEFAULT(dpi_, 0) };
+      inline DisplayConfig& setDpi(int32_t dpi) { DARABONBA_PTR_SET_VALUE(dpi_, dpi) };
+
+
+      // resolutionHeight Field Functions 
+      bool hasResolutionHeight() const { return this->resolutionHeight_ != nullptr;};
+      void deleteResolutionHeight() { this->resolutionHeight_ = nullptr;};
+      inline int32_t getResolutionHeight() const { DARABONBA_PTR_GET_DEFAULT(resolutionHeight_, 0) };
+      inline DisplayConfig& setResolutionHeight(int32_t resolutionHeight) { DARABONBA_PTR_SET_VALUE(resolutionHeight_, resolutionHeight) };
+
+
+      // resolutionWidth Field Functions 
+      bool hasResolutionWidth() const { return this->resolutionWidth_ != nullptr;};
+      void deleteResolutionWidth() { this->resolutionWidth_ = nullptr;};
+      inline int32_t getResolutionWidth() const { DARABONBA_PTR_GET_DEFAULT(resolutionWidth_, 0) };
+      inline DisplayConfig& setResolutionWidth(int32_t resolutionWidth) { DARABONBA_PTR_SET_VALUE(resolutionWidth_, resolutionWidth) };
+
+
+    protected:
+      // The display density, in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.
+      shared_ptr<int32_t> dpi_ {};
+      // The resolution height, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There are no restrictions on the aspect ratio or the size relationship between width and height.
+      shared_ptr<int32_t> resolutionHeight_ {};
+      // The resolution width, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.
+      shared_ptr<int32_t> resolutionWidth_ {};
+    };
+
     virtual bool empty() const override { return this->amount_ == nullptr
         && this->autoPay_ == nullptr && this->autoRenew_ == nullptr && this->bandwidthPackageId_ == nullptr && this->bizRegionId_ == nullptr && this->channelCookie_ == nullptr
-        && this->creditAmount_ == nullptr && this->creditConfig_ == nullptr && this->imageId_ == nullptr && this->instanceName_ == nullptr && this->mobileAgentPackageSpec_ == nullptr
-        && this->packageSpecId_ == nullptr && this->paidCallbackUrl_ == nullptr && this->period_ == nullptr && this->periodUnit_ == nullptr && this->promotionId_ == nullptr
-        && this->tag_ == nullptr; };
+        && this->cloudPhoneType_ == nullptr && this->creditAmount_ == nullptr && this->creditConfig_ == nullptr && this->displayConfig_ == nullptr && this->imageId_ == nullptr
+        && this->instanceName_ == nullptr && this->mobileAgentPackageSpec_ == nullptr && this->packageSpecId_ == nullptr && this->paidCallbackUrl_ == nullptr && this->period_ == nullptr
+        && this->periodUnit_ == nullptr && this->promotionId_ == nullptr && this->tag_ == nullptr && this->zoneId_ == nullptr; };
     // amount Field Functions 
     bool hasAmount() const { return this->amount_ != nullptr;};
     void deleteAmount() { this->amount_ = nullptr;};
@@ -153,6 +214,13 @@ namespace Models
     inline CreateMobileAgentPackageRequest& setChannelCookie(string channelCookie) { DARABONBA_PTR_SET_VALUE(channelCookie_, channelCookie) };
 
 
+    // cloudPhoneType Field Functions 
+    bool hasCloudPhoneType() const { return this->cloudPhoneType_ != nullptr;};
+    void deleteCloudPhoneType() { this->cloudPhoneType_ = nullptr;};
+    inline string getCloudPhoneType() const { DARABONBA_PTR_GET_DEFAULT(cloudPhoneType_, "") };
+    inline CreateMobileAgentPackageRequest& setCloudPhoneType(string cloudPhoneType) { DARABONBA_PTR_SET_VALUE(cloudPhoneType_, cloudPhoneType) };
+
+
     // creditAmount Field Functions 
     bool hasCreditAmount() const { return this->creditAmount_ != nullptr;};
     void deleteCreditAmount() { this->creditAmount_ = nullptr;};
@@ -165,6 +233,15 @@ namespace Models
     void deleteCreditConfig() { this->creditConfig_ = nullptr;};
     inline string getCreditConfig() const { DARABONBA_PTR_GET_DEFAULT(creditConfig_, "") };
     inline CreateMobileAgentPackageRequest& setCreditConfig(string creditConfig) { DARABONBA_PTR_SET_VALUE(creditConfig_, creditConfig) };
+
+
+    // displayConfig Field Functions 
+    bool hasDisplayConfig() const { return this->displayConfig_ != nullptr;};
+    void deleteDisplayConfig() { this->displayConfig_ = nullptr;};
+    inline const CreateMobileAgentPackageRequest::DisplayConfig & getDisplayConfig() const { DARABONBA_PTR_GET_CONST(displayConfig_, CreateMobileAgentPackageRequest::DisplayConfig) };
+    inline CreateMobileAgentPackageRequest::DisplayConfig getDisplayConfig() { DARABONBA_PTR_GET(displayConfig_, CreateMobileAgentPackageRequest::DisplayConfig) };
+    inline CreateMobileAgentPackageRequest& setDisplayConfig(const CreateMobileAgentPackageRequest::DisplayConfig & displayConfig) { DARABONBA_PTR_SET_VALUE(displayConfig_, displayConfig) };
+    inline CreateMobileAgentPackageRequest& setDisplayConfig(CreateMobileAgentPackageRequest::DisplayConfig && displayConfig) { DARABONBA_PTR_SET_RVALUE(displayConfig_, displayConfig) };
 
 
     // imageId Field Functions 
@@ -232,39 +309,47 @@ namespace Models
     inline CreateMobileAgentPackageRequest& setTag(vector<CreateMobileAgentPackageRequest::Tag> && tag) { DARABONBA_PTR_SET_RVALUE(tag_, tag) };
 
 
+    // zoneId Field Functions 
+    bool hasZoneId() const { return this->zoneId_ != nullptr;};
+    void deleteZoneId() { this->zoneId_ = nullptr;};
+    inline string getZoneId() const { DARABONBA_PTR_GET_DEFAULT(zoneId_, "") };
+    inline CreateMobileAgentPackageRequest& setZoneId(string zoneId) { DARABONBA_PTR_SET_VALUE(zoneId_, zoneId) };
+
+
   protected:
-    // The number of resource plans.
+    // The number of packages.
     shared_ptr<string> amount_ {};
     // Specifies whether to enable automatic payment. Valid values:
     // 
-    // - **true**: Automatic payment. You must ensure that your account balance is sufficient.
-    // - **false** (default): Generates an order without deducting fees.
+    // - **true**: enables automatic payment. Make sure that your account balance is sufficient.
+    // - **false** (default): generates an order without deducting the fee.
     // 
-    // 
-    // 
-    // 
-    // > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order will be generated, and you can log on to the WUYING Cloud Phone console to pay the order.
+    // > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
     // >
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal for the instance. Valid values:
     // 
-    // * **true**: Yes.
-    // * **false** (default): No.
+    // - **true**: yes.
+    // - **false** (default): no.
     shared_ptr<bool> autoRenew_ {};
-    // The bandwidth package ID, which is used to associate an existing bandwidth package when creating an instance. The value must be prefixed with np- and followed by lowercase letters and digits. The bandwidth package must be an AI premium bandwidth package (CBWP_ECD) that belongs to the current account. If this parameter is left empty, the default bandwidth package allocation logic applies.
+    // The bandwidth plan ID.
     shared_ptr<string> bandwidthPackageId_ {};
-    // The region where the instance resides. Only cn-hangzhou is supported.
+    // The region where the instance is deployed. Only cn-hangzhou is supported.
     shared_ptr<string> bizRegionId_ {};
     shared_ptr<string> channelCookie_ {};
+    // The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.
+    shared_ptr<string> cloudPhoneType_ {};
     // The credit amount.
     shared_ptr<string> creditAmount_ {};
     // The credit limit configuration.
     shared_ptr<string> creditConfig_ {};
+    // The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.
+    shared_ptr<CreateMobileAgentPackageRequest::DisplayConfig> displayConfig_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
     // The name of the node instance.
     shared_ptr<string> instanceName_ {};
-    // The specification of the resource plan.
+    // The specification of the package.
     shared_ptr<string> mobileAgentPackageSpec_ {};
     shared_ptr<int64_t> packageSpecId_ {};
     // The redirect URL for the payment success page.
@@ -272,13 +357,15 @@ namespace Models
     // The subscription duration of the resource. The unit is specified by PeriodUnit.
     shared_ptr<int32_t> period_ {};
     // The unit of the subscription duration. Valid values:
-    // - **Month**: Months.
-    // - **Year**: Years.
+    // - **Month**: month.
+    // - **Year**: year.
     shared_ptr<string> periodUnit_ {};
-    // The promotion ID.
+    // The ID of the promotion.
     shared_ptr<string> promotionId_ {};
-    // The tags.
+    // The tag.
     shared_ptr<vector<CreateMobileAgentPackageRequest::Tag>> tag_ {};
+    // The zone ID.
+    shared_ptr<string> zoneId_ {};
   };
 
   } // namespace Models

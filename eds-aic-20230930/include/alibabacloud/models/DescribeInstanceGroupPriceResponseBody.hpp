@@ -170,15 +170,15 @@ namespace Models
 
 
       protected:
-        // The coupon code.
+        // The option code.
         shared_ptr<string> optionCode_ {};
-        // The coupon description.
+        // The promotion description.
         shared_ptr<string> promotionDesc_ {};
         // The promotion ID.
         shared_ptr<string> promotionId_ {};
-        // The coupon name.
+        // The promotion name.
         shared_ptr<string> promotionName_ {};
-        // Indicates whether the promotion is selected.
+        // Specifies whether the promotion is selected.
         shared_ptr<bool> selected_ {};
       };
 
@@ -222,9 +222,9 @@ namespace Models
 
 
     protected:
-      // The currency unit.
+      // The currency.
       shared_ptr<string> currency_ {};
-      // The discounted price.
+      // The discount price.
       shared_ptr<float> discountPrice_ {};
       // The original price.
       shared_ptr<float> originalPrice_ {};

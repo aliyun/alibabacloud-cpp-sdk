@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AgentVersion, agentVersion_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(CreditConfig, creditConfig_);
+        DARABONBA_PTR_TO_JSON(DisplayConfig, displayConfig_);
         DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_TO_JSON(InstalledSkills, installedSkills_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AgentVersion, agentVersion_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(CreditConfig, creditConfig_);
+        DARABONBA_PTR_FROM_JSON(DisplayConfig, displayConfig_);
         DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_FROM_JSON(InstalledSkills, installedSkills_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -119,7 +121,7 @@ namespace Models
       protected:
         // The credit amount.
         shared_ptr<int64_t> credit_ {};
-        // The period of the current credit.
+        // The period to which the current credit belongs.
         shared_ptr<string> limitPeriod_ {};
       };
 
@@ -211,6 +213,61 @@ namespace Models
         shared_ptr<string> skillType_ {};
       };
 
+      class DisplayConfig : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const DisplayConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(Dpi, dpi_);
+          DARABONBA_PTR_TO_JSON(ResolutionHeight, resolutionHeight_);
+          DARABONBA_PTR_TO_JSON(ResolutionWidth, resolutionWidth_);
+        };
+        friend void from_json(const Darabonba::Json& j, DisplayConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(Dpi, dpi_);
+          DARABONBA_PTR_FROM_JSON(ResolutionHeight, resolutionHeight_);
+          DARABONBA_PTR_FROM_JSON(ResolutionWidth, resolutionWidth_);
+        };
+        DisplayConfig() = default ;
+        DisplayConfig(const DisplayConfig &) = default ;
+        DisplayConfig(DisplayConfig &&) = default ;
+        DisplayConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~DisplayConfig() = default ;
+        DisplayConfig& operator=(const DisplayConfig &) = default ;
+        DisplayConfig& operator=(DisplayConfig &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->dpi_ == nullptr
+        && this->resolutionHeight_ == nullptr && this->resolutionWidth_ == nullptr; };
+        // dpi Field Functions 
+        bool hasDpi() const { return this->dpi_ != nullptr;};
+        void deleteDpi() { this->dpi_ = nullptr;};
+        inline int32_t getDpi() const { DARABONBA_PTR_GET_DEFAULT(dpi_, 0) };
+        inline DisplayConfig& setDpi(int32_t dpi) { DARABONBA_PTR_SET_VALUE(dpi_, dpi) };
+
+
+        // resolutionHeight Field Functions 
+        bool hasResolutionHeight() const { return this->resolutionHeight_ != nullptr;};
+        void deleteResolutionHeight() { this->resolutionHeight_ = nullptr;};
+        inline int32_t getResolutionHeight() const { DARABONBA_PTR_GET_DEFAULT(resolutionHeight_, 0) };
+        inline DisplayConfig& setResolutionHeight(int32_t resolutionHeight) { DARABONBA_PTR_SET_VALUE(resolutionHeight_, resolutionHeight) };
+
+
+        // resolutionWidth Field Functions 
+        bool hasResolutionWidth() const { return this->resolutionWidth_ != nullptr;};
+        void deleteResolutionWidth() { this->resolutionWidth_ = nullptr;};
+        inline int32_t getResolutionWidth() const { DARABONBA_PTR_GET_DEFAULT(resolutionWidth_, 0) };
+        inline DisplayConfig& setResolutionWidth(int32_t resolutionWidth) { DARABONBA_PTR_SET_VALUE(resolutionWidth_, resolutionWidth) };
+
+
+      protected:
+        // The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.
+        shared_ptr<int32_t> dpi_ {};
+        // The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.
+        shared_ptr<int32_t> resolutionHeight_ {};
+        // The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.
+        shared_ptr<int32_t> resolutionWidth_ {};
+      };
+
       class CreditConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const CreditConfig& obj) { 
@@ -300,8 +357,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->agentVersion_ == nullptr
-        && this->createTime_ == nullptr && this->creditConfig_ == nullptr && this->expireTime_ == nullptr && this->installedSkills_ == nullptr && this->instanceId_ == nullptr
-        && this->instanceName_ == nullptr && this->jvsPackageId_ == nullptr && this->modifyTime_ == nullptr && this->status_ == nullptr && this->usedCredit_ == nullptr; };
+        && this->createTime_ == nullptr && this->creditConfig_ == nullptr && this->displayConfig_ == nullptr && this->expireTime_ == nullptr && this->installedSkills_ == nullptr
+        && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->jvsPackageId_ == nullptr && this->modifyTime_ == nullptr && this->status_ == nullptr
+        && this->usedCredit_ == nullptr; };
       // agentVersion Field Functions 
       bool hasAgentVersion() const { return this->agentVersion_ != nullptr;};
       void deleteAgentVersion() { this->agentVersion_ = nullptr;};
@@ -325,6 +383,15 @@ namespace Models
       inline vector<Data::CreditConfig> getCreditConfig() { DARABONBA_PTR_GET(creditConfig_, vector<Data::CreditConfig>) };
       inline Data& setCreditConfig(const vector<Data::CreditConfig> & creditConfig) { DARABONBA_PTR_SET_VALUE(creditConfig_, creditConfig) };
       inline Data& setCreditConfig(vector<Data::CreditConfig> && creditConfig) { DARABONBA_PTR_SET_RVALUE(creditConfig_, creditConfig) };
+
+
+      // displayConfig Field Functions 
+      bool hasDisplayConfig() const { return this->displayConfig_ != nullptr;};
+      void deleteDisplayConfig() { this->displayConfig_ = nullptr;};
+      inline const Data::DisplayConfig & getDisplayConfig() const { DARABONBA_PTR_GET_CONST(displayConfig_, Data::DisplayConfig) };
+      inline Data::DisplayConfig getDisplayConfig() { DARABONBA_PTR_GET(displayConfig_, Data::DisplayConfig) };
+      inline Data& setDisplayConfig(const Data::DisplayConfig & displayConfig) { DARABONBA_PTR_SET_VALUE(displayConfig_, displayConfig) };
+      inline Data& setDisplayConfig(Data::DisplayConfig && displayConfig) { DARABONBA_PTR_SET_RVALUE(displayConfig_, displayConfig) };
 
 
       // expireTime Field Functions 
@@ -390,11 +457,13 @@ namespace Models
     protected:
       // The AI Engine version and upgrade status.
       shared_ptr<Data::AgentVersion> agentVersion_ {};
-      // The creation time. The time is in UTC and follows the ISO 8601 standard.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
       shared_ptr<string> createTime_ {};
-      // The credit limit configuration. Subsequent quota configurations overwrite previous ones.
+      // The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.
       shared_ptr<vector<Data::CreditConfig>> creditConfig_ {};
-      // The expiration time. The time is in UTC and follows the ISO 8601 standard.
+      // The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.
+      shared_ptr<Data::DisplayConfig> displayConfig_ {};
+      // The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.
       shared_ptr<string> expireTime_ {};
       // The list of skills installed on the instance.
       shared_ptr<vector<Data::InstalledSkills>> installedSkills_ {};
@@ -404,11 +473,11 @@ namespace Models
       shared_ptr<string> instanceName_ {};
       // This parameter is not supported.
       shared_ptr<string> jvsPackageId_ {};
-      // The modification time. The time is in UTC and follows the ISO 8601 standard.
+      // The modification time. The time is displayed in UTC and follows the ISO 8601 standard.
       shared_ptr<string> modifyTime_ {};
       // The instance status.
       shared_ptr<string> status_ {};
-      // The used credit.
+      // The used credits.
       shared_ptr<vector<Data::UsedCredit>> usedCredit_ {};
     };
 
@@ -459,11 +528,11 @@ namespace Models
 
 
   protected:
-    // The response object.
+    // The response data object.
     shared_ptr<vector<DescribeJVSInstanceResponseBody::Data>> data_ {};
-    // The maximum number of data entries returned in the current request.
+    // The maximum number of results returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
+    // The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.
     shared_ptr<string> nextToken_ {};
     // The number of pending upgrades.
     shared_ptr<int32_t> pendingUpgradeCount_ {};

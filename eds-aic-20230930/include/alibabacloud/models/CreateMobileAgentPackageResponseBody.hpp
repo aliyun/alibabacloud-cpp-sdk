@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // The list of resource plan IDs.
+    // The list of package IDs.
     shared_ptr<vector<string>> mobileAgentPackageIds_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};

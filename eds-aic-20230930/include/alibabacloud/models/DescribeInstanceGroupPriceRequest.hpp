@@ -142,7 +142,7 @@ namespace Models
   protected:
     // The number of instance groups.
     shared_ptr<int32_t> amount_ {};
-    // The ID of the bandwidth plan.
+    // The network bandwidth.
     shared_ptr<int32_t> bandwidth_ {};
     // The region ID.
     // 
@@ -150,7 +150,7 @@ namespace Models
     shared_ptr<string> bizRegionId_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
-    // The instance group specifications.
+    // The instance group specification.
     // 
     // This parameter is required.
     shared_ptr<string> instanceGroupSpec_ {};
@@ -164,7 +164,7 @@ namespace Models
     shared_ptr<int32_t> period_ {};
     // The unit of the subscription period. Default value: Month.
     shared_ptr<string> periodUnit_ {};
-    // The ID of the promotion.
+    // The promotion ID.
     shared_ptr<string> promotionId_ {};
     // The sales mode. You do not need to specify this parameter. The system automatically matches the value.
     shared_ptr<string> saleMode_ {};

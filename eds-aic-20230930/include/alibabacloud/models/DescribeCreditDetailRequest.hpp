@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
       DARABONBA_PTR_TO_JSON(TaskIds, taskIds_);
+      DARABONBA_PTR_TO_JSON(UserDiskIds, userDiskIds_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeCreditDetailRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentTypes, agentTypes_);
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
       DARABONBA_PTR_FROM_JSON(TaskIds, taskIds_);
+      DARABONBA_PTR_FROM_JSON(UserDiskIds, userDiskIds_);
     };
     DescribeCreditDetailRequest() = default ;
     DescribeCreditDetailRequest(const DescribeCreditDetailRequest &) = default ;
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentTypes_ == nullptr
         && this->endTime_ == nullptr && this->instanceIds_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->packageIds_ == nullptr
-        && this->pageNum_ == nullptr && this->pageSize_ == nullptr && this->startTime_ == nullptr && this->taskIds_ == nullptr; };
+        && this->pageNum_ == nullptr && this->pageSize_ == nullptr && this->startTime_ == nullptr && this->taskIds_ == nullptr && this->userDiskIds_ == nullptr; };
     // agentTypes Field Functions 
     bool hasAgentTypes() const { return this->agentTypes_ != nullptr;};
     void deleteAgentTypes() { this->agentTypes_ = nullptr;};
@@ -129,16 +131,25 @@ namespace Models
     inline DescribeCreditDetailRequest& setTaskIds(vector<string> && taskIds) { DARABONBA_PTR_SET_RVALUE(taskIds_, taskIds) };
 
 
+    // userDiskIds Field Functions 
+    bool hasUserDiskIds() const { return this->userDiskIds_ != nullptr;};
+    void deleteUserDiskIds() { this->userDiskIds_ = nullptr;};
+    inline const vector<string> & getUserDiskIds() const { DARABONBA_PTR_GET_CONST(userDiskIds_, vector<string>) };
+    inline vector<string> getUserDiskIds() { DARABONBA_PTR_GET(userDiskIds_, vector<string>) };
+    inline DescribeCreditDetailRequest& setUserDiskIds(const vector<string> & userDiskIds) { DARABONBA_PTR_SET_VALUE(userDiskIds_, userDiskIds) };
+    inline DescribeCreditDetailRequest& setUserDiskIds(vector<string> && userDiskIds) { DARABONBA_PTR_SET_RVALUE(userDiskIds_, userDiskIds) };
+
+
   protected:
-    // The list of agent types. This parameter is used to filter credit change details by agent type.
+    // The list of agent types used to filter credit change records by agent type.
     shared_ptr<vector<string>> agentTypes_ {};
     // The end time. The time is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The list of instance IDs.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The maximum number of entries to return for this request.
+    // The maximum number of entries to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.
+    // The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.
     shared_ptr<string> nextToken_ {};
     // The list of package IDs.
     shared_ptr<vector<string>> packageIds_ {};
@@ -148,8 +159,10 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     // The start time. The time is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The list of task IDs. This parameter is used to filter credit details by task.
+    // The list of task IDs used to filter credit details by task.
     shared_ptr<vector<string>> taskIds_ {};
+    // The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.
+    shared_ptr<vector<string>> userDiskIds_ {};
   };
 
   } // namespace Models

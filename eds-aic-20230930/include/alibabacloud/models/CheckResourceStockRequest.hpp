@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The specification ID.
     shared_ptr<string> acpSpecId_ {};
-    // The number of cloud phone instances.
+    // The number of Cloud Phone instances.
     shared_ptr<int32_t> amount_ {};
     // The region ID.
     // 
@@ -85,7 +85,7 @@ namespace Models
     shared_ptr<string> bizRegionId_ {};
     // Specifies whether to enable GPU acceleration.
     shared_ptr<bool> gpuAcceleration_ {};
-    // The zone of the resource.
+    // The zone to which the resource belongs.
     shared_ptr<string> zoneId_ {};
   };
 

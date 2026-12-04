@@ -178,7 +178,7 @@ namespace Models
     shared_ptr<int32_t> maxSteps_ {};
     // The runtime configuration that carries the runtime parameters such as skills for the current task.
     shared_ptr<string> runConfigShrink_ {};
-    // Specifies whether to write the task artifacts to the user\\"s OSS.
+    // Specifies whether to write the task artifacts to the user\"s OSS.
     shared_ptr<bool> saveArtifacts_ {};
     // The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.
     shared_ptr<string> scheduleId_ {};

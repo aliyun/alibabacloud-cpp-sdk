@@ -119,10 +119,15 @@ namespace Models
 
 
     protected:
+      // The name of the user OSS bucket.
       shared_ptr<string> ossBucket_ {};
+      // The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
       shared_ptr<string> ossEndpoint_ {};
+      // The objectKey of the user OSS, which is the path of the script in the bucket.
       shared_ptr<string> ossObjectKey_ {};
+      // The region of the user OSS bucket, which must be the same as the instance region.
       shared_ptr<string> ossRegion_ {};
+      // Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
       shared_ptr<vector<string>> testInstanceIds_ {};
     };
 
@@ -235,25 +240,25 @@ namespace Models
     shared_ptr<bool> backupAll_ {};
     // The name of the backup file.
     shared_ptr<string> backupFileName_ {};
-    // The upload address of the backup file.
-    // > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
+    // The upload path for the backup file.
+    // > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
     // 
     // This parameter is required.
     shared_ptr<string> backupFilePath_ {};
+    // The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
     shared_ptr<vector<BackupFileRequest::CustomScripts>> customScripts_ {};
     // The description of the backup file.
     shared_ptr<string> description_ {};
-    // The list of application package names excluded from full instance backup. Matched applications only skip APK collection, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+    // The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
     shared_ptr<vector<string>> excludeAppList_ {};
     // The list of file paths in the Android container to exclude from the backup.
     shared_ptr<vector<string>> excludeSourceFilePathList_ {};
-    // The list of package names of the applications to back up.
+    // The list of application package names to back up.
     shared_ptr<vector<string>> sourceAppList_ {};
     // The list of file paths to back up.
     shared_ptr<vector<string>> sourceFilePathList_ {};
-    // The domain name of the backup address.
-    // 
-    // > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the Cloud Phone instance and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
+    // The domain name of the backup endpoint.
+    // > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
     shared_ptr<string> uploadEndpoint_ {};
     // The backup type.
     shared_ptr<string> uploadType_ {};
