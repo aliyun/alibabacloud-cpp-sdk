@@ -82,7 +82,7 @@ namespace Models
 
 
     protected:
-      // The machine-readable error code.
+      // The error code that can be identified by programs.
       // 
       // This parameter is required.
       shared_ptr<string> code_ {};
@@ -129,7 +129,7 @@ namespace Models
 
 
   protected:
-    // The current entitlement edition. A value of `NONE` indicates that no edition is currently assigned.
+    // The current entitlement edition. A value of `NONE` indicates that there is no current edition.
     // 
     // This parameter is required.
     shared_ptr<string> edition_ {};
@@ -137,7 +137,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<bool> effective_ {};
-    // The error details returned upon failure, including the error code, error message, and request correlation ID.
+    // The error details returned when the request fails, including the error code, message, and request correlation ID.
     shared_ptr<ManageAgentEntitlementsResponseBody::Error> error_ {};
     // The current entitlement status.
     // 
