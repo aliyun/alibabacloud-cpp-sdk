@@ -15444,7 +15444,7 @@ ListCacheRulesResponse Client::listCacheRules(const ListCacheRulesRequest &reque
 }
 
 /**
- * @summary Queries the list of SSL certificates.
+ * @summary Queries the list of certificates in SSL Certificates Service.
  *
  * @param request ListCasCertificatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15453,6 +15453,10 @@ ListCacheRulesResponse Client::listCacheRules(const ListCacheRulesRequest &reque
 ListCasCertificatesResponse Client::listCasCertificatesWithOptions(const ListCasCertificatesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasDomainName()) {
+    query["DomainName"] = request.getDomainName();
+  }
+
   if (!!request.hasPageNumber()) {
     query["PageNumber"] = request.getPageNumber();
   }
@@ -15487,7 +15491,7 @@ ListCasCertificatesResponse Client::listCasCertificatesWithOptions(const ListCas
 }
 
 /**
- * @summary Queries the list of SSL certificates.
+ * @summary Queries the list of certificates in SSL Certificates Service.
  *
  * @param request ListCasCertificatesRequest
  * @return ListCasCertificatesResponse

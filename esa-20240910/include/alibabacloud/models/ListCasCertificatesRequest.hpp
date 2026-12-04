@@ -13,12 +13,14 @@ namespace Models
   class ListCasCertificatesRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListCasCertificatesRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DomainName, domainName_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(SearchKeyword, searchKeyword_);
       DARABONBA_PTR_TO_JSON(SecurityToken, securityToken_);
     };
     friend void from_json(const Darabonba::Json& j, ListCasCertificatesRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DomainName, domainName_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(SearchKeyword, searchKeyword_);
@@ -35,8 +37,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->pageNumber_ == nullptr
-        && this->pageSize_ == nullptr && this->searchKeyword_ == nullptr && this->securityToken_ == nullptr; };
+    virtual bool empty() const override { return this->domainName_ == nullptr
+        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->searchKeyword_ == nullptr && this->securityToken_ == nullptr; };
+    // domainName Field Functions 
+    bool hasDomainName() const { return this->domainName_ != nullptr;};
+    void deleteDomainName() { this->domainName_ = nullptr;};
+    inline string getDomainName() const { DARABONBA_PTR_GET_DEFAULT(domainName_, "") };
+    inline ListCasCertificatesRequest& setDomainName(string domainName) { DARABONBA_PTR_SET_VALUE(domainName_, domainName) };
+
+
     // pageNumber Field Functions 
     bool hasPageNumber() const { return this->pageNumber_ != nullptr;};
     void deletePageNumber() { this->pageNumber_ = nullptr;};
@@ -66,11 +75,13 @@ namespace Models
 
 
   protected:
-    // The current page number. Default value: **1**.
+    // The domain name.
+    shared_ptr<string> domainName_ {};
+    // The page number. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. Valid values: an integer from 1 to 1000.
+    // The number of entries per page. Valid values: any integer from 1 to 1000.
     shared_ptr<int64_t> pageSize_ {};
-    // The keyword used to perform a fuzzy match on certificate names.
+    // The keyword used for a fuzzy match on certificate names.
     shared_ptr<string> searchKeyword_ {};
     shared_ptr<string> securityToken_ {};
   };

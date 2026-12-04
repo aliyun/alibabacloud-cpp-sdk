@@ -134,7 +134,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The expiration time of the certificate.
       shared_ptr<string> notAfter_ {};
-      // The region where the certificate is located. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+      // The region where the certificate resides. Valid values: **cn-hangzhou** and **ap-southeast-1**.
       shared_ptr<string> region_ {};
     };
 

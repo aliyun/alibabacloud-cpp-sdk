@@ -5557,7 +5557,7 @@ namespace ESA20240910
       Models::ListCacheRulesResponse listCacheRules(const Models::ListCacheRulesRequest &request);
 
       /**
-       * @summary Queries the list of SSL certificates.
+       * @summary Queries the list of certificates in SSL Certificates Service.
        *
        * @param request ListCasCertificatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5566,7 +5566,7 @@ namespace ESA20240910
       Models::ListCasCertificatesResponse listCasCertificatesWithOptions(const Models::ListCasCertificatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of SSL certificates.
+       * @summary Queries the list of certificates in SSL Certificates Service.
        *
        * @param request ListCasCertificatesRequest
        * @return ListCasCertificatesResponse
