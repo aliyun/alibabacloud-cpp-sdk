@@ -69,6 +69,7 @@
 #include <alibabacloud/models/CreatePocFunctionResponseBody.hpp>
 #include <alibabacloud/models/CreatePocFunctionResponse.hpp>
 #include <alibabacloud/models/CreatePostpaidInstanceRequest.hpp>
+#include <alibabacloud/models/CreatePostpaidInstanceShrinkRequest.hpp>
 #include <alibabacloud/models/CreatePostpaidInstanceResponseBody.hpp>
 #include <alibabacloud/models/CreatePostpaidInstanceResponse.hpp>
 #include <alibabacloud/models/CreateSM2CertRequest.hpp>

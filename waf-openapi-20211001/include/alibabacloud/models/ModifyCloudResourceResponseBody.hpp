@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The connected resource ID.
+    // The ID of the added resource.
     shared_ptr<string> cloudResource_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

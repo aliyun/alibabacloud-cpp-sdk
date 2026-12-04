@@ -40,12 +40,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(IsDefault, isDefault_);
         DARABONBA_PTR_TO_JSON(IsRequired, isRequired_);
         DARABONBA_PTR_TO_JSON(LogKey, logKey_);
+        DARABONBA_PTR_TO_JSON(LogKeyStatus, logKeyStatus_);
         DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, LogFieldList& obj) { 
         DARABONBA_PTR_FROM_JSON(IsDefault, isDefault_);
         DARABONBA_PTR_FROM_JSON(IsRequired, isRequired_);
         DARABONBA_PTR_FROM_JSON(LogKey, logKey_);
+        DARABONBA_PTR_FROM_JSON(LogKeyStatus, logKeyStatus_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
       };
       LogFieldList() = default ;
@@ -60,7 +62,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->isDefault_ == nullptr
-        && this->isRequired_ == nullptr && this->logKey_ == nullptr && this->status_ == nullptr; };
+        && this->isRequired_ == nullptr && this->logKey_ == nullptr && this->logKeyStatus_ == nullptr && this->status_ == nullptr; };
       // isDefault Field Functions 
       bool hasIsDefault() const { return this->isDefault_ != nullptr;};
       void deleteIsDefault() { this->isDefault_ = nullptr;};
@@ -82,6 +84,13 @@ namespace Models
       inline LogFieldList& setLogKey(string logKey) { DARABONBA_PTR_SET_VALUE(logKey_, logKey) };
 
 
+      // logKeyStatus Field Functions 
+      bool hasLogKeyStatus() const { return this->logKeyStatus_ != nullptr;};
+      void deleteLogKeyStatus() { this->logKeyStatus_ = nullptr;};
+      inline int32_t getLogKeyStatus() const { DARABONBA_PTR_GET_DEFAULT(logKeyStatus_, 0) };
+      inline LogFieldList& setLogKeyStatus(int32_t logKeyStatus) { DARABONBA_PTR_SET_VALUE(logKeyStatus_, logKeyStatus) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -91,30 +100,31 @@ namespace Models
 
     protected:
       // Indicates whether the log field is a default field.
-      // 
       // - **true**: The log field is a default field.
-      // 
       // - **false**: The log field is not a default field.
       shared_ptr<bool> isDefault_ {};
-      // Indicates whether the log field is required.
+      // Specifies whether the log field is required.
       // 
       // - **true**: The log field is required.
-      // 
       // - **false**: The log field is not required.
       shared_ptr<bool> isRequired_ {};
-      // The name of the log field.
+      // The log field.
       // 
-      // > For more information about the log fields, see [**Log field descriptions**](https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR).
+      // > For more information about the meanings of specific log fields, see the **WAF official documentation** ([**Log field descriptions**](https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs)).
       shared_ptr<string> logKey_ {};
       // The status of the log field. Valid values:
       // 
       // - **0**: offline.
-      // 
       // - **1**: online or in use.
+      // - **2**: pending offline.
+      // - **3**: pending online.
+      shared_ptr<int32_t> logKeyStatus_ {};
+      // The status of the log field. Valid values:
       // 
-      // - **2**: about to be unpublished.
-      // 
-      // - **3**: about to be published.
+      // - **0**: offline.
+      // - **1**: online or in use.
+      // - **2**: pending offline.
+      // - **3**: pending online.
       shared_ptr<bool> status_ {};
     };
 
@@ -144,11 +154,11 @@ namespace Models
 
 
   protected:
-    // The list of log fields returned.
+    // The list of log fields.
     shared_ptr<vector<DescribeCommonLogFieldsResponseBody::LogFieldList>> logFieldList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of log fields returned.
+    // The total number of log fields.
     shared_ptr<int64_t> totalCount_ {};
   };
 

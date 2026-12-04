@@ -403,7 +403,9 @@ namespace WafOpenapi20211001
       Models::CreateMemberAccountsResponse createMemberAccounts(const Models::CreateMemberAccountsRequest &request);
 
       /**
-       * @summary Enables the POC feature trial.
+       * @summary Enables the trial of the POC feature.
+       *
+       * @description Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
        *
        * @param request CreatePocFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -412,7 +414,9 @@ namespace WafOpenapi20211001
       Models::CreatePocFunctionResponse createPocFunctionWithOptions(const Models::CreatePocFunctionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables the POC feature trial.
+       * @summary Enables the trial of the POC feature.
+       *
+       * @description Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
        *
        * @param request CreatePocFunctionRequest
        * @return CreatePocFunctionResponse
@@ -420,20 +424,20 @@ namespace WafOpenapi20211001
       Models::CreatePocFunctionResponse createPocFunction(const Models::CreatePocFunctionRequest &request);
 
       /**
-       * @summary Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+       * @summary Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
        *
-       * @description Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+       * @description Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
        *
-       * @param request CreatePostpaidInstanceRequest
+       * @param tmpReq CreatePostpaidInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreatePostpaidInstanceResponse
        */
-      Models::CreatePostpaidInstanceResponse createPostpaidInstanceWithOptions(const Models::CreatePostpaidInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreatePostpaidInstanceResponse createPostpaidInstanceWithOptions(const Models::CreatePostpaidInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+       * @summary Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
        *
-       * @description Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+       * @description Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
        *
        * @param request CreatePostpaidInstanceRequest
        * @return CreatePostpaidInstanceResponse
@@ -509,7 +513,7 @@ namespace WafOpenapi20211001
       Models::DeleteApisecEventsResponse deleteApisecEvents(const Models::DeleteApisecEventsRequest &request);
 
       /**
-       * @summary Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+       * @summary Cancels cloud native mode. Only ECS and CLB are supported.
        *
        * @param request DeleteCloudResourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -518,7 +522,7 @@ namespace WafOpenapi20211001
       Models::DeleteCloudResourceResponse deleteCloudResourceWithOptions(const Models::DeleteCloudResourceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+       * @summary Cancels cloud native mode. Only ECS and CLB are supported.
        *
        * @param request DeleteCloudResourceRequest
        * @return DeleteCloudResourceResponse
@@ -1577,7 +1581,7 @@ namespace WafOpenapi20211001
       Models::DescribeCnameCountResponse describeCnameCount(const Models::DescribeCnameCountRequest &request);
 
       /**
-       * @summary Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+       * @summary Queries all log fields supported by Simple Log Service for WAF.
        *
        * @param tmpReq DescribeCommonLogFieldsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1586,7 +1590,7 @@ namespace WafOpenapi20211001
       Models::DescribeCommonLogFieldsResponse describeCommonLogFieldsWithOptions(const Models::DescribeCommonLogFieldsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+       * @summary Queries all log fields supported by Simple Log Service for WAF.
        *
        * @param request DescribeCommonLogFieldsRequest
        * @return DescribeCommonLogFieldsResponse
@@ -3878,7 +3882,7 @@ namespace WafOpenapi20211001
       Models::ModifyApisecStatusResponse modifyApisecStatus(const Models::ModifyApisecStatusRequest &request);
 
       /**
-       * @summary Modifies the configuration of a cloud service that is connected to WAF.
+       * @summary Modifies the configuration of a cloud service that is added to WAF.
        *
        * @param tmpReq ModifyCloudResourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3887,7 +3891,7 @@ namespace WafOpenapi20211001
       Models::ModifyCloudResourceResponse modifyCloudResourceWithOptions(const Models::ModifyCloudResourceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the configuration of a cloud service that is connected to WAF.
+       * @summary Modifies the configuration of a cloud service that is added to WAF.
        *
        * @param request ModifyCloudResourceRequest
        * @return ModifyCloudResourceResponse

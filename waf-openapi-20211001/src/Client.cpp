@@ -1505,7 +1505,9 @@ CreateMemberAccountsResponse Client::createMemberAccounts(const CreateMemberAcco
 }
 
 /**
- * @summary Enables the POC feature trial.
+ * @summary Enables the trial of the POC feature.
+ *
+ * @description Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
  *
  * @param request CreatePocFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1548,7 +1550,9 @@ CreatePocFunctionResponse Client::createPocFunctionWithOptions(const CreatePocFu
 }
 
 /**
- * @summary Enables the POC feature trial.
+ * @summary Enables the trial of the POC feature.
+ *
+ * @description Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
  *
  * @param request CreatePocFunctionRequest
  * @return CreatePocFunctionResponse
@@ -1559,16 +1563,22 @@ CreatePocFunctionResponse Client::createPocFunction(const CreatePocFunctionReque
 }
 
 /**
- * @summary Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+ * @summary Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
  *
- * @description Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+ * @description Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
  *
- * @param request CreatePostpaidInstanceRequest
+ * @param tmpReq CreatePostpaidInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreatePostpaidInstanceResponse
  */
-CreatePostpaidInstanceResponse Client::createPostpaidInstanceWithOptions(const CreatePostpaidInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreatePostpaidInstanceResponse Client::createPostpaidInstanceWithOptions(const CreatePostpaidInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreatePostpaidInstanceShrinkRequest request = CreatePostpaidInstanceShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasSaleSpec()) {
+    request.setSaleSpecShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSaleSpec(), "SaleSpec", "json"));
+  }
+
   json query = {};
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
@@ -1576,6 +1586,10 @@ CreatePostpaidInstanceResponse Client::createPostpaidInstanceWithOptions(const C
 
   if (!!request.hasResourceManagerResourceGroupId()) {
     query["ResourceManagerResourceGroupId"] = request.getResourceManagerResourceGroupId();
+  }
+
+  if (!!request.hasSaleSpecShrink()) {
+    query["SaleSpec"] = request.getSaleSpecShrink();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1596,9 +1610,9 @@ CreatePostpaidInstanceResponse Client::createPostpaidInstanceWithOptions(const C
 }
 
 /**
- * @summary Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+ * @summary Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
  *
- * @description Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+ * @description Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
  *
  * @param request CreatePostpaidInstanceRequest
  * @return CreatePostpaidInstanceResponse
@@ -1853,7 +1867,7 @@ DeleteApisecEventsResponse Client::deleteApisecEvents(const DeleteApisecEventsRe
 }
 
 /**
- * @summary Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+ * @summary Cancels cloud native mode. Only ECS and CLB are supported.
  *
  * @param request DeleteCloudResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1908,7 +1922,7 @@ DeleteCloudResourceResponse Client::deleteCloudResourceWithOptions(const DeleteC
 }
 
 /**
- * @summary Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+ * @summary Cancels cloud native mode. Only ECS and CLB are supported.
  *
  * @param request DeleteCloudResourceRequest
  * @return DeleteCloudResourceResponse
@@ -5921,7 +5935,7 @@ DescribeCnameCountResponse Client::describeCnameCount(const DescribeCnameCountRe
 }
 
 /**
- * @summary Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+ * @summary Queries all log fields supported by Simple Log Service for WAF.
  *
  * @param tmpReq DescribeCommonLogFieldsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5978,7 +5992,7 @@ DescribeCommonLogFieldsResponse Client::describeCommonLogFieldsWithOptions(const
 }
 
 /**
- * @summary Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+ * @summary Queries all log fields supported by Simple Log Service for WAF.
  *
  * @param request DescribeCommonLogFieldsRequest
  * @return DescribeCommonLogFieldsResponse
@@ -13885,7 +13899,7 @@ ModifyApisecStatusResponse Client::modifyApisecStatus(const ModifyApisecStatusRe
 }
 
 /**
- * @summary Modifies the configuration of a cloud service that is connected to WAF.
+ * @summary Modifies the configuration of a cloud service that is added to WAF.
  *
  * @param tmpReq ModifyCloudResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13946,7 +13960,7 @@ ModifyCloudResourceResponse Client::modifyCloudResourceWithOptions(const ModifyC
 }
 
 /**
- * @summary Modifies the configuration of a cloud service that is connected to WAF.
+ * @summary Modifies the configuration of a cloud service that is added to WAF.
  *
  * @param request ModifyCloudResourceRequest
  * @return ModifyCloudResourceResponse

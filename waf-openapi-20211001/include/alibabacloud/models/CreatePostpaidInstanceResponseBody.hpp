@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The WAF instance ID.
     shared_ptr<string> instanceId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 
