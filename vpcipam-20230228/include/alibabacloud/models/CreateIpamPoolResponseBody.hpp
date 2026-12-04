@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the IPAM address pool.
+    // The instance ID of the IPAM pool.
     shared_ptr<string> ipamPoolId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

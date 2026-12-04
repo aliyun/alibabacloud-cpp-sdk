@@ -134,7 +134,7 @@ namespace Models
         shared_ptr<string> freeIpCount_ {};
         // The total number of IP addresses.
         shared_ptr<string> totalIpCount_ {};
-        // The number of allocated IP addresses.
+        // The number of assigned IP addresses.
         shared_ptr<string> usedIpCount_ {};
       };
 
@@ -236,33 +236,33 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID.
+      // The ID of the Alibaba Cloud account.
       shared_ptr<int64_t> aliUid_ {};
       // The CIDR block of the resource.
       shared_ptr<string> cidr_ {};
-      // The time when the resource was discovered.
+      // The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.
       // 
       // > If the resource has not been modified since it was created, the discovery time remains unchanged.
       shared_ptr<string> discoveryTime_ {};
-      // The details of the resource IP address count.
+      // The details about the IP address count of the resource.
       shared_ptr<IpamDiscoveredResources::IpCountDetail> ipCountDetail_ {};
-      // The IP utilization rate, in decimal format.
+      // The IP address utilization, in decimal format.
       shared_ptr<string> ipUsage_ {};
-      // The resource discovery instance ID.
+      // The instance ID of the resource discovery.
       shared_ptr<string> ipamResourceDiscoveryId_ {};
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
-      // The resource name.
+      // The name of the resource.
       shared_ptr<string> resourceName_ {};
-      // The Alibaba Cloud account ID of the resource ownership.
+      // The Alibaba Cloud account ID for resource ownership.
       shared_ptr<int64_t> resourceOwnerId_ {};
-      // The region ID of the resource ownership.
+      // The region ID for resource ownership.
       shared_ptr<string> resourceRegionId_ {};
       // The resource type. Valid values:
       // 
-      // - **VPC**: VPC.
+      // - **VPC**: VPC
       // 
-      // - **VSwitch**: vSwitch.
+      // - **VSwitch**: vSwitch
       shared_ptr<string> resourceType_ {};
       // The source CIDR block.
       shared_ptr<string> sourceCidr_ {};
@@ -317,19 +317,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned per page.
+    // The number of entries returned in the current response.
     shared_ptr<int32_t> count_ {};
-    // The resources.
+    // The list of resources.
     shared_ptr<vector<ListIpamDiscoveredResourceResponseBody::IpamDiscoveredResources>> ipamDiscoveredResources_ {};
-    // The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Valid values:
-    // - If **NextToken** is empty, no subsequent query exists.
-    // - If **NextToken** has a return value, the value indicates the token for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is required.
+    // - If **NextToken** is returned, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

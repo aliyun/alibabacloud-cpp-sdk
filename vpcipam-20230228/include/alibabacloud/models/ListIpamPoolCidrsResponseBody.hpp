@@ -91,10 +91,9 @@ namespace Models
       shared_ptr<string> cidr_ {};
       // The instance ID of the IPAM pool.
       shared_ptr<string> ipamPoolId_ {};
-      // The instance status of the provisioned CIDR block of the IPAM pool. Valid values:
+      // The instance status of the provisioned CIDR block for the IPAM pool. Valid values:
       // 
-      // - **Created**: The CIDR block is created.
-      // 
+      // - **Created**: The creation is complete.
       // - **Deleted**: The CIDR block is deleted.
       shared_ptr<string> status_ {};
     };
@@ -146,21 +145,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of entries returned for a paginated query.
     shared_ptr<int64_t> count_ {};
-    // A list of provisioned CIDR blocks of the IPAM pool.
+    // The list of provisioned CIDR blocks for the IPAM pool.
     shared_ptr<vector<ListIpamPoolCidrsResponseBody::IpamPoolCidrs>> ipamPoolCidrs_ {};
-    // The maximum number of entries returned per page.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results.
-    // 
-    // - If this parameter is empty, no more results are to be returned.
-    // 
-    // - If a value is returned, the value is the token that is used for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query.
+    // The total number of queried entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

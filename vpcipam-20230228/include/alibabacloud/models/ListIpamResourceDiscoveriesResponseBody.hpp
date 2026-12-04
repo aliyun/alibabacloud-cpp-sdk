@@ -218,43 +218,38 @@ namespace Models
 
 
     protected:
-      // The time when the resource discovery was created.
+      // The time when the resource discovery was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
       shared_ptr<string> createTime_ {};
       // The description of the resource discovery.
       shared_ptr<string> ipamResourceDiscoveryDescription_ {};
-      // The ID of the resource discovery instance.
+      // The instance ID of the resource discovery.
       shared_ptr<string> ipamResourceDiscoveryId_ {};
       // The name of the resource discovery.
       shared_ptr<string> ipamResourceDiscoveryName_ {};
       // The status of the resource discovery instance. Valid values:
-      // 
       // - **Creating**: The instance is being created.
-      // 
       // - **Created**: The instance is created.
-      // 
       // - **Modifying**: The instance is being modified.
-      // 
       // - **Deleting**: The instance is being deleted.
-      // 
       // - **Deleted**: The instance is deleted.
       shared_ptr<string> ipamResourceDiscoveryStatus_ {};
-      // The list of operating regions of the resource discovery.
+      // The operating regions of the resource discovery.
       shared_ptr<vector<string>> operatingRegionList_ {};
-      // The Alibaba Cloud account of the owner of the resource discovery instance.
+      // The Alibaba Cloud account ID of the owner of the resource discovery instance.
       shared_ptr<int64_t> ownerId_ {};
-      // The ID of the region where the resource discovery instance is located.
+      // The region ID of the queried resource discovery instance.
       shared_ptr<string> regionId_ {};
-      // The ID of the resource group to which the resource discovery belongs.
+      // The resource group ID of the resource discovery.
       shared_ptr<string> resourceGroupId_ {};
-      // The sharing status of the resource.
+      // The sharing status of the resource discovery.
       // 
-      // - If this parameter is empty, the resource discovery is a regular instance.
+      // - If the value is empty, the resource discovery is a regular instance.
       // 
-      // - If this parameter is set to Shared, the resource discovery is a shared resource.
+      // - If the value is Shared, the resource discovery is obtained through sharing.
       // 
-      // - If this parameter is set to Sharing, the resource discovery is being shared.
+      // - If the value is Sharing, the resource discovery is being shared.
       shared_ptr<string> shareType_ {};
-      // The list of tags.
+      // The tags.
       shared_ptr<vector<IpamResourceDiscoveries::Tags>> tags_ {};
       // The type of the resource discovery.
       shared_ptr<string> type_ {};
@@ -307,21 +302,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of entries returned for the current request.
     shared_ptr<int32_t> count_ {};
-    // The list of resource discovery instances.
+    // The resource discovery instances.
     shared_ptr<vector<ListIpamResourceDiscoveriesResponseBody::IpamResourceDiscoveries>> ipamResourceDiscoveries_ {};
-    // The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no more results are available.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+    // The pagination token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** returns a value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

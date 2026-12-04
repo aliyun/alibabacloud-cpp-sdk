@@ -112,32 +112,32 @@ namespace Models
 
 
   protected:
-    // The instance ID of the IPAM pool.
+    // Instance ID of the IPAM pool.
     // 
-    // > **IpamPoolId** cannot be the instance ID of a shared IPAM pool.
+    // > **IpamPoolId** cannot be instance ID of a shared pool.
     shared_ptr<string> ipamPoolId_ {};
     // The instance ID of the IPAM scope.
     shared_ptr<string> ipamScopeId_ {};
-    // The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Valid values:
+    // The pagination token for the next query. Valid values:
     // 
-    // - If this is the first request or no more results exist, leave this parameter empty.
-    // - If more results exist, set this parameter to the NextToken value returned in the previous API call.
+    // - Leave this parameter empty for the first query or when no subsequent query is required.
+    // - For subsequent queries, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The ID of the region where IPAM is hosted.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource ID.
+    // The ID of the resource.
     shared_ptr<string> resourceId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The resource type. Valid values:
+    // The type of the resource. Valid values:
     // 
-    // - **VPC**: The resource type is VPC.
-    // - **VSwitch**: The resource type is vSwitch.
+    // - **VPC**: VPC.
+    // - **VSwitch**: vSwitch.
     shared_ptr<string> resourceType_ {};
     // The instance ID of the VPC-connected instance to which the resource belongs.
     shared_ptr<string> vpcId_ {};

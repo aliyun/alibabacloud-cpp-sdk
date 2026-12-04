@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the resource discovery instance.
+    // The instance ID of the resource discovery.
     shared_ptr<string> ipamResourceDiscoveryId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

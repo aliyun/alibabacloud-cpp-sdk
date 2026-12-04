@@ -48,11 +48,10 @@ namespace Models
 
 
   protected:
-    // Indicates whether the IPAM service is enabled.
+    // Indicates whether IPAM is activated.
     // 
-    // - **true**: The service is enabled.
-    // 
-    // - **false**: The service is not enabled.
+    // - **true**: Activated.
+    // - **false**: Not activated.
     shared_ptr<bool> enabled_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

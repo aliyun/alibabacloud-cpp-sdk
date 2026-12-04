@@ -94,11 +94,11 @@ namespace Models
     protected:
       // The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
-      // The tag key can be up to 64 characters in length. It must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
       // 
-      // The tag value can be up to 128 characters in length. It cannot contain `http://` or `https://`.
+      // A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -204,29 +204,26 @@ namespace Models
   protected:
     // The instance ID of the IPAM.
     shared_ptr<string> ipamId_ {};
-    // The instance IDs of the IPAM scopes.
+    // The list of instance IDs of IPAM scopes.
     shared_ptr<vector<string>> ipamScopeIds_ {};
     // The name of the IPAM scope.
     // 
     // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> ipamScopeName_ {};
-    // The type of the IPAM scope. Valid values:
+    // The scope type of the IPAM scope. Valid values:
     // 
-    // - **public**: the public scope.
-    // 
-    // - **private**: the private scope.
+    // - **public**: Indicates the public network type.
+    // - **private**: Indicates the private network type.
     shared_ptr<string> ipamScopeType_ {};
-    // The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The token that is used for the next query. Valid values:
-    // 
-    // - You do not need to specify this parameter for the first query.
-    // 
-    // - For a subsequent query, set this parameter to the NextToken value returned from the last query.
+    // The token for the next query. Valid values:
+    // - If this is the first query or no next query is required, you do not need to specify this parameter.
+    // - If a next query is required, the value is the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region where the IPAM instance is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+    // The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -234,7 +231,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The tags.
+    // The list of tags.
     shared_ptr<vector<ListIpamScopesRequest::Tags>> tags_ {};
   };
 

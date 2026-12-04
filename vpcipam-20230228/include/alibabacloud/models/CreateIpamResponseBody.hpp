@@ -96,17 +96,17 @@ namespace Models
   protected:
     // The ID of the default resource discovery association.
     shared_ptr<string> defaultResourceDiscoveryAssociationId_ {};
-    // The ID of the default resource discovery instance.
+    // The instance ID of the default resource discovery.
     shared_ptr<string> defaultResourceDiscoveryId_ {};
-    // The ID of the IPAM.
+    // The instance ID of the IPAM.
     shared_ptr<string> ipamId_ {};
-    // The default private scope created by the system after the IPAM is created.
+    // The ID of the default private IPAM scope created by the system after the IPAM instance is created.
     shared_ptr<string> privateDefaultScopeId_ {};
-    // The default public scope created by the system after the IPAM is created.
+    // The ID of the default public IPAM scope created by the system after the IPAM instance is created.
     shared_ptr<string> publicDefaultScopeId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The number of discovered resources.
+    // The number of resource discovery associations.
     shared_ptr<int32_t> resourceDiscoveryAssociationCount_ {};
   };
 

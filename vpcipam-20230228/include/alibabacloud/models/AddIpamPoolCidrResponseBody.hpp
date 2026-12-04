@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The CIDR block that is successfully provisioned for the IPAM pool.
+    // The CIDR block that is successfully provisioned for the pool.
     shared_ptr<string> cidr_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

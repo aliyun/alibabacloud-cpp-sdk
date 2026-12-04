@@ -97,13 +97,13 @@ namespace Models
 
 
   protected:
-    // The allocated CIDR block that you want to query.
+    // The allocated CIDR block used to query allocation information.
     // 
-    // > Only IPv4 CIDR blocks are supported.
+    // > Currently, only IPv4 CIDR blocks are supported.
     shared_ptr<string> cidr_ {};
-    // A list of instance IDs of the IPAM pool CIDR block allocations.
+    // The list of instance IDs of the CIDR blocks that you allocate from the IPAM pool.
     shared_ptr<vector<string>> ipamPoolAllocationIds_ {};
-    // The name of the IPAM pool CIDR block allocation.
+    // The name of the CIDR allocation of the IPAM pool.
     // 
     // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> ipamPoolAllocationName_ {};
@@ -111,17 +111,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ipamPoolId_ {};
-    // The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no next page exists.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** has a return value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The region of the IPAM pool that contains the CIDR block allocation.
+    // The region of the IPAM pool to which the CIDR allocation belongs.
     // 
-    // > If the IPAM pool has a specific region, this parameter specifies that region. If the IPAM pool does not have a specific region, this parameter specifies the managed region of IPAM.
+    // > If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

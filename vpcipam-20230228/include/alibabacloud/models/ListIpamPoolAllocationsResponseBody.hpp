@@ -181,32 +181,30 @@ namespace Models
     protected:
       // The allocated CIDR block.
       shared_ptr<string> cidr_ {};
-      // The time when the instance was created.
+      // The time when the instance was created. The time follows the ISO 8601 standard in the UTC time zone.
       shared_ptr<string> creationTime_ {};
-      // The description of the IPAM pool CIDR block allocation.
+      // The description of the CIDR allocation of the IPAM pool.
       shared_ptr<string> ipamPoolAllocationDescription_ {};
-      // The instance ID of the IPAM pool CIDR block allocation.
+      // The instance ID of the CIDR block that you allocate from the IPAM pool.
       shared_ptr<string> ipamPoolAllocationId_ {};
-      // The name of the IPAM pool CIDR block allocation.
+      // The name of the CIDR allocation of the IPAM pool.
       shared_ptr<string> ipamPoolAllocationName_ {};
       // The instance ID of the IPAM pool.
       shared_ptr<string> ipamPoolId_ {};
-      // The region of the IPAM pool that contains the CIDR block allocation.
+      // The region of the IPAM pool to which the CIDR allocation belongs.
       // 
-      // > If the IPAM pool has a specific region, this parameter specifies that region. If the IPAM pool does not have a specific region, this parameter specifies the managed region of IPAM.
+      // > If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.
       shared_ptr<string> regionId_ {};
       // The ID of the resource to which the CIDR block is allocated.
       shared_ptr<string> resourceId_ {};
-      // The ID of the Alibaba Cloud account to which the resource belongs.
+      // The ID of the Alibaba Cloud account that has resource ownership.
       shared_ptr<int64_t> resourceOwnerId_ {};
-      // The ID of the region where the resource is deployed.
+      // The ID of the region where the resource takes effect.
       shared_ptr<string> resourceRegionId_ {};
       // The type of the resource to which the CIDR block is allocated. Valid values:
       // 
       // - **VPC**: The resource is a VPC.
-      // 
-      // - **IpamPool**: The resource is a child IPAM pool.
-      // 
+      // - **IpamPool**: The resource is a subpool.
       // - **Custom**: The resource is a custom reserved CIDR block.
       shared_ptr<string> resourceType_ {};
       // The source CIDR block.
@@ -214,7 +212,6 @@ namespace Models
       // The status of the instance. Valid values:
       // 
       // - **Created**: The instance is created.
-      // 
       // - **Deleted**: The instance is deleted.
       shared_ptr<string> status_ {};
     };
@@ -266,21 +263,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned for the current query.
+    // The number of entries returned for the paginated query.
     shared_ptr<int64_t> count_ {};
-    // A list of IPAM pool CIDR block allocations.
+    // The list of CIDR allocations of the IPAM pool.
     shared_ptr<vector<ListIpamPoolAllocationsResponseBody::IpamPoolAllocations>> ipamPoolAllocations_ {};
-    // The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no next page exists.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** has a return value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that meet the query conditions.
+    // The total number of entries that meet the request conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

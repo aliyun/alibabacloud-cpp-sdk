@@ -56,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(Tags, tags_);
+        DARABONBA_PTR_TO_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
       };
       friend void from_json(const Darabonba::Json& j, IpamScopes& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
@@ -71,6 +72,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(Tags, tags_);
+        DARABONBA_PTR_FROM_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
       };
       IpamScopes() = default ;
       IpamScopes(const IpamScopes &) = default ;
@@ -130,7 +132,7 @@ namespace Models
       virtual bool empty() const override { return this->createTime_ == nullptr
         && this->ipamId_ == nullptr && this->ipamScopeDescription_ == nullptr && this->ipamScopeId_ == nullptr && this->ipamScopeName_ == nullptr && this->ipamScopeType_ == nullptr
         && this->isDefault_ == nullptr && this->ownerId_ == nullptr && this->poolCount_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->status_ == nullptr && this->tags_ == nullptr; };
+        && this->status_ == nullptr && this->tags_ == nullptr && this->vSwitchConflictDetection_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -224,8 +226,15 @@ namespace Models
       inline IpamScopes& setTags(vector<IpamScopes::Tags> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
 
 
+      // vSwitchConflictDetection Field Functions 
+      bool hasVSwitchConflictDetection() const { return this->vSwitchConflictDetection_ != nullptr;};
+      void deleteVSwitchConflictDetection() { this->vSwitchConflictDetection_ = nullptr;};
+      inline bool getVSwitchConflictDetection() const { DARABONBA_PTR_GET_DEFAULT(vSwitchConflictDetection_, false) };
+      inline IpamScopes& setVSwitchConflictDetection(bool vSwitchConflictDetection) { DARABONBA_PTR_SET_VALUE(vSwitchConflictDetection_, vSwitchConflictDetection) };
+
+
     protected:
-      // The time when the IPAM scope was created.
+      // The time when the IPAM scope was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
       shared_ptr<string> createTime_ {};
       // The instance ID of the IPAM.
       shared_ptr<string> ipamId_ {};
@@ -235,38 +244,35 @@ namespace Models
       shared_ptr<string> ipamScopeId_ {};
       // The name of the IPAM scope.
       shared_ptr<string> ipamScopeName_ {};
-      // The type of the IPAM scope. Valid values:
+      // The scope type of the IPAM scope. Valid values:
       // 
-      // - **public**: the public scope.
-      // 
-      // - **private**: the private scope.
+      // - **public**: Indicates the public network type.
+      // - **private**: Indicates the private network type.
       shared_ptr<string> ipamScopeType_ {};
-      // Indicates whether the scope is the default scope. Valid values:
-      // 
-      // - **true**: The scope is the default scope.
-      // 
-      // - **false**: The scope is not the default scope.
+      // Indicates whether the IPAM scope is the default scope. Valid values:
+      //  
+      // - **true**: The IPAM scope is the default scope.
+      // - **false**: The IPAM scope is not the default scope.
       shared_ptr<bool> isDefault_ {};
-      // The ID of the Alibaba Cloud account to which the IPAM scope belongs.
+      // The Alibaba Cloud account of the resource owner of the IPAM scope.
       shared_ptr<int64_t> ownerId_ {};
       // The number of IPAM pools in the IPAM scope.
       shared_ptr<int32_t> poolCount_ {};
-      // The region ID of the IPAM scope.
+      // The region ID of the queried IPAM scope.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group to which the IPAM scope belongs.
       shared_ptr<string> resourceGroupId_ {};
       // The status of the IPAM scope. Valid values:
       // 
       // - **Creating**: The IPAM scope is being created.
-      // 
       // - **Created**: The IPAM scope is created.
-      // 
       // - **Deleting**: The IPAM scope is being deleted.
-      // 
       // - **Deleted**: The IPAM scope is deleted.
       shared_ptr<string> status_ {};
-      // The tags.
+      // The list of tags.
       shared_ptr<vector<IpamScopes::Tags>> tags_ {};
+      // Indicates whether the vSwitch CIDR conflict detection feature is enabled in the custom scope.
+      shared_ptr<bool> vSwitchConflictDetection_ {};
     };
 
     virtual bool empty() const override { return this->count_ == nullptr
@@ -316,21 +322,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of entries returned for the paginated query.
     shared_ptr<int64_t> count_ {};
-    // A list of IPAM scopes.
+    // The list of IPAM scopes.
     shared_ptr<vector<ListIpamScopesResponseBody::IpamScopes>> ipamScopes_ {};
-    // The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The token that is used for the next page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no next page exists.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is required.
+    // - If **NextToken** has a return value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of queried entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

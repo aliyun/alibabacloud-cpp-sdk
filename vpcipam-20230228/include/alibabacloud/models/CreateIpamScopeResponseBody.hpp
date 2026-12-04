@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the IPAM scope.
+    // The instance ID of the IPAM scope.
     shared_ptr<string> ipamScopeId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

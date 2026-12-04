@@ -144,11 +144,11 @@ namespace Models
 
 
       protected:
-        // The CIDR block of the resource that overlaps with the current resource.
+        // The CIDR block information of the resource that overlaps with the current resource.
         shared_ptr<string> overlapResourceCidr_ {};
-        // The instance ID of the resource that overlaps with the current resource.
+        // The instance ID that overlaps with the current resource.
         shared_ptr<string> overlapResourceId_ {};
-        // The region of the instance that overlaps with the current resource.
+        // The region information of the instance that overlaps with the current resource.
         shared_ptr<string> overlapResourceRegion_ {};
       };
 
@@ -357,22 +357,22 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID.
+      // The ID of the Alibaba Cloud account.
       shared_ptr<int64_t> aliUid_ {};
       // The CIDR block of the resource.
       shared_ptr<string> cidr_ {};
-      // The compliance status of the resource.
+      // The compliance status of the resource. Valid values:
       // 
       // - **Compliant**: The CIDR block of the managed resource complies with the allocation rules of the IPAM pool.
       // - **Noncompliant**: The CIDR block of the managed resource does not comply with one or more allocation rules of the IPAM pool.
-      // - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
-      // - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlap.
+      // - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
+      // - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlaps.
       shared_ptr<string> complianceStatus_ {};
-      // The details of the resource IP address count.
+      // The details of the IP address count for the resource.
       shared_ptr<IpamResourceCidrs::IpCountDetail> ipCountDetail_ {};
-      // The IP utilization rate, expressed as a decimal.
+      // The IP address utilization rate, in decimal format.
       shared_ptr<string> ipUsage_ {};
-      // The instance ID of the IPAM pool CIDR allocation.
+      // The instance ID used to allocate the IPAM pool CIDR.
       shared_ptr<string> ipamAllocationId_ {};
       // The instance ID of the IPAM.
       shared_ptr<string> ipamId_ {};
@@ -380,39 +380,39 @@ namespace Models
       shared_ptr<string> ipamPoolId_ {};
       // The instance ID of the IPAM scope.
       shared_ptr<string> ipamScopeId_ {};
-      // The management status of the resource.
+      // The management status of the resource. Valid values:
       // 
-      // - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlap and compliance with pool allocation rules.
-      // - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDRs that comply with pool allocation rules and monitors CIDRs for overlap.
-      // - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance. When a resource is ignored, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if an automatic import allocation rule is configured for the pool).
+      // - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlaps and compliance with pool allocation rules.
+      // - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR blocks that comply with pool allocation rules and checks for CIDR overlaps.
+      // - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance. When you ignore a resource, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if automatic import allocation rules are configured for the pool).
       shared_ptr<string> managementStatus_ {};
       // The list of resources that overlap with the current resource.
       shared_ptr<vector<IpamResourceCidrs::OverlapDetail>> overlapDetail_ {};
-      // The overlap status of the resource.
+      // The overlap status of the resource. Valid values:
       // 
       // - **Nonoverlapping**: The CIDR block of the resource does not overlap with other CIDR blocks within the same scope.
       // - **Overlapping**: The CIDR block of the resource overlaps with another CIDR block within the same scope.
-      // - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
+      // - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
       shared_ptr<string> overlapStatus_ {};
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
-      // The resource name.
+      // The name of the resource.
       shared_ptr<string> resourceName_ {};
-      // The Alibaba Cloud account ID of the resource ownership.
+      // The ID of the Alibaba Cloud account that holds the resource ownership.
       shared_ptr<int64_t> resourceOwnerId_ {};
-      // The ID of the region where the resource takes effect.
+      // The ID of the region where the resource is effective.
       shared_ptr<string> resourceRegionId_ {};
-      // The resource type. Valid values:
+      // The type of the resource. Valid values:
       // 
-      // - **VPC**: The resource type is VPC.
-      // - **VSwitch**: The resource type is vSwitch.
+      // - **VPC**: VPC.
+      // - **VSwitch**: vSwitch.
       shared_ptr<string> resourceType_ {};
       // The source CIDR block.
       shared_ptr<string> sourceCidr_ {};
       // The status of the resource in the IPAM pool. Valid values:
       // 
-      // - **Created**: created.
-      // - **Deleted**: deleted.
+      // - **Created**: The resource is created.
+      // - **Deleted**: The resource is deleted.
       shared_ptr<string> status_ {};
       // The instance ID of the VPC-connected instance to which the resource belongs.
       shared_ptr<string> vpcId_ {};
@@ -465,19 +465,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned per page.
+    // The number of entries returned for the paginated query.
     shared_ptr<int64_t> count_ {};
     // The list of resource information.
     shared_ptr<vector<ListIpamResourceCidrsResponseBody::IpamResourceCidrs>> ipamResourceCidrs_ {};
-    // The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token. Valid values:
-    // - If **NextToken** is empty, no more results exist.
-    // - If **NextToken** is returned, the value indicates the token for the next query.
+    // The pagination token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is required.
+    // - If **NextToken** has a return value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned under the current query conditions.
+    // The total number of entries that meet the request conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

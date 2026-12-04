@@ -27,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
+      DARABONBA_PTR_TO_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
     };
     friend void from_json(const Darabonba::Json& j, CreateIpamScopeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
@@ -42,6 +43,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
+      DARABONBA_PTR_FROM_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
     };
     CreateIpamScopeRequest() = default ;
     CreateIpamScopeRequest(const CreateIpamScopeRequest &) = default ;
@@ -94,7 +96,7 @@ namespace Models
     protected:
       // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
-      // The tag key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
       // 
@@ -105,7 +107,7 @@ namespace Models
     virtual bool empty() const override { return this->clientToken_ == nullptr
         && this->dryRun_ == nullptr && this->ipamId_ == nullptr && this->ipamScopeDescription_ == nullptr && this->ipamScopeName_ == nullptr && this->ipamScopeType_ == nullptr
         && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->tag_ == nullptr; };
+        && this->resourceOwnerId_ == nullptr && this->tag_ == nullptr && this->vSwitchConflictDetection_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -199,36 +201,45 @@ namespace Models
     inline CreateIpamScopeRequest& setTag(vector<CreateIpamScopeRequest::Tag> && tag) { DARABONBA_PTR_SET_RVALUE(tag_, tag) };
 
 
+    // vSwitchConflictDetection Field Functions 
+    bool hasVSwitchConflictDetection() const { return this->vSwitchConflictDetection_ != nullptr;};
+    void deleteVSwitchConflictDetection() { this->vSwitchConflictDetection_ = nullptr;};
+    inline bool getVSwitchConflictDetection() const { DARABONBA_PTR_GET_DEFAULT(vSwitchConflictDetection_, false) };
+    inline CreateIpamScopeRequest& setVSwitchConflictDetection(bool vSwitchConflictDetection) { DARABONBA_PTR_SET_VALUE(vSwitchConflictDetection_, vSwitchConflictDetection) };
+
+
   protected:
-    // A client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The token can contain only ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each API request may be different.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform a dry run. Valid values:
     // 
-    // - **true**: Sends a check request but does not create the IPAM scope. The request is checked for valid AccessKeys, RAM user permissions, and required parameters. If the check fails, a corresponding error is returned. If the check passes, the `DryRunOperation` error code is returned.
+    // - **true**: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
     // 
-    // - **false** (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the IPAM scope is created.
+    // - **false** (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.
     shared_ptr<bool> dryRun_ {};
-    // The ID of the IPAM instance.
+    // The instance ID of the IPAM.
     // 
     // This parameter is required.
     shared_ptr<string> ipamId_ {};
     // The description of the IPAM scope.
     // 
-    // The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. The default value is an empty string.
+    // The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
     shared_ptr<string> ipamScopeDescription_ {};
     // The name of the IPAM scope.
     // 
     // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> ipamScopeName_ {};
-    // The type of the IPAM scope: **private**.
+    // The type of the IPAM scope. Valid value:
     // 
-    // > Currently, you can create only private scopes.
+    // **private**.
+    // 
+    // > Only private scopes can be created.
     shared_ptr<string> ipamScopeType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region where the IPAM instance is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+    // The ID of the region where the IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -238,6 +249,8 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The tags.
     shared_ptr<vector<CreateIpamScopeRequest::Tag>> tag_ {};
+    // Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+    shared_ptr<bool> vSwitchConflictDetection_ {};
   };
 
   } // namespace Models

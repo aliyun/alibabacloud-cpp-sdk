@@ -160,47 +160,44 @@ namespace Models
   protected:
     // The allocated CIDR block.
     shared_ptr<string> cidr_ {};
-    // The time when the allocation was created.
+    // The time when the instance was created.
     shared_ptr<string> creationTime_ {};
-    // The description of the IPAM pool allocation.
+    // The description of the IPAM pool CIDR allocation.
     // 
-    // The description must be 1 to 256 characters long. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
+    // The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. Default value: empty.
     shared_ptr<string> ipamPoolAllocationDescription_ {};
-    // The ID of the IPAM pool allocation.
+    // The instance ID used to allocate the IPAM pool CIDR.
     shared_ptr<string> ipamPoolAllocationId_ {};
-    // The name of the IPAM pool allocation.
+    // The name of the IPAM pool CIDR allocation.
     // 
-    // The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+    // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> ipamPoolAllocationName_ {};
-    // The ID of the IPAM pool.
+    // The instance ID of the IPAM pool.
     shared_ptr<string> ipamPoolId_ {};
-    // The region of the IPAM pool to which the CIDR block allocation belongs.
+    // The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.
     // 
-    // > If the IPAM pool has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the managed region of IPAM.
+    // > If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the resource to which the CIDR block is allocated.
     shared_ptr<string> resourceId_ {};
-    // The ID of the Alibaba Cloud account to which the resource belongs.
+    // The ID of the Alibaba Cloud account with resource ownership.
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the region where the resource is deployed.
+    // The ID of the region where the resource takes effect.
     shared_ptr<string> resourceRegionId_ {};
     // The type of the resource to which the CIDR block is allocated. Valid values:
     // 
     // - **VPC**: The resource is a VPC.
-    // 
-    // - **IpamPool**: The resource is a sub-pool.
-    // 
+    // - **IpamPool**: The resource is a subpool.
     // - **Custom**: The resource is a custom reserved CIDR block.
     shared_ptr<string> resourceType_ {};
     // The source CIDR block.
     shared_ptr<string> sourceCidr_ {};
-    // The status of the allocation. Valid values:
+    // The status of the instance. Valid values:
     // 
-    // - **Created**
-    // 
-    // - **Deleted**
+    // - **Created**: The instance is created.
+    // - **Deleted**: The instance is deleted.
     shared_ptr<string> status_ {};
   };
 

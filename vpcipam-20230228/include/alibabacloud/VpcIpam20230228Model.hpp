@@ -116,6 +116,9 @@
 #include <alibabacloud/models/UpdateIpamPoolAllocationRequest.hpp>
 #include <alibabacloud/models/UpdateIpamPoolAllocationResponseBody.hpp>
 #include <alibabacloud/models/UpdateIpamPoolAllocationResponse.hpp>
+#include <alibabacloud/models/UpdateIpamResourceCidrRequest.hpp>
+#include <alibabacloud/models/UpdateIpamResourceCidrResponseBody.hpp>
+#include <alibabacloud/models/UpdateIpamResourceCidrResponse.hpp>
 #include <alibabacloud/models/UpdateIpamResourceDiscoveryRequest.hpp>
 #include <alibabacloud/models/UpdateIpamResourceDiscoveryResponseBody.hpp>
 #include <alibabacloud/models/UpdateIpamResourceDiscoveryResponse.hpp>

@@ -254,45 +254,42 @@ namespace Models
 
 
     protected:
-      // The time when the IPAM was created.
+      // The time when the IPAM was created. The time follows the ISO 8601 standard and is in the UTC time zone.
       shared_ptr<string> createTime_ {};
       // The ID of the default resource discovery association.
       shared_ptr<string> defaultResourceDiscoveryAssociationId_ {};
-      // The ID of the default resource discovery.
+      // The instance ID of the default resource discovery.
       shared_ptr<string> defaultResourceDiscoveryId_ {};
       // The description of the IPAM.
       shared_ptr<string> ipamDescription_ {};
-      // The ID of the IPAM.
+      // The instance ID of the IPAM.
       shared_ptr<string> ipamId_ {};
       // The name of the IPAM.
       shared_ptr<string> ipamName_ {};
-      // The status of the IPAM. Valid values:
+      // The status of the IPAM instance. Valid values:
       // 
-      // - **Creating**: The IPAM is being created.
-      // 
-      // - **Created**: The IPAM is created.
-      // 
-      // - **Deleting**: The IPAM is being deleted.
-      // 
-      // - **Deleted**: The IPAM is deleted.
+      // - **Creating**: The instance is being created.
+      // - **Created**: The instance is created.
+      // - **Deleting**: The instance is being deleted.
+      // - **Deleted**: The instance is deleted.
       shared_ptr<string> ipamStatus_ {};
-      // The list of operating regions of the IPAM.
+      // The list of effective regions for the IPAM.
       shared_ptr<vector<string>> operatingRegionList_ {};
-      // The ID of the Alibaba Cloud account to which the IPAM belongs.
+      // The Alibaba Cloud account of the resource owner of the IPAM instance.
       shared_ptr<int64_t> ownerId_ {};
-      // The ID of the default private scope that is automatically created when you create the IPAM.
+      // The ID of the default private IPAM scope created by the system after the IPAM is created.
       shared_ptr<string> privateDefaultScopeId_ {};
-      // The ID of the default public scope that is automatically created when you create the IPAM.
+      // The ID of the default public IPAM scope created by the system after the IPAM is created.
       shared_ptr<string> publicDefaultScopeId_ {};
-      // The ID of the region where the IPAM is created.
+      // The region ID of the queried IPAM instance.
       shared_ptr<string> regionId_ {};
-      // The number of resource discovery associations.
+      // The number of resource discovery.
       shared_ptr<int32_t> resourceDiscoveryAssociationCount_ {};
       // The ID of the resource group to which the IPAM belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // The number of scopes in the IPAM. Valid values: 2 to **5**.
+      // The number of IPAM scopes. Valid values: **2 to 5**.
       shared_ptr<int32_t> scopeCount_ {};
-      // The tags.
+      // The list of tags.
       shared_ptr<vector<Ipams::Tags>> tags_ {};
     };
 
@@ -343,17 +340,15 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of entries returned for the paginated query.
     shared_ptr<int64_t> count_ {};
-    // A list of IPAM instances.
+    // The list of IPAM instances.
     shared_ptr<vector<ListIpamsResponseBody::Ipams>> ipams_ {};
-    // The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no next page exists.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is to be sent.
+    // - If **NextToken** has a return value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

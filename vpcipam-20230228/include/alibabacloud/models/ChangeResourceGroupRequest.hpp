@@ -109,11 +109,11 @@ namespace Models
     shared_ptr<string> newResourceGroupId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the hosted region. Call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to get the region ID.
+    // The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource whose resource group you want to change.
+    // The instance ID of the resource whose resource group you want to modify.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
@@ -121,13 +121,13 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The resource type. Valid values:
     // 
-    // - Ipam: an IPAM instance
+    // - Ipam: IPAM instance
     // 
-    // - IpamScope: an IPAM scope
+    // - IpamScope: IPAM scope
     // 
-    // - IpamPool: an IPAM pool
+    // - IpamPool: IPAM pool
     // 
-    // - IpamResourceDiscovery: an IPAM resource discovery
+    // - IpamResourceDiscovery: IPAM resource discovery
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

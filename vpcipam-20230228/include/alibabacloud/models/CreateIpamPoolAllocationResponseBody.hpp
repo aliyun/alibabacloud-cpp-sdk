@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The allocated CIDR block.
+    // The created custom reserved CIDR block.
     shared_ptr<string> cidr_ {};
-    // The ID of the custom reserved CIDR block.
+    // The instance ID of the created custom reserved CIDR block.
     shared_ptr<string> ipamPoolAllocationId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

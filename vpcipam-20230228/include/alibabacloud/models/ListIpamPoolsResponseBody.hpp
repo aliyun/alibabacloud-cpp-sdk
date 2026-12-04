@@ -337,71 +337,64 @@ namespace Models
 
 
     protected:
-      // The default subnet mask for the IPAM pool.
+      // The default network mask to allocate from the IPAM pool.
       shared_ptr<int32_t> allocationDefaultCidrMask_ {};
-      // The maximum subnet mask for the IPAM pool.
+      // The maximum network mask to allocate from the IPAM pool.
       shared_ptr<int32_t> allocationMaxCidrMask_ {};
-      // The minimum subnet mask for the IPAM pool.
+      // The minimum network mask to allocate from the IPAM pool.
       shared_ptr<int32_t> allocationMinCidrMask_ {};
-      // Indicates whether auto import is enabled for the address pool.
+      // Indicates whether the automatic import feature is enabled for the IPAM pool.
       shared_ptr<bool> autoImport_ {};
-      // The CIDR blocks that are provisioned for the address pool.
+      // The preset CIDR blocks of the IPAM pool.
       shared_ptr<vector<string>> cidrs_ {};
-      // The time when the IPAM pool was created.
+      // The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
       shared_ptr<string> createTime_ {};
-      // Indicates whether the IPAM pool has sub-pools. Valid values:
-      // 
-      // - **true**
-      // 
-      // - **false**
+      // Indicates whether the IPAM pool has subpools. Valid values:
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> hasSubPool_ {};
       // The IP version.
       shared_ptr<string> ipVersion_ {};
-      // The ID of the IPAM instance.
+      // The instance ID of the IPAM.
       shared_ptr<string> ipamId_ {};
       // The description of the IPAM pool.
       shared_ptr<string> ipamPoolDescription_ {};
-      // The ID of the IPAM pool.
+      // The instance ID of the IPAM pool.
       shared_ptr<string> ipamPoolId_ {};
       // The name of the IPAM pool.
       shared_ptr<string> ipamPoolName_ {};
-      // The managed region of the IPAM instance to which the IPAM pool belongs.
+      // The hosted region of the IPAM instance to which the queried IPAM pool belongs.
       shared_ptr<string> ipamRegionId_ {};
-      // The ID of the IPAM scope.
+      // The instance ID of the IPAM scope.
       shared_ptr<string> ipamScopeId_ {};
-      // The type of the IPAM scope. Valid values:
+      // The scope type of the IPAM scope. Valid values:
       // 
-      // - **public**: the public network.
-      // 
-      // - **private**: the private network.
+      // - **public**: public network.
+      // - **private**: private network.
       shared_ptr<string> ipamScopeType_ {};
-      // The line type of the IPv6 CIDR block.
+      // The ISP type of the IPv6 CIDR block.
       shared_ptr<string> ipv6Isp_ {};
-      // Indicates whether the address pool is a shared pool.
+      // Specifies whether the IPAM pool is shared.
       shared_ptr<bool> isShared_ {};
       // The Alibaba Cloud account ID of the owner of the IPAM pool.
       shared_ptr<int64_t> ownerId_ {};
-      // The depth of the IPAM pool. Valid values: 0 to **10**.
+      // The depth of the IPAM pool. Valid values: **0** to **10**.
       shared_ptr<int32_t> poolDepth_ {};
-      // The ID of the region where the IPAM pool is available.
+      // The ID of the region where the queried IPAM pool takes effect.
       shared_ptr<string> poolRegionId_ {};
-      // The ID of the region.
+      // The ID of the current region for the query request.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group to which the IPAM pool belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // The ID of the source IPAM pool.
+      // The instance ID of the source IPAM pool.
       shared_ptr<string> sourceIpamPoolId_ {};
       // The status of the IPAM pool. Valid values:
       // 
-      // - **Creating**
-      // 
-      // - **Created**
-      // 
-      // - **Modifying**
-      // 
-      // - **Deleting**
-      // 
-      // - **Deleted**
+      // - **Creating**: The IPAM pool is being created.
+      // - **Created**: The IPAM pool is created.
+      // - **Modifying**: The IPAM pool is being modified.
+      // - **Deleting**: The IPAM pool is being deleted.
+      // - **Deleted**: The IPAM pool is deleted.
       shared_ptr<string> status_ {};
       // The tags.
       shared_ptr<vector<IpamPools::Tags>> tags_ {};
@@ -454,21 +447,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of entries returned for the paginated query.
     shared_ptr<int64_t> count_ {};
-    // A list of IPAM pools.
+    // The IPAM pools.
     shared_ptr<vector<ListIpamPoolsResponseBody::IpamPools>> ipamPools_ {};
-    // The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // - If **NextToken** is empty, no next page exists.
-    // 
-    // - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+    // The pagination token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is required.
+    // - If **NextToken** returns a value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of queried entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_TO_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateIpamScopeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_FROM_JSON(VSwitchConflictDetection, vSwitchConflictDetection_);
     };
     UpdateIpamScopeRequest() = default ;
     UpdateIpamScopeRequest(const UpdateIpamScopeRequest &) = default ;
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clientToken_ == nullptr
         && this->dryRun_ == nullptr && this->ipamScopeDescription_ == nullptr && this->ipamScopeId_ == nullptr && this->ipamScopeName_ == nullptr && this->ownerAccount_ == nullptr
-        && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->vSwitchConflictDetection_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -120,37 +122,45 @@ namespace Models
     inline UpdateIpamScopeRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
+    // vSwitchConflictDetection Field Functions 
+    bool hasVSwitchConflictDetection() const { return this->vSwitchConflictDetection_ != nullptr;};
+    void deleteVSwitchConflictDetection() { this->vSwitchConflictDetection_ = nullptr;};
+    inline bool getVSwitchConflictDetection() const { DARABONBA_PTR_GET_DEFAULT(vSwitchConflictDetection_, false) };
+    inline UpdateIpamScopeRequest& setVSwitchConflictDetection(bool vSwitchConflictDetection) { DARABONBA_PTR_SET_VALUE(vSwitchConflictDetection_, vSwitchConflictDetection) };
+
+
   protected:
-    // The client token that is used to ensure the idempotence of the request. Generate a value for this parameter that is unique among different requests. The token can contain only ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each request is unique.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run. Valid values:
+    // Specifies whether to perform a dry run on the request. Valid values:
     // 
-    // - **true**: Performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and instance status. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // 
-    // - **false** (Default): Sends a normal request. After the request passes the check, the operation is performed.
+    // - **true**: performs a dry run without updating the IPAM scope information. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the IPAM scope information is updated.
     shared_ptr<bool> dryRun_ {};
-    // The description of the IPAM scope.
+    // The description of the IPAM scope to be updated.
     // 
-    // The description must be 1 to 256 characters long. It must start with a letter and cannot start with `http://` or `https://`. If you do not specify this parameter, the value is not modified.
+    // The description must be 1 to 256 characters in length, must start with a letter, and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
     shared_ptr<string> ipamScopeDescription_ {};
-    // The ID of the IPAM scope.
+    // The instance ID of the IPAM scope.
     // 
     // This parameter is required.
     shared_ptr<string> ipamScopeId_ {};
-    // The name of the IPAM scope.
+    // The name of the IPAM scope to be updated.
     // 
-    // The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+    // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> ipamScopeName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region where the IPAM is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+    // The ID of the region where IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+    shared_ptr<bool> vSwitchConflictDetection_ {};
   };
 
   } // namespace Models
