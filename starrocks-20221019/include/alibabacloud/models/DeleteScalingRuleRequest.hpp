@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_TO_JSON(ScalingRuleId, scalingRuleId_);
       DARABONBA_PTR_TO_JSON(TriggerType, triggerType_);
+      DARABONBA_PTR_TO_JSON(schemaVersion, schemaVersion_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteScalingRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_FROM_JSON(ScalingRuleId, scalingRuleId_);
       DARABONBA_PTR_FROM_JSON(TriggerType, triggerType_);
+      DARABONBA_PTR_FROM_JSON(schemaVersion, schemaVersion_);
     };
     DeleteScalingRuleRequest() = default ;
     DeleteScalingRuleRequest(const DeleteScalingRuleRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->nodeGroupId_ == nullptr && this->scalingRuleId_ == nullptr && this->triggerType_ == nullptr; };
+        && this->nodeGroupId_ == nullptr && this->scalingRuleId_ == nullptr && this->triggerType_ == nullptr && this->schemaVersion_ == nullptr; };
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -65,14 +67,21 @@ namespace Models
     inline DeleteScalingRuleRequest& setTriggerType(string triggerType) { DARABONBA_PTR_SET_VALUE(triggerType_, triggerType) };
 
 
+    // schemaVersion Field Functions 
+    bool hasSchemaVersion() const { return this->schemaVersion_ != nullptr;};
+    void deleteSchemaVersion() { this->schemaVersion_ = nullptr;};
+    inline int32_t getSchemaVersion() const { DARABONBA_PTR_GET_DEFAULT(schemaVersion_, 0) };
+    inline DeleteScalingRuleRequest& setSchemaVersion(int32_t schemaVersion) { DARABONBA_PTR_SET_VALUE(schemaVersion_, schemaVersion) };
+
+
   protected:
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
     // The ID of the compute group.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The ID of the scaling rule that you want to delete.
+    // The ID of the scaling rule to be deleted.
     // 
     // This parameter is required.
     shared_ptr<string> scalingRuleId_ {};
@@ -80,6 +89,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> triggerType_ {};
+    // The protocol version of the scheduled scaling rule.
+    shared_ptr<int32_t> schemaVersion_ {};
   };
 
   } // namespace Models
