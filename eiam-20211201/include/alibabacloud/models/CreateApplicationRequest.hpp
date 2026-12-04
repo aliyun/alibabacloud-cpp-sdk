@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ApplicationIdentityType, applicationIdentityType_);
       DARABONBA_PTR_TO_JSON(ApplicationName, applicationName_);
       DARABONBA_PTR_TO_JSON(ApplicationOwner, applicationOwner_);
+      DARABONBA_PTR_TO_JSON(ApplicationSceneType, applicationSceneType_);
       DARABONBA_PTR_TO_JSON(ApplicationSourceType, applicationSourceType_);
       DARABONBA_PTR_TO_JSON(ApplicationTemplateId, applicationTemplateId_);
       DARABONBA_PTR_TO_JSON(CustomFields, customFields_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ApplicationIdentityType, applicationIdentityType_);
       DARABONBA_PTR_FROM_JSON(ApplicationName, applicationName_);
       DARABONBA_PTR_FROM_JSON(ApplicationOwner, applicationOwner_);
+      DARABONBA_PTR_FROM_JSON(ApplicationSceneType, applicationSceneType_);
       DARABONBA_PTR_FROM_JSON(ApplicationSourceType, applicationSourceType_);
       DARABONBA_PTR_FROM_JSON(ApplicationTemplateId, applicationTemplateId_);
       DARABONBA_PTR_FROM_JSON(CustomFields, customFields_);
@@ -86,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The identifier of the application extension field.
+      // The identifier of the extended field.
       shared_ptr<string> fieldName_ {};
-      // The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.
+      // The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.
       shared_ptr<string> fieldValue_ {};
     };
 
@@ -134,15 +136,15 @@ namespace Models
 
 
     protected:
-      // The list of group IDs.
+      // The list of user group IDs.
       shared_ptr<vector<string>> groupIds_ {};
       // The list of user IDs.
       shared_ptr<vector<string>> userIds_ {};
     };
 
     virtual bool empty() const override { return this->applicationIdentityType_ == nullptr
-        && this->applicationName_ == nullptr && this->applicationOwner_ == nullptr && this->applicationSourceType_ == nullptr && this->applicationTemplateId_ == nullptr && this->customFields_ == nullptr
-        && this->description_ == nullptr && this->instanceId_ == nullptr && this->logoUrl_ == nullptr && this->ssoType_ == nullptr; };
+        && this->applicationName_ == nullptr && this->applicationOwner_ == nullptr && this->applicationSceneType_ == nullptr && this->applicationSourceType_ == nullptr && this->applicationTemplateId_ == nullptr
+        && this->customFields_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->logoUrl_ == nullptr && this->ssoType_ == nullptr; };
     // applicationIdentityType Field Functions 
     bool hasApplicationIdentityType() const { return this->applicationIdentityType_ != nullptr;};
     void deleteApplicationIdentityType() { this->applicationIdentityType_ = nullptr;};
@@ -164,6 +166,13 @@ namespace Models
     inline CreateApplicationRequest::ApplicationOwner getApplicationOwner() { DARABONBA_PTR_GET(applicationOwner_, CreateApplicationRequest::ApplicationOwner) };
     inline CreateApplicationRequest& setApplicationOwner(const CreateApplicationRequest::ApplicationOwner & applicationOwner) { DARABONBA_PTR_SET_VALUE(applicationOwner_, applicationOwner) };
     inline CreateApplicationRequest& setApplicationOwner(CreateApplicationRequest::ApplicationOwner && applicationOwner) { DARABONBA_PTR_SET_RVALUE(applicationOwner_, applicationOwner) };
+
+
+    // applicationSceneType Field Functions 
+    bool hasApplicationSceneType() const { return this->applicationSceneType_ != nullptr;};
+    void deleteApplicationSceneType() { this->applicationSceneType_ = nullptr;};
+    inline string getApplicationSceneType() const { DARABONBA_PTR_GET_DEFAULT(applicationSceneType_, "") };
+    inline CreateApplicationRequest& setApplicationSceneType(string applicationSceneType) { DARABONBA_PTR_SET_VALUE(applicationSceneType_, applicationSceneType) };
 
 
     // applicationSourceType Field Functions 
@@ -219,24 +228,26 @@ namespace Models
 
   protected:
     // The application identity type. Default value: application. Valid values:
-    // - application: application.
-    // - agent: agent.
+    // - application: application
+    // - agent: agent
     shared_ptr<string> applicationIdentityType_ {};
     // The application name.
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};
-    // The application owner.
+    // The owner of the application.
     shared_ptr<CreateApplicationRequest::ApplicationOwner> applicationOwner_ {};
+    // Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.
+    shared_ptr<string> applicationSceneType_ {};
     // The source from which the application is created. Valid values:
-    // - urn:alibaba:idaas:app:source:template: application template.
-    // - urn:alibaba:idaas:app:source:standard: standard protocol.
+    // - urn:alibaba:idaas:app:source:template: application template
+    // - urn:alibaba:idaas:app:source:standard: standard protocol
     // 
     // This parameter is required.
     shared_ptr<string> applicationSourceType_ {};
-    // The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
+    // The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
     shared_ptr<string> applicationTemplateId_ {};
-    // The list of application extension fields.
+    // The list of extended fields for the application.
     shared_ptr<vector<CreateApplicationRequest::CustomFields>> customFields_ {};
     // The application description.
     shared_ptr<string> description_ {};
@@ -246,9 +257,9 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The URL of the application logo.
     shared_ptr<string> logoUrl_ {};
-    // The single sign-on (SSO) protocol. Valid values:
-    // - saml2: SAML 2.0 protocol.
-    // - oidc: OpenID Connect protocol.
+    // The single sign-on protocol. Valid values:
+    // - saml2: SAML 2.0 protocol
+    // - oidc: OpenID Connect protocol
     // 
     // This parameter is required.
     shared_ptr<string> ssoType_ {};

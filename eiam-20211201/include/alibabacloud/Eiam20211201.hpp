@@ -361,9 +361,9 @@ namespace Eiam20211201
       Models::CheckInstanceModuleStatusResponse checkInstanceModuleStatus(const Models::CheckInstanceModuleStatusRequest &request);
 
       /**
-       * @summary Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+       * @summary Creates an application resource in a specified EIAM instance.
        *
-       * @description EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+       * @description EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
        *
        * @param request CreateApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -372,9 +372,9 @@ namespace Eiam20211201
       Models::CreateApplicationResponse createApplicationWithOptions(const Models::CreateApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+       * @summary Creates an application resource in a specified EIAM instance.
        *
-       * @description EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+       * @description EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
        *
        * @param request CreateApplicationRequest
        * @return CreateApplicationResponse
@@ -2662,7 +2662,7 @@ namespace Eiam20211201
       /**
        * @summary Retrieves the details of a specified EIAM application.
        *
-       * @description Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+       * @description Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
        *
        * @param request GetApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2673,7 +2673,7 @@ namespace Eiam20211201
       /**
        * @summary Retrieves the details of a specified EIAM application.
        *
-       * @description Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+       * @description Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
        *
        * @param request GetApplicationRequest
        * @return GetApplicationResponse
@@ -3229,7 +3229,7 @@ namespace Eiam20211201
       Models::GetIdentityProviderStatusCheckJobResponse getIdentityProviderStatusCheckJob(const Models::GetIdentityProviderStatusCheckJobRequest &request);
 
       /**
-       * @summary Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+       * @summary Retrieves the IdP inbound synchronization configuration.
        *
        * @param request GetIdentityProviderUdPullConfigurationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3238,7 +3238,7 @@ namespace Eiam20211201
       Models::GetIdentityProviderUdPullConfigurationResponse getIdentityProviderUdPullConfigurationWithOptions(const Models::GetIdentityProviderUdPullConfigurationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+       * @summary Retrieves the IdP inbound synchronization configuration.
        *
        * @param request GetIdentityProviderUdPullConfigurationRequest
        * @return GetIdentityProviderUdPullConfigurationResponse
@@ -3314,9 +3314,9 @@ namespace Eiam20211201
       Models::GetInstanceGlobalizationConfigResponse getInstanceGlobalizationConfig(const Models::GetInstanceGlobalizationConfigRequest &request);
 
       /**
-       * @summary Queries the active license information of an instance.
+       * @summary Queries the active license information for an instance.
        *
-       * @description Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+       * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
        *
        * @param request GetInstanceLicenseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3325,9 +3325,9 @@ namespace Eiam20211201
       Models::GetInstanceLicenseResponse getInstanceLicenseWithOptions(const Models::GetInstanceLicenseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the active license information of an instance.
+       * @summary Queries the active license information for an instance.
        *
-       * @description Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+       * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
        *
        * @param request GetInstanceLicenseRequest
        * @return GetInstanceLicenseResponse
@@ -3802,7 +3802,7 @@ namespace Eiam20211201
       Models::ListApplicationTokensResponse listApplicationTokens(const Models::ListApplicationTokensRequest &request);
 
       /**
-       * @summary Queries the information of one or more EIAM applications by using paging.
+       * @summary Queries the details of one or more EIAM applications by using paging.
        *
        * @param request ListApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3811,7 +3811,7 @@ namespace Eiam20211201
       Models::ListApplicationsResponse listApplicationsWithOptions(const Models::ListApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of one or more EIAM applications by using paging.
+       * @summary Queries the details of one or more EIAM applications by using paging.
        *
        * @param request ListApplicationsRequest
        * @return ListApplicationsResponse

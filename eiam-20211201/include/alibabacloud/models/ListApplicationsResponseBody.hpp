@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ApplicationId, applicationId_);
         DARABONBA_PTR_TO_JSON(ApplicationIdentityType, applicationIdentityType_);
         DARABONBA_PTR_TO_JSON(ApplicationName, applicationName_);
+        DARABONBA_PTR_TO_JSON(ApplicationSceneType, applicationSceneType_);
         DARABONBA_PTR_TO_JSON(ApplicationSourceType, applicationSourceType_);
         DARABONBA_PTR_TO_JSON(ApplicationTemplateId, applicationTemplateId_);
         DARABONBA_PTR_TO_JSON(ClientId, clientId_);
@@ -63,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ApplicationId, applicationId_);
         DARABONBA_PTR_FROM_JSON(ApplicationIdentityType, applicationIdentityType_);
         DARABONBA_PTR_FROM_JSON(ApplicationName, applicationName_);
+        DARABONBA_PTR_FROM_JSON(ApplicationSceneType, applicationSceneType_);
         DARABONBA_PTR_FROM_JSON(ApplicationSourceType, applicationSourceType_);
         DARABONBA_PTR_FROM_JSON(ApplicationTemplateId, applicationTemplateId_);
         DARABONBA_PTR_FROM_JSON(ClientId, clientId_);
@@ -92,10 +94,10 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->applicationCreationType_ == nullptr
-        && this->applicationId_ == nullptr && this->applicationIdentityType_ == nullptr && this->applicationName_ == nullptr && this->applicationSourceType_ == nullptr && this->applicationTemplateId_ == nullptr
-        && this->clientId_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->features_ == nullptr && this->instanceId_ == nullptr
-        && this->logoUrl_ == nullptr && this->managedServiceCode_ == nullptr && this->resourceServerIdentifier_ == nullptr && this->resourceServerSourceType_ == nullptr && this->resourceServerStatus_ == nullptr
-        && this->serviceManaged_ == nullptr && this->ssoType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
+        && this->applicationId_ == nullptr && this->applicationIdentityType_ == nullptr && this->applicationName_ == nullptr && this->applicationSceneType_ == nullptr && this->applicationSourceType_ == nullptr
+        && this->applicationTemplateId_ == nullptr && this->clientId_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->features_ == nullptr
+        && this->instanceId_ == nullptr && this->logoUrl_ == nullptr && this->managedServiceCode_ == nullptr && this->resourceServerIdentifier_ == nullptr && this->resourceServerSourceType_ == nullptr
+        && this->resourceServerStatus_ == nullptr && this->serviceManaged_ == nullptr && this->ssoType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
       // applicationCreationType Field Functions 
       bool hasApplicationCreationType() const { return this->applicationCreationType_ != nullptr;};
       void deleteApplicationCreationType() { this->applicationCreationType_ = nullptr;};
@@ -122,6 +124,13 @@ namespace Models
       void deleteApplicationName() { this->applicationName_ = nullptr;};
       inline string getApplicationName() const { DARABONBA_PTR_GET_DEFAULT(applicationName_, "") };
       inline Applications& setApplicationName(string applicationName) { DARABONBA_PTR_SET_VALUE(applicationName_, applicationName) };
+
+
+      // applicationSceneType Field Functions 
+      bool hasApplicationSceneType() const { return this->applicationSceneType_ != nullptr;};
+      void deleteApplicationSceneType() { this->applicationSceneType_ = nullptr;};
+      inline string getApplicationSceneType() const { DARABONBA_PTR_GET_DEFAULT(applicationSceneType_, "") };
+      inline Applications& setApplicationSceneType(string applicationSceneType) { DARABONBA_PTR_SET_VALUE(applicationSceneType_, applicationSceneType) };
 
 
       // applicationSourceType Field Functions 
@@ -245,9 +254,11 @@ namespace Models
       shared_ptr<string> applicationIdentityType_ {};
       // The name of the application.
       shared_ptr<string> applicationName_ {};
+      // The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+      shared_ptr<string> applicationSceneType_ {};
       // The source from which the application is created. Valid values:
-      // - urn:alibaba:idaas:app:source:template: application template
-      // - urn:alibaba:idaas:app:source:standard: standard protocol
+      // - urn:alibaba:idaas:app:source:template: application template.
+      // - urn:alibaba:idaas:app:source:standard: standard protocol.
       shared_ptr<string> applicationSourceType_ {};
       // The ID of the application template.
       shared_ptr<string> applicationTemplateId_ {};
@@ -257,20 +268,20 @@ namespace Models
       shared_ptr<int64_t> createTime_ {};
       // The description of the application.
       shared_ptr<string> description_ {};
-      // The features supported by the application, returned as a JSON array string. Valid values:
-      // - sso: single sign-on
-      // - slo: single logout
-      // - provision: account synchronization
-      // - api_invoke: API publication 
-      // - m2m_client: M2M client
-      // - resource_server: resource server
-      // - other: other
+      // The features supported by the application. The value is returned as a JSON array string. Valid values:
+      // - sso: single sign-on.
+      // - slo: single logout.
+      // - provision: account synchronization.
+      // - api_invoke: API publication. 
+      // - m2m_client: M2M client capability.
+      // - resource_server: API service capability.
+      // - other: fallback.
       shared_ptr<string> features_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The URL of the application logo.
       shared_ptr<string> logoUrl_ {};
-      // The service code of the cloud service that manages the application template.
+      // The ServiceCode of the cloud service that manages the application template.
       shared_ptr<string> managedServiceCode_ {};
       // The unique identifier of the resource server.
       shared_ptr<string> resourceServerIdentifier_ {};
@@ -281,15 +292,15 @@ namespace Models
       // Specifies whether the application template is managed by a cloud service.
       shared_ptr<bool> serviceManaged_ {};
       // The single sign-on (SSO) protocol. Valid values:
-      // - saml2: SAML 2.0 protocol
-      // - oidc: OpenID Connect protocol
-      // - oauth2/m2m: OAuth 2.0 protocol
-      // - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols
+      // - saml2: SAML 2.0 protocol.
+      // - oidc: OpenID Connect protocol.
+      // - oauth2/m2m: OAuth 2.0 protocol.
+      // - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
       shared_ptr<string> ssoType_ {};
       // The status of the application. Valid values:
-      // - enabled: enabled
-      // - disabled: disabled
-      // - deleted: soft deleted
+      // - enabled: enabled.
+      // - disabled: disabled.
+      // - deleted: soft deleted.
       shared_ptr<string> status_ {};
       // The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
@@ -325,7 +336,7 @@ namespace Models
     shared_ptr<vector<ListApplicationsResponseBody::Applications>> applications_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of items in the list.
+    // The total number of entries in the list.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -76,6 +76,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const InstanceLicenseDetail& obj) { 
           DARABONBA_PTR_TO_JSON(ConditionalAccessPolicyLicenseStatus, conditionalAccessPolicyLicenseStatus_);
+          DARABONBA_PTR_TO_JSON(IdentityGatewayLicenseStatus, identityGatewayLicenseStatus_);
           DARABONBA_PTR_TO_JSON(M2mApplicationLicenseStatus, m2mApplicationLicenseStatus_);
           DARABONBA_PTR_TO_JSON(M2mApplicationQuota, m2mApplicationQuota_);
           DARABONBA_PTR_TO_JSON(MimApplicationLicenseStatus, mimApplicationLicenseStatus_);
@@ -89,6 +90,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, InstanceLicenseDetail& obj) { 
           DARABONBA_PTR_FROM_JSON(ConditionalAccessPolicyLicenseStatus, conditionalAccessPolicyLicenseStatus_);
+          DARABONBA_PTR_FROM_JSON(IdentityGatewayLicenseStatus, identityGatewayLicenseStatus_);
           DARABONBA_PTR_FROM_JSON(M2mApplicationLicenseStatus, m2mApplicationLicenseStatus_);
           DARABONBA_PTR_FROM_JSON(M2mApplicationQuota, m2mApplicationQuota_);
           DARABONBA_PTR_FROM_JSON(MimApplicationLicenseStatus, mimApplicationLicenseStatus_);
@@ -112,13 +114,21 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->conditionalAccessPolicyLicenseStatus_ == nullptr
-        && this->m2mApplicationLicenseStatus_ == nullptr && this->m2mApplicationQuota_ == nullptr && this->mimApplicationLicenseStatus_ == nullptr && this->networkAccessEndpointQuota_ == nullptr && this->pamActiveUserBaseQuota_ == nullptr
-        && this->pamActiveUserPurchasedQuota_ == nullptr && this->pamElasticBillingEnabled_ == nullptr && this->pamLicenseStatus_ == nullptr && this->prepaidActiveUserNumber_ == nullptr && this->userQuota_ == nullptr; };
+        && this->identityGatewayLicenseStatus_ == nullptr && this->m2mApplicationLicenseStatus_ == nullptr && this->m2mApplicationQuota_ == nullptr && this->mimApplicationLicenseStatus_ == nullptr && this->networkAccessEndpointQuota_ == nullptr
+        && this->pamActiveUserBaseQuota_ == nullptr && this->pamActiveUserPurchasedQuota_ == nullptr && this->pamElasticBillingEnabled_ == nullptr && this->pamLicenseStatus_ == nullptr && this->prepaidActiveUserNumber_ == nullptr
+        && this->userQuota_ == nullptr; };
         // conditionalAccessPolicyLicenseStatus Field Functions 
         bool hasConditionalAccessPolicyLicenseStatus() const { return this->conditionalAccessPolicyLicenseStatus_ != nullptr;};
         void deleteConditionalAccessPolicyLicenseStatus() { this->conditionalAccessPolicyLicenseStatus_ = nullptr;};
         inline string getConditionalAccessPolicyLicenseStatus() const { DARABONBA_PTR_GET_DEFAULT(conditionalAccessPolicyLicenseStatus_, "") };
         inline InstanceLicenseDetail& setConditionalAccessPolicyLicenseStatus(string conditionalAccessPolicyLicenseStatus) { DARABONBA_PTR_SET_VALUE(conditionalAccessPolicyLicenseStatus_, conditionalAccessPolicyLicenseStatus) };
+
+
+        // identityGatewayLicenseStatus Field Functions 
+        bool hasIdentityGatewayLicenseStatus() const { return this->identityGatewayLicenseStatus_ != nullptr;};
+        void deleteIdentityGatewayLicenseStatus() { this->identityGatewayLicenseStatus_ = nullptr;};
+        inline string getIdentityGatewayLicenseStatus() const { DARABONBA_PTR_GET_DEFAULT(identityGatewayLicenseStatus_, "") };
+        inline InstanceLicenseDetail& setIdentityGatewayLicenseStatus(string identityGatewayLicenseStatus) { DARABONBA_PTR_SET_VALUE(identityGatewayLicenseStatus_, identityGatewayLicenseStatus) };
 
 
         // m2mApplicationLicenseStatus Field Functions 
@@ -194,6 +204,8 @@ namespace Models
       protected:
         // The conditional access license status.
         shared_ptr<string> conditionalAccessPolicyLicenseStatus_ {};
+        // 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+        shared_ptr<string> identityGatewayLicenseStatus_ {};
         // The M2M license status.
         shared_ptr<string> m2mApplicationLicenseStatus_ {};
         // The M2M application quota of the license.
@@ -202,15 +214,15 @@ namespace Models
         shared_ptr<string> mimApplicationLicenseStatus_ {};
         // The network access endpoint quota of the license.
         shared_ptr<int64_t> networkAccessEndpointQuota_ {};
-        // The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.
+        // The base quota of monthly active users for PAM.
         shared_ptr<int64_t> pamActiveUserBaseQuota_ {};
-        // The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.
+        // The additional quota of monthly active users purchased for PAM.
         shared_ptr<int64_t> pamActiveUserPurchasedQuota_ {};
-        // Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.
+        // Specifies whether elastic billing for PAM is enabled.
         shared_ptr<bool> pamElasticBillingEnabled_ {};
         // The Privileged Access Management (PAM) license status.
         shared_ptr<string> pamLicenseStatus_ {};
-        // The number of active subscription users.
+        // The number of active users in the subscription plan.
         shared_ptr<int64_t> prepaidActiveUserNumber_ {};
         // The user quota of the license.
         shared_ptr<int64_t> userQuota_ {};
@@ -321,11 +333,11 @@ namespace Models
       shared_ptr<int64_t> licenseCreateTime_ {};
       // The unique identifier of the license.
       shared_ptr<string> licenseId_ {};
-      // The license status.
+      // The status of the license.
       shared_ptr<string> licenseStatus_ {};
       // The purchase channel of the license.
       shared_ptr<string> purchaseChannel_ {};
-      // The unique identifier of the external product corresponding to the license.
+      // The unique identifier of the external commodity corresponding to the license.
       shared_ptr<string> purchaseInstanceId_ {};
       // The start date of the license validity period. The value is a UNIX timestamp.
       shared_ptr<int64_t> startTime_ {};
@@ -352,7 +364,7 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The license information.
     shared_ptr<GetInstanceLicenseResponseBody::License> license_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

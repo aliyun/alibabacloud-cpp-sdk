@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ApplicationIdentityType, applicationIdentityType_);
         DARABONBA_PTR_TO_JSON(ApplicationName, applicationName_);
         DARABONBA_PTR_TO_JSON(ApplicationOwner, applicationOwner_);
+        DARABONBA_PTR_TO_JSON(ApplicationSceneType, applicationSceneType_);
         DARABONBA_PTR_TO_JSON(ApplicationSourceType, applicationSourceType_);
         DARABONBA_PTR_TO_JSON(ApplicationTemplateId, applicationTemplateId_);
         DARABONBA_PTR_TO_JSON(ApplicationVisibility, applicationVisibility_);
@@ -71,6 +72,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ApplicationIdentityType, applicationIdentityType_);
         DARABONBA_PTR_FROM_JSON(ApplicationName, applicationName_);
         DARABONBA_PTR_FROM_JSON(ApplicationOwner, applicationOwner_);
+        DARABONBA_PTR_FROM_JSON(ApplicationSceneType, applicationSceneType_);
         DARABONBA_PTR_FROM_JSON(ApplicationSourceType, applicationSourceType_);
         DARABONBA_PTR_FROM_JSON(ApplicationTemplateId, applicationTemplateId_);
         DARABONBA_PTR_FROM_JSON(ApplicationVisibility, applicationVisibility_);
@@ -143,9 +145,9 @@ namespace Models
 
 
       protected:
-        // The identifier of the application custom field.
+        // The identifier of the extended field for the application.
         shared_ptr<string> fieldName_ {};
-        // The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.
+        // The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.
         shared_ptr<string> fieldValue_ {};
       };
 
@@ -199,11 +201,11 @@ namespace Models
 
       virtual bool empty() const override { return this->apiInvokeStatus_ == nullptr
         && this->applicationCreationType_ == nullptr && this->applicationId_ == nullptr && this->applicationIdentityType_ == nullptr && this->applicationName_ == nullptr && this->applicationOwner_ == nullptr
-        && this->applicationSourceType_ == nullptr && this->applicationTemplateId_ == nullptr && this->applicationVisibility_ == nullptr && this->authorizationType_ == nullptr && this->clientId_ == nullptr
-        && this->createTime_ == nullptr && this->customFields_ == nullptr && this->customSubjectStatus_ == nullptr && this->description_ == nullptr && this->features_ == nullptr
-        && this->instanceId_ == nullptr && this->logoUrl_ == nullptr && this->m2MClientStatus_ == nullptr && this->managedServiceCode_ == nullptr && this->resourceServerIdentifier_ == nullptr
-        && this->resourceServerSourceType_ == nullptr && this->resourceServerStatus_ == nullptr && this->serviceManaged_ == nullptr && this->smartConfigCapabilities_ == nullptr && this->ssoType_ == nullptr
-        && this->status_ == nullptr && this->updateTime_ == nullptr; };
+        && this->applicationSceneType_ == nullptr && this->applicationSourceType_ == nullptr && this->applicationTemplateId_ == nullptr && this->applicationVisibility_ == nullptr && this->authorizationType_ == nullptr
+        && this->clientId_ == nullptr && this->createTime_ == nullptr && this->customFields_ == nullptr && this->customSubjectStatus_ == nullptr && this->description_ == nullptr
+        && this->features_ == nullptr && this->instanceId_ == nullptr && this->logoUrl_ == nullptr && this->m2MClientStatus_ == nullptr && this->managedServiceCode_ == nullptr
+        && this->resourceServerIdentifier_ == nullptr && this->resourceServerSourceType_ == nullptr && this->resourceServerStatus_ == nullptr && this->serviceManaged_ == nullptr && this->smartConfigCapabilities_ == nullptr
+        && this->ssoType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
       // apiInvokeStatus Field Functions 
       bool hasApiInvokeStatus() const { return this->apiInvokeStatus_ != nullptr;};
       void deleteApiInvokeStatus() { this->apiInvokeStatus_ = nullptr;};
@@ -246,6 +248,13 @@ namespace Models
       inline Application::ApplicationOwner getApplicationOwner() { DARABONBA_PTR_GET(applicationOwner_, Application::ApplicationOwner) };
       inline Application& setApplicationOwner(const Application::ApplicationOwner & applicationOwner) { DARABONBA_PTR_SET_VALUE(applicationOwner_, applicationOwner) };
       inline Application& setApplicationOwner(Application::ApplicationOwner && applicationOwner) { DARABONBA_PTR_SET_RVALUE(applicationOwner_, applicationOwner) };
+
+
+      // applicationSceneType Field Functions 
+      bool hasApplicationSceneType() const { return this->applicationSceneType_ != nullptr;};
+      void deleteApplicationSceneType() { this->applicationSceneType_ = nullptr;};
+      inline string getApplicationSceneType() const { DARABONBA_PTR_GET_DEFAULT(applicationSceneType_, "") };
+      inline Application& setApplicationSceneType(string applicationSceneType) { DARABONBA_PTR_SET_VALUE(applicationSceneType_, applicationSceneType) };
 
 
       // applicationSourceType Field Functions 
@@ -409,29 +418,31 @@ namespace Models
 
 
     protected:
-      // The Developer API feature status of the application. Valid values:
+      // The status of the Developer API feature for the application. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> apiInvokeStatus_ {};
-      // The application creation type.
+      // The creation type of the application.
       shared_ptr<string> applicationCreationType_ {};
       // The application ID.
       shared_ptr<string> applicationId_ {};
-      // The application identity type. Valid values:
+      // The identity type of the application. Valid values:
       // - application: Application.
       // - agent: Agent.
       shared_ptr<string> applicationIdentityType_ {};
-      // The application name.
+      // The name of the application.
       shared_ptr<string> applicationName_ {};
-      // The application owner.
+      // The owner of the application.
       shared_ptr<Application::ApplicationOwner> applicationOwner_ {};
-      // The source from which the application was created. Valid values:
+      // The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+      shared_ptr<string> applicationSceneType_ {};
+      // The source from which the application is created. Valid values:
       // - urn:alibaba:idaas:app:source:template: Application template.
       // - urn:alibaba:idaas:app:source:standard: Standard protocol.
       shared_ptr<string> applicationSourceType_ {};
-      // The application template ID associated during creation. This value is returned only when the application was created from an application template.
+      // The ID of the application template associated during creation. This value is returned only when the application is created from an application template.
       shared_ptr<string> applicationTemplateId_ {};
-      // The application visibility.
+      // The visibility of the application.
       shared_ptr<vector<string>> applicationVisibility_ {};
       // The access authorization type of the application. Valid values:
       // - authorize_required: Explicit authorization is required for access.
@@ -439,36 +450,36 @@ namespace Models
       shared_ptr<string> authorizationType_ {};
       // The client ID of the application.
       shared_ptr<string> clientId_ {};
-      // The time when the application was created, in UNIX timestamp format. Unit: milliseconds.
+      // The time when the application was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The list of application custom fields.
+      // The list of extended fields for the application.
       shared_ptr<vector<Application::CustomFields>> customFields_ {};
-      // Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.
+      // Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.
       shared_ptr<string> customSubjectStatus_ {};
-      // The application description.
+      // The description of the application.
       shared_ptr<string> description_ {};
-      // The features supported by the application, returned as a JSON array string. Valid values:
+      // The features supported by the application. The value is returned as a JSON array string. Valid values:
       // - sso: Single sign-on.
       // - provision: Account synchronization.
-      // - api_invoke: API access.
+      // - api_invoke: API publication.
       shared_ptr<string> features_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The URL of the application logo.
       shared_ptr<string> logoUrl_ {};
-      // The M2MClient status.
+      // The status of the M2M client.
       shared_ptr<string> m2MClientStatus_ {};
-      // The ServiceCode of the cloud service that manages the application template.
+      // The service code of the cloud service that manages the application template.
       shared_ptr<string> managedServiceCode_ {};
-      // The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.
+      // The unique identifier of the resource server, which corresponds to the audience of the resource server.
       shared_ptr<string> resourceServerIdentifier_ {};
-      // The resource server source type.
+      // The source type of the resource server.
       shared_ptr<string> resourceServerSourceType_ {};
-      // The ResourceServer status.
+      // The status of the resource server.
       shared_ptr<string> resourceServerStatus_ {};
       // Indicates whether the application template is managed by a cloud service.
       shared_ptr<bool> serviceManaged_ {};
-      // The list of capabilities configured through smart configuration.
+      // The list of smart configuration capabilities.
       shared_ptr<vector<string>> smartConfigCapabilities_ {};
       // The single sign-on protocol. Valid values:
       // - saml2: SAML 2.0 protocol.
@@ -476,11 +487,11 @@ namespace Models
       // - oauth2/m2m: OAuth 2.0 protocol.
       // - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
       shared_ptr<string> ssoType_ {};
-      // The application status. Valid values:
+      // The status of the application. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> status_ {};
-      // The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.
+      // The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -503,7 +514,7 @@ namespace Models
 
 
   protected:
-    // The returned application information.
+    // The application information.
     shared_ptr<GetApplicationResponseBody::Application> application_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

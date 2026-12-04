@@ -309,7 +309,7 @@ namespace Models
         shared_ptr<bool> assertionSigned_ {};
         // The additional user attribute configurations included in the SAML assertion.
         shared_ptr<vector<SamlSsoConfig::AttributeStatements>> attributeStatements_ {};
-        // The default RelayState value. When a user\\"s single sign-on logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
+        // The default RelayState value. When a user\"s single sign-on logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
         shared_ptr<string> defaultRelayState_ {};
         // The entity ID that represents the identity provider (IdP) in the SAML protocol.
         shared_ptr<string> idPEntityId_ {};

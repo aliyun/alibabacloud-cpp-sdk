@@ -1135,9 +1135,9 @@ CheckInstanceModuleStatusResponse Client::checkInstanceModuleStatus(const CheckI
 }
 
 /**
- * @summary Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+ * @summary Creates an application resource in a specified EIAM instance.
  *
- * @description EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+ * @description EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
  *
  * @param request CreateApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1156,6 +1156,10 @@ CreateApplicationResponse Client::createApplicationWithOptions(const CreateAppli
 
   if (!!request.hasApplicationOwner()) {
     query["ApplicationOwner"] = request.getApplicationOwner();
+  }
+
+  if (!!request.hasApplicationSceneType()) {
+    query["ApplicationSceneType"] = request.getApplicationSceneType();
   }
 
   if (!!request.hasApplicationSourceType()) {
@@ -1204,9 +1208,9 @@ CreateApplicationResponse Client::createApplicationWithOptions(const CreateAppli
 }
 
 /**
- * @summary Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+ * @summary Creates an application resource in a specified EIAM instance.
  *
- * @description EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+ * @description EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
  *
  * @param request CreateApplicationRequest
  * @return CreateApplicationResponse
@@ -8039,7 +8043,7 @@ GenerateWebAuthnAuthenticatorRegistrationUrlResponse Client::generateWebAuthnAut
 /**
  * @summary Retrieves the details of a specified EIAM application.
  *
- * @description Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+ * @description Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
  *
  * @param request GetApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8076,7 +8080,7 @@ GetApplicationResponse Client::getApplicationWithOptions(const GetApplicationReq
 /**
  * @summary Retrieves the details of a specified EIAM application.
  *
- * @description Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+ * @description Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
  *
  * @param request GetApplicationRequest
  * @return GetApplicationResponse
@@ -9576,7 +9580,7 @@ GetIdentityProviderStatusCheckJobResponse Client::getIdentityProviderStatusCheck
 }
 
 /**
- * @summary Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+ * @summary Retrieves the IdP inbound synchronization configuration.
  *
  * @param request GetIdentityProviderUdPullConfigurationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9611,7 +9615,7 @@ GetIdentityProviderUdPullConfigurationResponse Client::getIdentityProviderUdPull
 }
 
 /**
- * @summary Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+ * @summary Retrieves the IdP inbound synchronization configuration.
  *
  * @param request GetIdentityProviderUdPullConfigurationRequest
  * @return GetIdentityProviderUdPullConfigurationResponse
@@ -9798,9 +9802,9 @@ GetInstanceGlobalizationConfigResponse Client::getInstanceGlobalizationConfig(co
 }
 
 /**
- * @summary Queries the active license information of an instance.
+ * @summary Queries the active license information for an instance.
  *
- * @description Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+ * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
  *
  * @param request GetInstanceLicenseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9831,9 +9835,9 @@ GetInstanceLicenseResponse Client::getInstanceLicenseWithOptions(const GetInstan
 }
 
 /**
- * @summary Queries the active license information of an instance.
+ * @summary Queries the active license information for an instance.
  *
- * @description Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+ * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
  *
  * @param request GetInstanceLicenseRequest
  * @return GetInstanceLicenseResponse
@@ -11134,7 +11138,7 @@ ListApplicationTokensResponse Client::listApplicationTokens(const ListApplicatio
 }
 
 /**
- * @summary Queries the information of one or more EIAM applications by using paging.
+ * @summary Queries the details of one or more EIAM applications by using paging.
  *
  * @param request ListApplicationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11225,7 +11229,7 @@ ListApplicationsResponse Client::listApplicationsWithOptions(const ListApplicati
 }
 
 /**
- * @summary Queries the information of one or more EIAM applications by using paging.
+ * @summary Queries the details of one or more EIAM applications by using paging.
  *
  * @param request ListApplicationsRequest
  * @return ListApplicationsResponse

@@ -107,9 +107,9 @@ namespace Models
 
 
       protected:
-        // The list of source scope nodes.
+        // The list of source synchronization nodes.
         shared_ptr<vector<string>> sourceScopes_ {};
-        // The target scope node.
+        // The target synchronization node.
         shared_ptr<string> targetScope_ {};
       };
 
@@ -162,7 +162,7 @@ namespace Models
       protected:
         // The threshold for the number of deleted groups. If the number of deleted groups exceeds this value, the synchronization task is terminated.
         shared_ptr<int32_t> groupDeletedThreshold_ {};
-        // The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.
+        // The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.
         shared_ptr<int32_t> organizationalUnitDeletedThreshold_ {};
         // The threshold for the number of deleted accounts. If the number of deleted users exceeds this value, the synchronization task is terminated.
         shared_ptr<int32_t> userDeletedThreshold_ {};
@@ -217,9 +217,9 @@ namespace Models
       protected:
         // The cron expression.
         shared_ptr<string> periodicSyncCron_ {};
-        // The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.
+        // The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.
         shared_ptr<int32_t> periodicSyncTimes_ {};
-        // The periodic synchronization type.
+        // The type.
         shared_ptr<string> periodicSyncType_ {};
       };
 
@@ -297,17 +297,17 @@ namespace Models
 
 
       protected:
-        // The group member attribute name.
+        // The group member identifier.
         shared_ptr<string> groupMemberAttributeName_ {};
-        // The group ObjectClass.
+        // The group object class.
         shared_ptr<string> groupObjectClass_ {};
-        // The custom filter for groups.
+        // The custom group filter.
         shared_ptr<string> groupObjectClassCustomFilter_ {};
-        // The organization ObjectClass.
+        // The organization object class.
         shared_ptr<string> organizationUnitObjectClass_ {};
-        // The user ObjectClass.
+        // The user object class.
         shared_ptr<string> userObjectClass_ {};
-        // The custom filter for users.
+        // The custom user filter.
         shared_ptr<string> userObjectClassCustomFilter_ {};
       };
 
@@ -387,17 +387,13 @@ namespace Models
 
     protected:
       // The group synchronization status. Valid values:
-      // 
       // - disabled: Disabled.
-      // 
       // - enabled: Enabled.
       shared_ptr<string> groupSyncStatus_ {};
       // The identity provider ID.
       shared_ptr<string> identityProviderId_ {};
-      // The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
-      // 
+      // The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:
       // - disabled: Disabled.
-      // 
       // - enabled: Enabled.
       shared_ptr<string> incrementalCallbackStatus_ {};
       // The instance ID.
@@ -406,10 +402,8 @@ namespace Models
       shared_ptr<UdPullConfiguration::LdapUdPullConfig> ldapUdPullConfig_ {};
       // The periodic synchronization configuration.
       shared_ptr<UdPullConfiguration::PeriodicSyncConfig> periodicSyncConfig_ {};
-      // The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
-      // 
+      // The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
       // - disabled: Disabled.
-      // 
       // - enabled: Enabled.
       shared_ptr<string> periodicSyncStatus_ {};
       // The inbound synchronization protection rule configuration.

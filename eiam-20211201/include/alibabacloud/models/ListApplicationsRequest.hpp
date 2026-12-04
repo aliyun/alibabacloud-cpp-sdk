@@ -99,7 +99,7 @@ namespace Models
 
     protected:
       // The extended field identifier. Valid values:
-      // - agent_type: The agent type.
+      // - agent_type: Agent type.
       shared_ptr<string> fieldName_ {};
       // The extended field value.
       shared_ptr<string> fieldValue_ {};
@@ -232,11 +232,11 @@ namespace Models
     shared_ptr<string> applicationIdentityType_ {};
     // The application IDs.
     shared_ptr<vector<string>> applicationIds_ {};
-    // The application name. Only left-fuzzy matching is supported.
+    // The application name. Only left-side fuzzy matching is supported.
     shared_ptr<string> applicationName_ {};
     // The application template ID.
     shared_ptr<string> applicationTemplateId_ {};
-    // The access authorization type of the application. Valid values:
+    // The application access authorization type. Valid values:
     // - authorize_required: Explicit authorization is required for access.
     // - default_all: All members have access permissions by default.
     shared_ptr<string> authorizationType_ {};
@@ -248,17 +248,17 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // Specifies whether the M2M client identity is enabled.
     shared_ptr<string> m2MClientStatus_ {};
-    // The service code of the cloud service that manages the application template.
+    // The ServiceCode of the cloud service that manages the application template.
     shared_ptr<string> managedServiceCode_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
     // Specifies whether the resource server capability is enabled.
     shared_ptr<string> resourceServerStatus_ {};
     // Specifies whether the application template is managed by a cloud service.
     shared_ptr<bool> serviceManaged_ {};
-    // The SSO type search condition. You can specify multiple types separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
+    // The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
     shared_ptr<string> ssoType_ {};
     // The application status. Valid values:
     // - enabled: Enabled.

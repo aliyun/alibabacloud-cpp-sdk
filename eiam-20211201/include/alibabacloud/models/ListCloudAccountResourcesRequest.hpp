@@ -100,7 +100,7 @@ namespace Models
     shared_ptr<string> cloudAccountId_ {};
     // Filters resources by entity type. Valid values: ram_policy.
     shared_ptr<string> cloudAccountResourceEntityType_ {};
-    // Fuzzy matches the resource name. This is equivalent to LIKE \\"%value%\\".
+    // Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
     shared_ptr<string> cloudAccountResourceNameContains_ {};
     // Matches resources by the prefix of the resource name.
     shared_ptr<string> cloudAccountResourceNamePrefix_ {};
