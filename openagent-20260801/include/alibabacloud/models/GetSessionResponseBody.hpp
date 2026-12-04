@@ -39,22 +39,22 @@ namespace Models
         DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
         DARABONBA_PTR_TO_JSON(lastRunId, lastRunId_);
         DARABONBA_PTR_TO_JSON(lastRunStatus, lastRunStatus_);
+        DARABONBA_PTR_TO_JSON(modelId, modelId_);
         DARABONBA_PTR_TO_JSON(pinned, pinned_);
         DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(title, title_);
-        DARABONBA_PTR_TO_JSON(uiEnabled, uiEnabled_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(lastRunId, lastRunId_);
         DARABONBA_PTR_FROM_JSON(lastRunStatus, lastRunStatus_);
+        DARABONBA_PTR_FROM_JSON(modelId, modelId_);
         DARABONBA_PTR_FROM_JSON(pinned, pinned_);
         DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(title, title_);
-        DARABONBA_PTR_FROM_JSON(uiEnabled, uiEnabled_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       };
       Data() = default ;
@@ -69,8 +69,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createdAt_ == nullptr
-        && this->lastRunId_ == nullptr && this->lastRunStatus_ == nullptr && this->pinned_ == nullptr && this->sessionId_ == nullptr && this->status_ == nullptr
-        && this->title_ == nullptr && this->uiEnabled_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->lastRunId_ == nullptr && this->lastRunStatus_ == nullptr && this->modelId_ == nullptr && this->pinned_ == nullptr && this->sessionId_ == nullptr
+        && this->status_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr; };
       // createdAt Field Functions 
       bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
       void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -90,6 +90,13 @@ namespace Models
       void deleteLastRunStatus() { this->lastRunStatus_ = nullptr;};
       inline string getLastRunStatus() const { DARABONBA_PTR_GET_DEFAULT(lastRunStatus_, "") };
       inline Data& setLastRunStatus(string lastRunStatus) { DARABONBA_PTR_SET_VALUE(lastRunStatus_, lastRunStatus) };
+
+
+      // modelId Field Functions 
+      bool hasModelId() const { return this->modelId_ != nullptr;};
+      void deleteModelId() { this->modelId_ = nullptr;};
+      inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+      inline Data& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
 
 
       // pinned Field Functions 
@@ -120,13 +127,6 @@ namespace Models
       inline Data& setTitle(string title) { DARABONBA_PTR_SET_VALUE(title_, title) };
 
 
-      // uiEnabled Field Functions 
-      bool hasUiEnabled() const { return this->uiEnabled_ != nullptr;};
-      void deleteUiEnabled() { this->uiEnabled_ = nullptr;};
-      inline bool getUiEnabled() const { DARABONBA_PTR_GET_DEFAULT(uiEnabled_, false) };
-      inline Data& setUiEnabled(bool uiEnabled) { DARABONBA_PTR_SET_VALUE(uiEnabled_, uiEnabled) };
-
-
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
@@ -135,23 +135,36 @@ namespace Models
 
 
     protected:
-      // The time when the session was created. The time is in the ISO 8601 format.
+      // The time when the session was created, in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
       // The ID of the most recent run.
       shared_ptr<string> lastRunId_ {};
-      // The status of the most recent run. Valid values: `PENDING` (Pending), `RUNNING` (Running), `WAITING_USER` (Waiting for interrupt handling), `COMPLETED` (Completed), `FAILED` (Failed), `CANCELLED` (Cancelled), and `REJECTED` (Rejected).
+      // The status of the most recent run. Valid values:
+      // - `PENDING`: Pending.
+      // - `RUNNING`: Running.
+      // - `WAITING_USER`: Waiting for interrupt handling.
+      // - `COMPLETED`: Completed.
+      // - `FAILED`: Failed.
+      // - `CANCELLED`: Cancelled.
+      // - `REJECTED`: Rejected.
       shared_ptr<string> lastRunStatus_ {};
+      // The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.
+      shared_ptr<string> modelId_ {};
       // Indicates whether the session is pinned.
       shared_ptr<bool> pinned_ {};
-      // The ID of the session.
+      // The session ID.
       shared_ptr<string> sessionId_ {};
-      // The status of the session. Valid values: `IDLE` (Idle), `ACTIVE` (Running), `WAITING_USER_INPUT` (Waiting for user input), `WAITING_APPROVAL` (Waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (Waiting for out-of-band approval), and `CLOSED` (Closed).
+      // The session status. Valid values:
+      // - `IDLE`: Idle.
+      // - `ACTIVE`: Running.
+      // - `WAITING_USER_INPUT`: Waiting for user input.
+      // - `WAITING_APPROVAL`: Waiting for user confirmation.
+      // - `WAITING_OUT_OF_BAND_APPROVAL`: Waiting for out-of-band approval.
+      // - `CLOSED`: Closed.
       shared_ptr<string> status_ {};
-      // The title of the session.
+      // The session title.
       shared_ptr<string> title_ {};
-      // 是否启用会话 UI 增强。true 表示启用，false 表示关闭；仅普通会话支持。未返回该字段时按未启用处理。
-      shared_ptr<bool> uiEnabled_ {};
-      // The time when the session was last updated. The time is in the ISO 8601 format.
+      // The time when the session was last updated, in ISO 8601 format.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -183,7 +196,7 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<GetSessionResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

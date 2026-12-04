@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(attachments, attachments_);
       DARABONBA_PTR_TO_JSON(commands, commands_);
       DARABONBA_PTR_TO_JSON(content, content_);
+      DARABONBA_PTR_TO_JSON(modelId, modelId_);
       DARABONBA_PTR_TO_JSON(resume, resume_);
       DARABONBA_PTR_TO_JSON(runId, runId_);
       DARABONBA_PTR_TO_JSON(type, type_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(attachments, attachments_);
       DARABONBA_PTR_FROM_JSON(commands, commands_);
       DARABONBA_PTR_FROM_JSON(content, content_);
+      DARABONBA_PTR_FROM_JSON(modelId, modelId_);
       DARABONBA_PTR_FROM_JSON(resume, resume_);
       DARABONBA_PTR_FROM_JSON(runId, runId_);
       DARABONBA_PTR_FROM_JSON(type, type_);
@@ -89,11 +91,11 @@ namespace Models
 
 
     protected:
-      // The ID of the interrupt to be replied to. Obtain this value from `data.outcome.interrupts[].id` in the SSE `RUN_FINISHED` event or `data.outcome.interrupts[].id` in the `GetRun` response.
+      // The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.
       shared_ptr<string> interruptId_ {};
-      // The interrupt processing result. This parameter is required when `status` is set to `resolved` and must conform to the `responseSchema` of the corresponding interrupt. Do not provide this parameter when `status` is set to `cancelled`.
+      // The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.
       Darabonba::Json payload_ {};
-      // The reply method for the current interrupt. A value of `resolved` indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and `payload` must be provided. A value of `cancelled` indicates that the interrupt is canceled, and `payload` is not provided.
+      // The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).
       shared_ptr<string> status_ {};
     };
 
@@ -181,7 +183,7 @@ namespace Models
 
 
     protected:
-      // The parameter object corresponding to the command type. For a skill command, you must specify the skill to be executed by using `skillId`. The `name` parameter is optional and is used only to save a snapshot of the display name. It is not used for execution or authorization checks. For a compact command, omit this object.
+      // The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.
       shared_ptr<Commands::Payload> payload_ {};
       // The command type.
       shared_ptr<string> type_ {};
@@ -254,7 +256,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->attachments_ == nullptr
-        && this->commands_ == nullptr && this->content_ == nullptr && this->resume_ == nullptr && this->runId_ == nullptr && this->type_ == nullptr; };
+        && this->commands_ == nullptr && this->content_ == nullptr && this->modelId_ == nullptr && this->resume_ == nullptr && this->runId_ == nullptr
+        && this->type_ == nullptr; };
     // attachments Field Functions 
     bool hasAttachments() const { return this->attachments_ != nullptr;};
     void deleteAttachments() { this->attachments_ = nullptr;};
@@ -278,6 +281,13 @@ namespace Models
     void deleteContent() { this->content_ = nullptr;};
     inline string getContent() const { DARABONBA_PTR_GET_DEFAULT(content_, "") };
     inline SendMessageRequest& setContent(string content) { DARABONBA_PTR_SET_VALUE(content_, content) };
+
+
+    // modelId Field Functions 
+    bool hasModelId() const { return this->modelId_ != nullptr;};
+    void deleteModelId() { this->modelId_ = nullptr;};
+    inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+    inline SendMessageRequest& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
 
 
     // resume Field Functions 
@@ -306,15 +316,17 @@ namespace Models
   protected:
     // The list of attachments.
     shared_ptr<vector<SendMessageRequest::Attachments>> attachments_ {};
-    // The MESSAGE commands. A skill command must include `payload.skillId`. A compact command must be sent separately without a body or attachments.
+    // The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.
     shared_ptr<vector<SendMessageRequest::Commands>> commands_ {};
     // The message text in MESSAGE mode. This parameter cannot be empty. The type parameter can be omitted in this mode.
     shared_ptr<string> content_ {};
-    // The list of interrupt replies. This parameter is required when `type` is set to `RESUME`. You must reply to all pending interrupts at once. Each `interruptId` can appear only once.
+    // The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.
+    shared_ptr<string> modelId_ {};
+    // The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.
     shared_ptr<vector<SendMessageRequest::Resume>> resume_ {};
     // The ID of the active run to resubscribe to. This parameter is required in RECONNECT mode.
     shared_ptr<string> runId_ {};
-    // The request type. Valid values: `MESSAGE` (sends a message), `RESUME` (resumes a run), and `RECONNECT` (reconnects to a run). Default value: `MESSAGE`.
+    // The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.
     shared_ptr<string> type_ {};
   };
 

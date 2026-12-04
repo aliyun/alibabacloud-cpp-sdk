@@ -118,10 +118,6 @@ CreateSessionResponse Client::createSessionWithOptions(const CreateSessionReques
     body["title"] = request.getTitle();
   }
 
-  if (!!request.hasUiEnabled()) {
-    body["uiEnabled"] = request.getUiEnabled();
-  }
-
   map<string, string> realHeaders = {};
   if (!!headers.hasCommonHeaders()) {
     realHeaders = headers.getCommonHeaders();
@@ -302,9 +298,9 @@ GetRunResponse Client::getRun(const string &sessionId, const string &runId, cons
 }
 
 /**
- * @summary Queries the details of a session.
+ * @summary Queries a session.
  *
- * @description Queries the title, status, and pinning status of a specified session, as well as the ID and status of its most recent run.
+ * @description Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
  *
  * @param request GetSessionRequest
  * @param headers map
@@ -331,9 +327,9 @@ GetSessionResponse Client::getSessionWithOptions(const string &sessionId, const 
 }
 
 /**
- * @summary Queries the details of a session.
+ * @summary Queries a session.
  *
- * @description Queries the title, status, and pinning status of a specified session, as well as the ID and status of its most recent run.
+ * @description Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
  *
  * @param request GetSessionRequest
  * @return GetSessionResponse
@@ -347,7 +343,7 @@ GetSessionResponse Client::getSession(const string &sessionId, const GetSessionR
 /**
  * @summary Lists messages.
  *
- * @description Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+ * @description Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
  *
  * @param request ListMessagesRequest
  * @param headers map
@@ -390,7 +386,7 @@ ListMessagesResponse Client::listMessagesWithOptions(const string &sessionId, co
 /**
  * @summary Lists messages.
  *
- * @description Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+ * @description Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
  *
  * @param request ListMessagesRequest
  * @return ListMessagesResponse
@@ -402,9 +398,9 @@ ListMessagesResponse Client::listMessages(const string &sessionId, const ListMes
 }
 
 /**
- * @summary Lists sessions.
+ * @summary Lists the sessions.
  *
- * @description Performs a paged query for the list of sessions accessible to the current invoke identity. Use the returned nextToken for paging to retrieve the next page.
+ * @description Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
  *
  * @param request ListSessionsRequest
  * @param headers map
@@ -441,9 +437,9 @@ ListSessionsResponse Client::listSessionsWithOptions(const ListSessionsRequest &
 }
 
 /**
- * @summary Lists sessions.
+ * @summary Lists the sessions.
  *
- * @description Performs a paged query for the list of sessions accessible to the current invoke identity. Use the returned nextToken for paging to retrieve the next page.
+ * @description Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
  *
  * @param request ListSessionsRequest
  * @return ListSessionsResponse
@@ -457,7 +453,7 @@ ListSessionsResponse Client::listSessions(const ListSessionsRequest &request) {
 /**
  * @summary Sends a message.
  *
- * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+ * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
  *
  * @param request SendMessageRequest
  * @param headers SendMessageHeaders
@@ -477,6 +473,10 @@ FutureGenerator<SendMessageResponse> Client::sendMessageWithSSE(const string &se
 
   if (!!request.hasContent()) {
     body["content"] = request.getContent();
+  }
+
+  if (!!request.hasModelId()) {
+    body["modelId"] = request.getModelId();
   }
 
   if (!!request.hasResume()) {
@@ -535,7 +535,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 /**
  * @summary Sends a message.
  *
- * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+ * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
  *
  * @param request SendMessageRequest
  * @param headers SendMessageHeaders
@@ -555,6 +555,10 @@ SendMessageResponse Client::sendMessageWithOptions(const string &sessionId, cons
 
   if (!!request.hasContent()) {
     body["content"] = request.getContent();
+  }
+
+  if (!!request.hasModelId()) {
+    body["modelId"] = request.getModelId();
   }
 
   if (!!request.hasResume()) {
@@ -599,7 +603,7 @@ SendMessageResponse Client::sendMessageWithOptions(const string &sessionId, cons
 /**
  * @summary Sends a message.
  *
- * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+ * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
  *
  * @param request SendMessageRequest
  * @return SendMessageResponse
@@ -678,10 +682,6 @@ UpdateSessionResponse Client::updateSessionWithOptions(const string &sessionId, 
 
   if (!!request.hasTitle()) {
     body["title"] = request.getTitle();
-  }
-
-  if (!!request.hasUiEnabled()) {
-    body["uiEnabled"] = request.getUiEnabled();
   }
 
   map<string, string> realHeaders = {};

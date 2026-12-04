@@ -150,10 +150,12 @@ namespace Models
             public:
               friend void to_json(Darabonba::Json& j, const ApiCalls& obj) { 
                 DARABONBA_PTR_TO_JSON(action, action_);
+                DARABONBA_PTR_TO_JSON(command, command_);
                 DARABONBA_PTR_TO_JSON(description, description_);
               };
               friend void from_json(const Darabonba::Json& j, ApiCalls& obj) { 
                 DARABONBA_PTR_FROM_JSON(action, action_);
+                DARABONBA_PTR_FROM_JSON(command, command_);
                 DARABONBA_PTR_FROM_JSON(description, description_);
               };
               ApiCalls() = default ;
@@ -168,12 +170,19 @@ namespace Models
               virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
               virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
               virtual bool empty() const override { return this->action_ == nullptr
-        && this->description_ == nullptr; };
+        && this->command_ == nullptr && this->description_ == nullptr; };
               // action Field Functions 
               bool hasAction() const { return this->action_ != nullptr;};
               void deleteAction() { this->action_ = nullptr;};
               inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
               inline ApiCalls& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+              // command Field Functions 
+              bool hasCommand() const { return this->command_ != nullptr;};
+              void deleteCommand() { this->command_ = nullptr;};
+              inline string getCommand() const { DARABONBA_PTR_GET_DEFAULT(command_, "") };
+              inline ApiCalls& setCommand(string command) { DARABONBA_PTR_SET_VALUE(command_, command) };
 
 
               // description Field Functions 
@@ -186,6 +195,8 @@ namespace Models
             protected:
               // The API name.
               shared_ptr<string> action_ {};
+              // The original command pending approval.
+              shared_ptr<string> command_ {};
               // The operation description.
               shared_ptr<string> description_ {};
             };
@@ -243,7 +254,7 @@ namespace Models
             shared_ptr<string> approvalId_ {};
             // The approval URL.
             shared_ptr<string> approvalUrl_ {};
-            // Indicates whether it can be canceled.
+            // Indicates whether it can be cancelled.
             shared_ptr<bool> cancellable_ {};
             // The change summary.
             shared_ptr<string> changeDigest_ {};
@@ -327,13 +338,9 @@ namespace Models
           shared_ptr<string> message_ {};
           // The extended information.
           Darabonba::Json metadata_ {};
-          // The interrupt reason. Valid values:
-          // - `tool_call`: Tool invocation requires handling.
-          // - `input_required`: User input is required.
-          // - `confirmation`: Confirmation is required.
-          // - `out_of_band_approval`: Waiting for out-of-band approval.
+          // The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
           shared_ptr<string> reason_ {};
-          // The JSON schema that the payload must conform to when resuming this interrupt.
+          // The JSON schema that the payload must conform to when resuming the interrupt.
           Darabonba::Json responseSchema_ {};
           // The tool invocation ID.
           shared_ptr<string> toolCallId_ {};
@@ -360,9 +367,7 @@ namespace Models
       protected:
         // The list of interrupts.
         shared_ptr<vector<Outcome::Interrupts>> interrupts_ {};
-        // The outcome type. Valid values:
-        // - `success`: Successfully completed.
-        // - `interrupt`: Waiting for interrupt handling.
+        // The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
         shared_ptr<string> type_ {};
       };
 
@@ -413,7 +418,7 @@ namespace Models
 
 
     protected:
-      // The creation time of the run, in ISO 8601 format.
+      // The time when the run was created, in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
       // The run outcome.
       shared_ptr<Data::Outcome> outcome_ {};
@@ -421,16 +426,9 @@ namespace Models
       shared_ptr<string> runId_ {};
       // The session ID.
       shared_ptr<string> sessionId_ {};
-      // The run status. Valid values:
-      // - `PENDING`: Pending execution.
-      // - `RUNNING`: Running.
-      // - `WAITING_USER`: Waiting for interrupt handling.
-      // - `COMPLETED`: Completed.
-      // - `FAILED`: Failed.
-      // - `CANCELLED`: Canceled.
-      // - `REJECTED`: Rejected.
+      // The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
       shared_ptr<string> status_ {};
-      // The last update time of the run, in ISO 8601 format.
+      // The time when the run was last updated, in ISO 8601 format.
       shared_ptr<string> updatedAt_ {};
     };
 

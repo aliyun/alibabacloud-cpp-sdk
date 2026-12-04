@@ -131,9 +131,9 @@ namespace OpenAgent20260801
       Models::GetRunResponse getRun(const string &sessionId, const string &runId, const Models::GetRunRequest &request);
 
       /**
-       * @summary Queries the details of a session.
+       * @summary Queries a session.
        *
-       * @description Queries the title, status, and pinning status of a specified session, as well as the ID and status of its most recent run.
+       * @description Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
        *
        * @param request GetSessionRequest
        * @param headers map
@@ -143,9 +143,9 @@ namespace OpenAgent20260801
       Models::GetSessionResponse getSessionWithOptions(const string &sessionId, const Models::GetSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a session.
+       * @summary Queries a session.
        *
-       * @description Queries the title, status, and pinning status of a specified session, as well as the ID and status of its most recent run.
+       * @description Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
        *
        * @param request GetSessionRequest
        * @return GetSessionResponse
@@ -155,7 +155,7 @@ namespace OpenAgent20260801
       /**
        * @summary Lists messages.
        *
-       * @description Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+       * @description Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
        *
        * @param request ListMessagesRequest
        * @param headers map
@@ -167,7 +167,7 @@ namespace OpenAgent20260801
       /**
        * @summary Lists messages.
        *
-       * @description Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+       * @description Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
        *
        * @param request ListMessagesRequest
        * @return ListMessagesResponse
@@ -175,9 +175,9 @@ namespace OpenAgent20260801
       Models::ListMessagesResponse listMessages(const string &sessionId, const Models::ListMessagesRequest &request);
 
       /**
-       * @summary Lists sessions.
+       * @summary Lists the sessions.
        *
-       * @description Performs a paged query for the list of sessions accessible to the current invoke identity. Use the returned nextToken for paging to retrieve the next page.
+       * @description Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
        *
        * @param request ListSessionsRequest
        * @param headers map
@@ -187,9 +187,9 @@ namespace OpenAgent20260801
       Models::ListSessionsResponse listSessionsWithOptions(const Models::ListSessionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists sessions.
+       * @summary Lists the sessions.
        *
-       * @description Performs a paged query for the list of sessions accessible to the current invoke identity. Use the returned nextToken for paging to retrieve the next page.
+       * @description Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
        *
        * @param request ListSessionsRequest
        * @return ListSessionsResponse
@@ -199,7 +199,7 @@ namespace OpenAgent20260801
       /**
        * @summary Sends a message.
        *
-       * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+       * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
        *
        * @param request SendMessageRequest
        * @param headers SendMessageHeaders
@@ -211,7 +211,7 @@ namespace OpenAgent20260801
       /**
        * @summary Sends a message.
        *
-       * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+       * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
        *
        * @param request SendMessageRequest
        * @param headers SendMessageHeaders
@@ -223,7 +223,7 @@ namespace OpenAgent20260801
       /**
        * @summary Sends a message.
        *
-       * @description Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+       * @description Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
        *
        * @param request SendMessageRequest
        * @return SendMessageResponse

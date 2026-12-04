@@ -37,12 +37,14 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(contextUsage, contextUsage_);
         DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
         DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
         DARABONBA_PTR_TO_JSON(timeline, timeline_);
         DARABONBA_PTR_TO_JSON(total, total_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(contextUsage, contextUsage_);
         DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
         DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
         DARABONBA_PTR_FROM_JSON(timeline, timeline_);
@@ -238,11 +240,11 @@ namespace Models
             shared_ptr<string> encryptedValue_ {};
             // The information about the function to be executed.
             shared_ptr<ToolCalls::Function> function_ {};
-            // The ID of the tool invocation.
+            // The tool invocation ID.
             shared_ptr<string> id_ {};
             // The extended metadata of the tool invocation.
             Darabonba::Json metadata_ {};
-            // The type of the tool invocation. The value is fixed to `function`.
+            // The type of the tool invocation. The value is fixed as `function`.
             shared_ptr<string> type_ {};
           };
 
@@ -322,7 +324,7 @@ namespace Models
             protected:
               // The ID of the processed interrupt.
               shared_ptr<string> interruptId_ {};
-              // The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.
+              // The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
               Darabonba::Json payload_ {};
               // The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
               shared_ptr<string> status_ {};
@@ -458,10 +460,12 @@ namespace Models
                 public:
                   friend void to_json(Darabonba::Json& j, const ApiCalls& obj) { 
                     DARABONBA_PTR_TO_JSON(action, action_);
+                    DARABONBA_PTR_TO_JSON(command, command_);
                     DARABONBA_PTR_TO_JSON(description, description_);
                   };
                   friend void from_json(const Darabonba::Json& j, ApiCalls& obj) { 
                     DARABONBA_PTR_FROM_JSON(action, action_);
+                    DARABONBA_PTR_FROM_JSON(command, command_);
                     DARABONBA_PTR_FROM_JSON(description, description_);
                   };
                   ApiCalls() = default ;
@@ -476,12 +480,19 @@ namespace Models
                   virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
                   virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
                   virtual bool empty() const override { return this->action_ == nullptr
-        && this->description_ == nullptr; };
+        && this->command_ == nullptr && this->description_ == nullptr; };
                   // action Field Functions 
                   bool hasAction() const { return this->action_ != nullptr;};
                   void deleteAction() { this->action_ = nullptr;};
                   inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
                   inline ApiCalls& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+                  // command Field Functions 
+                  bool hasCommand() const { return this->command_ != nullptr;};
+                  void deleteCommand() { this->command_ = nullptr;};
+                  inline string getCommand() const { DARABONBA_PTR_GET_DEFAULT(command_, "") };
+                  inline ApiCalls& setCommand(string command) { DARABONBA_PTR_SET_VALUE(command_, command) };
 
 
                   // description Field Functions 
@@ -494,6 +505,8 @@ namespace Models
                 protected:
                   // The name of the API action.
                   shared_ptr<string> action_ {};
+                  // 待审批的命令原文
+                  shared_ptr<string> command_ {};
                   // The description of the operation pending approval.
                   shared_ptr<string> description_ {};
                 };
@@ -547,11 +560,11 @@ namespace Models
               protected:
                 // The list of API operations that require approval.
                 shared_ptr<vector<Data::ApiCalls>> apiCalls_ {};
-                // The ID of the associated approval ticket.
+                // The ID of the associated approval request.
                 shared_ptr<string> approvalId_ {};
                 // The URL of the approval page. The example URL cannot be used for actual approval.
                 shared_ptr<string> approvalUrl_ {};
-                // Indicates whether the approval can be canceled.
+                // Specifies whether the approval can be canceled.
                 shared_ptr<bool> cancellable_ {};
                 // The digest identifier of the change pending approval.
                 shared_ptr<string> changeDigest_ {};
@@ -629,13 +642,13 @@ namespace Models
               shared_ptr<Interrupts::Data> data_ {};
               // The expiration time of the interrupt, in RFC 3339 format.
               shared_ptr<string> expiresAt_ {};
-              // The ID of the interrupt.
+              // The interrupt ID.
               shared_ptr<string> id_ {};
               // The interrupt prompt displayed to the user.
               shared_ptr<string> message_ {};
               // The extended metadata of the interrupt.
               Darabonba::Json metadata_ {};
-              // The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+              // The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
               shared_ptr<string> reason_ {};
               // The JSON schema that the resume result payload must follow.
               Darabonba::Json responseSchema_ {};
@@ -664,7 +677,7 @@ namespace Models
           protected:
             // The list of historical interrupts.
             shared_ptr<vector<InterruptOutcome::Interrupts>> interrupts_ {};
-            // The type of the interrupt result. The value is fixed to `interrupt`.
+            // The type of the interrupt result. The value is fixed as `interrupt`.
             shared_ptr<string> type_ {};
           };
 
@@ -775,7 +788,7 @@ namespace Models
           shared_ptr<string> encryptedValue_ {};
           // The error description when the tool execution fails.
           shared_ptr<string> error_ {};
-          // The ID of the message.
+          // The message ID.
           shared_ptr<string> id_ {};
           // The result information of the historical interrupt.
           shared_ptr<Message::InterruptOutcome> interruptOutcome_ {};
@@ -818,8 +831,151 @@ namespace Models
         shared_ptr<string> runId_ {};
       };
 
-      virtual bool empty() const override { return this->nextToken_ == nullptr
-        && this->sessionId_ == nullptr && this->timeline_ == nullptr && this->total_ == nullptr; };
+      class ContextUsage : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ContextUsage& obj) { 
+          DARABONBA_PTR_TO_JSON(limit, limit_);
+          DARABONBA_PTR_TO_JSON(runId, runId_);
+          DARABONBA_PTR_TO_JSON(unit, unit_);
+          DARABONBA_PTR_TO_JSON(used, used_);
+          DARABONBA_PTR_TO_JSON(usedPercentage, usedPercentage_);
+          DARABONBA_PTR_TO_JSON(version, version_);
+        };
+        friend void from_json(const Darabonba::Json& j, ContextUsage& obj) { 
+          DARABONBA_PTR_FROM_JSON(limit, limit_);
+          DARABONBA_PTR_FROM_JSON(runId, runId_);
+          DARABONBA_PTR_FROM_JSON(unit, unit_);
+          DARABONBA_PTR_FROM_JSON(used, used_);
+          DARABONBA_PTR_FROM_JSON(usedPercentage, usedPercentage_);
+          DARABONBA_PTR_FROM_JSON(version, version_);
+        };
+        ContextUsage() = default ;
+        ContextUsage(const ContextUsage &) = default ;
+        ContextUsage(ContextUsage &&) = default ;
+        ContextUsage(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ContextUsage() = default ;
+        ContextUsage& operator=(const ContextUsage &) = default ;
+        ContextUsage& operator=(ContextUsage &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Version : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Version& obj) { 
+            DARABONBA_PTR_TO_JSON(observation, observation_);
+            DARABONBA_PTR_TO_JSON(run, run_);
+          };
+          friend void from_json(const Darabonba::Json& j, Version& obj) { 
+            DARABONBA_PTR_FROM_JSON(observation, observation_);
+            DARABONBA_PTR_FROM_JSON(run, run_);
+          };
+          Version() = default ;
+          Version(const Version &) = default ;
+          Version(Version &&) = default ;
+          Version(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Version() = default ;
+          Version& operator=(const Version &) = default ;
+          Version& operator=(Version &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->observation_ == nullptr
+        && this->run_ == nullptr; };
+          // observation Field Functions 
+          bool hasObservation() const { return this->observation_ != nullptr;};
+          void deleteObservation() { this->observation_ = nullptr;};
+          inline int64_t getObservation() const { DARABONBA_PTR_GET_DEFAULT(observation_, 0L) };
+          inline Version& setObservation(int64_t observation) { DARABONBA_PTR_SET_VALUE(observation_, observation) };
+
+
+          // run Field Functions 
+          bool hasRun() const { return this->run_ != nullptr;};
+          void deleteRun() { this->run_ = nullptr;};
+          inline int64_t getRun() const { DARABONBA_PTR_GET_DEFAULT(run_, 0L) };
+          inline Version& setRun(int64_t run) { DARABONBA_PTR_SET_VALUE(run_, run) };
+
+
+        protected:
+          // The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.
+          shared_ptr<int64_t> observation_ {};
+          // The run version sequence number, which is used to compare the order of capacity snapshots across different runs.
+          shared_ptr<int64_t> run_ {};
+        };
+
+        virtual bool empty() const override { return this->limit_ == nullptr
+        && this->runId_ == nullptr && this->unit_ == nullptr && this->used_ == nullptr && this->usedPercentage_ == nullptr && this->version_ == nullptr; };
+        // limit Field Functions 
+        bool hasLimit() const { return this->limit_ != nullptr;};
+        void deleteLimit() { this->limit_ = nullptr;};
+        inline int64_t getLimit() const { DARABONBA_PTR_GET_DEFAULT(limit_, 0L) };
+        inline ContextUsage& setLimit(int64_t limit) { DARABONBA_PTR_SET_VALUE(limit_, limit) };
+
+
+        // runId Field Functions 
+        bool hasRunId() const { return this->runId_ != nullptr;};
+        void deleteRunId() { this->runId_ = nullptr;};
+        inline string getRunId() const { DARABONBA_PTR_GET_DEFAULT(runId_, "") };
+        inline ContextUsage& setRunId(string runId) { DARABONBA_PTR_SET_VALUE(runId_, runId) };
+
+
+        // unit Field Functions 
+        bool hasUnit() const { return this->unit_ != nullptr;};
+        void deleteUnit() { this->unit_ = nullptr;};
+        inline string getUnit() const { DARABONBA_PTR_GET_DEFAULT(unit_, "") };
+        inline ContextUsage& setUnit(string unit) { DARABONBA_PTR_SET_VALUE(unit_, unit) };
+
+
+        // used Field Functions 
+        bool hasUsed() const { return this->used_ != nullptr;};
+        void deleteUsed() { this->used_ = nullptr;};
+        inline int64_t getUsed() const { DARABONBA_PTR_GET_DEFAULT(used_, 0L) };
+        inline ContextUsage& setUsed(int64_t used) { DARABONBA_PTR_SET_VALUE(used_, used) };
+
+
+        // usedPercentage Field Functions 
+        bool hasUsedPercentage() const { return this->usedPercentage_ != nullptr;};
+        void deleteUsedPercentage() { this->usedPercentage_ = nullptr;};
+        inline double getUsedPercentage() const { DARABONBA_PTR_GET_DEFAULT(usedPercentage_, 0.0) };
+        inline ContextUsage& setUsedPercentage(double usedPercentage) { DARABONBA_PTR_SET_VALUE(usedPercentage_, usedPercentage) };
+
+
+        // version Field Functions 
+        bool hasVersion() const { return this->version_ != nullptr;};
+        void deleteVersion() { this->version_ = nullptr;};
+        inline const ContextUsage::Version & getVersion() const { DARABONBA_PTR_GET_CONST(version_, ContextUsage::Version) };
+        inline ContextUsage::Version getVersion() { DARABONBA_PTR_GET(version_, ContextUsage::Version) };
+        inline ContextUsage& setVersion(const ContextUsage::Version & version) { DARABONBA_PTR_SET_VALUE(version_, version) };
+        inline ContextUsage& setVersion(ContextUsage::Version && version) { DARABONBA_PTR_SET_RVALUE(version_, version) };
+
+
+      protected:
+        // The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.
+        shared_ptr<int64_t> limit_ {};
+        // The ID of the run to which the context capacity snapshot belongs.
+        shared_ptr<string> runId_ {};
+        // The unit. The value is fixed as token.
+        shared_ptr<string> unit_ {};
+        // The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
+        shared_ptr<int64_t> used_ {};
+        // The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+        shared_ptr<double> usedPercentage_ {};
+        // The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+        shared_ptr<ContextUsage::Version> version_ {};
+      };
+
+      virtual bool empty() const override { return this->contextUsage_ == nullptr
+        && this->nextToken_ == nullptr && this->sessionId_ == nullptr && this->timeline_ == nullptr && this->total_ == nullptr; };
+      // contextUsage Field Functions 
+      bool hasContextUsage() const { return this->contextUsage_ != nullptr;};
+      void deleteContextUsage() { this->contextUsage_ = nullptr;};
+      inline const Data::ContextUsage & getContextUsage() const { DARABONBA_PTR_GET_CONST(contextUsage_, Data::ContextUsage) };
+      inline Data::ContextUsage getContextUsage() { DARABONBA_PTR_GET(contextUsage_, Data::ContextUsage) };
+      inline Data& setContextUsage(const Data::ContextUsage & contextUsage) { DARABONBA_PTR_SET_VALUE(contextUsage_, contextUsage) };
+      inline Data& setContextUsage(Data::ContextUsage && contextUsage) { DARABONBA_PTR_SET_RVALUE(contextUsage_, contextUsage) };
+
+
       // nextToken Field Functions 
       bool hasNextToken() const { return this->nextToken_ != nullptr;};
       void deleteNextToken() { this->nextToken_ = nullptr;};
@@ -851,6 +1007,8 @@ namespace Models
 
 
     protected:
+      // The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+      shared_ptr<Data::ContextUsage> contextUsage_ {};
       // The pagination token for the next page. A value of null indicates that no more data is available.
       shared_ptr<string> nextToken_ {};
       // The ID of the session to which the messages belong.
@@ -889,7 +1047,7 @@ namespace Models
   protected:
     // The message history and pagination information.
     shared_ptr<ListMessagesResponseBody::Data> data_ {};
-    // The ID of the request. You can use the ID to locate and troubleshoot issues.
+    // The request ID, which is used to locate and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. A value of true indicates success.
     shared_ptr<bool> success_ {};
