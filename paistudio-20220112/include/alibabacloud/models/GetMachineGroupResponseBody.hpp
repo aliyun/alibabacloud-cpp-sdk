@@ -222,9 +222,9 @@ namespace Models
     shared_ptr<string> orderInstanceId_ {};
     // The PAI resource ID.
     shared_ptr<string> PAIResourceID_ {};
-    // The billing type.
+    // The billing method.
     shared_ptr<string> payType_ {};
-    // The pricing cycle.
+    // The billing cycle.
     shared_ptr<string> pricingCycle_ {};
     // The region ID.
     shared_ptr<string> regionID_ {};

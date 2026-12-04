@@ -302,9 +302,9 @@ namespace Models
     shared_ptr<string> description_ {};
     // The GPU type.
     shared_ptr<string> GPUType_ {};
-    // The time when the quota was created, in ISO 8601 format and UTC time zone.
+    // The time when the quota was created, in ISO 8601 format and UTC.
     shared_ptr<string> gmtCreatedTime_ {};
-    // The time when the quota was last modified, in ISO 8601 format and UTC time zone.
+    // The time when the quota was last modified, in ISO 8601 format and UTC.
     shared_ptr<string> gmtModifiedTime_ {};
     // The list of high-performance network zones.
     shared_ptr<vector<string>> hyperZones_ {};
@@ -318,7 +318,7 @@ namespace Models
     shared_ptr<string> parentQuotaId_ {};
     // The queuing strategy for tasks in the quota.
     shared_ptr<string> queueStrategy_ {};
-    // The specifications and status of the cluster composed of resources in the quota.
+    // The specifications and status of the cluster composed of resources within the quota.
     shared_ptr<QuotaCluster> quotaCluster_ {};
     // The configuration of the quota:
     // 
@@ -340,15 +340,15 @@ namespace Models
     shared_ptr<string> reasonMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group information corresponding to the resource quota.
+    // The resource groups associated with the resource quota.
     shared_ptr<vector<string>> resourceGroupIds_ {};
     // The resource type of the quota.
     shared_ptr<string> resourceType_ {};
     // The status of the quota.
     shared_ptr<string> status_ {};
-    // The list of sub-quotas of the quota.
+    // The list of sub-quotas under the quota.
     shared_ptr<vector<QuotaIdName>> subQuotas_ {};
-    // The version information. This parameter takes effect when the resource type is ECS.
+    // The version information. This takes effect when the resource type is ECS.
     shared_ptr<string> version_ {};
     // The workspaces associated with the quota.
     shared_ptr<vector<WorkspaceIdName>> workspaces_ {};

@@ -16,11 +16,13 @@ namespace Models
   class ListNodeTypesResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListNodeTypesResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(HyperNodeTypes, hyperNodeTypes_);
       DARABONBA_PTR_TO_JSON(NodeTypes, nodeTypes_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(Statistics, statistics_);
     };
     friend void from_json(const Darabonba::Json& j, ListNodeTypesResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(HyperNodeTypes, hyperNodeTypes_);
       DARABONBA_PTR_FROM_JSON(NodeTypes, nodeTypes_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(Statistics, statistics_);
@@ -36,8 +38,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->nodeTypes_ == nullptr
-        && this->requestId_ == nullptr && this->statistics_ == nullptr; };
+    virtual bool empty() const override { return this->hyperNodeTypes_ == nullptr
+        && this->nodeTypes_ == nullptr && this->requestId_ == nullptr && this->statistics_ == nullptr; };
+    // hyperNodeTypes Field Functions 
+    bool hasHyperNodeTypes() const { return this->hyperNodeTypes_ != nullptr;};
+    void deleteHyperNodeTypes() { this->hyperNodeTypes_ = nullptr;};
+    inline const vector<NodeType> & getHyperNodeTypes() const { DARABONBA_PTR_GET_CONST(hyperNodeTypes_, vector<NodeType>) };
+    inline vector<NodeType> getHyperNodeTypes() { DARABONBA_PTR_GET(hyperNodeTypes_, vector<NodeType>) };
+    inline ListNodeTypesResponseBody& setHyperNodeTypes(const vector<NodeType> & hyperNodeTypes) { DARABONBA_PTR_SET_VALUE(hyperNodeTypes_, hyperNodeTypes) };
+    inline ListNodeTypesResponseBody& setHyperNodeTypes(vector<NodeType> && hyperNodeTypes) { DARABONBA_PTR_SET_RVALUE(hyperNodeTypes_, hyperNodeTypes) };
+
+
     // nodeTypes Field Functions 
     bool hasNodeTypes() const { return this->nodeTypes_ != nullptr;};
     void deleteNodeTypes() { this->nodeTypes_ = nullptr;};
@@ -64,11 +75,13 @@ namespace Models
 
 
   protected:
-    // A collection of node types.
+    // The collection of resource hypernode specifications.
+    shared_ptr<vector<NodeType>> hyperNodeTypes_ {};
+    // The collection of resource node specifications.
     shared_ptr<vector<NodeType>> nodeTypes_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Statistics for the node types that match the filter criteria.
+    // The node statistics information for the specification under the specified filter conditions.
     shared_ptr<vector<NodeTypeStatistic>> statistics_ {};
   };
 

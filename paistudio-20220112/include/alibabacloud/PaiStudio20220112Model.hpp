@@ -218,6 +218,9 @@
 #include <alibabacloud/models/ListResourceGroupsRequest.hpp>
 #include <alibabacloud/models/ListResourceGroupsResponseBody.hpp>
 #include <alibabacloud/models/ListResourceGroupsResponse.hpp>
+#include <alibabacloud/models/ListStorageAccessPointsRequest.hpp>
+#include <alibabacloud/models/ListStorageAccessPointsResponseBody.hpp>
+#include <alibabacloud/models/ListStorageAccessPointsResponse.hpp>
 #include <alibabacloud/models/ListTagResourcesRequest.hpp>
 #include <alibabacloud/models/ListTagResourcesShrinkRequest.hpp>
 #include <alibabacloud/models/ListTagResourcesResponseBody.hpp>

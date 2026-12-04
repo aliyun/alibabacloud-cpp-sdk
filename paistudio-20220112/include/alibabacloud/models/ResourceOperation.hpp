@@ -158,33 +158,33 @@ namespace Models
 
 
   protected:
-    // The ID of the creator of the resource change.
+    // The resource change initiator ID.
     shared_ptr<string> creatorId_ {};
-    // The time when the resource change was created.
+    // The resource change creation time.
     shared_ptr<string> gmtCreatedTime_ {};
-    // The time when the resource change ended.
+    // The resource change end time.
     shared_ptr<string> gmtEndTime_ {};
-    // The time when the resource change was updated.
+    // The resource change update time.
     shared_ptr<string> gmtModifiedTime_ {};
-    // The time when the resource change started.
+    // The resource change start time.
     shared_ptr<string> gmtStartTime_ {};
-    // The object ID of the resource change.
+    // The resource change object ID.
     shared_ptr<string> objectId_ {};
-    // The object type of the resource change.
+    // The resource change object type.
     shared_ptr<string> objectType_ {};
-    // The description of the resource change.
+    // The resource change description.
     shared_ptr<string> operationDescription_ {};
     // The resource change ID.
     shared_ptr<string> operationId_ {};
-    // The details of the resource change.
+    // The resource change details.
     shared_ptr<string> operationSpecJson_ {};
-    // The type of the resource change.
+    // The resource change type.
     shared_ptr<string> operationType_ {};
     // The error code.
     shared_ptr<string> reasonCode_ {};
     // The error message.
     shared_ptr<string> reasonMessage_ {};
-    // The status of the resource change.
+    // The resource change status.
     shared_ptr<string> status_ {};
   };
 

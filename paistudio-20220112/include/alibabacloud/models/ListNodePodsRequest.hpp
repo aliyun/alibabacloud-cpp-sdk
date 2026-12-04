@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The GPU index number.
+    // The GPU indexes.
     shared_ptr<string> GPUIndexes_ {};
-    // The resource type used by the pod.
+    // The type of resources used by the pod.
     shared_ptr<string> oversoldTypes_ {};
     // The ID of the resource group to which the node belongs.
     // 

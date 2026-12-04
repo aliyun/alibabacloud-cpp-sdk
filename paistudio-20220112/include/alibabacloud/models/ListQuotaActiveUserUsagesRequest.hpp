@@ -116,13 +116,13 @@ namespace Models
     // - desc: Descending order.
     // - asc: Ascending order.
     shared_ptr<string> order_ {};
-    // The page number of the page to return. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Specifies whether to view only the resource usage in the current quota.
     shared_ptr<bool> selfOnly_ {};
-    // The name of the field by which to sort the response. Valid values:
+    // The field by which to sort the returned results. Valid values:
     // - QuotaId
     // - SubmittedCPU
     // - SubmittedMemory
@@ -136,7 +136,7 @@ namespace Models
     shared_ptr<string> userId_ {};
     // The username of the user whose resource usage you want to query.
     shared_ptr<string> username_ {};
-    // The number of workloads.
+    // The number of tasks.
     shared_ptr<int32_t> workloadCount_ {};
     // The workspace ID.
     shared_ptr<string> workspaceId_ {};

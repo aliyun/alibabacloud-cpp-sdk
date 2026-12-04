@@ -78,7 +78,7 @@ namespace Models
     shared_ptr<vector<QuotaUser>> quotaUserUsages_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The number of instances that match the filter conditions.
+    // The number of instances that meet the filter conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

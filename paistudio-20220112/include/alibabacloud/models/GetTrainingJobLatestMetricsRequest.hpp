@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the metric.
+    // The names of the metrics.
     shared_ptr<string> names_ {};
   };
 

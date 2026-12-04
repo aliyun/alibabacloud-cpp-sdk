@@ -261,11 +261,11 @@ namespace Models
     shared_ptr<string> nodeStatus_ {};
     // The GPU type.
     shared_ptr<string> nodeType_ {};
-    // The used CPU.
+    // The requested CPU.
     shared_ptr<int64_t> requestCPU_ {};
-    // The used GPU.
+    // The requested GPU.
     shared_ptr<int64_t> requestGPU_ {};
-    // The used memory.
+    // The requested memory.
     shared_ptr<int64_t> requestMemory_ {};
     // The node tasks.
     Darabonba::Json taskIdMap_ {};

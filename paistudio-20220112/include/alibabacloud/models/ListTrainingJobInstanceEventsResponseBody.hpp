@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // List of events.
+    // The list of events.
     shared_ptr<vector<string>> events_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Total number of events.
+    // The total number of events.
     shared_ptr<string> totalCount_ {};
   };
 

@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // End time in UTC, in ISO 8601 format. If empty, defaults to the current time.
+    // The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> endTime_ {};
-    // Page number.
+    // The page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // Number of items per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
-    // Start time in UTC, in ISO 8601 format. If empty, defaults to the training job start time.
+    // The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> startTime_ {};

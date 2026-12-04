@@ -248,15 +248,15 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The ID of the control plane cluster.
     shared_ptr<string> controlPlaneClusterId_ {};
-    // The default driver version of the resource quota.
+    // The default driver version for the resource quota.
     shared_ptr<string> defaultGPUDriver_ {};
     // Specifies whether GPU sharing is enabled.
     shared_ptr<bool> enableGPUShare_ {};
-    // Specifies whether sub-quota resources can be preempted.
+    // Specifies whether subquota resources can be preempted.
     shared_ptr<bool> enablePreemptSubquotaWorkloads_ {};
-    // Specifies whether guaranteed resource preemption for the current quota is enabled.
+    // Specifies whether guaranteed resource preemption within the quota is enabled.
     shared_ptr<bool> enableSelfQuotaPreemption_ {};
-    // Specifies whether sub-quota resources can be preempted.
+    // Specifies whether subquota resources can be preempted.
     shared_ptr<bool> enableSubQuotaPreemption_ {};
     // The elastic network interface controller (NIC) cache configuration.
     shared_ptr<EniCacheConfig> eniCacheConfig_ {};
@@ -268,15 +268,15 @@ namespace Models
     shared_ptr<vector<WorkspaceSpecs>> resourceSpecs_ {};
     // The sandbox cache configuration.
     shared_ptr<SandboxCacheConfig> sandboxCacheConfig_ {};
-    // The self-quota preemption configuration.
+    // The preemption configuration for the current quota.
     shared_ptr<SelfQuotaPreemptionConfig> selfQuotaPreemptionConfig_ {};
-    // The sub-quota task preemption configuration.
+    // The subquota workload preemption configuration.
     shared_ptr<SubQuotaPreemptionConfig> subQuotaPreemptionConfig_ {};
     // The driver versions supported by the resource quota.
     shared_ptr<vector<string>> supportGPUDrivers_ {};
     // Specifies whether RDMA is supported.
     shared_ptr<bool> supportRDMA_ {};
-    // The scenarios of the resource quota.
+    // The scenarios for the resource quota.
     shared_ptr<string> useCase_ {};
     // The user VPC information.
     shared_ptr<UserVpc> userVpc_ {};

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The resource quota ID.
+    // The ID of the resource quota.
     shared_ptr<string> quotaId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

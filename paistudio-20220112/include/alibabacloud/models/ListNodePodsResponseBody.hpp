@@ -52,7 +52,7 @@ namespace Models
 
 
   protected:
-    // The node pod information.
+    // **Node pod information**
     shared_ptr<vector<NodePodInfo>> nodePodInfos_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

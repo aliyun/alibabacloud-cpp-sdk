@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<ForwardInfo> defaultForwardInfo_ {};
     // The default routing. Valid values:
     // - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-    // - eth1: uses the user\\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
+    // - eth1: uses the user\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
     shared_ptr<string> defaultRoute_ {};
     // The secondary CIDR blocks.
     shared_ptr<vector<string>> extendedCIDRs_ {};

@@ -147,8 +147,8 @@ namespace Models
     // The name of the resource group.
     shared_ptr<string> name_ {};
     // The sort order. Valid values:
-    // - desc: descending order.
-    // - asc: ascending order.
+    // - desc: descending order
+    // - asc: ascending order
     shared_ptr<string> order_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
@@ -158,8 +158,8 @@ namespace Models
     shared_ptr<string> resourceGroupIDs_ {};
     // The list of resource types. Valid values:
     // 
-    // - ECS: general compute resources.
-    // - Lingjun: Lingjun AI compute resources.
+    // - ECS: general compute resources
+    // - Lingjun: Lingjun AI compute resources
     shared_ptr<string> resourceType_ {};
     // Specifies whether to return all results.
     shared_ptr<bool> showAll_ {};

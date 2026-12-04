@@ -93,7 +93,7 @@ namespace Models
 
 
       protected:
-        // The UTC time in ISO 8601 format.
+        // The time in UTC. The time is in the ISO 8601 format.
         shared_ptr<string> time_ {};
         // The metric value.
         shared_ptr<double> value_ {};
@@ -129,7 +129,7 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The list of instance monitoring metrics.
       shared_ptr<vector<InstanceMetrics::Metrics>> metrics_ {};
-      // The node name.
+      // The name of the node.
       shared_ptr<string> nodeName_ {};
     };
 
@@ -152,9 +152,9 @@ namespace Models
 
 
   protected:
-    // The list of all monitoring metrics that match the filter conditions.
+    // The list of all monitoring metrics that meet the filter conditions.
     shared_ptr<vector<ListTrainingJobInstanceMetricsResponseBody::InstanceMetrics>> instanceMetrics_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

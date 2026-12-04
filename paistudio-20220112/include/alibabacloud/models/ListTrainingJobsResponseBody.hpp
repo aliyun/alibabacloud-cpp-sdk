@@ -296,7 +296,7 @@ namespace Models
 
 
       protected:
-        // The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.
+        // The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.
         shared_ptr<int64_t> maxRunningTimeInSeconds_ {};
       };
 
@@ -992,7 +992,7 @@ namespace Models
     protected:
       // The name of the algorithm.
       shared_ptr<string> algorithmName_ {};
-      // The algorithm provider.
+      // The provider of the algorithm.
       shared_ptr<string> algorithmProvider_ {};
       // The algorithm version.
       shared_ptr<string> algorithmVersion_ {};

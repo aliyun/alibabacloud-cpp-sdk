@@ -153,31 +153,31 @@ namespace Models
 
 
   protected:
-    // Specifies whether the task is scheduled.
+    // The scheduling status of the task.
     shared_ptr<string> isScheduled_ {};
-    // The task priority.
+    // The priority of the task.
     shared_ptr<int32_t> priority_ {};
-    // The information about the queue where the task resides.
+    // The information about the queue to which the task belongs.
     shared_ptr<vector<QueueMeta>> queueMetas_ {};
-    // The ID of the Alibaba Cloud account that created the task.
+    // The Alibaba Cloud account ID of the task creator.
     shared_ptr<string> tenantId_ {};
-    // The ID of the RAM user that created the task.
+    // The RAM user ID of the task creator.
     shared_ptr<string> userId_ {};
     // The username of the task creator.
     shared_ptr<string> userName_ {};
-    // The time when the task was created.
+    // The creation time of the task.
     shared_ptr<string> workloadCreatedTime_ {};
-    // The task ID.
+    // The ID of the task.
     shared_ptr<string> workloadId_ {};
-    // The task name.
+    // The name of the task.
     shared_ptr<string> workloadName_ {};
-    // The task status.
+    // The status of the task.
     shared_ptr<string> workloadStatus_ {};
-    // The task type.
+    // The type of the task.
     shared_ptr<string> workloadType_ {};
-    // The ID of the workspace where the task resides.
+    // The ID of the workspace to which the task belongs.
     shared_ptr<string> workspaceId_ {};
-    // The name of the workspace where the task resides.
+    // The name of the workspace to which the task belongs.
     shared_ptr<string> workspaceName_ {};
   };
 

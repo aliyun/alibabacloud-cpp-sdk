@@ -417,7 +417,7 @@ namespace Models
     shared_ptr<string> availabilityZone_ {};
     // The clique ID.
     shared_ptr<string> cliqueID_ {};
-    // The performance level (PL) of the cloud disk.
+    // The performance level of the cloud disk.
     shared_ptr<string> diskPL_ {};
     // Used together with ResourceGroupIds to display nodes in the resource group that are bound to specific quotas.
     shared_ptr<string> filterByQuotaId_ {};
@@ -451,11 +451,11 @@ namespace Models
     shared_ptr<string> orderInstanceIds_ {};
     // The order status of the node.
     shared_ptr<string> orderStatuses_ {};
-    // The page number. Pages start from page 1.
+    // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paged query. This parameter is used for paging.
+    // The number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // The billing method of the node order.
+    // The billing method of the node orders.
     shared_ptr<string> paymentType_ {};
     // The number of pods on the node.
     shared_ptr<int32_t> podNum_ {};
@@ -463,15 +463,11 @@ namespace Models
     shared_ptr<string> quotaId_ {};
     // The reason codes for the current status of the nodes.
     shared_ptr<string> reasonCodes_ {};
-    // The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or QuotaId.
-    // Constraints:
-    // 1. The user ID of the specified resource group must match the user ID of the request.
-    // 2. The resource groups in the list must be of the same type.
-    // 3. The VPCs associated with the resource groups in the list must be the same.
+    // The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
     shared_ptr<string> resourceGroupIds_ {};
     // The name of the resource group.
     shared_ptr<string> resourceGroupName_ {};
-    // The field based on which the results are sorted.
+    // The field by which to sort the results.
     shared_ptr<string> sortBy_ {};
     // Specifies whether to return resource usage information. This parameter takes effect only when QuotaId is specified.
     shared_ptr<bool> verbose_ {};

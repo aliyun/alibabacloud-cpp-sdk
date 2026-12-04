@@ -207,21 +207,21 @@ namespace Models
     shared_ptr<string> layoutMode_ {};
     // The sort order. Valid values: desc and asc.
     shared_ptr<string> order_ {};
-    // The number of the page to return. Minimum value: 1.
+    // The page number. Minimum value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page. Minimum value: 1.
     shared_ptr<int32_t> pageSize_ {};
     // Filters the results by ParentQuotaId.
     // 
-    // - If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.
+    // - If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.
     // 
-    // - If this parameter is left empty, all root quotas are listed.
+    // - If this parameter is left empty, all root quotas are returned.
     // 
-    // - If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.
+    // - If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.
     shared_ptr<string> parentQuotaId_ {};
-    // Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.
+    // Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.
     shared_ptr<string> quotaIds_ {};
-    // Filters the results by QuotaName. Fuzzy matching is supported.
+    // Filters the results by QuotaName. Fuzzy match is supported.
     shared_ptr<string> quotaName_ {};
     // The resource type of the quota. Valid values: Lingjun, ECS, and ACS. Default value: ECS.
     shared_ptr<string> resourceType_ {};
@@ -241,7 +241,7 @@ namespace Models
     // 
     // - GmtModifiedTime
     shared_ptr<string> sortBy_ {};
-    // Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.
+    // Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.
     shared_ptr<string> statuses_ {};
     // Specifies whether to display details. Valid values:
     // - true: Displays details.
@@ -249,7 +249,7 @@ namespace Models
     shared_ptr<bool> verbose_ {};
     // Filters the results by version information.
     shared_ptr<string> versions_ {};
-    // Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.
+    // Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.
     shared_ptr<string> workspaceIds_ {};
     // The name of the associated workspace.
     shared_ptr<string> workspaceName_ {};

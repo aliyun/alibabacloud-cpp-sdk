@@ -191,7 +191,7 @@ namespace Models
     shared_ptr<string> driver_ {};
     // Specifies whether to enable fault tolerance monitoring for the job.
     shared_ptr<bool> enableErrorMonitoringInAIMaster_ {};
-    // Specifies whether to enable OSS append writing.
+    // Specifies whether to run OSS append writes.
     shared_ptr<bool> enableOssAppend_ {};
     // Specifies whether to allow the job to use RDMA.
     shared_ptr<bool> enableRDMA_ {};
@@ -201,13 +201,13 @@ namespace Models
     shared_ptr<bool> enableTideResource_ {};
     // The user-specified configuration parameters for fault tolerance monitoring, such as whether to enable log hang-based detection.
     shared_ptr<string> errorMonitoringArgs_ {};
-    // The retention duration after the job ends, in minutes.
+    // The retention duration in minutes after the job is completed.
     shared_ptr<int32_t> jobReservedMinutes_ {};
-    // The retention policy after the job ends.
+    // The retention policy after the job is completed.
     shared_ptr<string> jobReservedPolicy_ {};
-    // The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.
+    // The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.
     shared_ptr<string> oversoldType_ {};
-    // The pipeline ID.
+    // The workflow ID.
     shared_ptr<string> pipelineId_ {};
     // The configuration parameters for computing power health checks.
     shared_ptr<string> sanityCheckArgs_ {};

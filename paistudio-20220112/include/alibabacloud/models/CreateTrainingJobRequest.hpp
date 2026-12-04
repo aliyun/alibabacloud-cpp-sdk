@@ -147,7 +147,7 @@ namespace Models
 
 
     protected:
-      // The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
+      // The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR block configuration.
       shared_ptr<vector<string>> extendedCIDRs_ {};
@@ -557,11 +557,11 @@ namespace Models
 
 
       protected:
-        // Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+        // Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
         shared_ptr<float> spotDiscountLimit_ {};
         // The preemption policy for the instance. Valid values:
         // - SpotWithPriceLimit: Sets a maximum price for the spot instance.
-        // - SpotAsPriceGo: The system automatically bids and follows the actual market price.
+        // - SpotAsPriceGo: The system automatically bids based on the current market price.
         shared_ptr<string> spotStrategy_ {};
       };
 
@@ -933,7 +933,7 @@ namespace Models
     shared_ptr<map<string, string>> environments_ {};
     // The associated experiment configuration for the training job.
     shared_ptr<CreateTrainingJobRequest::ExperimentConfig> experimentConfig_ {};
-    // The training hyperparameter settings.
+    // The hyperparameter settings for training.
     shared_ptr<vector<CreateTrainingJobRequest::HyperParameters>> hyperParameters_ {};
     // The input data configuration for training.
     shared_ptr<vector<CreateTrainingJobRequest::InputChannels>> inputChannels_ {};

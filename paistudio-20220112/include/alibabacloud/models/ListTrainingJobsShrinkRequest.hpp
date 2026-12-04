@@ -160,11 +160,11 @@ namespace Models
   protected:
     // The name of the algorithm.
     shared_ptr<string> algorithmName_ {};
-    // The algorithm provider.
+    // The provider of the algorithm.
     shared_ptr<string> algorithmProvider_ {};
-    // The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.
+    // The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.
     shared_ptr<string> endTime_ {};
-    // Specifies whether the algorithm is temporary.
+    // Specifies whether the algorithm is a temporary algorithm.
     shared_ptr<bool> isTempAlgo_ {};
     // The labels of the training job.
     shared_ptr<string> labelsShrink_ {};
@@ -179,7 +179,7 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The field by which to sort the results.
     shared_ptr<string> sortBy_ {};
-    // The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.
+    // The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.
     shared_ptr<string> startTime_ {};
     // The status of the training job.
     shared_ptr<string> status_ {};
