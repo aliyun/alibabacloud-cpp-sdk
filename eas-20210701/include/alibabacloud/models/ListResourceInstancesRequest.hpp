@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Sort, sort_);
+      DARABONBA_PTR_TO_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_TO_JSON(Zone, zone_);
     };
     friend void from_json(const Darabonba::Json& j, ListResourceInstancesRequest& obj) { 
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Sort, sort_);
+      DARABONBA_PTR_FROM_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_FROM_JSON(Zone, zone_);
     };
     ListResourceInstancesRequest() = default ;
@@ -55,7 +57,7 @@ namespace Models
     virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->filter_ == nullptr && this->instanceIP_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->instanceStatus_ == nullptr
         && this->label_ == nullptr && this->order_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->sort_ == nullptr
-        && this->zone_ == nullptr; };
+        && this->systemDiskPerformanceLevel_ == nullptr && this->zone_ == nullptr; };
     // chargeType Field Functions 
     bool hasChargeType() const { return this->chargeType_ != nullptr;};
     void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -135,6 +137,13 @@ namespace Models
     inline ListResourceInstancesRequest& setSort(string sort) { DARABONBA_PTR_SET_VALUE(sort_, sort) };
 
 
+    // systemDiskPerformanceLevel Field Functions 
+    bool hasSystemDiskPerformanceLevel() const { return this->systemDiskPerformanceLevel_ != nullptr;};
+    void deleteSystemDiskPerformanceLevel() { this->systemDiskPerformanceLevel_ = nullptr;};
+    inline string getSystemDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(systemDiskPerformanceLevel_, "") };
+    inline ListResourceInstancesRequest& setSystemDiskPerformanceLevel(string systemDiskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(systemDiskPerformanceLevel_, systemDiskPerformanceLevel) };
+
+
     // zone Field Functions 
     bool hasZone() const { return this->zone_ != nullptr;};
     void deleteZone() { this->zone_ = nullptr;};
@@ -143,30 +152,32 @@ namespace Models
 
 
   protected:
-    // The billing method of the machines to filter. Valid values:
+    // Filters machines by billing method. Valid values:
     // - PrePaid: Subscription.
     // - PostPaid: Pay-as-you-go.
     shared_ptr<string> chargeType_ {};
-    // The search keyword. You can search by machine ID or IP address.
+    // The keyword used for search. You can search by machine ID or IP address.
     shared_ptr<string> filter_ {};
     // The IP address of the machine.
     shared_ptr<string> instanceIP_ {};
-    // Filters the results by instance ID. For information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
+    // Filters instances by ID. For more information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
     shared_ptr<string> instanceId_ {};
-    // Filters the results by instance name.
+    // Filters instances by name.
     shared_ptr<string> instanceName_ {};
     // The status of the machine.
     shared_ptr<string> instanceStatus_ {};
-    // Filters the results by label.
+    // Filters by label.
     shared_ptr<map<string, string>> label_ {};
     // The sort order.
     shared_ptr<string> order_ {};
-    // The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.
+    // The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.
+    // The paging settings for the number of machines to display on each page during a paged query. Default value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The field used for sorting.
     shared_ptr<string> sort_ {};
+    // The performance level (PL) of the system cloud disk.
+    shared_ptr<string> systemDiskPerformanceLevel_ {};
     // The zone of the machine.
     shared_ptr<string> zone_ {};
   };

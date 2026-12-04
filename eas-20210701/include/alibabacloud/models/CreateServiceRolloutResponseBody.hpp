@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The response message that describes the result of the request.
+    // The returned message. Describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID. It is a unique identifier returned for each request and is used for troubleshooting and tracking.
+    // The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.
     shared_ptr<string> requestId_ {};
   };
 

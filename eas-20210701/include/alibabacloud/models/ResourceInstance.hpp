@@ -28,6 +28,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(InstancePhase, instancePhase_);
       DARABONBA_PTR_TO_JSON(InstanceStatus, instanceStatus_);
+      DARABONBA_PTR_TO_JSON(InstanceSystemDiskPerformanceLevel, instanceSystemDiskPerformanceLevel_);
       DARABONBA_PTR_TO_JSON(InstanceSystemDiskSize, instanceSystemDiskSize_);
       DARABONBA_PTR_TO_JSON(InstanceTenantIp, instanceTenantIp_);
       DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
@@ -57,6 +58,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(InstancePhase, instancePhase_);
       DARABONBA_PTR_FROM_JSON(InstanceStatus, instanceStatus_);
+      DARABONBA_PTR_FROM_JSON(InstanceSystemDiskPerformanceLevel, instanceSystemDiskPerformanceLevel_);
       DARABONBA_PTR_FROM_JSON(InstanceSystemDiskSize, instanceSystemDiskSize_);
       DARABONBA_PTR_FROM_JSON(InstanceTenantIp, instanceTenantIp_);
       DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
@@ -120,19 +122,19 @@ namespace Models
 
 
     protected:
-      // The label key.
+      // The key of the instance label.
       shared_ptr<string> labelKey_ {};
-      // The label value.
+      // The value of the instance label.
       shared_ptr<string> labelValue_ {};
     };
 
     virtual bool empty() const override { return this->arch_ == nullptr
         && this->autoRenewal_ == nullptr && this->chargeType_ == nullptr && this->createTime_ == nullptr && this->expiredTime_ == nullptr && this->instanceCpuCount_ == nullptr
         && this->instanceGpuCount_ == nullptr && this->instanceGpuMemory_ == nullptr && this->instanceId_ == nullptr && this->instanceIp_ == nullptr && this->instanceMemory_ == nullptr
-        && this->instanceName_ == nullptr && this->instancePhase_ == nullptr && this->instanceStatus_ == nullptr && this->instanceSystemDiskSize_ == nullptr && this->instanceTenantIp_ == nullptr
-        && this->instanceType_ == nullptr && this->instanceUsedCpu_ == nullptr && this->instanceUsedGpu_ == nullptr && this->instanceUsedGpuMemory_ == nullptr && this->instanceUsedMemory_ == nullptr
-        && this->labels_ == nullptr && this->lastCordonOperator_ == nullptr && this->lastCordonReason_ == nullptr && this->region_ == nullptr && this->resourceId_ == nullptr
-        && this->zone_ == nullptr; };
+        && this->instanceName_ == nullptr && this->instancePhase_ == nullptr && this->instanceStatus_ == nullptr && this->instanceSystemDiskPerformanceLevel_ == nullptr && this->instanceSystemDiskSize_ == nullptr
+        && this->instanceTenantIp_ == nullptr && this->instanceType_ == nullptr && this->instanceUsedCpu_ == nullptr && this->instanceUsedGpu_ == nullptr && this->instanceUsedGpuMemory_ == nullptr
+        && this->instanceUsedMemory_ == nullptr && this->labels_ == nullptr && this->lastCordonOperator_ == nullptr && this->lastCordonReason_ == nullptr && this->region_ == nullptr
+        && this->resourceId_ == nullptr && this->zone_ == nullptr; };
     // arch Field Functions 
     bool hasArch() const { return this->arch_ != nullptr;};
     void deleteArch() { this->arch_ = nullptr;};
@@ -229,6 +231,13 @@ namespace Models
     void deleteInstanceStatus() { this->instanceStatus_ = nullptr;};
     inline string getInstanceStatus() const { DARABONBA_PTR_GET_DEFAULT(instanceStatus_, "") };
     inline ResourceInstance& setInstanceStatus(string instanceStatus) { DARABONBA_PTR_SET_VALUE(instanceStatus_, instanceStatus) };
+
+
+    // instanceSystemDiskPerformanceLevel Field Functions 
+    bool hasInstanceSystemDiskPerformanceLevel() const { return this->instanceSystemDiskPerformanceLevel_ != nullptr;};
+    void deleteInstanceSystemDiskPerformanceLevel() { this->instanceSystemDiskPerformanceLevel_ = nullptr;};
+    inline string getInstanceSystemDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(instanceSystemDiskPerformanceLevel_, "") };
+    inline ResourceInstance& setInstanceSystemDiskPerformanceLevel(string instanceSystemDiskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(instanceSystemDiskPerformanceLevel_, instanceSystemDiskPerformanceLevel) };
 
 
     // instanceSystemDiskSize Field Functions 
@@ -329,55 +338,57 @@ namespace Models
     shared_ptr<string> arch_ {};
     // Indicates whether auto-renewal is enabled for the instance.
     shared_ptr<bool> autoRenewal_ {};
-    // The billing method for the instance.
+    // The billing method of the instance.
     shared_ptr<string> chargeType_ {};
-    // The time when the instance was created.
+    // The creation time of the instance.
     shared_ptr<string> createTime_ {};
-    // The time when the instance expires.
+    // The expiration time of the instance.
     shared_ptr<string> expiredTime_ {};
     // The number of CPUs for the instance.
     shared_ptr<int32_t> instanceCpuCount_ {};
     // The number of GPUs for the instance.
     shared_ptr<int32_t> instanceGpuCount_ {};
-    // The VRAM size of the instance.
+    // The GPU memory size of the instance.
     shared_ptr<string> instanceGpuMemory_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The IP address of the instance.
+    // The instance IP address.
     shared_ptr<string> instanceIp_ {};
     // The memory size of the instance.
     shared_ptr<string> instanceMemory_ {};
     // The instance name.
     shared_ptr<string> instanceName_ {};
-    // The lifecycle phase of the instance.
+    // The instance phase status.
     shared_ptr<string> instancePhase_ {};
-    // The status of the instance.
+    // The instance status.
     shared_ptr<string> instanceStatus_ {};
-    // The system disk size of the instance.
+    // The performance level (PL) of the system cloud disk for the instance.
+    shared_ptr<string> instanceSystemDiskPerformanceLevel_ {};
+    // The system cloud disk size of the instance.
     shared_ptr<int32_t> instanceSystemDiskSize_ {};
-    // The IP address of the instance in a dedicated network.
+    // The tenant network IP address of the instance.
     shared_ptr<string> instanceTenantIp_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
-    // The number of CPUs in use.
+    // The number of CPUs used by the instance.
     shared_ptr<float> instanceUsedCpu_ {};
-    // The number of GPUs in use.
+    // The number of GPUs used by the instance.
     shared_ptr<float> instanceUsedGpu_ {};
-    // The amount of VRAM in use.
+    // The size of GPU memory used by the instance.
     shared_ptr<string> instanceUsedGpuMemory_ {};
-    // The amount of memory in use.
+    // The size of memory used by the instance.
     shared_ptr<string> instanceUsedMemory_ {};
-    // The labels of the instance.
+    // The instance labels.
     shared_ptr<vector<ResourceInstance::Labels>> labels_ {};
-    // The operator who performed the last cordon.
+    // The operator who last cordoned the instance.
     shared_ptr<string> lastCordonOperator_ {};
-    // The reason for the last cordon.
+    // The reason why the instance was last cordoned.
     shared_ptr<string> lastCordonReason_ {};
-    // The region of the instance.
+    // The region to which the instance belongs.
     shared_ptr<string> region_ {};
     // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceId_ {};
-    // The zone of the instance.
+    // The zone to which the instance belongs.
     shared_ptr<string> zone_ {};
   };
 

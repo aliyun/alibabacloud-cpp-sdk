@@ -59,9 +59,9 @@ namespace Models
 
 
   protected:
-    // If the value of ReportType is set to RAW, the details about the stress testing report are returned.
+    // The detailed data of the stress testing report. This parameter is returned when ReportType is set to RAW.
     Darabonba::Json data_ {};
-    // If the value of ReportType is set to Report, the URL of the stress testing report is returned.
+    // The download URL of the stress testing report. This parameter is returned when ReportType is set to Report.
     shared_ptr<string> reportUrl_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

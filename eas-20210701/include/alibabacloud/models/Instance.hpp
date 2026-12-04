@@ -321,15 +321,15 @@ namespace Models
     shared_ptr<string> createTime_ {};
     // The current hourly price of the spot instance.
     shared_ptr<float> currentAmount_ {};
-    // Indicates whether the instance is removed from active service rotation.
+    // Indicates whether the instance is isolated.
     shared_ptr<bool> detached_ {};
-    // The IP address of the instance in your VPC.
+    // The IP address of the instance in the user VPC.
     shared_ptr<string> externalIP_ {};
-    // The port number of the instance in your VPC.
+    // The port number of the instance in the user VPC.
     shared_ptr<int32_t> externalInstancePort_ {};
-    // The IP address of the instance\\"s host.
+    // The host IP address of the instance.
     shared_ptr<string> hostIP_ {};
-    // The name of the instance\\"s host.
+    // The hostname of the host where the instance resides.
     shared_ptr<string> hostName_ {};
     // The internal IP address of the instance.
     shared_ptr<string> innerIP_ {};
@@ -339,45 +339,45 @@ namespace Models
     shared_ptr<int32_t> instancePort_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
-    // Indicates whether the instance is running the latest version.
+    // Indicates whether the instance is the latest version.
     shared_ptr<bool> isLatest_ {};
     // Indicates whether the instance is a replica.
     shared_ptr<bool> isReplica_ {};
     // Indicates whether the instance is a spot instance.
     shared_ptr<bool> isSpot_ {};
-    // Indicates whether the instance accepts traffic.
+    // Indicates whether the instance receives traffic.
     shared_ptr<bool> isolated_ {};
-    // The status of the instance when it last exited.
+    // The last exit state of the instance.
     shared_ptr<vector<Darabonba::Json>> lastState_ {};
     // The namespace of the instance.
     shared_ptr<string> namespace_ {};
-    // The original price of the spot instance before discounts.
+    // The original price of the spot instance before discount.
     shared_ptr<float> originalAmount_ {};
-    // The number of processes that have started in the instance.
+    // The number of processes that have been started in the instance.
     shared_ptr<int32_t> readyProcesses_ {};
-    // The identifier for the current status of the instance.
+    // The reason for the current state of the instance.
     shared_ptr<string> reason_ {};
     // The name of the replica.
     shared_ptr<string> replicaName_ {};
-    // The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.
+    // The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.
     shared_ptr<string> resourceType_ {};
     // The number of times the instance has been restarted.
     shared_ptr<int32_t> restartCount_ {};
-    // The server role of the instance. Valid values include Queue, DataLoader, and Standard.
+    // The service role to which the instance belongs, such as Queue, DataLoader, and Standard.
     shared_ptr<string> role_ {};
-    // The start time of the instance. (Deprecated. Use StartTime instead.)
+    // The start time of the instance. **[Deprecated]** Use StartTime instead.
     shared_ptr<string> startAt_ {};
     // The start time of the instance.
     shared_ptr<string> startTime_ {};
-    // The status of the instance.
+    // The instance status.
     shared_ptr<string> status_ {};
-    // The IP address of the host in the dedicated network.
+    // The IP address of the VPC where the host resides.
     shared_ptr<string> tenantHostIP_ {};
-    // The IP address of the instance in the dedicated network.
+    // The IP address of the VPC where the instance resides.
     shared_ptr<string> tenantInstanceIP_ {};
-    // The total number of processes for the instance.
+    // The total number of processes in the instance.
     shared_ptr<int32_t> totalProcesses_ {};
-    // The zone where the instance is located.
+    // The zone to which the instance belongs.
     shared_ptr<string> zone_ {};
   };
 

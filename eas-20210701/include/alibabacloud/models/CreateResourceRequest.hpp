@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceName, resourceName_);
       DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
       DARABONBA_PTR_TO_JSON(SelfManagedResourceOptions, selfManagedResourceOptions_);
+      DARABONBA_PTR_TO_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_TO_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_TO_JSON(UsageMode, usageMode_);
       DARABONBA_PTR_TO_JSON(Zone, zone_);
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceName, resourceName_);
       DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
       DARABONBA_PTR_FROM_JSON(SelfManagedResourceOptions, selfManagedResourceOptions_);
+      DARABONBA_PTR_FROM_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_FROM_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_FROM_JSON(UsageMode, usageMode_);
       DARABONBA_PTR_FROM_JSON(Zone, zone_);
@@ -136,7 +138,7 @@ namespace Models
         shared_ptr<string> effect_ {};
         // The key.
         shared_ptr<string> key_ {};
-        // The operator that defines the relationship between the key and the value.
+        // The operator that specifies the relationship between the key and the value.
         shared_ptr<string> operator_ {};
         // The value.
         shared_ptr<string> value_ {};
@@ -179,17 +181,18 @@ namespace Models
     protected:
       // The ID of the self-managed cluster.
       shared_ptr<string> externalClusterId_ {};
-      // The label key-value pairs for nodes.
+      // The collection of label key-value pairs for nodes.
       shared_ptr<map<string, string>> nodeMatchLabels_ {};
       // The list of tolerations for node taints.
       shared_ptr<vector<SelfManagedResourceOptions::NodeTolerations>> nodeTolerations_ {};
-      // The name of the RAM role to which PAI-EAS-related permissions are granted.
+      // The name of the RAM role that is granted permissions related to PAI-EAS.
       shared_ptr<string> roleName_ {};
     };
 
     virtual bool empty() const override { return this->autoRenewal_ == nullptr
         && this->chargeType_ == nullptr && this->ecsInstanceCount_ == nullptr && this->ecsInstanceType_ == nullptr && this->labels_ == nullptr && this->resourceName_ == nullptr
-        && this->resourceType_ == nullptr && this->selfManagedResourceOptions_ == nullptr && this->systemDiskSize_ == nullptr && this->usageMode_ == nullptr && this->zone_ == nullptr; };
+        && this->resourceType_ == nullptr && this->selfManagedResourceOptions_ == nullptr && this->systemDiskPerformanceLevel_ == nullptr && this->systemDiskSize_ == nullptr && this->usageMode_ == nullptr
+        && this->zone_ == nullptr; };
     // autoRenewal Field Functions 
     bool hasAutoRenewal() const { return this->autoRenewal_ != nullptr;};
     void deleteAutoRenewal() { this->autoRenewal_ = nullptr;};
@@ -250,6 +253,13 @@ namespace Models
     inline CreateResourceRequest& setSelfManagedResourceOptions(CreateResourceRequest::SelfManagedResourceOptions && selfManagedResourceOptions) { DARABONBA_PTR_SET_RVALUE(selfManagedResourceOptions_, selfManagedResourceOptions) };
 
 
+    // systemDiskPerformanceLevel Field Functions 
+    bool hasSystemDiskPerformanceLevel() const { return this->systemDiskPerformanceLevel_ != nullptr;};
+    void deleteSystemDiskPerformanceLevel() { this->systemDiskPerformanceLevel_ = nullptr;};
+    inline string getSystemDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(systemDiskPerformanceLevel_, "") };
+    inline CreateResourceRequest& setSystemDiskPerformanceLevel(string systemDiskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(systemDiskPerformanceLevel_, systemDiskPerformanceLevel) };
+
+
     // systemDiskSize Field Functions 
     bool hasSystemDiskSize() const { return this->systemDiskSize_ != nullptr;};
     void deleteSystemDiskSize() { this->systemDiskSize_ = nullptr;};
@@ -279,30 +289,31 @@ namespace Models
     // The billing method. Valid values:
     // - PrePaid: subscription.
     // - PostPaid: pay-as-you-go.
-    // > This parameter is required when ResourceType is set to Dedicated.
+    // This parameter is required when ResourceType is set to Dedicated.
     shared_ptr<string> chargeType_ {};
-    // The number of instances.
-    // > This parameter is required when ResourceType is set to Dedicated.
+    // The number of instances. This parameter is required when ResourceType is set to Dedicated.
     shared_ptr<int32_t> ecsInstanceCount_ {};
-    // The ECS instance type.
-    // > This parameter is required when ResourceType is set to Dedicated.
+    // The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.
     shared_ptr<string> ecsInstanceType_ {};
-    // The user-defined labels.
+    // The custom labels.
     shared_ptr<map<string, string>> labels_ {};
     // The name of the resource group.
     shared_ptr<string> resourceName_ {};
     // The type of the resource group. Valid values:
+    // 
     // - Dedicated: dedicated resource group.
     // - SelfManaged: self-managed resource group.
-    // > To use a self-managed resource group, you must apply to be added to the whitelist.
+    // To use a self-managed resource group, you must apply to be added to the whitelist.
     shared_ptr<string> resourceType_ {};
     // The configuration options for the self-managed resource group.
     shared_ptr<CreateResourceRequest::SelfManagedResourceOptions> selfManagedResourceOptions_ {};
+    // The performance level (PL) of the system cloud disk for the instance.
+    shared_ptr<string> systemDiskPerformanceLevel_ {};
     // The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
     shared_ptr<int32_t> systemDiskSize_ {};
     // The usage mode of the resource group. Valid values: inference (inference service resource group) and sandbox (sandbox resource group).
     shared_ptr<string> usageMode_ {};
-    // The zone to which the instance belongs.
+    // The zone where the instance resides.
     shared_ptr<string> zone_ {};
   };
 

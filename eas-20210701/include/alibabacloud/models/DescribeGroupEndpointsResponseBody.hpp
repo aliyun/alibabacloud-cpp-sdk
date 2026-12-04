@@ -114,35 +114,26 @@ namespace Models
 
 
     protected:
-      // The backend access ID, which varies based on the value of the EndpointType parameter.
-      // 
-      // - If you set EndpointType to DefaultGateway, the value of this parameter is default.
-      // 
-      // - If you set EndpointType to PrivateGateway, the value of this parameter is the ID of the dedicated gateway.
-      // 
-      // - If you set EndpointType to Nlb, the value of this parameter is the ID of the NLB instance.
-      // 
-      // - If you set EndpointType to Nacos, the value of this parameter is the ID of the Nacos instance.
+      // The backend access ID, which depends on the EndpointType:
+      // - DefaultGateway: default
+      // - PrivateGateway: the dedicated gateway ID
+      // - Nlb: the NLB instance ID
+      // - Nacos: the Nacos instance ID
       shared_ptr<string> backendId_ {};
-      // The service endpoint type. Valid values:
-      // 
-      // - DefaultGateway: the shared gateway.
-      // 
-      // - PrivateGateway: the dedicated gateway.
-      // 
-      // - Nlb: Associate the service with the Network Load Balancer (NLB) instance.
-      // 
-      // - Nacos: Associate the service with the Nacos instance.
+      // The access method for the service endpoint. Valid values:
+      // - DefaultGateway: shared gateway
+      // - PrivateGateway: dedicated gateway
+      // - Nlb: attached NLB
+      // - Nacos: attached Nacos
       shared_ptr<string> endpointType_ {};
-      // The full endpoint.
+      // The complete access address.
       shared_ptr<vector<string>> internetEndpoints_ {};
-      // The full endpoint.
+      // The complete access address.
       shared_ptr<vector<string>> intranetEndpoints_ {};
-      // The path type. Valid values:
-      // 
-      // - Group: the path of the service group.
+      // The address type. Valid values:
+      // - Group: service group address
       shared_ptr<string> pathType_ {};
-      // The port number. This parameter takes effect only when you associate the service with an NLB or Nacos instance.
+      // The port. This parameter has a value only when NLB or Nacos is attached.
       shared_ptr<int32_t> port_ {};
     };
 
@@ -181,9 +172,9 @@ namespace Models
   protected:
     // The service token.
     shared_ptr<string> accessToken_ {};
-    // The endpoints of the service group.
+    // The list of group endpoints.
     shared_ptr<vector<DescribeGroupEndpointsResponseBody::Endpoints>> endpoints_ {};
-    // The response message.
+    // The response description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

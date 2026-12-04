@@ -455,7 +455,7 @@ CreateConfigResponse Client::createConfig(const string &ClusterId, const string 
 /**
  * @summary Creates a fault injection task.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+ * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
  *
  * @param request CreateFaultInjectionRequest
  * @param headers map
@@ -494,7 +494,7 @@ CreateFaultInjectionResponse Client::createFaultInjectionWithOptions(const strin
 /**
  * @summary Creates a fault injection task.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+ * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
  *
  * @param request CreateFaultInjectionRequest
  * @return CreateFaultInjectionResponse
@@ -768,7 +768,7 @@ CreateGroupResponse Client::createGroup(const CreateGroupRequest &request) {
 /**
  * @summary Creates a resource group.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request CreateResourceRequest
  * @param headers map
@@ -810,6 +810,10 @@ CreateResourceResponse Client::createResourceWithOptions(const CreateResourceReq
     body["SelfManagedResourceOptions"] = request.getSelfManagedResourceOptions();
   }
 
+  if (!!request.hasSystemDiskPerformanceLevel()) {
+    body["SystemDiskPerformanceLevel"] = request.getSystemDiskPerformanceLevel();
+  }
+
   if (!!request.hasSystemDiskSize()) {
     body["SystemDiskSize"] = request.getSystemDiskSize();
   }
@@ -843,7 +847,7 @@ CreateResourceResponse Client::createResourceWithOptions(const CreateResourceReq
 /**
  * @summary Creates a resource group.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request CreateResourceRequest
  * @return CreateResourceResponse
@@ -857,7 +861,7 @@ CreateResourceResponse Client::createResource(const CreateResourceRequest &reque
 /**
  * @summary Creates a new machine instance in a dedicated resource group.
  *
- * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request CreateResourceInstancesRequest
  * @param headers map
@@ -885,6 +889,10 @@ CreateResourceInstancesResponse Client::createResourceInstancesWithOptions(const
 
   if (!!request.hasLabels()) {
     body["Labels"] = request.getLabels();
+  }
+
+  if (!!request.hasSystemDiskPerformanceLevel()) {
+    body["SystemDiskPerformanceLevel"] = request.getSystemDiskPerformanceLevel();
   }
 
   if (!!request.hasSystemDiskSize()) {
@@ -920,7 +928,7 @@ CreateResourceInstancesResponse Client::createResourceInstancesWithOptions(const
 /**
  * @summary Creates a new machine instance in a dedicated resource group.
  *
- * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request CreateResourceInstancesRequest
  * @return CreateResourceInstancesResponse
@@ -1260,11 +1268,11 @@ CreateServiceMirrorResponse Client::createServiceMirror(const string &ClusterId,
  * @summary Creates a service update plan.
  *
  * @description ## Request description
- * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
- * - **Request rate limit**: A maximum of 100 requests per second.
- * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+ * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+ * - **Rate limit**: Up to 100 requests per second.
+ * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
  * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
- * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+ * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
  * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
  *
  * @param request CreateServiceRolloutRequest
@@ -1309,11 +1317,11 @@ CreateServiceRolloutResponse Client::createServiceRolloutWithOptions(const strin
  * @summary Creates a service update plan.
  *
  * @description ## Request description
- * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
- * - **Request rate limit**: A maximum of 100 requests per second.
- * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+ * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+ * - **Rate limit**: Up to 100 requests per second.
+ * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
  * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
- * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+ * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
  * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
  *
  * @param request CreateServiceRolloutRequest
@@ -1476,7 +1484,7 @@ DeleteBenchmarkTaskResponse Client::deleteBenchmarkTask(const string &ClusterId,
  * @summary Deletes a single dynamic parameter for a specified service.
  *
  * @description ## Request description
- * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+ * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
  *
  * @param request DeleteConfigRequest
  * @param headers map
@@ -1506,7 +1514,7 @@ DeleteConfigResponse Client::deleteConfigWithOptions(const string &ClusterId, co
  * @summary Deletes a single dynamic parameter for a specified service.
  *
  * @description ## Request description
- * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+ * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
  *
  * @param request DeleteConfigRequest
  * @return DeleteConfigResponse
@@ -1520,7 +1528,7 @@ DeleteConfigResponse Client::deleteConfig(const string &ClusterId, const string 
 /**
  * @summary Deletes a fault injection task.
  *
- * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
  *
  * @param request DeleteFaultInjectionRequest
  * @param headers map
@@ -1549,7 +1557,7 @@ DeleteFaultInjectionResponse Client::deleteFaultInjectionWithOptions(const strin
 /**
  * @summary Deletes a fault injection task.
  *
- * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
  *
  * @param request DeleteFaultInjectionRequest
  * @return DeleteFaultInjectionResponse
@@ -1706,7 +1714,7 @@ DeleteGatewayIntranetLinkedVpcPeerResponse Client::deleteGatewayIntranetLinkedVp
 /**
  * @summary Deletes gateway labels.
  *
- * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param tmpReq DeleteGatewayLabelRequest
  * @param headers map
@@ -1747,7 +1755,7 @@ DeleteGatewayLabelResponse Client::deleteGatewayLabelWithOptions(const string &C
 /**
  * @summary Deletes gateway labels.
  *
- * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request DeleteGatewayLabelRequest
  * @return DeleteGatewayLabelResponse
@@ -2370,7 +2378,7 @@ DeleteServiceRolloutResponse Client::deleteServiceRollout(const string &ClusterI
 }
 
 /**
- * @summary Deletes a virtual resource group that contains no resources or instances.
+ * @summary Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
  *
  * @param request DeleteVirtualResourceRequest
  * @param headers map
@@ -2397,7 +2405,7 @@ DeleteVirtualResourceResponse Client::deleteVirtualResourceWithOptions(const str
 }
 
 /**
- * @summary Deletes a virtual resource group that contains no resources or instances.
+ * @summary Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
  *
  * @param request DeleteVirtualResourceRequest
  * @return DeleteVirtualResourceResponse
@@ -2448,7 +2456,7 @@ DescribeArtifactResponse Client::describeArtifact(const string &ClusterId, const
 }
 
 /**
- * @summary Queries details about the configurations of a stress testing task.
+ * @summary Retrieves the detailed configuration of a specified stress testing task.
  *
  * @param request DescribeBenchmarkTaskRequest
  * @param headers map
@@ -2475,7 +2483,7 @@ DescribeBenchmarkTaskResponse Client::describeBenchmarkTaskWithOptions(const str
 }
 
 /**
- * @summary Queries details about the configurations of a stress testing task.
+ * @summary Retrieves the detailed configuration of a specified stress testing task.
  *
  * @param request DescribeBenchmarkTaskRequest
  * @return DescribeBenchmarkTaskResponse
@@ -2487,7 +2495,7 @@ DescribeBenchmarkTaskResponse Client::describeBenchmarkTask(const string &Cluste
 }
 
 /**
- * @summary Queries the report of a stress testing task.
+ * @summary Retrieves the report of a specified stress testing task.
  *
  * @param request DescribeBenchmarkTaskReportRequest
  * @param headers map
@@ -2520,7 +2528,7 @@ DescribeBenchmarkTaskReportResponse Client::describeBenchmarkTaskReportWithOptio
 }
 
 /**
- * @summary Queries the report of a stress testing task.
+ * @summary Retrieves the report of a specified stress testing task.
  *
  * @param request DescribeBenchmarkTaskReportRequest
  * @return DescribeBenchmarkTaskReportResponse
@@ -2610,7 +2618,7 @@ DescribeGroupResponse Client::describeGroup(const string &ClusterId, const strin
 }
 
 /**
- * @summary Obtains a list of endpoints of service groups.
+ * @summary Retrieves a list of group endpoints.
  *
  * @param request DescribeGroupEndpointsRequest
  * @param headers map
@@ -2637,7 +2645,7 @@ DescribeGroupEndpointsResponse Client::describeGroupEndpointsWithOptions(const s
 }
 
 /**
- * @summary Obtains a list of endpoints of service groups.
+ * @summary Retrieves a list of group endpoints.
  *
  * @param request DescribeGroupEndpointsRequest
  * @return DescribeGroupEndpointsResponse
@@ -3523,7 +3531,7 @@ DetachGatewayDomainResponse Client::detachGatewayDomain(const string &ClusterId,
 }
 
 /**
- * @summary Switches a container service to development mode or exits development mode.
+ * @summary Enables or disables development mode for a container service.
  *
  * @param request DevelopServiceRequest
  * @param headers map
@@ -3556,7 +3564,7 @@ DevelopServiceResponse Client::developServiceWithOptions(const string &ClusterId
 }
 
 /**
- * @summary Switches a container service to development mode or exits development mode.
+ * @summary Enables or disables development mode for a container service.
  *
  * @param request DevelopServiceRequest
  * @return DevelopServiceResponse
@@ -4176,7 +4184,7 @@ ListResourceInstanceWorkerResponse Client::listResourceInstanceWorker(const stri
 }
 
 /**
- * @summary Queries the machine instances in a specified dedicated resource group.
+ * @summary Retrieves a list of machine instances in a specified dedicated resource group.
  *
  * @param tmpReq ListResourceInstancesRequest
  * @param headers map
@@ -4236,6 +4244,10 @@ ListResourceInstancesResponse Client::listResourceInstancesWithOptions(const str
     query["Sort"] = request.getSort();
   }
 
+  if (!!request.hasSystemDiskPerformanceLevel()) {
+    query["SystemDiskPerformanceLevel"] = request.getSystemDiskPerformanceLevel();
+  }
+
   if (!!request.hasZone()) {
     query["Zone"] = request.getZone();
   }
@@ -4259,7 +4271,7 @@ ListResourceInstancesResponse Client::listResourceInstancesWithOptions(const str
 }
 
 /**
- * @summary Queries the machine instances in a specified dedicated resource group.
+ * @summary Retrieves a list of machine instances in a specified dedicated resource group.
  *
  * @param request ListResourceInstancesRequest
  * @return ListResourceInstancesResponse
@@ -4442,7 +4454,7 @@ ListServiceContainersResponse Client::listServiceContainers(const string &Cluste
 /**
  * @summary Retrieves fault injection information.
  *
- * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request ListServiceInstanceFaultInjectionInfoRequest
  * @param headers map
@@ -4471,7 +4483,7 @@ ListServiceInstanceFaultInjectionInfoResponse Client::listServiceInstanceFaultIn
 /**
  * @summary Retrieves fault injection information.
  *
- * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request ListServiceInstanceFaultInjectionInfoRequest
  * @return ListServiceInstanceFaultInjectionInfoResponse
@@ -5232,7 +5244,7 @@ StartServiceResponse Client::startService(const string &ClusterId, const string 
 }
 
 /**
- * @summary Stops a specified stress testing task.
+ * @summary Stops the specified stress testing task.
  *
  * @param request StopBenchmarkTaskRequest
  * @param headers map
@@ -5259,7 +5271,7 @@ StopBenchmarkTaskResponse Client::stopBenchmarkTaskWithOptions(const string &Clu
 }
 
 /**
- * @summary Stops a specified stress testing task.
+ * @summary Stops the specified stress testing task.
  *
  * @param request StopBenchmarkTaskRequest
  * @return StopBenchmarkTaskResponse
@@ -5783,7 +5795,7 @@ UpdateResourceDLinkResponse Client::updateResourceDLink(const string &ClusterId,
 }
 
 /**
- * @summary Updates the scheduling status of a machine instance in a dedicated resource group.
+ * @summary Updates the scheduling status of machine instances in a dedicated resource group.
  *
  * @param request UpdateResourceInstanceRequest
  * @param headers map
@@ -5795,6 +5807,10 @@ UpdateResourceInstanceResponse Client::updateResourceInstanceWithOptions(const s
   json body = {};
   if (!!request.hasAction()) {
     body["Action"] = request.getAction();
+  }
+
+  if (!!request.hasNewDiskPerformanceLevel()) {
+    body["NewDiskPerformanceLevel"] = request.getNewDiskPerformanceLevel();
   }
 
   if (!!request.hasNewDiskSize()) {
@@ -5824,7 +5840,7 @@ UpdateResourceInstanceResponse Client::updateResourceInstanceWithOptions(const s
 }
 
 /**
- * @summary Updates the scheduling status of a machine instance in a dedicated resource group.
+ * @summary Updates the scheduling status of machine instances in a dedicated resource group.
  *
  * @param request UpdateResourceInstanceRequest
  * @return UpdateResourceInstanceResponse
@@ -6061,9 +6077,9 @@ UpdateServiceCronScalerResponse Client::updateServiceCronScaler(const string &Cl
 }
 
 /**
- * @summary Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+ * @summary Updates the attributes of a service instance. Currently, only isolating service instances is supported.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request UpdateServiceInstanceRequest
  * @param headers map
@@ -6110,9 +6126,9 @@ UpdateServiceInstanceResponse Client::updateServiceInstanceWithOptions(const str
 }
 
 /**
- * @summary Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+ * @summary Updates the attributes of a service instance. Currently, only isolating service instances is supported.
  *
- * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
  *
  * @param request UpdateServiceInstanceRequest
  * @return UpdateServiceInstanceResponse
@@ -6222,14 +6238,14 @@ UpdateServiceMirrorResponse Client::updateServiceMirror(const string &ClusterId,
 }
 
 /**
- * @summary Updates a service rollout plan.
+ * @summary Updates the service rollout plan.
  *
  * @description ## Request description
  * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
  * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
  * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
- * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
- * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+ * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+ * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
  *
  * @param request UpdateServiceRolloutRequest
  * @param headers map
@@ -6270,14 +6286,14 @@ UpdateServiceRolloutResponse Client::updateServiceRolloutWithOptions(const strin
 }
 
 /**
- * @summary Updates a service rollout plan.
+ * @summary Updates the service rollout plan.
  *
  * @description ## Request description
  * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
  * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
  * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
- * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
- * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+ * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+ * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
  *
  * @param request UpdateServiceRolloutRequest
  * @return UpdateServiceRolloutResponse
@@ -6381,7 +6397,7 @@ UpdateServiceVersionResponse Client::updateServiceVersion(const string &ClusterI
 /**
  * @summary Updates the remarks for a service version.
  *
- * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+ * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
  *
  * @param request UpdateServiceVersionRemarkRequest
  * @param headers map
@@ -6416,7 +6432,7 @@ UpdateServiceVersionRemarkResponse Client::updateServiceVersionRemarkWithOptions
 /**
  * @summary Updates the remarks for a service version.
  *
- * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+ * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
  *
  * @param request UpdateServiceVersionRemarkRequest
  * @return UpdateServiceVersionRemarkResponse

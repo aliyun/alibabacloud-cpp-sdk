@@ -109,24 +109,20 @@ namespace Models
 
     protected:
       // The instance type of the public resource group.
-      // 
-      // >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+      // <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
       shared_ptr<string> instanceType_ {};
-      // The priority of resource scheduling. A greater number indicates a higher priority.
+      // The resource scheduling priority. A larger value indicates a higher scheduling priority.
       shared_ptr<int32_t> priority_ {};
       // The ID of the Lingjun resource quota.
-      // 
-      // >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+      // <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
       shared_ptr<string> quotaId_ {};
-      // The region in which the resource resides.
+      // The region where the resource resides.
       shared_ptr<string> region_ {};
-      // The ID of the dedicated resource group. For information about how to obtain the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
-      // 
-      // >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+      // The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
+      // <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
       shared_ptr<string> resourceId_ {};
-      // The maximum price of preemptible instances in a public resource group.
-      // 
-      // >  If you leave this parameter empty, preemptible instances are not used.
+      // The maximum price for spot instances in the public resource group.
+      // <notice>If this parameter is not specified, spot instances are not used.</notice>
       shared_ptr<float> spotPriceLimit_ {};
     };
 
@@ -156,9 +152,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to disable the retention period of preemptible instances.
+    // Specifies whether to disable the protection period for spot instances.
     shared_ptr<bool> disableSpotProtectionPeriod_ {};
-    // The resources in the virtual resource group.
+    // The list of resources included in the virtual resource group.
     shared_ptr<vector<CreateVirtualResourceRequest::Resources>> resources_ {};
     // The name of the virtual resource group. Default value: the ID of the virtual resource group.
     shared_ptr<string> virtualResourceName_ {};

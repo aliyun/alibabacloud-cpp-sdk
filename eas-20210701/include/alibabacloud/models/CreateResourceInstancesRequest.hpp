@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EcsInstanceCount, ecsInstanceCount_);
       DARABONBA_PTR_TO_JSON(EcsInstanceType, ecsInstanceType_);
       DARABONBA_PTR_TO_JSON(Labels, labels_);
+      DARABONBA_PTR_TO_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_TO_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_TO_JSON(UserData, userData_);
       DARABONBA_PTR_TO_JSON(Zone, zone_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EcsInstanceCount, ecsInstanceCount_);
       DARABONBA_PTR_FROM_JSON(EcsInstanceType, ecsInstanceType_);
       DARABONBA_PTR_FROM_JSON(Labels, labels_);
+      DARABONBA_PTR_FROM_JSON(SystemDiskPerformanceLevel, systemDiskPerformanceLevel_);
       DARABONBA_PTR_FROM_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_FROM_JSON(UserData, userData_);
       DARABONBA_PTR_FROM_JSON(Zone, zone_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoRenewal_ == nullptr
-        && this->chargeType_ == nullptr && this->ecsInstanceCount_ == nullptr && this->ecsInstanceType_ == nullptr && this->labels_ == nullptr && this->systemDiskSize_ == nullptr
-        && this->userData_ == nullptr && this->zone_ == nullptr; };
+        && this->chargeType_ == nullptr && this->ecsInstanceCount_ == nullptr && this->ecsInstanceType_ == nullptr && this->labels_ == nullptr && this->systemDiskPerformanceLevel_ == nullptr
+        && this->systemDiskSize_ == nullptr && this->userData_ == nullptr && this->zone_ == nullptr; };
     // autoRenewal Field Functions 
     bool hasAutoRenewal() const { return this->autoRenewal_ != nullptr;};
     void deleteAutoRenewal() { this->autoRenewal_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     inline CreateResourceInstancesRequest& setLabels(map<string, string> && labels) { DARABONBA_PTR_SET_RVALUE(labels_, labels) };
 
 
+    // systemDiskPerformanceLevel Field Functions 
+    bool hasSystemDiskPerformanceLevel() const { return this->systemDiskPerformanceLevel_ != nullptr;};
+    void deleteSystemDiskPerformanceLevel() { this->systemDiskPerformanceLevel_ = nullptr;};
+    inline string getSystemDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(systemDiskPerformanceLevel_, "") };
+    inline CreateResourceInstancesRequest& setSystemDiskPerformanceLevel(string systemDiskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(systemDiskPerformanceLevel_, systemDiskPerformanceLevel) };
+
+
     // systemDiskSize Field Functions 
     bool hasSystemDiskSize() const { return this->systemDiskSize_ != nullptr;};
     void deleteSystemDiskSize() { this->systemDiskSize_ = nullptr;};
@@ -116,7 +125,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> chargeType_ {};
-    // The number of instances to create. Valid values: 1 to 100.
+    // The number of new instances to create. Valid values: 1 to 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> ecsInstanceCount_ {};
@@ -126,7 +135,9 @@ namespace Models
     shared_ptr<string> ecsInstanceType_ {};
     // The user-defined labels.
     shared_ptr<map<string, string>> labels_ {};
-    // The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
+    // The performance level (PL) of the system disk.
+    shared_ptr<string> systemDiskPerformanceLevel_ {};
+    // The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
     shared_ptr<int32_t> systemDiskSize_ {};
     // The custom user data. This parameter is not used.
     shared_ptr<string> userData_ {};

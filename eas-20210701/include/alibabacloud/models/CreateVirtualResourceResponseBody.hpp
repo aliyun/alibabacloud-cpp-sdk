@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The returned message.
+    // The response message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the virtual resource group.
     shared_ptr<string> virtualResourceId_ {};

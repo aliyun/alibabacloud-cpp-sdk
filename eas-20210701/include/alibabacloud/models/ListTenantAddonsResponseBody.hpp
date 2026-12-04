@@ -73,7 +73,7 @@ namespace Models
 
 
     protected:
-      // The plugin attributes.
+      // The plugin properties.
       shared_ptr<map<string, string>> attributes_ {};
       // The plugin name.
       shared_ptr<string> name_ {};

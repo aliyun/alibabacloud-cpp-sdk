@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The report type of the stress testing task. Valid values: RAW and Report.
+    // The type of the report. Valid values: RAW and Report.
     shared_ptr<string> reportType_ {};
   };
 

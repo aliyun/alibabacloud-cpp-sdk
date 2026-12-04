@@ -69,13 +69,13 @@ namespace Models
     // Specifies whether the current instance is an instance unit.
     shared_ptr<bool> isReplica_ {};
     // Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:
-    // - true: The instance is isolated.
+    // - true: Isolates the instance.
     shared_ptr<bool> detach_ {};
     // >This parameter is in invitational preview and is not supported.
     shared_ptr<bool> hibernate_ {};
-    // Specifies whether the instance receives traffic. Valid values:
-    // - true: The instance receives traffic.
-    // - false: The instance does not receive traffic.
+    // Specifies whether to receive traffic. Valid values:
+    // - true: Receives traffic.
+    // - false: Does not receive traffic.
     shared_ptr<bool> isolate_ {};
   };
 

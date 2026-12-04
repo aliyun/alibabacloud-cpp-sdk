@@ -14,11 +14,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateResourceInstanceRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Action, action_);
+      DARABONBA_PTR_TO_JSON(NewDiskPerformanceLevel, newDiskPerformanceLevel_);
       DARABONBA_PTR_TO_JSON(NewDiskSize, newDiskSize_);
       DARABONBA_PTR_TO_JSON(Reason, reason_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateResourceInstanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Action, action_);
+      DARABONBA_PTR_FROM_JSON(NewDiskPerformanceLevel, newDiskPerformanceLevel_);
       DARABONBA_PTR_FROM_JSON(NewDiskSize, newDiskSize_);
       DARABONBA_PTR_FROM_JSON(Reason, reason_);
     };
@@ -34,12 +36,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->action_ == nullptr
-        && this->newDiskSize_ == nullptr && this->reason_ == nullptr; };
+        && this->newDiskPerformanceLevel_ == nullptr && this->newDiskSize_ == nullptr && this->reason_ == nullptr; };
     // action Field Functions 
     bool hasAction() const { return this->action_ != nullptr;};
     void deleteAction() { this->action_ = nullptr;};
     inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
     inline UpdateResourceInstanceRequest& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+    // newDiskPerformanceLevel Field Functions 
+    bool hasNewDiskPerformanceLevel() const { return this->newDiskPerformanceLevel_ != nullptr;};
+    void deleteNewDiskPerformanceLevel() { this->newDiskPerformanceLevel_ = nullptr;};
+    inline string getNewDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(newDiskPerformanceLevel_, "") };
+    inline UpdateResourceInstanceRequest& setNewDiskPerformanceLevel(string newDiskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(newDiskPerformanceLevel_, newDiskPerformanceLevel) };
 
 
     // newDiskSize Field Functions 
@@ -57,16 +66,20 @@ namespace Models
 
 
   protected:
-    // Updates the schedulable behavior of the machine instance in the dedicated resource group. Valid values:
+    // Updates the scheduling behavior of machine instances in a dedicated resource group. Valid values:
     // - Uncordon: Allows services to be scheduled to this instance.
     // - Cordon: Prevents services from being scheduled to this instance.
     // - Drain: Evicts service instances that are already scheduled to this instance.
+    // - ResizeDisk: Expands the system cloud disk.
+    // - UpgradeDiskPerformanceLevel: Upgrades the performance level (PL) of the system cloud disk.
     // 
     // This parameter is required.
     shared_ptr<string> action_ {};
-    // The size of the system cloud disk after scaling, in GiB.
+    // The performance level (PL) of the system cloud disk after the upgrade. This parameter takes effect only when Action is set to UpgradeDiskPerformanceLevel.
+    shared_ptr<string> newDiskPerformanceLevel_ {};
+    // The size of the system cloud disk after expansion. Unit: GiB. This parameter takes effect only when Action is set to ResizeDisk.
     shared_ptr<string> newDiskSize_ {};
-    // Takes effect when Action is set to Cordon or Drain. Records the reason for the operation.
+    // The reason for the operation. This parameter takes effect only when Action is set to Cordon or Drain.
     shared_ptr<string> reason_ {};
   };
 

@@ -87,7 +87,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster to which the resource group belongs.
+    // The ID of the cluster where the resource group resides.
     shared_ptr<string> clusterId_ {};
     // The list of instance IDs.
     shared_ptr<vector<string>> instanceIds_ {};

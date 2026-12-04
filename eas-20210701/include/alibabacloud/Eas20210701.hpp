@@ -165,7 +165,7 @@ namespace Eas20210701
       /**
        * @summary Creates a fault injection task.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
        *
        * @param request CreateFaultInjectionRequest
        * @param headers map
@@ -177,7 +177,7 @@ namespace Eas20210701
       /**
        * @summary Creates a fault injection task.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
        *
        * @param request CreateFaultInjectionRequest
        * @return CreateFaultInjectionResponse
@@ -267,7 +267,7 @@ namespace Eas20210701
       /**
        * @summary Creates a resource group.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request CreateResourceRequest
        * @param headers map
@@ -279,7 +279,7 @@ namespace Eas20210701
       /**
        * @summary Creates a resource group.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request CreateResourceRequest
        * @return CreateResourceResponse
@@ -289,7 +289,7 @@ namespace Eas20210701
       /**
        * @summary Creates a new machine instance in a dedicated resource group.
        *
-       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request CreateResourceInstancesRequest
        * @param headers map
@@ -301,7 +301,7 @@ namespace Eas20210701
       /**
        * @summary Creates a new machine instance in a dedicated resource group.
        *
-       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request CreateResourceInstancesRequest
        * @return CreateResourceInstancesResponse
@@ -424,11 +424,11 @@ namespace Eas20210701
        * @summary Creates a service update plan.
        *
        * @description ## Request description
-       * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
-       * - **Request rate limit**: A maximum of 100 requests per second.
-       * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+       * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+       * - **Rate limit**: Up to 100 requests per second.
+       * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
        * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
-       * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+       * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
        * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
        *
        * @param request CreateServiceRolloutRequest
@@ -442,11 +442,11 @@ namespace Eas20210701
        * @summary Creates a service update plan.
        *
        * @description ## Request description
-       * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
-       * - **Request rate limit**: A maximum of 100 requests per second.
-       * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+       * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+       * - **Rate limit**: Up to 100 requests per second.
+       * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
        * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
-       * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+       * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
        * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
        *
        * @param request CreateServiceRolloutRequest
@@ -512,7 +512,7 @@ namespace Eas20210701
        * @summary Deletes a single dynamic parameter for a specified service.
        *
        * @description ## Request description
-       * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+       * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
        *
        * @param request DeleteConfigRequest
        * @param headers map
@@ -525,7 +525,7 @@ namespace Eas20210701
        * @summary Deletes a single dynamic parameter for a specified service.
        *
        * @description ## Request description
-       * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+       * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
        *
        * @param request DeleteConfigRequest
        * @return DeleteConfigResponse
@@ -535,7 +535,7 @@ namespace Eas20210701
       /**
        * @summary Deletes a fault injection task.
        *
-       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
        *
        * @param request DeleteFaultInjectionRequest
        * @param headers map
@@ -547,7 +547,7 @@ namespace Eas20210701
       /**
        * @summary Deletes a fault injection task.
        *
-       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
        *
        * @param request DeleteFaultInjectionRequest
        * @return DeleteFaultInjectionResponse
@@ -611,7 +611,7 @@ namespace Eas20210701
       /**
        * @summary Deletes gateway labels.
        *
-       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param tmpReq DeleteGatewayLabelRequest
        * @param headers map
@@ -623,7 +623,7 @@ namespace Eas20210701
       /**
        * @summary Deletes gateway labels.
        *
-       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request DeleteGatewayLabelRequest
        * @return DeleteGatewayLabelResponse
@@ -873,7 +873,7 @@ namespace Eas20210701
       Models::DeleteServiceRolloutResponse deleteServiceRollout(const string &ClusterId, const string &ServiceName, const Models::DeleteServiceRolloutRequest &request);
 
       /**
-       * @summary Deletes a virtual resource group that contains no resources or instances.
+       * @summary Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
        *
        * @param request DeleteVirtualResourceRequest
        * @param headers map
@@ -883,7 +883,7 @@ namespace Eas20210701
       Models::DeleteVirtualResourceResponse deleteVirtualResourceWithOptions(const string &ClusterId, const string &VirtualResourceId, const Models::DeleteVirtualResourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a virtual resource group that contains no resources or instances.
+       * @summary Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
        *
        * @param request DeleteVirtualResourceRequest
        * @return DeleteVirtualResourceResponse
@@ -909,7 +909,7 @@ namespace Eas20210701
       Models::DescribeArtifactResponse describeArtifact(const string &ClusterId, const string &ArtifactName, const Models::DescribeArtifactRequest &request);
 
       /**
-       * @summary Queries details about the configurations of a stress testing task.
+       * @summary Retrieves the detailed configuration of a specified stress testing task.
        *
        * @param request DescribeBenchmarkTaskRequest
        * @param headers map
@@ -919,7 +919,7 @@ namespace Eas20210701
       Models::DescribeBenchmarkTaskResponse describeBenchmarkTaskWithOptions(const string &ClusterId, const string &TaskName, const Models::DescribeBenchmarkTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries details about the configurations of a stress testing task.
+       * @summary Retrieves the detailed configuration of a specified stress testing task.
        *
        * @param request DescribeBenchmarkTaskRequest
        * @return DescribeBenchmarkTaskResponse
@@ -927,7 +927,7 @@ namespace Eas20210701
       Models::DescribeBenchmarkTaskResponse describeBenchmarkTask(const string &ClusterId, const string &TaskName, const Models::DescribeBenchmarkTaskRequest &request);
 
       /**
-       * @summary Queries the report of a stress testing task.
+       * @summary Retrieves the report of a specified stress testing task.
        *
        * @param request DescribeBenchmarkTaskReportRequest
        * @param headers map
@@ -937,7 +937,7 @@ namespace Eas20210701
       Models::DescribeBenchmarkTaskReportResponse describeBenchmarkTaskReportWithOptions(const string &ClusterId, const string &TaskName, const Models::DescribeBenchmarkTaskReportRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the report of a stress testing task.
+       * @summary Retrieves the report of a specified stress testing task.
        *
        * @param request DescribeBenchmarkTaskReportRequest
        * @return DescribeBenchmarkTaskReportResponse
@@ -981,7 +981,7 @@ namespace Eas20210701
       Models::DescribeGroupResponse describeGroup(const string &ClusterId, const string &GroupName, const Models::DescribeGroupRequest &request);
 
       /**
-       * @summary Obtains a list of endpoints of service groups.
+       * @summary Retrieves a list of group endpoints.
        *
        * @param request DescribeGroupEndpointsRequest
        * @param headers map
@@ -991,7 +991,7 @@ namespace Eas20210701
       Models::DescribeGroupEndpointsResponse describeGroupEndpointsWithOptions(const string &ClusterId, const string &GroupName, const Models::DescribeGroupEndpointsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a list of endpoints of service groups.
+       * @summary Retrieves a list of group endpoints.
        *
        * @param request DescribeGroupEndpointsRequest
        * @return DescribeGroupEndpointsResponse
@@ -1355,7 +1355,7 @@ namespace Eas20210701
       Models::DetachGatewayDomainResponse detachGatewayDomain(const string &ClusterId, const string &GatewayId, const Models::DetachGatewayDomainRequest &request);
 
       /**
-       * @summary Switches a container service to development mode or exits development mode.
+       * @summary Enables or disables development mode for a container service.
        *
        * @param request DevelopServiceRequest
        * @param headers map
@@ -1365,7 +1365,7 @@ namespace Eas20210701
       Models::DevelopServiceResponse developServiceWithOptions(const string &ClusterId, const string &ServiceName, const Models::DevelopServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Switches a container service to development mode or exits development mode.
+       * @summary Enables or disables development mode for a container service.
        *
        * @param request DevelopServiceRequest
        * @return DevelopServiceResponse
@@ -1577,7 +1577,7 @@ namespace Eas20210701
       Models::ListResourceInstanceWorkerResponse listResourceInstanceWorker(const string &ClusterId, const string &ResourceId, const string &InstanceName, const Models::ListResourceInstanceWorkerRequest &request);
 
       /**
-       * @summary Queries the machine instances in a specified dedicated resource group.
+       * @summary Retrieves a list of machine instances in a specified dedicated resource group.
        *
        * @param tmpReq ListResourceInstancesRequest
        * @param headers map
@@ -1587,7 +1587,7 @@ namespace Eas20210701
       Models::ListResourceInstancesResponse listResourceInstancesWithOptions(const string &ClusterId, const string &ResourceId, const Models::ListResourceInstancesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the machine instances in a specified dedicated resource group.
+       * @summary Retrieves a list of machine instances in a specified dedicated resource group.
        *
        * @param request ListResourceInstancesRequest
        * @return ListResourceInstancesResponse
@@ -1655,7 +1655,7 @@ namespace Eas20210701
       /**
        * @summary Retrieves fault injection information.
        *
-       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request ListServiceInstanceFaultInjectionInfoRequest
        * @param headers map
@@ -1667,7 +1667,7 @@ namespace Eas20210701
       /**
        * @summary Retrieves fault injection information.
        *
-       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request ListServiceInstanceFaultInjectionInfoRequest
        * @return ListServiceInstanceFaultInjectionInfoResponse
@@ -1893,7 +1893,7 @@ namespace Eas20210701
       Models::StartServiceResponse startService(const string &ClusterId, const string &ServiceName, const Models::StartServiceRequest &request);
 
       /**
-       * @summary Stops a specified stress testing task.
+       * @summary Stops the specified stress testing task.
        *
        * @param request StopBenchmarkTaskRequest
        * @param headers map
@@ -1903,7 +1903,7 @@ namespace Eas20210701
       Models::StopBenchmarkTaskResponse stopBenchmarkTaskWithOptions(const string &ClusterId, const string &TaskName, const Models::StopBenchmarkTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops a specified stress testing task.
+       * @summary Stops the specified stress testing task.
        *
        * @param request StopBenchmarkTaskRequest
        * @return StopBenchmarkTaskResponse
@@ -2087,7 +2087,7 @@ namespace Eas20210701
       Models::UpdateResourceDLinkResponse updateResourceDLink(const string &ClusterId, const string &ResourceId, const Models::UpdateResourceDLinkRequest &request);
 
       /**
-       * @summary Updates the scheduling status of a machine instance in a dedicated resource group.
+       * @summary Updates the scheduling status of machine instances in a dedicated resource group.
        *
        * @param request UpdateResourceInstanceRequest
        * @param headers map
@@ -2097,7 +2097,7 @@ namespace Eas20210701
       Models::UpdateResourceInstanceResponse updateResourceInstanceWithOptions(const string &ClusterId, const string &ResourceId, const string &InstanceId, const Models::UpdateResourceInstanceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the scheduling status of a machine instance in a dedicated resource group.
+       * @summary Updates the scheduling status of machine instances in a dedicated resource group.
        *
        * @param request UpdateResourceInstanceRequest
        * @return UpdateResourceInstanceResponse
@@ -2177,9 +2177,9 @@ namespace Eas20210701
       Models::UpdateServiceCronScalerResponse updateServiceCronScaler(const string &ClusterId, const string &ServiceName, const Models::UpdateServiceCronScalerRequest &request);
 
       /**
-       * @summary Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+       * @summary Updates the attributes of a service instance. Currently, only isolating service instances is supported.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request UpdateServiceInstanceRequest
        * @param headers map
@@ -2189,9 +2189,9 @@ namespace Eas20210701
       Models::UpdateServiceInstanceResponse updateServiceInstanceWithOptions(const string &ClusterId, const string &ServiceName, const string &InstanceName, const Models::UpdateServiceInstanceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+       * @summary Updates the attributes of a service instance. Currently, only isolating service instances is supported.
        *
-       * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+       * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
        *
        * @param request UpdateServiceInstanceRequest
        * @return UpdateServiceInstanceResponse
@@ -2239,14 +2239,14 @@ namespace Eas20210701
       Models::UpdateServiceMirrorResponse updateServiceMirror(const string &ClusterId, const string &ServiceName, const Models::UpdateServiceMirrorRequest &request);
 
       /**
-       * @summary Updates a service rollout plan.
+       * @summary Updates the service rollout plan.
        *
        * @description ## Request description
        * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
        * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
        * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
-       * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
-       * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+       * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+       * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
        *
        * @param request UpdateServiceRolloutRequest
        * @param headers map
@@ -2256,14 +2256,14 @@ namespace Eas20210701
       Models::UpdateServiceRolloutResponse updateServiceRolloutWithOptions(const string &ClusterId, const string &ServiceName, const Models::UpdateServiceRolloutRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a service rollout plan.
+       * @summary Updates the service rollout plan.
        *
        * @description ## Request description
        * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
        * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
        * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
-       * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
-       * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+       * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+       * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
        *
        * @param request UpdateServiceRolloutRequest
        * @return UpdateServiceRolloutResponse
@@ -2309,7 +2309,7 @@ namespace Eas20210701
       /**
        * @summary Updates the remarks for a service version.
        *
-       * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+       * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
        *
        * @param request UpdateServiceVersionRemarkRequest
        * @param headers map
@@ -2321,7 +2321,7 @@ namespace Eas20210701
       /**
        * @summary Updates the remarks for a service version.
        *
-       * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+       * @description Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
        *
        * @param request UpdateServiceVersionRemarkRequest
        * @return UpdateServiceVersionRemarkResponse

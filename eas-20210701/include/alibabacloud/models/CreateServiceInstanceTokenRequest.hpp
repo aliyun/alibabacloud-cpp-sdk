@@ -50,9 +50,9 @@ namespace Models
   protected:
     // The type of URL to retrieve. Valid values:
     // - **WorkBench**: Logs on to the container through the Workbench page.
-    // - **WebShell**: Logs on to the container through a WebSocket URL. This value is not supported for processor-type services or services created before June 2026.
+    // - **WebShell**: Logs on to the container through a WebSocket URL. Processor-type services and services created before June 2026 are not supported.
     shared_ptr<string> actionType_ {};
-    // The name of the service worker. You can call the ListServiceContainers operation to obtain the worker name.
+    // The name of the service worker. You can call the ListServiceContainers API operation to obtain the worker name.
     shared_ptr<string> workerName_ {};
   };
 

@@ -51,7 +51,7 @@ namespace Models
 
   protected:
     // Detailed parameters for each fault type:
-    // 1. CpuFullloadTask (CPU full-load fault)
+    // 1. CpuFullloadTask (CPU full load)
     // `
     // {
     //   "FaultType": "CpuFullloadTask",
@@ -61,7 +61,7 @@ namespace Models
     //   }
     // }
     // `
-    // 2. MemLoadTask (Memory load fault)
+    // 2. MemLoadTask (Memory load)
     // `
     // {
     //   "FaultType": "MemLoadTask",
@@ -126,7 +126,8 @@ namespace Models
     // }
     // `
     Darabonba::Json faultArgs_ {};
-    // The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.
+    // The fault type.
+    // Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.
     shared_ptr<string> faultType_ {};
   };
 

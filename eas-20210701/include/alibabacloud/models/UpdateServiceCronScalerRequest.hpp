@@ -90,11 +90,11 @@ namespace Models
     protected:
       // The name of the scheduled scaling job.
       shared_ptr<string> name_ {};
-      // The cron expression for the scaling job. For more information about how to configure a cron expression, see **Supplementary description of request parameters**.
+      // The Cron expression for the scaling job. For more information about how to configure a Cron expression, see **Supplementary request parameter descriptions**.
       // 
       // This parameter is required.
       shared_ptr<string> schedule_ {};
-      // The target number of instances for the scaling job.
+      // The number of target instances to execute the scaling job.
       // 
       // This parameter is required.
       shared_ptr<int32_t> targetSize_ {};
@@ -123,7 +123,7 @@ namespace Models
 
 
   protected:
-    // The cron expressions for the dates to be excluded.
+    // The Cron expressions for the times to be excluded.
     shared_ptr<vector<string>> excludeDates_ {};
     // The scheduled scaling jobs.
     // 

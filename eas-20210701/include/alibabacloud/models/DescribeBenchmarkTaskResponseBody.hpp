@@ -149,105 +149,31 @@ namespace Models
 
 
   protected:
-    // The number of instances that you can test.
+    // The number of available stress testing instances.
     shared_ptr<int64_t> availableAgent_ {};
-    // The ID of the operation caller.
+    // The ID of the current caller.
     shared_ptr<string> callerUid_ {};
-    // The number of instances that you want to test.
+    // The expected number of stress testing instances.
     shared_ptr<int64_t> desiredAgent_ {};
     // The endpoint of the service gateway.
     shared_ptr<string> endpoint_ {};
-    // The returned message.
+    // The summary of the execution status of the stress testing task.
     shared_ptr<string> message_ {};
-    // The ID of the Alibaba Cloud account that is used to call the operation.
+    // The Alibaba Cloud account of the current caller.
     shared_ptr<string> parentUid_ {};
-    // The event or reason that causes the current state of the stress testing task.
+    // The event or reason for the current status of the stress testing task.
     shared_ptr<string> reason_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The name of the service that you want to test.
+    // The service name for stress testing.
     shared_ptr<string> serviceName_ {};
-    // The state of the stress testing task.
-    // 
-    // Valid values:
-    // 
-    // *   Creating
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Starting
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   DeleteFailed
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Running
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Stopping
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Error
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Updating
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   Deleting
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    // *   CreateFailed
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
-    // 
-    //     <!-- -->
+    // The execution status of the stress testing task.
     shared_ptr<string> status_ {};
     // The ID of the stress testing task.
     shared_ptr<string> taskId_ {};
     // The name of the stress testing task.
     shared_ptr<string> taskName_ {};
-    // The token for authentication when a stress testing task is created.
+    // The authentication credential for creating the stress testing task.
     shared_ptr<string> token_ {};
   };
 

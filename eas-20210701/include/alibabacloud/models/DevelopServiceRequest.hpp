@@ -38,10 +38,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to exit development mode. Valid values:
-    // 
-    // *   true: exits development mode.
-    // *   false (default): enters development mode.
+    // Specifies whether to exit development mode.
     shared_ptr<string> exit_ {};
   };
 

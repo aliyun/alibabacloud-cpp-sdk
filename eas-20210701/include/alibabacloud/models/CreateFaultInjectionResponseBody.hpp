@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The response message.
+    // The message returned in the response.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

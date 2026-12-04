@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The labels for the copied service.
+    // The labels of the copied service.
     shared_ptr<string> labelsShrink_ {};
     // The request body. For more information about parameter settings, see [CreateService](https://help.aliyun.com/document_detail/412086.html).
     shared_ptr<string> body_ {};
