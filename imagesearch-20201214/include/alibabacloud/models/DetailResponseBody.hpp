@@ -126,18 +126,27 @@ namespace Models
 
 
     protected:
-      // The maximum image capacity of the plan. Unit: 10,000.
+      // The capacity of the service plan. Unit: 10,000.
       shared_ptr<int32_t> capacity_ {};
       // The instance name.
       shared_ptr<string> name_ {};
-      // The QPS of the plan.
+      // The QPS of the service plan.
       shared_ptr<int32_t> qps_ {};
       // The region information.
       shared_ptr<string> region_ {};
       // The Image Search model.
       // 
-      // <props="intl">Valid values: 0: product image search. 1: generic image search.
-      // <props="china">Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..
+      // <props="intl">Valid values:
+      // - 0: product image search.
+      // - 1: generic image search.
+      // <props="china">Valid values:
+      // - 0: product image search.
+      // - 1: generic image search.
+      // - 2: fabric search.
+      // - 3 and 7: trademark search.
+      // - 4: copyright search.
+      // - 5: furniture search.
+      // - 6: hardware search.
       shared_ptr<int32_t> serviceType_ {};
       // The number of images.
       shared_ptr<int64_t> totalCount_ {};
@@ -177,7 +186,7 @@ namespace Models
     shared_ptr<DetailResponseBody::Instance> instance_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

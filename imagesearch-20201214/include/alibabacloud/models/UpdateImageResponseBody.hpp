@@ -68,14 +68,14 @@ namespace Models
   protected:
     // The error code.
     // 
-    // - 0: The request was successful.
-    // - Non-zero: The request failed.
+    // - 0: Success.
+    // - Non-zero: Failure.
     shared_ptr<int32_t> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

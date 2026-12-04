@@ -57,18 +57,18 @@ namespace Models
 
 
   protected:
-    // Image Search instance name. Supports up to 20 characters.  
-    // If you have already purchased an Image Search instance, you can logon to the [Image Search console](https://imagesearch.console.aliyun.com/) to view it.  
-    // If you have not purchased an Image Search instance, see [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).  
-    // > The instance name here is not the instance ID. Please distinguish between them when using.
+    // The name of the Image Search instance. The name can be up to 20 characters in length.
+    // If you have purchased an Image Search instance, you can log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
+    // If you have not purchased an Image Search instance, refer to [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
+    // >The instance name is different from the instance ID. Make sure to distinguish between them.
     // 
     // This parameter is required.
     shared_ptr<string> instanceName_ {};
-    // Image name.
+    // The image name.
     // 
     // This parameter is required.
     shared_ptr<string> picName_ {};
-    // Product ID.
+    // The product ID.
     // 
     // This parameter is required.
     shared_ptr<string> productId_ {};

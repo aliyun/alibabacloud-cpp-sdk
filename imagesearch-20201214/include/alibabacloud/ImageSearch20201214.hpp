@@ -23,13 +23,13 @@ namespace ImageSearch20201214
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+       * @summary Adds image information to an Image Search instance.
        *
-       * @description ## Description
+       * @description ## Usage notes
        * This operation adds image information to an Image Search instance.
-       * ## QPS limit
-       * An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-       * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+       * ## QPS limits
+       * For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+       * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
        *
        * @param request AddImageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -38,13 +38,13 @@ namespace ImageSearch20201214
       Models::AddImageResponse addImageWithOptions(const Models::AddImageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+       * @summary Adds image information to an Image Search instance.
        *
-       * @description ## Description
+       * @description ## Usage notes
        * This operation adds image information to an Image Search instance.
-       * ## QPS limit
-       * An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-       * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+       * ## QPS limits
+       * For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+       * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
        *
        * @param request AddImageRequest
        * @return AddImageResponse
@@ -54,14 +54,14 @@ namespace ImageSearch20201214
       Models::AddImageResponse addImageAdvance(const Models::AddImageAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary CheckImageExists
+       * @summary Checks whether an image exists.
        *
-       * @description ## How-To  
-       * This API is used to query image information in an Image Search instance based on an image.
-       * ## QPS Limit  
-       * The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
-       * ### SDK Version Guide  
-       * Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * @description ## Usage notes
+       * This operation queries image information in an Image Search instance based on an image.
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
+       * ### SDK version notes
+       * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request CheckImageExistsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -70,14 +70,14 @@ namespace ImageSearch20201214
       Models::CheckImageExistsResponse checkImageExistsWithOptions(const Models::CheckImageExistsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary CheckImageExists
+       * @summary Checks whether an image exists.
        *
-       * @description ## How-To  
-       * This API is used to query image information in an Image Search instance based on an image.
-       * ## QPS Limit  
-       * The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
-       * ### SDK Version Guide  
-       * Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * @description ## Usage notes
+       * This operation queries image information in an Image Search instance based on an image.
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
+       * ### SDK version notes
+       * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request CheckImageExistsRequest
        * @return CheckImageExistsResponse
@@ -85,7 +85,7 @@ namespace ImageSearch20201214
       Models::CheckImageExistsResponse checkImageExists(const Models::CheckImageExistsRequest &request);
 
       /**
-       * @summary Compares two images and returns a similarity score.
+       * @summary Compares the similarity between two images.
        *
        * @param request CompareSimilarByImageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -94,7 +94,7 @@ namespace ImageSearch20201214
       Models::CompareSimilarByImageResponse compareSimilarByImageWithOptions(const Models::CompareSimilarByImageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Compares two images and returns a similarity score.
+       * @summary Compares the similarity between two images.
        *
        * @param request CompareSimilarByImageRequest
        * @return CompareSimilarByImageResponse
@@ -104,13 +104,13 @@ namespace ImageSearch20201214
       Models::CompareSimilarByImageResponse compareSimilarByImageAdvance(const Models::CompareSimilarByImageAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+       * @summary Deletes image information from an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to delete image information from an Image Search instance.
-       * >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
-       * ## QPS limit
-       * The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+       * @description ## Usage notes
+       * This operation deletes image information from an Image Search instance.
+       * >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
+       * ## QPS limits
+       * The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
        *
        * @param request DeleteImageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -119,13 +119,13 @@ namespace ImageSearch20201214
       Models::DeleteImageResponse deleteImageWithOptions(const Models::DeleteImageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+       * @summary Deletes image information from an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to delete image information from an Image Search instance.
-       * >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
-       * ## QPS limit
-       * The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+       * @description ## Usage notes
+       * This operation deletes image information from an Image Search instance.
+       * >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
+       * ## QPS limits
+       * The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
        *
        * @param request DeleteImageRequest
        * @return DeleteImageResponse
@@ -133,13 +133,13 @@ namespace ImageSearch20201214
       Models::DeleteImageResponse deleteImage(const Models::DeleteImageRequest &request);
 
       /**
-       * @summary This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+       * @summary Queries the information about an Image Search instance by name.
        *
-       * @description ## Operation description
-       * This operation queries instance information from an Image Search instance.
-       * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+       * @description ## Usage notes
+       * This operation queries the information about an Image Search instance.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
        *
        * @param request DetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -148,13 +148,13 @@ namespace ImageSearch20201214
       Models::DetailResponse detailWithOptions(const Models::DetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+       * @summary Queries the information about an Image Search instance by name.
        *
-       * @description ## Operation description
-       * This operation queries instance information from an Image Search instance.
-       * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+       * @description ## Usage notes
+       * This operation queries the information about an Image Search instance.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
        *
        * @param request DetailRequest
        * @return DetailResponse
@@ -162,14 +162,14 @@ namespace ImageSearch20201214
       Models::DetailResponse detail(const Models::DetailRequest &request);
 
       /**
-       * @summary This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+       * @summary Creates a metadata export task for an Image Search instance based on the instance name.
        *
-       * @description ## Operation description
+       * @description ## Usage notes
        * This operation submits a metadata export task to an Image Search instance.
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
-       * > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+       * The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
+       * > You cannot submit a new metadata export task until the previous one is completed.
        *
        * @param request DumpMetaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -178,14 +178,14 @@ namespace ImageSearch20201214
       Models::DumpMetaResponse dumpMetaWithOptions(const Models::DumpMetaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+       * @summary Creates a metadata export task for an Image Search instance based on the instance name.
        *
-       * @description ## Operation description
+       * @description ## Usage notes
        * This operation submits a metadata export task to an Image Search instance.
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
-       * > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+       * The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
+       * > You cannot submit a new metadata export task until the previous one is completed.
        *
        * @param request DumpMetaRequest
        * @return DumpMetaResponse
@@ -193,13 +193,13 @@ namespace ImageSearch20201214
       Models::DumpMetaResponse dumpMeta(const Models::DumpMetaRequest &request);
 
       /**
-       * @summary Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+       * @summary Queries the metadata export tasks in an Image Search instance.
        *
-       * @description ## Operation description
+       * @description ## Usage notes
        * This operation queries metadata export tasks in an Image Search instance.
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * The default concurrency for query operations is 1. A maximum of one request can be processed per second.
        *
        * @param request DumpMetaListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -208,13 +208,13 @@ namespace ImageSearch20201214
       Models::DumpMetaListResponse dumpMetaListWithOptions(const Models::DumpMetaListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+       * @summary Queries the metadata export tasks in an Image Search instance.
        *
-       * @description ## Operation description
+       * @description ## Usage notes
        * This operation queries metadata export tasks in an Image Search instance.
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * The default concurrency for query operations is 1. A maximum of one request can be processed per second.
        *
        * @param request DumpMetaListRequest
        * @return DumpMetaListResponse
@@ -222,14 +222,14 @@ namespace ImageSearch20201214
       Models::DumpMetaListResponse dumpMetaList(const Models::DumpMetaListRequest &request);
 
       /**
-       * @summary Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+       * @summary Creates a batch task for an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to submit a batch task to an Image Search instance.
-       * > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
-       * ## QPS limit
+       * @description ## Usage notes
+       * This operation submits a batch task to an Image Search instance.
+       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
        * Only one batch task can run at a time.
-       * > You cannot submit a new batch task until the previous batch task is complete.
+       * > You cannot submit a new batch task if the previous batch task is not completed.
        *
        * @param request IncreaseInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -238,14 +238,14 @@ namespace ImageSearch20201214
       Models::IncreaseInstanceResponse increaseInstanceWithOptions(const Models::IncreaseInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+       * @summary Creates a batch task for an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to submit a batch task to an Image Search instance.
-       * > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
-       * ## QPS limit
+       * @description ## Usage notes
+       * This operation submits a batch task to an Image Search instance.
+       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
        * Only one batch task can run at a time.
-       * > You cannot submit a new batch task until the previous batch task is complete.
+       * > You cannot submit a new batch task if the previous batch task is not completed.
        *
        * @param request IncreaseInstanceRequest
        * @return IncreaseInstanceResponse
@@ -253,13 +253,13 @@ namespace ImageSearch20201214
       Models::IncreaseInstanceResponse increaseInstance(const Models::IncreaseInstanceRequest &request);
 
       /**
-       * @summary Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+       * @summary Queries the batch tasks in an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to query batch tasks in an Image Search instance.
-       * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * @description ## Usage notes
+       * This operation queries batch tasks in an Image Search instance.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
        *
        * @param request IncreaseListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -268,13 +268,13 @@ namespace ImageSearch20201214
       Models::IncreaseListResponse increaseListWithOptions(const Models::IncreaseListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+       * @summary Queries the batch tasks in an Image Search instance.
        *
-       * @description ## Operation description
-       * This operation is used to query batch tasks in an Image Search instance.
-       * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+       * @description ## Usage notes
+       * This operation queries batch tasks in an Image Search instance.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
        *
        * @param request IncreaseListRequest
        * @return IncreaseListResponse
@@ -282,7 +282,7 @@ namespace ImageSearch20201214
       Models::IncreaseListResponse increaseList(const Models::IncreaseListRequest &request);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+       * @summary This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
        *
        * @param request SearchImageByFilterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -291,7 +291,7 @@ namespace ImageSearch20201214
       Models::SearchImageByFilterResponse searchImageByFilterWithOptions(const Models::SearchImageByFilterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+       * @summary This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
        *
        * @param request SearchImageByFilterRequest
        * @return SearchImageByFilterResponse
@@ -299,13 +299,13 @@ namespace ImageSearch20201214
       Models::SearchImageByFilterResponse searchImageByFilter(const Models::SearchImageByFilterRequest &request);
 
       /**
-       * @summary This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+       * @summary Queries image information in an Image Search instance by name.
        *
-       * @description ### Operation description
+       * @description ### Usage notes
        * This operation queries image information in an Image Search instance by name (ProductId and PicName).
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ### QPS limit
-       * The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ### QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
        *
        * @param request SearchImageByNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -314,13 +314,13 @@ namespace ImageSearch20201214
       Models::SearchImageByNameResponse searchImageByNameWithOptions(const Models::SearchImageByNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+       * @summary Queries image information in an Image Search instance by name.
        *
-       * @description ### Operation description
+       * @description ### Usage notes
        * This operation queries image information in an Image Search instance by name (ProductId and PicName).
-       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ### QPS limit
-       * The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+       * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ### QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
        *
        * @param request SearchImageByNameRequest
        * @return SearchImageByNameResponse
@@ -328,15 +328,15 @@ namespace ImageSearch20201214
       Models::SearchImageByNameResponse searchImageByName(const Models::SearchImageByNameRequest &request);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+       * @summary Queries the information about images in an Image Search instance based on a specified image.
        *
-       * @description ## Operation description
-       * This operation is used to search for image information in an Image Search instance by image.
-       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
-       * ### SDK version description
-       * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * @description ## Usage notes
+       * This operation queries the information about images in an Image Search instance based on a specified image.
+       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
+       * ### SDK version notes
+       * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request SearchImageByPicRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -345,15 +345,15 @@ namespace ImageSearch20201214
       Models::SearchImageByPicResponse searchImageByPicWithOptions(const Models::SearchImageByPicRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+       * @summary Queries the information about images in an Image Search instance based on a specified image.
        *
-       * @description ## Operation description
-       * This operation is used to search for image information in an Image Search instance by image.
-       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-       * ## QPS limit
-       * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
-       * ### SDK version description
-       * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * @description ## Usage notes
+       * This operation queries the information about images in an Image Search instance based on a specified image.
+       * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
+       * ### SDK version notes
+       * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request SearchImageByPicRequest
        * @return SearchImageByPicResponse
@@ -363,15 +363,15 @@ namespace ImageSearch20201214
       Models::SearchImageByPicResponse searchImageByPicAdvance(const Models::SearchImageByPicAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+       * @summary Queries the image information in an Image Search instance based on text.
        *
-       * @description ## Operation description
-       * This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+       * @description ## Usage notes
+       * This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
        * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
-       * ## QPS limit
-       * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
-       * ### SDK version description
-       * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
+       * ### SDK version notes
+       * If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request SearchImageByTextRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -380,15 +380,15 @@ namespace ImageSearch20201214
       Models::SearchImageByTextResponse searchImageByTextWithOptions(const Models::SearchImageByTextRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+       * @summary Queries the image information in an Image Search instance based on text.
        *
-       * @description ## Operation description
-       * This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+       * @description ## Usage notes
+       * This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
        * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
-       * ## QPS limit
-       * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
-       * ### SDK version description
-       * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+       * ## QPS limits
+       * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
+       * ### SDK version notes
+       * If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
        *
        * @param request SearchImageByTextRequest
        * @return SearchImageByTextResponse
@@ -396,18 +396,18 @@ namespace ImageSearch20201214
       Models::SearchImageByTextResponse searchImageByText(const Models::SearchImageByTextRequest &request);
 
       /**
-       * @summary Updates the image information in an Image Search instance.
+       * @summary Modifies the image information in an Image Search instance.
        *
        * @description ## Usage notes
-       * This operation updates the image information in an Image Search instance based on the product ID and image name.
-       * > - The instance must meet the creation date requirements.
+       * This operation modifies image information in an Image Search instance based on the product ID and image name.
+       * > - The instance must meet specific creation time requirements.
        * <props="china">
-       * - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+       * - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
        * <props="intl">
-       * - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
-       * - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
+       * - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+       * The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
        *
        * @param request UpdateImageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -416,23 +416,25 @@ namespace ImageSearch20201214
       Models::UpdateImageResponse updateImageWithOptions(const Models::UpdateImageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the image information in an Image Search instance.
+       * @summary Modifies the image information in an Image Search instance.
        *
        * @description ## Usage notes
-       * This operation updates the image information in an Image Search instance based on the product ID and image name.
-       * > - The instance must meet the creation date requirements.
+       * This operation modifies image information in an Image Search instance based on the product ID and image name.
+       * > - The instance must meet specific creation time requirements.
        * <props="china">
-       * - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+       * - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
        * <props="intl">
-       * - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
-       * - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+       * - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
+       * - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
        * ## QPS limit
-       * The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+       * The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
        *
        * @param request UpdateImageRequest
        * @return UpdateImageResponse
        */
       Models::UpdateImageResponse updateImage(const Models::UpdateImageRequest &request);
+
+      Darabonba::Json _uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime);
   };
 } // namespace AlibabaCloud
 } // namespace ImageSearch20201214

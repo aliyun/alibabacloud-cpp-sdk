@@ -95,7 +95,7 @@ namespace Models
 
 
       protected:
-        // The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+        // The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         shared_ptr<string> region_ {};
       };
 
@@ -180,12 +180,12 @@ namespace Models
     protected:
       // The information about all categories supported by the system.
       shared_ptr<vector<PicInfo::AllCategories>> allCategories_ {};
-      // The category prediction result. If the category is specified in the request, the value specified in the request is used.
+      // The category prediction result. If a category is specified in the request, the specified category is used.
       shared_ptr<int32_t> categoryId_ {};
       // The collection of subject identification results.
-      // > You must upgrade to V3.1.1 to use this feature.
+      // > To use this field, you must upgrade the SDK to V3.1.1.
       shared_ptr<vector<PicInfo::MultiRegion>> multiRegion_ {};
-      // The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+      // The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
       shared_ptr<string> region_ {};
     };
 
@@ -236,11 +236,12 @@ namespace Models
 
 
     protected:
-      // The number of results returned.
+      // The number of returned results.
       shared_ptr<int32_t> docsFound_ {};
-      // The number of results matched in the instance.
+      // The number of matched results in the instance.
+      // > - **[Deprecated]** This field is deprecated.
       shared_ptr<int32_t> docsReturn_ {};
-      // The search duration, in milliseconds.
+      // The time taken for the search, in milliseconds.
       shared_ptr<int32_t> searchTime_ {};
     };
 
@@ -394,36 +395,36 @@ namespace Models
     protected:
       // The image category.
       shared_ptr<int32_t> categoryId_ {};
-      // The user-defined content.
+      // The custom content.
       shared_ptr<string> customContent_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr2_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr3_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr4_ {};
       // The image name.
       shared_ptr<string> picName_ {};
       // The product ID.
       shared_ptr<string> productId_ {};
       // The image similarity score. Valid values: 0 to 1.
-      // > You must upgrade to V3.1.1 to use this feature.
+      // > To use this field, you must upgrade the SDK to V3.1.1.
       shared_ptr<float> score_ {};
       // The system scoring information.
-      // > - This field is deprecated. Use Score instead. 
-      // - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.
-      // - When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
-      // - For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.
+      // > - **[Deprecated]** This field is deprecated. We recommend that you use Score. 
+      // - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.
+      // - If the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
+      // - If the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when the two images are exactly the same.
       shared_ptr<string> sortExprValues_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr2_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr3_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr4_ {};
     };
 
@@ -486,17 +487,17 @@ namespace Models
 
 
   protected:
-    // The descriptions of all returned products.
+    // The description information of all returned products.
     shared_ptr<vector<SearchImageByPicResponseBody::Auctions>> auctions_ {};
     // The error code.
-    // - 0: successful.
-    // - Non-zero: failed.
+    // - 0: Success.
+    // - Non-zero: Failure.
     shared_ptr<int32_t> code_ {};
-    // The overview of the search results.
+    // The summary of the search results.
     shared_ptr<SearchImageByPicResponseBody::Head> head_ {};
     // The error message.
     shared_ptr<string> msg_ {};
-    // The information such as category prediction and subject identification results.
+    // The information such as the category prediction and subject identification results.
     shared_ptr<SearchImageByPicResponseBody::PicInfo> picInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -71,12 +71,12 @@ namespace Models
 
 
     protected:
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> id_ {};
       // The status of the batch task. Valid values:
       // - PROCESSING: The task is being processed.
       // - FAIL: The task failed.
-      // - SUCCESS: The task is complete.
+      // - SUCCESS: The task is completed.
       shared_ptr<string> incrementStatus_ {};
     };
 
@@ -106,11 +106,11 @@ namespace Models
 
 
   protected:
-    // The returned result of the task.
+    // The task execution result.
     shared_ptr<IncreaseInstanceResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

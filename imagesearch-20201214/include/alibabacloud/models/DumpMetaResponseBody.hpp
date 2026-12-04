@@ -76,7 +76,7 @@ namespace Models
       // - FAIL: The task failed.
       // - SUCCESS: The task is completed.
       shared_ptr<string> dumpMetaStatus_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> id_ {};
     };
 
@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // The returned result of the task execution.
+    // The task execution result.
     shared_ptr<DumpMetaResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

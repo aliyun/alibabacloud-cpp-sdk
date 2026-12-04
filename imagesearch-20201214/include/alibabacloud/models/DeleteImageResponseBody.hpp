@@ -68,7 +68,7 @@ namespace Models
 
 
     protected:
-      // The deleted PicName.
+      // The names of the deleted images.
       shared_ptr<vector<string>> picNames_ {};
     };
 
@@ -112,9 +112,9 @@ namespace Models
 
 
   protected:
-    // The error code. Valid values:
-    // - 0: success.
-    // - Non-zero value: failure.
+    // The error code.
+    // - 0: Success.
+    // - Non-zero: Failure.
     shared_ptr<int32_t> code_ {};
     // The deletion result.
     shared_ptr<DeleteImageResponseBody::Data> data_ {};
@@ -122,7 +122,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

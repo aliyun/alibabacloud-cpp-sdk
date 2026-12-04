@@ -247,9 +247,9 @@ namespace Models
 
     protected:
       shared_ptr<Data::Increments> increments_ {};
-      // The current page number.
+      // The current page number of the returned results.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries returned.
+      // The number of returned entries.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of tasks.
       shared_ptr<int64_t> totalCount_ {};
@@ -274,9 +274,9 @@ namespace Models
 
 
   protected:
-    // The batch task information.
+    // The returned batch task information.
     shared_ptr<IncreaseListResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -123,21 +123,21 @@ namespace Models
 
 
     protected:
-      // The action for the authentication request.
+      // The action in the authorization request.
       shared_ptr<string> authAction_ {};
-      // The authentication principal information.
+      // The display name of the principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The Alibaba Cloud account ID of the authentication principal.
+      // The ID of the Alibaba Cloud account that owns the principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authentication principal.
+      // The type of the principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // Valid values:
-      // - ImplicitDeny: no policy is matched.
-      // - ExplicitDeny: an explicit Deny policy is matched.
+      // The type of the no-permission error. Valid values:
+      // - ImplicitDeny: No policy is matched.
+      // - ExplicitDeny: A Deny policy is explicitly matched.
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy that caused the access denial.
+      // The type of the policy that causes the access denial.
       shared_ptr<string> policyType_ {};
     };
 
@@ -188,17 +188,17 @@ namespace Models
 
 
   protected:
-    // The authentication response details.
+    // The access denied details.
     shared_ptr<CompareSimilarByImageResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The error code. Valid values:
-    // - 0: success.
-    // - Non-zero: failure.
+    // - 0: The request is successful.
+    // - Non-zero: The request fails.
     shared_ptr<int32_t> code_ {};
     // The error message.
     shared_ptr<string> msg_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The image similarity score. Valid values: 0 to 1.
+    // The similarity score of the images. Valid values: 0 to 1.
     shared_ptr<double> score_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

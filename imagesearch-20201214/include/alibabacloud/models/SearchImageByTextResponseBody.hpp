@@ -169,11 +169,12 @@ namespace Models
 
 
     protected:
-      // The number of results returned.
+      // The number of returned results.
       shared_ptr<int32_t> docsFound_ {};
       // The number of matched results in the instance.
+      // > - **[Deprecated]** This field is deprecated.
       shared_ptr<int32_t> docsReturn_ {};
-      // The time consumed by the search, in milliseconds.
+      // The time taken for the search, in milliseconds.
       shared_ptr<int32_t> searchTime_ {};
     };
 
@@ -318,30 +319,30 @@ namespace Models
     protected:
       // The image category.
       shared_ptr<int32_t> categoryId_ {};
-      // The custom content defined by the user.
+      // The custom content.
       shared_ptr<string> customContent_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr2_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr3_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr4_ {};
       // The image name.
       shared_ptr<string> picName_ {};
       // The product ID.
       shared_ptr<string> productId_ {};
       // The image similarity score. Valid values: 0 to 1.
-      // > You must upgrade the SDK to V3.1.1 to use this feature.
+      // > This field is available only after you upgrade the SDK to V3.1.1.
       shared_ptr<float> score_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr2_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr3_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr4_ {};
     };
 
@@ -429,7 +430,7 @@ namespace Models
 
 
     protected:
-      // The action for the authentication request.
+      // The action of the authentication request.
       shared_ptr<string> authAction_ {};
       // The authentication principal information.
       shared_ptr<string> authPrincipalDisplayName_ {};
@@ -437,13 +438,13 @@ namespace Models
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The type of the authentication principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded full diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // Valid values:
-      // - ImplicitDeny: no policy is matched.
-      // - ExplicitDeny: an explicit Deny policy is matched.
+      // The type of the no-permission error. Valid values:
+      // - ImplicitDeny: No policy is matched.
+      // - ExplicitDeny: A deny policy is explicitly matched.
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy that caused the access denial.
+      // The type of the policy that causes the access denial.
       shared_ptr<string> policyType_ {};
     };
 
@@ -519,19 +520,19 @@ namespace Models
     shared_ptr<SearchImageByTextResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The description information of all returned products.
     shared_ptr<vector<SearchImageByTextResponseBody::Auctions>> auctions_ {};
-    // The error code. Valid values:
-    // - 0: successful.
-    // - Non-zero value: failed.
+    // The error code.
+    // - 0: Success.
+    // - Non-zero: Failure.
     shared_ptr<int32_t> code_ {};
-    // The overview of the search results.
+    // The summary of the search results.
     shared_ptr<SearchImageByTextResponseBody::Head> head_ {};
     // The error message.
     shared_ptr<string> msg_ {};
-    // The category information.
+    // All category information.
     shared_ptr<SearchImageByTextResponseBody::PicInfo> picInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

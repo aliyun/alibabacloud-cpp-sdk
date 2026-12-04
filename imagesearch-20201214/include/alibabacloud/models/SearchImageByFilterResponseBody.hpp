@@ -170,27 +170,27 @@ namespace Models
     protected:
       // The image category.
       shared_ptr<int32_t> categoryId_ {};
-      // The user-defined content.
+      // The custom content.
       shared_ptr<string> customContent_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr2_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr3_ {};
-      // The integer type attribute.
+      // The integer attribute.
       shared_ptr<int32_t> intAttr4_ {};
       // The image name.
       shared_ptr<string> picName_ {};
       // The product ID.
       shared_ptr<string> productId_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr2_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr3_ {};
-      // The string type attribute.
+      // The string attribute.
       shared_ptr<string> strAttr4_ {};
     };
 
@@ -234,15 +234,15 @@ namespace Models
 
 
   protected:
-    // The product description information returned.
+    // The description information of all returned products.
     shared_ptr<vector<SearchImageByFilterResponseBody::Auctions>> auctions_ {};
-    // The error code.
-    // - 0: success.
-    // - Non-zero: failure.
+    // The error code. Valid values:
+    // - 0: The request is successful.
+    // - Non-zero: The request fails.
     shared_ptr<int32_t> code_ {};
     // The error message.
     shared_ptr<string> msg_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

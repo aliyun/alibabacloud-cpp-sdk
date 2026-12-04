@@ -143,23 +143,23 @@ namespace Models
       protected:
         // The error code. Valid values:
         // 
-        // - 0: Succeeded.
-        // - Non-zero: Failed.
+        // - 0: The task is successful.
+        // - Non-zero: The task failed.
         shared_ptr<string> code_ {};
-        // The task ID.
+        // The ID of the task.
         shared_ptr<int64_t> id_ {};
-        // The URL for downloading the result. The URL is valid for two hours.
+        // The download URL of the result. The URL is valid for 2 hours.
         shared_ptr<string> metaUrl_ {};
         // The error message.
         shared_ptr<string> msg_ {};
-        // The task status. Valid values:
+        // The status of the task. Valid values:
         // - PROCESSING: The task is being processed.
         // - FAIL: The task failed.
         // - SUCCESS: The task is completed.
         shared_ptr<string> status_ {};
         // The time when the task was created. Unit: milliseconds.
         shared_ptr<string> utcCreate_ {};
-        // The time when the task was last updated. Unit: milliseconds.
+        // The time when the task was updated. Unit: milliseconds.
         shared_ptr<int64_t> utcModified_ {};
       };
 
@@ -196,11 +196,11 @@ namespace Models
 
 
     protected:
-      // The collection of metadata export tasks.
+      // The metadata export tasks.
       shared_ptr<vector<Data::DumpMetaList>> dumpMetaList_ {};
       // The current page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries returned.
+      // The number of entries returned on each page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of tasks.
       shared_ptr<int64_t> totalCount_ {};
@@ -227,7 +227,7 @@ namespace Models
   protected:
     // The metadata export information.
     shared_ptr<DumpMetaListResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 
