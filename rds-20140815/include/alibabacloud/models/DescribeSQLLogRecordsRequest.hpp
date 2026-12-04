@@ -201,7 +201,7 @@ namespace Models
     // 
     // - Separate multiple keywords with spaces. You can specify up to 10 keywords. The logical relationship between keywords is **AND**.
     // 
-    // - If a field name in the SQL statement is enclosed in backticks (\\`), you must also include the backticks when using the field name as a query keyword. For example, if the field name is \\`id\\`, enter \\`id\\` instead of id.
+    // - If a field name in the SQL statement is enclosed in backticks (\`), you must also include the backticks when using the field name as a query keyword. For example, if the field name is \`id\`, enter \`id\` instead of id.
     // 
     // > After you enter keywords, the system matches the keywords against the **Database**, **User**, and **QueryKeywords** parameters simultaneously. The logical relationship among these three request parameters is **AND**.
     shared_ptr<string> queryKeywords_ {};

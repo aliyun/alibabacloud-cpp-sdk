@@ -58,18 +58,20 @@ namespace Models
 
   protected:
     // The instance ID.
+    // 
+    // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     // The effective period. Valid values:
-    // * **Immediate**: Executes immediately.
-    // * **MaintainTime**: Executes within the maintenance window.
+    // * **Immediate**: Execute immediately.
+    // * **MaintainTime**: Execute within the maintenance window.
     // 
     // Default value: **Immediate**.
     shared_ptr<string> effectiveTime_ {};
-    // The switchover mode. Valid values:
+    // The switchover method. Valid values:
     // 
-    // **true**: Forced switchover.
+    // **true**: forcible switchover.
     // 
-    // **false**: Normal switchover.
+    // **false**: normal switchover.
     shared_ptr<bool> forceSwitch_ {};
   };
 

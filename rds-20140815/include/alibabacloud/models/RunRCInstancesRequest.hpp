@@ -866,7 +866,7 @@ namespace Models
     shared_ptr<string> keyPairName_ {};
     // The network-related properties.
     shared_ptr<RunRCInstancesRequest::NetworkOptions> networkOptions_ {};
-    // The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: `()~!@#$%^&*-_+=|{}[]:;\\"<>,.?/`.
+    // The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: `()~!@#$%^&*-_+=|{}[]:;\"<>,.?/`.
     shared_ptr<string> password_ {};
     // Specifies whether to use the password preset in the image. If you specify this parameter, you must leave the Password parameter empty and ensure that the image has a preset password. Default value: false.
     shared_ptr<bool> passwordInherit_ {};
@@ -918,8 +918,8 @@ namespace Models
     // Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, encode the characters in Base64, and then pass it. Perform decryption inside the instance before use. The following example shows how to transform a script to a Base64 string:
     // 
     // ```
-    // echo -n \\"#!/bin/sh
-    // echo "Hello World"\\" | base64 -w 0
+    // echo -n \"#!/bin/sh
+    // echo "Hello World"\" | base64 -w 0
     // ```
     shared_ptr<string> userData_ {};
     // Specifies whether the user data is encoded in Base64.

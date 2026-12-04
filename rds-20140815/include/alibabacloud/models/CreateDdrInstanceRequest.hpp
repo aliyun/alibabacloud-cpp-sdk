@@ -394,7 +394,7 @@ namespace Models
     shared_ptr<string> DBInstanceStorageType_ {};
     // The ID of the custom key used for cloud disk encryption for **SQL Server instances**. If you specify this parameter, cloud disk encryption is enabled and cannot be shutdown. You must also specify the **RoleARN** parameter. You can view the key ID in the KMS console or [create a key](https://help.aliyun.com/document_detail/181610.html).
     // 
-    // > If you do not specify this parameter but specify the **RoleARN** parameter, the Settings for the instance\\"s cloud disk encryption type is the RDS-managed service key (Default Service CMK).
+    // > If you do not specify this parameter but specify the **RoleARN** parameter, the Settings for the instance\"s cloud disk encryption type is the RDS-managed service key (Default Service CMK).
     shared_ptr<string> encryptionKey_ {};
     // The database engine of the destination instance. Valid values:
     // * **MySQL**

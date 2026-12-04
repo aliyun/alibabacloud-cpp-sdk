@@ -65,9 +65,9 @@ namespace Models
     // 
     // - bards: pay-as-you-go
     shared_ptr<string> commodity_ {};
-    // The product configuration details.
+    // The commodity configuration details.
     Darabonba::Json items_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

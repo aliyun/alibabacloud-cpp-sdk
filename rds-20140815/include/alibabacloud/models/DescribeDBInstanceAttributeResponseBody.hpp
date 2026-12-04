@@ -66,6 +66,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CanTempUpgrade, canTempUpgrade_);
           DARABONBA_PTR_TO_JSON(Category, category_);
           DARABONBA_PTR_TO_JSON(ColdDataEnabled, coldDataEnabled_);
+          DARABONBA_PTR_TO_JSON(ColdDataType, coldDataType_);
           DARABONBA_PTR_TO_JSON(Collation, collation_);
           DARABONBA_PTR_TO_JSON(CompressionMode, compressionMode_);
           DARABONBA_PTR_TO_JSON(CompressionRatio, compressionRatio_);
@@ -162,6 +163,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CanTempUpgrade, canTempUpgrade_);
           DARABONBA_PTR_FROM_JSON(Category, category_);
           DARABONBA_PTR_FROM_JSON(ColdDataEnabled, coldDataEnabled_);
+          DARABONBA_PTR_FROM_JSON(ColdDataType, coldDataType_);
           DARABONBA_PTR_FROM_JSON(Collation, collation_);
           DARABONBA_PTR_FROM_JSON(CompressionMode, compressionMode_);
           DARABONBA_PTR_FROM_JSON(CompressionRatio, compressionRatio_);
@@ -838,23 +840,23 @@ namespace Models
         virtual bool empty() const override { return this->accountMaxQuantity_ == nullptr
         && this->advancedFeatures_ == nullptr && this->autoUpgradeMinorVersion_ == nullptr && this->availabilityValue_ == nullptr && this->babelfishConfig_ == nullptr && this->blueGreenDeploymentName_ == nullptr
         && this->blueInstanceName_ == nullptr && this->bpeEnabled_ == nullptr && this->burstingEnabled_ == nullptr && this->canTempUpgrade_ == nullptr && this->category_ == nullptr
-        && this->coldDataEnabled_ == nullptr && this->collation_ == nullptr && this->compressionMode_ == nullptr && this->compressionRatio_ == nullptr && this->computeBurstEnabled_ == nullptr
-        && this->connectionMode_ == nullptr && this->connectionString_ == nullptr && this->consoleVersion_ == nullptr && this->creationTime_ == nullptr && this->currentKernelVersion_ == nullptr
-        && this->DBClusterNodes_ == nullptr && this->DBInstanceCPU_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceClassType_ == nullptr && this->DBInstanceDescription_ == nullptr
-        && this->DBInstanceDiskUsed_ == nullptr && this->DBInstanceId_ == nullptr && this->DBInstanceMemory_ == nullptr && this->DBInstanceNetType_ == nullptr && this->DBInstanceStatus_ == nullptr
-        && this->DBInstanceStorage_ == nullptr && this->DBInstanceStorageType_ == nullptr && this->DBInstanceType_ == nullptr && this->DBMaxQuantity_ == nullptr && this->dedicatedHostGroupId_ == nullptr
-        && this->deletionProtection_ == nullptr && this->disasterRecoveryInfo_ == nullptr && this->disasterRecoveryInstances_ == nullptr && this->drReplicaInfo_ == nullptr && this->engine_ == nullptr
-        && this->engineVersion_ == nullptr && this->expireTime_ == nullptr && this->extra_ == nullptr && this->generalGroupName_ == nullptr && this->greenInstanceName_ == nullptr
-        && this->guardDBInstanceId_ == nullptr && this->IPType_ == nullptr && this->incrementSourceDBInstanceId_ == nullptr && this->instanceNetworkType_ == nullptr && this->instructionSetArch_ == nullptr
-        && this->ioAccelerationEnabled_ == nullptr && this->isAnalyticIns_ == nullptr && this->isAnalyticReadOnlyIns_ == nullptr && this->latestKernelVersion_ == nullptr && this->lockMode_ == nullptr
-        && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->masterInstanceId_ == nullptr && this->masterZone_ == nullptr && this->maxConnections_ == nullptr
-        && this->maxIOMBPS_ == nullptr && this->maxIOPS_ == nullptr && this->multipleTempUpgrade_ == nullptr && this->nodePerformance_ == nullptr && this->optimizedWritesInfo_ == nullptr
-        && this->PGBouncerEnabled_ == nullptr && this->payType_ == nullptr && this->port_ == nullptr && this->proxyType_ == nullptr && this->readOnlyDBInstanceIds_ == nullptr
-        && this->readOnlyStatus_ == nullptr && this->readonlyInstanceSQLDelayedTime_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityIPList_ == nullptr
-        && this->securityIPMode_ == nullptr && this->serverlessConfig_ == nullptr && this->slaveZones_ == nullptr && this->superPermissionMode_ == nullptr && this->supportCompression_ == nullptr
-        && this->tempDBInstanceId_ == nullptr && this->tempUpgradeTimeEnd_ == nullptr && this->tempUpgradeTimeStart_ == nullptr && this->timeZone_ == nullptr && this->tips_ == nullptr
-        && this->tipsLevel_ == nullptr && this->vSwitchId_ == nullptr && this->vectorSupportStatus_ == nullptr && this->vpcCloudInstanceId_ == nullptr && this->vpcId_ == nullptr
-        && this->warmStandbyInfo_ == nullptr && this->zoneId_ == nullptr && this->kindCode_ == nullptr; };
+        && this->coldDataEnabled_ == nullptr && this->coldDataType_ == nullptr && this->collation_ == nullptr && this->compressionMode_ == nullptr && this->compressionRatio_ == nullptr
+        && this->computeBurstEnabled_ == nullptr && this->connectionMode_ == nullptr && this->connectionString_ == nullptr && this->consoleVersion_ == nullptr && this->creationTime_ == nullptr
+        && this->currentKernelVersion_ == nullptr && this->DBClusterNodes_ == nullptr && this->DBInstanceCPU_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceClassType_ == nullptr
+        && this->DBInstanceDescription_ == nullptr && this->DBInstanceDiskUsed_ == nullptr && this->DBInstanceId_ == nullptr && this->DBInstanceMemory_ == nullptr && this->DBInstanceNetType_ == nullptr
+        && this->DBInstanceStatus_ == nullptr && this->DBInstanceStorage_ == nullptr && this->DBInstanceStorageType_ == nullptr && this->DBInstanceType_ == nullptr && this->DBMaxQuantity_ == nullptr
+        && this->dedicatedHostGroupId_ == nullptr && this->deletionProtection_ == nullptr && this->disasterRecoveryInfo_ == nullptr && this->disasterRecoveryInstances_ == nullptr && this->drReplicaInfo_ == nullptr
+        && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr && this->extra_ == nullptr && this->generalGroupName_ == nullptr
+        && this->greenInstanceName_ == nullptr && this->guardDBInstanceId_ == nullptr && this->IPType_ == nullptr && this->incrementSourceDBInstanceId_ == nullptr && this->instanceNetworkType_ == nullptr
+        && this->instructionSetArch_ == nullptr && this->ioAccelerationEnabled_ == nullptr && this->isAnalyticIns_ == nullptr && this->isAnalyticReadOnlyIns_ == nullptr && this->latestKernelVersion_ == nullptr
+        && this->lockMode_ == nullptr && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->masterInstanceId_ == nullptr && this->masterZone_ == nullptr
+        && this->maxConnections_ == nullptr && this->maxIOMBPS_ == nullptr && this->maxIOPS_ == nullptr && this->multipleTempUpgrade_ == nullptr && this->nodePerformance_ == nullptr
+        && this->optimizedWritesInfo_ == nullptr && this->PGBouncerEnabled_ == nullptr && this->payType_ == nullptr && this->port_ == nullptr && this->proxyType_ == nullptr
+        && this->readOnlyDBInstanceIds_ == nullptr && this->readOnlyStatus_ == nullptr && this->readonlyInstanceSQLDelayedTime_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->securityIPList_ == nullptr && this->securityIPMode_ == nullptr && this->serverlessConfig_ == nullptr && this->slaveZones_ == nullptr && this->superPermissionMode_ == nullptr
+        && this->supportCompression_ == nullptr && this->tempDBInstanceId_ == nullptr && this->tempUpgradeTimeEnd_ == nullptr && this->tempUpgradeTimeStart_ == nullptr && this->timeZone_ == nullptr
+        && this->tips_ == nullptr && this->tipsLevel_ == nullptr && this->vSwitchId_ == nullptr && this->vectorSupportStatus_ == nullptr && this->vpcCloudInstanceId_ == nullptr
+        && this->vpcId_ == nullptr && this->warmStandbyInfo_ == nullptr && this->zoneId_ == nullptr && this->kindCode_ == nullptr; };
         // accountMaxQuantity Field Functions 
         bool hasAccountMaxQuantity() const { return this->accountMaxQuantity_ != nullptr;};
         void deleteAccountMaxQuantity() { this->accountMaxQuantity_ = nullptr;};
@@ -939,6 +941,13 @@ namespace Models
         void deleteColdDataEnabled() { this->coldDataEnabled_ = nullptr;};
         inline bool getColdDataEnabled() const { DARABONBA_PTR_GET_DEFAULT(coldDataEnabled_, false) };
         inline DBInstanceAttribute& setColdDataEnabled(bool coldDataEnabled) { DARABONBA_PTR_SET_VALUE(coldDataEnabled_, coldDataEnabled) };
+
+
+        // coldDataType Field Functions 
+        bool hasColdDataType() const { return this->coldDataType_ != nullptr;};
+        void deleteColdDataType() { this->coldDataType_ = nullptr;};
+        inline string getColdDataType() const { DARABONBA_PTR_GET_DEFAULT(coldDataType_, "") };
+        inline DBInstanceAttribute& setColdDataType(string coldDataType) { DARABONBA_PTR_SET_VALUE(coldDataType_, coldDataType) };
 
 
         // collation Field Functions 
@@ -1542,6 +1551,7 @@ namespace Models
         shared_ptr<bool> canTempUpgrade_ {};
         shared_ptr<string> category_ {};
         shared_ptr<bool> coldDataEnabled_ {};
+        shared_ptr<string> coldDataType_ {};
         shared_ptr<string> collation_ {};
         shared_ptr<string> compressionMode_ {};
         shared_ptr<string> compressionRatio_ {};

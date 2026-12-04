@@ -153,7 +153,7 @@ namespace Models
     // > This parameter is only applicable to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Babelfish overview](https://help.aliyun.com/document_detail/428613.html).
     shared_ptr<string> babelfishPort_ {};
     // The prefix of the new endpoint. You can only modify the prefix of the **CurrentConnectionString** parameter.
-    // > The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or invalid characters (such as ~!#%^&*=+\\|{}:\\"",<>/?). We recommend that you use letters, digits, and hyphens (-).
+    // > The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or invalid characters (such as ~!#%^&*=+\|{}:\"",<>/?). We recommend that you use letters, digits, and hyphens (-).
     // 
     // This parameter is required.
     shared_ptr<string> connectionStringPrefix_ {};

@@ -69,6 +69,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(BurstingEnabled, burstingEnabled_);
           DARABONBA_PTR_TO_JSON(Category, category_);
           DARABONBA_PTR_TO_JSON(ColdDataEnabled, coldDataEnabled_);
+          DARABONBA_PTR_TO_JSON(ColdDataType, coldDataType_);
           DARABONBA_PTR_TO_JSON(ConnectionMode, connectionMode_);
           DARABONBA_PTR_TO_JSON(ConnectionString, connectionString_);
           DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
@@ -130,6 +131,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(BurstingEnabled, burstingEnabled_);
           DARABONBA_PTR_FROM_JSON(Category, category_);
           DARABONBA_PTR_FROM_JSON(ColdDataEnabled, coldDataEnabled_);
+          DARABONBA_PTR_FROM_JSON(ColdDataType, coldDataType_);
           DARABONBA_PTR_FROM_JSON(ConnectionMode, connectionMode_);
           DARABONBA_PTR_FROM_JSON(ConnectionString, connectionString_);
           DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
@@ -260,17 +262,17 @@ namespace Models
 
         virtual bool empty() const override { return this->autoRenewal_ == nullptr
         && this->blueGreenDeploymentName_ == nullptr && this->blueInstanceName_ == nullptr && this->bpeEnabled_ == nullptr && this->burstingEnabled_ == nullptr && this->category_ == nullptr
-        && this->coldDataEnabled_ == nullptr && this->connectionMode_ == nullptr && this->connectionString_ == nullptr && this->createTime_ == nullptr && this->DBInstanceCPU_ == nullptr
-        && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceId_ == nullptr && this->DBInstanceMemory_ == nullptr && this->DBInstanceNetType_ == nullptr
-        && this->DBInstanceStatus_ == nullptr && this->DBInstanceStorageType_ == nullptr && this->DBInstanceType_ == nullptr && this->dedicatedHostGroupId_ == nullptr && this->dedicatedHostGroupName_ == nullptr
-        && this->dedicatedHostIdForLog_ == nullptr && this->dedicatedHostIdForMaster_ == nullptr && this->dedicatedHostIdForSlave_ == nullptr && this->dedicatedHostNameForLog_ == nullptr && this->dedicatedHostNameForMaster_ == nullptr
-        && this->dedicatedHostNameForSlave_ == nullptr && this->dedicatedHostZoneIdForLog_ == nullptr && this->dedicatedHostZoneIdForMaster_ == nullptr && this->dedicatedHostZoneIdForSlave_ == nullptr && this->deletionProtection_ == nullptr
-        && this->destroyTime_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr && this->generalGroupName_ == nullptr
-        && this->greenInstanceName_ == nullptr && this->guardDBInstanceId_ == nullptr && this->instanceNetworkType_ == nullptr && this->ioAccelerationEnabled_ == nullptr && this->isAnalyticIns_ == nullptr
-        && this->isAnalyticReadOnlyIns_ == nullptr && this->lockMode_ == nullptr && this->lockReason_ == nullptr && this->masterInstanceId_ == nullptr && this->mutriORsignle_ == nullptr
-        && this->payType_ == nullptr && this->readOnlyDBInstanceIds_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->switchWeight_ == nullptr
-        && this->tempDBInstanceId_ == nullptr && this->tips_ == nullptr && this->tipsLevel_ == nullptr && this->vSwitchId_ == nullptr && this->vpcCloudInstanceId_ == nullptr
-        && this->vpcId_ == nullptr && this->vpcName_ == nullptr && this->zoneId_ == nullptr; };
+        && this->coldDataEnabled_ == nullptr && this->coldDataType_ == nullptr && this->connectionMode_ == nullptr && this->connectionString_ == nullptr && this->createTime_ == nullptr
+        && this->DBInstanceCPU_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceId_ == nullptr && this->DBInstanceMemory_ == nullptr
+        && this->DBInstanceNetType_ == nullptr && this->DBInstanceStatus_ == nullptr && this->DBInstanceStorageType_ == nullptr && this->DBInstanceType_ == nullptr && this->dedicatedHostGroupId_ == nullptr
+        && this->dedicatedHostGroupName_ == nullptr && this->dedicatedHostIdForLog_ == nullptr && this->dedicatedHostIdForMaster_ == nullptr && this->dedicatedHostIdForSlave_ == nullptr && this->dedicatedHostNameForLog_ == nullptr
+        && this->dedicatedHostNameForMaster_ == nullptr && this->dedicatedHostNameForSlave_ == nullptr && this->dedicatedHostZoneIdForLog_ == nullptr && this->dedicatedHostZoneIdForMaster_ == nullptr && this->dedicatedHostZoneIdForSlave_ == nullptr
+        && this->deletionProtection_ == nullptr && this->destroyTime_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr
+        && this->generalGroupName_ == nullptr && this->greenInstanceName_ == nullptr && this->guardDBInstanceId_ == nullptr && this->instanceNetworkType_ == nullptr && this->ioAccelerationEnabled_ == nullptr
+        && this->isAnalyticIns_ == nullptr && this->isAnalyticReadOnlyIns_ == nullptr && this->lockMode_ == nullptr && this->lockReason_ == nullptr && this->masterInstanceId_ == nullptr
+        && this->mutriORsignle_ == nullptr && this->payType_ == nullptr && this->readOnlyDBInstanceIds_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->switchWeight_ == nullptr && this->tempDBInstanceId_ == nullptr && this->tips_ == nullptr && this->tipsLevel_ == nullptr && this->vSwitchId_ == nullptr
+        && this->vpcCloudInstanceId_ == nullptr && this->vpcId_ == nullptr && this->vpcName_ == nullptr && this->zoneId_ == nullptr; };
         // autoRenewal Field Functions 
         bool hasAutoRenewal() const { return this->autoRenewal_ != nullptr;};
         void deleteAutoRenewal() { this->autoRenewal_ = nullptr;};
@@ -318,6 +320,13 @@ namespace Models
         void deleteColdDataEnabled() { this->coldDataEnabled_ = nullptr;};
         inline bool getColdDataEnabled() const { DARABONBA_PTR_GET_DEFAULT(coldDataEnabled_, false) };
         inline DBInstance& setColdDataEnabled(bool coldDataEnabled) { DARABONBA_PTR_SET_VALUE(coldDataEnabled_, coldDataEnabled) };
+
+
+        // coldDataType Field Functions 
+        bool hasColdDataType() const { return this->coldDataType_ != nullptr;};
+        void deleteColdDataType() { this->coldDataType_ = nullptr;};
+        inline string getColdDataType() const { DARABONBA_PTR_GET_DEFAULT(coldDataType_, "") };
+        inline DBInstance& setColdDataType(string coldDataType) { DARABONBA_PTR_SET_VALUE(coldDataType_, coldDataType) };
 
 
         // connectionMode Field Functions 
@@ -694,6 +703,7 @@ namespace Models
         shared_ptr<bool> burstingEnabled_ {};
         shared_ptr<string> category_ {};
         shared_ptr<bool> coldDataEnabled_ {};
+        shared_ptr<string> coldDataType_ {};
         shared_ptr<string> connectionMode_ {};
         shared_ptr<string> connectionString_ {};
         shared_ptr<string> createTime_ {};
@@ -810,10 +820,9 @@ namespace Models
 
   protected:
     shared_ptr<DescribeDBInstancesResponseBody::Items> items_ {};
-    // The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
+    // The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
     shared_ptr<string> nextToken_ {};
     // The page number.
-    // 
     // > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only **1** and can be ignored.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of instances on the current page.
@@ -821,7 +830,6 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of records.
-    // 
     // > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only the number of records on the current page and can be ignored.
     shared_ptr<int32_t> totalRecordCount_ {};
   };

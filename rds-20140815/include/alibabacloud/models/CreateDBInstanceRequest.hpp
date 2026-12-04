@@ -42,6 +42,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DedicatedHostGroupId, dedicatedHostGroupId_);
       DARABONBA_PTR_TO_JSON(DeletionProtection, deletionProtection_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_TO_JSON(EnableLakehouse, enableLakehouse_);
       DARABONBA_PTR_TO_JSON(EncryptionKey, encryptionKey_);
       DARABONBA_PTR_TO_JSON(Engine, engine_);
       DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
@@ -107,6 +108,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DedicatedHostGroupId, dedicatedHostGroupId_);
       DARABONBA_PTR_FROM_JSON(DeletionProtection, deletionProtection_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
+      DARABONBA_PTR_FROM_JSON(EnableLakehouse, enableLakehouse_);
       DARABONBA_PTR_FROM_JSON(EncryptionKey, encryptionKey_);
       DARABONBA_PTR_FROM_JSON(Engine, engine_);
       DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
@@ -192,17 +194,17 @@ namespace Models
 
 
     protected:
-      // The tag key. Specify this parameter to add a tag to the instance.
+      // The tag key. Specify this parameter to bind a tag to the instance.
       // 
-      // * If the specified tag key already exists, the tag key is directly added to the instance. You can call the ListTagResources operation to query existing tags.
-      // * If the specified tag key does not exist, the tag key is created and then added to the instance.
+      // * If the specified tag key already exists, the tag key is directly bound to the instance. You can call the ListTagResources operation to query existing tags.
+      // * If the specified tag key does not exist, the tag key is created and then bound to the instance.
       // * Empty strings are not allowed.
       // * This parameter must be used together with **Tag.Value**.
       shared_ptr<string> key_ {};
-      // The tag value that corresponds to the tag key. Specify this parameter to add a tag to the instance.
+      // The tag value corresponding to the tag key. Specify this parameter to bind a tag to the instance.
       // 
-      // * If the specified tag value exists for the corresponding tag key, the tag value is directly added to the instance. You can call the ListTagResources operation to query existing tags.
-      // * If the specified tag value does not exist for the corresponding tag key, the tag value is created and then added to the instance.
+      // * If the specified tag value exists for the corresponding tag key, the tag value is directly bound to the instance. You can call the ListTagResources operation to query existing tags.
+      // * If the specified tag value does not exist for the corresponding tag key, the tag value is created and then bound to the instance.
       // * This parameter must be used together with **Tag.Key**.
       shared_ptr<string> value_ {};
     };
@@ -269,28 +271,28 @@ namespace Models
       // 
       // > This parameter is required only for MySQL and PostgreSQL Serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance automatically resumes.
       shared_ptr<bool> autoPause_ {};
-      // The maximum number of RDS capacity units (RCUs) for automatic scaling. Valid values:
+      // The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:
       // 
       // - MySQL: **1** to **32**
       // - SQL Server: **2** to **16**
       // - PostgreSQL: **1** to **14**
       // 
-      // > The value of this parameter must be greater than or equal to the value of **MinCapacity**. Only **integers** are supported.
+      // > The value of this parameter must be greater than or equal to **MinCapacity**, and only integers are supported.
       shared_ptr<double> maxCapacity_ {};
-      // The minimum number of RCUs for automatic scaling. Valid values:
+      // The minimum number of RCUs for automatic scaling of the instance. Valid values:
       // 
       // - MySQL: **0.5** to **32**
-      // - SQL Server: **2** to **16** (integers only)
+      // - SQL Server: **2** to **16** (only integers are supported)
       // - PostgreSQL: **0.5** to **14**
       // 
-      // > The value of this parameter must be less than or equal to the value of **MaxCapacity**.
+      // > The value of this parameter must be less than or equal to **MaxCapacity**.
       shared_ptr<double> minCapacity_ {};
       // Specifies whether to enable forced elastic scaling for the Serverless instance. Valid values:
-      // * **true**: enables forced elastic scaling.
-      // * **false**: disables forced elastic scaling. This is the default value.
+      // * **true**: enables the feature.
+      // * **false**: disables the feature. This is the default value.
       // 
-      // > * This parameter is required only for MySQL and PostgreSQL Serverless instances. If you enable this parameter, the instance may be unavailable for 30 to 120 seconds during forced scaling. Use this parameter with caution based on your business requirements.
-      // > * Elastic scaling of RCUs usually takes effect immediately. However, in some special cases, such as when a large transaction is being executed, the scaling cannot be completed immediately. In this case, you can enable this parameter to force the scaling.
+      // > * This parameter is required only for MySQL and PostgreSQL Serverless instances. After you enable this feature, the instance may be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your actual situation.
+      // > * Elastic scaling of instance RCUs usually takes effect immediately. However, in some special cases, such as when a large transaction is being executed, the scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.
       shared_ptr<bool> switchForce_ {};
     };
 
@@ -300,14 +302,14 @@ namespace Models
         && this->clientToken_ == nullptr && this->coldDataEnabled_ == nullptr && this->connectionMode_ == nullptr && this->connectionString_ == nullptr && this->createStrategy_ == nullptr
         && this->customExtraInfo_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceNetType_ == nullptr && this->DBInstanceStorage_ == nullptr
         && this->DBInstanceStorageType_ == nullptr && this->DBIsIgnoreCase_ == nullptr && this->DBParamGroupId_ == nullptr && this->DBTimeZone_ == nullptr && this->dedicatedHostGroupId_ == nullptr
-        && this->deletionProtection_ == nullptr && this->dryRun_ == nullptr && this->encryptionKey_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr
-        && this->externalReplication_ == nullptr && this->instanceNetworkType_ == nullptr && this->ioAccelerationEnabled_ == nullptr && this->optimizedWrites_ == nullptr && this->payType_ == nullptr
-        && this->period_ == nullptr && this->port_ == nullptr && this->privateIpAddress_ == nullptr && this->promotionCode_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->resourceOwnerId_ == nullptr && this->roleARN_ == nullptr && this->securityIPList_ == nullptr && this->serverlessConfig_ == nullptr
-        && this->storageAutoScale_ == nullptr && this->storageThreshold_ == nullptr && this->storageUpperBound_ == nullptr && this->systemDBCharset_ == nullptr && this->tag_ == nullptr
-        && this->targetDedicatedHostIdForLog_ == nullptr && this->targetDedicatedHostIdForMaster_ == nullptr && this->targetDedicatedHostIdForSlave_ == nullptr && this->targetMinorVersion_ == nullptr && this->usedTime_ == nullptr
-        && this->userBackupId_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->whitelistTemplateList_ == nullptr && this->zoneId_ == nullptr
-        && this->zoneIdSlave1_ == nullptr && this->zoneIdSlave2_ == nullptr; };
+        && this->deletionProtection_ == nullptr && this->dryRun_ == nullptr && this->enableLakehouse_ == nullptr && this->encryptionKey_ == nullptr && this->engine_ == nullptr
+        && this->engineVersion_ == nullptr && this->externalReplication_ == nullptr && this->instanceNetworkType_ == nullptr && this->ioAccelerationEnabled_ == nullptr && this->optimizedWrites_ == nullptr
+        && this->payType_ == nullptr && this->period_ == nullptr && this->port_ == nullptr && this->privateIpAddress_ == nullptr && this->promotionCode_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerId_ == nullptr && this->roleARN_ == nullptr && this->securityIPList_ == nullptr
+        && this->serverlessConfig_ == nullptr && this->storageAutoScale_ == nullptr && this->storageThreshold_ == nullptr && this->storageUpperBound_ == nullptr && this->systemDBCharset_ == nullptr
+        && this->tag_ == nullptr && this->targetDedicatedHostIdForLog_ == nullptr && this->targetDedicatedHostIdForMaster_ == nullptr && this->targetDedicatedHostIdForSlave_ == nullptr && this->targetMinorVersion_ == nullptr
+        && this->usedTime_ == nullptr && this->userBackupId_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->whitelistTemplateList_ == nullptr
+        && this->zoneId_ == nullptr && this->zoneIdSlave1_ == nullptr && this->zoneIdSlave2_ == nullptr; };
     // amount Field Functions 
     bool hasAmount() const { return this->amount_ != nullptr;};
     void deleteAmount() { this->amount_ = nullptr;};
@@ -502,6 +504,13 @@ namespace Models
     void deleteDryRun() { this->dryRun_ = nullptr;};
     inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
     inline CreateDBInstanceRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
+    // enableLakehouse Field Functions 
+    bool hasEnableLakehouse() const { return this->enableLakehouse_ != nullptr;};
+    void deleteEnableLakehouse() { this->enableLakehouse_ = nullptr;};
+    inline bool getEnableLakehouse() const { DARABONBA_PTR_GET_DEFAULT(enableLakehouse_, false) };
+    inline CreateDBInstanceRequest& setEnableLakehouse(bool enableLakehouse) { DARABONBA_PTR_SET_VALUE(enableLakehouse_, enableLakehouse) };
 
 
     // encryptionKey Field Functions 
@@ -758,21 +767,22 @@ namespace Models
     // 
     // Valid values: **1** to **20**. Default value: **1**.
     // 
-    // > - When you create multiple ApsaraDB RDS for MySQL instances, you can use the **Tag.Key** and **Tag.Value** parameters to add tags to the instances in the same batch. This facilitates instance management by tag after creation.
-    // > - After multiple instances are created, the API operation returns only the **TaskId**, **RequestId**, and **Message** parameters. Other detail parameters are not returned. To query the details of a specific instance, call the DescribeDBInstanceAttribute operation.
-    // > - If **Engine** is not set to **MySQL** and the value of this parameter is greater than **1**, the API operation fails and returns the error code InvalidParam.Engine.
+    // > - When you create multiple ApsaraDB RDS for MySQL instances, you can use the **Tag.Key** and **Tag.Value** parameters to add tags to the instances in the same batch. This facilitates instance management by tag after the instances are created.
+    // > - After multiple ApsaraDB RDS for MySQL instances are created, the operation returns only the **TaskId**, **RequestId**, and **Message** parameters, and does not return other detail parameters. To query the details of a specific instance, you can call the DescribeDBInstanceAttribute operation.
+    // > - If **Engine** is not set to **MySQL** and the value of this parameter is greater than **1**, the operation fails and returns the error code InvalidParam.Engine.
     shared_ptr<int32_t> amount_ {};
     // Specifies whether to automatically create a proxy. Valid values:
     // 
     // - **true**: enables automatic creation. By default, a general-purpose proxy is created.
+    // 
     // - **false**: disables automatic creation.
     shared_ptr<bool> autoCreateProxy_ {};
     // Specifies whether to enable automatic payment. Valid values:
     // 
     // - **true**: enables automatic payment. You must ensure that your account balance is sufficient.
-    // - **false**: generates an order without deducting fees.
+    // - **false**: generates an order but does not deduct fees.
     // 
-    // > The default value is true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to pay the order manually.
+    // > Default value: true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:
     // - **true**
@@ -789,67 +799,68 @@ namespace Models
     // * **true**: uses a voucher.
     // * **false**: does not use a voucher. This is the default value.
     // 
-    // > If you use a voucher and then downgrade the instance configuration, the amount deducted by the voucher is not refunded.
+    // > If you use a voucher and later need to downgrade the instance, the amount deducted by the voucher will not be refunded.
     shared_ptr<bool> autoUseCoupon_ {};
     // The configuration information for Babelfish for ApsaraDB RDS for PostgreSQL.
     // 
     // Configuration format: {"babelfishEnabled":"true","migrationMode":"xxxxxxx","masterUsername":"xxxxxxx","masterUserPassword":"xxxxxxxx"}
     // 
     // Parameter description:
-    // - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true** to enable Babelfish. By default, Babelfish is disabled.
-    // - **migrationMode**: the database mode. Set the value to **single-db** for the single-database mode or **multi-db** for the multi-database mode.
-    // - **masterUsername**: the initial administrator account. The username must be 1 to 63 characters in length and can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It cannot start with pg.
-    // - **masterUserPassword**: the password of the administrator account. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `! @ # $ % ^ & * () _ + - =`.
+    // - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true** to enable Babelfish. By default, Babelfish is disabled if this parameter is not specified.
+    // - **migrationMode**: the database mode. Set the value to **single-db** for the single-database mode, or **multi-db** for the multi-database mode.
+    // - **masterUsername**: the initial administrator account. The username can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
+    // - **masterUserPassword**: the password of the administrator account. The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. It must be 8 to 32 characters in length. Special characters include ! @ # $ % ^ & * () _ + - =.
     // 
     // > This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Babelfish overview](https://help.aliyun.com/document_detail/428613.html).
     shared_ptr<string> babelfishConfig_ {};
     shared_ptr<string> bpeEnabled_ {};
-    // Specifies whether to enable the I/O performance burst feature for Premium ESSD cloud disks. Valid values:
+    // Specifies whether to enable the I/O performance burst feature for premium performance cloud disks. Valid values:
     // * **true**: enables the feature.
-    // * **false**: disables the feature.
-    // > For more information about the I/O performance burst feature for Premium ESSD cloud disks, see [What is a Premium ESSD cloud disk?](https://help.aliyun.com/document_detail/2340501.html).
+    // * **false**: shutdown.
+    // > For more information about the I/O performance burst feature for premium performance cloud disks, see [What are premium performance cloud disks?](https://help.aliyun.com/document_detail/2340501.html).
     shared_ptr<bool> burstingEnabled_ {};
     // The business extension parameter.
     shared_ptr<string> businessInfo_ {};
     // The instance edition. Valid values:
     // * Regular instances
     //     * **Basic**: Basic Edition.
-    //     * **HighAvailability**: high availability edition.
-    //     * **cluster**: MySQL or PostgreSQL Cluster Edition.
-    //     * **AlwaysOn**: SQL Server Cluster Edition.
+    //     * **HighAvailability**: high availability series.
+    //     * **cluster**: Cluster Edition for MySQL or PostgreSQL.
+    //     * **AlwaysOn**: Cluster Edition for SQL Server.
     //     * **Finance**: RDS Enterprise Edition.
-    //     > This parameter is required when you create a SQL Server RDS Enterprise Edition<props="china">, Basic Edition Standard Edition, or Basic Edition Enterprise Edition instance. For example, when you create a Basic Edition 2022 RDS Enterprise Edition (2022_ent) instance, you must set this parameter to Basic.
+    //     > This parameter is required when you create a SQL Server Cluster Edition<props="china">, Basic Edition Standard Edition, or Basic Edition Enterprise Edition instance. For example, when you create a Basic Edition 2022 Cluster Edition (2022_ent) instance, you must set this parameter to Basic.
     // * Serverless instances
     //     * **serverless_basic**: Serverless Basic Edition. This value is applicable only to MySQL and PostgreSQL.
-    //     * **serverless_standard**: Serverless high availability edition. This value is applicable only to MySQL and PostgreSQL.
-    //     * **serverless_ha**: Serverless high availability edition for SQL Server.
+    //     * **serverless_standard**: Serverless high availability series. This value is applicable only to MySQL and PostgreSQL.
+    //     * **serverless_ha**: SQL Server Serverless high availability series.
     // 
     //     > This parameter is required when PayType is set to Serverless.
     shared_ptr<string> category_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for Premium ESSD cloud disks. Valid values:
+    // Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for premium performance cloud disks. Valid values:
     // 
     // - **true**: enables the feature.
-    // - **false**: disables the feature.
+    // - **false**: shutdown.
     shared_ptr<bool> coldDataEnabled_ {};
     // The access mode of the instance. Valid values:
     // * **Standard**: standard access mode.
     // * **Safe**: database proxy mode.
     // 
-    // The default value is allocated by the RDS system.
-    // > SQL Server 2012, 2016, and 2017 instances support only the standard access mode.
+    // By default, the system allocates an access mode.
+    // > SQL Server 2012, 2016, and 2017 instances only support the standard access mode.
     shared_ptr<string> connectionMode_ {};
     // The internal endpoint of the database.
     // 
-    // Endpoint format: `xxx.mysql.rds.aliyuncs.com`, where `xxx` is the prefix of the instance ID, such as rm-uf6wjk5***.
+    // Endpoint format: xxx.mysql.rds.aliyuncs.com, where xxx is the prefix of the instance ID, such as rm-uf6wjk5***.
     shared_ptr<string> connectionString_ {};
     // The strategy for creating multiple instances at a time. This parameter takes effect only when **Amount** is greater than 1. Valid values:
-    // * **Atomicity**: atomicity. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.
-    // * **Partial**: non-atomicity. The creation of an instance is not affected by other instances in the same batch.
+    // * **Atomicity**: atomic strategy. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.
+    // * **Partial**: non-atomic strategy. The creation of an instance is not affected by other instances in the same batch.
     shared_ptr<string> createStrategy_ {};
+    // The custom extension parameter used to pass additional information internally.
     shared_ptr<string> customExtraInfo_ {};
-    // The instance type. You can specify a standard or YiTian instance type. For details, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html).
+    // The instance type. You can specify a standard or YiTian instance type. For more details, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html).
     // 
     // To create a Serverless instance, set this parameter to one of the following values:
     // 
@@ -861,30 +872,30 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceClass_ {};
-    // The description of the instance. The description must be 2 to 255 characters in length. It must start with a Chinese or English letter and can contain Chinese characters, English letters, digits, and hyphens (-).
-    // > The description cannot start with http:// or https://.
+    // The instance name. The name must be 2 to 255 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, and hyphens (-).
+    // >It cannot start with http:// or https://.
     shared_ptr<string> DBInstanceDescription_ {};
-    // The network connectivity type of the instance. Set the value to **Intranet**, which indicates internal network connection.
+    // The network connectivity type of the instance. Set the value to **Intranet**, which indicates an internal network connection.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceNetType_ {};
-    // Instance storage capacity of the instance. Unit: GB. Instance storage capacity increases in increments of 5 GB. For more information about the valid values, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html).
+    // Instance storage capacity of the instance. Unit: GB. Instance storage capacity increases in increments of 5 GB. For more information about the valid values, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
     // 
     // This parameter is required.
     shared_ptr<int32_t> DBInstanceStorage_ {};
     // The instance storage type. Valid values:
     // * **local_ssd**: high-performance local SSD (recommended).
-    // * **general_essd**: premium performance disk (recommended).
+    // * **general_essd**: premium performance cloud disk (recommended).
     // * **cloud_essd**: PL1 ESSD.
     // * **cloud_essd2**: PL2 ESSD.
     // * **cloud_essd3**: PL3 ESSD.
-    // * **cloud_ssd**: standard SSD (not recommended, discontinued in some regions).
+    // * **cloud_ssd**: standard SSD (not recommended, and unavailable in some regions).
     // 
     // The default value of this parameter is automatically determined based on the instance type specified by **DBInstanceClass**:
     // * If the instance type is a high-performance local SSD type, the default value is **local_ssd**.
     // * If the instance type is a cloud disk type, the default value is **cloud_essd**.
     // 
-    // > Serverless instances support only PL1 ESSDs and premium performance disks.
+    // > Serverless instances only support PL1 ESSDs and premium performance cloud disks.
     shared_ptr<string> DBInstanceStorageType_ {};
     // Specifies whether table names are case-sensitive. Valid values:
     // * **true**: Table names are not case-sensitive. This is the default value.
@@ -896,36 +907,37 @@ namespace Models
     // The time zone of the instance. This parameter takes effect only when **Engine** is set to **MySQL** or **PostgreSQL**.
     // 
     // - If **Engine** is set to **MySQL**:
-    //     - The parameter settings for the UTC time zone. Valid values: **-12:59** to **+13:00**.
+    //     - This parameter specifies the UTC time zone. Valid values: **-12:59** to **+13:00**.
     //     - For an instance with Premium Local SSDs, you can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
     // - If **Engine** is set to **PostgreSQL**:
-    //     - The parameter settings for a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
-    //     - This parameter can be configured only for ApsaraDB RDS for PostgreSQL instances with cloud disks.
+    //     - This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+    //     - This parameter can be configured only when the instance uses cloud disks.
     // 
-    // > - You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone settings and inherit the time zone of the primary instance.
+    // > - You can set the time zone when you purchase a primary instance. Read-only instances do not support parameter settings and inherit the time zone of the primary instance.
     // > - If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.
     shared_ptr<string> DBTimeZone_ {};
-    // The ID of the dedicated cluster.
+    // The ID of the dedicated host group.
     // 
-    // This parameter is required when you create an instance in a dedicated cluster.
+    // Specify this parameter when you create an ApsaraDB RDS instance in a dedicated cluster.
     // 
-    // - You can call the DescribeDedicatedHostGroups operation to query the dedicated cluster information.
-    // - If you have not created a dedicated cluster, you can call the CreateDedicatedHostGroup operation to create one.
+    // - You can call the DescribeDedicatedHostGroups operation to query dedicated host groups.
+    // - If you have not created a dedicated host group, you can call the CreateDedicatedHostGroup operation to create one.
     shared_ptr<string> dedicatedHostGroupId_ {};
-    // Specifies whether to enable release protection for the instance. This parameter is supported only for pay-as-you-go instances. Valid values:
-    // * **true**: enables release protection.
-    // * **false**: disables release protection. This is the default value.
+    // Specifies whether to enable the release protection feature for the instance. This feature is supported only for pay-as-you-go instances. Valid values:
+    // * **true**: enables the feature.
+    // * **false**: disables the feature. This is the default value.
     shared_ptr<bool> deletionProtection_ {};
-    // Specifies whether to perform a precheck before creating the instance. Valid values:
-    // * **true**: performs a precheck but does not create the instance. The system checks items such as request parameters, request format, service limits, and inventory.
-    // * **false**: sends a normal request and creates the instance directly after the check is passed. This is the default value.
+    // Specifies whether to perform a precheck on the instance creation operation. Valid values:
+    // * **true**: performs a precheck but does not create the instance. The check items include request parameters, request format, business limits, and inventory.
+    // * **false**: sends a normal request and creates the instance directly after the check passes. This is the default value.
     shared_ptr<bool> dryRun_ {};
-    // The ID of the Key Management Service (KMS) key used for cloud disk encryption in the same region. If you specify this parameter, cloud disk encryption is enabled and cannot be disabled. You must also specify **RoleARN**.
+    shared_ptr<bool> enableLakehouse_ {};
+    // The ID of the key used for cloud disk encryption in the same region. If you specify this parameter, cloud disk encryption is enabled and cannot be disabled. You must also specify **RoleARN**.
     // 
-    // You can view the key ID in the KMS console or create a new key. For more information, see [Create a CMK](https://help.aliyun.com/document_detail/181610.html).
+    // You can view the key ID in the Key Management Service (KMS) console or create a new key. For more information, see [Create a CMK](https://help.aliyun.com/document_detail/181610.html).
     // 
     // > - For ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server, you do not need to specify this parameter. You only need to specify **RoleARN** to use the service key to create an instance with cloud disk encryption enabled.
-    // > - If RAM authorization requires RAM users to enable cloud disk encryption when creating instances, the instance cannot be created if cloud disk encryption is not enabled. Configure the following RAM policy for the RAM user:
+    // > - You can use RAM authorization to require RAM users to enable cloud disk encryption when they create instances. If cloud disk encryption is not enabled, the instances cannot be created. The following RAM policy configuration is used:
     // `{"Version":"1","Statement":[{"Effect":"Deny","Action":"rds:CreateDBInstance","Resource":"*","Condition":{"StringEquals":{"rds:DiskEncryptionRequired":"false"}}}]}`
     // >Warning: This configuration also affects the CreateOrder operation for creating instances in the console.
     shared_ptr<string> encryptionKey_ {};
@@ -939,8 +951,8 @@ namespace Models
     shared_ptr<string> engine_ {};
     // The database engine version. Valid values:
     // * Regular instances
-    //     * MySQL: **5.5**, **5.6**, **5.7**, and **8.0**
-    //     * SQL Server: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, **2022_web**, **2025_ent**, and **2025_std**
+    //     * MySQL: **5.5**, **5.6**, **5.7**, **8.0**, and **8.4**
+    //     * SQL Server: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD edition, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, **2022_web**, **2025_ent**, and **2025_std**
     //     * PostgreSQL: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, **15.0**, **16.0**, **17.0**, and **18.0**
     //     * MariaDB: **10.3** and **10.6**
     // * Serverless instances
@@ -949,26 +961,26 @@ namespace Models
     //     * PostgreSQL: **14.0**, **15.0**, **16.0**, **17.0**, and **18.0**
     // 
     // > - MariaDB does not support Serverless instances.
-    // > - For SQL Server instances, _ent indicates Enterprise Cluster Edition, _ent_ha indicates Enterprise Edition, _std_ha indicates Standard Edition, and _web indicates Web Edition.
+    // > - For SQL Server instances, _ent indicates the Cluster Edition, _ent_ha indicates the Enterprise Edition, _std_ha indicates the Standard Edition, and _web indicates the Web Edition.
     // > - SQL Server 2014 instances are not available on the international site.
-    // > - Babelfish for ApsaraDB RDS for PostgreSQL instances support only major version 15.0.
+    // > - Babelfish for ApsaraDB RDS for PostgreSQL instances only support major version 15.0.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
     // Specifies whether to enable [native replication for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856526.html). Valid values:
-    // - **ON**: enables native replication.
-    // - **OFF**: disables native replication.
+    // - **true**: enables the feature.
+    // - **false**: disables the feature.
     shared_ptr<bool> externalReplication_ {};
     // The network type of the instance. Valid values:
     // 
     // * **VPC**: Virtual Private Cloud (VPC).
     // * **Classic**: classic network.
     // 
-    // > * ApsaraDB RDS for MySQL cloud disk instances support only VPCs. You must set this parameter to **VPC**.
-    // > * ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances support only VPCs. You must set this parameter to **VPC**.
-    // > * ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances support only VPCs. You must set this parameter to **VPC**.
+    // > * ApsaraDB RDS for MySQL cloud disk instances only support VPCs. You must set this parameter to **VPC**.
+    // > * ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances only support VPCs. You must set this parameter to **VPC**.
+    // > * ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances only support VPCs. You must set this parameter to **VPC**.
     shared_ptr<string> instanceNetworkType_ {};
-    // Specifies whether to enable the [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html) feature for Premium ESSD cloud disks. Valid values:
+    // Specifies whether to enable the [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html) feature for premium performance cloud disks. Valid values:
     // 
     //  - **1**: enables the feature.
     //  - **0**: disables the feature.
@@ -981,16 +993,16 @@ namespace Models
     // The billing method of the instance. Valid values:
     // - **Postpaid**: pay-as-you-go.
     // - **Prepaid**: subscription.
-    // - **Serverless**: the Serverless billing method. MariaDB instances are not supported. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
+    // - **Serverless**: Serverless billing method. MariaDB instances are not supported. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
     // > The system automatically generates an order and completes the payment. You do not need to manually confirm the payment.
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The subscription period unit. Valid values:
+    // The subscription period unit of the subscription instance. Valid values:
     // * **Year**: year.
     // * **Month**: month.
     // 
-    // > This parameter is required if **PayType** is set to **Prepaid**.
+    // > This parameter is required when **PayType** is set to **Prepaid**.
     shared_ptr<string> period_ {};
     // The port used to initialize the instance upon creation. Valid values:
     // - MySQL: 1000 to 65534
@@ -1000,30 +1012,30 @@ namespace Models
     shared_ptr<string> privateIpAddress_ {};
     // The coupon code.
     shared_ptr<string> promotionCode_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The global resource descriptor (ARN) of the authorization from the Alibaba Cloud account to the ApsaraDB RDS cloud service account for accessing KMS. You can use the CheckCloudResourceAuthorized operation to query the descriptor information.
+    // The global resource descriptor (ARN) of the RAM role that is used for the authorization of the ApsaraDB RDS service account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the resource descriptor.
     // >Notice: You must specify **RoleARN** when you enable cloud disk encryption.
     shared_ptr<string> roleARN_ {};
     // The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the instance. Separate multiple IP addresses or CIDR blocks with commas (,). Duplicate IP addresses or CIDR blocks are not allowed. You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of a single instance. The following formats are supported:
     // * IP addresses, such as 10.10.XX.XX.
-    // * CIDR blocks, such as 10.10.XX.XX/24. In this example, 24 indicates that the prefix of the CIDR block is 24 bits long. The prefix length ranges from 1 to 32 bits.
+    // * CIDR blocks, such as 10.10.XX.XX/24. The number 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.
     // 
     // This parameter is required.
     shared_ptr<string> securityIPList_ {};
     // The settings for the Serverless instance. This parameter is required when you create a Serverless instance.
     // > MariaDB does not support Serverless instances.
     shared_ptr<CreateDBInstanceRequest::ServerlessConfig> serverlessConfig_ {};
-    // Specifies whether to enable automatic storage scaling. This feature is supported only for MySQL and PostgreSQL. Valid values:
-    // * **Enable**: Enabled.
-    // * **Disable**: Disabled. This is the default value.
+    // Specifies whether to enable automatic storage expansion. This parameter is supported only for MySQL and PostgreSQL. Valid values:
+    // * **Enable**: enables automatic storage expansion.
+    // * **Disable**: disables automatic storage expansion. This is the default value.
     // 
-    // > You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see [Configure automatic storage scaling](https://help.aliyun.com/document_detail/173826.html).
+    // > You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see [Configure automatic storage expansion](https://help.aliyun.com/document_detail/173826.html).
     shared_ptr<string> storageAutoScale_ {};
     // The threshold percentage that triggers automatic storage expansion. Valid values:
     // * **10**
@@ -1032,20 +1044,20 @@ namespace Models
     // * **40**
     // * **50**
     // 
-    // > This parameter is required if **StorageAutoScale** is set to **Enable**.
+    // > This parameter is required when **StorageAutoScale** is set to **Enable**.
     shared_ptr<int32_t> storageThreshold_ {};
-    // The upper limit of the total storage capacity for automatic storage expansion. The automatic expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.
+    // The upper limit of the total storage capacity for automatic storage expansion. Automatic storage expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.
     // 
     // > - The value must be greater than or equal to 0.
-    // > - This parameter is required if **StorageAutoScale** is set to **Enable**.
+    // > - This parameter is required when **StorageAutoScale** is set to **Enable**.
     shared_ptr<int32_t> storageUpperBound_ {};
-    // This parameter is deprecated. You do not need to configure this parameter.
+    // Deprecated. You do not need to specify this parameter.
     shared_ptr<string> systemDBCharset_ {};
-    // The tags.
+    // The list of tags.
     shared_ptr<vector<CreateDBInstanceRequest::Tag>> tag_ {};
-    // The ID of the host on which the logger node is created in the dedicated cluster.
+    // The ID of the host on which the logger instance is created in the dedicated cluster.
     // 
-    // This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system default automatically allocates a host.
+    // This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.
     // 
     // - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
     // - If you do not have a host, you can invoke the CreateDedicatedHost operation to add one.
@@ -1059,34 +1071,34 @@ namespace Models
     shared_ptr<string> targetDedicatedHostIdForMaster_ {};
     // The ID of the host on which the secondary instance is created in the dedicated cluster.
     // 
-    // This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system default automatically allocates a host.
+    // This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.
     // 
     // - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
     // - If you do not have a host, you can invoke the CreateDedicatedHost operation to add one.
     shared_ptr<string> targetDedicatedHostIdForSlave_ {};
     // The minor engine version of the instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
     // Format:
-    // * MySQL: `<Instance version>_<Numeric version number>`. Examples: `rds_20200229`, `xcluster_20200229`, and `xcluster80_20200229`. Description:
+    // * MySQL: <Instance version>_<Numeric version number>. Examples: rds_20200229, xcluster_20200229, and xcluster80_20200229. Description:
     //     * rds: high availability series or Basic Edition.
     //     * xcluster: MySQL 5.7 RDS Enterprise Edition.
     //     * xcluster80: MySQL 8.0 RDS Enterprise Edition.
     // 
     //     > You can invoke the DescribeDBMiniEngineVersions operation to query the numeric version number. For more information about the differences between versions, see [AliSQL release notes](https://help.aliyun.com/document_detail/96060.html).
-    // * PostgreSQL: `rds_postgres_<Major version>00_<Minor version number>`. Example: `rds_postgres_1400_20220830`. Description:
-    //     * 1400: PostgreSQL major version 14.
-    //     * 20220830: AliPG minor engine version. You can invoke the DescribeDBMiniEngineVersions operation to query the minor engine version. For more information about the differences between versions, see [PostgreSQL release notes](https://help.aliyun.com/document_detail/126002.html).
+    // * PostgreSQL: rds_postgres_<Major version>00_<Minor version number>. Example: rds_postgres_1400_20220830. Description:
+    //     * 1400: The major version of PostgreSQL is 14.
+    //     * 20220830: The minor kernel version of AliPG. You can invoke the DescribeDBMiniEngineVersions operation to query the minor kernel version. For more information about the differences between versions, see [PostgreSQL release notes](https://help.aliyun.com/document_detail/126002.html).
     // 
-    //     > If Babelfish is enabled in **BabelfishConfig**, the minor engine version format for ApsaraDB RDS for PostgreSQL instances is: `rds_postgres_<Major version>00_<AliPG minor engine version>_babelfish`.
+    //     > If Babelfish is enabled in **BabelfishConfig**, the minor engine version format for an ApsaraDB RDS for PostgreSQL instance is rds_postgres_<Major version>00_<AliPG minor engine version>_babelfish.
     shared_ptr<string> targetMinorVersion_ {};
     // The subscription duration. Valid values:
-    // * If **Period** is set to **Year**, the valid values of **UsedTime** are **1** to **5**.
-    // * If **Period** is set to **Month**, the valid values of **UsedTime** are **1** to **11**.
+    // * If **Period** is set to **Year**, valid values for **UsedTime** are **1** to **5**.
+    // * If **Period** is set to **Month**, valid values for **UsedTime** are **1** to **11**.
     // 
-    // > This parameter is required if **PayType** is set to **Prepaid**.
+    // > This parameter is required when **PayType** is set to **Prepaid**.
     shared_ptr<string> usedTime_ {};
     // The ID of the user backup. You can call the ListUserBackupFiles operation to query the backup ID. If you specify this parameter, the instance is created based on the user backup.
     // 
-    // The following limits apply when you specify this parameter:
+    // To specify this parameter, the following limits apply:
     // - **PayType** must be set to **Postpaid**.
     // - **Engine** must be set to **MySQL**.
     // - **EngineVersion** must be set to **5.7**.
@@ -1097,28 +1109,28 @@ namespace Models
     shared_ptr<string> VPCId_ {};
     // The vSwitch ID.
     // 
-    // - **Zone mapping**: The zone of the vSwitch specified by VSwitchId must correspond to the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their order must match the order of ZoneId and ZoneIdSlave1.
+    // - **Zone mapping**: The zone of the vSwitch specified by VSwitchId must match the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their sequence must match the sequence of ZoneId and ZoneIdSlave1.
     // - **Network type limit**: **InstanceNetworkType** must be set to **VPC**.
-    // - **Multiple vSwitches**: If you specify **ZoneIdSlave1** and the value is not **Auto**, you must specify two vSwitch IDs and separate them with a comma (,).
-    // - **Character limit**: VSwitchId cannot contain special characters such as spaces, exclamation marks (!), number signs (#), currency signs (¥), ampersands (&), or percent signs (%).
+    // - **Multiple vSwitches**: If you specify **ZoneIdSlave1** and the value is not **Auto**, you must specify two vSwitch IDs and separate them with commas (,).
+    // - **Character limit**: VSwitchId cannot contain special characters such as spaces, exclamation marks (!), number signs (#), currency symbols (¥), ampersands (&), and percent signs (%).
     shared_ptr<string> vSwitchId_ {};
-    // The whitelist templates.
-    // When you need to configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,). Do not include spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
+    // The whitelist template list.
+    // To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas. Example: 192.168.0.1,172.16.213.9.
     shared_ptr<string> whitelistTemplateList_ {};
     // The zone ID of the primary node.
     // 
     // - If you specify a VPC and a vSwitch, you must set this parameter to the zone ID of the vSwitch. Otherwise, the instance cannot be created.
     // - For a high availability series instance, you must also specify **ZoneIdSlave1** to determine whether the instance uses a single-zone deployment or a multi-zone deployment.
     // - For an RDS Enterprise Edition instance, you must also specify **ZoneIdSlave1** and **ZoneIdSlave2** to determine whether the instance uses a single-zone deployment or a multi-zone deployment.
-    // - For a Cluster Edition instance, you must also specify **ZoneIdSlave1** for a two-node instance, or **ZoneIdSlave1** and **ZoneIdSlave2** for a three-node instance.
+    // - For a Cluster Edition instance, you must also specify **ZoneIdSlave1** for a two-node instance, and **ZoneIdSlave1** and **ZoneIdSlave2** for a three-node instance.
     shared_ptr<string> zoneId_ {};
     // The zone ID of the secondary node.
     // 
-    // - If you set this parameter to **Auto**, the instance uses a multi-zone deployment and the system automatically selects a zone for the secondary node.
+    // - If you set this parameter to **Auto**, the instance uses a multi-zone deployment, and the system automatically selects an active zone for the secondary node.
     // - If you set this parameter to the same value as **ZoneId**, the instance uses a single-zone deployment.
     // - If you set this parameter to a value different from **ZoneId**, the instance uses a multi-zone deployment.
     shared_ptr<string> zoneIdSlave1_ {};
-    // The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create the instance. If you want to create two secondary nodes, you can use this parameter to specify the zone of the second secondary node.
+    // The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create the instance. If you need to create two secondary nodes, you can use this parameter to specify the zone of the second secondary node.
     shared_ptr<string> zoneIdSlave2_ {};
   };
 

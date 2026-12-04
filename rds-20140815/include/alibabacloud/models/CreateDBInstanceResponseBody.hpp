@@ -123,21 +123,21 @@ namespace Models
   protected:
     // The internal endpoint of the instance.
     shared_ptr<string> connectionString_ {};
-    // The ID of the instance. If the **Amount** parameter is set to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
+    // The ID of the instance. If you set the **Amount** parameter to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
     // 
     // For example, if the **Amount** parameter is set to **3**, three instance IDs are returned. Example:
-    // `rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3`
+    // `rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3`
     shared_ptr<string> DBInstanceId_ {};
-    // Indicates that the current request requires a precheck before creating the instance.
+    // Indicates that the current request requires a precheck before the instance is created.
     // 
-    // * The value is always **true**.
-    // * This parameter is not returned if the precheck is not performed.
+    // * The value is fixed to **true**.
+    // * If no precheck is performed, this parameter is not returned.
     shared_ptr<bool> dryRun_ {};
     // Indicates whether the precheck for creating the instance passed. Valid values:
     // * **true**: Passed.
     // * **false**: Failed.
     // 
-    // > * This parameter is not returned if the precheck is not performed.
+    // > * If no precheck is performed, this parameter is not returned.
     // > * If the precheck fails, the corresponding error is returned.
     shared_ptr<bool> dryRunResult_ {};
     // The prompt message for the batch creation task.
@@ -146,20 +146,20 @@ namespace Models
     shared_ptr<string> message_ {};
     // The ID of the order.
     shared_ptr<string> orderId_ {};
-    // The port number of the internal endpoint of the instance.
+    // The port number corresponding to the internal endpoint of the instance.
     shared_ptr<string> port_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the instance was successfully tagged. Valid values:
+    // Indicates whether tags were successfully bound to the instance. Valid values:
     // * **true**: Successful.
     // * **false**: Failed.
     // 
-    // > This parameter is not returned if no tags are bound to the instance.
+    // > If no tags are bound to the instance, this parameter is not returned.
     shared_ptr<bool> tagResult_ {};
     // The ID of the batch creation task.
     // 
     // * This parameter is returned only when the **Amount** parameter is greater than 1.
-    // * Currently, querying tasks by **TaskId** is not supported.
+    // * You cannot currently view the task by using the **TaskId** value.
     shared_ptr<string> taskId_ {};
   };
 

@@ -356,9 +356,9 @@ namespace Models
     // 
     // By default, instances of all access modes are returned.
     shared_ptr<string> connectionMode_ {};
-    // The endpoint of the instance. You can use the endpoint to query the corresponding instance.
+    // The endpoint of the instance. You can use this endpoint to query the corresponding instance.
     shared_ptr<string> connectionString_ {};
-    // The instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+    // The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
     shared_ptr<string> DBInstanceClass_ {};
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
@@ -390,19 +390,19 @@ namespace Models
     // * **True**: The instance has expired.
     // * **False**: The instance has not expired.
     shared_ptr<string> expired_ {};
-    // The filter conditions and their values in JSON format.
+    // The JSON string of instance filter parameters and their values.
     shared_ptr<string> filter_ {};
     // Specifies whether to return the instance edition information. Valid values:
-    // * **0**: no
-    // * **1**: yes
+    // * **0**: The instance edition information is not returned.
+    // * **1**: The instance edition information is returned.
     shared_ptr<int32_t> instanceLevel_ {};
     // The network type of the instance. Valid values:
-    // * **VPC**: instances in a VPC
-    // * **Classic**: instances in the classic network
+    // * **VPC**: VPC
+    // * **Classic**: classic network
     // 
     // By default, instances of all network types are returned.
     shared_ptr<string> instanceNetworkType_ {};
-    // The maximum number of entries per page. Valid values: **1** to **100**.
+    // The number of entries per page. Valid values: **1** to **100**.
     // 
     // Default value: **30**.
     // > If you specify this parameter, the **PageSize** and **PageNumber** parameters become invalid.
@@ -423,9 +423,9 @@ namespace Models
     // * **Postpaid**: pay-as-you-go
     // * **Prepaid**: subscription
     shared_ptr<string> payType_ {};
-    // Reserved parameter. No configuration is required.
+    // This parameter is reserved and does not need to be configured.
     shared_ptr<bool> queryAutoRenewal_ {};
-    // The region ID. You can call the DescribeRegions operation to query available regions.
+    // The region ID. You can call the DescribeRegions operation to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -435,7 +435,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The search key. You can perform a fuzzy search based on the instance ID or description.
     shared_ptr<string> searchKey_ {};
-    // The tags used to query instances. Each tag includes a tag key and a tag value. You can specify up to 5 tags in a single request. Format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
+    // The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
     shared_ptr<string> tags_ {};
     // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};
@@ -443,7 +443,7 @@ namespace Models
     shared_ptr<string> vpcId_ {};
     // The zone ID.
     shared_ptr<string> zoneId_ {};
-    // **[Deprecated]** This parameter is deprecated and does not need to be configured.
+    // This parameter is deprecated and does not need to be configured.
     shared_ptr<string> proxyId_ {};
   };
 

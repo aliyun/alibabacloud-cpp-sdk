@@ -2672,14 +2672,14 @@ CreateCloudMigrationTaskResponse Client::createCloudMigrationTask(const CreateCl
 /**
  * @summary Creates an ApsaraDB RDS instance.
  *
- * @description ### Supported engines
+ * @description ### Applicable engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * - ApsaraDB RDS for MariaDB
  * ### Related documentation
- * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
- * If an error occurs when you call the API operation, you can search for the error message to view the cause.
+ * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+ * If an error occurs when you call the API, you can search for the error message to find the cause.
  * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
  * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
  * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -2812,6 +2812,10 @@ CreateDBInstanceResponse Client::createDBInstanceWithOptions(const CreateDBInsta
 
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasEnableLakehouse()) {
+    query["EnableLakehouse"] = request.getEnableLakehouse();
   }
 
   if (!!request.hasEncryptionKey()) {
@@ -2974,14 +2978,14 @@ CreateDBInstanceResponse Client::createDBInstanceWithOptions(const CreateDBInsta
 /**
  * @summary Creates an ApsaraDB RDS instance.
  *
- * @description ### Supported engines
+ * @description ### Applicable engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * - ApsaraDB RDS for MariaDB
  * ### Related documentation
- * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
- * If an error occurs when you call the API operation, you can search for the error message to view the cause.
+ * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+ * If an error occurs when you call the API, you can search for the error message to find the cause.
  * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
  * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
  * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -4680,11 +4684,11 @@ CreateOrderForDeleteDBNodesResponse Client::createOrderForDeleteDBNodes(const Cr
 /**
  * @summary Creates an ApsaraDB RDS parameter template.
  *
- * @description ### Supported engines
+ * @description ### Supported database engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+ * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
  * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
  * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
  *
@@ -4755,11 +4759,11 @@ CreateParameterGroupResponse Client::createParameterGroupWithOptions(const Creat
 /**
  * @summary Creates an ApsaraDB RDS parameter template.
  *
- * @description ### Supported engines
+ * @description ### Supported database engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+ * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
  * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
  * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
  *
@@ -10590,11 +10594,11 @@ DescribeCustinsResourceInfoResponse Client::describeCustinsResourceInfo(const De
 /**
  * @summary Queries the details of an ApsaraDB RDS instance.
  *
- * @description ### Applicable engines
- * - RDS MySQL
- * - RDS PostgreSQL
- * - RDS SQL Server
- * - RDS MariaDB
+ * @description ### Supported engines
+ * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for PostgreSQL
+ * - ApsaraDB RDS for SQL Server
+ * - ApsaraDB RDS for MariaDB
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10635,11 +10639,11 @@ DescribeDBInstanceAttributeResponse Client::describeDBInstanceAttributeWithOptio
 /**
  * @summary Queries the details of an ApsaraDB RDS instance.
  *
- * @description ### Applicable engines
- * - RDS MySQL
- * - RDS PostgreSQL
- * - RDS SQL Server
- * - RDS MariaDB
+ * @description ### Supported engines
+ * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for PostgreSQL
+ * - ApsaraDB RDS for SQL Server
+ * - ApsaraDB RDS for MariaDB
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @return DescribeDBInstanceAttributeResponse
@@ -11876,14 +11880,14 @@ DescribeDBInstanceReplicationResponse Client::describeDBInstanceReplication(cons
 /**
  * @summary Queries the SSL configuration of an ApsaraDB RDS instance.
  *
- * @description ### Supported database engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * ### Related feature documentation
- * - [Configure SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
- * - [Configure SSL encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/229518.html)
- * - [Configure SSL encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95715.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
  *
  * @param request DescribeDBInstanceSSLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11932,14 +11936,14 @@ DescribeDBInstanceSSLResponse Client::describeDBInstanceSSLWithOptions(const Des
 /**
  * @summary Queries the SSL configuration of an ApsaraDB RDS instance.
  *
- * @description ### Supported database engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * ### Related feature documentation
- * - [Configure SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
- * - [Configure SSL encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/229518.html)
- * - [Configure SSL encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95715.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+ * - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
  *
  * @param request DescribeDBInstanceSSLRequest
  * @return DescribeDBInstanceSSLResponse
@@ -12168,13 +12172,13 @@ DescribeDBInstanceTDEResponse Client::describeDBInstanceTDE(const DescribeDBInst
 }
 
 /**
- * @summary Queries a list of ApsaraDB RDS instances.
+ * @summary Queries ApsaraDB RDS instances.
  *
  * @description ### Supported engines
- * - ApsaraDB RDS for MySQL
- * - ApsaraDB RDS for PostgreSQL
- * - ApsaraDB RDS for SQL Server
- * - ApsaraDB RDS for MariaDB
+ * - RDS MySQL
+ * - RDS PostgreSQL
+ * - RDS SQL Server
+ * - RDS MariaDB
  *
  * @param request DescribeDBInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12337,13 +12341,13 @@ DescribeDBInstancesResponse Client::describeDBInstancesWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of ApsaraDB RDS instances.
+ * @summary Queries ApsaraDB RDS instances.
  *
  * @description ### Supported engines
- * - ApsaraDB RDS for MySQL
- * - ApsaraDB RDS for PostgreSQL
- * - ApsaraDB RDS for SQL Server
- * - ApsaraDB RDS for MariaDB
+ * - RDS MySQL
+ * - RDS PostgreSQL
+ * - RDS SQL Server
+ * - RDS MariaDB
  *
  * @param request DescribeDBInstancesRequest
  * @return DescribeDBInstancesResponse
@@ -16069,10 +16073,10 @@ DescribeParameterGroupsResponse Client::describeParameterGroups(const DescribePa
  * @summary Queries database parameter templates.
  *
  * @description ### Supported engines
- * - ApsaraDB RDS for MySQL
- * - ApsaraDB RDS for PostgreSQL
- * - ApsaraDB RDS for SQL Server
- * - ApsaraDB RDS for MariaDB
+ * - RDS MySQL
+ * - RDS PostgreSQL
+ * - RDS SQL Server
+ * - RDS MariaDB
  *
  * @param request DescribeParameterTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16142,10 +16146,10 @@ DescribeParameterTemplatesResponse Client::describeParameterTemplatesWithOptions
  * @summary Queries database parameter templates.
  *
  * @description ### Supported engines
- * - ApsaraDB RDS for MySQL
- * - ApsaraDB RDS for PostgreSQL
- * - ApsaraDB RDS for SQL Server
- * - ApsaraDB RDS for MariaDB
+ * - RDS MySQL
+ * - RDS PostgreSQL
+ * - RDS SQL Server
+ * - RDS MariaDB
  *
  * @param request DescribeParameterTemplatesRequest
  * @return DescribeParameterTemplatesResponse
@@ -16516,7 +16520,7 @@ DescribePriceResponse Client::describePrice(const DescribePriceRequest &request)
 }
 
 /**
- * @summary Queries the quick sale configurations of ApsaraDB RDS.
+ * @summary Queries the quick purchase configurations for ApsaraDB RDS.
  *
  * @param request DescribeQuickSaleConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16555,7 +16559,7 @@ DescribeQuickSaleConfigResponse Client::describeQuickSaleConfigWithOptions(const
 }
 
 /**
- * @summary Queries the quick sale configurations of ApsaraDB RDS.
+ * @summary Queries the quick purchase configurations for ApsaraDB RDS.
  *
  * @param request DescribeQuickSaleConfigRequest
  * @return DescribeQuickSaleConfigResponse
@@ -22056,14 +22060,14 @@ MigrateSecurityIPModeResponse Client::migrateSecurityIPMode(const MigrateSecurit
 }
 
 /**
- * @summary Migrates an ApsaraDB RDS instance to a different zone.
+ * @summary Migrates an ApsaraDB RDS instance across zones.
  *
- * @description ### Supported engines
+ * @description ### Supported database engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * ### Related documentation
- * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+ * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
  * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
  * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
  * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22169,14 +22173,14 @@ MigrateToOtherZoneResponse Client::migrateToOtherZoneWithOptions(const MigrateTo
 }
 
 /**
- * @summary Migrates an ApsaraDB RDS instance to a different zone.
+ * @summary Migrates an ApsaraDB RDS instance across zones.
  *
- * @description ### Supported engines
+ * @description ### Supported database engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * ### Related documentation
- * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+ * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
  * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
  * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
  * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22786,17 +22790,17 @@ ModifyActiveOperationTasksResponse Client::modifyActiveOperationTasks(const Modi
 /**
  * @summary Modifies the backup policy settings of an ApsaraDB RDS instance.
  *
- * @description ### Applicable engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * - ApsaraDB RDS for MariaDB
  * ### Related feature documentation
  * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
- * - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
  *
  * @param request ModifyBackupPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22957,17 +22961,17 @@ ModifyBackupPolicyResponse Client::modifyBackupPolicyWithOptions(const ModifyBac
 /**
  * @summary Modifies the backup policy settings of an ApsaraDB RDS instance.
  *
- * @description ### Applicable engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
  * - ApsaraDB RDS for MariaDB
  * ### Related feature documentation
  * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
- * - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
- * - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+ * - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
  *
  * @param request ModifyBackupPolicyRequest
  * @return ModifyBackupPolicyResponse
@@ -23698,12 +23702,12 @@ ModifyDBInstanceCLSResponse Client::modifyDBInstanceCLS(const ModifyDBInstanceCL
 }
 
 /**
- * @summary Modifies the configurations of an ApsaraDB RDS instance.
+ * @summary Modifies the configuration items of an ApsaraDB RDS instance.
  *
  * @description ### Supported engines
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
- * > Currently supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
+ * > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
  *
  * @param request ModifyDBInstanceConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23774,12 +23778,12 @@ ModifyDBInstanceConfigResponse Client::modifyDBInstanceConfigWithOptions(const M
 }
 
 /**
- * @summary Modifies the configurations of an ApsaraDB RDS instance.
+ * @summary Modifies the configuration items of an ApsaraDB RDS instance.
  *
  * @description ### Supported engines
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
- * > Currently supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
+ * > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
  *
  * @param request ModifyDBInstanceConfigRequest
  * @return ModifyDBInstanceConfigResponse
@@ -27794,15 +27798,15 @@ ModifyRCElasticScalingResponse Client::modifyRCElasticScaling(const ModifyRCElas
 }
 
 /**
- * @summary Upgrades or downgrades the instance type of an RDS Custom instance.
+ * @summary Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+ * @description Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
  * When you call this operation, take note of the following items:
- * - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
+ * - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
  * - Only **Standard Edition cloud disk instances** support instance type changes.
  * - When you upgrade or downgrade the instance type, take note of the following items:
  *   - The instance must be in the **Running** or **Stopped** state.
- *   - The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
+ *   - The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
  * - Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.
  *
  * @param request ModifyRCInstanceRequest
@@ -27874,15 +27878,15 @@ ModifyRCInstanceResponse Client::modifyRCInstanceWithOptions(const ModifyRCInsta
 }
 
 /**
- * @summary Upgrades or downgrades the instance type of an RDS Custom instance.
+ * @summary Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+ * @description Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
  * When you call this operation, take note of the following items:
- * - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
+ * - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
  * - Only **Standard Edition cloud disk instances** support instance type changes.
  * - When you upgrade or downgrade the instance type, take note of the following items:
  *   - The instance must be in the **Running** or **Stopped** state.
- *   - The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
+ *   - The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
  * - Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.
  *
  * @param request ModifyRCInstanceRequest
@@ -32842,7 +32846,7 @@ SwitchReplicationLinkResponse Client::switchReplicationLink(const SwitchReplicat
 }
 
 /**
- * @summary Performs an instance switchover to promote a disaster recovery instance to a primary instance.
+ * @summary Performs an instance switchover to switch a disaster recovery instance to a primary instance.
  *
  * @param request SwitchToPrimaryInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -32881,7 +32885,7 @@ SwitchToPrimaryInstanceResponse Client::switchToPrimaryInstanceWithOptions(const
 }
 
 /**
- * @summary Performs an instance switchover to promote a disaster recovery instance to a primary instance.
+ * @summary Performs an instance switchover to switch a disaster recovery instance to a primary instance.
  *
  * @param request SwitchToPrimaryInstanceRequest
  * @return SwitchToPrimaryInstanceResponse
@@ -33468,12 +33472,12 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary Updates the replication channel of a native replication instance.
+ * @summary Updates the replication channel for a native replication instance.
  *
- * @description ### Applicable engines
- * RDS MySQL
- * ### Related feature documentation
- * >Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+ * @description ### Supported engines
+ * ApsaraDB RDS for MySQL
+ * ### Related documentation
+ * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
  * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
  *
  * @param request UpdateDBInstanceReplicationRequest
@@ -33537,12 +33541,12 @@ UpdateDBInstanceReplicationResponse Client::updateDBInstanceReplicationWithOptio
 }
 
 /**
- * @summary Updates the replication channel of a native replication instance.
+ * @summary Updates the replication channel for a native replication instance.
  *
- * @description ### Applicable engines
- * RDS MySQL
- * ### Related feature documentation
- * >Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+ * @description ### Supported engines
+ * ApsaraDB RDS for MySQL
+ * ### Related documentation
+ * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
  * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
  *
  * @param request UpdateDBInstanceReplicationRequest
@@ -33726,10 +33730,10 @@ UpdateUserBackupFileResponse Client::updateUserBackupFile(const UpdateUserBackup
 /**
  * @summary Upgrades the major engine version of an ApsaraDB RDS for MySQL instance.
  *
- * @description ### Supported engine
+ * @description ### Applicable engine
  * ApsaraDB RDS for MySQL
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+ * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
  * [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
  *
  * @param request UpgradeDBInstanceEngineVersionRequest
@@ -33791,10 +33795,10 @@ UpgradeDBInstanceEngineVersionResponse Client::upgradeDBInstanceEngineVersionWit
 /**
  * @summary Upgrades the major engine version of an ApsaraDB RDS for MySQL instance.
  *
- * @description ### Supported engine
+ * @description ### Applicable engine
  * ApsaraDB RDS for MySQL
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+ * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
  * [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
  *
  * @param request UpgradeDBInstanceEngineVersionRequest

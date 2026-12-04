@@ -105,7 +105,7 @@ namespace Models
   protected:
     // The name of the replication channel, which is used to identify the replication task.
     shared_ptr<string> channelName_ {};
-    // Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+    // Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> dbInstanceId_ {};
@@ -113,15 +113,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> masterHost_ {};
-    // The password of the primary database used to authenticate the replication user. The password must be Base64-encoded in advance.
+    // The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.
     // 
     // This parameter is required.
     shared_ptr<string> masterPassword_ {};
-    // The port number of the primary database. Typically, the port is 3306 for MySQL.
+    // The port number of the primary database, which is typically 3306 for MySQL.
     // 
     // This parameter is required.
     shared_ptr<int32_t> masterPort_ {};
-    // The username of the primary database used to establish a replication connection.
+    // The username of the primary database, which is used to establish a replication connection.
     // 
     // This parameter is required.
     shared_ptr<string> masterUser_ {};

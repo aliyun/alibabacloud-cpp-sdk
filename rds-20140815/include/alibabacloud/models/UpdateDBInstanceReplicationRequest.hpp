@@ -112,21 +112,21 @@ namespace Models
 
 
   protected:
-    // The name of the replication channel, which is used to identify the replication channel.
+    // The name of the replication channel, used to identify the channel.
     shared_ptr<string> channelName_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> dbInstanceId_ {};
-    // The host address of the primary database, which supports an IP address or a domain name.
+    // The host address of the primary database. Both IP addresses and domain names are supported.
     shared_ptr<string> masterHost_ {};
-    // The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.
+    // The password for the primary database, which is used to authenticate the replication user. The password must be Base64-encoded.
     shared_ptr<string> masterPassword_ {};
     // The port number of the primary database, which is typically 3306 for MySQL.
     shared_ptr<int32_t> masterPort_ {};
-    // The username of the primary database, which is used to establish a replication connection. Specify this parameter only when an update is required.
+    // The username for the primary database, which is used to establish a replication connection. Specify this parameter only when you need to update the username.
     shared_ptr<string> masterUser_ {};
-    // The operation type, which specifies the operation to be performed on the replication channel.
+    // The type of operation to perform on the replication channel.
     // 
     // This parameter is required.
     shared_ptr<string> operation_ {};
