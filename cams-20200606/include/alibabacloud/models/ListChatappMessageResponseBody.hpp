@@ -298,7 +298,7 @@ namespace Models
 
 
     protected:
-      // The business number.
+      // The business phone number.
       shared_ptr<string> businessNumber_ {};
       // The channel type.
       shared_ptr<string> channelType_ {};
@@ -314,13 +314,13 @@ namespace Models
       shared_ptr<string> eventAction_ {};
       // The name of the upstream or downstream message. Valid values:
       // 
-      // - DOWN: downstream message.
+      // - DOWN: Downstream message.
       // 
-      // - UP: upstream message.
+      // - UP: Upstream message.
       shared_ptr<string> eventActionName_ {};
       // The fallback content.
       shared_ptr<string> failBackContent_ {};
-      // Specifies whether the message falls back to SMS. Valid values:
+      // Specifies whether to fall back to SMS. Valid values:
       // 
       // - Y: Yes.
       // 
@@ -346,7 +346,7 @@ namespace Models
       shared_ptr<string> messageTypeName_ {};
       // The month of the message.
       shared_ptr<string> month_ {};
-      // The sending time in ISO 8601 format, including the time zone offset.
+      // The sending time, in ISO 8601 format with a time zone offset.
       shared_ptr<string> sendTime_ {};
       // The template code.
       shared_ptr<string> templateCode_ {};
@@ -407,7 +407,7 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     // 
@@ -421,9 +421,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
-    // - **true**: The call is successful.
-    // - **false**: The call fails.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

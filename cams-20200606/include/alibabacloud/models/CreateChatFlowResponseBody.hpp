@@ -106,15 +106,15 @@ namespace Models
     Darabonba::Json data_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // The response data.
     Darabonba::Json response_ {};
     // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation is successful.
     // 
-    // - false: Failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -293,9 +293,9 @@ namespace Cams20200606
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Binds a WABA to the northbound interface.
+       * @summary Binds a Waba to a northbound interface.
        *
-       * @description The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
+       * @description The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
        *
        * @param request ChatappBindWabaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -304,9 +304,9 @@ namespace Cams20200606
       Models::ChatappBindWabaResponse chatappBindWabaWithOptions(const Models::ChatappBindWabaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Binds a WABA to the northbound interface.
+       * @summary Binds a Waba to a northbound interface.
        *
-       * @description The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
+       * @description The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
        *
        * @param request ChatappBindWabaRequest
        * @return ChatappBindWabaResponse
@@ -476,8 +476,8 @@ namespace Cams20200606
       /**
        * @summary Creates a flow.
        *
-       * @description - You can use this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) interface.
-       * - After creating a flow, refer to [Flow Editor component description](https://help.aliyun.com/document_detail/2836818.html) for canvas orchestration.
+       * @description - You can call this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+       * - After you create a flow, refer to [Flow Editor component documentation](https://help.aliyun.com/document_detail/2836818.html) to orchestrate the canvas.
        *
        * @param tmpReq CreateChatFlowRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -488,8 +488,8 @@ namespace Cams20200606
       /**
        * @summary Creates a flow.
        *
-       * @description - You can use this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) interface.
-       * - After creating a flow, refer to [Flow Editor component description](https://help.aliyun.com/document_detail/2836818.html) for canvas orchestration.
+       * @description - You can call this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+       * - After you create a flow, refer to [Flow Editor component documentation](https://help.aliyun.com/document_detail/2836818.html) to orchestrate the canvas.
        *
        * @param request CreateChatFlowRequest
        * @return CreateChatFlowResponse
@@ -499,9 +499,9 @@ namespace Cams20200606
       /**
        * @summary Creates and imports a flow.
        *
-       * @description - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
-       * - Before calling this operation, ensure that you have the exported flow DSL data.
-       * - If you do not have the exported flow DSL data, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.
+       * @description - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+       * - Before calling this operation, make sure that you have the exported flow DSL data.
+       * - If you do not have the exported flow DSL data, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.
        *
        * @param tmpReq CreateChatFlowByImportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -512,9 +512,9 @@ namespace Cams20200606
       /**
        * @summary Creates and imports a flow.
        *
-       * @description - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
-       * - Before calling this operation, ensure that you have the exported flow DSL data.
-       * - If you do not have the exported flow DSL data, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.
+       * @description - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+       * - Before calling this operation, make sure that you have the exported flow DSL data.
+       * - If you do not have the exported flow DSL data, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.
        *
        * @param request CreateChatFlowByImportRequest
        * @return CreateChatFlowByImportResponse
@@ -2238,8 +2238,8 @@ namespace Cams20200606
        * @summary Queries the message list.
        *
        * @description - You can call this operation to query the message list, or view it on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message List** page.
-       * - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
-       * - Before you call this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.
+       * - This API only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
+       * - Before calling this operation, ensure that you have created a WhatsApp<props="intl"> or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.
        *
        * @param tmpReq ListChatappMessageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2251,8 +2251,8 @@ namespace Cams20200606
        * @summary Queries the message list.
        *
        * @description - You can call this operation to query the message list, or view it on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message List** page.
-       * - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
-       * - Before you call this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.
+       * - This API only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
+       * - Before calling this operation, ensure that you have created a WhatsApp<props="intl"> or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.
        *
        * @param request ListChatappMessageRequest
        * @return ListChatappMessageResponse

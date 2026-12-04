@@ -245,9 +245,9 @@ namespace Models
 
 
   protected:
-    // The business number.
+    // The business phone number.
     // 
-    // - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
+    // - For a WhatsApp channel, you can view the business phone number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
     // 
     // <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** page.
     // 
@@ -255,9 +255,9 @@ namespace Models
     shared_ptr<string> businessNumber_ {};
     // The channel type. Valid values:
     // 
-    // - **whatsapp**
+    // - **whatsapp**.
     // 
-    // - **viber**
+    // - **viber**.
     // 
     // This parameter is required.
     shared_ptr<string> channelType_ {};
@@ -272,11 +272,12 @@ namespace Models
     // The end time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> endTimeStr_ {};
     // The message type. Valid values:
-    // - DOWN: downstream message.
-    // - UP: upstream message.
+    // - DOWN: Downstream message.
+    // - UP: Upstream message.
     shared_ptr<string> eventAction_ {};
-    // The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Sending List** page.
+    // The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Send List** page.
     shared_ptr<string> groupMessageId_ {};
+    // The message item.
     shared_ptr<string> messageItem_ {};
     // The message status.
     shared_ptr<string> messageStatus_ {};
@@ -293,7 +294,7 @@ namespace Models
     shared_ptr<string> startTimeStr_ {};
     // The template code. You can view the template code on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** page.
     shared_ptr<string> templateCode_ {};
-    // The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** page.
+    // The user phone number. This is the phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Send Messages** page.
     shared_ptr<string> userNumber_ {};
   };
 

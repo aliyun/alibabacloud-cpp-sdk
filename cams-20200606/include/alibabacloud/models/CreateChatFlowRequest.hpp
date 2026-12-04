@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_TO_JSON(LifeCycleExtendData, lifeCycleExtendData_);
       DARABONBA_ANY_TO_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2_);
+      DARABONBA_PTR_TO_JSON(Mode, mode_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FlowTriggerType, flowTriggerType_);
       DARABONBA_PTR_FROM_JSON(LifeCycleExtendData, lifeCycleExtendData_);
       DARABONBA_ANY_FROM_JSON(LifeCycleExtendDataV2, lifeCycleExtendDataV2_);
+      DARABONBA_PTR_FROM_JSON(Mode, mode_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -54,8 +56,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizCode_ == nullptr
         && this->bizExtend_ == nullptr && this->createFromFlowCode_ == nullptr && this->createFromFlowVersion_ == nullptr && this->flowTriggerType_ == nullptr && this->lifeCycleExtendData_ == nullptr
-        && this->lifeCycleExtendDataV2_ == nullptr && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
-        && this->title_ == nullptr; };
+        && this->lifeCycleExtendDataV2_ == nullptr && this->mode_ == nullptr && this->ownerId_ == nullptr && this->remark_ == nullptr && this->resourceOwnerAccount_ == nullptr
+        && this->resourceOwnerId_ == nullptr && this->title_ == nullptr; };
     // bizCode Field Functions 
     bool hasBizCode() const { return this->bizCode_ != nullptr;};
     void deleteBizCode() { this->bizCode_ = nullptr;};
@@ -109,6 +111,13 @@ namespace Models
     Darabonba::Json & getLifeCycleExtendDataV2() { DARABONBA_GET(lifeCycleExtendDataV2_) };
     inline CreateChatFlowRequest& setLifeCycleExtendDataV2(const Darabonba::Json & lifeCycleExtendDataV2) { DARABONBA_SET_VALUE(lifeCycleExtendDataV2_, lifeCycleExtendDataV2) };
     inline CreateChatFlowRequest& setLifeCycleExtendDataV2(Darabonba::Json && lifeCycleExtendDataV2) { DARABONBA_SET_RVALUE(lifeCycleExtendDataV2_, lifeCycleExtendDataV2) };
+
+
+    // mode Field Functions 
+    bool hasMode() const { return this->mode_ != nullptr;};
+    void deleteMode() { this->mode_ = nullptr;};
+    inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+    inline CreateChatFlowRequest& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
 
 
     // ownerId Field Functions 
@@ -166,12 +175,14 @@ namespace Models
     shared_ptr<map<string, string>> lifeCycleExtendData_ {};
     // The lifecycle extension input parameters.
     Darabonba::Json lifeCycleExtendDataV2_ {};
+    // The creation mode.
+    shared_ptr<string> mode_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The flow remark.
+    // The remark of the flow.
     shared_ptr<string> remark_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The flow title.
+    // The title of the flow.
     shared_ptr<string> title_ {};
   };
 

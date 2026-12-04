@@ -130,9 +130,9 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The details about the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The request status code.
+    // The status code of the request.
     // 
     // - A value of OK indicates that the request is successful.
     // 
