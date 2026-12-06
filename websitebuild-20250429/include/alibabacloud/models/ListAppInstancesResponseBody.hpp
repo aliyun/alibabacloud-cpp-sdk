@@ -221,7 +221,7 @@ namespace Models
   protected:
     // The detailed reason for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether retry is allowed.
+    // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
     // The app name.
     shared_ptr<string> appName_ {};
@@ -231,7 +231,7 @@ namespace Models
     shared_ptr<vector<AppInstanceAggregate>> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic message. This parameter is not used. Ignore it.
+    // The dynamic message. This parameter is not used and can be ignored.
     shared_ptr<string> dynamicMessage_ {};
     // The returned error arguments.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
@@ -241,7 +241,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // Indicates whether a next page exists.
     shared_ptr<bool> nextPage_ {};
-    // The token for the next query. It is empty when there is no next query.
+    // The token for the next query. This parameter is empty if no next query exists.
     shared_ptr<string> nextToken_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};

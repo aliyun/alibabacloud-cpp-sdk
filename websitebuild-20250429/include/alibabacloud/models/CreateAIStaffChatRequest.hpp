@@ -17,6 +17,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateAIStaffChatRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BizId, bizId_);
       DARABONBA_PTR_TO_JSON(ChatId, chatId_);
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(ConversationId, conversationId_);
       DARABONBA_PTR_TO_JSON(Messages, messages_);
       DARABONBA_PTR_TO_JSON(MetaData, metaData_);
@@ -24,6 +25,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateAIStaffChatRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BizId, bizId_);
       DARABONBA_PTR_FROM_JSON(ChatId, chatId_);
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(ConversationId, conversationId_);
       DARABONBA_PTR_FROM_JSON(Messages, messages_);
       DARABONBA_PTR_FROM_JSON(MetaData, metaData_);
@@ -110,7 +112,7 @@ namespace Models
       shared_ptr<string> content_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
-      // The business extension metadata in map format. The value must be a JSON string.
+      // The business extension metadata in map format. Must be a JSON string.
       shared_ptr<map<string, string>> metaData_ {};
       // The conversation role.
       shared_ptr<string> role_ {};
@@ -119,7 +121,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->bizId_ == nullptr
-        && this->chatId_ == nullptr && this->conversationId_ == nullptr && this->messages_ == nullptr && this->metaData_ == nullptr; };
+        && this->chatId_ == nullptr && this->clientToken_ == nullptr && this->conversationId_ == nullptr && this->messages_ == nullptr && this->metaData_ == nullptr; };
     // bizId Field Functions 
     bool hasBizId() const { return this->bizId_ != nullptr;};
     void deleteBizId() { this->bizId_ = nullptr;};
@@ -132,6 +134,13 @@ namespace Models
     void deleteChatId() { this->chatId_ = nullptr;};
     inline string getChatId() const { DARABONBA_PTR_GET_DEFAULT(chatId_, "") };
     inline CreateAIStaffChatRequest& setChatId(string chatId) { DARABONBA_PTR_SET_VALUE(chatId_, chatId) };
+
+
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline CreateAIStaffChatRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
 
 
     // conversationId Field Functions 
@@ -164,6 +173,8 @@ namespace Models
     shared_ptr<string> bizId_ {};
     // The chat ID. Pass this parameter when resuming from an interruption.
     shared_ptr<string> chatId_ {};
+    // The optional business idempotency token. The same token under the same primary account must correspond to the same input.
+    shared_ptr<string> clientToken_ {};
     // The conversation ID.
     shared_ptr<string> conversationId_ {};
     // The list of conversation messages.

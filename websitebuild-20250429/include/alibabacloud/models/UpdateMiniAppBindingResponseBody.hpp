@@ -105,10 +105,15 @@ namespace Models
 
 
     protected:
+      // The ID of the privacy statement draft associated with the current candidate.
       shared_ptr<string> privacyDraftId_ {};
+      // The version check value of the current privacy statement, which is used to check whether the corresponding privacy statement has changed upon confirmation.
       shared_ptr<string> privacyRevision_ {};
+      // The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
       shared_ptr<string> readbackStatus_ {};
+      // The incrementing revision number of the privacy statement draft.
       shared_ptr<int64_t> revision_ {};
+      // The processing status of the privacy statement draft. A value of CONFIRMED indicates that the draft is confirmed.
       shared_ptr<string> status_ {};
       // Indicates whether the request is successful.
       shared_ptr<bool> success_ {};

@@ -21,10 +21,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DisplayTitle, displayTitle_);
       DARABONBA_PTR_TO_JSON(DocCategory, docCategory_);
       DARABONBA_PTR_TO_JSON(DocumentId, documentId_);
+      DARABONBA_PTR_TO_JSON(Enabled, enabled_);
       DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(FileSize, fileSize_);
       DARABONBA_PTR_TO_JSON(KeyTopics, keyTopics_);
+      DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
+      DARABONBA_PTR_TO_JSON(MaterialId, materialId_);
       DARABONBA_PTR_TO_JSON(OneLineSummary, oneLineSummary_);
       DARABONBA_PTR_TO_JSON(OriginalName, originalName_);
       DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
@@ -43,10 +46,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DisplayTitle, displayTitle_);
       DARABONBA_PTR_FROM_JSON(DocCategory, docCategory_);
       DARABONBA_PTR_FROM_JSON(DocumentId, documentId_);
+      DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
       DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(FileSize, fileSize_);
       DARABONBA_PTR_FROM_JSON(KeyTopics, keyTopics_);
+      DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
+      DARABONBA_PTR_FROM_JSON(MaterialId, materialId_);
       DARABONBA_PTR_FROM_JSON(OneLineSummary, oneLineSummary_);
       DARABONBA_PTR_FROM_JSON(OriginalName, originalName_);
       DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
@@ -70,9 +76,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->contentSufficient_ == nullptr
         && this->contentType_ == nullptr && this->createdAt_ == nullptr && this->deletable_ == nullptr && this->displayTitle_ == nullptr && this->docCategory_ == nullptr
-        && this->documentId_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->fileSize_ == nullptr && this->keyTopics_ == nullptr
-        && this->oneLineSummary_ == nullptr && this->originalName_ == nullptr && this->projectId_ == nullptr && this->readyAt_ == nullptr && this->status_ == nullptr
-        && this->statusMessage_ == nullptr && this->summaryErrorCode_ == nullptr && this->summaryStatus_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->documentId_ == nullptr && this->enabled_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->fileSize_ == nullptr
+        && this->keyTopics_ == nullptr && this->knowledgeBaseId_ == nullptr && this->materialId_ == nullptr && this->oneLineSummary_ == nullptr && this->originalName_ == nullptr
+        && this->projectId_ == nullptr && this->readyAt_ == nullptr && this->status_ == nullptr && this->statusMessage_ == nullptr && this->summaryErrorCode_ == nullptr
+        && this->summaryStatus_ == nullptr && this->updatedAt_ == nullptr; };
     // contentSufficient Field Functions 
     bool hasContentSufficient() const { return this->contentSufficient_ != nullptr;};
     void deleteContentSufficient() { this->contentSufficient_ = nullptr;};
@@ -122,6 +129,13 @@ namespace Models
     inline BrandKnowledgeDocument& setDocumentId(string documentId) { DARABONBA_PTR_SET_VALUE(documentId_, documentId) };
 
 
+    // enabled Field Functions 
+    bool hasEnabled() const { return this->enabled_ != nullptr;};
+    void deleteEnabled() { this->enabled_ = nullptr;};
+    inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+    inline BrandKnowledgeDocument& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
     // errorCode Field Functions 
     bool hasErrorCode() const { return this->errorCode_ != nullptr;};
     void deleteErrorCode() { this->errorCode_ = nullptr;};
@@ -150,6 +164,20 @@ namespace Models
     inline vector<string> getKeyTopics() { DARABONBA_PTR_GET(keyTopics_, vector<string>) };
     inline BrandKnowledgeDocument& setKeyTopics(const vector<string> & keyTopics) { DARABONBA_PTR_SET_VALUE(keyTopics_, keyTopics) };
     inline BrandKnowledgeDocument& setKeyTopics(vector<string> && keyTopics) { DARABONBA_PTR_SET_RVALUE(keyTopics_, keyTopics) };
+
+
+    // knowledgeBaseId Field Functions 
+    bool hasKnowledgeBaseId() const { return this->knowledgeBaseId_ != nullptr;};
+    void deleteKnowledgeBaseId() { this->knowledgeBaseId_ = nullptr;};
+    inline string getKnowledgeBaseId() const { DARABONBA_PTR_GET_DEFAULT(knowledgeBaseId_, "") };
+    inline BrandKnowledgeDocument& setKnowledgeBaseId(string knowledgeBaseId) { DARABONBA_PTR_SET_VALUE(knowledgeBaseId_, knowledgeBaseId) };
+
+
+    // materialId Field Functions 
+    bool hasMaterialId() const { return this->materialId_ != nullptr;};
+    void deleteMaterialId() { this->materialId_ = nullptr;};
+    inline string getMaterialId() const { DARABONBA_PTR_GET_DEFAULT(materialId_, "") };
+    inline BrandKnowledgeDocument& setMaterialId(string materialId) { DARABONBA_PTR_SET_VALUE(materialId_, materialId) };
 
 
     // oneLineSummary Field Functions 
@@ -216,11 +244,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether the content is sufficient to be considered for plan summary candidates.
+    // Specifies whether the content is sufficient to be included as a candidate for plan summaries.
     shared_ptr<bool> contentSufficient_ {};
     // The MIME type of the file.
     shared_ptr<string> contentType_ {};
-    // The creation time in Unix milliseconds.
+    // The creation time in UNIX milliseconds.
     shared_ptr<int64_t> createdAt_ {};
     // Specifies whether deletion is currently allowed.
     shared_ptr<bool> deletable_ {};
@@ -228,8 +256,10 @@ namespace Models
     shared_ptr<string> displayTitle_ {};
     // The document category.
     shared_ptr<string> docCategory_ {};
-    // The ID of the brand knowledge document.
+    // The brand knowledge document ID.
     shared_ptr<string> documentId_ {};
+    // Specifies whether the brand material corresponding to the document is enabled for retrieval.
+    shared_ptr<bool> enabled_ {};
     // The stable error code for main processing failures.
     shared_ptr<string> errorCode_ {};
     // The desensitized error message for main processing failures.
@@ -238,23 +268,27 @@ namespace Models
     shared_ptr<int64_t> fileSize_ {};
     // The summary keywords.
     shared_ptr<vector<string>> keyTopics_ {};
-    // The one-line summary, which is used only to construct search queries and cannot be used as factual evidence.
+    // The ID of the brand knowledge base to which the document belongs.
+    shared_ptr<string> knowledgeBaseId_ {};
+    // The brand material ID.
+    shared_ptr<string> materialId_ {};
+    // The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
     shared_ptr<string> oneLineSummary_ {};
     // The original file name.
     shared_ptr<string> originalName_ {};
-    // The ID of the business workspace. For GEO business workspaces of the brand marketing type, this is the appWorkspaceId.
+    // The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
     shared_ptr<string> projectId_ {};
-    // The time when the document is ready for reference, in Unix milliseconds.
+    // The time when the document is ready for citation, in UNIX milliseconds.
     shared_ptr<int64_t> readyAt_ {};
     // The document processing status.
     shared_ptr<string> status_ {};
-    // The message displayed on the status page.
+    // The text displayed on the status page.
     shared_ptr<string> statusMessage_ {};
     // The stable error code for summary failures.
     shared_ptr<string> summaryErrorCode_ {};
     // The summary status.
     shared_ptr<string> summaryStatus_ {};
-    // The last update time in Unix milliseconds.
+    // The last update time in UNIX milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

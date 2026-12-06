@@ -181,16 +181,13 @@ namespace Models
 
 
   protected:
-    // The application type. Valid values:
-    // - PC_WebSite: web application.
-    // - Mini_Program: mini program.
-    // If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+    // The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
     shared_ptr<string> applicationType_ {};
     // The business ID.
     shared_ptr<string> bizId_ {};
-    // The list of business IDs for the application instances.
+    // The list of business IDs for application instances.
     shared_ptr<vector<string>> bizIds_ {};
-    // Used only in the CONTENT_CREATION pattern: exact match for the fully attached domain name, mutually exclusive with Query. It does not include the protocol, port, or path.
+    // Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
     shared_ptr<string> domain_ {};
     // The expiration start time.
     shared_ptr<string> endTimeBegin_ {};
@@ -202,11 +199,11 @@ namespace Models
     // 
     // Valid values: 10 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. It is empty when there is no next query.
+    // The token for the next query. This parameter is empty if no next query exists.
     shared_ptr<string> nextToken_ {};
     // The sort field.
     shared_ptr<string> orderColumn_ {};
-    // The sort order. Valid values: ASC and DESC.
+    // The sort order. Valid values: ASC, DESC.
     shared_ptr<string> orderType_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};
@@ -214,7 +211,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The query parameter.
     shared_ptr<string> query_ {};
-    // The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregate information such as Profile, services, or AI Staff.
+    // The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
     shared_ptr<string> queryMode_ {};
     // The status scope.
     shared_ptr<vector<string>> statusList_ {};

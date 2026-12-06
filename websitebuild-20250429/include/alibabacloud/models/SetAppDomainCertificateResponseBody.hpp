@@ -167,7 +167,7 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denied error.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed. Valid values:
     // - false: Retries are not allowed.
@@ -179,11 +179,11 @@ namespace Models
     shared_ptr<string> dynamicCode_ {};
     // The dynamic message.
     shared_ptr<string> dynamicMessage_ {};
-    // The error parameters.
+    // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The response data.
     shared_ptr<SetAppDomainCertificateResponseBody::Module> module_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The error code.
     shared_ptr<string> rootErrorCode_ {};

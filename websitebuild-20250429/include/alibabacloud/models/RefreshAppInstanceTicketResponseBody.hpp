@@ -184,7 +184,7 @@ namespace Models
       shared_ptr<string> accessTokenExpiresAt_ {};
       // The time when the access token was issued.
       shared_ptr<string> accessTokenIssuedAt_ {};
-      // The value of the access token.
+      // The access token value.
       shared_ptr<string> accessTokenValue_ {};
       // The user ID.
       shared_ptr<string> aliyunPk_ {};
@@ -200,9 +200,9 @@ namespace Models
       shared_ptr<string> refreshTokenExpiresAt_ {};
       // The time when the refresh token was issued.
       shared_ptr<string> refreshTokenIssuedAt_ {};
-      // The value of the refresh token.
+      // The refresh token value.
       shared_ptr<string> refreshTokenValue_ {};
-      // The externally unique identifier.
+      // The external unique ID.
       shared_ptr<string> uuid_ {};
     };
 
@@ -291,15 +291,15 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The detailed cause of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Specifies whether retries are allowed.
+    // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
     // The application name.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
+    // The dynamic error message, which is used to replace the `%s` placeholder in the error message of the **ErrMessage** response parameter.
     // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The returned error parameters.

@@ -176,25 +176,35 @@ namespace Models
 
 
   protected:
+    // The artifact digest confirmed by the customer.
     shared_ptr<string> artifactDigest_ {};
     // The business ID.
     shared_ptr<string> bizId_ {};
+    // The candidate ID confirmed by the customer.
     shared_ptr<string> candidateId_ {};
     // The deployment channel.
     shared_ptr<string> deployChannel_ {};
     // The publish description.
     shared_ptr<string> description_ {};
+    // The extension parameters for audit material revision.
     shared_ptr<string> ext_ {};
+    // The idempotency key for confirmation.
     shared_ptr<string> idempotencyKey_ {};
     // The logical version number.
     shared_ptr<int32_t> logicalNumber_ {};
+    // The AppID of the target mini program.
     shared_ptr<string> platformAppid_ {};
+    // The plugin declaration hash confirmed by the customer.
     shared_ptr<string> pluginDeclarationHash_ {};
+    // The privacy draft ID confirmed by the customer.
     shared_ptr<string> privacyDraftId_ {};
+    // The privacy statement revision confirmed by the customer.
     shared_ptr<string> privacyRevision_ {};
     // The publish number.
     shared_ptr<string> publishNumber_ {};
+    // The ID of the target publish order to confirm or cancel. It must be consistent when provided together with an action suffix.
     shared_ptr<int64_t> publishOrderId_ {};
+    // The upload sequence confirmed by the customer.
     shared_ptr<int64_t> uploadSequence_ {};
     // The action.
     shared_ptr<string> weappAction_ {};

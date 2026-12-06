@@ -147,13 +147,13 @@ namespace Models
       shared_ptr<string> gmtModified_ {};
       // The primary key.
       shared_ptr<int64_t> id_ {};
-      // The specific component configuration in JSON string format. Refer to the toJsonString method of the subclasses of the com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig utility class. Developers must inherit this component configuration class to implement the corresponding component configuration. Each component configuration has the same structure as the pipeline configuration created on the Dataphin page.
+      // The specific component configuration in JSON string format. For reference, see the toJsonString method of the relevant subclasses of the com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig utility class. Developers must inherit this component configuration class to implement the corresponding component configurations. Each component configuration shares the same structure as the pipeline configuration created on the Dataphin page.
       shared_ptr<string> pluginConfig_ {};
       // The description.
       shared_ptr<string> pluginDesc_ {};
-      // The ID of the associated API gateway plugin.
+      // The ID of the associated API gateway plug-in.
       shared_ptr<string> pluginId_ {};
-      // The plugin name. It must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.
+      // The plug-in name. The name must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.
       shared_ptr<string> pluginName_ {};
       // The user ID.
       shared_ptr<string> userId_ {};

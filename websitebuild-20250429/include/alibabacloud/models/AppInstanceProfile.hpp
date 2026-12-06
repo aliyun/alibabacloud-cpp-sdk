@@ -31,8 +31,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OrderId, orderId_);
       DARABONBA_PTR_TO_JSON(PayTime, payTime_);
       DARABONBA_PTR_TO_JSON(PreviewUrl, previewUrl_);
+      DARABONBA_PTR_TO_JSON(ProductEdition, productEdition_);
+      DARABONBA_PTR_TO_JSON(ProductEditionRevision, productEditionRevision_);
       DARABONBA_PTR_TO_JSON(SeoSite, seoSite_);
       DARABONBA_PTR_TO_JSON(ShareRenderWatermark, shareRenderWatermark_);
+      DARABONBA_PTR_TO_JSON(SiteAccessUrl, siteAccessUrl_);
+      DARABONBA_PTR_TO_JSON(SiteBrand, siteBrand_);
       DARABONBA_PTR_TO_JSON(SiteVersion, siteVersion_);
       DARABONBA_PTR_TO_JSON(SiteVersionText, siteVersionText_);
       DARABONBA_PTR_TO_JSON(Source, source_);
@@ -59,8 +63,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
       DARABONBA_PTR_FROM_JSON(PayTime, payTime_);
       DARABONBA_PTR_FROM_JSON(PreviewUrl, previewUrl_);
+      DARABONBA_PTR_FROM_JSON(ProductEdition, productEdition_);
+      DARABONBA_PTR_FROM_JSON(ProductEditionRevision, productEditionRevision_);
       DARABONBA_PTR_FROM_JSON(SeoSite, seoSite_);
       DARABONBA_PTR_FROM_JSON(ShareRenderWatermark, shareRenderWatermark_);
+      DARABONBA_PTR_FROM_JSON(SiteAccessUrl, siteAccessUrl_);
+      DARABONBA_PTR_FROM_JSON(SiteBrand, siteBrand_);
       DARABONBA_PTR_FROM_JSON(SiteVersion, siteVersion_);
       DARABONBA_PTR_FROM_JSON(SiteVersionText, siteVersionText_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
@@ -79,6 +87,72 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class SiteBrand : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const SiteBrand& obj) { 
+        DARABONBA_PTR_TO_JSON(LogoRef, logoRef_);
+        DARABONBA_PTR_TO_JSON(LogoUrl, logoUrl_);
+        DARABONBA_PTR_TO_JSON(Name, name_);
+        DARABONBA_PTR_TO_JSON(Revision, revision_);
+      };
+      friend void from_json(const Darabonba::Json& j, SiteBrand& obj) { 
+        DARABONBA_PTR_FROM_JSON(LogoRef, logoRef_);
+        DARABONBA_PTR_FROM_JSON(LogoUrl, logoUrl_);
+        DARABONBA_PTR_FROM_JSON(Name, name_);
+        DARABONBA_PTR_FROM_JSON(Revision, revision_);
+      };
+      SiteBrand() = default ;
+      SiteBrand(const SiteBrand &) = default ;
+      SiteBrand(SiteBrand &&) = default ;
+      SiteBrand(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~SiteBrand() = default ;
+      SiteBrand& operator=(const SiteBrand &) = default ;
+      SiteBrand& operator=(SiteBrand &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->logoRef_ == nullptr
+        && this->logoUrl_ == nullptr && this->name_ == nullptr && this->revision_ == nullptr; };
+      // logoRef Field Functions 
+      bool hasLogoRef() const { return this->logoRef_ != nullptr;};
+      void deleteLogoRef() { this->logoRef_ = nullptr;};
+      inline string getLogoRef() const { DARABONBA_PTR_GET_DEFAULT(logoRef_, "") };
+      inline SiteBrand& setLogoRef(string logoRef) { DARABONBA_PTR_SET_VALUE(logoRef_, logoRef) };
+
+
+      // logoUrl Field Functions 
+      bool hasLogoUrl() const { return this->logoUrl_ != nullptr;};
+      void deleteLogoUrl() { this->logoUrl_ = nullptr;};
+      inline string getLogoUrl() const { DARABONBA_PTR_GET_DEFAULT(logoUrl_, "") };
+      inline SiteBrand& setLogoUrl(string logoUrl) { DARABONBA_PTR_SET_VALUE(logoUrl_, logoUrl) };
+
+
+      // name Field Functions 
+      bool hasName() const { return this->name_ != nullptr;};
+      void deleteName() { this->name_ = nullptr;};
+      inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+      inline SiteBrand& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+      // revision Field Functions 
+      bool hasRevision() const { return this->revision_ != nullptr;};
+      void deleteRevision() { this->revision_ = nullptr;};
+      inline int64_t getRevision() const { DARABONBA_PTR_GET_DEFAULT(revision_, 0L) };
+      inline SiteBrand& setRevision(int64_t revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
+
+
+    protected:
+      // The object key of the logo saved for the current site. This field is optional.
+      shared_ptr<string> logoRef_ {};
+      // The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.
+      shared_ptr<string> logoUrl_ {};
+      // The brand name.
+      shared_ptr<string> name_ {};
+      // The revision number of the brand configuration.
+      shared_ptr<int64_t> revision_ {};
+    };
+
     class IndependentDeployment : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const IndependentDeployment& obj) { 
@@ -172,15 +246,15 @@ namespace Models
 
 
     protected:
-      // Specifies whether retries are allowed after the independent server fails to start.
+      // Specifies whether a retry is allowed after the independent server fails to be enabled.
       shared_ptr<bool> canRetry_ {};
-      // The code of the deployment area for the independent server.
+      // The deployment area code of the independent server.
       shared_ptr<string> deployArea_ {};
-      // The DNS record type used when binding a domain name to an independent IP address.
+      // The DNS record type used when binding a domain name to the independent IP address.
       shared_ptr<string> dnsRecordType_ {};
-      // The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).
+      // The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.
       shared_ptr<string> eligibility_ {};
-      // The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).
+      // The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.
       shared_ptr<string> enableStatus_ {};
       // The independent IP address assigned after the independent server is enabled.
       shared_ptr<string> independentIp_ {};
@@ -194,8 +268,9 @@ namespace Models
         && this->applicationTypeText_ == nullptr && this->bizId_ == nullptr && this->caseAuditStatus_ == nullptr && this->caseShelfStatus_ == nullptr && this->chatbiTaskId_ == nullptr
         && this->chatbiTaskStatus_ == nullptr && this->commodityCode_ == nullptr && this->customerService_ == nullptr && this->deployArea_ == nullptr && this->icpbaNo_ == nullptr
         && this->independentDeployment_ == nullptr && this->instanceId_ == nullptr && this->openChatBi_ == nullptr && this->ordTime_ == nullptr && this->orderId_ == nullptr
-        && this->payTime_ == nullptr && this->previewUrl_ == nullptr && this->seoSite_ == nullptr && this->shareRenderWatermark_ == nullptr && this->siteVersion_ == nullptr
-        && this->siteVersionText_ == nullptr && this->source_ == nullptr && this->templateEtag_ == nullptr && this->templateId_ == nullptr && this->upgradeStatus_ == nullptr; };
+        && this->payTime_ == nullptr && this->previewUrl_ == nullptr && this->productEdition_ == nullptr && this->productEditionRevision_ == nullptr && this->seoSite_ == nullptr
+        && this->shareRenderWatermark_ == nullptr && this->siteAccessUrl_ == nullptr && this->siteBrand_ == nullptr && this->siteVersion_ == nullptr && this->siteVersionText_ == nullptr
+        && this->source_ == nullptr && this->templateEtag_ == nullptr && this->templateId_ == nullptr && this->upgradeStatus_ == nullptr; };
     // applicationType Field Functions 
     bool hasApplicationType() const { return this->applicationType_ != nullptr;};
     void deleteApplicationType() { this->applicationType_ = nullptr;};
@@ -324,6 +399,20 @@ namespace Models
     inline AppInstanceProfile& setPreviewUrl(string previewUrl) { DARABONBA_PTR_SET_VALUE(previewUrl_, previewUrl) };
 
 
+    // productEdition Field Functions 
+    bool hasProductEdition() const { return this->productEdition_ != nullptr;};
+    void deleteProductEdition() { this->productEdition_ = nullptr;};
+    inline string getProductEdition() const { DARABONBA_PTR_GET_DEFAULT(productEdition_, "") };
+    inline AppInstanceProfile& setProductEdition(string productEdition) { DARABONBA_PTR_SET_VALUE(productEdition_, productEdition) };
+
+
+    // productEditionRevision Field Functions 
+    bool hasProductEditionRevision() const { return this->productEditionRevision_ != nullptr;};
+    void deleteProductEditionRevision() { this->productEditionRevision_ = nullptr;};
+    inline int64_t getProductEditionRevision() const { DARABONBA_PTR_GET_DEFAULT(productEditionRevision_, 0L) };
+    inline AppInstanceProfile& setProductEditionRevision(int64_t productEditionRevision) { DARABONBA_PTR_SET_VALUE(productEditionRevision_, productEditionRevision) };
+
+
     // seoSite Field Functions 
     bool hasSeoSite() const { return this->seoSite_ != nullptr;};
     void deleteSeoSite() { this->seoSite_ = nullptr;};
@@ -336,6 +425,22 @@ namespace Models
     void deleteShareRenderWatermark() { this->shareRenderWatermark_ = nullptr;};
     inline string getShareRenderWatermark() const { DARABONBA_PTR_GET_DEFAULT(shareRenderWatermark_, "") };
     inline AppInstanceProfile& setShareRenderWatermark(string shareRenderWatermark) { DARABONBA_PTR_SET_VALUE(shareRenderWatermark_, shareRenderWatermark) };
+
+
+    // siteAccessUrl Field Functions 
+    bool hasSiteAccessUrl() const { return this->siteAccessUrl_ != nullptr;};
+    void deleteSiteAccessUrl() { this->siteAccessUrl_ = nullptr;};
+    inline string getSiteAccessUrl() const { DARABONBA_PTR_GET_DEFAULT(siteAccessUrl_, "") };
+    inline AppInstanceProfile& setSiteAccessUrl(string siteAccessUrl) { DARABONBA_PTR_SET_VALUE(siteAccessUrl_, siteAccessUrl) };
+
+
+    // siteBrand Field Functions 
+    bool hasSiteBrand() const { return this->siteBrand_ != nullptr;};
+    void deleteSiteBrand() { this->siteBrand_ = nullptr;};
+    inline const AppInstanceProfile::SiteBrand & getSiteBrand() const { DARABONBA_PTR_GET_CONST(siteBrand_, AppInstanceProfile::SiteBrand) };
+    inline AppInstanceProfile::SiteBrand getSiteBrand() { DARABONBA_PTR_GET(siteBrand_, AppInstanceProfile::SiteBrand) };
+    inline AppInstanceProfile& setSiteBrand(const AppInstanceProfile::SiteBrand & siteBrand) { DARABONBA_PTR_SET_VALUE(siteBrand_, siteBrand) };
+    inline AppInstanceProfile& setSiteBrand(AppInstanceProfile::SiteBrand && siteBrand) { DARABONBA_PTR_SET_RVALUE(siteBrand_, siteBrand) };
 
 
     // siteVersion Field Functions 
@@ -397,41 +502,49 @@ namespace Models
     shared_ptr<string> chatbiTaskStatus_ {};
     // The commodity code of the order.
     shared_ptr<string> commodityCode_ {};
-    // The contact information or instructions for customer service.
+    // The customer service contact information or instructions.
     shared_ptr<string> customerService_ {};
-    // The code of the application deployment area.
+    // The deployment area code of the application.
     shared_ptr<string> deployArea_ {};
-    // The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).
+    // The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.
     shared_ptr<string> icpbaNo_ {};
-    // The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.
+    // The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.
     shared_ptr<AppInstanceProfile::IndependentDeployment> independentDeployment_ {};
-    // The associated Lingxiao instance ID.
+    // The ID of the associated Lingxiao instance.
     shared_ptr<string> instanceId_ {};
     // Specifies whether the current user is included in the canary release whitelist for the ChatBI feature.
     shared_ptr<bool> openChatBi_ {};
-    // The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.
+    // The order time in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> ordTime_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};
-    // The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.
+    // The payment time in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> payTime_ {};
     // The URL used to access the application preview page.
     shared_ptr<string> previewUrl_ {};
-    // The configuration identifier of the SEO site.
+    // The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.
+    shared_ptr<string> productEdition_ {};
+    // The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.
+    shared_ptr<int64_t> productEditionRevision_ {};
+    // The SEO site configuration identifier.
     shared_ptr<string> seoSite_ {};
-    // Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.
+    // The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.
     shared_ptr<string> shareRenderWatermark_ {};
+    // The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.
+    shared_ptr<string> siteAccessUrl_ {};
+    // The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.
+    shared_ptr<AppInstanceProfile::SiteBrand> siteBrand_ {};
     // The site version code.
     shared_ptr<string> siteVersion_ {};
-    // The display name of the site version, which includes the deployment area.
+    // The display name of the site version, including the deployment area.
     shared_ptr<string> siteVersionText_ {};
-    // The identifier of the creation or synchronization source.
+    // The creation or synchronization source identifier.
     shared_ptr<string> source_ {};
     // The ETag identifier of the current application template.
     shared_ptr<string> templateEtag_ {};
     // The ID of the template used by the current application.
     shared_ptr<string> templateId_ {};
-    // The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).
+    // The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.
     shared_ptr<string> upgradeStatus_ {};
   };
 

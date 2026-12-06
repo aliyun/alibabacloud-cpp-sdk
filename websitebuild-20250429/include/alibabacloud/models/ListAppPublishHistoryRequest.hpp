@@ -146,21 +146,21 @@ namespace Models
     shared_ptr<string> deployChannel_ {};
     // The search keyword.
     shared_ptr<string> keyword_ {};
-    // The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+    // The number of results to return per query. Valid values: 10 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query. If no next query exists, this parameter is empty.
+    // The token used to start the next query. This parameter is empty if no more results are available.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNum_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The release environment.
+    // The publish environment.
     shared_ptr<string> publishEnv_ {};
     // The sort order.
     shared_ptr<string> sort_ {};
-    // The release status.
+    // The publish status.
     shared_ptr<string> status_ {};
-    // The release sub-channel.
+    // The publish subchannel.
     shared_ptr<string> subchannel_ {};
     // The website domain name.
     shared_ptr<string> websiteDomain_ {};

@@ -70,6 +70,7 @@ namespace Models
     shared_ptr<string> bizId_ {};
     // The deployment order ID.
     shared_ptr<int64_t> deployOrderId_ {};
+    // The publishing order ID.
     shared_ptr<int64_t> publishOrderId_ {};
     // The website domain name.
     shared_ptr<string> websiteDomain_ {};

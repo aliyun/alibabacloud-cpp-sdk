@@ -441,25 +441,31 @@ namespace Models
 
 
     protected:
+      // The SHA-256 digest of the build artifact for this build. The value starts with sha256:.
       shared_ptr<string> artifactDigest_ {};
+      // The review order number returned after WeChat accepts the review submission for this candidate. This field is returned as a string.
       shared_ptr<string> auditId_ {};
+      // The ID of the binding record generated after the server associates the upload ticket with the artifact.
       shared_ptr<string> bindingId_ {};
-      // Indicates whether quick rollback is supported.
+      // Specifies whether quick rollback is supported.
       shared_ptr<string> canQuickRevert_ {};
+      // The candidate version ID of the WeChat mini program bound to the publishing order.
       shared_ptr<string> candidateId_ {};
+      // The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is ready and pending user confirmation.
       shared_ptr<string> candidateStatus_ {};
+      // The Git commit hash used for this build.
       shared_ptr<string> commitHash_ {};
       // The current step number of the task.
       shared_ptr<string> currentStep_ {};
-      // The code of the current publish step.
+      // The code of the current publishing step.
       shared_ptr<string> currentStepCode_ {};
       // The deployment channel.
       shared_ptr<string> deployChannel_ {};
       // The application description.
       shared_ptr<string> description_ {};
-      // The publish process.
+      // The publishing process.
       shared_ptr<string> errorStep_ {};
-      // The code of the publish step where the error occurred.
+      // The code of the publishing step where the error occurred.
       shared_ptr<string> errorStepCode_ {};
       // Indicates whether the task is completed.
       shared_ptr<bool> isFinish_ {};
@@ -467,45 +473,59 @@ namespace Models
       // 
       // - `true`: The call is successful.
       // 
-      // - `false`: The call fails.
+      // - `false`: The call failed.
       shared_ptr<bool> isSuccess_ {};
       // The additional information.
       shared_ptr<string> msg_ {};
-      // The sort order. Valid values: ASC and DESC.
+      // The sort order.
       shared_ptr<string> orderType_ {};
-      // The code of the publish order type.
+      // The code of the publishing order type.
       shared_ptr<string> orderTypeCode_ {};
-      // The completion percentage of the task.
+      // The task completion percentage.
       shared_ptr<int32_t> percent_ {};
+      // The AppID of the WeChat mini program bound to this release.
       shared_ptr<string> platformAppid_ {};
+      // The plugin declaration fingerprint of this candidate, used to verify whether the declaration remains consistent upon confirmation.
       shared_ptr<string> pluginDeclarationHash_ {};
+      // The plugin declaration detection state of this artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
       shared_ptr<string> pluginState_ {};
+      // The ID of the privacy statement draft associated with the current candidate.
       shared_ptr<string> privacyDraftId_ {};
+      // The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
       shared_ptr<string> privacyRevision_ {};
+      // The structured diagnostics of the publishing process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
       shared_ptr<string> publishDiagnostics_ {};
+      // The publishing purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
       shared_ptr<string> publishEnv_ {};
-      // The publish number.
+      // The publishing number.
       shared_ptr<string> publishNumber_ {};
-      // The publish order ID.
+      // The publishing order number.
       shared_ptr<int64_t> publishOrderId_ {};
-      // The scheduled publish time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
+      // The scheduled publishing time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> publishTime_ {};
+      // The readback state of the WeChat privacy statement. A value of READY indicates that the readback is ready.
       shared_ptr<string> readbackStatus_ {};
       // The site ID.
       shared_ptr<string> siteId_ {};
-      // The list of publish step codes.
+      // The list of publishing step codes.
       shared_ptr<vector<string>> stepCodes_ {};
       // The error level. Valid values: FATAL, ERROR, WARNING, and CRITICAL.
       shared_ptr<vector<string>> steps_ {};
-      // The publish subchannel.
+      // The publishing subchannel.
       shared_ptr<string> subchannel_ {};
+      // The processing state of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
       shared_ptr<string> submitIntentStatus_ {};
+      // The last update time of the publishing status, in Unix timestamp format and measured in milliseconds.
       shared_ptr<int64_t> updatedAt_ {};
+      // The ID of the attempt record used to distinguish different upload executions under the same candidate.
       shared_ptr<string> uploadAttemptId_ {};
+      // The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
       shared_ptr<string> uploadLeaseState_ {};
+      // The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to this candidate.
       shared_ptr<int64_t> uploadSequence_ {};
+      // The processing state of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to this ticket is confirmed as completed.
       shared_ptr<string> uploadTicketState_ {};
     };
 
@@ -594,7 +614,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AdditionalRequirements, additionalRequirements_);
       DARABONBA_PTR_TO_JSON(AnalysisTaskId, analysisTaskId_);
       DARABONBA_PTR_TO_JSON(ConfigRevision, configRevision_);
+      DARABONBA_PTR_TO_JSON(DeliveryMode, deliveryMode_);
       DARABONBA_PTR_TO_JSON(DiagnosisCompletedAt, diagnosisCompletedAt_);
       DARABONBA_PTR_TO_JSON(DiagnosisTaskId, diagnosisTaskId_);
       DARABONBA_PTR_TO_JSON(DiagnosisType, diagnosisType_);
@@ -31,12 +32,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Summary, summary_);
       DARABONBA_PTR_TO_JSON(SupersededBy, supersededBy_);
       DARABONBA_PTR_TO_JSON(Timezone, timezone_);
+      DARABONBA_PTR_TO_JSON(WebsiteId, websiteId_);
       DARABONBA_PTR_TO_JSON(Weekdays, weekdays_);
     };
     friend void from_json(const Darabonba::Json& j, ContentPlan& obj) { 
       DARABONBA_PTR_FROM_JSON(AdditionalRequirements, additionalRequirements_);
       DARABONBA_PTR_FROM_JSON(AnalysisTaskId, analysisTaskId_);
       DARABONBA_PTR_FROM_JSON(ConfigRevision, configRevision_);
+      DARABONBA_PTR_FROM_JSON(DeliveryMode, deliveryMode_);
       DARABONBA_PTR_FROM_JSON(DiagnosisCompletedAt, diagnosisCompletedAt_);
       DARABONBA_PTR_FROM_JSON(DiagnosisTaskId, diagnosisTaskId_);
       DARABONBA_PTR_FROM_JSON(DiagnosisType, diagnosisType_);
@@ -51,6 +54,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Summary, summary_);
       DARABONBA_PTR_FROM_JSON(SupersededBy, supersededBy_);
       DARABONBA_PTR_FROM_JSON(Timezone, timezone_);
+      DARABONBA_PTR_FROM_JSON(WebsiteId, websiteId_);
       DARABONBA_PTR_FROM_JSON(Weekdays, weekdays_);
     };
     ContentPlan() = default ;
@@ -65,10 +69,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->additionalRequirements_ == nullptr
-        && this->analysisTaskId_ == nullptr && this->configRevision_ == nullptr && this->diagnosisCompletedAt_ == nullptr && this->diagnosisTaskId_ == nullptr && this->diagnosisType_ == nullptr
-        && this->endDate_ == nullptr && this->generationTaskId_ == nullptr && this->planId_ == nullptr && this->projectId_ == nullptr && this->publishFrequency_ == nullptr
-        && this->reportConfigRevision_ == nullptr && this->startDate_ == nullptr && this->status_ == nullptr && this->summary_ == nullptr && this->supersededBy_ == nullptr
-        && this->timezone_ == nullptr && this->weekdays_ == nullptr; };
+        && this->analysisTaskId_ == nullptr && this->configRevision_ == nullptr && this->deliveryMode_ == nullptr && this->diagnosisCompletedAt_ == nullptr && this->diagnosisTaskId_ == nullptr
+        && this->diagnosisType_ == nullptr && this->endDate_ == nullptr && this->generationTaskId_ == nullptr && this->planId_ == nullptr && this->projectId_ == nullptr
+        && this->publishFrequency_ == nullptr && this->reportConfigRevision_ == nullptr && this->startDate_ == nullptr && this->status_ == nullptr && this->summary_ == nullptr
+        && this->supersededBy_ == nullptr && this->timezone_ == nullptr && this->websiteId_ == nullptr && this->weekdays_ == nullptr; };
     // additionalRequirements Field Functions 
     bool hasAdditionalRequirements() const { return this->additionalRequirements_ != nullptr;};
     void deleteAdditionalRequirements() { this->additionalRequirements_ = nullptr;};
@@ -88,6 +92,13 @@ namespace Models
     void deleteConfigRevision() { this->configRevision_ = nullptr;};
     inline int64_t getConfigRevision() const { DARABONBA_PTR_GET_DEFAULT(configRevision_, 0L) };
     inline ContentPlan& setConfigRevision(int64_t configRevision) { DARABONBA_PTR_SET_VALUE(configRevision_, configRevision) };
+
+
+    // deliveryMode Field Functions 
+    bool hasDeliveryMode() const { return this->deliveryMode_ != nullptr;};
+    void deleteDeliveryMode() { this->deliveryMode_ = nullptr;};
+    inline string getDeliveryMode() const { DARABONBA_PTR_GET_DEFAULT(deliveryMode_, "") };
+    inline ContentPlan& setDeliveryMode(string deliveryMode) { DARABONBA_PTR_SET_VALUE(deliveryMode_, deliveryMode) };
 
 
     // diagnosisCompletedAt Field Functions 
@@ -188,6 +199,13 @@ namespace Models
     inline ContentPlan& setTimezone(string timezone) { DARABONBA_PTR_SET_VALUE(timezone_, timezone) };
 
 
+    // websiteId Field Functions 
+    bool hasWebsiteId() const { return this->websiteId_ != nullptr;};
+    void deleteWebsiteId() { this->websiteId_ = nullptr;};
+    inline string getWebsiteId() const { DARABONBA_PTR_GET_DEFAULT(websiteId_, "") };
+    inline ContentPlan& setWebsiteId(string websiteId) { DARABONBA_PTR_SET_VALUE(websiteId_, websiteId) };
+
+
     // weekdays Field Functions 
     bool hasWeekdays() const { return this->weekdays_ != nullptr;};
     void deleteWeekdays() { this->weekdays_ = nullptr;};
@@ -198,40 +216,44 @@ namespace Models
 
 
   protected:
-    // The additional user comments.
+    // The additional requirements provided by the user.
     shared_ptr<string> additionalRequirements_ {};
     // The ID of the analysis task used for scheduling.
     shared_ptr<string> analysisTaskId_ {};
-    // The current configuration version of the workspace when the analysis is initiated.
+    // The current configuration version of the business workspace when the analysis is initiated.
     shared_ptr<int64_t> configRevision_ {};
+    // The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
+    shared_ptr<string> deliveryMode_ {};
     // The completion time of the GEO diagnosis, in milliseconds.
     shared_ptr<int64_t> diagnosisCompletedAt_ {};
-    // The ID of the GEO diagnostic node.
+    // The GEO diagnosis node ID.
     shared_ptr<string> diagnosisTaskId_ {};
-    // The type of the GEO diagnosis.
+    // The GEO diagnosis type.
     shared_ptr<string> diagnosisType_ {};
-    // The end date of the plan in the yyyy-MM-dd format.
+    // The end date of the plan in yyyy-MM-dd format.
     shared_ptr<string> endDate_ {};
-    // The ID of the generation task.
+    // The generation task ID.
     shared_ptr<string> generationTaskId_ {};
-    // The ID of the content plan.
+    // The content plan ID.
     shared_ptr<string> planId_ {};
-    // The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.
+    // The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
     shared_ptr<string> projectId_ {};
-    // The number of scheduled articles, which equals the number of matched generation days.
+    // The number of scheduled articles, which corresponds to the number of matched generation days.
     shared_ptr<int32_t> publishFrequency_ {};
-    // The workspace configuration version used for the diagnostic report, which is strictly read during article generation.
+    // The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
     shared_ptr<int64_t> reportConfigRevision_ {};
-    // The start date of the plan in the yyyy-MM-dd format.
+    // The start date of the plan in yyyy-MM-dd format.
     shared_ptr<string> startDate_ {};
     // The status of the plan. Valid values: ACTIVE, SUPERSEDED, COMPLETED, and FAILED.
     shared_ptr<string> status_ {};
-    // The summary of the overall strategy for the plan.
+    // The overall strategy summary of the plan.
     shared_ptr<string> summary_ {};
     // The ID of the new plan that supersedes the current plan.
     shared_ptr<string> supersededBy_ {};
     // The IANA time zone used for scheduling.
     shared_ptr<string> timezone_ {};
+    // The ID of the website where the entire plan is published.
+    shared_ptr<string> websiteId_ {};
     // The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
     shared_ptr<vector<int32_t>> weekdays_ {};
   };

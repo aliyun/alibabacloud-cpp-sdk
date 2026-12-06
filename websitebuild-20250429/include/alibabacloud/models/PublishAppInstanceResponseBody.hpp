@@ -226,23 +226,39 @@ namespace Models
 
 
     protected:
+      // The SHA-256 digest of the build artifact for this release. The value starts with sha256:.
       shared_ptr<string> artifactDigest_ {};
+      // The audit order ID returned after WeChat accepts the submission for this candidate. This field is returned as a string.
       shared_ptr<string> auditId_ {};
+      // The ID of the WeChat mini program candidate version bound to the publish order.
       shared_ptr<string> candidateId_ {};
+      // The current status of the candidate version. PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.
       shared_ptr<string> candidateStatus_ {};
+      // The Git commit hash used for this build.
       shared_ptr<string> commitHash_ {};
+      // The WeChat mini program AppID bound to this release.
       shared_ptr<string> platformAppid_ {};
+      // The plugin declaration fingerprint of this candidate, used to verify whether the declarations remain consistent upon confirmation.
       shared_ptr<string> pluginDeclarationHash_ {};
+      // The plugin declaration detection status of this artifact. NO_PLUGINS_CONFIRMED indicates that the detection is complete and no plugin declarations are found.
       shared_ptr<string> pluginState_ {};
+      // The ID of the privacy statement draft associated with the current candidate.
       shared_ptr<string> privacyDraftId_ {};
+      // The version check value of the current privacy statement, used to verify whether the corresponding privacy statement has changed upon confirmation.
       shared_ptr<string> privacyRevision_ {};
+      // The publish environment. PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
       shared_ptr<string> publishEnv_ {};
+      // The version number used for this publish task.
       shared_ptr<string> publishNumber_ {};
       // The publish order ID.
       shared_ptr<int64_t> publishOrderId_ {};
+      // The readback status of the WeChat privacy statement. READY indicates that the readback is ready.
       shared_ptr<string> readbackStatus_ {};
+      // The processing status of the submission intent. SUBMITTED indicates that WeChat has accepted the submission for review.
       shared_ptr<string> submitIntentStatus_ {};
+      // The last update time of the publish status, in UNIX timestamp format and measured in milliseconds.
       shared_ptr<int64_t> updatedAt_ {};
+      // The sequence number of uploads for the same WeChat mini program, used to verify the upload corresponding to this candidate.
       shared_ptr<int64_t> uploadSequence_ {};
     };
 
@@ -331,15 +347,15 @@ namespace Models
 
 
   protected:
-    // The access denial information.
+    // The access denied details.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
-    // The app name.
+    // The application name.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic message. This parameter is currently unused and can be ignored.
+    // The dynamic message. This parameter is not used and can be ignored.
     shared_ptr<string> dynamicMessage_ {};
     // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};

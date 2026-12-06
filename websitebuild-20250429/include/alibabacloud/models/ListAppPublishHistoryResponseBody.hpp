@@ -463,26 +463,31 @@ namespace Models
 
 
       protected:
+        // The SHA-256 digest of the build artifact, starting with sha256:.
         shared_ptr<string> artifactDigest_ {};
+        // The review order ID returned after WeChat accepts the review submission for the candidate. This field is returned as a string.
         shared_ptr<string> auditId_ {};
+        // The ID of the binding record generated after the server associates the upload ticket with the artifact.
         shared_ptr<string> bindingId_ {};
-        // Specifies whether quick rollback is supported.
+        // Indicates whether quick rollback is supported.
         shared_ptr<string> canQuickRevert_ {};
+        // The ID of the WeChat mini program candidate version bound to the publish order.
         shared_ptr<string> candidateId_ {};
+        // The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.
         shared_ptr<string> candidateStatus_ {};
-        // The commit hash of the code.
+        // The hash value of the code commit.
         shared_ptr<string> commitHash_ {};
         // The current step number.
         shared_ptr<string> currentStep_ {};
-        // The code of the current release step.
+        // The code of the current publish step.
         shared_ptr<string> currentStepCode_ {};
         // The deployment channel.
         shared_ptr<string> deployChannel_ {};
         // The application description.
         shared_ptr<string> description_ {};
-        // The release process.
+        // The publish process.
         shared_ptr<string> errorStep_ {};
-        // The code of the release step where the error occurred.
+        // The code of the publish step where the error occurred.
         shared_ptr<string> errorStepCode_ {};
         // Indicates whether the operation is completed.
         shared_ptr<bool> isFinish_ {};
@@ -492,39 +497,53 @@ namespace Models
         shared_ptr<bool> isSuccess_ {};
         // The error message.
         shared_ptr<string> msg_ {};
-        // The sort order. Valid values: ASC and DESC.
+        // The sort type, such as ASC or DESC.
         shared_ptr<string> orderType_ {};
-        // The code of the release order type.
+        // The code of the publish order type.
         shared_ptr<string> orderTypeCode_ {};
         // The transcoding progress.
         shared_ptr<int32_t> percent_ {};
+        // The AppID of the WeChat mini program bound to this release.
         shared_ptr<string> platformAppid_ {};
+        // The plugin declaration fingerprint of the candidate, used to verify whether the declaration remains consistent upon confirmation.
         shared_ptr<string> pluginDeclarationHash_ {};
+        // The plugin declaration detection status of the artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
         shared_ptr<string> pluginState_ {};
+        // The ID of the privacy statement draft associated with the current candidate.
         shared_ptr<string> privacyDraftId_ {};
+        // The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
         shared_ptr<string> privacyRevision_ {};
+        // The structured diagnostics of the publish process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
         shared_ptr<string> publishDiagnostics_ {};
+        // The publish purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
         shared_ptr<string> publishEnv_ {};
-        // The release number.
+        // The publish number.
         shared_ptr<string> publishNumber_ {};
-        // The release order ID.
+        // The publish order ID.
         shared_ptr<int64_t> publishOrderId_ {};
-        // The release time in the UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
+        // The publish time, in the UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         shared_ptr<string> publishTime_ {};
+        // The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
         shared_ptr<string> readbackStatus_ {};
-        // The list of release step codes.
+        // The list of publish step codes.
         shared_ptr<vector<string>> stepCodes_ {};
         // The specific configurations of the component.
         shared_ptr<vector<string>> steps_ {};
-        // The release sub-channel.
+        // The publish subchannel.
         shared_ptr<string> subchannel_ {};
+        // The processing status of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
         shared_ptr<string> submitIntentStatus_ {};
+        // The latest update time of the publish status, in the Unix timestamp format in milliseconds.
         shared_ptr<int64_t> updatedAt_ {};
+        // The ID of the attempt record used to distinguish different upload executions under the same candidate.
         shared_ptr<string> uploadAttemptId_ {};
+        // The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
         shared_ptr<string> uploadLeaseState_ {};
+        // The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to the candidate.
         shared_ptr<int64_t> uploadSequence_ {};
+        // The processing status of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to the ticket is confirmed as completed.
         shared_ptr<string> uploadTicketState_ {};
       };
 
@@ -568,11 +587,13 @@ namespace Models
 
 
     protected:
-      // The ID of the current release order.
+      // The ID of the current publish order.
       shared_ptr<int64_t> currentPublishOrderId_ {};
-      // Specifies whether to display the history of applying alert templates to application groups. Valid values:
-      // - true: Displayed.
-      // - false: Not displayed. Default value: false.
+      // Indicates whether to display the history of applying alert templates to application groups. Valid values:
+      // 
+      // - true: Display.
+      // 
+      // - false: Do not display. This is the default value.
       shared_ptr<vector<Module::History>> history_ {};
       // The page number. Default value: 1.
       shared_ptr<int32_t> pageNum_ {};
@@ -682,28 +703,31 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The detailed reason for the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Specifies whether retries are allowed.
+    // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
     // The name of the frontend application.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic message. This parameter is not used and can be ignored.
+    // The dynamic message. This parameter is currently unused and can be ignored.
     shared_ptr<string> dynamicMessage_ {};
     // The error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+    // The number of results to return per query. Valid values: 10 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The data table module. Valid values:
+    // The data table module.
+    // 
     // - ABTest: experiment data table
+    // 
     // - ExperimentTool: experiment tool table
+    // 
     // - DataDiagnosis: data diagnostics
     shared_ptr<ListAppPublishHistoryResponseBody::Module> module_ {};
-    // The token that is used to start the next query. If no next query exists, this parameter is empty.
+    // The token used to start the next query. This parameter is empty if no more results are available.
     shared_ptr<string> nextToken_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The error code.
     shared_ptr<string> rootErrorCode_ {};

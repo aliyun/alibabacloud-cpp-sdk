@@ -127,7 +127,7 @@ namespace Models
 
 
   protected:
-    // The action button list.
+    // The list of action buttons.
     shared_ptr<vector<AppOperateAction>> actions_ {};
     // The customer service design URL.
     shared_ptr<string> aiCustomerConfigUrl_ {};
@@ -135,7 +135,7 @@ namespace Models
     shared_ptr<string> aiDesignUrl_ {};
     // The application publishing URL.
     shared_ptr<string> appPublishUrl_ {};
-    // The overview page action button list.
+    // The list of action buttons on the overview page.
     shared_ptr<vector<AppOperateAction>> dashboardActions_ {};
     // The professional design URL.
     shared_ptr<string> designUrl_ {};

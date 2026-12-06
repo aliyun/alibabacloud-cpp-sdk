@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bizId_ {};
-    // The gateway plugin ID.
+    // The gateway plug-in ID.
     // 
     // This parameter is required.
     shared_ptr<string> pluginId_ {};

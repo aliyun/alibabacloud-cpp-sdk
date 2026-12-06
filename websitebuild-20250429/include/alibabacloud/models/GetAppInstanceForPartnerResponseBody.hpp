@@ -544,9 +544,9 @@ namespace Models
           shared_ptr<string> icpbaNo_ {};
           // The image list.
           shared_ptr<string> imageList_ {};
-          // The linked instance ID.
+          // The Lx instance ID.
           shared_ptr<string> lxInstanceId_ {};
-          // The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+          // The order placement time in the yyyy-MM-dd HH:mm:ss format.
           shared_ptr<string> ordTime_ {};
           // The order ID.
           shared_ptr<string> orderId_ {};
@@ -801,21 +801,21 @@ namespace Models
         shared_ptr<string> bizId_ {};
         // The build type.
         shared_ptr<string> buildType_ {};
-        // Indicates whether the application is deleted.
+        // Indicates whether the instance is deleted.
         shared_ptr<int32_t> deleted_ {};
         // The application description.
         shared_ptr<string> description_ {};
-        // placeHolder
+        // The business ID of the design specification for the associated instance.
         shared_ptr<string> designSpecBizId_ {};
         // The design specification ID.
         shared_ptr<string> designSpecId_ {};
         // The primary domain name.
         shared_ptr<string> domain_ {};
-        // The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+        // The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
         shared_ptr<string> endTime_ {};
         // The environment.
         shared_ptr<string> env_ {};
-        // The associated delivery order ID.
+        // The ID of the associated delivery order.
         shared_ptr<string> espBizId_ {};
         // The creation time.
         shared_ptr<string> gmtCreate_ {};
@@ -837,13 +837,13 @@ namespace Models
         shared_ptr<string> siteHost_ {};
         // The application identifier.
         shared_ptr<string> slug_ {};
-        // The source. Valid value: MARKET_CLOUD_DREAM.
+        // The source type. Valid value: MARKET_CLOUD_DREAM.
         shared_ptr<string> sourceType_ {};
-        // The start time in ISO 8601 format in the UTC (Z) time zone.
+        // The start time in ISO 8601 format in the UTC time zone (Z).
         shared_ptr<string> startTime_ {};
         // The status.
         shared_ptr<string> status_ {};
-        // The task status text.
+        // The text of the task status.
         shared_ptr<string> statusText_ {};
         // The application thumbnail.
         shared_ptr<string> thumbnailUrl_ {};
@@ -877,6 +877,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(PartnerId, partnerId_);
           DARABONBA_PTR_TO_JSON(PayTime, payTime_);
           DARABONBA_PTR_TO_JSON(PreviewUrl, previewUrl_);
+          DARABONBA_PTR_TO_JSON(ProductEdition, productEdition_);
+          DARABONBA_PTR_TO_JSON(ProductEditionRevision, productEditionRevision_);
           DARABONBA_PTR_TO_JSON(SeoSite, seoSite_);
           DARABONBA_PTR_TO_JSON(SiteLogo, siteLogo_);
           DARABONBA_PTR_TO_JSON(SiteVersion, siteVersion_);
@@ -910,6 +912,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(PartnerId, partnerId_);
           DARABONBA_PTR_FROM_JSON(PayTime, payTime_);
           DARABONBA_PTR_FROM_JSON(PreviewUrl, previewUrl_);
+          DARABONBA_PTR_FROM_JSON(ProductEdition, productEdition_);
+          DARABONBA_PTR_FROM_JSON(ProductEditionRevision, productEditionRevision_);
           DARABONBA_PTR_FROM_JSON(SeoSite, seoSite_);
           DARABONBA_PTR_FROM_JSON(SiteLogo, siteLogo_);
           DARABONBA_PTR_FROM_JSON(SiteVersion, siteVersion_);
@@ -937,8 +941,9 @@ namespace Models
         && this->customerService_ == nullptr && this->deployArea_ == nullptr && this->domainList_ == nullptr && this->editorUrl_ == nullptr && this->gmtCreate_ == nullptr
         && this->gmtModified_ == nullptr && this->icpbaNo_ == nullptr && this->imageList_ == nullptr && this->lxInstanceId_ == nullptr && this->ordTime_ == nullptr
         && this->orderId_ == nullptr && this->orderNum_ == nullptr && this->partnerId_ == nullptr && this->payTime_ == nullptr && this->previewUrl_ == nullptr
-        && this->seoSite_ == nullptr && this->siteLogo_ == nullptr && this->siteVersion_ == nullptr && this->siteVersionText_ == nullptr && this->source_ == nullptr
-        && this->templateEtag_ == nullptr && this->templateId_ == nullptr && this->textList_ == nullptr && this->thumbnail_ == nullptr && this->upgradeStatus_ == nullptr; };
+        && this->productEdition_ == nullptr && this->productEditionRevision_ == nullptr && this->seoSite_ == nullptr && this->siteLogo_ == nullptr && this->siteVersion_ == nullptr
+        && this->siteVersionText_ == nullptr && this->source_ == nullptr && this->templateEtag_ == nullptr && this->templateId_ == nullptr && this->textList_ == nullptr
+        && this->thumbnail_ == nullptr && this->upgradeStatus_ == nullptr; };
         // adminUrl Field Functions 
         bool hasAdminUrl() const { return this->adminUrl_ != nullptr;};
         void deleteAdminUrl() { this->adminUrl_ = nullptr;};
@@ -1086,6 +1091,20 @@ namespace Models
         inline Profile& setPreviewUrl(string previewUrl) { DARABONBA_PTR_SET_VALUE(previewUrl_, previewUrl) };
 
 
+        // productEdition Field Functions 
+        bool hasProductEdition() const { return this->productEdition_ != nullptr;};
+        void deleteProductEdition() { this->productEdition_ = nullptr;};
+        inline string getProductEdition() const { DARABONBA_PTR_GET_DEFAULT(productEdition_, "") };
+        inline Profile& setProductEdition(string productEdition) { DARABONBA_PTR_SET_VALUE(productEdition_, productEdition) };
+
+
+        // productEditionRevision Field Functions 
+        bool hasProductEditionRevision() const { return this->productEditionRevision_ != nullptr;};
+        void deleteProductEditionRevision() { this->productEditionRevision_ = nullptr;};
+        inline int64_t getProductEditionRevision() const { DARABONBA_PTR_GET_DEFAULT(productEditionRevision_, 0L) };
+        inline Profile& setProductEditionRevision(int64_t productEditionRevision) { DARABONBA_PTR_SET_VALUE(productEditionRevision_, productEditionRevision) };
+
+
         // seoSite Field Functions 
         bool hasSeoSite() const { return this->seoSite_ != nullptr;};
         void deleteSeoSite() { this->seoSite_ = nullptr;};
@@ -1185,9 +1204,9 @@ namespace Models
         shared_ptr<string> icpbaNo_ {};
         // The image list.
         shared_ptr<string> imageList_ {};
-        // The linked instance ID.
+        // The Lx instance ID.
         shared_ptr<string> lxInstanceId_ {};
-        // The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+        // The order placement time in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> ordTime_ {};
         // The order ID.
         shared_ptr<string> orderId_ {};
@@ -1199,6 +1218,10 @@ namespace Models
         shared_ptr<string> payTime_ {};
         // The preview URL.
         shared_ptr<string> previewUrl_ {};
+        // The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.
+        shared_ptr<string> productEdition_ {};
+        // The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.
+        shared_ptr<int64_t> productEditionRevision_ {};
         // The SEO site information.
         shared_ptr<string> seoSite_ {};
         // The site logo.
@@ -1346,19 +1369,19 @@ namespace Models
 
 
         protected:
-          // aliyun_pk
+          // The Alibaba Cloud account ID of the bound customer.
           shared_ptr<string> aliyunPk_ {};
-          // The external business ID.
+          // The external bizId.
           shared_ptr<string> bizId_ {};
           // The creation time.
           shared_ptr<string> gmtCreate_ {};
           // The modification time.
           shared_ptr<string> gmtModified_ {};
-          // The owner of the ICP filing service code.
+          // The user to whom the ICP filing service code belongs.
           shared_ptr<string> grantAliyunPk_ {};
           // The phone number.
           shared_ptr<string> mobile_ {};
-          // parent_pk
+          // The parent account ID in the binding record.
           shared_ptr<string> parentPk_ {};
           // The external associated partner ID.
           shared_ptr<string> partnerId_ {};
@@ -1392,11 +1415,11 @@ namespace Models
 
 
       protected:
-        // data
+        // The binding information between the channel partner and the customer.
         shared_ptr<PartnerDetail::BindData> bindData_ {};
-        // The partner ID. This is an extended parameter.
+        // The partner ID, which is an extended parameter.
         shared_ptr<string> partnerId_ {};
-        // The status. Valid values: unknown, init, testing, and online.
+        // Valid values: unknown, init, testing, and online.
         shared_ptr<string> status_ {};
       };
 
@@ -1694,11 +1717,11 @@ namespace Models
           protected:
             // The action key, which uniquely identifies an operation.
             shared_ptr<string> actionKey_ {};
-            // The display text for the action, which is used to show the action name in the interface.
+            // The action display text used to show the action name in the user interface.
             shared_ptr<string> actionText_ {};
             // The enabled status, which indicates whether the action is available.
             shared_ptr<bool> enable_ {};
-            // The link URL to which you are redirected when you click the action.
+            // The URL to which the user is redirected when the action is clicked.
             shared_ptr<string> href_ {};
           };
 
@@ -1760,11 +1783,11 @@ namespace Models
           protected:
             // The action key, which uniquely identifies an operation.
             shared_ptr<string> actionKey_ {};
-            // The display text for the action, which is used to show the action name in the interface.
+            // The action display text used to show the action name in the user interface.
             shared_ptr<string> actionText_ {};
             // The enabled status, which indicates whether the action is available.
             shared_ptr<bool> enable_ {};
-            // The link URL to which you are redirected when you click the action.
+            // The URL to which the user is redirected when the action is clicked.
             shared_ptr<string> href_ {};
           };
 
@@ -1854,17 +1877,17 @@ namespace Models
           shared_ptr<string> aiDesignUrl_ {};
           // The application publishing URL.
           shared_ptr<string> appPublishUrl_ {};
-          // The list of action buttons on the overview page.
+          // The list of action buttons on the dashboard.
           shared_ptr<vector<OperationAddress::DashboardActions>> dashboardActions_ {};
           // The professional design URL.
           shared_ptr<string> designUrl_ {};
-          // The logon URL for the application instance.
+          // The application instance logon URL.
           shared_ptr<string> instanceLoginUrl_ {};
-          // The renewal URL.
+          // The renewal purchase URL.
           shared_ptr<string> renewBuyUrl_ {};
           // The service delivery URL.
           shared_ptr<string> serverDeliveryUrl_ {};
-          // The upgrade URL.
+          // The upgrade purchase URL.
           shared_ptr<string> upgradeBuyUrl_ {};
         };
 
@@ -1985,21 +2008,21 @@ namespace Models
           shared_ptr<vector<Darabonba::Json>> children_ {};
           // The sequence number of the last node.
           shared_ptr<int32_t> finalStepNo_ {};
-          // The completion timestamp of the baseline instance. This value is returned when FinishStatus (the completion status of the baseline instance) is FINISH (completed).
+          // The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> finishTime_ {};
-          // IsContainerNode
+          // Indicates whether the node is a container node.
           shared_ptr<bool> isContainerNode_ {};
-          // The ID of the OBServer node where the resource node resides.
+          // The ID of the OBServer node where the resource node is located.
           shared_ptr<string> nodeId_ {};
           // <props="china">The name of the matrix.
-          // <props="intl">This parameter is not available for public use.
+          // <props="intl">This parameter is not publicly available.
           shared_ptr<string> nodeName_ {};
           // The running status of the node. Valid values:
           // 
           // - **UP**: The node is running.
           // - **DOWN**: The node has failed.
           shared_ptr<string> nodeStatus_ {};
-          // The role of the operator.
+          // The operator role.
           shared_ptr<string> operatorRole_ {};
           // The ID of the parent node.
           shared_ptr<string> parentNodeId_ {};
@@ -2076,9 +2099,9 @@ namespace Models
           shared_ptr<string> id_ {};
           // The website name.
           shared_ptr<string> name_ {};
-          // QrCode
+          // The QR code of the delivery service group.
           shared_ptr<string> qrCode_ {};
-          // dingtalk wx...
+          // The delivery service group type, such as DingTalk `dingtalk` or WeChat `wx`.
           shared_ptr<string> type_ {};
           // The temporary access URL for the image.
           shared_ptr<string> url_ {};
@@ -2235,9 +2258,9 @@ namespace Models
         shared_ptr<string> bizId_ {};
         // The deletion flag.
         shared_ptr<int32_t> deleted_ {};
-        // The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+        // The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
         shared_ptr<string> endTime_ {};
-        // esp bizId
+        // The business ID of the associated delivery order.
         shared_ptr<string> espBizId_ {};
         // The creation time.
         shared_ptr<string> gmtCreate_ {};
@@ -2251,7 +2274,7 @@ namespace Models
         shared_ptr<string> name_ {};
         // The delivery process.
         shared_ptr<vector<AppServiceList::NodeList>> nodeList_ {};
-        // The unique identifier for an operation.
+        // Uniquely identifies an operation.
         shared_ptr<AppServiceList::OperationAddress> operationAddress_ {};
         // The order ID.
         shared_ptr<string> orderId_ {};
@@ -2366,11 +2389,11 @@ namespace Models
         protected:
           // The action key, which uniquely identifies an operation.
           shared_ptr<string> actionKey_ {};
-          // The display text for the action, which is used to show the action name in the interface.
+          // The action display text used to show the action name in the user interface.
           shared_ptr<string> actionText_ {};
           // The enabled status, which indicates whether the action is available.
           shared_ptr<bool> enable_ {};
-          // The link URL to which you are redirected when you click the action.
+          // The URL to which the user is redirected when the action is clicked.
           shared_ptr<string> href_ {};
         };
 
@@ -2432,11 +2455,11 @@ namespace Models
         protected:
           // The action key, which uniquely identifies an operation.
           shared_ptr<string> actionKey_ {};
-          // The display text for the action, which is used to show the action name in the interface.
+          // The action display text used to show the action name in the user interface.
           shared_ptr<string> actionText_ {};
           // The enabled status, which indicates whether the action is available.
           shared_ptr<bool> enable_ {};
-          // The link URL to which you are redirected when you click the action.
+          // The URL to which the user is redirected when the action is clicked.
           shared_ptr<string> href_ {};
         };
 
@@ -2526,17 +2549,17 @@ namespace Models
         shared_ptr<string> aiDesignUrl_ {};
         // The application publishing URL.
         shared_ptr<string> appPublishUrl_ {};
-        // The list of action buttons on the overview page.
+        // The list of action buttons on the dashboard.
         shared_ptr<vector<AppOperationAddress::DashboardActions>> dashboardActions_ {};
         // The professional design URL.
         shared_ptr<string> designUrl_ {};
-        // The logon URL for the application instance.
+        // The application instance logon URL.
         shared_ptr<string> instanceLoginUrl_ {};
-        // The renewal URL.
+        // The renewal purchase URL.
         shared_ptr<string> renewBuyUrl_ {};
         // The service delivery URL.
         shared_ptr<string> serverDeliveryUrl_ {};
-        // The upgrade URL.
+        // The upgrade purchase URL.
         shared_ptr<string> upgradeBuyUrl_ {};
       };
 
@@ -2734,19 +2757,15 @@ namespace Models
 
 
       protected:
-        // bill
+        // Specifies whether bilingual support is enabled.
         shared_ptr<bool> bilingual_ {};
         // The customer business ID.
         shared_ptr<string> bizId_ {};
-        // busincessScope
+        // The business scope of the enterprise to which the website belongs.
         shared_ptr<string> businessScope_ {};
-        // The specified color. Valid values:
-        // - **black**: Black.
-        // - **white**: White.
-        // - **red**: Red.
-        // - **blue**: Blue.
+        // The specified color. Valid values: - **black**: black - **white**: white - **red**: red - **blue**: blue.
         shared_ptr<string> colorStyle_ {};
-        // The company name.
+        // The enterprise name.
         shared_ptr<string> companyName_ {};
         // The deployment region.
         shared_ptr<string> deployArea_ {};
@@ -2756,25 +2775,25 @@ namespace Models
         shared_ptr<string> gmtModified_ {};
         // The primary key.
         shared_ptr<int64_t> id_ {};
-        // business
+        // The main business corresponding to the website.
         shared_ptr<string> mainBusiness_ {};
-        // website
+        // The reference website for the design.
         shared_ptr<string> referenceWebsite_ {};
-        // sitegolas
+        // The website building goals.
         shared_ptr<string> siteGoals_ {};
-        // language
+        // The website language.
         shared_ptr<string> siteLanguage_ {};
-        // sitelogo
+        // The website logo.
         shared_ptr<string> siteLogo_ {};
-        // siteslogan
+        // The website slogan.
         shared_ptr<string> siteSlogan_ {};
-        // sitestyle
+        // The website design style.
         shared_ptr<string> siteStyle_ {};
-        // sitetitle
+        // The website title.
         shared_ptr<string> siteTitle_ {};
-        // The application type. Valid values: web (Web and H5), miniapp (mini program), ios (iOS), and android (Android).
+        // The application type. Valid values: **web** (Web and H5), **miniapp** (mini program), **ios** (iOS), and **android** (Android).
         shared_ptr<string> siteType_ {};
-        // userid
+        // The ID of the user to whom the design specification belongs.
         shared_ptr<string> userId_ {};
       };
 
@@ -2840,7 +2859,7 @@ namespace Models
         shared_ptr<string> staffName_ {};
         // The staff type.
         shared_ptr<string> staffType_ {};
-        // The status of the staff.
+        // The staff status.
         shared_ptr<string> status_ {};
       };
 
@@ -3114,7 +3133,7 @@ namespace Models
     protected:
       // The list of AI staff associated with the application.
       shared_ptr<vector<Module::AiStaffList>> aiStaffList_ {};
-      // The design order associated with the application.
+      // The design specification associated with the application.
       shared_ptr<Module::AppDesignSpec> appDesignSpec_ {};
       // The application operation URL.
       shared_ptr<Module::AppOperationAddress> appOperationAddress_ {};
@@ -3128,21 +3147,21 @@ namespace Models
       shared_ptr<string> bizId_ {};
       // The build type.
       shared_ptr<string> buildType_ {};
-      // Indicates whether the application is deleted.
+      // Indicates whether the instance is deleted.
       shared_ptr<int32_t> deleted_ {};
       // The application description.
       shared_ptr<string> description_ {};
-      // placeHolder
+      // The design specification business ID of the instance.
       shared_ptr<string> designSpecBizId_ {};
       // The design specification ID.
       shared_ptr<string> designSpecId_ {};
       // The primary domain name.
       shared_ptr<string> domain_ {};
-      // The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+      // The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
       shared_ptr<string> endTime_ {};
       // The environment.
       shared_ptr<string> env_ {};
-      // The associated delivery order ID.
+      // The ID of the associated delivery order.
       shared_ptr<string> espBizId_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
@@ -3168,13 +3187,13 @@ namespace Models
       shared_ptr<string> siteHost_ {};
       // The application identifier.
       shared_ptr<string> slug_ {};
-      // The source. Valid value: MARKET_CLOUD_DREAM.
+      // The source type. Valid value: MARKET_CLOUD_DREAM.
       shared_ptr<string> sourceType_ {};
-      // The start time in ISO 8601 format in the UTC (Z) time zone.
+      // The start time in ISO 8601 format in the UTC time zone (Z).
       shared_ptr<string> startTime_ {};
       // The status.
       shared_ptr<string> status_ {};
-      // The task status text.
+      // The text of the task status.
       shared_ptr<string> statusText_ {};
       // The application thumbnail.
       shared_ptr<string> thumbnailUrl_ {};
@@ -3269,22 +3288,22 @@ namespace Models
 
 
   protected:
-    // The detailed reasons for access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether retries are allowed.
+    // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
     // The application name.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message used to replace the `%s` placeholder in the error message of the **ErrMessage** response parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+    // The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The returned error arguments.
+    // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The response data.
     shared_ptr<GetAppInstanceForPartnerResponseBody::Module> module_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The error code.
     shared_ptr<string> rootErrorCode_ {};

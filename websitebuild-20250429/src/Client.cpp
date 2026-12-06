@@ -46,6 +46,70 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+ *
+ * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+ *
+ * @param tmpReq AddAppLoginMethodRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddAppLoginMethodResponse
+ */
+AddAppLoginMethodResponse Client::addAppLoginMethodWithOptions(const AddAppLoginMethodRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  AddAppLoginMethodShrinkRequest request = AddAppLoginMethodShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasConfig()) {
+    request.setConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getConfig(), "Config", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasConfigShrink()) {
+    query["Config"] = request.getConfigShrink();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddAppLoginMethod"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddAppLoginMethodResponse>();
+}
+
+/**
+ * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+ *
+ * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+ *
+ * @param request AddAppLoginMethodRequest
+ * @return AddAppLoginMethodResponse
+ */
+AddAppLoginMethodResponse Client::addAppLoginMethod(const AddAppLoginMethodRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addAppLoginMethodWithOptions(request, runtime);
+}
+
+/**
  * @summary Performs resource allocation of a Supabase instance.
  *
  * @description Queries the information about the Supabase instance associated with a resource.
@@ -684,7 +748,7 @@ CopyAppPluginConfigResponse Client::copyAppPluginConfig(const CopyAppPluginConfi
 /**
  * @summary Asynchronously initiates a conversation with an AI agent.
  *
- * @description Initiates a Wanxiaozhi 2.0 AI conversation.
+ * @description The Wanxiaozhi 2.0 AI conversation.
  *
  * @param request CreateAIStaffChatRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -699,6 +763,10 @@ CreateAIStaffChatResponse Client::createAIStaffChatWithOptions(const CreateAISta
 
   if (!!request.hasChatId()) {
     body["ChatId"] = request.getChatId();
+  }
+
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
   }
 
   if (!!request.hasConversationId()) {
@@ -737,7 +805,7 @@ CreateAIStaffChatResponse Client::createAIStaffChatWithOptions(const CreateAISta
 /**
  * @summary Asynchronously initiates a conversation with an AI agent.
  *
- * @description Initiates a Wanxiaozhi 2.0 AI conversation.
+ * @description The Wanxiaozhi 2.0 AI conversation.
  *
  * @param request CreateAIStaffChatRequest
  * @return CreateAIStaffChatResponse
@@ -2795,6 +2863,58 @@ GetAIStaffPreviewUrlResponse Client::getAIStaffPreviewUrl(const GetAIStaffPrevie
 }
 
 /**
+ * @summary Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+ *
+ * @description Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+ * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+ *
+ * @param request GetAklessTmpIdentityForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAklessTmpIdentityForPartnerResponse
+ */
+GetAklessTmpIdentityForPartnerResponse Client::getAklessTmpIdentityForPartnerWithOptions(const GetAklessTmpIdentityForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppCode()) {
+    query["AppCode"] = request.getAppCode();
+  }
+
+  if (!!request.hasRoleCode()) {
+    query["RoleCode"] = request.getRoleCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAklessTmpIdentityForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAklessTmpIdentityForPartnerResponse>();
+}
+
+/**
+ * @summary Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+ *
+ * @description Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+ * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+ *
+ * @param request GetAklessTmpIdentityForPartnerRequest
+ * @return GetAklessTmpIdentityForPartnerResponse
+ */
+GetAklessTmpIdentityForPartnerResponse Client::getAklessTmpIdentityForPartner(const GetAklessTmpIdentityForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAklessTmpIdentityForPartnerWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the details of a code workspace.
  *
  * @description Queries information about an application instance.
@@ -3052,6 +3172,10 @@ GetAppInstanceResponse Client::getAppInstanceWithOptions(const GetAppInstanceReq
     query["BizId"] = request.getBizId();
   }
 
+  if (!!request.hasIncludeInstanceLoginUrl()) {
+    query["IncludeInstanceLoginUrl"] = request.getIncludeInstanceLoginUrl();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -3181,7 +3305,7 @@ GetAppInstanceForAdminResponse Client::getAppInstanceForAdmin(const GetAppInstan
 /**
  * @summary Queries the details of an instance.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request GetAppInstanceForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3214,7 +3338,7 @@ GetAppInstanceForPartnerResponse Client::getAppInstanceForPartnerWithOptions(con
 /**
  * @summary Queries the details of an instance.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request GetAppInstanceForPartnerRequest
  * @return GetAppInstanceForPartnerResponse
@@ -3317,9 +3441,9 @@ GetAppPluginResponse Client::getAppPlugin(const GetAppPluginRequest &request) {
 }
 
 /**
- * @summary Retrieves the plugin configuration information.
+ * @summary Retrieves the plug-in configuration information.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request GetAppPluginConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3354,9 +3478,9 @@ GetAppPluginConfigResponse Client::getAppPluginConfigWithOptions(const GetAppPlu
 }
 
 /**
- * @summary Retrieves the plugin configuration information.
+ * @summary Retrieves the plug-in configuration information.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request GetAppPluginConfigRequest
  * @return GetAppPluginConfigResponse
@@ -3431,9 +3555,9 @@ GetAppPluginConfigForAdminResponse Client::getAppPluginConfigForAdmin(const GetA
 }
 
 /**
- * @summary Queries the publish status.
+ * @summary Queries the publishing status.
  *
- * @description Retrieves the configuration information for the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request GetAppPublishStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3476,9 +3600,9 @@ GetAppPublishStatusResponse Client::getAppPublishStatusWithOptions(const GetAppP
 }
 
 /**
- * @summary Queries the publish status.
+ * @summary Queries the publishing status.
  *
- * @description Retrieves the configuration information for the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request GetAppPublishStatusRequest
  * @return GetAppPublishStatusResponse
@@ -4327,7 +4451,7 @@ GetMiniAppAuthUrlResponse Client::getMiniAppAuthUrl(const GetMiniAppAuthUrlReque
 /**
  * @summary Queries the mini programs bound to a site.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param tmpReq GetMiniAppBindingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4374,7 +4498,7 @@ GetMiniAppBindingResponse Client::getMiniAppBindingWithOptions(const GetMiniAppB
 /**
  * @summary Queries the mini programs bound to a site.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request GetMiniAppBindingRequest
  * @return GetMiniAppBindingResponse
@@ -5501,6 +5625,60 @@ ListAppInstancesResponse Client::listAppInstances(const ListAppInstancesRequest 
 }
 
 /**
+ * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+ *
+ * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+ *
+ * @param request ListAppLoginMethodsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAppLoginMethodsResponse
+ */
+ListAppLoginMethodsResponse Client::listAppLoginMethodsWithOptions(const ListAppLoginMethodsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAppLoginMethods"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAppLoginMethodsResponse>();
+}
+
+/**
+ * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+ *
+ * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+ *
+ * @param request ListAppLoginMethodsRequest
+ * @return ListAppLoginMethodsResponse
+ */
+ListAppLoginMethodsResponse Client::listAppLoginMethods(const ListAppLoginMethodsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAppLoginMethodsWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the list of code generation plug-in configurations.
  *
  * @description Retrieves the configuration information of code generation plug-ins.
@@ -5721,9 +5899,9 @@ ListAppPluginsResponse Client::listAppPlugins(const ListAppPluginsRequest &reque
 }
 
 /**
- * @summary Queries the release history.
+ * @summary Queries the publish history.
  *
- * @description Queries the information about application instances.
+ * @description Queries the application instance information.
  *
  * @param request ListAppPublishHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5798,9 +5976,9 @@ ListAppPublishHistoryResponse Client::listAppPublishHistoryWithOptions(const Lis
 }
 
 /**
- * @summary Queries the release history.
+ * @summary Queries the publish history.
  *
- * @description Queries the information about application instances.
+ * @description Queries the application instance information.
  *
  * @param request ListAppPublishHistoryRequest
  * @return ListAppPublishHistoryResponse
@@ -7323,7 +7501,7 @@ OperateSupabaseForAdminResponse Client::operateSupabaseForAdmin(const OperateSup
 /**
  * @summary Publishes an application instance.
  *
- * @description Queries the application instance information.
+ * @description Queries application instance information.
  *
  * @param request PublishAppInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7416,7 +7594,7 @@ PublishAppInstanceResponse Client::publishAppInstanceWithOptions(const PublishAp
 /**
  * @summary Publishes an application instance.
  *
- * @description Queries the application instance information.
+ * @description Queries application instance information.
  *
  * @param request PublishAppInstanceRequest
  * @return PublishAppInstanceResponse
@@ -8762,6 +8940,60 @@ RefundAppInstanceForPartnerResponse Client::refundAppInstanceForPartner(const Re
 }
 
 /**
+ * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+ *
+ * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+ *
+ * @param request RemoveAppLoginMethodRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveAppLoginMethodResponse
+ */
+RemoveAppLoginMethodResponse Client::removeAppLoginMethodWithOptions(const RemoveAppLoginMethodRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasLoginMethodId()) {
+    query["LoginMethodId"] = request.getLoginMethodId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveAppLoginMethod"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveAppLoginMethodResponse>();
+}
+
+/**
+ * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+ *
+ * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+ *
+ * @param request RemoveAppLoginMethodRequest
+ * @return RemoveAppLoginMethodResponse
+ */
+RemoveAppLoginMethodResponse Client::removeAppLoginMethod(const RemoveAppLoginMethodRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return removeAppLoginMethodWithOptions(request, runtime);
+}
+
+/**
  * @summary Removes the RBAC role hierarchy.
  *
  * @description Queries the application instance information.
@@ -8987,6 +9219,68 @@ ReportChannelPublishResultResponse Client::reportChannelPublishResultWithOptions
 ReportChannelPublishResultResponse Client::reportChannelPublishResult(const ReportChannelPublishResultRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return reportChannelPublishResultWithOptions(request, runtime);
+}
+
+/**
+ * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+ *
+ * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+ *
+ * @param request ReportGenerationTargetRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ReportGenerationTargetResponse
+ */
+ReportGenerationTargetResponse Client::reportGenerationTargetWithOptions(const ReportGenerationTargetRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasEventId()) {
+    query["EventId"] = request.getEventId();
+  }
+
+  if (!!request.hasGenerationTarget()) {
+    query["GenerationTarget"] = request.getGenerationTarget();
+  }
+
+  if (!!request.hasProviderAppId()) {
+    query["ProviderAppId"] = request.getProviderAppId();
+  }
+
+  if (!!request.hasProviderTaskId()) {
+    query["ProviderTaskId"] = request.getProviderTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ReportGenerationTarget"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ReportGenerationTargetResponse>();
+}
+
+/**
+ * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+ *
+ * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+ *
+ * @param request ReportGenerationTargetRequest
+ * @return ReportGenerationTargetResponse
+ */
+ReportGenerationTargetResponse Client::reportGenerationTarget(const ReportGenerationTargetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return reportGenerationTargetWithOptions(request, runtime);
 }
 
 /**
@@ -9688,6 +9982,86 @@ SetRbacRoleHierarchyResponse Client::setRbacRoleHierarchy(const SetRbacRoleHiera
 }
 
 /**
+ * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+ *
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+ *
+ * @param tmpReq StartAppInstanceLoginForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StartAppInstanceLoginForPartnerResponse
+ */
+StartAppInstanceLoginForPartnerResponse Client::startAppInstanceLoginForPartnerWithOptions(const StartAppInstanceLoginForPartnerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  StartAppInstanceLoginForPartnerShrinkRequest request = StartAppInstanceLoginForPartnerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasIdentifier()) {
+    request.setIdentifierShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getIdentifier(), "Identifier", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasBrowserBinding()) {
+    query["BrowserBinding"] = request.getBrowserBinding();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasContractVersion()) {
+    query["ContractVersion"] = request.getContractVersion();
+  }
+
+  if (!!request.hasIdentifierShrink()) {
+    query["Identifier"] = request.getIdentifierShrink();
+  }
+
+  if (!!request.hasLoginAttemptId()) {
+    query["LoginAttemptId"] = request.getLoginAttemptId();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StartAppInstanceLoginForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<StartAppInstanceLoginForPartnerResponse>();
+}
+
+/**
+ * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+ *
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+ *
+ * @param request StartAppInstanceLoginForPartnerRequest
+ * @return StartAppInstanceLoginForPartnerResponse
+ */
+StartAppInstanceLoginForPartnerResponse Client::startAppInstanceLoginForPartner(const StartAppInstanceLoginForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return startAppInstanceLoginForPartnerWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits an SEO index.
  *
  * @description Retrieves the configuration information of the code generation plugin.
@@ -10220,7 +10594,7 @@ UpdateAppFileResponse Client::updateAppFile(const UpdateAppFileRequest &request)
 /**
  * @summary Changes the specifications of a website builder instance.
  *
- * @description Queries the information of an application instance.
+ * @description Queries the application instance information.
  *
  * @param tmpReq UpdateAppInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10309,7 +10683,7 @@ UpdateAppInstanceResponse Client::updateAppInstanceWithOptions(const UpdateAppIn
 /**
  * @summary Changes the specifications of a website builder instance.
  *
- * @description Queries the information of an application instance.
+ * @description Queries the application instance information.
  *
  * @param request UpdateAppInstanceRequest
  * @return UpdateAppInstanceResponse
@@ -10584,7 +10958,7 @@ UpdateAppSupabaseSecretResponse Client::updateAppSupabaseSecret(const UpdateAppS
 }
 
 /**
- * @summary Updates the binding information for a mini program.
+ * @summary Updates the binding information of a mini program.
  *
  * @param request UpdateMiniAppBindingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10627,7 +11001,7 @@ UpdateMiniAppBindingResponse Client::updateMiniAppBindingWithOptions(const Updat
 }
 
 /**
- * @summary Updates the binding information for a mini program.
+ * @summary Updates the binding information of a mini program.
  *
  * @param request UpdateMiniAppBindingRequest
  * @return UpdateMiniAppBindingResponse
@@ -10999,6 +11373,114 @@ UploadMaterialFileForAdminResponse Client::uploadMaterialFileForAdminWithOptions
 UploadMaterialFileForAdminResponse Client::uploadMaterialFileForAdmin(const UploadMaterialFileForAdminRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return uploadMaterialFileForAdminWithOptions(request, runtime);
+}
+
+/**
+ * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+ *
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+ *
+ * @param tmpReq VerifyAppInstanceLoginForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return VerifyAppInstanceLoginForPartnerResponse
+ */
+VerifyAppInstanceLoginForPartnerResponse Client::verifyAppInstanceLoginForPartnerWithOptions(const VerifyAppInstanceLoginForPartnerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  VerifyAppInstanceLoginForPartnerShrinkRequest request = VerifyAppInstanceLoginForPartnerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasInput()) {
+    request.setInputShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInput(), "Input", "json"));
+  }
+
+  if (!!tmpReq.hasProof()) {
+    request.setProofShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getProof(), "Proof", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasBrowserBinding()) {
+    query["BrowserBinding"] = request.getBrowserBinding();
+  }
+
+  if (!!request.hasChallengeId()) {
+    query["ChallengeId"] = request.getChallengeId();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasContractVersion()) {
+    query["ContractVersion"] = request.getContractVersion();
+  }
+
+  if (!!request.hasExpectedGeneration()) {
+    query["ExpectedGeneration"] = request.getExpectedGeneration();
+  }
+
+  if (!!request.hasFlowId()) {
+    query["FlowId"] = request.getFlowId();
+  }
+
+  if (!!request.hasInputShrink()) {
+    query["Input"] = request.getInputShrink();
+  }
+
+  if (!!request.hasLoginAttemptId()) {
+    query["LoginAttemptId"] = request.getLoginAttemptId();
+  }
+
+  if (!!request.hasMethod()) {
+    query["Method"] = request.getMethod();
+  }
+
+  if (!!request.hasProofShrink()) {
+    query["Proof"] = request.getProofShrink();
+  }
+
+  if (!!request.hasRemember()) {
+    query["Remember"] = request.getRemember();
+  }
+
+  if (!!request.hasStep()) {
+    query["Step"] = request.getStep();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "VerifyAppInstanceLoginForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<VerifyAppInstanceLoginForPartnerResponse>();
+}
+
+/**
+ * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+ *
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+ *
+ * @param request VerifyAppInstanceLoginForPartnerRequest
+ * @return VerifyAppInstanceLoginForPartnerResponse
+ */
+VerifyAppInstanceLoginForPartnerResponse Client::verifyAppInstanceLoginForPartner(const VerifyAppInstanceLoginForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return verifyAppInstanceLoginForPartnerWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace WebsiteBuild20250429

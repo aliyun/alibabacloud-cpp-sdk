@@ -92,11 +92,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
+      // The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
       // 
       // The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> tagKey_ {};
-      // The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
+      // The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
       // 
       // The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> tagValue_ {};
@@ -204,7 +204,7 @@ namespace Models
     shared_ptr<string> applicationType_ {};
     // The business ID.
     shared_ptr<string> bizId_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The client token supports only ASCII characters and can be up to 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // The deployment region.
     shared_ptr<string> deployArea_ {};

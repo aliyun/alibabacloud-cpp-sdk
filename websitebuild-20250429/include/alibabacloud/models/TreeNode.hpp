@@ -127,7 +127,7 @@ namespace Models
   protected:
     // The list of child nodes.
     shared_ptr<vector<TreeNode>> children_ {};
-    // The final step number.
+    // The final step ordinal number.
     shared_ptr<int32_t> finalStepNo_ {};
     // The completion time.
     shared_ptr<int64_t> finishTime_ {};
@@ -143,7 +143,7 @@ namespace Models
     shared_ptr<string> operatorRole_ {};
     // The parent node ID.
     shared_ptr<string> parentNodeId_ {};
-    // The step number.
+    // The step ordinal number.
     shared_ptr<int32_t> stepNo_ {};
   };
 

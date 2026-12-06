@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AppSubType, appSubType_);
       DARABONBA_PTR_TO_JSON(AppType, appType_);
       DARABONBA_PTR_TO_JSON(BizId, bizId_);
+      DARABONBA_PTR_TO_JSON(BrandKnowledgeDomainType, brandKnowledgeDomainType_);
       DARABONBA_PTR_TO_JSON(BuildType, buildType_);
       DARABONBA_PTR_TO_JSON(ConversationInfo, conversationInfo_);
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
@@ -63,6 +64,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AppSubType, appSubType_);
       DARABONBA_PTR_FROM_JSON(AppType, appType_);
       DARABONBA_PTR_FROM_JSON(BizId, bizId_);
+      DARABONBA_PTR_FROM_JSON(BrandKnowledgeDomainType, brandKnowledgeDomainType_);
       DARABONBA_PTR_FROM_JSON(BuildType, buildType_);
       DARABONBA_PTR_FROM_JSON(ConversationInfo, conversationInfo_);
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
@@ -143,13 +145,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
+      // The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
       // 
-      // The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
       shared_ptr<string> tagKey_ {};
-      // The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
+      // The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
       // 
-      // The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -273,7 +275,7 @@ namespace Models
         shared_ptr<string> bizId_ {};
         // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // The modification time.
+        // The update time.
         shared_ptr<string> gmtModified_ {};
         // The record ID.
         shared_ptr<string> id_ {};
@@ -317,7 +319,7 @@ namespace Models
       shared_ptr<PartnerDetail::BindData> bindData_ {};
       // The partner ID.
       shared_ptr<string> partnerId_ {};
-      // The partner binding status. Valid values: BOUND (bound) and UNBOUND (to be bound).
+      // The partner binding status. Valid values: BOUND (bound) and UNBOUND (pending binding).
       shared_ptr<string> status_ {};
     };
 
@@ -349,18 +351,19 @@ namespace Models
 
 
     protected:
-      // The number of user conversation turns. A value of 0 indicates an empty conversation.
+      // 0 indicates that an empty session exists.
       shared_ptr<int64_t> chatNum_ {};
     };
 
     virtual bool empty() const override { return this->aiStaffList_ == nullptr
         && this->appOperationAddress_ == nullptr && this->appServiceList_ == nullptr && this->appSubType_ == nullptr && this->appType_ == nullptr && this->bizId_ == nullptr
-        && this->buildType_ == nullptr && this->conversationInfo_ == nullptr && this->createTime_ == nullptr && this->deleted_ == nullptr && this->description_ == nullptr
-        && this->designSpecBizId_ == nullptr && this->designSpecId_ == nullptr && this->domain_ == nullptr && this->endTime_ == nullptr && this->espBizId_ == nullptr
-        && this->gmtDelete_ == nullptr && this->gmtModified_ == nullptr && this->gmtPublish_ == nullptr && this->iconUrl_ == nullptr && this->name_ == nullptr
-        && this->offline_ == nullptr && this->partnerDetail_ == nullptr && this->profile_ == nullptr && this->resourceGroupId_ == nullptr && this->siteHost_ == nullptr
-        && this->slug_ == nullptr && this->sourceType_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr && this->statusText_ == nullptr
-        && this->tags_ == nullptr && this->templateRecord_ == nullptr && this->thumbnailUrl_ == nullptr && this->userId_ == nullptr && this->version_ == nullptr; };
+        && this->brandKnowledgeDomainType_ == nullptr && this->buildType_ == nullptr && this->conversationInfo_ == nullptr && this->createTime_ == nullptr && this->deleted_ == nullptr
+        && this->description_ == nullptr && this->designSpecBizId_ == nullptr && this->designSpecId_ == nullptr && this->domain_ == nullptr && this->endTime_ == nullptr
+        && this->espBizId_ == nullptr && this->gmtDelete_ == nullptr && this->gmtModified_ == nullptr && this->gmtPublish_ == nullptr && this->iconUrl_ == nullptr
+        && this->name_ == nullptr && this->offline_ == nullptr && this->partnerDetail_ == nullptr && this->profile_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->siteHost_ == nullptr && this->slug_ == nullptr && this->sourceType_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr
+        && this->statusText_ == nullptr && this->tags_ == nullptr && this->templateRecord_ == nullptr && this->thumbnailUrl_ == nullptr && this->userId_ == nullptr
+        && this->version_ == nullptr; };
     // aiStaffList Field Functions 
     bool hasAiStaffList() const { return this->aiStaffList_ != nullptr;};
     void deleteAiStaffList() { this->aiStaffList_ = nullptr;};
@@ -407,6 +410,13 @@ namespace Models
     void deleteBizId() { this->bizId_ = nullptr;};
     inline string getBizId() const { DARABONBA_PTR_GET_DEFAULT(bizId_, "") };
     inline AppInstanceAggregate& setBizId(string bizId) { DARABONBA_PTR_SET_VALUE(bizId_, bizId) };
+
+
+    // brandKnowledgeDomainType Field Functions 
+    bool hasBrandKnowledgeDomainType() const { return this->brandKnowledgeDomainType_ != nullptr;};
+    void deleteBrandKnowledgeDomainType() { this->brandKnowledgeDomainType_ = nullptr;};
+    inline string getBrandKnowledgeDomainType() const { DARABONBA_PTR_GET_DEFAULT(brandKnowledgeDomainType_, "") };
+    inline AppInstanceAggregate& setBrandKnowledgeDomainType(string brandKnowledgeDomainType) { DARABONBA_PTR_SET_VALUE(brandKnowledgeDomainType_, brandKnowledgeDomainType) };
 
 
     // buildType Field Functions 
@@ -642,19 +652,21 @@ namespace Models
     shared_ptr<string> appType_ {};
     // The business ID of the application instance.
     shared_ptr<string> bizId_ {};
+    // The domain name type of the Domain field, returned only in the BRAND_KNOWLEDGE query mode. Valid values: CUSTOM and PLATFORM_PREFIX.
+    shared_ptr<string> brandKnowledgeDomainType_ {};
     // The build type.
     shared_ptr<string> buildType_ {};
-    // The associated conversation information. This field is null if no associated conversation exists.
+    // The associated session information. The value is null if no session is associated.
     shared_ptr<AppInstanceAggregate::ConversationInfo> conversationInfo_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
-    // Indicates whether the instance is deleted.
+    // Specifies whether the instance is deleted.
     shared_ptr<int32_t> deleted_ {};
     // The application description.
     shared_ptr<string> description_ {};
     // The business ID of the design specification.
     shared_ptr<string> designSpecBizId_ {};
-    // The ID of the design configuration sheet.
+    // The design specification ID.
     shared_ptr<string> designSpecId_ {};
     // The primary domain name.
     shared_ptr<string> domain_ {};
@@ -664,17 +676,17 @@ namespace Models
     shared_ptr<string> espBizId_ {};
     // The deletion time.
     shared_ptr<string> gmtDelete_ {};
-    // The modification time.
+    // The update time.
     shared_ptr<string> gmtModified_ {};
-    // The publication time.
+    // The publish time.
     shared_ptr<string> gmtPublish_ {};
-    // The URL of the application icon.
+    // The application icon.
     shared_ptr<string> iconUrl_ {};
     // The application name.
     shared_ptr<string> name_ {};
-    // The current offline status. A value of true explicitly indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default the unknown status to online.
+    // The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
     shared_ptr<bool> offline_ {};
-    // The details.
+    // The partner details.
     shared_ptr<AppInstanceAggregate::PartnerDetail> partnerDetail_ {};
     // The configuration and runtime information of the application instance.
     shared_ptr<AppInstanceProfile> profile_ {};
@@ -696,7 +708,7 @@ namespace Models
     shared_ptr<vector<AppInstanceAggregate::Tags>> tags_ {};
     // The application template record information.
     shared_ptr<TemplateRecord> templateRecord_ {};
-    // The URL of the application thumbnail.
+    // The application thumbnail.
     shared_ptr<string> thumbnailUrl_ {};
     // The user ID.
     shared_ptr<string> userId_ {};

@@ -201,7 +201,7 @@ namespace Models
 
 
   protected:
-    // The detailed reasons for access denial.
+    // The detailed reason for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
@@ -209,7 +209,7 @@ namespace Models
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic message. This parameter is currently not in use and can be ignored.
+    // The dynamic message. This parameter is not used. Ignore it.
     shared_ptr<string> dynamicMessage_ {};
     // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
