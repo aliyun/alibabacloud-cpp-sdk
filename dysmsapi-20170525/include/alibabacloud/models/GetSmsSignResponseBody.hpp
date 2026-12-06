@@ -77,12 +77,14 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const SignIspRegisterDetailList& obj) { 
         DARABONBA_PTR_TO_JSON(OperatorCode, operatorCode_);
         DARABONBA_PTR_TO_JSON(OperatorCompleteTime, operatorCompleteTime_);
+        DARABONBA_PTR_TO_JSON(ProductType, productType_);
         DARABONBA_PTR_TO_JSON(RegisterStatus, registerStatus_);
         DARABONBA_PTR_TO_JSON(RegisterStatusReasons, registerStatusReasons_);
       };
       friend void from_json(const Darabonba::Json& j, SignIspRegisterDetailList& obj) { 
         DARABONBA_PTR_FROM_JSON(OperatorCode, operatorCode_);
         DARABONBA_PTR_FROM_JSON(OperatorCompleteTime, operatorCompleteTime_);
+        DARABONBA_PTR_FROM_JSON(ProductType, productType_);
         DARABONBA_PTR_FROM_JSON(RegisterStatus, registerStatus_);
         DARABONBA_PTR_FROM_JSON(RegisterStatusReasons, registerStatusReasons_);
       };
@@ -140,26 +142,26 @@ namespace Models
         // The reason code for the registration status. Valid values:
         // - **UNBINDING_QUA**: The signature is not associated with a qualification.
         // - **BINDING_INCOMPLETE_QUA**: The associated qualification information is incomplete.
-        // - **NON_REGISTER**: No registration is initiated.
+        // - **NON_REGISTER**: Registration not initiated.
         // - **REGISTERING**: The signature is being registered.
-        // - **DETECTING**: No detection is initiated or detection is in progress.
+        // - **DETECTING**: Detection not initiated or in progress.
         // - **DETECT_SUCCESS**: Registration successful.
-        // - **QUALIFICATION_ERROR**: Qualification error.
-        // - **SIGNATURE_ERROR**: Signature error.
-        // - **SIGNATURE_QUALIFICATION_ERROR**: The signature does not match the qualification.
-        // - **ONE_CODE_MULTIPLE_SIGN**: Extension code error.
-        // - **OTHERS_ERROR**: Other errors.
+        // - **QUALIFICATION_ERROR**: Qualification reason.
+        // - **SIGNATURE_ERROR**: Signature reason.
+        // - **SIGNATURE_QUALIFICATION_ERROR**: The relationship between the signature and the qualification does not match.
+        // - **ONE_CODE_MULTIPLE_SIGN**: Extension code reason.
+        // - **OTHERS_ERROR**: Other reasons.
         // - **REGISTER_TIMEOUT**: Registration timed out.
         // - **NO_SEND_RECORD**: The signature has no sending records for more than 6 months.
         // - **EXT_CODE_RECYCLE**: The extension code is reclaimed.
         // - **SUBPORT_RECYCLE**: The sub-port is regulated by the carrier.
         shared_ptr<string> reasonCode_ {};
-        // The list of reason descriptions. Zero or more reason descriptions may be returned. A reason code does not necessarily have a corresponding reason description.
+        // The list of reason descriptions. Zero or more reason descriptions may be returned. A returned reason code does not necessarily include a reason description.
         shared_ptr<vector<string>> reasonDescList_ {};
       };
 
       virtual bool empty() const override { return this->operatorCode_ == nullptr
-        && this->operatorCompleteTime_ == nullptr && this->registerStatus_ == nullptr && this->registerStatusReasons_ == nullptr; };
+        && this->operatorCompleteTime_ == nullptr && this->productType_ == nullptr && this->registerStatus_ == nullptr && this->registerStatusReasons_ == nullptr; };
       // operatorCode Field Functions 
       bool hasOperatorCode() const { return this->operatorCode_ != nullptr;};
       void deleteOperatorCode() { this->operatorCode_ = nullptr;};
@@ -172,6 +174,13 @@ namespace Models
       void deleteOperatorCompleteTime() { this->operatorCompleteTime_ = nullptr;};
       inline string getOperatorCompleteTime() const { DARABONBA_PTR_GET_DEFAULT(operatorCompleteTime_, "") };
       inline SignIspRegisterDetailList& setOperatorCompleteTime(string operatorCompleteTime) { DARABONBA_PTR_SET_VALUE(operatorCompleteTime_, operatorCompleteTime) };
+
+
+      // productType Field Functions 
+      bool hasProductType() const { return this->productType_ != nullptr;};
+      void deleteProductType() { this->productType_ = nullptr;};
+      inline string getProductType() const { DARABONBA_PTR_GET_DEFAULT(productType_, "") };
+      inline SignIspRegisterDetailList& setProductType(string productType) { DARABONBA_PTR_SET_VALUE(productType_, productType) };
 
 
       // registerStatus Field Functions 
@@ -196,18 +205,23 @@ namespace Models
       // - **unicom**: China Unicom.
       // - **telecom**: China Telecom.
       shared_ptr<string> operatorCode_ {};
-      // The time when the carrier provided feedback. The format is yyyy-MM-dd HH:mm:ss.
+      // The feedback time from the carrier. The format is yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> operatorCompleteTime_ {};
+      // The product type. Valid values:
+      // - **verify**: Verification code.
+      // - **notify**: Notification.
+      // - **market**: Promotion.
+      shared_ptr<string> productType_ {};
       // The registration status. Valid values:
       // 
-      // - **0**: Registration failed. The reason may be that the qualification information is inconsistent with the MIIT registration information, or the carrier does not support the registration. Log on to the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign) to view the specific reason and perform operations as prompted.
-      // - **1**: Registered and pending verification. At least one sub-port carrier has returned a successful registration result. Send verification codes or notification messages to mobile phone numbers of different carriers in small batches and multiple times for verification.
-      // - **2**: Registration expired. The registration result expires if the signature has no sending records for more than 6 months. To reuse the signature, initiate a new registration in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign).
+      // - **0**: Registration failed. The reason may be that the qualification information is inconsistent with the Ministry of Industry and Information Technology (MIIT) registration information or the carrier does not support it. Log on to the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign) to view the specific failure reason and follow the prompts.
+      // - **1**: Registered and pending verification. At least one sub-port carrier has returned a successful registration result. Send verification codes and notification messages to mobile phone numbers of different carriers in small batches and multiple times for verification.
+      // - **2**: Registration invalid. The registration result becomes invalid when the signature has no sending records for more than 6 months. To reuse the signature, initiate the registration again in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign).
       // - **3**: Registration successful. At least one sub-port carrier has returned a successful registration result, and the verified message delivery success rate meets expectations. Continue to monitor the delivery success rate.
-      // - **-1**: Registering. No registration result has been received from the carrier. Wait until the signature registration status changes to Registered and pending verification before sending messages in batches. You can try sending messages by using this signature in small batches and multiple times to observe the delivery effect.
-      // - **-2**: Not registered. The reason may be that the signature is not associated with a real-name qualification or the associated qualification information is incomplete. Modify the current qualification or edit the signature to bind another qualification, and then initiate a new registration.
+      // - **-1**: Registering. No registration result feedback has been received from the carrier. Wait until the signature registration status changes to Registered and pending verification before sending messages in batches. You can try sending messages by using this signature in small batches and multiple times to observe the delivery effect.
+      // - **-2**: Not registered. The reason may be that the current signature is not associated with a real-name qualification or the associated qualification information is incomplete. Modify the current qualification or edit the signature to bind it to another qualification and re-initiate the registration.
       // 
-      // For more information about the real-name registration of signatures and recommended operations, see [Real-name registration of signatures and recommended operations](https://help.aliyun.com/document_detail/2873145.html).
+      // For more information about signature real-name registration and recommended operations, see [More content and recommended operations for signature real-name registration](https://help.aliyun.com/document_detail/2873145.html).
       shared_ptr<int32_t> registerStatus_ {};
       // The list of reasons for the registration status.
       shared_ptr<vector<SignIspRegisterDetailList::RegisterStatusReasons>> registerStatusReasons_ {};
@@ -253,7 +267,7 @@ namespace Models
     protected:
       // The review time. The format is yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> auditDate_ {};
-      // The reason for rejection.
+      // The reason for the rejection.
       shared_ptr<string> rejectInfo_ {};
     };
 
@@ -426,50 +440,50 @@ namespace Models
   protected:
     // The ID of the app ICP filing entity.
     shared_ptr<int64_t> appIcpRecordId_ {};
-    // The common scenarios content.
+    // The content of common scenarios.
     shared_ptr<string> applyScene_ {};
     // The review information.
     shared_ptr<GetSmsSignResponseBody::AuditInfo> auditInfo_ {};
     // The review status of the letter of authorization. Valid values:
     // - true: Approved.
-    // - false: Rejected. This includes all statuses other than approved.
+    // - false: Not approved (includes all statuses other than approved).
     shared_ptr<bool> authorizationLetterAuditPass_ {};
     // The ID of the letter of authorization.
     shared_ptr<int64_t> authorizationLetterId_ {};
     // The status code of the request. Valid values:
     // 
     // - OK: The request is successful.
-    // - Other error codes: For more information, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
+    // - For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
     shared_ptr<string> code_ {};
     // The date and time when the text message signature was created. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> createDate_ {};
-    // The list of supplementary files, such as uploaded business proof files or business screenshot files.
+    // The list of additional materials, which includes supplementary uploaded business proof files or business screenshot files.
     shared_ptr<vector<string>> fileUrlList_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The ticket ID.
     // 
-    // Reviewers use this parameter when querying the review. You must provide this ticket ID when you request an expedited review.
+    // Reviewers use this parameter when querying the review. You must provide this ticket ID when you request to expedite the review.
     shared_ptr<string> orderId_ {};
-    // The qualification ID. This is the ID of the qualification associated with the signature application.
+    // The ID of the qualification. This is the ID of the qualification associated with the signature application.
     shared_ptr<int64_t> qualificationId_ {};
-    // **[Deprecated]** Use `SignIspRegisterDetailList` to view the real-name registration results of each carrier.
+    // **[Deprecated]** Use SignIspRegisterDetailList to view the real-name registration results for each carrier.
     // 
     // The real-name registration result of the signature. Valid values:
     // - 0: Registration failed.
     // - 1: Registration successful.
-    // - 2: Registration expired.
+    // - 2: Registration invalid.
     // - -1: No status.
     // 
-    // For more information about the real-name registration of signatures and recommended operations, see [Real-name registration of signatures and recommended operations](https://help.aliyun.com/document_detail/2873145.html).
+    // For more information about signature real-name registration and recommended operations, see [More content and recommended operations for signature real-name registration](https://help.aliyun.com/document_detail/2873145.html).
     shared_ptr<int32_t> registerResult_ {};
     // The scenario description of the text message signature. The description cannot exceed 200 characters in length.
     shared_ptr<string> remark_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
     // The code of the text message signature.
     shared_ptr<string> signCode_ {};
-    // The list of carrier registration statuses. To obtain the data returned for this parameter, you must [update the SDK](https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc) to version 4.1.2 or later.
+    // The list of carrier registration statuses. To obtain the returned data for this parameter, you must [update the SDK](https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc) to version 4.1.2 or later.
     shared_ptr<vector<GetSmsSignResponseBody::SignIspRegisterDetailList>> signIspRegisterDetailList_ {};
     // The name of the text message signature.
     shared_ptr<string> signName_ {};
@@ -477,7 +491,7 @@ namespace Models
     // 
     // - **0**: Under review.
     // - **1**: Approved.
-    // - **2**: Rejected. Check the `AuditInfo.RejectInfo` response parameter for the reason.
+    // - **2**: Rejected. Check the AuditInfo.RejectInfo response parameter for the rejection reason.
     // - **10**: Review canceled.
     shared_ptr<int64_t> signStatus_ {};
     // The signature tag. Valid values:
@@ -489,11 +503,11 @@ namespace Models
     shared_ptr<string> signTag_ {};
     // The scenarios of the signature.
     shared_ptr<string> signUsage_ {};
-    // Specifies whether the signature is used by the applicant or a third party.
+    // Specifies whether the signature is for self-use or third-party use.
     // 
-    // - false: Used by the applicant. This is the default value.
+    // - false: Self-use (default value).
     // 
-    // - true: Used by a third party.
+    // - true: Third-party use.
     shared_ptr<bool> thirdParty_ {};
     // The ID of the trademark entity.
     shared_ptr<int64_t> trademarkId_ {};

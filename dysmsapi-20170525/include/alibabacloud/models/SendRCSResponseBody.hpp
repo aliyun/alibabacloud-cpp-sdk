@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The returned data. For more information, see the Data response data structure description below.
+    // The returned data. For more information, see the Data response structure description below.
     Darabonba::Json data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

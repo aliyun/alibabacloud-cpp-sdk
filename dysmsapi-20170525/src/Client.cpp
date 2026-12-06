@@ -2609,14 +2609,14 @@ GetSmsOcrOssInfoResponse Client::getSmsOcrOssInfo(const GetSmsOcrOssInfoRequest 
 }
 
 /**
- * @summary Queries the review details of a signature after the application is submitted.
+ * @summary Queries the review details of a text message signature after the application is submitted.
  *
  * @description - You can query only the information of signatures that are **created for the first time** or **most recently approved**.
  * - For more information about the changes to the new and original API operations, see [Announcement on updating the signature and template API operations of Short Message Service](https://help.aliyun.com/document_detail/2806975.html).
- * - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.
- * - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
+ * - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.
+ * - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling text message review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved text message signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
  * - You can call the [QuerySmsSignList](~~QuerySmsSignList~~) operation to query all signatures under your account, including the signature review status, signature type, and signature name.
- * - The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+ * - The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
  *
  * @param request GetSmsSignRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2659,14 +2659,14 @@ GetSmsSignResponse Client::getSmsSignWithOptions(const GetSmsSignRequest &reques
 }
 
 /**
- * @summary Queries the review details of a signature after the application is submitted.
+ * @summary Queries the review details of a text message signature after the application is submitted.
  *
  * @description - You can query only the information of signatures that are **created for the first time** or **most recently approved**.
  * - For more information about the changes to the new and original API operations, see [Announcement on updating the signature and template API operations of Short Message Service](https://help.aliyun.com/document_detail/2806975.html).
- * - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.
- * - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
+ * - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.
+ * - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling text message review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved text message signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
  * - You can call the [QuerySmsSignList](~~QuerySmsSignList~~) operation to query all signatures under your account, including the signature review status, signature type, and signature name.
- * - The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+ * - The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
  *
  * @param request GetSmsSignRequest
  * @return GetSmsSignResponse
@@ -3761,6 +3761,96 @@ QueryRCSMobileCapableTaskResultResponse Client::queryRCSMobileCapableTaskResult(
 }
 
 /**
+ * @summary Queries the sending details of 5G messages.
+ *
+ * @param request QueryRCSSendRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryRCSSendRecordsResponse
+ */
+QueryRCSSendRecordsResponse Client::queryRCSSendRecordsWithOptions(const QueryRCSSendRecordsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPhoneNumber()) {
+    query["PhoneNumber"] = request.getPhoneNumber();
+  }
+
+  if (!!request.hasRcsId()) {
+    query["RcsId"] = request.getRcsId();
+  }
+
+  if (!!request.hasReadStatus()) {
+    query["ReadStatus"] = request.getReadStatus();
+  }
+
+  if (!!request.hasSendStatus()) {
+    query["SendStatus"] = request.getSendStatus();
+  }
+
+  if (!!request.hasSendTimeEnd()) {
+    query["SendTimeEnd"] = request.getSendTimeEnd();
+  }
+
+  if (!!request.hasSendTimeStart()) {
+    query["SendTimeStart"] = request.getSendTimeStart();
+  }
+
+  if (!!request.hasSendType()) {
+    query["SendType"] = request.getSendType();
+  }
+
+  if (!!request.hasSignName()) {
+    query["SignName"] = request.getSignName();
+  }
+
+  if (!!request.hasTemplateCode()) {
+    query["TemplateCode"] = request.getTemplateCode();
+  }
+
+  if (!!request.hasTemplateFormat()) {
+    query["TemplateFormat"] = request.getTemplateFormat();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryRCSSendRecords"},
+    {"version" , "2017-05-25"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryRCSSendRecordsResponse>();
+}
+
+/**
+ * @summary Queries the sending details of 5G messages.
+ *
+ * @param request QueryRCSSendRecordsRequest
+ * @return QueryRCSSendRecordsResponse
+ */
+QueryRCSSendRecordsResponse Client::queryRCSSendRecords(const QueryRCSSendRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryRCSSendRecordsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of a 5G message template.
  *
  * @description ### Before you begin
@@ -3814,6 +3904,80 @@ QueryRCSTemplateResponse Client::queryRCSTemplateWithOptions(const QueryRCSTempl
 QueryRCSTemplateResponse Client::queryRCSTemplate(const QueryRCSTemplateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return queryRCSTemplateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of upstream 5G messages.
+ *
+ * @param request QueryRCSUpRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryRCSUpRecordsResponse
+ */
+QueryRCSUpRecordsResponse Client::queryRCSUpRecordsWithOptions(const QueryRCSUpRecordsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasInReplyToRcsId()) {
+    query["InReplyToRcsId"] = request.getInReplyToRcsId();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPhoneNumber()) {
+    query["PhoneNumber"] = request.getPhoneNumber();
+  }
+
+  if (!!request.hasSendTimeEnd()) {
+    query["SendTimeEnd"] = request.getSendTimeEnd();
+  }
+
+  if (!!request.hasSendTimeStart()) {
+    query["SendTimeStart"] = request.getSendTimeStart();
+  }
+
+  if (!!request.hasSignName()) {
+    query["SignName"] = request.getSignName();
+  }
+
+  if (!!request.hasTemplateCode()) {
+    query["TemplateCode"] = request.getTemplateCode();
+  }
+
+  if (!!request.hasUpType()) {
+    query["UpType"] = request.getUpType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryRCSUpRecords"},
+    {"version" , "2017-05-25"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryRCSUpRecordsResponse>();
+}
+
+/**
+ * @summary Queries the details of upstream 5G messages.
+ *
+ * @param request QueryRCSUpRecordsRequest
+ * @return QueryRCSUpRecordsResponse
+ */
+QueryRCSUpRecordsResponse Client::queryRCSUpRecords(const QueryRCSUpRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryRCSUpRecordsWithOptions(request, runtime);
 }
 
 /**
@@ -5209,29 +5373,29 @@ SendLogisticsSmsResponse Client::sendLogisticsSms(const SendLogisticsSmsRequest 
 }
 
 /**
- * @summary Sends the first downstream 5G message.
+ * @summary Sends an initial outbound 5G message.
  *
  * @description ### Before you begin
  * - You have upgraded a text message signature to a 5G message signature by calling the [UpgradeToRCSSignature](~~UpgradeToRCSSignature~~) operation.
  * - You have created a 5G message template by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation, and the template has been approved.
  * ### Usage notes
  * - Supports sending 5G message templates such as plain text and rich media cards.
- * - The first downstream message does not need to be associated with an upstream message ID.
+ * - Initial outbound messages do not need to be associated with an inbound message ID.
  * - If the terminal does not support 5G messages, the message automatically falls back to a text message.
- * - The sending result is pushed through a receipt message, which carries the BizId and OutId.
+ * - Delivery results are pushed through receipt messages, which carry the BizId and OutId.
  * ### Supported scope
  * - Supported carriers: China Mobile, China Unicom, and China Telecom.
- * - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
- *   - iPhone 11 or later with iOS 18.1 or later.
- *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
- *   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
- *   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
- *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
- *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
- *   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
- * - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
+ * - Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:
+ *   - iPhone 11 and later, with iOS 18.1 and later.
+ *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.
+ *   - Xiaomi 2 to 15, with SMS app version 12.3.2.7.
+ *   - Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.
+ *   - vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.
+ *   - OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.
+ *   - Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.
+ * - Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.
  * ### QPS limits
- * - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+ * - The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
  * - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
  *
  * @param request SendRCSRequest
@@ -5283,29 +5447,29 @@ SendRCSResponse Client::sendRCSWithOptions(const SendRCSRequest &request, const 
 }
 
 /**
- * @summary Sends the first downstream 5G message.
+ * @summary Sends an initial outbound 5G message.
  *
  * @description ### Before you begin
  * - You have upgraded a text message signature to a 5G message signature by calling the [UpgradeToRCSSignature](~~UpgradeToRCSSignature~~) operation.
  * - You have created a 5G message template by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation, and the template has been approved.
  * ### Usage notes
  * - Supports sending 5G message templates such as plain text and rich media cards.
- * - The first downstream message does not need to be associated with an upstream message ID.
+ * - Initial outbound messages do not need to be associated with an inbound message ID.
  * - If the terminal does not support 5G messages, the message automatically falls back to a text message.
- * - The sending result is pushed through a receipt message, which carries the BizId and OutId.
+ * - Delivery results are pushed through receipt messages, which carry the BizId and OutId.
  * ### Supported scope
  * - Supported carriers: China Mobile, China Unicom, and China Telecom.
- * - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
- *   - iPhone 11 or later with iOS 18.1 or later.
- *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
- *   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
- *   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
- *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
- *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
- *   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
- * - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
+ * - Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:
+ *   - iPhone 11 and later, with iOS 18.1 and later.
+ *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.
+ *   - Xiaomi 2 to 15, with SMS app version 12.3.2.7.
+ *   - Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.
+ *   - vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.
+ *   - OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.
+ *   - Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.
+ * - Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.
  * ### QPS limits
- * - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+ * - The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
  * - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
  *
  * @param request SendRCSRequest

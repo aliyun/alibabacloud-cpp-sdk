@@ -164,9 +164,15 @@
 #include <alibabacloud/models/QueryRCSMobileCapableTaskResultRequest.hpp>
 #include <alibabacloud/models/QueryRCSMobileCapableTaskResultResponseBody.hpp>
 #include <alibabacloud/models/QueryRCSMobileCapableTaskResultResponse.hpp>
+#include <alibabacloud/models/QueryRCSSendRecordsRequest.hpp>
+#include <alibabacloud/models/QueryRCSSendRecordsResponseBody.hpp>
+#include <alibabacloud/models/QueryRCSSendRecordsResponse.hpp>
 #include <alibabacloud/models/QueryRCSTemplateRequest.hpp>
 #include <alibabacloud/models/QueryRCSTemplateResponseBody.hpp>
 #include <alibabacloud/models/QueryRCSTemplateResponse.hpp>
+#include <alibabacloud/models/QueryRCSUpRecordsRequest.hpp>
+#include <alibabacloud/models/QueryRCSUpRecordsResponseBody.hpp>
+#include <alibabacloud/models/QueryRCSUpRecordsResponse.hpp>
 #include <alibabacloud/models/QueryRcsSignMenuByVersionRequest.hpp>
 #include <alibabacloud/models/QueryRcsSignMenuByVersionResponseBody.hpp>
 #include <alibabacloud/models/QueryRcsSignMenuByVersionResponse.hpp>
