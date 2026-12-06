@@ -195,9 +195,9 @@ namespace Models
 
 
       protected:
-        // The ID of the dedicated internal storage.
+        // The ID of the independent device storage.
         shared_ptr<string> phoneDataId_ {};
-        // The storage capacity of the dedicated internal storage. Unit: GiB.
+        // The storage capacity of the independent device storage. Unit: GiB.
         shared_ptr<int32_t> phoneDataVolume_ {};
       };
 
@@ -544,15 +544,15 @@ namespace Models
       // The ID of the bandwidth plan.
       shared_ptr<string> bandwidthPackageId_ {};
       // The status of the bandwidth plan. Valid values:
-      // - 0: Initialized.
-      // - 1: Normal.
-      // - 2: Deleted.
+      // - 0: initializing
+      // - 1: normal
+      // - 2: deleted
       shared_ptr<string> bandwidthPackageStatus_ {};
       // The bandwidth type.
       shared_ptr<string> bandwidthPackageType_ {};
       // The array of tag information.
       shared_ptr<vector<NodeModel::BizTags>> bizTags_ {};
-      // The order source. A value of CLOUDPHONE indicates an AI cloud phone.
+      // The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.
       shared_ptr<string> channel_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
@@ -578,11 +578,11 @@ namespace Models
       shared_ptr<string> nodeId_ {};
       // The name of the cloud phone matrix.
       shared_ptr<string> nodeName_ {};
-      // The ID of the package.
+      // The ID of the plan.
       shared_ptr<string> packageId_ {};
-      // The number of instances provisioned under the cloud phone matrix.
+      // The number of instances in the cloud phone matrix.
       shared_ptr<int32_t> phoneCount_ {};
-      // The dedicated internal storage information.
+      // The independent device storage information.
       shared_ptr<NodeModel::PhoneDataInfo> phoneDataInfo_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -592,7 +592,7 @@ namespace Models
       shared_ptr<int32_t> resolutionWidth_ {};
       // The specifications of the cloud phone matrix.
       shared_ptr<string> serverType_ {};
-      // The size of the shared internal storage. Unit: GiB.
+      // The size of the shared device storage. Unit: GiB.
       shared_ptr<int32_t> shareDataVolume_ {};
       // The status of the cloud phone matrix.
       shared_ptr<string> status_ {};
@@ -644,7 +644,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page in a paging query.
+    // The maximum number of entries per page for a paged query.
     shared_ptr<int32_t> maxResults_ {};
     // Indicates whether a token for the next query is available. Valid values:
     // - If **NextToken** is empty, no next query is available.
@@ -654,7 +654,7 @@ namespace Models
     shared_ptr<vector<DescribeCloudPhoneNodesResponseBody::NodeModel>> nodeModel_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int32_t> totalCount_ {};
   };
 

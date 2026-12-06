@@ -142,7 +142,7 @@ namespace Models
 
 
     protected:
-      // The list of results for batch delivery of scheduled tasks to instances.
+      // The list of batch delivery results for instance scheduled tasks.
       shared_ptr<vector<Tasks::InstanceResults>> instanceResults_ {};
       // The updated CAS version number.
       shared_ptr<int32_t> newVersion_ {};
@@ -196,7 +196,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of update results.
+    // The list of modification results.
     shared_ptr<vector<ModifyScheduledTaskResponseBody::Tasks>> tasks_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

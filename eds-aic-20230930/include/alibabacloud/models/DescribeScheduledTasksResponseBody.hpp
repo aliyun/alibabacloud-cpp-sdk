@@ -45,6 +45,7 @@ namespace Models
     class Tasks : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Tasks& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
         DARABONBA_PTR_TO_JSON(CronExpression, cronExpression_);
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_TO_JSON(GmtModified, gmtModified_);
@@ -62,6 +63,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Version, version_);
       };
       friend void from_json(const Darabonba::Json& j, Tasks& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
         DARABONBA_PTR_FROM_JSON(CronExpression, cronExpression_);
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_FROM_JSON(GmtModified, gmtModified_);
@@ -157,10 +159,17 @@ namespace Models
         shared_ptr<int32_t> timeoutSeconds_ {};
       };
 
-      virtual bool empty() const override { return this->cronExpression_ == nullptr
-        && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->instanceIds_ == nullptr && this->lastExecutionAt_ == nullptr && this->nextExecutionAt_ == nullptr
-        && this->runConfig_ == nullptr && this->scheduledId_ == nullptr && this->status_ == nullptr && this->taskConfigId_ == nullptr && this->taskName_ == nullptr
-        && this->totalExecutions_ == nullptr && this->totalFailures_ == nullptr && this->userPrompt_ == nullptr && this->version_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->cronExpression_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->instanceIds_ == nullptr && this->lastExecutionAt_ == nullptr
+        && this->nextExecutionAt_ == nullptr && this->runConfig_ == nullptr && this->scheduledId_ == nullptr && this->status_ == nullptr && this->taskConfigId_ == nullptr
+        && this->taskName_ == nullptr && this->totalExecutions_ == nullptr && this->totalFailures_ == nullptr && this->userPrompt_ == nullptr && this->version_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline Tasks& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
       // cronExpression Field Functions 
       bool hasCronExpression() const { return this->cronExpression_ != nullptr;};
       void deleteCronExpression() { this->cronExpression_ = nullptr;};
@@ -271,13 +280,15 @@ namespace Models
 
 
     protected:
+      // The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.
+      shared_ptr<string> agentId_ {};
       // The cron expression.
       shared_ptr<string> cronExpression_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
       // The update time.
       shared_ptr<string> gmtModified_ {};
-      // The list of bound instance IDs.
+      // The list of associated instance IDs.
       shared_ptr<vector<string>> instanceIds_ {};
       // The last execution time.
       shared_ptr<string> lastExecutionAt_ {};
@@ -360,11 +371,11 @@ namespace Models
   protected:
     // The API status code.
     shared_ptr<string> code_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
     // The message returned by the API.
     shared_ptr<string> message_ {};
-    // The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

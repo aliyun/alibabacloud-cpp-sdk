@@ -200,15 +200,15 @@ namespace Models
 
 
   protected:
-    // The instance ID of the bandwidth plan.
+    // The bandwidth plan instance ID.
     shared_ptr<string> bandwidthPackageId_ {};
     // The region ID.
     shared_ptr<string> bizRegionId_ {};
-    // The billing method. Only the subscription billing method is supported.
+    // The billing method. Currently, only subscription is supported.
     shared_ptr<string> chargeType_ {};
     // The maximum number of entries to return per page in a paging query. Maximum value: 100. Default value: 20.
     shared_ptr<string> maxResults_ {};
-    // The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.
+    // The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.
     shared_ptr<string> nextToken_ {};
     // The IDs of the cloud phone matrices.
     shared_ptr<vector<string>> nodeIds_ {};
@@ -218,13 +218,13 @@ namespace Models
     shared_ptr<vector<string>> nodeNameList_ {};
     // The specifications of the cloud phone matrix.
     shared_ptr<string> serverType_ {};
-    // The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
+    // The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
     shared_ptr<string> sortKey_ {};
     // The sort order. A value of ASC indicates ascending order, and a value of DESC indicates descending order.
     shared_ptr<string> sortType_ {};
     // The status of the cloud phone matrix.
     shared_ptr<string> status_ {};
-    // The tags of the node.
+    // The node tags.
     shared_ptr<vector<DescribeCloudPhoneNodesRequest::Tags>> tags_ {};
   };
 

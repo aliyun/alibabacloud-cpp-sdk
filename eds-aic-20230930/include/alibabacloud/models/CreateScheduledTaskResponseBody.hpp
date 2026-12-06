@@ -142,7 +142,7 @@ namespace Models
 
 
     protected:
-      // The list of batch delivery results for the scheduled tasks of instances.
+      // The list of batch delivery results for the scheduled task across instances.
       shared_ptr<vector<Tasks::InstanceResults>> instanceResults_ {};
       // The ID of the scheduled task.
       shared_ptr<string> scheduledId_ {};
@@ -190,9 +190,9 @@ namespace Models
 
 
   protected:
-    // The status code of the API operation.
+    // The API status code.
     shared_ptr<string> code_ {};
-    // The message returned by the API operation.
+    // The message returned by the API.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

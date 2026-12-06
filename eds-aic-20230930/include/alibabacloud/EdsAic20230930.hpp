@@ -922,7 +922,7 @@ namespace EdsAic20230930
       Models::DescribeCloudPhoneNodeRenewPriceResponse describeCloudPhoneNodeRenewPrice(const Models::DescribeCloudPhoneNodeRenewPriceRequest &request);
 
       /**
-       * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+       * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
        *
        * @param request DescribeCloudPhoneNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -931,7 +931,7 @@ namespace EdsAic20230930
       Models::DescribeCloudPhoneNodesResponse describeCloudPhoneNodesWithOptions(const Models::DescribeCloudPhoneNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+       * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
        *
        * @param request DescribeCloudPhoneNodesRequest
        * @return DescribeCloudPhoneNodesResponse
@@ -1249,7 +1249,7 @@ namespace EdsAic20230930
       Models::DescribeRegionsResponse describeRegions(const Models::DescribeRegionsRequest &request);
 
       /**
-       * @summary Queries the execution records of an agent scheduled task.
+       * @summary Queries the execution records of scheduled tasks for an agent.
        *
        * @param request DescribeScheduledTaskExecutionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1258,7 +1258,7 @@ namespace EdsAic20230930
       Models::DescribeScheduledTaskExecutionsResponse describeScheduledTaskExecutionsWithOptions(const Models::DescribeScheduledTaskExecutionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the execution records of an agent scheduled task.
+       * @summary Queries the execution records of scheduled tasks for an agent.
        *
        * @param request DescribeScheduledTaskExecutionsRequest
        * @return DescribeScheduledTaskExecutionsResponse
@@ -1266,7 +1266,7 @@ namespace EdsAic20230930
       Models::DescribeScheduledTaskExecutionsResponse describeScheduledTaskExecutions(const Models::DescribeScheduledTaskExecutionsRequest &request);
 
       /**
-       * @summary Queries a list of scheduled tasks for an agent.
+       * @summary Queries the list of scheduled tasks for an agent.
        *
        * @param request DescribeScheduledTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1275,7 +1275,7 @@ namespace EdsAic20230930
       Models::DescribeScheduledTasksResponse describeScheduledTasksWithOptions(const Models::DescribeScheduledTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of scheduled tasks for an agent.
+       * @summary Queries the list of scheduled tasks for an agent.
        *
        * @param request DescribeScheduledTasksRequest
        * @return DescribeScheduledTasksResponse
@@ -1952,7 +1952,7 @@ namespace EdsAic20230930
       Models::ModifyPolicyGroupResponse modifyPolicyGroup(const Models::ModifyPolicyGroupRequest &request);
 
       /**
-       * @summary Updates a scheduled task for an agent.
+       * @summary Modifies a scheduled task for an agent.
        *
        * @param tmpReq ModifyScheduledTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1961,7 +1961,7 @@ namespace EdsAic20230930
       Models::ModifyScheduledTaskResponse modifyScheduledTaskWithOptions(const Models::ModifyScheduledTaskRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a scheduled task for an agent.
+       * @summary Modifies a scheduled task for an agent.
        *
        * @param request ModifyScheduledTaskRequest
        * @return ModifyScheduledTaskResponse
@@ -2241,7 +2241,7 @@ namespace EdsAic20230930
       Models::ResumeAgentTaskResponse resumeAgentTask(const Models::ResumeAgentTaskRequest &request);
 
       /**
-       * @summary Triggers an agent on a Mobile node to execute an AI automation task.
+       * @summary Triggers an agent on a mobile node to execute AI automation tasks.
        *
        * @param tmpReq RunAgentTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2250,7 +2250,7 @@ namespace EdsAic20230930
       Models::RunAgentTaskResponse runAgentTaskWithOptions(const Models::RunAgentTaskRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Triggers an agent on a Mobile node to execute an AI automation task.
+       * @summary Triggers an agent on a mobile node to execute AI automation tasks.
        *
        * @param request RunAgentTaskRequest
        * @return RunAgentTaskResponse

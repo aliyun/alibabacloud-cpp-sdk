@@ -118,7 +118,7 @@ namespace Models
       // - COMPLETED: The task is completed.
       // - FAILED: The task failed.
       // - TIMEOUT: The task execution timed out.
-      // - CALL_FOR_USER: The task is waiting for user action.
+      // - CALL_FOR_USER: Waiting for user operations.
       // - PAUSING: The task is being paused.
       // - PAUSED: The task is paused.
       // - CANCELLING: The task is being canceled.
@@ -126,7 +126,7 @@ namespace Models
       // - STOPPED: The task is stopped.
       // - TIMEOUT: The task timed out.
       shared_ptr<string> currentStatus_ {};
-      // The Mobile node ID.
+      // The mobile node ID.
       shared_ptr<string> instanceId_ {};
       // The time when the task was created, in ISO 8601 format.
       shared_ptr<string> runningAt_ {};
@@ -134,7 +134,7 @@ namespace Models
       shared_ptr<string> sessionId_ {};
       // The globally unique task ID.
       shared_ptr<string> taskId_ {};
-      // The user prompt in natural language based on which the agent performs operations.
+      // The user prompt in natural language. The agent performs operations based on this prompt.
       shared_ptr<string> userPrompt_ {};
     };
 
@@ -182,7 +182,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The number of tasks.
     shared_ptr<int32_t> count_ {};
-    // The message returned by the API operation.
+    // The message returned by the API.
     shared_ptr<string> message_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};

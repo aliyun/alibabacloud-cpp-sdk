@@ -47,12 +47,14 @@ namespace Models
     class RunConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const RunConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
         DARABONBA_PTR_TO_JSON(ExtraParams, extraParams_);
         DARABONBA_PTR_TO_JSON(MaxSteps, maxSteps_);
         DARABONBA_PTR_TO_JSON(Skills, skills_);
         DARABONBA_PTR_TO_JSON(TimeoutSeconds, timeoutSeconds_);
       };
       friend void from_json(const Darabonba::Json& j, RunConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
         DARABONBA_PTR_FROM_JSON(ExtraParams, extraParams_);
         DARABONBA_PTR_FROM_JSON(MaxSteps, maxSteps_);
         DARABONBA_PTR_FROM_JSON(Skills, skills_);
@@ -69,8 +71,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->extraParams_ == nullptr
-        && this->maxSteps_ == nullptr && this->skills_ == nullptr && this->timeoutSeconds_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->extraParams_ == nullptr && this->maxSteps_ == nullptr && this->skills_ == nullptr && this->timeoutSeconds_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline RunConfig& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
       // extraParams Field Functions 
       bool hasExtraParams() const { return this->extraParams_ != nullptr;};
       void deleteExtraParams() { this->extraParams_ = nullptr;};
@@ -102,11 +111,13 @@ namespace Models
 
 
     protected:
+      // The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.
+      shared_ptr<string> agentId_ {};
       // The JSON string of extended parameters.
       shared_ptr<string> extraParams_ {};
       // The maximum number of execution steps.
       shared_ptr<int32_t> maxSteps_ {};
-      // The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.
+      // The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.
       shared_ptr<vector<string>> skills_ {};
       // The timeout period in seconds.
       shared_ptr<int32_t> timeoutSeconds_ {};
@@ -186,7 +197,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> scheduledId_ {};
-    // The status toggle. Valid values: ACTIVE and DISABLED.
+    // The status switch. Valid values: ACTIVE, DISABLED.
     shared_ptr<string> status_ {};
     // The name of the task.
     shared_ptr<string> taskName_ {};

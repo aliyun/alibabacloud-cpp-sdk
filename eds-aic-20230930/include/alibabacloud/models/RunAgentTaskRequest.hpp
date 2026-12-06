@@ -86,7 +86,7 @@ namespace Models
 
 
     protected:
-      // The Mobile node ID, such as acp-xxx.
+      // The mobile node ID, such as acp-xxx.
       shared_ptr<string> instanceId_ {};
       // The session ID. Tasks with the same session ID share the context, such as ses-260702-21b****.
       shared_ptr<string> sessionId_ {};
@@ -95,9 +95,13 @@ namespace Models
     class RunConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const RunConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
+        DARABONBA_PTR_TO_JSON(ModelId, modelId_);
         DARABONBA_PTR_TO_JSON(Skills, skills_);
       };
       friend void from_json(const Darabonba::Json& j, RunConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
+        DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
         DARABONBA_PTR_FROM_JSON(Skills, skills_);
       };
       RunConfig() = default ;
@@ -111,7 +115,22 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->skills_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->modelId_ == nullptr && this->skills_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline RunConfig& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
+      // modelId Field Functions 
+      bool hasModelId() const { return this->modelId_ != nullptr;};
+      void deleteModelId() { this->modelId_ = nullptr;};
+      inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+      inline RunConfig& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
       // skills Field Functions 
       bool hasSkills() const { return this->skills_ != nullptr;};
       void deleteSkills() { this->skills_ = nullptr;};
@@ -122,7 +141,11 @@ namespace Models
 
 
     protected:
-      // The list of skill IDs. A maximum of 10 skills are supported. Only the first skill ID is passed through when the command is delivered. All skill IDs are stored in the task_skill_relation table for reverse lookup.
+      // The custom agent ID. This parameter specifies the agent that executes the current task. If you do not specify this parameter, the agent parsed from the session or task configuration is used.
+      shared_ptr<string> agentId_ {};
+      // The model code. This parameter specifies the model used for the current task. If you do not specify this parameter, the model bound to the agent is used.
+      shared_ptr<string> modelId_ {};
+      // The list of skill IDs. You can specify up to 10 skill IDs. Only the first skill ID is passed through when the command is issued. All skill IDs are stored in the task_skill_relation table for reverse lookup.
       shared_ptr<vector<string>> skills_ {};
     };
 
@@ -206,25 +229,25 @@ namespace Models
 
 
   protected:
-    // The region ID of the Mobile node.
+    // The region ID of the mobile node.
     shared_ptr<string> bizRegionId_ {};
-    // The list of Mobile node IDs. A single request supports up to 100 nodes.
+    // The list of mobile node IDs. A single request supports up to 100 nodes.
     shared_ptr<vector<string>> instanceIds_ {};
     // The maximum number of execution steps for the task to prevent infinite loops. Valid values: 50 to 1000. Default value: 50.
     shared_ptr<int32_t> maxSteps_ {};
-    // The runtime configuration that carries the runtime parameters such as skills for the current task.
+    // The runtime configuration that contains the runtime parameters for the current task, such as skills.
     shared_ptr<RunAgentTaskRequest::RunConfig> runConfig_ {};
-    // Specifies whether to write the task artifacts to the user\"s OSS.
+    // Specifies whether to write the task artifacts to your OSS.
     shared_ptr<bool> saveArtifacts_ {};
-    // The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.
+    // The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
     shared_ptr<string> scheduleId_ {};
-    // The Targets array. Each element is an object that contains InstanceId and SessionId.
+    // The target array. Each element is an object that contains InstanceId and SessionId.
     shared_ptr<vector<RunAgentTaskRequest::Targets>> targets_ {};
-    // The task configuration ID used to trigger a task with the specified configuration.
+    // The task configuration ID. This ID is used to trigger a task with the specified configuration.
     shared_ptr<string> taskConfigId_ {};
-    // The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.
+    // The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.
     shared_ptr<int32_t> timeoutSeconds_ {};
-    // The user prompt in natural language based on which the agent performs operations.
+    // The user prompt in natural language. The agent performs operations based on this prompt.
     shared_ptr<string> userPrompt_ {};
   };
 

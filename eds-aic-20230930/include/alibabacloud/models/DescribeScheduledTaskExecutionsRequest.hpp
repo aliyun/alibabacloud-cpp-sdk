@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The end time of the time range in ISO 8601 format.
+    // The end time of the time range in ISO-8601 format.
     shared_ptr<string> endTime_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of results to return per request. Default value: 20. Maximum value: 100.
+    // The maximum number of entries to return per request. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave this parameter empty for the first request.
+    // The pagination token. Do not specify this parameter for the first request.
     shared_ptr<string> nextToken_ {};
     // The ID of the scheduled task.
     // 
     // This parameter is required.
     shared_ptr<string> scheduledId_ {};
-    // The start time of the time range in ISO 8601 format.
+    // The start time of the time range in ISO-8601 format.
     shared_ptr<string> startTime_ {};
     // The status of the scheduled task.
     shared_ptr<string> status_ {};

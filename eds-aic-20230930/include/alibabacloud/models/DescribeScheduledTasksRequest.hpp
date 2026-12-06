@@ -110,9 +110,9 @@ namespace Models
   protected:
     // The list of instance IDs.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
     shared_ptr<string> nextToken_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};

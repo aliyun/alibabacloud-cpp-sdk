@@ -3205,7 +3205,7 @@ DescribeCloudPhoneNodeRenewPriceResponse Client::describeCloudPhoneNodeRenewPric
 }
 
 /**
- * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+ * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
  *
  * @param request DescribeCloudPhoneNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3284,7 +3284,7 @@ DescribeCloudPhoneNodesResponse Client::describeCloudPhoneNodesWithOptions(const
 }
 
 /**
- * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+ * @summary Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
  *
  * @param request DescribeCloudPhoneNodesRequest
  * @return DescribeCloudPhoneNodesResponse
@@ -4403,7 +4403,7 @@ DescribeRegionsResponse Client::describeRegions(const DescribeRegionsRequest &re
 }
 
 /**
- * @summary Queries the execution records of an agent scheduled task.
+ * @summary Queries the execution records of scheduled tasks for an agent.
  *
  * @param request DescribeScheduledTaskExecutionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4458,7 +4458,7 @@ DescribeScheduledTaskExecutionsResponse Client::describeScheduledTaskExecutionsW
 }
 
 /**
- * @summary Queries the execution records of an agent scheduled task.
+ * @summary Queries the execution records of scheduled tasks for an agent.
  *
  * @param request DescribeScheduledTaskExecutionsRequest
  * @return DescribeScheduledTaskExecutionsResponse
@@ -4469,7 +4469,7 @@ DescribeScheduledTaskExecutionsResponse Client::describeScheduledTaskExecutions(
 }
 
 /**
- * @summary Queries a list of scheduled tasks for an agent.
+ * @summary Queries the list of scheduled tasks for an agent.
  *
  * @param request DescribeScheduledTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4528,7 +4528,7 @@ DescribeScheduledTasksResponse Client::describeScheduledTasksWithOptions(const D
 }
 
 /**
- * @summary Queries a list of scheduled tasks for an agent.
+ * @summary Queries the list of scheduled tasks for an agent.
  *
  * @param request DescribeScheduledTasksRequest
  * @return DescribeScheduledTasksResponse
@@ -6581,7 +6581,7 @@ ModifyPolicyGroupResponse Client::modifyPolicyGroup(const ModifyPolicyGroupReque
 }
 
 /**
- * @summary Updates a scheduled task for an agent.
+ * @summary Modifies a scheduled task for an agent.
  *
  * @param tmpReq ModifyScheduledTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6646,7 +6646,7 @@ ModifyScheduledTaskResponse Client::modifyScheduledTaskWithOptions(const ModifyS
 }
 
 /**
- * @summary Updates a scheduled task for an agent.
+ * @summary Modifies a scheduled task for an agent.
  *
  * @param request ModifyScheduledTaskRequest
  * @return ModifyScheduledTaskResponse
@@ -7507,7 +7507,7 @@ ResumeAgentTaskResponse Client::resumeAgentTask(const ResumeAgentTaskRequest &re
 }
 
 /**
- * @summary Triggers an agent on a Mobile node to execute an AI automation task.
+ * @summary Triggers an agent on a mobile node to execute AI automation tasks.
  *
  * @param tmpReq RunAgentTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7580,7 +7580,7 @@ RunAgentTaskResponse Client::runAgentTaskWithOptions(const RunAgentTaskRequest &
 }
 
 /**
- * @summary Triggers an agent on a Mobile node to execute an AI automation task.
+ * @summary Triggers an agent on a mobile node to execute AI automation tasks.
  *
  * @param request RunAgentTaskRequest
  * @return RunAgentTaskResponse

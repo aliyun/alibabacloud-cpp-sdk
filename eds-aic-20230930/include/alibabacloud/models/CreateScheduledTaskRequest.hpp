@@ -43,12 +43,14 @@ namespace Models
     class RunConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const RunConfig& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
         DARABONBA_PTR_TO_JSON(ExtraParams, extraParams_);
         DARABONBA_PTR_TO_JSON(MaxSteps, maxSteps_);
         DARABONBA_PTR_TO_JSON(Skills, skills_);
         DARABONBA_PTR_TO_JSON(TimeoutSeconds, timeoutSeconds_);
       };
       friend void from_json(const Darabonba::Json& j, RunConfig& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
         DARABONBA_PTR_FROM_JSON(ExtraParams, extraParams_);
         DARABONBA_PTR_FROM_JSON(MaxSteps, maxSteps_);
         DARABONBA_PTR_FROM_JSON(Skills, skills_);
@@ -65,8 +67,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->extraParams_ == nullptr
-        && this->maxSteps_ == nullptr && this->skills_ == nullptr && this->timeoutSeconds_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->extraParams_ == nullptr && this->maxSteps_ == nullptr && this->skills_ == nullptr && this->timeoutSeconds_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline RunConfig& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
       // extraParams Field Functions 
       bool hasExtraParams() const { return this->extraParams_ != nullptr;};
       void deleteExtraParams() { this->extraParams_ = nullptr;};
@@ -98,6 +107,8 @@ namespace Models
 
 
     protected:
+      // The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.
+      shared_ptr<string> agentId_ {};
       // The JSON string of extended parameters.
       shared_ptr<string> extraParams_ {};
       // The maximum number of execution steps.

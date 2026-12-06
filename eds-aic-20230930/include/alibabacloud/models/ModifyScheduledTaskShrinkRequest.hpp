@@ -116,7 +116,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> scheduledId_ {};
-    // The status toggle. Valid values: ACTIVE and DISABLED.
+    // The status switch. Valid values: ACTIVE, DISABLED.
     shared_ptr<string> status_ {};
     // The name of the task.
     shared_ptr<string> taskName_ {};

@@ -45,6 +45,7 @@ namespace Models
     class Executions : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Executions& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentId, agentId_);
         DARABONBA_PTR_TO_JSON(ArtifactCount, artifactCount_);
         DARABONBA_PTR_TO_JSON(Artifacts, artifacts_);
         DARABONBA_PTR_TO_JSON(CompletedAt, completedAt_);
@@ -55,11 +56,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(Output, output_);
         DARABONBA_PTR_TO_JSON(ScheduledId, scheduledId_);
+        DARABONBA_PTR_TO_JSON(SessionId, sessionId_);
         DARABONBA_PTR_TO_JSON(StartedAt, startedAt_);
         DARABONBA_PTR_TO_JSON(Status, status_);
+        DARABONBA_PTR_TO_JSON(TaskDigest, taskDigest_);
         DARABONBA_PTR_TO_JSON(TaskId, taskId_);
       };
       friend void from_json(const Darabonba::Json& j, Executions& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentId, agentId_);
         DARABONBA_PTR_FROM_JSON(ArtifactCount, artifactCount_);
         DARABONBA_PTR_FROM_JSON(Artifacts, artifacts_);
         DARABONBA_PTR_FROM_JSON(CompletedAt, completedAt_);
@@ -70,8 +74,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(Output, output_);
         DARABONBA_PTR_FROM_JSON(ScheduledId, scheduledId_);
+        DARABONBA_PTR_FROM_JSON(SessionId, sessionId_);
         DARABONBA_PTR_FROM_JSON(StartedAt, startedAt_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
+        DARABONBA_PTR_FROM_JSON(TaskDigest, taskDigest_);
         DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
       };
       Executions() = default ;
@@ -152,20 +158,27 @@ namespace Models
       protected:
         // The MIME type.
         shared_ptr<string> contentType_ {};
-        // The OSS pre-signed download URL.
+        // The presigned OSS download URL.
         shared_ptr<string> downloadUrl_ {};
-        // The file name.
+        // The name of the file.
         shared_ptr<string> name_ {};
-        // The file size in bytes.
+        // The size of the file in bytes.
         shared_ptr<int64_t> size_ {};
-        // The upload time in ISO 8601 format.
+        // The upload time in ISO-8601 format.
         shared_ptr<string> updatedTime_ {};
       };
 
-      virtual bool empty() const override { return this->artifactCount_ == nullptr
-        && this->artifacts_ == nullptr && this->completedAt_ == nullptr && this->configSnapshot_ == nullptr && this->durationMs_ == nullptr && this->errorCode_ == nullptr
-        && this->errorMessage_ == nullptr && this->instanceId_ == nullptr && this->output_ == nullptr && this->scheduledId_ == nullptr && this->startedAt_ == nullptr
-        && this->status_ == nullptr && this->taskId_ == nullptr; };
+      virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->artifactCount_ == nullptr && this->artifacts_ == nullptr && this->completedAt_ == nullptr && this->configSnapshot_ == nullptr && this->durationMs_ == nullptr
+        && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->instanceId_ == nullptr && this->output_ == nullptr && this->scheduledId_ == nullptr
+        && this->sessionId_ == nullptr && this->startedAt_ == nullptr && this->status_ == nullptr && this->taskDigest_ == nullptr && this->taskId_ == nullptr; };
+      // agentId Field Functions 
+      bool hasAgentId() const { return this->agentId_ != nullptr;};
+      void deleteAgentId() { this->agentId_ = nullptr;};
+      inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+      inline Executions& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
       // artifactCount Field Functions 
       bool hasArtifactCount() const { return this->artifactCount_ != nullptr;};
       void deleteArtifactCount() { this->artifactCount_ = nullptr;};
@@ -238,6 +251,13 @@ namespace Models
       inline Executions& setScheduledId(string scheduledId) { DARABONBA_PTR_SET_VALUE(scheduledId_, scheduledId) };
 
 
+      // sessionId Field Functions 
+      bool hasSessionId() const { return this->sessionId_ != nullptr;};
+      void deleteSessionId() { this->sessionId_ = nullptr;};
+      inline string getSessionId() const { DARABONBA_PTR_GET_DEFAULT(sessionId_, "") };
+      inline Executions& setSessionId(string sessionId) { DARABONBA_PTR_SET_VALUE(sessionId_, sessionId) };
+
+
       // startedAt Field Functions 
       bool hasStartedAt() const { return this->startedAt_ != nullptr;};
       void deleteStartedAt() { this->startedAt_ = nullptr;};
@@ -252,6 +272,13 @@ namespace Models
       inline Executions& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+      // taskDigest Field Functions 
+      bool hasTaskDigest() const { return this->taskDigest_ != nullptr;};
+      void deleteTaskDigest() { this->taskDigest_ = nullptr;};
+      inline string getTaskDigest() const { DARABONBA_PTR_GET_DEFAULT(taskDigest_, "") };
+      inline Executions& setTaskDigest(string taskDigest) { DARABONBA_PTR_SET_VALUE(taskDigest_, taskDigest) };
+
+
       // taskId Field Functions 
       bool hasTaskId() const { return this->taskId_ != nullptr;};
       void deleteTaskId() { this->taskId_ = nullptr;};
@@ -260,6 +287,8 @@ namespace Models
 
 
     protected:
+      // The ID of the agent pinned for the current execution. This value is an empty string for historical records.
+      shared_ptr<string> agentId_ {};
       // The number of task artifacts.
       shared_ptr<int32_t> artifactCount_ {};
       // The list of uploaded task artifacts.
@@ -280,10 +309,14 @@ namespace Models
       shared_ptr<string> output_ {};
       // The ID of the scheduled task.
       shared_ptr<string> scheduledId_ {};
+      // The ID of the session. Multiple executions within the same session share the context.
+      shared_ptr<string> sessionId_ {};
       // The start time.
       shared_ptr<string> startedAt_ {};
       // The execution status.
       shared_ptr<string> status_ {};
+      // The task digest.
+      shared_ptr<string> taskDigest_ {};
       // The ID of the scheduled task execution record.
       shared_ptr<string> taskId_ {};
     };
@@ -343,19 +376,19 @@ namespace Models
 
 
   protected:
-    // The status code of the operation.
+    // The status code of the API operation.
     shared_ptr<string> code_ {};
     // The list of task execution records.
     shared_ptr<vector<DescribeScheduledTaskExecutionsResponseBody::Executions>> executions_ {};
-    // The maximum number of results returned in this request.
+    // The maximum number of entries read in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The response message.
+    // The message returned by the API operation.
     shared_ptr<string> message_ {};
-    // The pagination token for the next page.
+    // The token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The number of results returned.
+    // The number of entries returned in the current request.
     shared_ptr<int32_t> totalCount_ {};
   };
 
