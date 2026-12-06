@@ -239,23 +239,23 @@ namespace Models
         protected:
           // Specifies whether the port is bound.
           shared_ptr<bool> bindPort_ {};
-          // The end listening port of the probe.
+          // The end port for probe listening.
           shared_ptr<int32_t> endPort_ {};
-          // The service port binding error.
+          // The error in binding the service port.
           shared_ptr<string> err_ {};
           // Specifies whether the port is fixed.
           shared_ptr<bool> fixed_ {};
           // The unique ID of the bound port record.
           shared_ptr<int64_t> id_ {};
-          // The details of the service port binding error.
+          // The error details for binding the service port.
           shared_ptr<string> msg_ {};
           // The protocol type.
           shared_ptr<string> proto_ {};
-          // The start listening port of the probe.
+          // The start port for probe listening.
           shared_ptr<int32_t> startPort_ {};
           // The status of the bound service port. Valid values:
-          // - **1**: service exception
-          // - **3**: normal
+          // - **1**: Service exception.
+          // - **3**: Normal.
           shared_ptr<int32_t> status_ {};
           // The destination port.
           shared_ptr<int32_t> targetPort_ {};
@@ -312,8 +312,8 @@ namespace Models
         // The list of listening IP addresses.
         shared_ptr<vector<string>> serviceIpList_ {};
         // The status of the bound honeypot service. Valid values:
-        // - **1**: service exception
-        // - **3**: normal
+        // - **1**: Service exception.
+        // - **3**: Normal.
         shared_ptr<int32_t> status_ {};
       };
 
@@ -393,8 +393,8 @@ namespace Models
         // The list of listening IP addresses.
         shared_ptr<vector<string>> serviceIpList_ {};
         // The status of the listening service. Valid values:
-        // - **1**: service exception
-        // - **3**: normal
+        // - **1**: Service exception.
+        // - **3**: Normal.
         shared_ptr<int32_t> status_ {};
       };
 
@@ -445,7 +445,7 @@ namespace Models
 
 
       protected:
-        // The ECS instance ID of the management node.
+        // The instance ID of the management node.
         shared_ptr<string> ecsInstanceId_ {};
         // The management node ID.
         shared_ptr<string> nodeId_ {};
@@ -632,7 +632,7 @@ namespace Models
       shared_ptr<int64_t> deployTime_ {};
       // The probe name.
       shared_ptr<string> displayName_ {};
-      // The list of honeypot listening port scan services.
+      // The list of honeypot listening port detection services.
       shared_ptr<Data::HoneyPotProbeScanPort> honeyPotProbeScanPort_ {};
       // The list of honeypot services bound to the probe.
       shared_ptr<vector<Data::HoneypotProbeBindList>> honeypotProbeBindList_ {};
@@ -643,36 +643,37 @@ namespace Models
       // The memory usage.
       shared_ptr<double> memoryLoad_ {};
       // The operating system type of the probe instance. Valid values:
-      // - windows: Windows
-      // - linux: Linux
+      // - windows: Windows.
+      // - linux: Linux.
       shared_ptr<string> osType_ {};
       // The ping check item.
       shared_ptr<bool> ping_ {};
       // The probe ID.
       shared_ptr<string> probeId_ {};
       // The probe type. Valid values:
-      // - **host_probe**: host probe
-      // - **vpc_black_hole_probe**: VPC blackhole probe
+      // - **host_probe**: Host probe.
+      // - **vpc_black_hole_probe**: VPC black hole probe.
       shared_ptr<string> probeType_ {};
       // The probe version.
       shared_ptr<string> probeVersion_ {};
       // The proxy IP address deployed in the IDC.
       shared_ptr<string> proxyIp_ {};
       // The probe status. Valid values:
-      // - **installed**: installed successfully
-      // - **install_failed**: installation failed
-      // - **online**: online
-      // - **offline**: offline
-      // - **unnormal**: service exception
-      // - **unprobe**: unauthorized
-      // - **uninstalling**: uninstalling
-      // - **uninstalled**: uninstalled successfully
-      // - **uninstall_failed**: uninstallation failed
-      // - **not_exist**: not installed
+      // - **installed**: Installed.
+      // - **install_failed**: Installation failed.
+      // - **online**: Normal.
+      // - **offline**: Offline.
+      // - **unnormal**: Service exception.
+      // - **unprobe**: Unauthorized.
+      // - **uninstalling**: Uninstalling.
+      // - **uninstalled**: Uninstalled.
+      // - **uninstall_failed**: Uninstallation failed.
+      // - **not_exist**: Not installed.
+      // <notice>The actual data type of this field is String.</notice>
       shared_ptr<int32_t> status_ {};
-      // The UUID of the asset instance where the host probe is located.
+      // The UUID of the asset instance where the host probe resides.
       shared_ptr<string> uuid_ {};
-      // The ID of the VPC-connected instance where the VPC probe is located.
+      // The ID of the VPC-connected instance where the VPC probe resides.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -723,19 +724,19 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success, and any other value indicates failure. You can identify the cause of the failure based on this field.
+    // The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
     // The probe data.
     shared_ptr<GetHoneypotProbeResponseBody::Data> data_ {};
-    // The HTTP status code returned for the request.
+    // The HTTP status code of the request result.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message returned in the response.
+    // The message returned by the API request.
     shared_ptr<string> message_ {};
-    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call is successful. Valid values:
     // - **true**: The API call is successful.
-    // - **false**: The API call failed.
+    // - **false**: The API call fails.
     shared_ptr<bool> success_ {};
   };
 

@@ -164,6 +164,10 @@
 #include <alibabacloud/models/CreateBinarySecurityPolicyRequest.hpp>
 #include <alibabacloud/models/CreateBinarySecurityPolicyResponseBody.hpp>
 #include <alibabacloud/models/CreateBinarySecurityPolicyResponse.hpp>
+#include <alibabacloud/models/CreateCheckConfigRequest.hpp>
+#include <alibabacloud/models/CreateCheckConfigShrinkRequest.hpp>
+#include <alibabacloud/models/CreateCheckConfigResponseBody.hpp>
+#include <alibabacloud/models/CreateCheckConfigResponse.hpp>
 #include <alibabacloud/models/CreateCheckItemRequest.hpp>
 #include <alibabacloud/models/CreateCheckItemShrinkRequest.hpp>
 #include <alibabacloud/models/CreateCheckItemResponseBody.hpp>
@@ -343,6 +347,9 @@
 #include <alibabacloud/models/DeleteBinarySecurityPolicyRequest.hpp>
 #include <alibabacloud/models/DeleteBinarySecurityPolicyResponseBody.hpp>
 #include <alibabacloud/models/DeleteBinarySecurityPolicyResponse.hpp>
+#include <alibabacloud/models/DeleteCheckConfigRequest.hpp>
+#include <alibabacloud/models/DeleteCheckConfigResponseBody.hpp>
+#include <alibabacloud/models/DeleteCheckConfigResponse.hpp>
 #include <alibabacloud/models/DeleteCheckItemRequest.hpp>
 #include <alibabacloud/models/DeleteCheckItemResponseBody.hpp>
 #include <alibabacloud/models/DeleteCheckItemResponse.hpp>
@@ -2002,6 +2009,9 @@
 #include <alibabacloud/models/ListBaselineCheckWhiteRecordShrinkRequest.hpp>
 #include <alibabacloud/models/ListBaselineCheckWhiteRecordResponseBody.hpp>
 #include <alibabacloud/models/ListBaselineCheckWhiteRecordResponse.hpp>
+#include <alibabacloud/models/ListCheckConfigsRequest.hpp>
+#include <alibabacloud/models/ListCheckConfigsResponseBody.hpp>
+#include <alibabacloud/models/ListCheckConfigsResponse.hpp>
 #include <alibabacloud/models/ListCheckInstanceResultRequest.hpp>
 #include <alibabacloud/models/ListCheckInstanceResultResponseBody.hpp>
 #include <alibabacloud/models/ListCheckInstanceResultResponse.hpp>

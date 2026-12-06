@@ -89,20 +89,20 @@ namespace Models
 
 
     protected:
-      // The subtype of the cloud service asset. Format: Asset type - subtype. Valid values:
+      // The child class of the cloud service. Asset type-child class. Valid values:
       // 
-      // - **0**: ECS server 
-      //     *  **1**: Cloud disk
+      // - **0**: Elastic Compute Service (ECS) 
+      //     *  **1**: Disk (storage)
       //     *  **2**: Security group
       //     *  **100**: Instance
       // - **1**: load balancing
-      //     *  **0**: load balancing
-      //     *  **1**: Application Load Balancer (ALB)
-      // - **3**: ApsaraDB RDS
+      //     *  **0**: Server Load Balancer
+      //     *  **1**: Application Load Balancer
+      // - **3**: ApsaraDB RDS database
       //     *  **0**: Instance
-      // - **4**: ApsaraDB for MongoDB
+      // - **4**: ApsaraDB for MongoDB database
       //     *  **0**: Instance
-      // - **5**: ApsaraDB Tair (Redis OSS-Compatible)
+      // - **5**: Tair (Redis® OSS-Compatible) database
       //     *  **0**: Instance
       // - **6**: Container Registry
       //     *  **1**: Enterprise Edition
@@ -128,17 +128,17 @@ namespace Models
       //     *  **0**: Domain name
       // - **18**: Object Storage Service (OSS)
       //     *  **0**: Bucket
-      // - **19**: PolarDB
+      // - **19**: PolarDB cloud-native relational database
       //     *  **0**: Cluster
-      // - **20**: ApsaraDB for PostgreSQL
+      // - **20**: ApsaraDB RDS for PostgreSQL database
       //     *  **0**: Instance
-      // - **21**: Microservices Engine
+      // - **21**: Microservices DPI engine
       //     *  **0**: Cluster
       // - **22**: File Storage NAS
       //     *  **0**: File system
       // - **23**: Data Security Center
       //     *  **0**: Instance
-      // - **24**: Elastic IP Address (EIP)
+      // - **24**: Elastic IP Address
       //     *  **0**: Anycast EIP
       // - **25**: EIAM
       //     *  **0**: Instance
@@ -147,13 +147,13 @@ namespace Models
       // - **27**: Elasticsearch
       //     *  **0**: Instance
       shared_ptr<int32_t> assetSubType_ {};
-      // The asset type. Valid values:
+      // The type of the asset. Valid values:
       // 
-      // - **0**: ECS server
+      // - **0**: Elastic Compute Service (ECS) server
       // - **1**: load balancing
-      // - **3**: ApsaraDB RDS
-      // - **4**: ApsaraDB for MongoDB
-      // - **5**: ApsaraDB Tair (Redis OSS-Compatible)
+      // - **3**: ApsaraDB RDS database
+      // - **4**: ApsaraDB for MongoDB database
+      // - **5**: Tair (Redis® OSS-Compatible) database
       // - **6**: Container Registry
       // - **8**: Container Service for Kubernetes
       // - **9**: Virtual Private Cloud (VPC)
@@ -164,20 +164,20 @@ namespace Models
       // - **16**: Anti-DDoS
       // - **17**: Web Application Firewall (WAF)
       // - **18**: Object Storage Service (OSS)
-      // - **19**: PolarDB
-      // - **20**: ApsaraDB for PostgreSQL
-      // - **21**: Microservices Engine
+      // - **19**: PolarDB cloud-native relational database
+      // - **20**: ApsaraDB RDS for PostgreSQL database
+      // - **21**: Microservices DPI engine
       // - **22**: File Storage NAS
       // - **23**: Data Security Center
-      // - **24**: Elastic IP Address (EIP)
+      // - **24**: Elastic IP Address
       // - **25**: EIAM
       // - **26**: PolarDB-X
       // - **27**: Elasticsearch
       shared_ptr<int32_t> assetType_ {};
       // The server vendor. Valid values:
       // 
-      // - **0**: Alibaba Cloud
-      // - **1**: Off-cloud asset
+      // - **0**: Alibaba Cloud asset
+      // - **1**: Non-cloud asset
       // - **2**: IDC asset
       // - **3**, **4**, **5**, **7**: Other cloud assets
       // - **8**: Lightweight asset
@@ -241,11 +241,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether to filter properties that can be associated with other assets.
+    // Specifies whether to filter out the properties that can be associated with other assets.
     shared_ptr<bool> associatedDataOnly_ {};
     // The list of asset type information for cloud assets.
     shared_ptr<vector<ListCloudAssetSchemasRequest::CloudAssetTypes>> cloudAssetTypes_ {};
-    // The page number of the current page in paging queries. Default value: **1**.
+    // The page number of the current page in a paging query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The list of asset data names.
     shared_ptr<vector<string>> dataNames_ {};
@@ -253,8 +253,10 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of whitelist rules to display on each page in paging queries. Default value: **10**, which indicates that 10 whitelist rules are displayed on each page.
+    // The number of whitelist rules to return on each page in a paging query. Default value: **10**, which indicates that 10 whitelist rules are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

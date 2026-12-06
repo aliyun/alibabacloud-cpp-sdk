@@ -209,83 +209,83 @@ namespace Models
     protected:
       // The number of servers for Advanced Edition. Valid values:
       // 
-      // - **1-2000000000**: The value range.
-      // - **1**: The step size.
+      // - **1-2000000000**: Range.
+      // - **1**: Step size.
       shared_ptr<string> advancedCount_ {};
       // The anti-ransomware capacity. Valid values:
       // 
-      // - **1-9000000000**: The value range.
-      // - **10**: The step size.
+      // - **1-9000000000**: Range.
+      // - **10**: Step size.
       shared_ptr<string> antiRansomwareCapacity_ {};
-      // The Anti-ransomware service. Valid values:
+      // The anti-ransomware service. Valid values:
       // - **0**: Not activated.
       // - **1**: Activated.
       shared_ptr<int32_t> antiRansomwareService_ {};
       // The number of cores for Anti-virus Edition. Valid values:
       // 
-      // - **1-2000000000**: The value range.
-      // - **1**: The step size.
+      // - **1-2000000000**: Range.
+      // - **1**: Step size.
       shared_ptr<string> antiVirusCore_ {};
       // The number of cores for Ultimate Edition. Valid values:
       // 
-      // - **1-2000000000**: The value range.
-      // - **1**: The step size.
+      // - **1-2000000000**: Range.
+      // - **1**: Step size.
       shared_ptr<string> containerCore_ {};
       // The number of servers for Ultimate Edition. Valid values:
       // 
-      // - **1-2000000000**: The value range.
-      // - **1**: The step size.
+      // - **1-2000000000**: Range.
+      // - **1**: Step size.
       shared_ptr<string> containerCount_ {};
-      // The Cloud Security Posture Management (CSPM) scan quota. Valid values:
+      // The number of cloud platform configuration checks. Valid values:
       // 
-      // - **15000-9999999999**: The value range.
-      // - **55000**: The step size.
+      // - **15000-9999999999**: Range.
+      // - **55000**: Step size.
       shared_ptr<string> cspmCapacity_ {};
-      // The Cloud Security Posture Management (CSPM) instance authorization capacity.
+      // The instance authorization capacity for cloud platform configuration checks.
       shared_ptr<string> cspmInstanceCapacity_ {};
-      // The value range for the number of servers for Enterprise Edition. Valid values:
-      // - **Value**: 1-2000000000
-      // - **Step size**: 1
+      // The valid value range for the number of servers for Enterprise Edition. Valid values:
+      // - **Value**: 1-2000000000.
+      // - **Step size**: 1.
       shared_ptr<string> enterpriseCount_ {};
-      // The cloud honeypot quota. Valid values:
+      // The number of cloud honeypot licenses. Valid values:
       // 
-      // - **20-500**: The value range.
-      // - **1**: The step size.
+      // - **20-500**: Range.
+      // - **1**: Step size.
       shared_ptr<string> honeypotCapacity_ {};
-      // The image scan quota. Valid values:
+      // The number of image scan licenses. Valid values:
       // 
-      // - **1-200000**: The value range.
-      // - **20**: The step size.
+      // - **1-200000**: Range.
+      // - **20**: Step size.
       shared_ptr<string> imageScanCapacity_ {};
-      // The Application Protection quota. Valid values:
+      // The application protection quota. Valid values:
       // 
-      // - **1-100000000**: The value range.
-      // - **1**: The step size.
+      // - **1-100000000**: Range.
+      // - **1**: Step size.
       shared_ptr<string> raspCapacity_ {};
-      // The malicious file detection SDK quota. Valid values:
+      // The number of malicious file detection SDK licenses. Valid values:
       // 
-      // - **10-9999999999**: The value range.
-      // - **10**: The step size.
+      // - **10-9999999999**: Range.
+      // - **10**: Step size.
       shared_ptr<string> sdkCapacity_ {};
       // The log storage capacity. Valid values:
       // 
-      // - **1-600000000**: The value range.
-      // - **10**: The step size.
+      // - **1-600000000**: Range.
+      // - **10**: Step size.
       shared_ptr<string> slsCapacity_ {};
       // The threat analysis capacity. Valid values:
       // 
-      // - **1-9999999999**: The value range.
-      // - **1000**: The step size.
+      // - **1-9999999999**: Range.
+      // - **1000**: Step size.
       shared_ptr<string> threatAnalysisCapacity_ {};
-      // The log ingestion traffic for Cloud Threat Detection and Response (CTDR). Valid values:
+      // The log ingestion traffic for threat detection and response. Valid values:
       // 
-      // - **1-9999999999**: The value range.
-      // - **100**: The step size.
+      // - **1-9999999999**: Range.
+      // - **100**: Step size.
       shared_ptr<string> threatAnalysisFlow_ {};
-      // The web tamper-proofing authorization quota. Valid values:
+      // The number of web tamper-proofing authorizations. Valid values:
       // 
-      // - **1-9999**: The value range.
-      // - **1**: The step size.
+      // - **1-9999**: Range.
+      // - **1**: Step size.
       shared_ptr<string> webLockCapacity_ {};
     };
 
@@ -308,9 +308,9 @@ namespace Models
 
 
   protected:
-    // The instance authorization ranges.
+    // The instance authorization range.
     shared_ptr<GetInstanceAuthRangeResponseBody::InstanceAuthRange> instanceAuthRange_ {};
-    // The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

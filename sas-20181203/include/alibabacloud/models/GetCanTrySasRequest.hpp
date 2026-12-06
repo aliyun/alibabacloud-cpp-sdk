@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether the request is from the ECS console. Valid values:
+    // Specifies whether the request is initiated from the ECS console. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> fromEcs_ {};

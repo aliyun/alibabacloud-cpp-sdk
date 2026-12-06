@@ -84,9 +84,9 @@ namespace Models
       // The name of the custom policy.
       shared_ptr<string> policyShowName_ {};
       // The policy type of the custom check item rule. Valid values:
-      // - **STANDARD**: standard
-      // - **REQUIREMENT**: requirement
-      // - **SECTION**: section
+      // - **STANDARD**: standard policy
+      // - **REQUIREMENT**: requirement policy
+      // - **SECTION**: section policy
       shared_ptr<string> policyType_ {};
     };
 

@@ -200,12 +200,10 @@ namespace Models
       // The IP address of the repository.
       shared_ptr<string> registryHostIp_ {};
       // The type of the image repository. Valid values:
-      // 
-      // - **harbor**: Harbor environment.
-      // - **quay**: Quay environment.
+      // - **harbor**: harbor environment.
+      // - **quay**: quay environment.
       shared_ptr<string> registryType_ {};
       // The version of the image repository. Default value: **-**. Valid values:
-      // 
       // - **\-**: Default.
       // - **V1**: Version 1.0.
       // - **V2**: Version 2.0.

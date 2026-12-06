@@ -57,10 +57,10 @@ namespace Models
 
 
   protected:
-    // The name of the attestor.
+    // The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is "The parameter Name should not be empty."
     shared_ptr<string> name_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

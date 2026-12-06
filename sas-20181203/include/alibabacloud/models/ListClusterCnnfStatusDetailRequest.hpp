@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The list of cluster IDs.
+    // The list of cluster IDs. Note: This parameter is actually required. If it is not provided, the API returns an HTTP 400 error (Code: -101, Message: missing clusterIds).
     shared_ptr<vector<string>> clusterIds_ {};
   };
 

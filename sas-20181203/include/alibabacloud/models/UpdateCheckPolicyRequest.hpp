@@ -96,12 +96,14 @@ namespace Models
     // The name of the custom classification.
     shared_ptr<string> policyShowName_ {};
     // The policy classification type of the custom check item rule. Valid values:
-    // - **STANDARD**: Adds an associated standard.
-    // - **REQUIREMENT**: Adds an associated requirement.
-    // - **SECTION**: Adds an associated section.
+    // - **STANDARD**: Standard.
+    // - **REQUIREMENT**: Requirement.
+    // - **SECTION**: Section.
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
     // - **AISPM**: AI configuration management (AISPM).

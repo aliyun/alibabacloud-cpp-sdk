@@ -112,26 +112,26 @@ namespace Models
 
 
   protected:
-    // The defense mode. Valid values:
+    // The protection mode. Valid values:
     // 
-    // - **block**: Block.
-    // - **audit**: Alert.
+    // - **block**: block
+    // - **audit**: alerting
     // 
     // This parameter is required.
     shared_ptr<string> defenceMode_ {};
-    // The protection directories. Separate multiple directories with commas (,).
+    // Specifies the protected directory. Separate multiple directories with commas (,).
     // 
-    // The server automatically appends a forward slash (/) to the end of the directory path during storage. Use paths with a trailing slash to avoid matching inconsistencies.
+    // When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.
     // 
     // This parameter is required.
     shared_ptr<string> dir_ {};
-    // The directories that do not require web tamper-proofing protection (excluded directories).
-    // > This parameter is required when the protection mode **Mode** is set to **blacklist**.
+    // Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.
+    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
     shared_ptr<string> exclusiveDir_ {};
-    // The files that do not require web tamper-proofing protection (excluded files).
-    // > This parameter is required when the protection mode **Mode** is set to **blacklist**.
+    // Specifies the files for which web tamper-proofing protection is not required, which are excluded files.
+    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
     shared_ptr<string> exclusiveFile_ {};
-    // The file types that do not require web tamper-proofing protection (excluded file types). Separate multiple file types with semicolons (;). Valid values:
+    // Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -147,9 +147,9 @@ namespace Models
     // - gif
     // - png
     // 
-    // > This parameter is required when the protection mode **Mode** is set to **blacklist**.
+    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
     shared_ptr<string> exclusiveFileType_ {};
-    // The file types that require web tamper-proofing protection. Separate multiple file types with semicolons (;). Valid values:
+    // Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -165,22 +165,22 @@ namespace Models
     // - gif
     // - png
     // 
-    // > This parameter is required when the protection mode **Mode** is set to **whitelist**.
+    // > If the protection mode **Mode** is set to **whitelist**, you must configure this parameter.
     shared_ptr<string> inclusiveFileType_ {};
-    // The local backup path used to securely back up the protection directories.  
-    // The format of the protection directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. The following directory formats are provided for reference:
+    // Configures the local backup path to securely back up the protected directory.  
+    // The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
     //  - Linux server: /usr/local/aegis/bak
     //  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
     // 
     // This parameter is required.
     shared_ptr<string> localBackupDir_ {};
-    // The protection type. Valid values:
-    // - **whitelist**: Whitelist mode. Protects the specified protection directories and file types.
-    // - **blacklist**: Blacklist mode. Protects all subdirectories, file types, and specified files under the protection directories that are not excluded.
+    // Specifies the protection type. Valid values:
+    // - **whitelist**: whitelist mode. Protects the added protected directories and file types.
+    // - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
     // 
     // This parameter is required.
     shared_ptr<string> mode_ {};
-    // The UUID of the server that you want to protect.
+    // Specifies the UUID of the server to be protected.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

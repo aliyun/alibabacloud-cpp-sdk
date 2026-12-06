@@ -81,9 +81,9 @@ namespace Models
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
     // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
+    // Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
     shared_ptr<string> clusterId_ {};
-    // The language type of the request and response messages. Valid values:
+    // The language of the request and response messages. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};

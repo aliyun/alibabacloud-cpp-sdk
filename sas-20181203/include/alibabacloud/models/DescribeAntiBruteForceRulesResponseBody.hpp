@@ -120,17 +120,17 @@ namespace Models
 
 
       protected:
-        // The RDP interception mode. Valid values:
-        //   - **on**: enabled
-        //   - **off**: disabled.
+        // The blocking mode for RDP. Valid values:
+        //   - **on**: Enabled.
+        //   - **off**: Disabled.
         shared_ptr<string> rdp_ {};
-        // The SqlServer interception mode. Valid values:
-        //   - **on**: enabled
-        //   - **off**: disabled.
+        // The blocking mode for SQL Server. Valid values:
+        //   - **on**: Enabled.
+        //   - **off**: Disabled.
         shared_ptr<string> sqlServer_ {};
-        // The SSH interception mode. Valid values:
-        //   - **on**: enabled
-        //   - **off**: disabled.
+        // The blocking mode for SSH. Valid values:
+        //   - **on**: Enabled.
+        //   - **off**: Disabled.
         shared_ptr<string> ssh_ {};
       };
 
@@ -219,31 +219,31 @@ namespace Models
 
 
     protected:
-      // The UNIX timestamp when the brute-force attacks prevention rule was created. Unit: milliseconds.
+      // The UNIX timestamp when the rule against brute-force attacks was created. Unit: milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
-      // Indicates whether the current rule is the default rule. Valid values:
+      // Specifies whether the current rule is the default rule. Valid values:
       // - **true**: The rule is the default rule.
       // - **false**: The rule is not the default rule.
       // 
-      // > A brute-force attacks prevention rule that is configured as the default rule takes effect on all servers that do not have a prevention rule configured. See Settings for more information.
+      // > The rule against brute-force attacks set in Settings as the default rule applies to all servers to which no defense rules are added.
       shared_ptr<bool> defaultRule_ {};
-      // This parameter is deprecated and does not need to be specified.
+      // **[Deprecated]** This parameter is deprecated and can be ignored.
       shared_ptr<bool> enableSmartRule_ {};
-      // The threshold for the number of failed logon attempts that triggers the brute-force attacks prevention rule.
+      // The threshold for the number of failed logon attempts that triggers the defense rule against brute-force attacks.
       shared_ptr<int32_t> failCount_ {};
-      // The duration for which the attacker IP address is disabled after the brute-force attacks prevention rule is triggered. Unit: minutes.
+      // The period of time during which the IP address of the attacker is disabled after the defense rule against brute-force attacks takes effect. Unit: minutes.
       shared_ptr<int32_t> forbiddenTime_ {};
-      // The ID of the brute-force attacks prevention rule.
+      // The ID of the defense rule against brute-force attacks.
       shared_ptr<int64_t> id_ {};
-      // The number of servers to which the brute-force attacks prevention rule is applied.
+      // The number of servers configured with the defense rule against brute-force attacks.
       shared_ptr<int32_t> machineCount_ {};
-      // The name of the brute-force attacks prevention rule.
+      // The name of the defense rule against brute-force attacks.
       shared_ptr<string> name_ {};
-      // The protocol types that the brute-force attacks prevention rule supports for interception.
+      // The protocol types that the rule against brute-force attacks supports blocking.
       shared_ptr<Rules::ProtocolType> protocolType_ {};
-      // The time threshold within which the brute-force attacks prevention rule takes effect. Unit: minutes. For example, if **Span** is set to 10, the brute-force attacks prevention rule is triggered and blocks logon attempts for the specified duration when the number of failed logon attempts within 10 minutes exceeds the settings threshold.
+      // The time threshold for the defense rule against brute-force attacks to take effect. Unit: minutes. For example, if **span** is 10, it indicates that if the number of failed logon attempts exceeds the threshold in Settings within 10 minutes, the rule against brute-force attacks takes effect and blocks logons for the specified period of time.
       shared_ptr<int32_t> span_ {};
-      // The list of UUIDs of the servers to which the brute-force attacks prevention rule is applied.
+      // The list of UUIDs of the servers configured with the defense rule against brute-force attacks.
       shared_ptr<vector<string>> uuidList_ {};
     };
 
@@ -303,13 +303,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paged query. This parameter is used for paging.
+      // The number of entries displayed on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query. This parameter is used for paging.
+      // The current page number during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page in a paged query. This parameter is used for paging.
+      // The maximum number of entries displayed per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of brute-force attacks prevention rules that have been created.
+      // The total number of created rules against brute-force attacks.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -341,11 +341,11 @@ namespace Models
 
 
   protected:
-    // The pagination information of the query result.
+    // The pagination information of the query results.
     shared_ptr<DescribeAntiBruteForceRulesResponseBody::PageInfo> pageInfo_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The details of brute-force attacks prevention rules.
+    // The list of details of rules against brute-force attacks.
     shared_ptr<vector<DescribeAntiBruteForceRulesResponseBody::Rules>> rules_ {};
   };
 

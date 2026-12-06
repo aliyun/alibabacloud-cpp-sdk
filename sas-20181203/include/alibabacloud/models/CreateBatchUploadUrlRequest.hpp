@@ -51,18 +51,13 @@ namespace Models
 
 
   protected:
-    // The identifiers of files. Only MD5 hash values are supported.
+    // The list of file MD5 hashes.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> md5List_ {};
-    // The type of the file. Valid values:
+    // The file type. Valid values:
     // 
-    // *   **0**: unknown file
-    // *   **1**: binary file
-    // *   **2**: webshell file
-    // *   **4**: script file
-    // 
-    // > If you do not know the type of the file, set this parameter to **0**.
+    // - **0**: Unknown file type.
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

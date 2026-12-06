@@ -110,7 +110,7 @@ namespace Models
     protected:
       // The ID of the backup client.
       // 
-      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> clientId_ {};
@@ -126,22 +126,22 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> regionId_ {};
-      // The ID of the snapshot to be deleted.
-      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+      // The ID of the snapshot to delete.
+      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> snapshotId_ {};
       // The type of the data source. Valid values:
       // 
-      // - **ECS_FILE**: backup snapshots of ECS files
-      // - **OSS**: backup snapshots of Alibaba Cloud OSS
-      // - **NAS**: backup snapshots of Alibaba Cloud NAS
-      // - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
+      // - **ECS_FILE**: backup snapshots of ECS files.
+      // - **OSS**: backup snapshots of Alibaba Cloud OSS.
+      // - **NAS**: backup snapshots of Alibaba Cloud NAS.
+      // - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
       // 
       // This parameter is required.
       shared_ptr<string> sourceType_ {};
       // The ID of the backup vault for the restoration task.
-      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+      // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> vaultId_ {};

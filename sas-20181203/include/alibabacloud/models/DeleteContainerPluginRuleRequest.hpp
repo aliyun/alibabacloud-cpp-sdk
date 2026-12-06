@@ -53,7 +53,7 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The ID of the rule. You can call the addContainerWebDefenseRule operation to obtain the rule ID.
+    // The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.
     // 
     // This parameter is required.
     shared_ptr<int32_t> ruleId_ {};

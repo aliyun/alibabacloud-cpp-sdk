@@ -82,7 +82,7 @@ namespace Models
     protected:
       // The number of automatically scanned database instances.
       shared_ptr<string> automaticCount_ {};
-      // The region ID of the database instance.
+      // The ID of the region where the database instance resides.
       shared_ptr<string> regionId_ {};
     };
 

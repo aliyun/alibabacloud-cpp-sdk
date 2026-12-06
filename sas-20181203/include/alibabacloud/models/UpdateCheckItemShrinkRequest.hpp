@@ -164,29 +164,31 @@ namespace Models
     // The help information of the check item.
     shared_ptr<string> assistInfoShrink_ {};
     // The ID of the custom check item to be updated.
-    // > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
+    // > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
-    // The definition rule of the custom check item.
+    // The definition rules of the custom check item.
     shared_ptr<string> checkRule_ {};
     // The name of the custom check item.
     shared_ptr<string> checkShowName_ {};
     // The description of the check item.
     shared_ptr<string> descriptionShrink_ {};
     // The asset subtype of the cloud service.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
     shared_ptr<string> instanceSubType_ {};
     // The asset type of the cloud service.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
     shared_ptr<string> instanceType_ {};
-    // The remark.
+    // The remarks.
     shared_ptr<string> remark_ {};
+    // The ID of the resource directory member account (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the check item. Valid values:
-    // - **HIGH**: High-risk.
-    // - **MEDIUM**: Medium-risk.
-    // - **LOW**: Low-risk.
+    // - **HIGH**: High.
+    // - **MEDIUM**: Medium.
+    // - **LOW**: Low.
     shared_ptr<string> riskLevel_ {};
     // The array of section IDs associated with the check item.
     shared_ptr<vector<int64_t>> sectionIds_ {};
@@ -196,11 +198,11 @@ namespace Models
     // - **EDIT**: Editing.
     // - **RELEASE**: Published.
     // 
-    // > - Changing the status from **RELEASE** to **EDIT** clears all history records.
-    // > - Only check items in the **RELEASE** status can be used for checks.
+    // > - Changing the status from **Published** to **Editing** purges all historical records.
+    // > - Only check items in the **Published** state can be used for checks.
     shared_ptr<string> status_ {};
     // The cloud asset vendor.
-    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
+    // > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to query the available vendors.
     shared_ptr<string> vendor_ {};
   };
 

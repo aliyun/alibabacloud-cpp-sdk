@@ -68,12 +68,12 @@ namespace Models
   protected:
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The Alibaba Cloud account ID of the member account in the resource directory for multi-account security management.
+    // The Alibaba Cloud account ID of the member account for multi-account security management.
     shared_ptr<string> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source that you want to query.
+    // The IP address of the access source to query.
     shared_ptr<string> sourceIp_ {};
   };
 

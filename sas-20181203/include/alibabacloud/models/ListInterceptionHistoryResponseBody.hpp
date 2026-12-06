@@ -394,13 +394,14 @@ namespace Models
       // The ID of the alert.
       shared_ptr<int64_t> id_ {};
       // The alert name.
+      // >Notice: The actual data type of this field is String.</notice>
       shared_ptr<int64_t> interceptionName_ {};
-      // The processing type. Valid values:
+      // The action type. Valid values:
       // 
-      // - **0**: monitor
-      // - **1**: block
-      // - **2**: alert
-      // - **3**: allow
+      // - **0**: Monitor
+      // - **1**: Block
+      // - **2**: Alert
+      // - **3**: Allow
       shared_ptr<int32_t> interceptionType_ {};
       // The timestamp of the last occurrence on the current day.
       shared_ptr<int64_t> lastTime_ {};
@@ -412,12 +413,12 @@ namespace Models
       shared_ptr<string> realDstNamespace_ {};
       // The destination pod.
       shared_ptr<string> realDstPodName_ {};
-      // The actual processing type that is matched. Valid values:
+      // The actual action type that is triggered. Valid values:
       // 
-      // - **0**: monitor
-      // - **1**: block
-      // - **2**: alert
-      // - **3**: allow
+      // - **0**: Monitor
+      // - **1**: Block
+      // - **2**: Alert
+      // - **3**: Allow
       shared_ptr<int32_t> realInterceptionType_ {};
       // The name of the source application.
       shared_ptr<string> realSrcAppName_ {};
@@ -429,11 +430,11 @@ namespace Models
       shared_ptr<string> realSrcPodName_ {};
       // The risk level. Valid values:
       // 
-      // - **-1**: unknown
-      // - **0**: none
-      // - **1**: low
-      // - **2**: medium
-      // - **3**: high
+      // - **-1**: Unknown
+      // - **0**: None
+      // - **1**: Low
+      // - **2**: Medium
+      // - **3**: High
       shared_ptr<int64_t> riskLevel_ {};
       // The ID of the corresponding rule.
       shared_ptr<int64_t> ruleId_ {};
@@ -447,10 +448,10 @@ namespace Models
       shared_ptr<string> srcRuleTargetName_ {};
       // The processing status. Valid values:
       // 
-      // - **0**: unhandled
-      // - **1**: handled
-      // - **2**: manually handled
-      // - **3**: ignored
+      // - **0**: Unhandled
+      // - **1**: Handled
+      // - **2**: Manually handled
+      // - **3**: Ignored
       shared_ptr<int64_t> status_ {};
       // The number of attempts.
       shared_ptr<int32_t> tryCount_ {};

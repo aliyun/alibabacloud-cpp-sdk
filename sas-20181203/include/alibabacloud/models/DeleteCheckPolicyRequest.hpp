@@ -65,12 +65,14 @@ namespace Models
     // This parameter is required.
     shared_ptr<vector<int64_t>> policyIds_ {};
     // The policy type of the custom check item rule. Valid values:
-    // - **STANDARD**: standard
-    // - **REQUIREMENT**: requirement
-    // - **SECTION**: section
+    // - **STANDARD**: standard policy
+    // - **REQUIREMENT**: requirement policy
+    // - **SECTION**: section policy
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

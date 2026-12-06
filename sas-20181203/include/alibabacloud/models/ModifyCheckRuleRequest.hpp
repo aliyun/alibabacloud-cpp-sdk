@@ -214,30 +214,32 @@ namespace Models
 
 
   protected:
-    // The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
+    // The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.
     shared_ptr<vector<ModifyCheckRuleRequest::AddInstanceList>> addInstanceList_ {};
-    // The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
+    // The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.
     shared_ptr<vector<ModifyCheckRuleRequest::DeleteInstanceList>> deleteInstanceList_ {};
-    // The whitelist effective end time.
+    // The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
     shared_ptr<int64_t> effectEndTime_ {};
-    // The whitelist effective start time.
+    // The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
     shared_ptr<int64_t> effectStartTime_ {};
     // The whitelist effective mode.
     shared_ptr<string> effectType_ {};
     // The remark.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
-    // > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
+    // > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};
     // The rule type. Default value: **WHITE**. Valid values:
-    // - **WHITE**: Whitelist.
+    // - **WHITE**: Adds to the whitelist.
     shared_ptr<string> ruleType_ {};
-    // The effective scope of the rule. Valid values:
-    // - **INSTNACE**: Instance.
-    // - **ITEM**: Check item.
+    // The effective scope of the modified rule:
+    // - **INSTNACE**: instance.
+    // - **ITEM**: check item.
     shared_ptr<string> scopeType_ {};
   };
 

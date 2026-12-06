@@ -58,13 +58,13 @@ namespace Models
 
   protected:
     // The source of the data request. Default value: **aqs**. Valid values:
-    // - **sas**: The data request comes from Security Center.
-    // - **aqs**: The data request comes from Server Guard.
+    // - **sas**: The data request source is Security Center.
+    // - **aqs**: The data request source is Server Guard.
     shared_ptr<string> from_ {};
     // The ID of the asset group to query.
-    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
+    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> groupId_ {};
-    // The asset name or public IP address.
+    // The name or public IP address of the asset.
     shared_ptr<string> remark_ {};
   };
 

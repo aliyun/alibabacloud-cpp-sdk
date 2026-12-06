@@ -80,10 +80,10 @@ namespace Models
 
 
   protected:
-    // The language parameter.
+    // The language.
     shared_ptr<string> lang_ {};
-    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
-    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data statistics type. Valid values:
     // - **user**: The top 5 over-authorized users.
@@ -91,9 +91,9 @@ namespace Models
     // - **instance**: The top 5 risky cloud services.
     // - **host**: The top 5 servers with baseline risks.
     shared_ptr<string> statisticType_ {};
-    // The task sources.
+    // The task source.
     shared_ptr<vector<string>> taskSources_ {};
-    // The list of cloud providers.
+    // The list of cloud service providers.
     shared_ptr<vector<string>> vendors_ {};
   };
 

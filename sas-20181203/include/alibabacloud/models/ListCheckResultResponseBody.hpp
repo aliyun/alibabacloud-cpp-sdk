@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page during paging for a paged query.
+      // The number of entries returned on the current page for a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page returned during paging for a paged query.
+      // The page number of the current page for a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page during paging for a paged query.
+      // The maximum number of entries per page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -436,55 +436,55 @@ namespace Models
       //  - **CUSTOM**: Custom.
       //  - **SYSTEM**: Predefined by the Threat Detection Service platform.
       shared_ptr<string> checkType_ {};
-      // The time of the first check.
+      // The timestamp of the first check, in milliseconds.
       shared_ptr<int64_t> firstCheckTime_ {};
       // The asset subtype of the cloud service. Valid values:
       // 
-      // - When **InstanceType** is set to **ECS**, valid values are:
+      // - If **InstanceType** is set to **ECS**, valid values are:
       //     - **INSTANCE**
       //     - **DISK**
       //     - **SECURITY_GROUP**
-      // - When **InstanceType** is set to **ACR**, valid values are:
+      // - If **InstanceType** is set to **ACR**, valid values are:
       //     - **REPOSITORY_ENTERPRISE**
       //     - **REPOSITORY_PERSON**
-      // - When **InstanceType** is set to **RAM**, valid values are:
+      // - If **InstanceType** is set to **RAM**, valid values are:
       //     - **ALIAS**
       //     - **USER**
       //     - **POLICY**
       //     - **GROUP**
-      // - When **InstanceType** is set to **WAF**, valid values are:
+      // - If **InstanceType** is set to **WAF**, valid values are:
       //     - **DOMAIN**
-      // - When **InstanceType** is set to other values, valid values are:
+      // - If **InstanceType** is set to other values, valid values are:
       //     - **INSTANCE**
       shared_ptr<string> instanceSubType_ {};
       // The asset types of the cloud services. Valid values:
       // 
-      // - **ECS**: cloud server.
+      // - **ECS**: Elastic Compute Service (ECS) server.
       // - **SLB**: load balancing.
       // - **RDS**: RDS database.
       // - **MONGODB**: MongoDB database.
       // - **KVSTORE**: Redis database.
-      // - **ACR**: ACR.
-      // - **CSK**: CSK.
-      // - **VPC**: VPC.
+      // - **ACR**: Container Registry.
+      // - **CSK**: Container Service for Kubernetes.
+      // - **VPC**: Virtual Private Cloud (VPC).
       // - **ACTIONTRAIL**: ActionTrail.
-      // - **CDN**: CDN.
-      // - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+      // - **CDN**: Content Delivery Network (CDN).
+      // - **CAS**: Certificate Management Service.
       // - **RDC**: Apsara Devops.
-      // - **RAM**: RAM.
-      // - **DDOS**: distributed deny service.
-      // - **WAF**: WAF.
-      // - **OSS**: access control.
+      // - **RAM**: Resource Access Management (RAM).
+      // - **DDOS**: distributed deny of service.
+      // - **WAF**: Web Application Firewall (WAF).
+      // - **OSS**: Object Storage Service (OSS).
       // - **POLARDB**: PolarDB.
       // - **POSTGRESQL**: PostgreSQL.
-      // - **MSE**: MSE.
-      // - **NAS**: NAS.
-      // - **SDDP**: SDDP.
-      // - **EIP**: EIP.
+      // - **MSE**: Microservices Engine (MSE).
+      // - **NAS**: File Storage NAS.
+      // - **SDDP**: Data Security Center.
+      // - **EIP**: Elastic IP Address (EIP).
       shared_ptr<string> instanceType_ {};
-      // The timestamp of the last check. Unit: milliseconds.
+      // The timestamp of the latest check, in milliseconds.
       shared_ptr<int64_t> lastCheckTime_ {};
-      // Specifies whether remediation is supported. Valid values:
+      // Specifies whether repair is supported. Valid values:
       // - **SUPPORT_REPAIR**: Supported.
       // - **NOT_SUPPORT_REPAIR**: Not supported.
       shared_ptr<string> operationType_ {};
@@ -509,7 +509,7 @@ namespace Models
       shared_ptr<string> taskId_ {};
       // Specifies whether the check depends on the TRIAL permission.
       shared_ptr<bool> trialPermission_ {};
-      // Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
+      // Specifies whether the check item requires enabling ActionTrail data delivery for more than 30 days to build a behavior baseline. Valid values:
       // - **1**: Required.
       // - **0**: Not required.
       shared_ptr<int32_t> trialPermissionType_ {};
@@ -549,7 +549,7 @@ namespace Models
   protected:
     // The list of check item information.
     shared_ptr<vector<ListCheckResultResponseBody::Checks>> checks_ {};
-    // The paging information for a paged query.
+    // The page information for a paging query.
     shared_ptr<ListCheckResultResponseBody::PageInfo> pageInfo_ {};
     // The unique identifier generated by Alibaba Cloud for the request.
     shared_ptr<string> requestId_ {};

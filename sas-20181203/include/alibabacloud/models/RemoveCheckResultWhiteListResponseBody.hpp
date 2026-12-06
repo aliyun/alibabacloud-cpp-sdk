@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The result code of the request. A value of 200 indicates success.
+    // The status code of the request. A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The additional information.
     shared_ptr<string> message_ {};

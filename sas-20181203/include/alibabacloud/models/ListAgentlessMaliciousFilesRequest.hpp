@@ -143,29 +143,29 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paged query. This parameter is used for paging.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the alert has been handled. Valid values:
+    // Specifies whether the alert is handled. Valid values:
     // 
-    // - Y: handled
-    // - N: not handled
+    // - Y: Handled.
+    // - N: Unhandled.
     shared_ptr<string> dealed_ {};
     // The event ID.
     shared_ptr<int64_t> eventId_ {};
     // The name of the malicious file to query.
-    // > Fuzzy match is supported.
+    // > Fuzzy search is supported.
     shared_ptr<string> fuzzyMaliciousName_ {};
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The severity levels. Separate multiple values with commas (,). Valid values:
+    // The urgency levels. Separate multiple values with commas (,). Valid values:
     // 
-    // - serious: urgent
-    // - suspicious: suspicious
-    // - remind: reminder
+    // - serious: Urgent.
+    // - suspicious: Suspicious.
+    // - remind: Reminder.
     shared_ptr<string> levels_ {};
     // The MD5 hash of the malicious file.
     shared_ptr<string> maliciousMd5_ {};
@@ -173,25 +173,25 @@ namespace Models
     // 
     // If Lang is set to zh, valid values:
     // 
-    // - WebShell: WebShell
-    // - 恶意软件: malware
-    // - 恶意脚本: malicious script
+    // - WebShell: WebShell.
+    // - 恶意软件: Malicious software.
+    // - 恶意脚本: Malicious script.
     // 
     // If Lang is set to en, valid values:
     // 
-    // - WebShell: WebShell
-    // - Malicious Software: malware
-    // - Malicious Script: malicious script
+    // - WebShell: WebShell.
+    // - Malicious Software: Malicious software.
+    // - Malicious Script: Malicious script.
     shared_ptr<string> maliciousType_ {};
-    // The maximum number of entries to return per page in a paged query.
+    // The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
-    // The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
+    // The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.
     shared_ptr<string> remark_ {};
-    // The file sources.
+    // The source of the file.
     shared_ptr<vector<string>> scanRange_ {};
-    // The unique identifier of the asset.
+    // The UUID of the asset.
     shared_ptr<string> uuid_ {};
   };
 

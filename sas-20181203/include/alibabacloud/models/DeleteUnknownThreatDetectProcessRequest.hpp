@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The list of process IDs.
+    // The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!
     shared_ptr<vector<string>> processIdList_ {};
   };
 

@@ -206,14 +206,14 @@ namespace Models
   protected:
     // The action type. Valid values:
     // 
-    // - **0**: Add to allowlist
-    // - **1**: Add to blocklist
+    // - **0**: allowlist
+    // - **1**: blocklist
     // 
     // This parameter is required.
     shared_ptr<int32_t> actionType_ {};
     // The command line.
     shared_ptr<string> cmdline_ {};
-    // The traffic direction for standard IP rules (when Type is set to 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
+    // The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
     shared_ptr<string> direction_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
@@ -227,7 +227,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The new file path for the renamed file.
+    // The new file path for file renaming.
     shared_ptr<string> newFilePath_ {};
     // The parent command line.
     shared_ptr<string> parentCmdline_ {};
@@ -237,9 +237,9 @@ namespace Models
     // 
     // - **windows**: Windows
     // - **linux**: Linux
-    // - **all**: All
+    // - **all**: all
     shared_ptr<string> platform_ {};
-    // The port number. **[Deprecated]**
+    // The port number. This parameter is deprecated.
     shared_ptr<int32_t> port_ {};
     // The port number. Valid values: **1** to **65535**.
     shared_ptr<string> portStr_ {};
@@ -249,23 +249,23 @@ namespace Models
     shared_ptr<string> registryContent_ {};
     // The registry key.
     shared_ptr<string> registryKey_ {};
-    // Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
+    // Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
     // 
-    // - **add**: Added by default.
-    // - **del**: Not added by default.
+    // - **add**: add by default
+    // - **del**: do not add by default
     shared_ptr<string> targetDefault_ {};
     // The rule type. Valid values:
     // 
-    // - **1**: Process hash
-    // - **2**: Command line
-    // - **3**: Process network
-    // - **4**: File read and write
-    // - **5**: Registry operation
-    // - **6**: Dynamic-link library loading
-    // - **7**: File renaming
-    // - **8**: Network domain name
-    // - **9**: Network IP address
-    // - **10**: File path
+    // - **1**: process hash
+    // - **2**: command line
+    // - **3**: process network
+    // - **4**: file read and write
+    // - **5**: registry operation
+    // - **6**: dynamic-link library loading
+    // - **7**: file renaming
+    // - **8**: network domain name
+    // - **9**: network IP address
+    // - **10**: file path
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

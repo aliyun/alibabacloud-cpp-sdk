@@ -116,7 +116,7 @@ namespace Models
     protected:
       // The instance ID of the policy in the cluster.
       // 
-      // >Notice: This parameter is not required when you create a policy.
+      // >Notice: This parameter is not required during creation.
       shared_ptr<string> ackPolicyInstanceId_ {};
       // Specifies whether all namespaces are included. Valid values:
       // 
@@ -124,11 +124,11 @@ namespace Models
       // - **0**: No.
       shared_ptr<int32_t> allNamespace_ {};
       // The ID of the cluster included in the policy.
-      // >You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
       // The list of namespaces.
       // 
-      // >Notice: This parameter takes effect only when AllNamespace is set to 0.
+      // >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
       shared_ptr<vector<string>> namespaceList_ {};
     };
 
@@ -269,10 +269,10 @@ namespace Models
 
         protected:
           // The vulnerability ID.
-          // >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> id_ {};
           // The vulnerability name.
-          // >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -374,10 +374,10 @@ namespace Models
 
         protected:
           // The ID of the sensitive file type.
-          // >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> id_ {};
           // The name of the sensitive file type.
-          // >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -468,10 +468,10 @@ namespace Models
 
         protected:
           // The ID of the malicious sample.
-          // >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> id_ {};
           // The name of the malicious sample.
-          // >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -562,10 +562,10 @@ namespace Models
 
         protected:
           // The ID of the risky image build command type.
-          // >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> id_ {};
           // The name of the risky image build command type.
-          // >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -656,10 +656,10 @@ namespace Models
 
         protected:
           // The ID of the baseline check item.
-          // >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
+          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
           shared_ptr<string> id_ {};
           // The name of the baseline check item.
-          // >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
+          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
           shared_ptr<string> name_ {};
         };
 
@@ -892,14 +892,14 @@ namespace Models
     // The list of policy scopes.
     shared_ptr<vector<CreateOpaStrategyNewRequest::Scopes>> scopes_ {};
     // The policy ID.
-    // >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     // 
-    // <notice>This parameter does not take effect when you create a policy.
+    // <notice>This parameter does not take effect when you create a policy.</notice>
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
     // The policy template ID.
-    // >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
     // Specifies whether the policy supports unscanned images. Valid values:
     // 

@@ -57,10 +57,12 @@ namespace Models
 
 
   protected:
-    // The name of the binary security policy.
+    // The name of the binary policy.
+    // 
+    // This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
     shared_ptr<string> name_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

@@ -79,9 +79,9 @@ namespace Models
 
 
     protected:
-      // The ID of the server.
+      // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
-      // The ID of the installation task.
+      // The ID of the agent installation task.
       shared_ptr<int64_t> recordId_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // An array that consists of the returned results.
+    // The installation results of the agent.
     shared_ptr<vector<OperateAgentClientInstallResponseBody::AegisCelintInstallResposeList>> aegisCelintInstallResposeList_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

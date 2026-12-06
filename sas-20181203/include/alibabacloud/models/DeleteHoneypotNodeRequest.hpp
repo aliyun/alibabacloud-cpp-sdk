@@ -48,12 +48,13 @@ namespace Models
 
 
   protected:
-    // The language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     shared_ptr<string> lang_ {};
-    // The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the ID.
+    // The ID of the management node.
+    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};

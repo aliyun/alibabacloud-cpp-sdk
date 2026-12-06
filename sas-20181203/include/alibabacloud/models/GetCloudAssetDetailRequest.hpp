@@ -78,7 +78,7 @@ namespace Models
     protected:
       // The instance ID of the cloud asset.
       shared_ptr<string> instanceId_ {};
-      // The region where the cloud asset resides.
+      // The region where the cloud asset is located.
       // > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
       shared_ptr<string> regionId_ {};
     };
@@ -123,46 +123,48 @@ namespace Models
 
 
   protected:
-    // The subtype of the cloud service.
+    // The subtype of the cloud asset.
     shared_ptr<int32_t> assetSubType_ {};
     // The type of the cloud asset. Valid values:
     // 
-    // - **0**: Elastic Compute Service (ECS) server.
-    // - **1**: Server Load Balancer (SLB).
-    // - **3**: ApsaraDB RDS.
-    // - **4**: ApsaraDB for MongoDB.
-    // - **5**: Tair (Redis® OSS-Compatible).
-    // - **6**: Container Registry.
-    // - **8**: Container Service for Kubernetes.
-    // - **9**: Virtual Private Cloud (VPC).
-    // - **11**: ActionTrail.
-    // - **12**: Content Delivery Network (CDN).
-    // - **13**: Certificate Management Service.
-    // - **14**: Yunxiao.
-    // - **15**: Resource Access Management (RAM).
-    // - **16**: Anti-DDoS.
-    // - **17**: Web Application Firewall (WAF).
-    // - **18**: Object Storage Service (OSS).
-    // - **19**: PolarDB.
-    // - **20**: ApsaraDB RDS for PostgreSQL.
-    // - **21**: Microservices Engine.
-    // - **22**: Apsara File Storage NAS.
-    // - **23**: Data Security Center.
-    // - **24**: Elastic IP Address (EIP).
-    // - **25**: IDaaS EIAM.
-    // - **26**: PolarDB-X.
-    // - **27**: Elasticsearch.
+    // - **0**: Elastic Compute Service (ECS) server
+    // - **1**: load balancing
+    // - **3**: ApsaraDB RDS database
+    // - **4**: ApsaraDB for MongoDB database
+    // - **5**: Tair (Redis® OSS-Compatible) database
+    // - **6**: Container Registry
+    // - **8**: Container Service for Kubernetes (ACK)
+    // - **9**: Virtual Private Cloud (VPC)
+    // - **11**: ActionTrail
+    // - **12**: Content Delivery Network (CDN)
+    // - **13**: Certificate Management Service
+    // - **14**: Yunxiao
+    // - **15**: Resource Access Management (RAM)
+    // - **16**: Anti-DDoS
+    // - **17**: Web Application Firewall (WAF)
+    // - **18**: Object Storage Service (OSS)
+    // - **19**: PolarDB cloud-native relational database
+    // - **20**: ApsaraDB RDS for PostgreSQL database
+    // - **21**: Microservices DPI engine
+    // - **22**: Apsara File Storage NAS
+    // - **23**: Data Security Center (DSC)
+    // - **24**: Elastic IP Address (EIP)
+    // - **25**: Identity as a Service (IDaaS) EIAM
+    // - **26**: PolarDB-X
+    // - **27**: Elasticsearch
     shared_ptr<int32_t> assetType_ {};
     // The list of detailed asset information.
     shared_ptr<vector<GetCloudAssetDetailRequest::CloudAssetInstances>> cloudAssetInstances_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The vendor of the cloud asset. Valid values:
     // 
-    // - **0**: Alibaba Cloud asset.
-    // - **1**: Non-Alibaba Cloud asset.
-    // - **2**: IDC asset.
-    // - **3**, **4**, **5**, and **7**: Other cloud asset.
-    // - **8**: Simple Application Server.
+    // - **0**: Alibaba Cloud assets
+    // - **1**: Non-cloud assets
+    // - **2**: IDC assets
+    // - **3**, **4**, **5**, and **7**: Other cloud assets
+    // - **8**: Simple Application Server
     shared_ptr<int32_t> vendor_ {};
   };
 

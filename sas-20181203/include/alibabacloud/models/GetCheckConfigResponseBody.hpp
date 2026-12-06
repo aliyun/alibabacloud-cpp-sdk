@@ -127,9 +127,9 @@ namespace Models
       shared_ptr<string> status_ {};
       // The type of the check item. Valid values:
       // 
-      // - **RISK**: Cloud service configuration management.
-      // - **IDENTITY_PERMISSION**: Identity and permission management.
-      // - **COMPLIANCE**: Compliance.
+      // - **RISK**: cloud service configuration management
+      // - **IDENTITY_PERMISSION**: identity and permission management
+      // - **COMPLIANCE**: compliance
       shared_ptr<string> type_ {};
     };
 
@@ -304,11 +304,11 @@ namespace Models
   protected:
     // The policy ID.
     shared_ptr<string> configId_ {};
-    // The periodic check time.
+    // The days of the week for periodic checks.
     shared_ptr<vector<int32_t>> cycleDays_ {};
-    // The list of days when the policy cycle is monthly.
+    // The list of days of the month when the policy cycle is monthly.
     shared_ptr<vector<int32_t>> daysOfMonth_ {};
-    // Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:
+    // Specifies whether to enable checks by default when new check items are added to the selected regulations. Valid values:
     // 
     // - **true**: Enabled.
     // - **false**: Disabled.
@@ -318,22 +318,22 @@ namespace Models
     // - **true**: Enabled.
     // - **false**: Disabled.
     shared_ptr<bool> enableAutoCheck_ {};
-    // The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.
+    // The end time of the check period, indicating the hour of the day. The start time and end time of the query can only be selected from the following time intervals:
     // 
     // - **0 to 6**: When the start time is 0, the end time must be set to 6 on the same day.
     // - **6 to 12**: When the start time is 6, the end time must be set to 12 on the same day.
     // - **12 to 18**: When the start time is 12, the end time must be set to 18 on the same day.
-    // - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. The unit is hours (h).
+    // - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. Unit: hours.
     shared_ptr<int32_t> endTime_ {};
     // The end time of policy execution.
     shared_ptr<int32_t> endTimeSeconds_ {};
-    // Indicates whether the requested ConfigId has a corresponding policy.
+    // Indicates whether a policy corresponding to the requested ConfigId exists.
     shared_ptr<bool> exists_ {};
     // The frequency type. Valid values:
-    // - DAILY: Daily.
-    // - WEEKLY: Weekly.
-    // - MONTHLY: Monthly.
-    // - 6HOURLY: Every 6 hours.
+    // - DAILY: daily
+    // - WEEKLY: weekly
+    // - MONTHLY: monthly
+    // - 6HOURLY: every 6 hours
     shared_ptr<string> frequency_ {};
     // Indicates whether the policy is the default policy.
     shared_ptr<bool> isDefault_ {};
@@ -343,7 +343,7 @@ namespace Models
     shared_ptr<vector<GetCheckConfigResponseBody::SelectedChecks>> selectedChecks_ {};
     // The list of check item information.
     shared_ptr<vector<GetCheckConfigResponseBody::Standards>> standards_ {};
-    // The start time of the check time period, which indicates the hour of the day. The unit is hours (h).
+    // The start time of the check period, indicating the hour of the day. Unit: hours.
     shared_ptr<int32_t> startTime_ {};
     // The start time of policy execution.
     shared_ptr<int32_t> startTimeSeconds_ {};

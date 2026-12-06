@@ -160,16 +160,18 @@ namespace Models
   protected:
     // The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
     shared_ptr<int64_t> checkId_ {};
-    // The page number of the current page returned for a paged query during paging.
+    // The page number of the current page displayed during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The end time of the query based on the task completion time. Unit: milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+    // The instance ID of the asset filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
     shared_ptr<string> instanceId_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
     // Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.
     shared_ptr<bool> realtime_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.
     shared_ptr<string> serviceName_ {};
@@ -181,12 +183,12 @@ namespace Models
     shared_ptr<vector<string>> taskIds_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};
-    // The task types. Valid values:
+    // The task type. Valid values:
     // - CHECK_ALL: Full check.
-    // - CHECK_POLICY: Checks executed based on the check items in the configured policy.
-    // - CHECK_SCHEDULE: Scheduled checks.
-    // - CHECK_ITEM: Checks based on specified check items.
-    // - CHECK_INSTANCE: Checks based on specified check items and instances.
+    // - CHECK_POLICY: Check executed based on the check items of the configured policy.
+    // - CHECK_SCHEDULE: Scheduled check.
+    // - CHECK_ITEM: Check executed based on specified check items.
+    // - CHECK_INSTANCE: Check executed based on specified check items and instances.
     shared_ptr<vector<string>> taskTypes_ {};
   };
 

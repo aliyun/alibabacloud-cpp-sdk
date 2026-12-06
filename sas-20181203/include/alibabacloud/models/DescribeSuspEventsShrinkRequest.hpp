@@ -381,7 +381,7 @@ namespace Models
     // 
     // > To query the exception event information of a single alert event, you must provide the unique ID of the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the ID.
     shared_ptr<string> alarmUniqueInfo_ {};
-    // The list of asset types.
+    // The collection of asset types.
     shared_ptr<vector<string>> assetsTypeList_ {};
     // The ID of the cluster for which you want to query alert events.
     shared_ptr<string> clusterId_ {};
@@ -402,7 +402,7 @@ namespace Models
     shared_ptr<string> containerFieldName_ {};
     // The value of the container search field.
     shared_ptr<string> containerFieldValue_ {};
-    // The page number of the page to return. Default value: **1**.
+    // The page number of the returned page. Default value: **1**.
     shared_ptr<string> currentPage_ {};
     // Specifies whether the alert events to query are handled. Valid values:
     // - **N**: Pending.
@@ -412,7 +412,7 @@ namespace Models
     shared_ptr<string> detectSource_ {};
     // The subtypes of the alert events. Separate multiple subtypes with commas (,).
     shared_ptr<string> eventNames_ {};
-    // The identifier of the data source to which the alert event belongs. Set the value to sas.
+    // The data source identifier of the alert event. Set the value to sas.
     shared_ptr<string> from_ {};
     // The ID of the asset group affected by the alert event.
     shared_ptr<int64_t> groupId_ {};
@@ -433,15 +433,15 @@ namespace Models
     shared_ptr<int32_t> multiAccountActionType_ {};
     // The name of the asset affected by the alert event.
     shared_ptr<string> name_ {};
-    // The list of alert event handling result codes.
+    // The collection of alert event handling result codes.
     shared_ptr<vector<string>> operateErrorCodeList_ {};
     // The end timestamp of the handling time.
     shared_ptr<string> operateTimeEnd_ {};
     // The start timestamp of the handling time.
     shared_ptr<string> operateTimeStart_ {};
-    // The settings for the paged query, specifying the number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page. Maximum value: 100.
+    // The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned per page. Maximum value: 100.
     shared_ptr<string> pageSize_ {};
-    // The Alarm Metric of the alert events to query. Valid values:
+    // The alert types of the alert events to query. Valid values:
     // 
     // - **Abnormal process behavior**
     // - **Web shell**
@@ -449,7 +449,7 @@ namespace Models
     // - **Abnormal events**
     // - **Sensitive file tampering**
     // - **Malicious process (cloud scan)**
-    // - **Suspicious network connection**
+    // - **Suspicious network connectivity**
     // - **Abnormal accounts**
     // - **Application intrusion events**
     // - **Cloud service threat detection**
@@ -464,15 +464,15 @@ namespace Models
     // - **Web shell (local scan)**
     // - **Vulnerability exploits**
     // - **Malicious process (local scan)**
-    // - **Trusted exceptions**
+    // - **Trusted anomalies**
     // - **Others**
     shared_ptr<string> parentEventTypes_ {};
     // The alert name or asset information to query.
     // 
     // > Fuzzy match is supported. Asset information includes the asset name, public IP address, and internal IP address.
     shared_ptr<string> remark_ {};
-    // The ID of the Alibaba Cloud account to which the resource folder member accounts belong.
-    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the primary Alibaba Cloud account of the member account in the resource directory.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The custom sort field. Default value: **operateTime**. Valid values:
     // 
@@ -500,7 +500,7 @@ namespace Models
     // - **2**: Ignored.
     // - **4**: Confirmed.
     // - **8**: Marked as false positive.
-    // - **16**: Processing.
+    // - **16**: Handling.
     // - **32**: Handled.
     // - **64**: Expired.
     // - **128**: Deleted.
@@ -508,8 +508,8 @@ namespace Models
     // - **513**: Automatically blocked.
     shared_ptr<string> status_ {};
     // Specifies whether the alert is in strict mode. Valid values:
-    // - N: No.
-    // - Y: Yes.
+    // - **N**: No.
+    // - **Y**: Yes.
     shared_ptr<string> strictMode_ {};
     // The list of operation types supported by the alert.
     shared_ptr<vector<string>> supportOperateCodeList_ {};

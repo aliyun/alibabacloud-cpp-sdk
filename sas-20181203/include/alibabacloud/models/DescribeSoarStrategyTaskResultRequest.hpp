@@ -66,14 +66,14 @@ namespace Models
 
 
   protected:
-    // The condition parameter for task scheduling.
+    // The condition parameters for task scheduling.
     shared_ptr<string> condition_ {};
-    // The page number of the current page for a paged query.
+    // The current page number in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page for a paged query.
+    // The maximum number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the policy task.
-    // >Call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
+    // The ID of the strategy task.
+    // >You can call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTaskId_ {};
   };
 

@@ -196,13 +196,13 @@ namespace Models
     // The ID of the check item.
     // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
     shared_ptr<int64_t> checkId_ {};
-    // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
+    // Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // The end time when the whitelist takes effect.
+    // The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
     shared_ptr<int64_t> effectEndTime_ {};
-    // The start time when the whitelist takes effect.
+    // The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
     shared_ptr<int64_t> effectStartTime_ {};
     // The effective mode of the whitelist.
     shared_ptr<string> effectType_ {};
@@ -212,7 +212,7 @@ namespace Models
     shared_ptr<vector<AddCheckInstanceResultWhiteListRequest::InstanceList>> instanceList_ {};
     // The remark. The maximum length is 65,535 bytes.
     shared_ptr<string> remark_ {};
-    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
     // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The type of the rule. Default value: **WHITE**. Valid values:

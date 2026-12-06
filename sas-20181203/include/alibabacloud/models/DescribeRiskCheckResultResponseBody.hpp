@@ -127,17 +127,14 @@ namespace Models
 
 
       protected:
-        // The details about the check results.
+        // The details of the check result.
         Darabonba::Json contentResource_ {};
-        // The title in the details. Valid values:
+        // The title of the detail. Valid values:
         // 
-        // - **bestPractice**: description
-        // 
-        // - **influence**: risk
-        // 
-        // - **suggestion**: solution
-        // 
-        // - **helpResource**: reference
+        // - **bestPractice**: Check description
+        // - **influence**: Threat impact
+        // - **suggestion**: Solution
+        // - **helpResource**: Help resource
         shared_ptr<string> resourceName_ {};
       };
 
@@ -248,68 +245,61 @@ namespace Models
     protected:
       // The number of affected assets.
       shared_ptr<int32_t> affectedCount_ {};
-      // The timestamp when the last check was performed. Unit: milliseconds.
+      // The timestamp of the latest check, in milliseconds.
       shared_ptr<int64_t> checkTime_ {};
-      // The ID of the check item. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+      // The ID of the check item. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.
       shared_ptr<int64_t> itemId_ {};
-      // The time when the next check will be performed.
+      // The estimated remaining execution time, in seconds. The value is 0 if the task is not in the running or waiting state.
       shared_ptr<int32_t> remainingTime_ {};
-      // Indicates whether the risks that are detected based on the check item can be fixed. Valid values:
+      // Specifies whether the check item supports the fix feature. Valid values:
       // 
-      // - **enabled**: yes
-      // 
-      // - **disabled**: no
+      // - **enabled**: Supported
+      // - **disabled**: Not supported
       shared_ptr<string> repairStatus_ {};
-      // The type of the affected assets.
+      // The affected asset type.
       shared_ptr<string> riskAssertType_ {};
-      // An array that consists of the details about the check item.
+      // The details of the check item.
       shared_ptr<vector<List::RiskItemResources>> riskItemResources_ {};
       // The risk level of the check item. Valid values:
-      // 
-      // - **high**
-      // 
-      // - **medium**
-      // 
-      // - **low**
+      // - **high**: High
+      // - **medium**: Medium
+      // - **low**: Low
       shared_ptr<string> riskLevel_ {};
-      // The sequence number in the check results. The check items are sorted based on the sequence number.
+      // The sort order of the check result. This parameter only determines the display order of the check items.
       shared_ptr<int32_t> sort_ {};
-      // Indicates whether the check item is supported by the edition of Security Center that you purchase. Valid values:
+      // The enabling status of the check item. Valid values:
       // 
-      // - **enabled**: yes
-      // 
-      // - **disable**: no
+      // - **enabled**: The edition of the service that you use supports the check item.
+      // - **disable**: The edition of the service that you use does not support the check item.
       shared_ptr<string> startStatus_ {};
-      // The status of the check results. Valid values:
+      // The check status of the check item. Valid values:
       // 
-      // - **pass**
-      // 
-      // - **failed**
-      // 
-      // - **running**
-      // 
-      // - **waiting**
-      // 
-      // - **ignored**
-      // 
-      // - **falsePositive**
+      // - **pass**: Passed  
+      // - **failed**: Failed 
+      // - **running**: Running  
+      // - **waiting**: Waiting 
+      // - **ignored**: Ignored  
+      // - **falsePositive**: Marked as false positive
       shared_ptr<string> status_ {};
       // The ID of the check task.
       shared_ptr<int64_t> taskId_ {};
       // The name of the check item.
       shared_ptr<string> title_ {};
       // The type of the check item. Valid values:
-      // 
+      // <props="china">
       // - Identity authentication and permissions
-      // 
       // - Network access control
-      // 
       // - Log audit
-      // 
       // - Data security
-      // 
       // - Monitoring and alerting
+      // - Basic security protection
       // 
+      // <props="intl">
+      // - Identity and permissions
+      // - Network access control
+      // - Log audit
+      // - Data security
+      // - Monitoring and alerting
       // - Basic security protection
       shared_ptr<string> type_ {};
     };
@@ -369,19 +359,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of data entries displayed on the current page during a paged query.
     shared_ptr<int32_t> count_ {};
-    // The page number of the returned page.
+    // The page number of the current page during a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The check items.
+    // The list of check items.
     shared_ptr<vector<DescribeRiskCheckResultResponseBody::List>> list_ {};
-    // The total number of pages returned.
+    // The total number of returned pages.
     shared_ptr<int32_t> pageCount_ {};
-    // The number of entries returned per page. Default value: **20**.
+    // The number of check results displayed per page during a paged query. Default value: **20**, which indicates that 20 check results are displayed per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of returned check results.
     shared_ptr<int32_t> totalCount_ {};
   };
 

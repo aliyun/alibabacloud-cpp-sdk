@@ -91,15 +91,15 @@ namespace Models
 
     protected:
       // Indicates whether you are eligible for a trial. Valid values:
-      // - **true**: Eligible.
-      // - **false**: Not eligible.
+      // - **1**: Eligible.
+      // - **0**: Not eligible.
       shared_ptr<int32_t> canTry_ {};
       // The list of editions available for trial.
       shared_ptr<vector<int32_t>> canTryVersions_ {};
       // Indicates whether a pay-as-you-go trial is allowed.
       shared_ptr<bool> postPaidCanTry_ {};
       // The trial type. Valid values:
-      // - **0**: Not allowed.
+      // - **0**: Trial not allowed.
       // - **1**: First trial.
       // - **2**: Second trial.
       shared_ptr<int32_t> tryType_ {};

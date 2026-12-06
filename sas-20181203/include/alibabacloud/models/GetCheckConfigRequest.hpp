@@ -50,8 +50,8 @@ namespace Models
   protected:
     // The policy ID.
     shared_ptr<string> configId_ {};
-    // The ID of the Alibaba Cloud account for the member account in the resource directory.
-    // > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the Alibaba Cloud account to which the resource directory member account belongs.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

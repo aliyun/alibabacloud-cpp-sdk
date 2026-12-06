@@ -84,14 +84,14 @@ namespace Models
 
 
   protected:
-    // The page number of the page to return. Default value: **1**, which indicates the first page.
+    // Specifies the number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The ID of the brute-force attacks prevention rule.
+    // The ID of the rule against brute-force attacks.
     // >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
     shared_ptr<int64_t> id_ {};
-    // The name of the brute-force attacks prevention rule.
+    // The name of the rule against brute-force attacks.
     shared_ptr<string> name_ {};
-    // The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
+    // The maximum number of entries to display per page during paging in a paged query.
     shared_ptr<string> pageSize_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The IP address of the access source.

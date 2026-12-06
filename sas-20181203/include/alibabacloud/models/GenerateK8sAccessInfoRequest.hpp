@@ -173,7 +173,7 @@ namespace Models
     shared_ptr<string> auditProject_ {};
     // The region of the audit log.
     shared_ptr<string> auditRegionId_ {};
-    // The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
+    // The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
     shared_ptr<string> clusterId_ {};
     // The name of the Kubernetes cluster.
     shared_ptr<string> clusterName_ {};
@@ -187,7 +187,7 @@ namespace Models
     shared_ptr<int64_t> expireDate_ {};
     // The ID of the host group.
     shared_ptr<int64_t> groupId_ {};
-    // The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.
+    // The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.
     shared_ptr<string> installPolicyVersion_ {};
     // The cloud asset provider. Valid values:
     // - **Tencent**

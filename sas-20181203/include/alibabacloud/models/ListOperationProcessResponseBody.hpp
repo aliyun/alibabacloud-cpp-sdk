@@ -278,7 +278,7 @@ namespace Models
       shared_ptr<int64_t> checkId_ {};
       // The name of the check item for the current real-time check.
       shared_ptr<string> checkName_ {};
-      // The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.
+      // The final check result of the current check: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. If the desired state is not reached, this parameter is empty.
       shared_ptr<int32_t> checkResult_ {};
       // The creation time of the task. Unit: milliseconds.
       shared_ptr<int64_t> createTime_ {};
@@ -290,29 +290,29 @@ namespace Models
       shared_ptr<int64_t> endTime_ {};
       // The number of completed tasks.
       shared_ptr<int32_t> finishCount_ {};
-      // Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.
+      // Specifies whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.
       shared_ptr<bool> hasRisk_ {};
-      // The Asset instance ID for the current real-time check.
+      // The instance ID of the asset for the current real-time check.
       shared_ptr<string> instanceId_ {};
-      // The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.
+      // The previous desired state of the same asset and the same check item: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. A value of 0 indicates no history, and an empty value indicates unknown. Intermediate states are not overwritten.
       shared_ptr<int32_t> previousStatus_ {};
-      // The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.
+      // The reason code for the end of the real-time task. For specific values and meanings, refer to the detailed description.
       shared_ptr<string> reasonCode_ {};
-      // The reason message for the termination of the real-time task, which corresponds to ReasonCode.
+      // The reason description for the end of the real-time task, which corresponds to ReasonCode.
       shared_ptr<string> reasonMessage_ {};
-      // The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.
+      // The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only desired states are compared.
       shared_ptr<string> resultChange_ {};
-      // Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.
+      // Specifies whether the final result of the current check is different from that of the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.
       shared_ptr<bool> resultChanged_ {};
       // The risk change type. Valid values: NEW_RISK (new risk), RESOLVED (risk resolved), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared).
       shared_ptr<string> riskChange_ {};
-      // Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.
+      // Specifies whether the risk conclusion of the current check is different from that of the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.
       shared_ptr<bool> riskChanged_ {};
-      // The identifier of the cloud service that triggered the current real-time check.
+      // The identifier of the cloud service that triggers the current real-time check.
       shared_ptr<string> serviceName_ {};
       // The start time of the task. Unit: milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The check task status codes. Valid values:
+      // The check task status code. Valid values:
       // - 0: Not started.
       // - 1: Checking.
       // - 2: Check completed.
@@ -323,12 +323,12 @@ namespace Models
       // The task source. Valid values:
       // - **YAO_CHI**: ApsaraDB.
       shared_ptr<string> taskSource_ {};
-      // The task types. Valid values:
+      // The task type. Valid values:
       // - CHECK_ALL: Full check.
-      // - CHECK_POLICY: Checks executed based on the check items in the configured policy.
-      // - CHECK_SCHEDULE: Scheduled checks.
-      // - CHECK_ITEM: Checks based on specified check items.
-      // - CHECK_INSTANCE: Checks based on specified check items and instances.
+      // - CHECK_POLICY: Check executed based on the check items of the configured policy.
+      // - CHECK_SCHEDULE: Scheduled check.
+      // - CHECK_ITEM: Check executed based on specified check items.
+      // - CHECK_INSTANCE: Check executed based on specified check items and instances.
       shared_ptr<string> taskType_ {};
       // The total number of queried entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -390,9 +390,9 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries displayed on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page returned for a paged query during paging.
+      // The page number of the current page displayed during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};

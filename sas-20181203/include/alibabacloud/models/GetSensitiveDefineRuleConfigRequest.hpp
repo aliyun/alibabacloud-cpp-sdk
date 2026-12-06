@@ -48,15 +48,16 @@ namespace Models
 
 
   protected:
-    // The language type for the request and response. Default value: **zh**. Valid values:
+    // Specifies the language for the request and response. Default value: **zh**. Valid values:
     // 
-    // 
-    // - **zh**: Chinese
+    // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The source of the sensitive file check item. Valid values:
-    // - **image**: image
-    // - **agentless**: agentless.
+    // The source of the sensitive file check items. Valid values:
+    // - **image**: Image.
+    // - **agentless**: Agentless.
+    // 
+    // This parameter is optional. If this parameter is omitted or set to a value other than **agentless**, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.
     shared_ptr<string> source_ {};
   };
 

@@ -94,28 +94,27 @@ namespace Models
 
 
   protected:
-    // The information about the cluster.
+    // The cluster information.
     // 
     // This parameter is required.
     shared_ptr<string> clusters_ {};
-    // The name of the policy.
+    // The policy name.
     shared_ptr<string> name_ {};
-    // The content of the policy. Specify a value in the JSON format. You can specify the following keys:
-    // 
-    // *   **policyMode**: the type of the policy. Default value: requireAttestor.
-    // *   **requiredAttestors**: the required witnesses.
+    // The policy content in JSON format. Valid keys:
+    // - **policyMode**: the policy type. Default value: requireAttestor.
+    // - **requiredAttestors**: the required attestors.
     // 
     // This parameter is required.
     shared_ptr<string> policy_ {};
-    // The description.
+    // The remark.
+    // > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
     shared_ptr<string> remark_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The status of the policy. Valid values:
-    // 
-    // *   **enable**
-    // *   **disable**
+    // The policy status. Valid values:
+    // - **enabled**: Enables the policy.
+    // - **disabled**: Disables the policy.
     shared_ptr<string> status_ {};
   };
 

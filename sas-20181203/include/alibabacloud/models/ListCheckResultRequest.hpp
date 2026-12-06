@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_TO_JSON(CheckKey, checkKey_);
       DARABONBA_PTR_TO_JSON(CheckTypes, checkTypes_);
+      DARABONBA_PTR_TO_JSON(ConfigIds, configIds_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(CustomParam, customParam_);
       DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
@@ -41,6 +42,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_FROM_JSON(CheckKey, checkKey_);
       DARABONBA_PTR_FROM_JSON(CheckTypes, checkTypes_);
+      DARABONBA_PTR_FROM_JSON(ConfigIds, configIds_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(CustomParam, customParam_);
       DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
@@ -73,11 +75,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkIds_ == nullptr
-        && this->checkKey_ == nullptr && this->checkTypes_ == nullptr && this->currentPage_ == nullptr && this->customParam_ == nullptr && this->instanceIds_ == nullptr
-        && this->instanceTypes_ == nullptr && this->lang_ == nullptr && this->lastCheckTimeEnd_ == nullptr && this->lastCheckTimeStart_ == nullptr && this->operationTypes_ == nullptr
-        && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->requirementIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevels_ == nullptr
-        && this->sortTypes_ == nullptr && this->standardIds_ == nullptr && this->statuses_ == nullptr && this->taskSources_ == nullptr && this->types_ == nullptr
-        && this->vendors_ == nullptr; };
+        && this->checkKey_ == nullptr && this->checkTypes_ == nullptr && this->configIds_ == nullptr && this->currentPage_ == nullptr && this->customParam_ == nullptr
+        && this->instanceIds_ == nullptr && this->instanceTypes_ == nullptr && this->lang_ == nullptr && this->lastCheckTimeEnd_ == nullptr && this->lastCheckTimeStart_ == nullptr
+        && this->operationTypes_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->requirementIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->riskLevels_ == nullptr && this->sortTypes_ == nullptr && this->standardIds_ == nullptr && this->statuses_ == nullptr && this->taskSources_ == nullptr
+        && this->types_ == nullptr && this->vendors_ == nullptr; };
     // checkIds Field Functions 
     bool hasCheckIds() const { return this->checkIds_ != nullptr;};
     void deleteCheckIds() { this->checkIds_ = nullptr;};
@@ -101,6 +103,15 @@ namespace Models
     inline vector<string> getCheckTypes() { DARABONBA_PTR_GET(checkTypes_, vector<string>) };
     inline ListCheckResultRequest& setCheckTypes(const vector<string> & checkTypes) { DARABONBA_PTR_SET_VALUE(checkTypes_, checkTypes) };
     inline ListCheckResultRequest& setCheckTypes(vector<string> && checkTypes) { DARABONBA_PTR_SET_RVALUE(checkTypes_, checkTypes) };
+
+
+    // configIds Field Functions 
+    bool hasConfigIds() const { return this->configIds_ != nullptr;};
+    void deleteConfigIds() { this->configIds_ = nullptr;};
+    inline const vector<string> & getConfigIds() const { DARABONBA_PTR_GET_CONST(configIds_, vector<string>) };
+    inline vector<string> getConfigIds() { DARABONBA_PTR_GET(configIds_, vector<string>) };
+    inline ListCheckResultRequest& setConfigIds(const vector<string> & configIds) { DARABONBA_PTR_SET_VALUE(configIds_, configIds) };
+    inline ListCheckResultRequest& setConfigIds(vector<string> && configIds) { DARABONBA_PTR_SET_RVALUE(configIds_, configIds) };
 
 
     // currentPage Field Functions 
@@ -265,39 +276,41 @@ namespace Models
     shared_ptr<string> checkKey_ {};
     // The source type of the Threat Detection Service check item.
     shared_ptr<vector<string>> checkTypes_ {};
-    // The page number of the current page returned during paging for a paged query.
+    // The list of policy IDs.
+    shared_ptr<vector<string>> configIds_ {};
+    // The page number of the current page for a paging query.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies whether the check item supports custom parameters. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> customParam_ {};
-    // The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).
+    // The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).
     shared_ptr<vector<string>> instanceIds_ {};
     // The asset types of the cloud services. Valid values:
     // 
-    // - **ECS**: cloud server.
+    // - **ECS**: Elastic Compute Service (ECS) server.
     // - **SLB**: load balancing.
     // - **RDS**: RDS database.
     // - **MONGODB**: MongoDB database.
     // - **KVSTORE**: Redis database.
-    // - **ACR**: ACR.
-    // - **CSK**: CSK.
-    // - **VPC**: VPC.
+    // - **ACR**: Container Registry.
+    // - **CSK**: Container Service for Kubernetes.
+    // - **VPC**: Virtual Private Cloud (VPC).
     // - **ACTIONTRAIL**: ActionTrail.
-    // - **CDN**: CDN.
-    // - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+    // - **CDN**: Content Delivery Network (CDN).
+    // - **CAS**: Certificate Management Service.
     // - **RDC**: Apsara Devops.
-    // - **RAM**: RAM.
-    // - **DDOS**: distributed deny service.
-    // - **WAF**: WAF.
-    // - **OSS**: access control.
+    // - **RAM**: Resource Access Management (RAM).
+    // - **DDOS**: distributed deny of service.
+    // - **WAF**: Web Application Firewall (WAF).
+    // - **OSS**: Object Storage Service (OSS).
     // - **POLARDB**: PolarDB.
     // - **POSTGRESQL**: PostgreSQL.
-    // - **MSE**: MSE.
-    // - **NAS**: NAS.
-    // - **SDDP**: SDDP.
-    // - **EIP**: EIP.
+    // - **MSE**: Microservices Engine (MSE).
+    // - **NAS**: File Storage NAS.
+    // - **SDDP**: Data Security Center.
+    // - **EIP**: Elastic IP Address (EIP).
     shared_ptr<vector<string>> instanceTypes_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
@@ -307,11 +320,11 @@ namespace Models
     shared_ptr<int64_t> lastCheckTimeEnd_ {};
     // The start time for the last check filter.
     shared_ptr<int64_t> lastCheckTimeStart_ {};
-    // Specifies whether remediation is supported. Valid values:
+    // Specifies whether repair is supported. Valid values:
     // - **SUPPORT_REPAIR**: Supported.
     // - **NOT_SUPPORT_REPAIR**: Not supported.
     shared_ptr<vector<string>> operationTypes_ {};
-    // The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
+    // The maximum number of entries per page for a paging query. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the instance. Valid values:
     // 
@@ -320,8 +333,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The list of requirement IDs.
     shared_ptr<vector<int64_t>> requirementIds_ {};
-    // The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
-    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:
     // 
@@ -329,7 +342,7 @@ namespace Models
     // - **MEDIUM**: Medium.
     // - **LOW**: Low.
     shared_ptr<vector<string>> riskLevels_ {};
-    // The sorting type for check items. Valid values:
+    // The sort type for check items. Valid values:
     // 
     // - **RISK_LEVEL**: Risk level.
     // - **STATUS**: Check item status.
@@ -345,7 +358,7 @@ namespace Models
     // - **WHITELIST**: Whitelisted.
     // - **FAILED**: Failed.
     shared_ptr<vector<string>> statuses_ {};
-    // The custom category of the custom check items to delete.
+    // Deletes the custom category in custom check items.
     shared_ptr<vector<string>> taskSources_ {};
     // The list of check standard types.
     shared_ptr<vector<string>> types_ {};

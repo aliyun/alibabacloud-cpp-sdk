@@ -105,21 +105,22 @@ namespace Models
 
 
   protected:
-    // The target cloud service instance ID for the check item.
+    // The instance ID of the target cloud service for the check items.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The subtype of the cloud service.
+    // The subtypes of cloud services.
     shared_ptr<vector<string>> instanceSubTypes_ {};
-    // The asset type of the cloud service.
+    // The asset types of cloud services.
     shared_ptr<vector<string>> instanceTypes_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};
-    // The list of cloud vendors. Valid values:
+    // The list of cloud providers. Valid values:
     // - **ALIYUN**: Alibaba Cloud
     // - **TENCENT**: Tencent Cloud
     // - **HUAWEICLOUD**: Huawei Cloud

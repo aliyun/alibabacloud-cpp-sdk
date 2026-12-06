@@ -70,13 +70,16 @@ namespace Models
 
   protected:
     // The access type of the multi-cloud site. Valid values:
-    // - **0**: No default site is configured. You can select this site.
+    // - **0**: No default site is set. You can select this option.
     // - **1**: The current site is already the default site.
     shared_ptr<int32_t> defaultRegion_ {};
     // The list of regions to synchronize for the current site.
     shared_ptr<vector<string>> regionIds_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The cloud asset vendor. Valid values:
+    // 
     // - **Tencent**: Tencent Cloud
     // - **HUAWEICLOUD**: Huawei Cloud
     // - **Azure**: Azure

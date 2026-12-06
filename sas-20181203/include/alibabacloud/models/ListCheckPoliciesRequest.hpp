@@ -128,31 +128,34 @@ namespace Models
     shared_ptr<vector<string>> checkTypes_ {};
     // The page number of the page to return. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
+    // The ID of the associated parent policy.
+    // The dependency hierarchy from lowest to highest is section > requirement > standard.
     shared_ptr<int64_t> dependentPolicyId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The number of check item entries to return per page in a paging query. Default value: **50**.
+    // The number of check item entries displayed per page during paging in a paged query. Default value: **50**, which indicates that 50 check item entries are displayed per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the classification setting.
+    // The ID of the added classification setting.
     shared_ptr<int64_t> policyId_ {};
-    // The name of the classification setting.
+    // The name of the added classification setting.
     shared_ptr<string> policyShowName_ {};
     // The policy type of the custom check item rule. Valid values:
-    // - **STANDARD**: Standard.
-    // - **REQUIREMENT**: Requirement.
-    // - **SECTION**: Section.
+    // - **STANDARD**: standard.
+    // - **REQUIREMENT**: requirement.
+    // - **SECTION**: section.
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
-    // - **AISPM**: AI configuration management (AI-SPM).
-    // - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
-    // - **RISK**: Security risk.
-    // - **COMPLIANCE**: Compliance risk.
+    // - **AISPM**: AI security posture management (AI-SPM).
+    // - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+    // - **RISK**: security risk.
+    // - **COMPLIANCE**: compliance risk.
     shared_ptr<string> type_ {};
   };
 

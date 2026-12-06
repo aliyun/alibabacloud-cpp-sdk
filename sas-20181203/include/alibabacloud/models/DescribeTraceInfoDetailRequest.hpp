@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The identifier of the request source. The value is fixed to **sas**.
+    // The identifier of the request source. The value is fixed as **sas**.
     // 
     // This parameter is required.
     shared_ptr<string> from_ {};
@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
     shared_ptr<string> sourceIp_ {};
-    // The type of the vertex. For alerts, the value is fixed to **SAS_INCIDENT**.
+    // The type of the vertex. For alerts, the value is fixed as **SAS_INCIDENT**.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

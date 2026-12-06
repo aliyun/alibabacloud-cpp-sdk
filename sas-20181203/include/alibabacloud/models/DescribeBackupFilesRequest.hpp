@@ -79,17 +79,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> currentPage_ {};
-    // The number of entries to return on each page. Default value: **10**.
+    // The number of backup files to return on each page during paging. Default value: **10**, which indicates that 10 backup files are returned on each page.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
-    // The path to the backup file.
+    // The path of the backup file.
     shared_ptr<string> path_ {};
-    // The hash value of the backup file.
+    // The hash value of the backup file version.
+    // > You can first call the [DescribeUserBackupMachines](~~DescribeUserBackupMachines~~) operation to obtain the server UUID, and then call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotHash_ {};
-    // The UUID of the server to which an anti-ransomware policy is applied.
+    // The UUID of the server protected by the anti-ransomware policy.
+    // > You can call the [DescribeUserBackupMachines](~~DescribeUserBackupMachines~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

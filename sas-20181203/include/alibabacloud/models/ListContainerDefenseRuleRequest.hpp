@@ -80,9 +80,9 @@ namespace Models
     protected:
       // The condition type. The following types are supported:
       // 
-      // - **ruleName**: the rule name.
+      // - **ruleName**: rule name
       shared_ptr<string> type_ {};
-      // The condition content.
+      // The condition value.
       shared_ptr<string> value_ {};
     };
 
@@ -135,16 +135,15 @@ namespace Models
   protected:
     // The list of conditions.
     shared_ptr<vector<ListContainerDefenseRuleRequest::Conditions>> conditions_ {};
-    // Specifies the page number from which to display the query results. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the rule is a system default rule. <notice>**[Deprecated]**</notice>
+    // Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
     shared_ptr<int32_t> isDefaultRule_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Specify a value for PageSize.
+    // The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
     // The rule type. Valid values:
     // - 1: system rule

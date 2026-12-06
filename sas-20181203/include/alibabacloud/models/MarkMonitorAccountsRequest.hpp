@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The list of member account IDs.
+    // The IDs of the member accounts.
     // 
     // This parameter is required.
     shared_ptr<string> accountIds_ {};

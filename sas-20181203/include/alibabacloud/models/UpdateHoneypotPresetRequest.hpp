@@ -78,7 +78,7 @@ namespace Models
     // The name of the honeypot image.
     shared_ptr<string> honeypotImageName_ {};
     // The unique ID of the honeypot template.
-    // >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain the value of this parameter.
+    // >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotPresetId_ {};
@@ -87,10 +87,10 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
+    // The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:
     // - **portrait_option**: social tracing
-    // - **burp**: Burp countermeasures
-    // - **trojan_git**: Git countermeasures
+    // - **burp**: Burp countermeasure
+    // - **trojan_git**: Git countermeasure
     shared_ptr<string> meta_ {};
     // The custom name of the honeypot template.
     shared_ptr<string> presetName_ {};

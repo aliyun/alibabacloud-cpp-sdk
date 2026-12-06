@@ -57,12 +57,11 @@ namespace Models
 
 
   protected:
-    // The bucket name.
-    // > Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.
+    // The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
     shared_ptr<string> bucketName_ {};
     // The operation to perform on the bucket. Valid values:
     // 
-    // - **1**: Cancel the scan task.
+    // - **1**: Cancel the scan.
     shared_ptr<int32_t> operateCode_ {};
     // The business source. Valid values:
     // - **OSS**: OSS

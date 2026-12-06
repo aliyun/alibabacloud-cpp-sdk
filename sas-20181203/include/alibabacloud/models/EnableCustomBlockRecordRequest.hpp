@@ -57,14 +57,13 @@ namespace Models
 
 
   protected:
-    // The IP address that is specified in the policy.
+    // The IP address blocked to prevent brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The traffic direction that is specified in the policy. Valid values:
-    // 
-    // *   **in**: inbound
-    // *   **out**: outbound
+    // The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:
+    // - **in**: Inbound.
+    // - **out**: Outbound.
     // 
     // This parameter is required.
     shared_ptr<string> bound_ {};

@@ -135,11 +135,11 @@ namespace Models
 
 
         protected:
-          // The rule keyword.
+          // The keyword of the rule.
           shared_ptr<string> ruleKey_ {};
-          // The rule name.
+          // The name of the rule.
           shared_ptr<string> ruleName_ {};
-          // Indicates whether the rule is selected. Valid values:
+          // Specifies whether the rule is selected. Valid values:
           // - **true**: Selected.
           // - **false**: Not selected.
           shared_ptr<bool> selected_ {};
@@ -171,9 +171,9 @@ namespace Models
 
 
       protected:
-        // The classification keyword of the check item.
+        // The keyword of the check item category.
         shared_ptr<string> classKey_ {};
-        // The classification name of the check item.
+        // The name of the check item category.
         shared_ptr<string> className_ {};
         // The list of check item rules.
         shared_ptr<vector<RuleTree::RuleList>> ruleList_ {};
@@ -219,13 +219,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:
+      // Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
       // 
       // - **0**: Disabled.
       // 
       // - **1**: Enabled.
       shared_ptr<int32_t> enableNewRule_ {};
-      // The custom configuration ID.
+      // The ID of the custom configuration.
       shared_ptr<int64_t> id_ {};
       // The total number of check items.
       shared_ptr<int32_t> ruleCount_ {};
@@ -275,13 +275,13 @@ namespace Models
 
 
   protected:
-    // The status code returned by the API request.
+    // The status code returned for the request.
     shared_ptr<string> code_ {};
-    // The returned data details.
+    // The details of the returned data.
     shared_ptr<GetSensitiveDefineRuleConfigResponseBody::Data> data_ {};
     // The message returned for the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the query was successful. Valid values:
     // - **true**: Successful.

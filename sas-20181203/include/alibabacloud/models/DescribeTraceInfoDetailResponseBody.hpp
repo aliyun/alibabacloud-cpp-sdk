@@ -137,9 +137,9 @@ namespace Models
         protected:
           // The number of neighbor nodes.
           shared_ptr<int32_t> count_ {};
-          // Indicates whether more pages are available.
+          // Indicates whether more pages exist.
           shared_ptr<bool> hasMore_ {};
-          // The type of the neighbor node. The value is fixed to **alert**.
+          // The type of the neighbor node. The value is fixed as **alert**.
           shared_ptr<string> type_ {};
         };
 
@@ -198,7 +198,7 @@ namespace Models
         shared_ptr<string> name_ {};
         // The information about the neighbor nodes.
         shared_ptr<vector<VertexList::NeighborList>> neighborList_ {};
-        // The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> time_ {};
         // The type of the entity represented by the vertex.
         shared_ptr<string> type_ {};
@@ -271,8 +271,8 @@ namespace Models
       protected:
         // Indicates whether the edge is directed. Valid values:
         // 
-        // - **1**: Yes
-        // - **0**: No
+        // - **1**: Yes.
+        // - **0**: No.
         shared_ptr<int32_t> directed_ {};
         // The rendering color of the edge.
         shared_ptr<string> displayColor_ {};
@@ -499,7 +499,7 @@ namespace Models
         shared_ptr<string> endId_ {};
         // The ID of the start vertex of the edge in the tracing graph.
         shared_ptr<string> startId_ {};
-        // The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> time_ {};
         // The type of the edge in the tracing graph.
         shared_ptr<string> type_ {};
@@ -582,9 +582,9 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The status of the API call. Valid values:
-    // - **true**: The API call succeeded.
-    // - **false**: The API call failed.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
     // The details of the tracing graph.
     shared_ptr<DescribeTraceInfoDetailResponseBody::TraceInfoDetail> traceInfoDetail_ {};

@@ -39,7 +39,7 @@ namespace Models
 
   protected:
     // The ID of the policy task that is in the waiting state.
-    // >Call the [DescribeSoarStrategyTasks](https://help.aliyun.com/document_detail/2837958.html) operation to obtain this parameter.
+    // > You can call the [DescribeSoarStrategyTasks](https://help.aliyun.com/document_detail/2837958.html) operation to query the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> strategyTaskId_ {};

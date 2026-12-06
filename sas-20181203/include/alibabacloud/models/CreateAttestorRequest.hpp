@@ -96,13 +96,16 @@ namespace Models
   protected:
     // The ID of the KMS key.
     shared_ptr<string> keyId_ {};
-    // The region ID of the Key Management Service (KMS) key.
+    // The region ID of the KMS key.
     shared_ptr<string> keyRegionId_ {};
     // The version ID of the KMS key.
     shared_ptr<string> keyVersionId_ {};
-    // The name of the witness.
+    // The name of the attester.
+    // > Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter Name should not be empty".
     shared_ptr<string> name_ {};
-    // The description.
+    // The remark.
+    // 
+    // This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message "The parameter Remark should not be empty".
     shared_ptr<string> remark_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.

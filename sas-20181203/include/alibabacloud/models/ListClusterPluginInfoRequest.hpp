@@ -60,16 +60,15 @@ namespace Models
 
 
   protected:
-    // The IDs of the clusters.
+    // The cluster IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> clusterIds_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The name of the plug-in.
+    // The name of the plugin.
     shared_ptr<string> pluginName_ {};
   };
 

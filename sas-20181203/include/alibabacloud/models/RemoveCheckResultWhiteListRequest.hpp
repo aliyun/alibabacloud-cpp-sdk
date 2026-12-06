@@ -89,17 +89,19 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]**.
+    // **[Deprecated]**
     shared_ptr<string> checkGroupId_ {};
     // The list of check item IDs.
     shared_ptr<vector<int64_t>> checkIds_ {};
-    // The set of cloud service instance IDs to be verified.
+    // The instance ID set of the cloud service instances to be authenticated.
     shared_ptr<vector<string>> instanceIds_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the whitelist rule.
     // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the whitelist rule ID.
     shared_ptr<int64_t> ruleId_ {};
-    // **[Deprecated]**.
+    // **[Deprecated]**
     shared_ptr<string> type_ {};
   };
 

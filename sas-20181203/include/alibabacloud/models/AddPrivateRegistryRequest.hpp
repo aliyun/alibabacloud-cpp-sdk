@@ -153,8 +153,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The additional parameters for the image repository. This parameter is required when you use **quay**. The parameters include:
-    // 
+    // The additional parameters of the image repository. This parameter is required when **quay** is used. The parameters include:
     // - **namespace**: The namespace.
     // - **authToken**: The authorization token.
     shared_ptr<string> extraParam_ {};
@@ -188,13 +187,12 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> registryRegionId_ {};
     // The type of the private image repository. Valid values:
-    // - **harbor**: Harbor environment.
-    // - **quay**: Quay environment.
+    // - **harbor**: harbor environment.
+    // - **quay**: quay environment.
     // 
     // This parameter is required.
     shared_ptr<string> registryType_ {};
     // The version of the image repository. Valid values:
-    // 
     // - **V1**: Version 1.0.
     // - **V2**: Version 2.0.
     // 

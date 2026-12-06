@@ -114,20 +114,20 @@ namespace Models
 
 
     protected:
-      // The policy instance ID in the cluster.
-      // > Call the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
+      // The instance ID of the policy in the cluster.
+      // > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
       shared_ptr<string> ackPolicyInstanceId_ {};
       // Specifies whether all namespaces are included. Valid values:
       // 
-      // - **0**: No.
-      // - **1**: Yes.
+      // - **0**: no
+      // - **1**: yes
       shared_ptr<int32_t> allNamespace_ {};
       // The ID of the container cluster.
-      // > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+      // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
       // The list of namespaces.
       // 
-      // >Notice: This parameter takes effect only when AllNamespace is set to 0..
+      // >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
       shared_ptr<vector<string>> namespaceList_ {};
     };
 
@@ -242,14 +242,14 @@ namespace Models
 
 
   protected:
-    // The alert content details included in the policy.
+    // The details of the alert content included in the policy.
     shared_ptr<string> alarmDetailShrink_ {};
     // The cluster ID.
     // 
-    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the scope of clusters to which the policy applies..
+    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
     shared_ptr<string> clusterId_ {};
     // The cluster name.
-    // >Notice: This parameter is deprecated..
+    // >Notice: This parameter is deprecated.</notice>
     shared_ptr<string> clusterName_ {};
     // The policy description.
     shared_ptr<string> description_ {};
@@ -257,26 +257,26 @@ namespace Models
     shared_ptr<vector<string>> imageName_ {};
     // The list of image tags included in the policy.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the policy supports Internet malicious images. Valid values:
+    // Specifies whether the policy supports malicious images from the Internet. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The action to take when the policy is hit. Valid values:
+    // The action to perform when the policy is triggered. Valid values:
     // 
     // - **1**: Alert.
     // - **2**: Block.
     // - **3**: Allow.
     shared_ptr<int32_t> ruleAction_ {};
-    // The scope of the policy.
+    // The scope.
     shared_ptr<vector<UpdateOpaStrategyNewShrinkRequest::Scopes>> scopes_ {};
     // The policy ID.
-    // >Call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
     // The policy template ID.
-    // >Call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
     // Specifies whether the policy supports unscanned images. Valid values:
     // 

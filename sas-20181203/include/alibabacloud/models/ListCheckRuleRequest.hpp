@@ -136,18 +136,20 @@ namespace Models
     shared_ptr<string> effectStatus_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - zh: Chinese
-    // - en: English
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> lang_ {};
     // The number of check items to return on each page for a paging query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule type. Default value: **WHITE**. Valid values:
-    // - **WHITE**: whitelist
+    // - **WHITE**: Whitelist.
     shared_ptr<string> ruleType_ {};
     // The effective scope of the rule. Valid values:
-    // - **INSTNACE**: instance
-    // - **ITEM**: check item
+    // - **INSTNACE**: Instance.
+    // - **ITEM**: Check item.
     shared_ptr<string> scopeType_ {};
     // The list of task sources.
     shared_ptr<vector<string>> taskSources_ {};

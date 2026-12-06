@@ -264,11 +264,11 @@ namespace Models
 
 
       protected:
-        // The note content.
+        // The note.
         shared_ptr<string> note_ {};
         // The ID of the event record.
         shared_ptr<int64_t> noteId_ {};
-        // The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> noteTime_ {};
       };
 
@@ -776,29 +776,30 @@ namespace Models
       shared_ptr<string> alarmEventType_ {};
       // The event type of the alerting event.
       shared_ptr<string> alarmEventTypeDisplay_ {};
-      // The unique ID of the alert event.
+      // The unique identifier of the alert event.
       shared_ptr<string> alarmUniqueInfo_ {};
       // The name of the application to which the alert event belongs.
       shared_ptr<string> appName_ {};
       // Indicates whether automatic defense is enabled.
       shared_ptr<bool> autoBreaking_ {};
-      // Indicates whether the alert event can be handled online, such as isolation. Valid values:
+      // Indicates whether the alert event can be handled online, such as by isolation. Valid values:
+      // 
       // - **true**: Supported.
       // - **false**: Not supported.
       shared_ptr<bool> canBeDealOnLine_ {};
-      // Indicates whether the false positive mark can be unmarked. Valid values:
-      // - **true**: The mark can be unmarked.
-      // - **false**: The mark cannot be unmarked.
+      // Indicates whether you can unmark the alerting event as a false positive. Valid values:
+      // - **true**: You can unmark the event.
+      // - **false**: You cannot unmark the event.
       shared_ptr<bool> canCancelFault_ {};
       // Indicates whether the critical event protection mode is enabled for the server. Valid values:
       // - **true**: Enabled.
       // - **false**: Disabled.
       shared_ptr<bool> containHwMode_ {};
-      // The ID of the container.
+      // The container ID.
       shared_ptr<string> containerId_ {};
-      // The ID of the container image.
+      // The container image ID.
       shared_ptr<string> containerImageId_ {};
-      // The name of the container image.
+      // The container image name.
       shared_ptr<string> containerImageName_ {};
       // The data source. This parameter can be ignored.
       shared_ptr<string> dataSource_ {};
@@ -813,28 +814,30 @@ namespace Models
       // The detection source. This field is invalid.
       shared_ptr<string> detectSource_ {};
       // Indicates whether cloud sandbox detection is supported. Valid values:
+      // 
       // - **true**: Supported.
       // - **false**: Not supported.
       shared_ptr<bool> displaySandboxResult_ {};
       // The notes of the alert event.
       shared_ptr<vector<SuspEvents::EventNotes>> eventNotes_ {};
       // The status of the alert event. Valid values:
-      // - **1**: Pending.
-      // - **2**: Ignored.
-      // - **4**: Handled.
-      // - **8**: Marked as false positive.
-      // - **16**: Processing.
-      // - **32**: Processed.
-      // - **64**: Expired.
-      // - **604**: Marked as false positive by the system.
+      // - **1**: PENDING (Pending)
+      // - **2**: IGNORE (Ignored)
+      // - **4**: HANDLED (Confirmed)
+      // - **8**: FAULT (Marked as false positive)
+      // - **16**: DEALING (Processing)
+      // - **32**: DONE (Handled)
+      // - **64**: EXPIRE (Expired)
+      // - **604**: SYSTEM_FAULT (Marked as false positive by the system)
       shared_ptr<int32_t> eventStatus_ {};
       // The subtype of the alert event.
       shared_ptr<string> eventSubType_ {};
       // Indicates whether the alert event has tracing information. Valid values:
+      // 
       // - **true**: Available.
       // - **false**: Unavailable.
       shared_ptr<bool> hasTraceInfo_ {};
-      // The unique ID of the alert event.
+      // The unique identifier of the alert event.
       shared_ptr<int64_t> id_ {};
       // The UUID of the image.
       shared_ptr<string> imageUuid_ {};
@@ -859,21 +862,22 @@ namespace Models
       // The name of the Kubernetes pod.
       shared_ptr<string> k8sPodName_ {};
       // Indicates whether large model analysis tags are supported. Valid values:
+      // 
       // - **true**: Supported.
       // - **false**: Not supported.
       shared_ptr<bool> largeModel_ {};
-      // The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> lastTime_ {};
       // The timestamp of the last occurrence. Unit: milliseconds.
       shared_ptr<int64_t> lastTimeStamp_ {};
       // The severity level of the alert event. Valid values:
-      // - **serious**: Critical.
-      // - **suspicious**: Suspicious.
-      // - **remind**: Reminder.
+      // - **serious**: Urgent
+      // - **suspicious**: Suspicious
+      // - **remind**: Reminder
       shared_ptr<string> level_ {};
       // The status of the malicious behavior defense rule. Valid values:
-      // - **open**: Enabled.
-      // - **close**: Disabled.
+      // - **open**: Enabled
+      // - **close**: Disabled
       shared_ptr<string> maliciousRuleStatus_ {};
       // The tags of the alert event.
       shared_ptr<vector<string>> markList_ {};
@@ -881,7 +885,7 @@ namespace Models
       shared_ptr<string> markMisRules_ {};
       // The full name of the alert event.
       shared_ptr<string> name_ {};
-      // The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> occurrenceTime_ {};
       // The timestamp of the first occurrence. Unit: milliseconds.
       shared_ptr<int64_t> occurrenceTimeStamp_ {};
@@ -892,12 +896,12 @@ namespace Models
       // The timestamp of the alert event operation. Unit: milliseconds.
       shared_ptr<int64_t> operateTime_ {};
       // The product edition that supports the detection of the alert event. Valid values:
-      // - **0**: Basic edition.
-      // - **1**: Enterprise edition.
+      // - **0**: Basic edition
+      // - **1**: Enterprise edition
       shared_ptr<string> saleVersion_ {};
       // The IDs of the alert events associated with the alert event.
       shared_ptr<string> securityEventIds_ {};
-      // The Alibaba Cloud account ID that generated the alerting.
+      // The Alibaba Cloud account ID that generated the alerting event.
       shared_ptr<int64_t> sourceAliUid_ {};
       // The attack stage.
       shared_ptr<string> stages_ {};
@@ -912,7 +916,7 @@ namespace Models
       shared_ptr<string> uniqueInfo_ {};
       // The unique identifier of the associated instance.
       shared_ptr<string> uuid_ {};
-      // The ID of the cluster.
+      // The cluster ID.
       shared_ptr<string> clusterId_ {};
     };
 
@@ -963,11 +967,11 @@ namespace Models
 
 
   protected:
-    // The number of entries displayed on the current page in a paging query.
+    // The number of entries displayed on the current page during a paging query.
     shared_ptr<int32_t> count_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page during a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries that can be displayed on each page in a paging query.
+    // The maximum number of entries displayed per page during a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -114,7 +114,7 @@ namespace Models
     shared_ptr<int64_t> endTime_ {};
     // The alert name.
     shared_ptr<string> historyName_ {};
-    // The type of the unusual event.
+    // The type of the abnormal event.
     shared_ptr<vector<int32_t>> interceptionTypes_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 

@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The number of entries displayed on the current page during paging in a paged query.
+      // The number of entries displayed on the current page in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The current page number displayed during paging in a paged query.
+      // The current page number displayed in a paged query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -179,11 +179,11 @@ namespace Models
 
 
       protected:
-        // The type of the check description property. Valid values:
+        // The type of the check item description. Valid values:
         // 
-        // - **text**: Text.
+        // - **text**: Text
         shared_ptr<string> type_ {};
-        // The text content of the check item risk description when the type is text.
+        // The text content of the check item risk description when the description type is text.
         shared_ptr<string> value_ {};
       };
 
@@ -252,7 +252,7 @@ namespace Models
 
 
       protected:
-        // The default string value of the custom configuration item.
+        // The default value of the custom configuration item.
         shared_ptr<string> defaultValue_ {};
         // The name of the custom check configuration.
         shared_ptr<string> name_ {};
@@ -260,7 +260,7 @@ namespace Models
         shared_ptr<string> showName_ {};
         // The JSON string that defines the type of the custom configuration item.
         shared_ptr<string> typeDefine_ {};
-        // The user-configured string value of the custom configuration item.
+        // The user-configured value of the custom configuration item.
         shared_ptr<string> value_ {};
       };
 
@@ -364,75 +364,75 @@ namespace Models
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
       // The source type of the Threat Detection Service check item. Valid values:
-      //  - **CUSTOM**: Custom.
-      //  - **SYSTEM**: Predefined by Threat Detection Service.
+      //  - **CUSTOM**: Custom
+      //  - **SYSTEM**: Predefined by the Threat Detection Service platform
       shared_ptr<string> checkType_ {};
       // The list of custom check configurations.
       shared_ptr<vector<CheckItems::CustomConfigs>> customConfigs_ {};
       // The description of the check item.
       shared_ptr<CheckItems::Description> description_ {};
-      // The estimated number of authorizations consumed by the check item.
+      // The estimated number of authorizations to be consumed by the check item.
       shared_ptr<int32_t> estimatedCount_ {};
       // The estimated number of instances affected by the check item.
       shared_ptr<int32_t> instanceEstimatedCount_ {};
       // The asset subtype of the cloud service. Valid values:
       // 
-      // - If **InstanceType** is set to **ECS**, valid values:
+      // - If **InstanceType** is set to **ECS**, valid values are:
       //     - **INSTANCE**
       //     - **DISK**
       //     - **SECURITY_GROUP**
-      // - If **InstanceType** is set to **ACR**, valid values:
+      // - If **InstanceType** is set to **ACR**, valid values are:
       //     - **REPOSITORY_ENTERPRISE**
       //     - **REPOSITORY_PERSON**
-      // - If **InstanceType** is set to **RAM**, valid values:
+      // - If **InstanceType** is set to **RAM**, valid values are:
       //     - **ALIAS**
       //     - **USER**
       //     - **POLICY**
       //     - **GROUP**
-      // - If **InstanceType** is set to **WAF**, valid values:
+      // - If **InstanceType** is set to **WAF**, valid values are:
       //     - **DOMAIN**
-      // - If **InstanceType** is set to other values, valid values:
+      // - If **InstanceType** is set to other values, valid values are:
       //     - **INSTANCE**
       shared_ptr<string> instanceSubType_ {};
       // The asset type of the cloud service. Valid values:
       // 
-      // - **ECS**: Elastic Compute Service.
-      // - **SLB**: Server Load Balancer.
-      // - **RDS**: ApsaraDB RDS.
-      // - **MONGODB**: ApsaraDB for MongoDB.
-      // - **KVSTORE**: ApsaraDB for Redis.
-      // - **ACR**: Container Registry.
-      // - **CSK**: Container Service for Kubernetes.
-      // - **VPC**: Virtual Private Cloud.
-      // - **ACTIONTRAIL**: ActionTrail.
-      // - **CDN**: Alibaba Cloud CDN.
-      // - **CAS**: Certificate Management Service (formerly SSL Certificates Service).
-      // - **RDC**: Yunxiao.
-      // - **RAM**: Resource Access Management.
-      // - **DDOS**: Anti-DDoS.
-      // - **WAF**: Web Application Firewall.
-      // - **OSS**: Object Storage Service.
-      // - **POLARDB**: PolarDB.
-      // - **POSTGRESQL**: PostgreSQL.
-      // - **MSE**: Microservices Engine.
-      // - **NAS**: File Storage NAS.
-      // - **SDDP**: Sensitive Data Discovery and Protection.
-      // - **EIP**: Elastic IP Address.
+      // - **ECS**: cloud server
+      // - **SLB**: Server Load Balancer (SLB)
+      // - **RDS**: ApsaraDB RDS database
+      // - **MONGODB**: ApsaraDB for MongoDB database
+      // - **KVSTORE**: ApsaraDB for Redis database
+      // - **ACR**: Container Registry
+      // - **CSK**: CSK
+      // - **VPC**: Virtual Private Cloud (VPC)
+      // - **ACTIONTRAIL**: ActionTrail
+      // - **CDN**: Content Delivery Network (CDN)
+      // - **CAS**: Certificate Management Service
+      // - **RDC**: Apsara DevOps
+      // - **RAM**: Resource Access Management (RAM)
+      // - **DDOS**: Distributed Denial of Service (DDoS)
+      // - **WAF**: Web Application Firewall (WAF)
+      // - **OSS**: Object Storage Service (OSS)
+      // - **POLARDB**: PolarDB
+      // - **POSTGRESQL**: PostgreSQL
+      // - **MSE**: Microservices Engine (MSE)
+      // - **NAS**: File Storage NAS
+      // - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
+      // - **EIP**: Elastic IP Address (EIP)
       shared_ptr<string> instanceType_ {};
       // The risk level of the check item. Valid values:
-      // - **HIGH**: High risk.
-      // - **MEDIUM**: Medium risk.
-      // - **LOW**: Low risk.
+      // - **HIGH**: High
+      // - **MEDIUM**: Medium
+      // - **LOW**: Low
       shared_ptr<string> riskLevel_ {};
       // The list of sections associated with the check item.
       shared_ptr<vector<int64_t>> sectionIds_ {};
       // The vendor of the cloud asset. Valid values:
       // 
-      // - **0**: Alibaba Cloud assets.
-      // - **1**: Assets outside Alibaba Cloud.
-      // - **2**: IDC assets.
-      // - **3**, **4**, **5**, **7**: Other cloud assets.
-      // - **8**: Simple application servers.
+      // - **0**: Alibaba Cloud asset
+      // - **1**: Non-cloud asset
+      // - **2**: IDC asset
+      // - **3**, **4**, **5**, and **7**: Assets of other cloud providers
+      // - **8**: Simple Application Server
       shared_ptr<string> vendor_ {};
     };
 
@@ -466,9 +466,9 @@ namespace Models
   protected:
     // The list of check items.
     shared_ptr<vector<ListCheckItemResponseBody::CheckItems>> checkItems_ {};
-    // The paging information for a paged query.
+    // The page information for a paged query.
     shared_ptr<ListCheckItemResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

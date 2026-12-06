@@ -48,12 +48,11 @@ namespace Models
 
 
   protected:
-    // The image repository ID.
-    // >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+    // The ID of the image registry. You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to retrieve the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> registryId_ {};
-    // The whitelist. Separate multiple whitelisted addresses with commas (,).
+    // The whitelist. If you specify multiple IP addresses to be added to the whitelist, separate them with semicolons (;). You can specify up to 20 IP addresses. Each entry supports a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the validation fails and an IllegalParameter error (HTTP 400, error code -101) is returned.
     // 
     // This parameter is required.
     shared_ptr<string> whiteList_ {};

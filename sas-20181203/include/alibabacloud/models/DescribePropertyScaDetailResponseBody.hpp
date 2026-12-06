@@ -321,57 +321,57 @@ namespace Models
 
     protected:
       // The type of the middleware, database, or web service. Valid values:
-      // - **system_service**: system service
-      // - **software_library**: software library
-      // - **docker_component**: container component
-      // - **database**: database
-      // - **web_container**: web container
-      // - **jar**: JAR package
-      // - **web_framework**: web framework
+      // - **system_service**: System service.
+      // - **software_library**: Software library.
+      // - **docker_component**: Docker component.
+      // - **database**: Database.
+      // - **web_container**: Web container.
+      // - **jar**: JAR package.
+      // - **web_framework**: Web framework.
       shared_ptr<string> bizType_ {};
-      // The display name of the middleware, database, or web service type. Valid values:
+      // The name of the middleware, database, or web service type. Valid values:
       // 
       // <props="china">
-      // - 系统服务
-      // - 软件库
-      // - 容器组件
-      // - 数据库
-      // - Web容器
-      // - Jar包
-      // - Web框架
+      // - System service
+      // - Software library
+      // - Docker component
+      // - Database
+      // - Web container
+      // - JAR package
+      // - Web framework
       // 
       // <props="intl">
-      // - System Service
-      // - Software Library
-      // - Docker Component
+      // - System service
+      // - Software library
+      // - Docker component
       // - Database
-      // - Web Container
+      // - Web container
       // - Jar
-      // - Web Framework
+      // - Web framework
       shared_ptr<string> bizTypeDispaly_ {};
       // The command line of the process.
       shared_ptr<string> cmdline_ {};
-      // The path of the configuration file.
+      // The path to the configuration file.
       shared_ptr<string> configPath_ {};
       // The container name.
       shared_ptr<string> containerName_ {};
-      // The timestamp of the latest scan, which is the most recent time when Security Center collected the middleware, database, or web service information. Unit: milliseconds.
+      // The timestamp of the latest scan, which is the timestamp when Security Center last collected information about the middleware, database, or web service, in milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
       // The image name.
       shared_ptr<string> imageName_ {};
-      // The instance ID of the server on which the middleware, database, or web service is deployed.
+      // The instance ID of the server where the middleware, database, or web service resides.
       shared_ptr<string> instanceId_ {};
-      // The name of the server on which the middleware, database, or web service is deployed.
+      // The name of the server where the middleware, database, or web service resides.
       shared_ptr<string> instanceName_ {};
-      // The public IP address of the server on which the middleware, database, or web service is deployed.
+      // The public IP address of the server where the middleware, database, or web service resides.
       shared_ptr<string> internetIp_ {};
-      // The private IP address of the server on which the middleware, database, or web service is deployed.
+      // The private IP address of the server where the middleware, database, or web service resides.
       shared_ptr<string> intranetIp_ {};
-      // The public IP address of the server on which the middleware, database, or web service is deployed.
+      // The public IP address of the server where the middleware, database, or web service resides.
       shared_ptr<string> ip_ {};
-      // The IP address on which the process listens.
+      // The listening IP address of the process.
       shared_ptr<string> listenIp_ {};
-      // The protocol on which the process listens. Valid values:
+      // The listening protocol of the process. Valid values:
       // - **UDP**
       // - **TCP**
       shared_ptr<string> listenProtocol_ {};
@@ -391,7 +391,7 @@ namespace Models
       shared_ptr<string> port_ {};
       // The parent process ID.
       shared_ptr<string> ppid_ {};
-      // The timestamp when the process started. Unit: seconds.
+      // The timestamp when the process started, in seconds.
       shared_ptr<int64_t> processStarted_ {};
       // The username of the user that runs the process.
       shared_ptr<string> processUser_ {};
@@ -402,7 +402,7 @@ namespace Models
       shared_ptr<string> runtimeEnvVersion_ {};
       // The type of the middleware, database, or web service.
       shared_ptr<string> type_ {};
-      // The UUID of the server on which the middleware, database, or web service is deployed.
+      // The UUID of the server where the middleware, database, or web service resides.
       shared_ptr<string> uuid_ {};
       // The version of the middleware, database, or web service.
       shared_ptr<string> version_ {};
@@ -475,15 +475,15 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page in the paged query.
+      // The number of entries returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in the paged query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
       // The NextToken value returned when the NextToken method is used.
       shared_ptr<string> nextToken_ {};
-      // The number of entries per page in the paged query. Default value: **10**, which indicates that 10 entries of Asset Fingerprints information are displayed per page.
+      // The number of asset fingerprint entries returned on each page in a paging query. Default value: **10**, which indicates that 10 asset fingerprint entries are returned on each page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of Asset Fingerprints entries returned.
+      // The total number of queried asset fingerprint entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -517,9 +517,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribePropertyScaDetailResponseBody::PageInfo> pageInfo_ {};
-    // The details of the Asset Fingerprints list.
+    // The list details of asset fingerprints.
     shared_ptr<vector<DescribePropertyScaDetailResponseBody::Propertys>> propertys_ {};
-    // The ID of the request. The China Chinese Cloud generates a unique identifier for the request, which can be used to troubleshoot and locate issues.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

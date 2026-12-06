@@ -48,12 +48,12 @@ namespace Models
 
 
   protected:
-    // Specifies the language for the request and response. Default value: **zh**. Valid values:
+    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The probe ID.
+    // The ID of the probe.
     // >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     // 
     // This parameter is required.

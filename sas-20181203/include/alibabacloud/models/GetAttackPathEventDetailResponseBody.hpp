@@ -171,7 +171,7 @@ namespace Models
         shared_ptr<string> instanceName_ {};
         // The region ID of the cloud service asset instance.
         shared_ptr<string> regionId_ {};
-        // The sensitive asset identifier. Valid values:
+        // The sensitive asset flag. Valid values:
         // - **0**: Non-sensitive asset.
         // - **1**: Sensitive asset.
         shared_ptr<int32_t> sensitiveAssetFlag_ {};
@@ -263,21 +263,21 @@ namespace Models
 
 
       protected:
-        // The AI asset identifier. Valid values:
+        // The AI asset flag. Valid values:
         // - **0**: Non-AI asset.
         // - **1**: AI asset.
         shared_ptr<int32_t> aiAssetFlag_ {};
         // The element type of the node.
         shared_ptr<string> elementType_ {};
-        // The node details.
+        // The details of the node.
         shared_ptr<string> nodeDetail_ {};
-        // The node name.
+        // The name of the node.
         shared_ptr<string> nodeName_ {};
-        // The node type.
+        // The type of the node.
         shared_ptr<string> nodeType_ {};
-        // The node UUID.
+        // The UUID of the node.
         shared_ptr<string> nodeUuid_ {};
-        // The sensitive asset identifier. Valid values:
+        // The sensitive asset flag. Valid values:
         // - **0**: Non-sensitive asset.
         // - **1**: Sensitive asset.
         shared_ptr<int32_t> sensitiveAssetFlag_ {};
@@ -357,15 +357,15 @@ namespace Models
 
 
       protected:
-        // The edge ID.
+        // The ID of the edge.
         shared_ptr<int64_t> edgeId_ {};
-        // The edge type.
+        // The type of the edge.
         shared_ptr<string> edgeType_ {};
         // The element type of the edge.
         shared_ptr<string> elementType_ {};
         // The UUID of the end node of the edge.
         shared_ptr<string> endNodeUuid_ {};
-        // The description of the remediation suggestion.
+        // The description of the repair suggestion.
         shared_ptr<string> repairSuggestionDisplay_ {};
         // The UUID of the start node of the edge.
         shared_ptr<string> startNodeUuid_ {};
@@ -465,7 +465,7 @@ namespace Models
         shared_ptr<string> instanceName_ {};
         // The region ID of the cloud service asset instance.
         shared_ptr<string> regionId_ {};
-        // The sensitive asset identifier. Valid values:
+        // The sensitive asset flag. Valid values:
         // - **0**: Non-sensitive asset.
         // - **1**: Sensitive asset.
         shared_ptr<int32_t> sensitiveAssetFlag_ {};
@@ -588,7 +588,7 @@ namespace Models
       shared_ptr<AttackPathEvent::DstAsset> dstAsset_ {};
       // The timestamp when the event first occurred. Unit: milliseconds.
       shared_ptr<int64_t> firstTime_ {};
-      // The timestamp when the event was last detected. Unit: milliseconds.
+      // The timestamp when the event was last discovered. Unit: milliseconds.
       shared_ptr<int64_t> lastTime_ {};
       // The description of the path details.
       shared_ptr<string> pathDetailDesc_ {};
@@ -598,13 +598,13 @@ namespace Models
       shared_ptr<vector<AttackPathEvent::PathEventNodeList>> pathEventNodeList_ {};
       // The generation status of the attack path interpretation result.
       shared_ptr<string> pathInterpretationStatus_ {};
-      // The access URL of the attack path interpretation result.
+      // The URL for accessing the attack path interpretation result.
       shared_ptr<string> pathInterpretationUrl_ {};
-      // The path name.
+      // The name of the path.
       shared_ptr<string> pathName_ {};
       // The description of the path name.
       shared_ptr<string> pathNameDesc_ {};
-      // The path type.
+      // The type of the path.
       shared_ptr<string> pathType_ {};
       // The description of the path type.
       shared_ptr<string> pathTypeDesc_ {};

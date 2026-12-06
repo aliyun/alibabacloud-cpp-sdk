@@ -195,7 +195,6 @@ namespace Models
       shared_ptr<string> clusterName_ {};
       // The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
       // - arm64
-      // 
       // - x86
       shared_ptr<string> cpuArch_ {};
       // The normalized deployment JSON snapshot, which includes the template version, profile, and declarative node selection expression.
@@ -208,7 +207,7 @@ namespace Models
       // - **ASSIGN_SELECTED_GROUP**: Uses the selected group.
       // - **KEEP_EXISTING_DEFAULT_FOR_NEW**: Retains the existing group or uses the default group.
       shared_ptr<string> groupPolicy_ {};
-      // The installation key for the server.
+      // The key used for server installation.
       shared_ptr<string> installKey_ {};
       // The installation policy version. If omitted, historical records retain the v1 semantics.
       shared_ptr<string> installPolicyVersion_ {};
