@@ -92,14 +92,17 @@ namespace Models
 
 
     protected:
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
-      // The type of the resource. Valid values:
+      // The resource type. Valid values:
       // 
-      // *   **acl**: an ACL
-      // *   **loadbalancer**: an ALB instance
-      // *   **securitypolicy**: a security policy
-      // *   **servergroup**: a server group
+      // - **acl**: Access control.
+      // 
+      // - **loadbalancer**: Application load balancing instance.
+      // 
+      // - **securitypolicy**: Security policy.
+      // 
+      // - **servergroup**: Server group.
       shared_ptr<string> resourceType_ {};
       // The tag key.
       shared_ptr<string> tagKey_ {};
@@ -140,16 +143,15 @@ namespace Models
 
 
   protected:
-    // The number of entries per page.
+    // The number of entries returned per page in a paginated query.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+    // The pagination token for the next query. Valid values:
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The tags that match the specified keys and values.
+    // The tags that match the specified tag keys and tag values.
     shared_ptr<vector<ListTagResourcesResponseBody::TagResources>> tagResources_ {};
   };
 

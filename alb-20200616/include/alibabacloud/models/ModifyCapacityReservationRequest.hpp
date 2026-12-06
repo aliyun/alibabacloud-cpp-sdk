@@ -65,6 +65,7 @@ namespace Models
 
 
     protected:
+      // The number of LCUs reserved per hour.
       shared_ptr<int32_t> capacityUnits_ {};
     };
 
@@ -108,11 +109,23 @@ namespace Models
 
 
   protected:
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // 
+    // > If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
     shared_ptr<string> clientToken_ {};
+    // Specifies whether to perform a dry run. Valid values:
+    // - **true**: Sends a dry run request without reserving resources. The system checks required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+    // - **false** (default): Sends a normal request. After the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
+    // The instance ID of the Application Load Balancing instance. Before you configure a capacity reservation, the instance must have at least one listener in the Running state.
+    // 
     // This parameter is required.
     shared_ptr<string> loadBalancerId_ {};
+    // The minimum reserved load balancing capacity.
     shared_ptr<ModifyCapacityReservationRequest::MinimumLoadBalancerCapacity> minimumLoadBalancerCapacity_ {};
+    // Specifies whether to cancel the capacity reservation. Valid values:
+    // * **true**: Cancels the capacity reservation.
+    // * **false** (default): Does not cancel the capacity reservation. You do not need to specify this parameter when you create or modify a capacity reservation.
     shared_ptr<bool> resetCapacityReservation_ {};
   };
 

@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+      // The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+      // The tag value. The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -135,18 +135,17 @@ namespace Models
 
 
   protected:
-    // The IDs of health check templates.
+    // The list of health check template IDs.
     shared_ptr<vector<string>> healthCheckTemplateIds_ {};
-    // The health check templates.
+    // The list of health check template names.
     shared_ptr<vector<string>> healthCheckTemplateNames_ {};
-    // The number of entries to return in each call. Valid values: **1** to **100**. Default value: **20**
+    // The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   You do not need to specify this parameter for the first request.
-    // *   You must specify the token that is obtained from the previous query as the value of **NextToken**.
+    // The pagination token. Valid values:
+    // - If this is the first query or no next query is required, leave this parameter empty.
+    // - If a next query is required, set the value to the **NextToken** value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The resource group ID. You can filter the query results based on the specified ID.
+    // The resource group ID. The results are filtered based on the specified resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The tags.
     shared_ptr<vector<ListHealthCheckTemplatesRequest::Tag>> tag_ {};

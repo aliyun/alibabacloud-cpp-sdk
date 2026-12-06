@@ -144,29 +144,29 @@ namespace Models
       shared_ptr<string> description_ {};
       // The port used by the backend server. Valid values: **1** to **65535**.
       shared_ptr<int32_t> port_ {};
-      // Indicates whether the remote IP address feature is enabled. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Indicates whether remote IP is enabled. Valid values:
+      //  
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> remoteIpEnabled_ {};
-      // The ID of the server group.
+      // The server group ID.
       shared_ptr<string> serverGroupId_ {};
-      // The ID of the backend server.
+      // The backend server ID.
       // 
-      // > If **ServerType** is set to **Fc**, **ServerId** is the ARN of a function.
+      // >If **ServerType** is set to **Fc**, **ServerId** specifies the ARN of the Function Compute function.
       shared_ptr<string> serverId_ {};
-      // The IP address in inclusive ENI mode.
+      // The specified IP address.
       shared_ptr<string> serverIp_ {};
-      // The type of the backend server.
+      // The server type of the backend server.
       shared_ptr<string> serverType_ {};
       // The status of the backend server. Valid values:
       // 
-      // *   **Adding**
-      // *   **Available**
-      // *   **Configuring**
-      // *   **Removing**
+      // - **Adding**: being added.
+      // - **Available**: available.
+      // - **Configuring**: being configured.
+      // - **Removing**: being removed.
       shared_ptr<string> status_ {};
-      // The weight of the backend server. An ECS instance with a higher weight receives more requests.
+      // The weight of the backend server. A server with a higher weight receives more requests.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -210,18 +210,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned.
+    // The maximum number of records returned in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If **NextToken** is not empty, the value of NextToken can be used in the next request to retrieve a new page of results.
+    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+    // - If **NextToken** is empty, no next query exists.
+    // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // A list of backend servers.
+    // The list of servers.
     shared_ptr<vector<ListServerGroupServersResponseBody::Servers>> servers_ {};
-    // The total number of entries returned.
+    // The total number of records that match the specified filter conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

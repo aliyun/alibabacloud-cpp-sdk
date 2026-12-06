@@ -84,11 +84,11 @@ namespace Models
     protected:
       // The tag key. You can specify up to 10 tag keys.
       // 
-      // The tag key can be up to 64 characters in length and cannot contain `http://` or `https://`. It cannot start with `aliyun` or `acs:`.
+      // The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value. You can specify up to 10 tag values.
       // 
-      // The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. It cannot start with `aliyun` or `acs:`.
+      // The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -158,28 +158,31 @@ namespace Models
 
 
   protected:
-    // The number of entries per page. Valid values: **1** to **100**. Default value: **20**.
+    // The maximum number of entries to return for a single request. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   You do not need to specify this parameter for the first request.
-    // *   You must specify the token that is obtained from the previous query as the value of **NextToken**.
+    // The token used to retrieve the next page of results. Valid values:
+    // - For the first request or when no subsequent request is required, leave this parameter empty.
+    // - For a subsequent request, set this parameter to the **NextToken** value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The ID of the resource group to which the server group belongs.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The server group IDs.
+    // The list of server group IDs.
     shared_ptr<vector<string>> serverGroupIds_ {};
-    // The names of the server groups to be queried. You can specify at most 10 server group names.
+    // The list of server group names. You can specify up to 10 server group names.
     shared_ptr<vector<string>> serverGroupNames_ {};
     // The server group type. Valid values:
     // 
-    // *   **Instance**: instances, including ECS instances, ENIs, and elastic container instances.
-    // *   **Ip**: IP addresses.
-    // *   **Fc**: Function Compute
+    // - **Instance**: the server type, which includes ECS, ENI, and ECI instances.
+    // 
+    // - **Ip**: the IP address type.
+    // 
+    // - **Fc**: the Function Compute type.
+    // 
+    // - If you leave this parameter empty, all types are queried.
     shared_ptr<string> serverGroupType_ {};
-    // The tags that are added to the server group. You can specify up to 10 tags in each call.
+    // The list of tags that are added to the server group. You can specify up to 10 tags in a single request.
     shared_ptr<vector<ListServerGroupsRequest::Tag>> tag_ {};
-    // The ID of the virtual private cloud (VPC).
+    // The VPC-connected instance ID.
     shared_ptr<string> vpcId_ {};
   };
 

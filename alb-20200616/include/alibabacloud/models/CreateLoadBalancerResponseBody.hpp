@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ALB instance ID.
+    // The instance ID of the Application Load Balancing (ALB) instance.
     shared_ptr<string> loadBalancerId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

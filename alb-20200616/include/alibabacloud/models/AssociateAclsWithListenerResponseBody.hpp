@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The synchronous task ID.
+    // The ID of the asynchronous task.
     shared_ptr<string> jobId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

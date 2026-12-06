@@ -66,21 +66,20 @@ namespace Models
 
 
   protected:
-    // Specifies whether to return the health check results of forwarding rules. Valid values:
+    // Specifies whether to include the health check results of forwarding rules. Valid values:
     // 
-    // *   **true**
-    // *   **false** (default)
+    // - **true**: Include the results.
+    // - **false** (default): Do not include the results.
     shared_ptr<bool> includeRule_ {};
-    // The listener ID.
+    // The listener ID of the instance.
     // 
     // This parameter is required.
     shared_ptr<string> listenerId_ {};
-    // The number of entries to return on each page. Valid values: **1** to **30**. Default value: **20**.
+    // The maximum number of entries to return per page in a paginated query. Valid values: **1** to **30**. Default value: **20**.
     shared_ptr<int64_t> maxResults_ {};
-    // The token that determines the start point of the query. Valid values:
-    // 
-    // *   If this is your first query or no next queries are to be sent, ignore this parameter.
-    // *   If a next query is to be sent, set the value to the value of **NextToken** that is returned from the last call.
+    // Specifies whether there is a token for the next query. Valid values:
+    // - For the first query or when no next query exists, leave this parameter empty.
+    // - If a next query exists, set this parameter to the **NextToken** value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
   };
 

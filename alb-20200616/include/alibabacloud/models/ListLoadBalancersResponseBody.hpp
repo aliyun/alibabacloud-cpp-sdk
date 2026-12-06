@@ -62,6 +62,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SecurityGroupIds, securityGroupIds_);
         DARABONBA_PTR_TO_JSON(Tags, tags_);
         DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
+        DARABONBA_PTR_TO_JSON(ZoneMappings, zoneMappings_);
       };
       friend void from_json(const Darabonba::Json& j, LoadBalancers& obj) { 
         DARABONBA_PTR_FROM_JSON(AccessLogConfig, accessLogConfig_);
@@ -85,6 +86,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SecurityGroupIds, securityGroupIds_);
         DARABONBA_PTR_FROM_JSON(Tags, tags_);
         DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
+        DARABONBA_PTR_FROM_JSON(ZoneMappings, zoneMappings_);
       };
       LoadBalancers() = default ;
       LoadBalancers(const LoadBalancers &) = default ;
@@ -97,6 +99,174 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class ZoneMappings : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ZoneMappings& obj) { 
+          DARABONBA_PTR_TO_JSON(LoadBalancerAddresses, loadBalancerAddresses_);
+          DARABONBA_PTR_TO_JSON(Status, status_);
+          DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
+          DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
+        };
+        friend void from_json(const Darabonba::Json& j, ZoneMappings& obj) { 
+          DARABONBA_PTR_FROM_JSON(LoadBalancerAddresses, loadBalancerAddresses_);
+          DARABONBA_PTR_FROM_JSON(Status, status_);
+          DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
+          DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
+        };
+        ZoneMappings() = default ;
+        ZoneMappings(const ZoneMappings &) = default ;
+        ZoneMappings(ZoneMappings &&) = default ;
+        ZoneMappings(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ZoneMappings() = default ;
+        ZoneMappings& operator=(const ZoneMappings &) = default ;
+        ZoneMappings& operator=(ZoneMappings &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class LoadBalancerAddresses : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const LoadBalancerAddresses& obj) { 
+            DARABONBA_PTR_TO_JSON(Address, address_);
+            DARABONBA_PTR_TO_JSON(AllocationId, allocationId_);
+            DARABONBA_PTR_TO_JSON(EipType, eipType_);
+            DARABONBA_PTR_TO_JSON(IntranetAddress, intranetAddress_);
+            DARABONBA_PTR_TO_JSON(IntranetAddressHcStatus, intranetAddressHcStatus_);
+            DARABONBA_PTR_TO_JSON(Ipv6Address, ipv6Address_);
+            DARABONBA_PTR_TO_JSON(Ipv6AddressHcStatus, ipv6AddressHcStatus_);
+          };
+          friend void from_json(const Darabonba::Json& j, LoadBalancerAddresses& obj) { 
+            DARABONBA_PTR_FROM_JSON(Address, address_);
+            DARABONBA_PTR_FROM_JSON(AllocationId, allocationId_);
+            DARABONBA_PTR_FROM_JSON(EipType, eipType_);
+            DARABONBA_PTR_FROM_JSON(IntranetAddress, intranetAddress_);
+            DARABONBA_PTR_FROM_JSON(IntranetAddressHcStatus, intranetAddressHcStatus_);
+            DARABONBA_PTR_FROM_JSON(Ipv6Address, ipv6Address_);
+            DARABONBA_PTR_FROM_JSON(Ipv6AddressHcStatus, ipv6AddressHcStatus_);
+          };
+          LoadBalancerAddresses() = default ;
+          LoadBalancerAddresses(const LoadBalancerAddresses &) = default ;
+          LoadBalancerAddresses(LoadBalancerAddresses &&) = default ;
+          LoadBalancerAddresses(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~LoadBalancerAddresses() = default ;
+          LoadBalancerAddresses& operator=(const LoadBalancerAddresses &) = default ;
+          LoadBalancerAddresses& operator=(LoadBalancerAddresses &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->address_ == nullptr
+        && this->allocationId_ == nullptr && this->eipType_ == nullptr && this->intranetAddress_ == nullptr && this->intranetAddressHcStatus_ == nullptr && this->ipv6Address_ == nullptr
+        && this->ipv6AddressHcStatus_ == nullptr; };
+          // address Field Functions 
+          bool hasAddress() const { return this->address_ != nullptr;};
+          void deleteAddress() { this->address_ = nullptr;};
+          inline string getAddress() const { DARABONBA_PTR_GET_DEFAULT(address_, "") };
+          inline LoadBalancerAddresses& setAddress(string address) { DARABONBA_PTR_SET_VALUE(address_, address) };
+
+
+          // allocationId Field Functions 
+          bool hasAllocationId() const { return this->allocationId_ != nullptr;};
+          void deleteAllocationId() { this->allocationId_ = nullptr;};
+          inline string getAllocationId() const { DARABONBA_PTR_GET_DEFAULT(allocationId_, "") };
+          inline LoadBalancerAddresses& setAllocationId(string allocationId) { DARABONBA_PTR_SET_VALUE(allocationId_, allocationId) };
+
+
+          // eipType Field Functions 
+          bool hasEipType() const { return this->eipType_ != nullptr;};
+          void deleteEipType() { this->eipType_ = nullptr;};
+          inline string getEipType() const { DARABONBA_PTR_GET_DEFAULT(eipType_, "") };
+          inline LoadBalancerAddresses& setEipType(string eipType) { DARABONBA_PTR_SET_VALUE(eipType_, eipType) };
+
+
+          // intranetAddress Field Functions 
+          bool hasIntranetAddress() const { return this->intranetAddress_ != nullptr;};
+          void deleteIntranetAddress() { this->intranetAddress_ = nullptr;};
+          inline string getIntranetAddress() const { DARABONBA_PTR_GET_DEFAULT(intranetAddress_, "") };
+          inline LoadBalancerAddresses& setIntranetAddress(string intranetAddress) { DARABONBA_PTR_SET_VALUE(intranetAddress_, intranetAddress) };
+
+
+          // intranetAddressHcStatus Field Functions 
+          bool hasIntranetAddressHcStatus() const { return this->intranetAddressHcStatus_ != nullptr;};
+          void deleteIntranetAddressHcStatus() { this->intranetAddressHcStatus_ = nullptr;};
+          inline string getIntranetAddressHcStatus() const { DARABONBA_PTR_GET_DEFAULT(intranetAddressHcStatus_, "") };
+          inline LoadBalancerAddresses& setIntranetAddressHcStatus(string intranetAddressHcStatus) { DARABONBA_PTR_SET_VALUE(intranetAddressHcStatus_, intranetAddressHcStatus) };
+
+
+          // ipv6Address Field Functions 
+          bool hasIpv6Address() const { return this->ipv6Address_ != nullptr;};
+          void deleteIpv6Address() { this->ipv6Address_ = nullptr;};
+          inline string getIpv6Address() const { DARABONBA_PTR_GET_DEFAULT(ipv6Address_, "") };
+          inline LoadBalancerAddresses& setIpv6Address(string ipv6Address) { DARABONBA_PTR_SET_VALUE(ipv6Address_, ipv6Address) };
+
+
+          // ipv6AddressHcStatus Field Functions 
+          bool hasIpv6AddressHcStatus() const { return this->ipv6AddressHcStatus_ != nullptr;};
+          void deleteIpv6AddressHcStatus() { this->ipv6AddressHcStatus_ = nullptr;};
+          inline string getIpv6AddressHcStatus() const { DARABONBA_PTR_GET_DEFAULT(ipv6AddressHcStatus_, "") };
+          inline LoadBalancerAddresses& setIpv6AddressHcStatus(string ipv6AddressHcStatus) { DARABONBA_PTR_SET_VALUE(ipv6AddressHcStatus_, ipv6AddressHcStatus) };
+
+
+        protected:
+          // The IPv4 address.
+          shared_ptr<string> address_ {};
+          // The allocation ID of the elastic IP address (EIP).
+          shared_ptr<string> allocationId_ {};
+          // The type of the EIP.
+          shared_ptr<string> eipType_ {};
+          // The IPv4 private network address.
+          shared_ptr<string> intranetAddress_ {};
+          // The health check status of the private network IPv4 address for the Application Load Balancer instance.
+          shared_ptr<string> intranetAddressHcStatus_ {};
+          // The IPv6 address.
+          shared_ptr<string> ipv6Address_ {};
+          // The health check status of the IPv6 address for the Application Load Balancer instance.
+          shared_ptr<string> ipv6AddressHcStatus_ {};
+        };
+
+        virtual bool empty() const override { return this->loadBalancerAddresses_ == nullptr
+        && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        // loadBalancerAddresses Field Functions 
+        bool hasLoadBalancerAddresses() const { return this->loadBalancerAddresses_ != nullptr;};
+        void deleteLoadBalancerAddresses() { this->loadBalancerAddresses_ = nullptr;};
+        inline const vector<ZoneMappings::LoadBalancerAddresses> & getLoadBalancerAddresses() const { DARABONBA_PTR_GET_CONST(loadBalancerAddresses_, vector<ZoneMappings::LoadBalancerAddresses>) };
+        inline vector<ZoneMappings::LoadBalancerAddresses> getLoadBalancerAddresses() { DARABONBA_PTR_GET(loadBalancerAddresses_, vector<ZoneMappings::LoadBalancerAddresses>) };
+        inline ZoneMappings& setLoadBalancerAddresses(const vector<ZoneMappings::LoadBalancerAddresses> & loadBalancerAddresses) { DARABONBA_PTR_SET_VALUE(loadBalancerAddresses_, loadBalancerAddresses) };
+        inline ZoneMappings& setLoadBalancerAddresses(vector<ZoneMappings::LoadBalancerAddresses> && loadBalancerAddresses) { DARABONBA_PTR_SET_RVALUE(loadBalancerAddresses_, loadBalancerAddresses) };
+
+
+        // status Field Functions 
+        bool hasStatus() const { return this->status_ != nullptr;};
+        void deleteStatus() { this->status_ = nullptr;};
+        inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+        inline ZoneMappings& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+        // vSwitchId Field Functions 
+        bool hasVSwitchId() const { return this->vSwitchId_ != nullptr;};
+        void deleteVSwitchId() { this->vSwitchId_ = nullptr;};
+        inline string getVSwitchId() const { DARABONBA_PTR_GET_DEFAULT(vSwitchId_, "") };
+        inline ZoneMappings& setVSwitchId(string vSwitchId) { DARABONBA_PTR_SET_VALUE(vSwitchId_, vSwitchId) };
+
+
+        // zoneId Field Functions 
+        bool hasZoneId() const { return this->zoneId_ != nullptr;};
+        void deleteZoneId() { this->zoneId_ = nullptr;};
+        inline string getZoneId() const { DARABONBA_PTR_GET_DEFAULT(zoneId_, "") };
+        inline ZoneMappings& setZoneId(string zoneId) { DARABONBA_PTR_SET_VALUE(zoneId_, zoneId) };
+
+
+      protected:
+        // The instance addresses.
+        shared_ptr<vector<ZoneMappings::LoadBalancerAddresses>> loadBalancerAddresses_ {};
+        // The status of the zone.
+        shared_ptr<string> status_ {};
+        // The ID of the vSwitch in the zone. Each zone supports only one vSwitch and one subnet.
+        shared_ptr<string> vSwitchId_ {};
+        // The zone ID of the Application Load Balancer instance.
+        shared_ptr<string> zoneId_ {};
+      };
+
       class Tags : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Tags& obj) { 
@@ -135,9 +305,9 @@ namespace Models
 
 
       protected:
-        // The tag key of the ALB instance.
+        // The tag key of the instance.
         shared_ptr<string> key_ {};
-        // The tag value of the ALB instance.
+        // The tag value of the instance.
         shared_ptr<string> value_ {};
       };
 
@@ -179,18 +349,19 @@ namespace Models
 
 
       protected:
-        // The reason why the configuration read-only mode is enabled.
+        // The reason for enabling modification protection.
         // 
-        // The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+        // The value must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
         // 
-        // This parameter takes effect only if **Status** is set to **ConsoleProtection**.
+        // This parameter is returned only when **Status** is set to **ConsoleProtection**.
         shared_ptr<string> reason_ {};
-        // Indicates whether the configuration read-only mode is enabled. Valid values:
+        // The modification protection status of the Application Load Balancing instance. Valid values:
         // 
-        // *   **NonProtection**: The configuration read-only mode is disabled. In this case, **Reason** is not returned. If **Reason** is set, the value is cleared.
-        // *   **ConsoleProtection**: The configuration read-only mode is enabled. In this case, **Reason** is returned.****
+        // - **NonProtection**: Modification protection is disabled. If **Reason** is configured, **Reason** is forcibly cleared.
         // 
-        // >  If the value is **ConsoleProtection**, the configuration read-only mode is enabled. You cannot modify the configurations of the ALB instance in the ALB console. However, you can call API operations to modify the configurations of the ALB instance.
+        // - **ConsoleProtection**: Console modification protection is enabled. If **Reason** is configured, **Reason** takes effect.
+        // 
+        // > When this parameter is set to **ConsoleProtection**, modification protection is enabled. Users cannot modify the instance configuration in the load balancing console, but can invoke API operations to modify the instance configuration.
         shared_ptr<string> status_ {};
       };
 
@@ -232,14 +403,17 @@ namespace Models
 
 
       protected:
-        // The reason why the ALB instance is locked. This parameter is valid only if **LoadBalancerBussinessStatus** is set to **Abnormal**.
+        // The reason for the lock. This parameter is valid only when **LoadBalancerBussinessStatus** is set to **Abnormal**.
         shared_ptr<string> lockReason_ {};
-        // The lock type. Valid values:
+        // The type of the lock. Valid values:
         // 
-        // *   **SecurityLocked**: The ALB instance is locked due to security risks.
-        // *   **RelatedResourceLocked**: The ALB instance is locked due to other resources associated with the ALB instance.
-        // *   **FinancialLocked**: The ALB instance is locked due to overdue payments.
-        // *   **ResidualLocked**: The ALB instance is locked because the associated resources have overdue payments and the resources are released.
+        // - **SecurityLocked**: Security lock.
+        // 
+        // - **RelatedResourceLocked**: Associated resource lock.
+        // 
+        // - **FinancialLocked**: Financial lock.
+        // 
+        // - **ResidualLocked**: Residual lock.
         shared_ptr<string> lockType_ {};
       };
 
@@ -271,9 +445,9 @@ namespace Models
 
 
       protected:
-        // The billing method. Valid value:
+        // The billing method. Valid values:
         // 
-        // **PostPay**: You are charged for the ALB instance on a pay-as-you-go basis.
+        // - **PostPay**: pay-as-you-go billing method.
         shared_ptr<string> payType_ {};
       };
 
@@ -315,12 +489,13 @@ namespace Models
 
 
       protected:
-        // Indicates whether deletion protection is enabled. Valid values:
+        // The deletion protection status. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Enabled.
+        // 
+        // - **false**: Disabled.
         shared_ptr<bool> enabled_ {};
-        // The time when deletion protection is enabled.
+        // The time when deletion protection was enabled. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         shared_ptr<string> enabledTime_ {};
       };
 
@@ -362,9 +537,9 @@ namespace Models
 
 
       protected:
-        // The Simple Log Service project.
+        // The log project.
         shared_ptr<string> logProject_ {};
-        // The Logstore.
+        // The log store.
         shared_ptr<string> logStore_ {};
       };
 
@@ -372,7 +547,8 @@ namespace Models
         && this->addressAllocatedMode_ == nullptr && this->addressIpVersion_ == nullptr && this->addressType_ == nullptr && this->bandwidthPackageId_ == nullptr && this->createTime_ == nullptr
         && this->DNSName_ == nullptr && this->deletionProtectionConfig_ == nullptr && this->ipv6AddressType_ == nullptr && this->loadBalancerBillingConfig_ == nullptr && this->loadBalancerBussinessStatus_ == nullptr
         && this->loadBalancerEdition_ == nullptr && this->loadBalancerId_ == nullptr && this->loadBalancerName_ == nullptr && this->loadBalancerOperationLocks_ == nullptr && this->loadBalancerStatus_ == nullptr
-        && this->modificationProtectionConfig_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroupIds_ == nullptr && this->tags_ == nullptr && this->vpcId_ == nullptr; };
+        && this->modificationProtectionConfig_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroupIds_ == nullptr && this->tags_ == nullptr && this->vpcId_ == nullptr
+        && this->zoneMappings_ == nullptr; };
       // accessLogConfig Field Functions 
       bool hasAccessLogConfig() const { return this->accessLogConfig_ != nullptr;};
       void deleteAccessLogConfig() { this->accessLogConfig_ = nullptr;};
@@ -534,73 +710,96 @@ namespace Models
       inline LoadBalancers& setVpcId(string vpcId) { DARABONBA_PTR_SET_VALUE(vpcId_, vpcId) };
 
 
+      // zoneMappings Field Functions 
+      bool hasZoneMappings() const { return this->zoneMappings_ != nullptr;};
+      void deleteZoneMappings() { this->zoneMappings_ = nullptr;};
+      inline const vector<LoadBalancers::ZoneMappings> & getZoneMappings() const { DARABONBA_PTR_GET_CONST(zoneMappings_, vector<LoadBalancers::ZoneMappings>) };
+      inline vector<LoadBalancers::ZoneMappings> getZoneMappings() { DARABONBA_PTR_GET(zoneMappings_, vector<LoadBalancers::ZoneMappings>) };
+      inline LoadBalancers& setZoneMappings(const vector<LoadBalancers::ZoneMappings> & zoneMappings) { DARABONBA_PTR_SET_VALUE(zoneMappings_, zoneMappings) };
+      inline LoadBalancers& setZoneMappings(vector<LoadBalancers::ZoneMappings> && zoneMappings) { DARABONBA_PTR_SET_RVALUE(zoneMappings_, zoneMappings) };
+
+
     protected:
-      // The configurations of access logs.
+      // The access log configuration structure.
       shared_ptr<LoadBalancers::AccessLogConfig> accessLogConfig_ {};
-      // The mode in which IP addresses are allocated. Valid values:
+      // The address mode. Valid values:
       // 
-      // *   **Fixed**: The ALB instance uses a static IP address.
-      // *   **Dynamic**: dynamically allocates an IP address to each zone of the ALB instance.
+      // - **Fixed**: Fixed IP mode. Indicates that a fixed IP address is used.
+      // 
+      // - **Dynamic**: Dynamic IP mode. Indicates that an IP address is dynamically allocated to each zone.
       shared_ptr<string> addressAllocatedMode_ {};
       // The IP version. Valid values:
       // 
-      // *   **IPv4**
-      // *   **DualStack**
+      // - **IPv4**: IPv4.
+      // 
+      // - **DualStack**: Dual-stack.
       shared_ptr<string> addressIpVersion_ {};
-      // The type of IP address that the ALB instance uses to provide services. Valid values:
+      // The address type of the load balancing instance. Valid values:
       // 
-      // *   **Internet**: The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
-      // *   **Intranet**: The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+      // - **Internet**: The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
+      // 
+      // - **Intranet**: The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
       shared_ptr<string> addressType_ {};
-      // The ID of the Internet Shared Bandwidth instance that is associated with the Internet-facing ALB instance.
+      // The ID of the Internet Shared Bandwidth plan associated with the Internet-facing instance.
       shared_ptr<string> bandwidthPackageId_ {};
-      // The time when the resource was created.
+      // The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The domain name.
+      // The DNS domain name.
       shared_ptr<string> DNSName_ {};
-      // The configuration of the deletion protection feature.
+      // The deletion protection configuration.
       shared_ptr<LoadBalancers::DeletionProtectionConfig> deletionProtectionConfig_ {};
-      // The type of IPv6 address used by the ALB instance. Valid values:
+      // The IPv6 network address type of the Application Load Balancing instance. Valid values:
       // 
-      // *   **Internet** The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
-      // *   **Intranet** The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+      // - **Internet**: Internet. The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
+      // 
+      // - **Intranet**: Private network. The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
       shared_ptr<string> ipv6AddressType_ {};
-      // The billing information about the ALB instance.
+      // The billing configuration of the load balancing instance.
       shared_ptr<LoadBalancers::LoadBalancerBillingConfig> loadBalancerBillingConfig_ {};
-      // The status of the ALB instance. Valid values:
+      // The business status of the load balancing instance. Valid values:
       // 
-      // *   **Abnormal**
-      // *   **Normal**
+      // - **Abnormal**: Abnormal.
+      // 
+      // - **Normal**: Normal.
       shared_ptr<string> loadBalancerBussinessStatus_ {};
-      // The edition of the ALB instance. The features and billing rules vary based on the edition. Valid values:
+      // The edition of the load balancing instance. Different editions have different feature limits and billing policy. Valid values:
       // 
-      // *   **Basic**
-      // *   **Standard**
-      // *   **StandardWithWaf**
+      // - **Basic**: Basic Edition.
+      // 
+      // - **Standard**: Standard Edition.
+      // 
+      // - **StandardWithWaf**: WAF-enhanced Edition.
       shared_ptr<string> loadBalancerEdition_ {};
-      // The ID of the ALB instance.
+      // The instance ID of the Application Load Balancing instance.
       shared_ptr<string> loadBalancerId_ {};
-      // The name of the ALB instance.
+      // The name of the load balancing instance.
       shared_ptr<string> loadBalancerName_ {};
-      // The configuration of the operation lock.
+      // The operation lock configuration of the load balancing instance.
       shared_ptr<vector<LoadBalancers::LoadBalancerOperationLocks>> loadBalancerOperationLocks_ {};
-      // The status of the ALB instance. Valid values:
+      // The instance status of the Application Load Balancing instance. Valid values:
       // 
-      // *   **Inactive**: The ALB instance is disabled. ALB instances in the Inactive state do not forward traffic.
-      // *   **Active**: The ALB instance is running.
-      // *   **Provisioning**: The ALB instance is being created.
-      // *   **Configuring**: The ALB instance is being modified.
-      // *   **CreateFailed**: The system failed to create the ALB instance.
+      // - **Inactive**: Stopped. Indicates that the listeners of the instance no longer forward traffic.
+      // 
+      // - **Active**: Running.
+      // 
+      // - **Provisioning**: Creating.
+      // 
+      // - **Configuring**: Upgrade/Downgrade.
+      // 
+      // - **CreateFailed**: Creation failed.
       shared_ptr<string> loadBalancerStatus_ {};
-      // The configuration read-only mode settings.
+      // The modification protection configuration.
       shared_ptr<LoadBalancers::ModificationProtectionConfig> modificationProtectionConfig_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
+      // The security groups to which the Application Load Balancing instance is added.
       shared_ptr<vector<string>> securityGroupIds_ {};
-      // The information about the tags.
+      // The list of tags.
       shared_ptr<vector<LoadBalancers::Tags>> tags_ {};
-      // The ID of the VPC in which the ALB instance is deployed.
+      // The ID of the virtual private cloud (VPC) where the Application Load Balancing instance is deployed.
       shared_ptr<string> vpcId_ {};
+      // The list of zone and vSwitch mappings. A maximum of 10 zones can be returned. If the current region supports two or more zones, at least two zones are returned.
+      shared_ptr<vector<LoadBalancers::ZoneMappings>> zoneMappings_ {};
     };
 
     virtual bool empty() const override { return this->loadBalancers_ == nullptr
@@ -643,18 +842,17 @@ namespace Models
 
 
   protected:
-    // A list of ALB instances.
+    // The list of Application Load Balancing instances.
     shared_ptr<vector<ListLoadBalancersResponseBody::LoadBalancers>> loadBalancers_ {};
-    // The number of entries returned per page.
+    // The maximum number of entries returned per request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If a value is returned for **NextToken**, the value is used to retrieve a new page of results.
+    // Indicates whether a next token is returned for subsequent queries. Valid values:
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** is returned, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

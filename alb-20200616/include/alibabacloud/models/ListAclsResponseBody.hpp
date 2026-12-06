@@ -109,9 +109,9 @@ namespace Models
 
 
       protected:
-        // The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
         shared_ptr<string> key_ {};
-        // The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
         shared_ptr<string> value_ {};
       };
 
@@ -183,16 +183,19 @@ namespace Models
       shared_ptr<string> aclName_ {};
       // The status of the ACL. Valid values:
       // 
-      // *   **Creating**: The network ACL is being created.
-      // *   **Available**: The network ACL is available.
-      // *   **Configuring**
+      // - **Creating**: The network ACL is being created.
+      // 
+      // - **Available**: The network ACL is available.
+      // 
+      // - **Configuring**
       shared_ptr<string> aclStatus_ {};
       // The IP version of the ACL. Only **IPv4** may be returned.
       shared_ptr<string> addressIPVersion_ {};
       // Indicates whether configuration management is enabled. Valid values:
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**
+      // 
+      // - **false**
       shared_ptr<bool> configManagedEnabled_ {};
       // The time when the ACL was created. The follows the `YYYY-MM-DDThh:mm:ssZ` format.
       shared_ptr<string> createTime_ {};
@@ -248,8 +251,9 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The token that is used for the next query. Valid values:
     // 
-    // *   If **NextToken** is empty, it indicates that no next query is to be sent.
-    // *   If **NextToken** is returned, the value indicates the token that is used for the next query.
+    // - If **NextToken** is empty, it indicates that no next query is to be sent.
+    // 
+    // - If **NextToken** is returned, the value indicates the token that is used for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

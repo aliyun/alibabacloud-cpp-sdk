@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the ACL.
+    // The ACL instance ID.
     shared_ptr<string> aclId_ {};
     // The ID of the asynchronous task.
     shared_ptr<string> jobId_ {};

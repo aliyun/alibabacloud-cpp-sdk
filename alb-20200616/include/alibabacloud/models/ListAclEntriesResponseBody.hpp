@@ -91,9 +91,11 @@ namespace Models
       shared_ptr<string> entry_ {};
       // The status of the ACL entry. Valid values:
       // 
-      // *   **Adding**: The ACL entry is being added.
-      // *   **Available**: The ACL entry is added and available.
-      // *   **Removing**: The ACL entry is being removed.
+      // - **Adding**: The ACL entry is being added.
+      // 
+      // - **Available**: The ACL entry is added and available.
+      // 
+      // - **Removing**: The ACL entry is being removed.
       shared_ptr<string> status_ {};
     };
 
@@ -143,8 +145,9 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
     // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+    // - If **NextToken** is empty, no next page exists.
+    // 
+    // - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

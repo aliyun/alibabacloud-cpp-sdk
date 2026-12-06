@@ -143,8 +143,9 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The token that is used for the next query. Valid values:
     // 
-    // *   If this is your first query or no next query is to be sent, ignore this parameter.
-    // *   If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
+    // - If this is your first query or no next query is to be sent, ignore this parameter.
+    // 
+    // - If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
     shared_ptr<string> nextToken_ {};
     // The ID of the resource group. You can filter the query results based on the specified ID.
     shared_ptr<string> resourceGroupId_ {};

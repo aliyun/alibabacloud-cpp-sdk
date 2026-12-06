@@ -128,7 +128,7 @@ namespace Models
 
 
         protected:
-          // You can add one or more IP addresses, including CIDR blocks.
+          // Adds one or more IP addresses or CIDR blocks.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -162,7 +162,7 @@ namespace Models
 
 
         protected:
-          // The match conditions.
+          // The response status code condition.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -206,9 +206,9 @@ namespace Models
 
 
         protected:
-          // The key of the response header.
+          // The response HTTP header key.
           shared_ptr<string> key_ {};
-          // The values of the response header.
+          // The response HTTP header values.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -269,9 +269,9 @@ namespace Models
 
 
           protected:
-            // The key of the query string.
+            // The query string condition key.
             shared_ptr<string> key_ {};
-            // The value of the query string.
+            // The query string condition value.
             shared_ptr<string> value_ {};
           };
 
@@ -286,7 +286,7 @@ namespace Models
 
 
         protected:
-          // The key-value pairs of query strings.
+          // The list of query string condition key-value pairs.
           shared_ptr<vector<QueryStringConfig::Values>> values_ {};
         };
 
@@ -320,7 +320,7 @@ namespace Models
 
 
         protected:
-          // The paths to which requests are forwarded.
+          // The list of path conditions.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -354,7 +354,7 @@ namespace Models
 
 
         protected:
-          // The HTTP request methods.
+          // The list of HTTP request methods.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -388,7 +388,7 @@ namespace Models
 
 
         protected:
-          // The hostnames.
+          // The list of hostnames.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -432,9 +432,9 @@ namespace Models
 
 
         protected:
-          // The key of the header.
+          // The HTTP header key.
           shared_ptr<string> key_ {};
-          // The values of the HTTP header.
+          // The list of HTTP header values.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -495,9 +495,9 @@ namespace Models
 
 
           protected:
-            // The cookie key.
+            // The cookie condition key.
             shared_ptr<string> key_ {};
-            // The cookie value.
+            // The cookie condition value.
             shared_ptr<string> value_ {};
           };
 
@@ -512,7 +512,7 @@ namespace Models
 
 
         protected:
-          // The key-value pairs of cookies.
+          // The list of cookie key-value pairs.
           shared_ptr<vector<CookieConfig::Values>> values_ {};
         };
 
@@ -608,25 +608,25 @@ namespace Models
 
 
       protected:
-        // The configuration of the cookie.
+        // The cookie condition configuration.
         shared_ptr<RuleConditions::CookieConfig> cookieConfig_ {};
-        // The configuration of the HTTP header.
+        // The HTTP header condition configuration.
         shared_ptr<RuleConditions::HeaderConfig> headerConfig_ {};
-        // The match conditions for hostnames.
+        // The hostname condition configuration.
         shared_ptr<RuleConditions::HostConfig> hostConfig_ {};
-        // The configuration of the HTTP request method.
+        // The HTTP request method condition configuration.
         shared_ptr<RuleConditions::MethodConfig> methodConfig_ {};
-        // The match conditions for query strings.
+        // The query character string condition configuration.
         shared_ptr<RuleConditions::PathConfig> pathConfig_ {};
-        // The match conditions for query strings.
+        // The query character string condition configuration.
         shared_ptr<RuleConditions::QueryStringConfig> queryStringConfig_ {};
-        // The HTTP response headers.
+        // The response HTTP header.
         shared_ptr<RuleConditions::ResponseHeaderConfig> responseHeaderConfig_ {};
-        // The match conditions for response status codes.
+        // The response status code condition.
         shared_ptr<RuleConditions::ResponseStatusCodeConfig> responseStatusCodeConfig_ {};
-        // Traffic matching based on source IP addresses.
+        // The configuration for matching service traffic based on source IP addresses.
         shared_ptr<RuleConditions::SourceIpConfig> sourceIpConfig_ {};
-        // The condition type of the forwarding rule.
+        // The condition type.
         shared_ptr<string> type_ {};
       };
 
@@ -752,7 +752,7 @@ namespace Models
 
 
           protected:
-            // The server group to which traffic is mirrored.
+            // The server groups to which traffic is mirrored.
             shared_ptr<vector<MirrorGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
           };
 
@@ -775,9 +775,9 @@ namespace Models
 
 
         protected:
-          // The configuration of the server group to which traffic is mirrored.
+          // The configuration for mirroring traffic to a server group.
           shared_ptr<TrafficMirrorConfig::MirrorGroupConfig> mirrorGroupConfig_ {};
-          // The type of the target to which network traffic is mirrored.
+          // The type of the mirror target.
           shared_ptr<string> targetType_ {};
         };
 
@@ -819,9 +819,9 @@ namespace Models
 
 
         protected:
-          // The number of requests per IP address.
+          // The number of requests per second per IP address.
           shared_ptr<int32_t> perIpQps_ {};
-          // The number of queries per second (QPS).
+          // The number of requests per second.
           shared_ptr<int32_t> QPS_ {};
         };
 
@@ -872,11 +872,11 @@ namespace Models
 
 
         protected:
-          // The hostname of the destination to which requests are forwarded.
+          // The hostname.
           shared_ptr<string> host_ {};
-          // The path to which requests are forwarded.
+          // The path.
           shared_ptr<string> path_ {};
-          // The query string of the URL to which requests are forwarded.
+          // The query string.
           shared_ptr<string> query_ {};
         };
 
@@ -908,7 +908,7 @@ namespace Models
 
 
         protected:
-          // The key of the header.
+          // The HTTP header key.
           shared_ptr<string> key_ {};
         };
 
@@ -986,15 +986,15 @@ namespace Models
 
 
         protected:
-          // The hostname to which requests are redirected.
+          // The host to which requests are redirected.
           shared_ptr<string> host_ {};
-          // The HTTP status code that indicates the redirect type.
+          // The redirect method.
           shared_ptr<string> httpCode_ {};
-          // The path of the destination to which requests are forwarded.
+          // The path to which requests are redirected.
           shared_ptr<string> path_ {};
-          // The port to which requests are forwarded.
+          // The port to which requests are redirected.
           shared_ptr<string> port_ {};
-          // The protocol of the destination to which requests are forwarded.
+          // The protocol to which requests are redirected.
           shared_ptr<string> protocol_ {};
           // The query string to which requests are redirected.
           shared_ptr<string> query_ {};
@@ -1056,13 +1056,13 @@ namespace Models
 
 
         protected:
-          // Specifies whether to overwrite the header in the request.
+          // Specifies whether to overwrite the existing value in the request.
           shared_ptr<bool> coverEnabled_ {};
-          // The key of the HTTP header.
+          // The HTTP header.
           shared_ptr<string> key_ {};
           // The value of the HTTP header.
           shared_ptr<string> value_ {};
-          // The type of the header value.
+          // The type of the value.
           shared_ptr<string> valueType_ {};
         };
 
@@ -1127,7 +1127,7 @@ namespace Models
           protected:
             // The ID of the server group.
             shared_ptr<string> serverGroupId_ {};
-            // The weight of the server group.
+            // The weight.
             shared_ptr<int32_t> weight_ {};
           };
 
@@ -1169,9 +1169,9 @@ namespace Models
 
 
           protected:
-            // Specifies whether to enable session persistence.
+            // Specifies whether session persistence is enabled.
             shared_ptr<bool> enabled_ {};
-            // The timeout period for sessions.
+            // The timeout period for session persistence across server groups. Unit: seconds. Valid values: 1 to 86400.
             shared_ptr<int32_t> timeout_ {};
           };
 
@@ -1196,9 +1196,9 @@ namespace Models
 
 
         protected:
-          // The configuration of session persistence for server groups.
+          // The session persistence across server groups.
           shared_ptr<ForwardGroupConfig::ServerGroupStickySession> serverGroupStickySession_ {};
-          // The server groups to which requests are forwarded.
+          // The list of destination server groups to which requests are forwarded.
           shared_ptr<vector<ForwardGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
         };
 
@@ -1249,11 +1249,11 @@ namespace Models
 
 
         protected:
-          // The content of the response.
+          // The content.
           shared_ptr<string> content_ {};
-          // The content type of the response.
+          // The content type.
           shared_ptr<string> contentType_ {};
-          // The HTTP status code in the response.
+          // The HTTP status code.
           shared_ptr<string> httpCode_ {};
         };
 
@@ -1339,17 +1339,17 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow credentials to be carried in CORS requests.
+          // Specifies whether to allow credentials in cross-origin requests.
           shared_ptr<string> allowCredentials_ {};
-          // The trusted headers of CORS requests.
+          // The list of allowed headers for cross-origin requests.
           shared_ptr<vector<string>> allowHeaders_ {};
-          // The trusted HTTP methods of CORS requests.
+          // The allowed HTTP methods for cross-origin requests.
           shared_ptr<vector<string>> allowMethods_ {};
-          // The trusted origins.
+          // The allowed origins.
           shared_ptr<vector<string>> allowOrigin_ {};
-          // The headers that can be exposed.
+          // The list of exposed headers.
           shared_ptr<vector<string>> exposeHeaders_ {};
-          // The maximum cache time for dry runs in the browser.
+          // The maximum cache time for preflight requests in the browser.
           shared_ptr<int64_t> maxAge_ {};
         };
 
@@ -1452,29 +1452,29 @@ namespace Models
 
 
       protected:
-        // The cross-origin resource sharing (CORS) configuration.
+        // The CORS configuration.
         shared_ptr<RuleActions::CorsConfig> corsConfig_ {};
-        // The configuration of the action to return a custom response.
+        // The configuration of the fixed response action.
         shared_ptr<RuleActions::FixedResponseConfig> fixedResponseConfig_ {};
-        // The configuration of the action to forward requests to server groups.
+        // The configuration of the forward group action.
         shared_ptr<RuleActions::ForwardGroupConfig> forwardGroupConfig_ {};
-        // The configuration of the action to insert a header.
+        // The configuration of the insert header action.
         shared_ptr<RuleActions::InsertHeaderConfig> insertHeaderConfig_ {};
-        // The priority of the action.
+        // The priority.
         // 
         // This parameter is required.
         shared_ptr<int32_t> order_ {};
         // The configuration of the redirect action.
         shared_ptr<RuleActions::RedirectConfig> redirectConfig_ {};
-        // The configuration of the HTTP header to be removed.
+        // Removes HTTP headers.
         shared_ptr<RuleActions::RemoveHeaderConfig> removeHeaderConfig_ {};
         // The configuration of the rewrite action.
         shared_ptr<RuleActions::RewriteConfig> rewriteConfig_ {};
-        // The configuration of traffic throttling.
+        // The traffic throttling configuration.
         shared_ptr<RuleActions::TrafficLimitConfig> trafficLimitConfig_ {};
-        // The configuration of traffic mirroring.
+        // The traffic mirroring configuration.
         shared_ptr<RuleActions::TrafficMirrorConfig> trafficMirrorConfig_ {};
-        // The type of action.
+        // The type of the forwarding rule action.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -1524,9 +1524,9 @@ namespace Models
     protected:
       // The priority of the forwarding rule.
       shared_ptr<int32_t> priority_ {};
-      // The forwarding rules.
+      // The list of actions for the forwarding rule.
       shared_ptr<vector<Rules::RuleActions>> ruleActions_ {};
-      // The match conditions of the forwarding rule.
+      // The list of forwarding rule conditions.
       shared_ptr<vector<Rules::RuleConditions>> ruleConditions_ {};
       // The ID of the forwarding rule.
       // 
@@ -1564,16 +1564,17 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+    // Specifies whether to perform a dry run only. Valid values:
     // 
-    // *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx HTTP` status code is returned and the operation is performed.
+    // - **true**: performs a dry run only and does not batch update the forwarding rule attributes. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+    // 
+    // - **false** (default): sends a normal request. If the request passes the check, an `HTTP 2xx` status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
-    // The forwarding rules.
+    // The list of forwarding rules.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateRulesAttributeRequest::Rules>> rules_ {};

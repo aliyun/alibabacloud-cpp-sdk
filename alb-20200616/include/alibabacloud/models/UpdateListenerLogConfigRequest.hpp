@@ -86,22 +86,22 @@ namespace Models
     protected:
       // Specifies whether to enable the Xtrace feature. Valid values:
       // 
-      // *   **true**
-      // *   **false** (default)
+      // - **true**: yes.
+      // - **false** (default): no.
       // 
-      // > You can set this parameter to **true** only if the access log feature is enabled by specifying **AccessLogEnabled**.
+      // > You can set this parameter to **true** only when the **AccessLogEnabled** switch for the instance is turned on.
       // 
       // This parameter is required.
       shared_ptr<bool> tracingEnabled_ {};
-      // The sampling rate of the Xtrace feature.
+      // The Xtrace sampling rate.
       // 
-      // Valid values: **1 to 10000**.
+      // Valid values: **1** to **10000**.
       // 
-      // > This parameter takes effect only if you set **TracingEnabled** to **true**.
+      // > This parameter takes effect only when **TracingEnabled** is set to **true**.
       shared_ptr<int32_t> tracingSample_ {};
-      // The type of Xtrace. Set the value to **Zipkin**.
+      // The Xtrace type. Valid values: **Zipkin** and **OpenTelemetry**.
       // 
-      // > This parameter takes effect only if you set **TracingEnabled** to **true**.
+      // > This parameter takes effect only when **TracingEnabled** is set to **true**.
       shared_ptr<string> tracingType_ {};
     };
 
@@ -145,27 +145,28 @@ namespace Models
 
 
   protected:
-    // Specifies whether to record custom headers in the access log. Valid values:
+    // Specifies whether to record custom header fields in access logs. Valid values:
     // 
-    // *   **true**
-    // *   **false** (default)
+    // - **true**: yes.
+    // - **false** (default): no.
     // 
-    // > You can set this parameter to **true** only if the access log feature is enabled by specifying **AccessLogEnabled**.
+    // > You can set this parameter to **true** only when the **AccessLogEnabled** switch for the instance is turned on.
     shared_ptr<bool> accessLogRecordCustomizedHeadersEnabled_ {};
-    // The configuration information about the Xtrace feature.
+    // The Xtrace configuration.
     shared_ptr<UpdateListenerLogConfigRequest::AccessLogTracingConfig> accessLogTracingConfig_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+    // You can generate the value from your client and make sure that the value is unique across different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+    // Specifies whether to perform a dry run. Valid values:
     // 
-    // *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // *   **false**: (default): performs a dry run and performs the actual request. If the request passes the dry run, a **2xx HTTP** status code is returned and the operation is performed.
+    // - **true**: performs a dry run and does not update the log configuration of the listener. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // 
+    // - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an **HTTP_2xx** status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
-    // The ID of the Application Load Balancer (ALB) listener.
+    // The ID of the listener for the application load balancing instance.
     // 
     // This parameter is required.
     shared_ptr<string> listenerId_ {};

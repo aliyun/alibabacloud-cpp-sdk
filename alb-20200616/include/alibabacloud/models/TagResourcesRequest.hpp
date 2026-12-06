@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+      // The tag key. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+      // The tag value. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -106,16 +106,19 @@ namespace Models
 
 
   protected:
-    // The resource IDs.
+    // The resource ID.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
-    // The type of the resource. Valid values:
+    // The resource type. Valid values:
     // 
-    // *   **acl**: an access control list (ACL)
-    // *   **loadbalancer**: an Application Load Balancer (ALB) instance
-    // *   **securitypolicy**: a security policy
-    // *   **servergroup**: a server group
+    // - **acl**: Access control.
+    // 
+    // - **loadbalancer**: Application Load Balancing instance.
+    // 
+    // - **securitypolicy**: Security policy.
+    // 
+    // - **servergroup**: Server group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

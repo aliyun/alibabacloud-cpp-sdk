@@ -74,9 +74,9 @@ namespace Models
     protected:
       // The priority of the forwarding rule. Valid values: **1 to 10000**. A smaller value indicates a higher priority.
       // 
-      // > The priorities of the forwarding rules created for the same listener must be unique.
+      // > The priority of each rule within the same listener must be unique.
       shared_ptr<int32_t> priority_ {};
-      // The forwarding rule ID.
+      // The ID of the forwarding rule.
       shared_ptr<string> ruleId_ {};
     };
 
@@ -110,9 +110,7 @@ namespace Models
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The priority of the forwarding rule. Valid values: **1 to 10000**. A lower value specifies a higher priority.
-    // 
-    // > The priorities of the forwarding rules created for the same listener is unique.
+    // The list of forwarding rules.
     shared_ptr<vector<CreateRulesResponseBody::RuleIds>> ruleIds_ {};
   };
 

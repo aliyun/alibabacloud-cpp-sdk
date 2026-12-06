@@ -220,6 +220,9 @@
 #include <alibabacloud/models/UpdateAclAttributeRequest.hpp>
 #include <alibabacloud/models/UpdateAclAttributeResponseBody.hpp>
 #include <alibabacloud/models/UpdateAclAttributeResponse.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionRequest.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionResponseBody.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionResponse.hpp>
 #include <alibabacloud/models/UpdateHealthCheckTemplateAttributeRequest.hpp>
 #include <alibabacloud/models/UpdateHealthCheckTemplateAttributeResponseBody.hpp>
 #include <alibabacloud/models/UpdateHealthCheckTemplateAttributeResponse.hpp>

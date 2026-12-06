@@ -263,121 +263,119 @@ namespace Models
 
 
       protected:
-        // The name of the custom header. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**.
+        // The custom header field name. This value takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**.
         // 
-        // The name must be 1 to 40 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        // The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<string> XForwardedForClientCertClientVerifyAlias_ {};
-        // Indicates whether the `X-Forwarded-Clientcert-clientverify` header is used to obtain the verification result of the client certificate. Valid values:
+        // Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<bool> XForwardedForClientCertClientVerifyEnabled_ {};
-        // The name of the custom header. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled** is set to **true**.
+        // The custom header name. This value takes effect only when **XForwardedForClientCertFingerprintEnabled** is set to **true**.
         // 
-        // The name must be 1 to 40 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        // The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<string> XForwardedForClientCertFingerprintAlias_ {};
-        // Indicates whether the `X-Forwarded-Clientcert-fingerprint` header is used to retrieve the fingerprint of the client certificate. Valid values:
+        // Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<bool> XForwardedForClientCertFingerprintEnabled_ {};
-        // The name of the custom header. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled** is set to **true**.
+        // The custom header name. This value takes effect only when **XForwardedForClientCertIssuerDNEnabled** is set to **true**.
         // 
-        // The name must be 1 to 40 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        // The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<string> XForwardedForClientCertIssuerDNAlias_ {};
-        // Indicates whether the `X-Forwarded-Clientcert-issuerdn` header is used to retrieve information about the authority that issues the client certificate. Valid values:
+        // Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<bool> XForwardedForClientCertIssuerDNEnabled_ {};
-        // The name of the custom header. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled** is set to **true**.
+        // The custom header name. This value takes effect only when **XForwardedForClientCertSubjectDNEnabled** is set to **true**.
         // 
-        // The name must be 1 to 40 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        // The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<string> XForwardedForClientCertSubjectDNAlias_ {};
-        // Indicates whether the `X-Forwarded-Clientcert-subjectdn` header is used to retrieve information about the owner of the client certificate. Valid values:
+        // Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter is supported only by HTTPS listeners.
         shared_ptr<bool> XForwardedForClientCertSubjectDNEnabled_ {};
-        // Indicates whether the X-Forwarded-For header is used to preserver client IP addresses for the ALB instance. Valid values:
+        // Specifies whether to allow ALB to retrieve the actual client IP address from the X-Forwarded-For header field. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
         // 
-        // >  This parameter is returned only for HTTP and HTTPS listeners.
+        // - **false**: no.
+        // 
+        // > This parameter is supported by HTTP and HTTPS listeners.
         shared_ptr<bool> XForwardedForClientSourceIpsEnabled_ {};
-        // The trusted proxy IP address.
+        // Specifies the trusted proxy IP addresses.
         // 
-        // ALB instances traverse the IP addresses in the `X-Forwarded-For` header from the rightmost IP address to the leftmost IP address. The first IP address that is not on the trusted IP address list is considered the client IP address. Requests from the client IP address are throttled.
+        // Application load balancing ALB traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.
         shared_ptr<string> XForwardedForClientSourceIpsTrusted_ {};
-        // Indicates whether the `X-Forwarded-Client-Port` header is used to retrieve the client port. Valid values:
+        // Specifies whether to use the `X-Forwarded-Client-Port` header to obtain the port of the client that accesses the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // >  This parameter is returned only for HTTP and HTTPS listeners.
+        // > HTTP and HTTPS listeners support this parameter.
         shared_ptr<bool> XForwardedForClientSrcPortEnabled_ {};
-        // Specifies whether to use the `X-Forwarded-For` header to retrieve client IP addresses. Valid values:
+        // Specifies whether to use the `X-Forwarded-For` header to obtain the real IP address of the client. Valid values:
+        // - **true** (default): Yes.
+        // - **false**: No.
         // 
-        // *   **true** (default)
-        // *   **false**
-        // 
-        // > *   If this parameter is set to **true**, the default value of the **XForwardedForProcessingMode** parameter is **append**. You can change it to **remove**.
-        // > *   If this parameter is set to **false**, the `X-Forwarded-For` header in the request is not modified in any way before the request is sent to backend servers.
-        // > *   Both HTTP and HTTPS listeners support this parameter.
+        // > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode** is **append**, and you can change it to **remove**.
+        // > 2. If you set this parameter to **false**, the `X-Forwarded-For` header is retained without additional processing before the request is sent to the backend server.
+        // > 3. HTTP and HTTPS listeners support this parameter.
         shared_ptr<bool> XForwardedForEnabled_ {};
-        // Specifies whether to use the `X-Forwarded-Host` header to retrieve client domain names. Valid values:
+        // Specifies whether to use the `X-Forwarded-Host` header to obtain the domain name of the client that accesses the load balancing instance. Valid values:
+        // - **true**: Yes.
+        // - **false** (default): No.
         // 
-        // *   **true**
-        // *   **false** (default)
-        // 
-        // >  HTTP, HTTPS, and QUIC listeners all support this parameter.
+        // > HTTP, HTTPS, and QUIC listeners support this parameter.
         shared_ptr<bool> XForwardedForHostEnabled_ {};
-        // Specifies how the `X-Forwarded-For` header is processed. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
+        // The processing mode for the `X-Forwarded-For` header. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
+        // - **append** (default): Append.
+        // - **remove**: Remove.
         // 
-        // *   **append** (default)
-        // *   **remove**
-        // 
-        // > *   If this parameter is set to **append**, ALB appends the IP address of the last hop to the existing `X-Forwarded-For` header in the request before the request is sent to backend servers.
-        // > *   If this parameter is set to **remove**, ALB removes the `X-Forwarded-For` header in the request before the request is sent to backend servers, no matter whether the request carries the `X-Forwarded-For` header.
-        // > *   Both HTTP and HTTPS listeners support this parameter.
+        // > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header before the request is sent to the backend server.
+        // > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header is deleted before the request is sent to the backend server, regardless of whether the request contains the `X-Forwarded-For` header.
+        // > 3. HTTP and HTTPS listeners support this parameter.
         shared_ptr<string> XForwardedForProcessingMode_ {};
-        // Indicates whether the `X-Forwarded-Proto` header is used to retrieve the listener protocol. Valid values:
+        // Specifies whether to use the `X-Forwarded-Proto` header to obtain the listener protocol of the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // >  This parameter is supported by HTTP, HTTPS, and QUIC listeners.
+        // > HTTP, HTTPS, and QUIC listeners support this parameter.
         shared_ptr<bool> XForwardedForProtoEnabled_ {};
-        // Specifies whether to use the `SLB-ID` header to retrieve the ID of the ALB instance. Valid values:
+        // Specifies whether to use the `SLB-ID` header to obtain the load balancing instance ID. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // >  This parameter is supported by HTTP, HTTPS, and QUIC listeners.
+        // > HTTP, HTTPS, and QUIC listeners support this parameter.
         shared_ptr<bool> XForwardedForSLBIdEnabled_ {};
-        // Indicates whether the `X-Forwarded-Port` header is used to retrieve the listener port of the ALB instance. Valid values:
+        // Specifies whether to use the `X-Forwarded-Port` header to obtain the listener port of the load balancing instance. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // >  This parameter is supported by HTTP, HTTPS, and QUIC listeners.
+        // > HTTP, HTTPS, and QUIC listeners support this parameter.
         shared_ptr<bool> XForwardedForSLBPortEnabled_ {};
       };
 
@@ -419,9 +417,9 @@ namespace Models
 
 
       protected:
-        // The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         shared_ptr<string> key_ {};
-        // The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         shared_ptr<string> value_ {};
       };
 
@@ -463,16 +461,16 @@ namespace Models
 
 
       protected:
-        // The ID of the QUIC listener associated with the ALB instance. This parameter is required if the **QuicUpgradeEnabled** parameter is set to **true**. Only HTTPS listeners support this parameter.
+        // The ID of the QUIC listener to be associated. This parameter is required when **QuicUpgradeEnabled** is set to **true**. This parameter takes effect only for HTTPS listeners.
         // 
-        // >  The existing listener and QUIC listener must be to the same ALB instance, and the QUIC listener has not been associated with an ALB instance.
+        // > The original listener and the associated QUIC listener must belong to the same ALB instance, and the QUIC listener must not have been associated before.
         shared_ptr<string> quicListenerId_ {};
-        // Indicates whether QUIC upgrade is enabled. Valid values:
+        // Specifies whether to enable QUIC upgrade. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         // 
-        // >  Only HTTPS listeners support this parameter.
+        // > This parameter takes effect only for HTTPS listeners.
         shared_ptr<bool> quicUpgradeEnabled_ {};
       };
 
@@ -544,20 +542,20 @@ namespace Models
 
 
         protected:
-          // Indicates whether xtrace is enabled. Valid values:
+          // Specifies whether to enable the Xtrace feature. Valid values:
           // 
-          // *   **true**
-          // *   **false**
+          // - **true**: yes.
+          // - **false**: no.
           // 
-          // >  This parameter can be set to **true** only when the access log feature of ALB is enabled by setting **AccessLogEnabled** to true.
+          // > You can set this parameter to **true** only when the instance access log switch **AccessLogEnabled** is turned on.
           shared_ptr<bool> tracingEnabled_ {};
-          // The sampling rate of xtrace. Valid values: **1 to 10000**.
+          // The Xtrace sampling rate. Valid values: **1** to **10000**.
           // 
-          // >  This parameter takes effect when **TracingEnabled** is set to **true**.
+          // > This value takes effect only when **TracingEnabled** is set to **true**.
           shared_ptr<int32_t> tracingSample_ {};
-          // The type of xtrace. The value is set to **Zipkin**.
+          // The Xtrace type. Valid value: **Zipkin**.
           // 
-          // >  This parameter takes effect when **TracingEnabled** is set to **true**.
+          // > This value takes effect only when **TracingEnabled** is set to **true**.
           shared_ptr<string> tracingType_ {};
         };
 
@@ -580,12 +578,12 @@ namespace Models
 
 
       protected:
-        // Indicates whether custom headers are carried in the access log. Valid values:
+        // Specifies whether to include custom headers in access logs. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes.
+        // - **false**: no.
         shared_ptr<bool> accessLogRecordCustomizedHeadersEnabled_ {};
-        // The configurations of xtrace.
+        // The Xtrace configuration for access logs.
         shared_ptr<LogConfig::AccessLogTracingConfig> accessLogTracingConfig_ {};
       };
 
@@ -657,7 +655,7 @@ namespace Models
 
 
           protected:
-            // The ID of the server group to which requests are forwarded.
+            // The ID of the destination server group.
             shared_ptr<string> serverGroupId_ {};
           };
 
@@ -672,7 +670,7 @@ namespace Models
 
 
         protected:
-          // The server groups to which requests are forwarded.
+          // The destination server groups for forwarding.
           shared_ptr<vector<ForwardGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
         };
 
@@ -695,9 +693,9 @@ namespace Models
 
 
       protected:
-        // The configuration of the forwarding rule action. This parameter takes effect only when the action is **ForwardGroup**.
+        // The configuration for the forwarding rule action. This parameter takes effect only when the action type is **ForwardGroup**.
         shared_ptr<DefaultActions::ForwardGroupConfig> forwardGroupConfig_ {};
-        // The action. **ForwardGroup**: forwards requests to multiple server groups.
+        // The action type. Valid value: **ForwardGroup**, which indicates forwarding requests to multiple server groups.
         shared_ptr<string> type_ {};
       };
 
@@ -828,60 +826,63 @@ namespace Models
 
 
     protected:
-      // The default actions in the forwarding rules.
+      // The list of default rule actions.
       shared_ptr<vector<Listeners::DefaultActions>> defaultActions_ {};
-      // Indicates whether GZIP compression is enabled to compress specific types of files. Valid values:
+      // Specifies whether to enable Gzip compression to compress specific file types. Valid values:
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> gzipEnabled_ {};
-      // Indicates whether HTTP/2 is enabled. Valid values:
+      // Specifies whether to enable the HTTP/2 feature. Valid values:
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**: yes.
+      // - **false**: no.
       // 
-      // >  Only HTTPS listeners support this parameter.
+      // > This parameter is supported only by HTTPS listeners.
       shared_ptr<bool> http2Enabled_ {};
-      // The timeout period of an idle connection. Unit: seconds. Valid values: **1 to 60**.
+      // Specifies the idle connection timeout period. Unit: seconds. Valid values: **1** to **60**.
       // 
-      // If no request is received within the specified timeout period, ALB closes the connection. ALB establishes the connection again when a new connection request is received.
+      // If no access request is accepted within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request is accepted.
       shared_ptr<int32_t> idleTimeout_ {};
-      // The name of the listener.
+      // The custom listener name.
       shared_ptr<string> listenerDescription_ {};
       // The listener ID.
       shared_ptr<string> listenerId_ {};
-      // The frontend port that is used by the ALB instance. Valid values: **1 to 65535**.
+      // The frontend port used by the application load balancing instance. Valid values: **1** to **65535**.
       shared_ptr<int32_t> listenerPort_ {};
-      // The listener protocol of the instance. Valid values:
+      // The listener protocol. Valid values:
       // 
-      // *   **HTTP**
-      // *   **HTTPS**
-      // *   **QUIC**
+      // - **HTTP**: The Protocol Type is HTTP.
+      // - **HTTPS**: The Protocol Type is HTTPS.
+      // - **QUIC**: The Protocol Type is QUIC.
       shared_ptr<string> listenerProtocol_ {};
-      // The status of the listener. Valid values:
+      // The current status of the listener. Valid values:
       // 
-      // *   **Provisioning**: The listener is being created.
-      // *   **Running**: The listener is running.
-      // *   **Configuring**: The listener is being configured.
-      // *   **Stopped**: The listener is disabled.
+      // - **Provisioning**: The listener is being created.
+      // 
+      // - **Running**: The listener is running.
+      // 
+      // - **Configuring**: The listener is being configured.
+      // 
+      // - **Stopped**: The listener is stopped.
       shared_ptr<string> listenerStatus_ {};
-      // The ALB instance ID.
+      // The instance ID of the application load balancing.
       shared_ptr<string> loadBalancerId_ {};
-      // The logging configurations.
+      // The log configuration.
       shared_ptr<Listeners::LogConfig> logConfig_ {};
-      // The configurations of the QUIC listener associated with the ALB instance.
+      // The configuration for associating a QUIC listener.
       shared_ptr<Listeners::QuicConfig> quicConfig_ {};
-      // The timeout period of a request. Unit: seconds. Valid values: **1 to 180**.
+      // Specifies the request timeout period. Unit: seconds. Valid values: **1** to **180**.
       // 
-      // If no responses are received from the backend server within the specified timeout period, ALB returns an `HTTP 504` error code to the client.
+      // If a backend server does not send a response within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
       shared_ptr<int32_t> requestTimeout_ {};
       // The security policy.
       // 
-      // >  Only HTTPS listeners support this parameter.
+      // > This parameter is supported only by HTTPS listeners.
       shared_ptr<string> securityPolicyId_ {};
       // The tags.
       shared_ptr<vector<Listeners::Tags>> tags_ {};
-      // The configuration of the `XForward` header.
+      // The XForward header field configuration.
       shared_ptr<Listeners::XForwardedForConfig> XForwardedForConfig_ {};
     };
 
@@ -925,15 +926,15 @@ namespace Models
 
 
   protected:
-    // The listeners.
+    // The list of application load balancing listeners.
     shared_ptr<vector<ListListenersResponseBody::Listeners>> listeners_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned for the request.
     shared_ptr<int32_t> maxResults_ {};
-    // The position where the query stopped. If this parameter is not returned, all data is queried.
+    // The token that indicates the position where the current call starts to read data. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

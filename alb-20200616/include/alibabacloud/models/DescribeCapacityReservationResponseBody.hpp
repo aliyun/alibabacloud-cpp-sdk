@@ -66,6 +66,7 @@ namespace Models
 
 
     protected:
+      // The number of LCUs.
       shared_ptr<int32_t> capacityUnits_ {};
     };
 
@@ -125,9 +126,13 @@ namespace Models
 
 
     protected:
+      // The zone.
       shared_ptr<string> availabilityZone_ {};
+      // The number of effective reserved LCUs per hour.
       shared_ptr<double> effectiveCapacityUnits_ {};
+      // The cause for the failure. This parameter is returned when the reservation status is Failed.
       shared_ptr<string> reason_ {};
+      // The status of the LCU reservation.
       shared_ptr<string> status_ {};
     };
 
@@ -173,10 +178,15 @@ namespace Models
 
 
   protected:
+    // The LCU reservation state.
     shared_ptr<vector<DescribeCapacityReservationResponseBody::CapacityReservationState>> capacityReservationState_ {};
+    // The number of remaining attempts to decrease or cancel the LCU reservation.
     shared_ptr<int32_t> decreaseRequestsRemaining_ {};
+    // The time when the LCU reservation was last modified. The time is in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> lastModifiedTime_ {};
+    // The minimum LCUs to reserve for an ALB instance.
     shared_ptr<DescribeCapacityReservationResponseBody::MinimumLoadBalancerCapacity> minimumLoadBalancerCapacity_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

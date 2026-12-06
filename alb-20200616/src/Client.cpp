@@ -2,11 +2,13 @@
 #include <alibabacloud/Alb20200616.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Alb20200616::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,7 +19,13 @@ namespace Alb20200616
 {
 
 AlibabaCloud::Alb20200616::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Alb";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
+  this->_endpointMap = json({
+    {"cn-hangzhou-finance" , "alb.cn-hangzhou.aliyuncs.com"}
+  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("alb", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -36,14 +44,14 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds IP entries to an access control list (ACL).
+ * @summary Adds IP entries to an access control policy group.
  *
- * @description *   Each ACL can contain IP addresses or CIDR blocks. Take note of the following limits on ACLs:
- *     *   The maximum number of IP entries that can be added to an ACL with each Alibaba Cloud account at a time: 20
- *     *   The maximum number of IP entries that each ACL can contain: 1,000
- * *   **AddEntriesToAcl** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) operation to query the status of the task.
- *     *   If the ACL is in the **Adding** state, the IP entries are being added.
- *     *   If the ACL is in the **Available** state, the IP entries are added.
+ * @description - Each policy group can contain multiple IP address entries or CIDR block entries. The entry limits for an access control policy group are as follows: 
+ *     - Maximum number of IP address entries that can be added per account per call: 20. 
+ *     - Maximum number of entries that each access control policy group can contain: 500.
+ * - The **AddEntriesToAcl** operation is asynchronous. After you call this operation, the system returns a request ID, but the IP entries are not immediately added to the access control policy group. The addition task is still running in the background. You can call [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) to query the addition status of the IP entries:
+ *     - If the access control policy group is in the **Adding** state, the IP entries are being added.
+ *     - If the access control policy group is in the **Available** state, the IP entries are added.
  *
  * @param request AddEntriesToAclRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -86,14 +94,14 @@ AddEntriesToAclResponse Client::addEntriesToAclWithOptions(const AddEntriesToAcl
 }
 
 /**
- * @summary Adds IP entries to an access control list (ACL).
+ * @summary Adds IP entries to an access control policy group.
  *
- * @description *   Each ACL can contain IP addresses or CIDR blocks. Take note of the following limits on ACLs:
- *     *   The maximum number of IP entries that can be added to an ACL with each Alibaba Cloud account at a time: 20
- *     *   The maximum number of IP entries that each ACL can contain: 1,000
- * *   **AddEntriesToAcl** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) operation to query the status of the task.
- *     *   If the ACL is in the **Adding** state, the IP entries are being added.
- *     *   If the ACL is in the **Available** state, the IP entries are added.
+ * @description - Each policy group can contain multiple IP address entries or CIDR block entries. The entry limits for an access control policy group are as follows: 
+ *     - Maximum number of IP address entries that can be added per account per call: 20. 
+ *     - Maximum number of entries that each access control policy group can contain: 500.
+ * - The **AddEntriesToAcl** operation is asynchronous. After you call this operation, the system returns a request ID, but the IP entries are not immediately added to the access control policy group. The addition task is still running in the background. You can call [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) to query the addition status of the IP entries:
+ *     - If the access control policy group is in the **Adding** state, the IP entries are being added.
+ *     - If the access control policy group is in the **Available** state, the IP entries are added.
  *
  * @param request AddEntriesToAclRequest
  * @return AddEntriesToAclResponse
@@ -106,13 +114,13 @@ AddEntriesToAclResponse Client::addEntriesToAcl(const AddEntriesToAclRequest &re
 /**
  * @summary Adds backend servers to a server group.
  *
- * @description **AddServersToServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- * *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- * *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- * *   If a backend server is in the **Adding** state, it indicates that the backend server is being added to a server group.
- * *   If a backend server is in the **Available** state, it indicates that the server is running.
+ * @description The **AddServersToServerGroup** operation is asynchronous. After you send the request, the system returns a request ID, but the backend servers are not immediately added. The addition task is still running in the background.
+ * 1. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of the server group:
+ * - If the server group is in the **Configuring** state, the server group is being reconfigured.
+ * - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of the backend servers:
+ * - If a backend server is in the **Adding** state, the backend server is being added to the server group.
+ * - If a backend server is in the **Available** state, the backend server is running.
  *
  * @param request AddServersToServerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -163,13 +171,13 @@ AddServersToServerGroupResponse Client::addServersToServerGroupWithOptions(const
 /**
  * @summary Adds backend servers to a server group.
  *
- * @description **AddServersToServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- * *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- * *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- * *   If a backend server is in the **Adding** state, it indicates that the backend server is being added to a server group.
- * *   If a backend server is in the **Available** state, it indicates that the server is running.
+ * @description The **AddServersToServerGroup** operation is asynchronous. After you send the request, the system returns a request ID, but the backend servers are not immediately added. The addition task is still running in the background.
+ * 1. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of the server group:
+ * - If the server group is in the **Configuring** state, the server group is being reconfigured.
+ * - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of the backend servers:
+ * - If a backend server is in the **Adding** state, the backend server is being added to the server group.
+ * - If a backend server is in the **Available** state, the backend server is running.
  *
  * @param request AddServersToServerGroupRequest
  * @return AddServersToServerGroupResponse
@@ -180,7 +188,7 @@ AddServersToServerGroupResponse Client::addServersToServerGroup(const AddServers
 }
 
 /**
- * @summary Applies a health check template to a server group.
+ * @summary Applies a health check configuration template to a backend server group to update the health check configuration of the backend server group to the template values.
  *
  * @param request ApplyHealthCheckTemplateToServerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -223,7 +231,7 @@ ApplyHealthCheckTemplateToServerGroupResponse Client::applyHealthCheckTemplateTo
 }
 
 /**
- * @summary Applies a health check template to a server group.
+ * @summary Applies a health check configuration template to a backend server group to update the health check configuration of the backend server group to the template values.
  *
  * @param request ApplyHealthCheckTemplateToServerGroupRequest
  * @return ApplyHealthCheckTemplateToServerGroupResponse
@@ -234,11 +242,11 @@ ApplyHealthCheckTemplateToServerGroupResponse Client::applyHealthCheckTemplateTo
 }
 
 /**
- * @summary Associates access control lists (ACLs) with a listener.
+ * @summary Associates access control lists with a listener.
  *
- * @description **DeleteDhcpOptionsSet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) operation to query the status of the task.
- * *   If an ACL is in the **Associating** state, the ACL is being associated with a listener.
- * *   If an ACL is in the **Associated** state, the ACL is associated with a listener.
+ * @description The **AssociateAclsWithListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the ACLs are not yet associated with the listener. The association task is still running in the background. You can call [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) to query the association status of the ACLs:
+ * - If the ACL is in the **Associating** state, the ACL is being associated with the listener.
+ * - If the ACL is in the **Associated** state, the ACL is associated with the listener.
  *
  * @param request AssociateAclsWithListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -285,11 +293,11 @@ AssociateAclsWithListenerResponse Client::associateAclsWithListenerWithOptions(c
 }
 
 /**
- * @summary Associates access control lists (ACLs) with a listener.
+ * @summary Associates access control lists with a listener.
  *
- * @description **DeleteDhcpOptionsSet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) operation to query the status of the task.
- * *   If an ACL is in the **Associating** state, the ACL is being associated with a listener.
- * *   If an ACL is in the **Associated** state, the ACL is associated with a listener.
+ * @description The **AssociateAclsWithListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the ACLs are not yet associated with the listener. The association task is still running in the background. You can call [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) to query the association status of the ACLs:
+ * - If the ACL is in the **Associating** state, the ACL is being associated with the listener.
+ * - If the ACL is in the **Associated** state, the ACL is associated with the listener.
  *
  * @param request AssociateAclsWithListenerRequest
  * @return AssociateAclsWithListenerResponse
@@ -302,9 +310,9 @@ AssociateAclsWithListenerResponse Client::associateAclsWithListener(const Associ
 /**
  * @summary Associates additional certificates with a listener.
  *
- * @description **AssociateAdditionalCertificatesWithListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
- * *   If the HTTPS or QUIC listener is in the **Associating** state, the additional certificates are being associated.
- * *   If the HTTPS or QUIC listener is in the **Associated** state, the additional certificates are associated.
+ * @description The **AssociateAdditionalCertificatesWithListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the additional certificates are not immediately associated. The association task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the association status of the additional certificates:
+ *    - If the HTTPS or QUIC listener is in the **Associating** state, the additional certificates are being associated.
+ *    - If the HTTPS or QUIC listener is in the **Associated** state, the additional certificates are associated.
  *
  * @param request AssociateAdditionalCertificatesWithListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -349,9 +357,9 @@ AssociateAdditionalCertificatesWithListenerResponse Client::associateAdditionalC
 /**
  * @summary Associates additional certificates with a listener.
  *
- * @description **AssociateAdditionalCertificatesWithListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
- * *   If the HTTPS or QUIC listener is in the **Associating** state, the additional certificates are being associated.
- * *   If the HTTPS or QUIC listener is in the **Associated** state, the additional certificates are associated.
+ * @description The **AssociateAdditionalCertificatesWithListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the additional certificates are not immediately associated. The association task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the association status of the additional certificates:
+ *    - If the HTTPS or QUIC listener is in the **Associating** state, the additional certificates are being associated.
+ *    - If the HTTPS or QUIC listener is in the **Associated** state, the additional certificates are associated.
  *
  * @param request AssociateAdditionalCertificatesWithListenerRequest
  * @return AssociateAdditionalCertificatesWithListenerResponse
@@ -362,11 +370,11 @@ AssociateAdditionalCertificatesWithListenerResponse Client::associateAdditionalC
 }
 
 /**
- * @summary Associates an Internet Shared Bandwidth instance with an Application Load Balancer (ALB) instance.
+ * @summary Attaches an Internet Shared Bandwidth instance to an Application Load Balancer instance.
  *
- * @description **AttachCommonBandwidthPackageToLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If the ALB instance is in the **Configuring** state, the EIP bandwidth plan is being associated with the ALB instance.
- * *   If the ALB instance is in the **Active** state, the EIP bandwidth plan is associated with the ALB instance.
+ * @description The **AttachCommonBandwidthPackageToLoadBalancer** operation is asynchronous. After you send the request, the system returns a request ID, but the Internet Shared Bandwidth instance is not yet associated with the load balancing instance. The association task is still running in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/2254835.html) operation to query the association status of the Internet Shared Bandwidth instance:
+ * - When the load balancing instance is in the **Configuring** state, the Internet Shared Bandwidth instance is being associated.
+ * - When the load balancing instance is in the **Active** state, the Internet Shared Bandwidth instance is associated.
  *
  * @param request AttachCommonBandwidthPackageToLoadBalancerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -413,11 +421,11 @@ AttachCommonBandwidthPackageToLoadBalancerResponse Client::attachCommonBandwidth
 }
 
 /**
- * @summary Associates an Internet Shared Bandwidth instance with an Application Load Balancer (ALB) instance.
+ * @summary Attaches an Internet Shared Bandwidth instance to an Application Load Balancer instance.
  *
- * @description **AttachCommonBandwidthPackageToLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If the ALB instance is in the **Configuring** state, the EIP bandwidth plan is being associated with the ALB instance.
- * *   If the ALB instance is in the **Active** state, the EIP bandwidth plan is associated with the ALB instance.
+ * @description The **AttachCommonBandwidthPackageToLoadBalancer** operation is asynchronous. After you send the request, the system returns a request ID, but the Internet Shared Bandwidth instance is not yet associated with the load balancing instance. The association task is still running in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/2254835.html) operation to query the association status of the Internet Shared Bandwidth instance:
+ * - When the load balancing instance is in the **Configuring** state, the Internet Shared Bandwidth instance is being associated.
+ * - When the load balancing instance is in the **Active** state, the Internet Shared Bandwidth instance is associated.
  *
  * @param request AttachCommonBandwidthPackageToLoadBalancerRequest
  * @return AttachCommonBandwidthPackageToLoadBalancerResponse
@@ -428,9 +436,9 @@ AttachCommonBandwidthPackageToLoadBalancerResponse Client::attachCommonBandwidth
 }
 
 /**
- * @summary Adds the elastic IP address (EIP) and virtual IP address (VIP) of a zone to a DNS record.
+ * @summary Adds the elastic IP address (EIP) or virtual IP address (VIP) of a zone back to Domain Name System (DNS) resolution.
  *
- * @description This operation is supported only by Application Load Balancer (ALB) instances that use static IP addresses. Before you call this operation, you must call the StartShiftLoadBalancerZones operation to remove the zone from the ALB instance.
+ * @description This operation is supported only for Application Load Balancer (ALB) instances in static IP mode. Before you call this operation, you must have removed a zone from the ALB instance by calling the StartShiftLoadBalancerZones operation or by using the console.
  *
  * @param request CancelShiftLoadBalancerZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -473,9 +481,9 @@ CancelShiftLoadBalancerZonesResponse Client::cancelShiftLoadBalancerZonesWithOpt
 }
 
 /**
- * @summary Adds the elastic IP address (EIP) and virtual IP address (VIP) of a zone to a DNS record.
+ * @summary Adds the elastic IP address (EIP) or virtual IP address (VIP) of a zone back to Domain Name System (DNS) resolution.
  *
- * @description This operation is supported only by Application Load Balancer (ALB) instances that use static IP addresses. Before you call this operation, you must call the StartShiftLoadBalancerZones operation to remove the zone from the ALB instance.
+ * @description This operation is supported only for Application Load Balancer (ALB) instances in static IP mode. Before you call this operation, you must have removed a zone from the ALB instance by calling the StartShiftLoadBalancerZones operation or by using the console.
  *
  * @param request CancelShiftLoadBalancerZonesRequest
  * @return CancelShiftLoadBalancerZonesResponse
@@ -486,14 +494,14 @@ CancelShiftLoadBalancerZonesResponse Client::cancelShiftLoadBalancerZones(const 
 }
 
 /**
- * @summary Creates AScript rules.
+ * @summary Creates a programmable script.
  *
- * @description ### [](#)Prerequisites
- * *   A standard or WAF-enabled Application Load Balancer (ALB) instance is created. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
- * ### [](#)Usage notes
- * **CreateAScripts** an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of a script.
- * *   If the script is in the **Creating** state, the script is being created.
- * *   If the script is in the **Available**, the script is created.
+ * @description ### Before you begin
+ * - Create a Standard Edition or WAF-enhanced ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+ * ### Usage notes
+ * **CreateAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID, but the programmable script is not yet created. The creation task continues in the background. Call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the creation status of the programmable script:
+ *    - If the programmable script is in the **Creating** state, the script is being created.
+ *    - If the programmable script is in the **Available** state, the script is created successfully.
  *
  * @param request CreateAScriptsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -536,14 +544,14 @@ CreateAScriptsResponse Client::createAScriptsWithOptions(const CreateAScriptsReq
 }
 
 /**
- * @summary Creates AScript rules.
+ * @summary Creates a programmable script.
  *
- * @description ### [](#)Prerequisites
- * *   A standard or WAF-enabled Application Load Balancer (ALB) instance is created. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
- * ### [](#)Usage notes
- * **CreateAScripts** an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of a script.
- * *   If the script is in the **Creating** state, the script is being created.
- * *   If the script is in the **Available**, the script is created.
+ * @description ### Before you begin
+ * - Create a Standard Edition or WAF-enhanced ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+ * ### Usage notes
+ * **CreateAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID, but the programmable script is not yet created. The creation task continues in the background. Call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the creation status of the programmable script:
+ *    - If the programmable script is in the **Creating** state, the script is being created.
+ *    - If the programmable script is in the **Available** state, the script is created successfully.
  *
  * @param request CreateAScriptsRequest
  * @return CreateAScriptsResponse
@@ -554,12 +562,11 @@ CreateAScriptsResponse Client::createAScripts(const CreateAScriptsRequest &reque
 }
 
 /**
- * @summary Creates an access control list (ACL) in a region.
+ * @summary Creates an access control list (ACL) in a specified region.
  *
- * @description ## Usage notes
- * The **CreateAcl** operation is asynchronous. After you send a request, the system returns a request ID. However, the operation is still being performed in the system background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of an ACL:
- * *   If an ACL is in the **Creating** state, the ACL is being created.
- * *   If an ACL is in the **Available** state, the ACL is created.
+ * @description The **CreateAcl** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the access control policy group is not immediately created because the creation node is still running in the background. You can invoke [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the creation status of the access control policy group:
+ * - If the access control policy group is in the **Creating** state, the access control policy group is being created.
+ * - If the access control policy group is in the **Available** state, the access control policy group is created.
  *
  * @param request CreateAclRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -606,12 +613,11 @@ CreateAclResponse Client::createAclWithOptions(const CreateAclRequest &request, 
 }
 
 /**
- * @summary Creates an access control list (ACL) in a region.
+ * @summary Creates an access control list (ACL) in a specified region.
  *
- * @description ## Usage notes
- * The **CreateAcl** operation is asynchronous. After you send a request, the system returns a request ID. However, the operation is still being performed in the system background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of an ACL:
- * *   If an ACL is in the **Creating** state, the ACL is being created.
- * *   If an ACL is in the **Available** state, the ACL is created.
+ * @description The **CreateAcl** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the access control policy group is not immediately created because the creation node is still running in the background. You can invoke [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the creation status of the access control policy group:
+ * - If the access control policy group is in the **Creating** state, the access control policy group is being created.
+ * - If the access control policy group is in the **Available** state, the access control policy group is created.
  *
  * @param request CreateAclRequest
  * @return CreateAclResponse
@@ -622,7 +628,7 @@ CreateAclResponse Client::createAcl(const CreateAclRequest &request) {
 }
 
 /**
- * @summary Creates a health check template in a region.
+ * @summary Creates a health check template in a specified region.
  *
  * @param request CreateHealthCheckTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -713,7 +719,7 @@ CreateHealthCheckTemplateResponse Client::createHealthCheckTemplateWithOptions(c
 }
 
 /**
- * @summary Creates a health check template in a region.
+ * @summary Creates a health check template in a specified region.
  *
  * @param request CreateHealthCheckTemplateRequest
  * @return CreateHealthCheckTemplateResponse
@@ -726,10 +732,9 @@ CreateHealthCheckTemplateResponse Client::createHealthCheckTemplate(const Create
 /**
  * @summary Creates a listener.
  *
- * @description ## Usage notes
- * **CreateListener** is an asynchronous operation. After you call this operation, the system returns a request ID. However, the operation is still being performed in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/214353.html) operation to query the status of the HTTP, HTTPS, or QUIC listener.
- * *   If the HTTP, HTTPS, or QUIC listener is in the **Provisioning** state, it indicates that the listener is being created.
- * *   If the HTTP, HTTPS, or QUIC listener is in the **Running** state, it indicates that the listener has been created successfully.
+ * @description The **CreateListener** operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the creation status of the HTTP, HTTPS, or QUIC listener:
+ * - If the HTTP, HTTPS, or QUIC listener is in the **Provisioning** state, the listener is being created.
+ * - If the HTTP, HTTPS, or QUIC listener is in the **Running** state, the listener is created.
  *
  * @param request CreateListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -830,10 +835,9 @@ CreateListenerResponse Client::createListenerWithOptions(const CreateListenerReq
 /**
  * @summary Creates a listener.
  *
- * @description ## Usage notes
- * **CreateListener** is an asynchronous operation. After you call this operation, the system returns a request ID. However, the operation is still being performed in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/214353.html) operation to query the status of the HTTP, HTTPS, or QUIC listener.
- * *   If the HTTP, HTTPS, or QUIC listener is in the **Provisioning** state, it indicates that the listener is being created.
- * *   If the HTTP, HTTPS, or QUIC listener is in the **Running** state, it indicates that the listener has been created successfully.
+ * @description The **CreateListener** operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the creation status of the HTTP, HTTPS, or QUIC listener:
+ * - If the HTTP, HTTPS, or QUIC listener is in the **Provisioning** state, the listener is being created.
+ * - If the HTTP, HTTPS, or QUIC listener is in the **Running** state, the listener is created.
  *
  * @param request CreateListenerRequest
  * @return CreateListenerResponse
@@ -844,11 +848,11 @@ CreateListenerResponse Client::createListener(const CreateListenerRequest &reque
 }
 
 /**
- * @summary Creates an Application Load Balancer (ALB) instance in a region.
+ * @summary Creates an Application Load Balancing (ALB) instance in a specified region.
  *
- * @description **CreateLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
- * *   If an ALB instance is in the **Provisioning** state, it indicates that the ALB instance is being created.
- * *   If an ALB instance is in the **Active** state, it indicates that the ALB instance is created.
+ * @description The **CreateLoadBalancer** operation is asynchronous. The system returns an instance ID, but the Application Load Balancing (ALB) instance is not yet created and the creation task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the creation status of the Application Load Balancing (ALB) instance:
+ * - When the Application Load Balancing (ALB) instance is in the **Provisioning** state, the instance is being created.
+ * - When the Application Load Balancing (ALB) instance is in the **Active** state, the instance is created.
  *
  * @param request CreateLoadBalancerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -935,11 +939,11 @@ CreateLoadBalancerResponse Client::createLoadBalancerWithOptions(const CreateLoa
 }
 
 /**
- * @summary Creates an Application Load Balancer (ALB) instance in a region.
+ * @summary Creates an Application Load Balancing (ALB) instance in a specified region.
  *
- * @description **CreateLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
- * *   If an ALB instance is in the **Provisioning** state, it indicates that the ALB instance is being created.
- * *   If an ALB instance is in the **Active** state, it indicates that the ALB instance is created.
+ * @description The **CreateLoadBalancer** operation is asynchronous. The system returns an instance ID, but the Application Load Balancing (ALB) instance is not yet created and the creation task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the creation status of the Application Load Balancing (ALB) instance:
+ * - When the Application Load Balancing (ALB) instance is in the **Provisioning** state, the instance is being created.
+ * - When the Application Load Balancing (ALB) instance is in the **Active** state, the instance is created.
  *
  * @param request CreateLoadBalancerRequest
  * @return CreateLoadBalancerResponse
@@ -950,17 +954,17 @@ CreateLoadBalancerResponse Client::createLoadBalancer(const CreateLoadBalancerRe
 }
 
 /**
- * @summary Creates a forwarding rule for a listener.
+ * @summary Creates a forwarding rule under a specified listener.
  *
- * @description Take note of the following limits:
- * *   When you configure the **Redirect** action, you can use the default value only for the **HttpCode** parameter. Do not use the default values for the other parameters.
- * *   If you specify the **Rewrite** action together with other actions in a forwarding rule, make sure that the **ForwardGroup** action is specified.
- * *   **CreateRule** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule.
- *     *   If a forwarding rule is in the **Provisioning** state, the forwarding rule is being created.
- *     *   If a forwarding rule is in the **Available** state, the forwarding rule is created.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. The limits on conditions and actions are:
- *     *   Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
- *     *   Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+ * @description When you call this operation to create a forwarding rule, note the following items:
+ * - When you configure the **Redirect** action, you cannot set all parameters except the **HttpCode** parameter to their default values.
+ * - When you configure multiple actions for the same forwarding rule, you must set the action type of the **Rewrite** action to **ForwardGroup**.
+ * - The **CreateRule** operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rule is not yet created and the creation node in the background is still in progress. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rule:
+ *     - If the forwarding rule is in the **Provisioning** state, the forwarding rule is being created.
+ *     - If the forwarding rule is in the **Available** state, the forwarding rule is created.
+ * - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that you can add to a forwarding rule varies based on the edition:
+ *     - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request CreateRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1023,17 +1027,17 @@ CreateRuleResponse Client::createRuleWithOptions(const CreateRuleRequest &reques
 }
 
 /**
- * @summary Creates a forwarding rule for a listener.
+ * @summary Creates a forwarding rule under a specified listener.
  *
- * @description Take note of the following limits:
- * *   When you configure the **Redirect** action, you can use the default value only for the **HttpCode** parameter. Do not use the default values for the other parameters.
- * *   If you specify the **Rewrite** action together with other actions in a forwarding rule, make sure that the **ForwardGroup** action is specified.
- * *   **CreateRule** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule.
- *     *   If a forwarding rule is in the **Provisioning** state, the forwarding rule is being created.
- *     *   If a forwarding rule is in the **Available** state, the forwarding rule is created.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. The limits on conditions and actions are:
- *     *   Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
- *     *   Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+ * @description When you call this operation to create a forwarding rule, note the following items:
+ * - When you configure the **Redirect** action, you cannot set all parameters except the **HttpCode** parameter to their default values.
+ * - When you configure multiple actions for the same forwarding rule, you must set the action type of the **Rewrite** action to **ForwardGroup**.
+ * - The **CreateRule** operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rule is not yet created and the creation node in the background is still in progress. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rule:
+ *     - If the forwarding rule is in the **Provisioning** state, the forwarding rule is being created.
+ *     - If the forwarding rule is in the **Available** state, the forwarding rule is created.
+ * - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that you can add to a forwarding rule varies based on the edition:
+ *     - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request CreateRuleRequest
  * @return CreateRuleResponse
@@ -1044,17 +1048,17 @@ CreateRuleResponse Client::createRule(const CreateRuleRequest &request) {
 }
 
 /**
- * @summary Creates multiple forwarding rules at a time.
+ * @summary Creates multiple forwarding rules.
  *
- * @description When you call this operation, take note of the following limits:
- * *   When you configure the **Redirect** action, do not use the default values for parameters other than **HttpCode**.
- * *   If you specify multiple actions in a forward rule, you must specify the **ForwardGroup** parameter along with the **Rewrite** parameter.
- * *   **CreateRules** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the forwarding rules.
- *     *   If the forwarding rules are in the **Provisioning** state, the forwarding rules are being created.
- *     *   If the forwarding rules are in the **Available** state, the forwarding rules are created.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
- *     *   Conditions: 5 for each basic ALB instance, 10 for each standard ALB instance, and 10 for each WAF-enabled ALB instance.
- *     *   Actions: 3 for each basic ALB instance, 5 for each standard ALB instance, and 5 for each WAF-enabled ALB instance.
+ * @description When you invoke this operation to create forwarding rules, take note of the following items:
+ * - When you configure the **Redirect** action, you cannot set all parameters except **HttpCode** to their default values.
+ * - If you configure multiple actions for the same forwarding rule, the action type of the **Rewrite** action must be set to **ForwardGroup**.
+ * - The **CreateRules** operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rules are not yet created. The creation node is still running in the background. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rules:
+ *     - If the forwarding rules are in the **Provisioning** state, the forwarding rules are being created.
+ *     - If the forwarding rules are in the **Available** state, the forwarding rules are created.
+ * - A forwarding rule supports the following maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**):
+ *     - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request CreateRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1103,17 +1107,17 @@ CreateRulesResponse Client::createRulesWithOptions(const CreateRulesRequest &req
 }
 
 /**
- * @summary Creates multiple forwarding rules at a time.
+ * @summary Creates multiple forwarding rules.
  *
- * @description When you call this operation, take note of the following limits:
- * *   When you configure the **Redirect** action, do not use the default values for parameters other than **HttpCode**.
- * *   If you specify multiple actions in a forward rule, you must specify the **ForwardGroup** parameter along with the **Rewrite** parameter.
- * *   **CreateRules** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the forwarding rules.
- *     *   If the forwarding rules are in the **Provisioning** state, the forwarding rules are being created.
- *     *   If the forwarding rules are in the **Available** state, the forwarding rules are created.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
- *     *   Conditions: 5 for each basic ALB instance, 10 for each standard ALB instance, and 10 for each WAF-enabled ALB instance.
- *     *   Actions: 3 for each basic ALB instance, 5 for each standard ALB instance, and 5 for each WAF-enabled ALB instance.
+ * @description When you invoke this operation to create forwarding rules, take note of the following items:
+ * - When you configure the **Redirect** action, you cannot set all parameters except **HttpCode** to their default values.
+ * - If you configure multiple actions for the same forwarding rule, the action type of the **Rewrite** action must be set to **ForwardGroup**.
+ * - The **CreateRules** operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rules are not yet created. The creation node is still running in the background. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rules:
+ *     - If the forwarding rules are in the **Provisioning** state, the forwarding rules are being created.
+ *     - If the forwarding rules are in the **Available** state, the forwarding rules are created.
+ * - A forwarding rule supports the following maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**):
+ *     - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request CreateRulesRequest
  * @return CreateRulesResponse
@@ -1124,7 +1128,7 @@ CreateRulesResponse Client::createRules(const CreateRulesRequest &request) {
 }
 
 /**
- * @summary Creates a custom security policy in a region.
+ * @summary Creates a custom security policy in a specified region.
  *
  * @param request CreateSecurityPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1179,7 +1183,7 @@ CreateSecurityPolicyResponse Client::createSecurityPolicyWithOptions(const Creat
 }
 
 /**
- * @summary Creates a custom security policy in a region.
+ * @summary Creates a custom security policy in a specified region.
  *
  * @param request CreateSecurityPolicyRequest
  * @return CreateSecurityPolicyResponse
@@ -1190,11 +1194,11 @@ CreateSecurityPolicyResponse Client::createSecurityPolicy(const CreateSecurityPo
 }
 
 /**
- * @summary Creates a server group in a region.
+ * @summary Creates a server group in a specified region.
  *
- * @description **CreateServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group.
- * *   If a server group is in the **Creating** state, it indicates that the server group is being created.
- * *   If a server group is in the **Available** state, it indicates that the server group is created.
+ * @description The **CreateServerGroup** API operation is asynchronous. After you call this operation, the system returns a request ID, but the server group is not yet created and the creation task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the creation status of the server group:
+ * - If the server group is in the **Creating** state, the server group is being created.
+ * - If the server group is in the **Available** state, the server group is created.
  *
  * @param request CreateServerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1297,11 +1301,11 @@ CreateServerGroupResponse Client::createServerGroupWithOptions(const CreateServe
 }
 
 /**
- * @summary Creates a server group in a region.
+ * @summary Creates a server group in a specified region.
  *
- * @description **CreateServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group.
- * *   If a server group is in the **Creating** state, it indicates that the server group is being created.
- * *   If a server group is in the **Available** state, it indicates that the server group is created.
+ * @description The **CreateServerGroup** API operation is asynchronous. After you call this operation, the system returns a request ID, but the server group is not yet created and the creation task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the creation status of the server group:
+ * - If the server group is in the **Creating** state, the server group is being created.
+ * - If the server group is in the **Available** state, the server group is created.
  *
  * @param request CreateServerGroupRequest
  * @return CreateServerGroupResponse
@@ -1312,11 +1316,11 @@ CreateServerGroupResponse Client::createServerGroup(const CreateServerGroupReque
 }
 
 /**
- * @summary Deletes AScript rules.
+ * @summary Deletes programmable scripts.
  *
- * @description **DeleteAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of the task:
- * *   If an AScript rule is in the **Deleting** state, the AScript rule is being deleted.
- * *   If an AScript rule cannot be found, the AScript rule is deleted.
+ * @description **DeleteAScripts** is an asynchronous operation. After you call this operation, the system returns a request ID, but the programmable scripts are not immediately deleted. The deletion task continues to run in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the deletion status of the programmable scripts:
+ * - If a programmable script is in the **Deleting** state, the script is being deleted.
+ * - If the programmable script cannot be queried, the script is deleted.
  *
  * @param request DeleteAScriptsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1355,11 +1359,11 @@ DeleteAScriptsResponse Client::deleteAScriptsWithOptions(const DeleteAScriptsReq
 }
 
 /**
- * @summary Deletes AScript rules.
+ * @summary Deletes programmable scripts.
  *
- * @description **DeleteAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of the task:
- * *   If an AScript rule is in the **Deleting** state, the AScript rule is being deleted.
- * *   If an AScript rule cannot be found, the AScript rule is deleted.
+ * @description **DeleteAScripts** is an asynchronous operation. After you call this operation, the system returns a request ID, but the programmable scripts are not immediately deleted. The deletion task continues to run in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the deletion status of the programmable scripts:
+ * - If a programmable script is in the **Deleting** state, the script is being deleted.
+ * - If the programmable script cannot be queried, the script is deleted.
  *
  * @param request DeleteAScriptsRequest
  * @return DeleteAScriptsResponse
@@ -1370,11 +1374,11 @@ DeleteAScriptsResponse Client::deleteAScripts(const DeleteAScriptsRequest &reque
 }
 
 /**
- * @summary Deletes an access control list (ACL).
+ * @summary Deletes a specified access control list.
  *
- * @description **DeleteAcl** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of the task.
- * *   If the ACL is in the **Deleting** state, the ACL is being deleted.
- * *   If the ACL cannot be found, the ACL is deleted.
+ * @description The **DeleteAcl** API operation is asynchronous. The system returns a request ID, but the access control list (ACL) is not yet deleted and the deletion task is still running in the background. You can call [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the deletion status of the ACL:
+ * - If the ACL is in the **Deleting** state, it indicates that the ACL is being deleted.
+ * - If the status of the ACL cannot be queried, it indicates that the ACL is deleted.
  *
  * @param request DeleteAclRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1413,11 +1417,11 @@ DeleteAclResponse Client::deleteAclWithOptions(const DeleteAclRequest &request, 
 }
 
 /**
- * @summary Deletes an access control list (ACL).
+ * @summary Deletes a specified access control list.
  *
- * @description **DeleteAcl** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of the task.
- * *   If the ACL is in the **Deleting** state, the ACL is being deleted.
- * *   If the ACL cannot be found, the ACL is deleted.
+ * @description The **DeleteAcl** API operation is asynchronous. The system returns a request ID, but the access control list (ACL) is not yet deleted and the deletion task is still running in the background. You can call [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the deletion status of the ACL:
+ * - If the ACL is in the **Deleting** state, it indicates that the ACL is being deleted.
+ * - If the status of the ACL cannot be queried, it indicates that the ACL is deleted.
  *
  * @param request DeleteAclRequest
  * @return DeleteAclResponse
@@ -1428,7 +1432,7 @@ DeleteAclResponse Client::deleteAcl(const DeleteAclRequest &request) {
 }
 
 /**
- * @summary Deletes health check templates.
+ * @summary Deletes the specified health check templates in batches.
  *
  * @param request DeleteHealthCheckTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1467,7 +1471,7 @@ DeleteHealthCheckTemplatesResponse Client::deleteHealthCheckTemplatesWithOptions
 }
 
 /**
- * @summary Deletes health check templates.
+ * @summary Deletes the specified health check templates in batches.
  *
  * @param request DeleteHealthCheckTemplatesRequest
  * @return DeleteHealthCheckTemplatesResponse
@@ -1478,11 +1482,11 @@ DeleteHealthCheckTemplatesResponse Client::deleteHealthCheckTemplates(const Dele
 }
 
 /**
- * @summary Deletes a listener.
+ * @summary Deletes a specified listener.
  *
- * @description **DeleteListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
- * *   If the listener is in the **Deleting** state, the listener is being deleted.
- * *   If the listener cannot be found, the listener is deleted.
+ * @description The **DeleteListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately deleted. The deletion task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the deletion status of the listener:
+ * - If the listener is in the **Deleting** state, the listener is being deleted.
+ * - If the listener cannot be queried, the listener is deleted.
  *
  * @param request DeleteListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1521,11 +1525,11 @@ DeleteListenerResponse Client::deleteListenerWithOptions(const DeleteListenerReq
 }
 
 /**
- * @summary Deletes a listener.
+ * @summary Deletes a specified listener.
  *
- * @description **DeleteListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
- * *   If the listener is in the **Deleting** state, the listener is being deleted.
- * *   If the listener cannot be found, the listener is deleted.
+ * @description The **DeleteListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately deleted. The deletion task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the deletion status of the listener:
+ * - If the listener is in the **Deleting** state, the listener is being deleted.
+ * - If the listener cannot be queried, the listener is deleted.
  *
  * @param request DeleteListenerRequest
  * @return DeleteListenerResponse
@@ -1536,11 +1540,11 @@ DeleteListenerResponse Client::deleteListener(const DeleteListenerRequest &reque
 }
 
 /**
- * @summary Deletes an Application Load Balancer (ALB) instance.
+ * @summary Deletes a specified load balancing instance.
  *
- * @description **DeleteLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If an ALB instance is in the **Deleting** state, the ALB instance is being deleted.
- * *   If an ALB instance cannot be found, the ALB instance is deleted.
+ * @description The **DeleteLoadBalancer** API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the application load balancing instance is not immediately deleted. The deletion node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the deletion status of the application load balancing instance:
+ * - When the application load balancing instance is in the **Deleting** state, the instance is being deleted.
+ * - When the specified application load balancing instance cannot be queried, the instance is deleted.
  *
  * @param request DeleteLoadBalancerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1583,11 +1587,11 @@ DeleteLoadBalancerResponse Client::deleteLoadBalancerWithOptions(const DeleteLoa
 }
 
 /**
- * @summary Deletes an Application Load Balancer (ALB) instance.
+ * @summary Deletes a specified load balancing instance.
  *
- * @description **DeleteLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If an ALB instance is in the **Deleting** state, the ALB instance is being deleted.
- * *   If an ALB instance cannot be found, the ALB instance is deleted.
+ * @description The **DeleteLoadBalancer** API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the application load balancing instance is not immediately deleted. The deletion node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the deletion status of the application load balancing instance:
+ * - When the application load balancing instance is in the **Deleting** state, the instance is being deleted.
+ * - When the specified application load balancing instance cannot be queried, the instance is deleted.
  *
  * @param request DeleteLoadBalancerRequest
  * @return DeleteLoadBalancerResponse
@@ -1656,11 +1660,11 @@ DeleteRuleResponse Client::deleteRule(const DeleteRuleRequest &request) {
 }
 
 /**
- * @summary Deletes one or more forwarding rules from a listener at a time.
+ * @summary Deletes multiple forwarding rules under the same listener.
  *
- * @description **DeleteRules** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of forwarding rules.
- * *   If the forwarding rules are in the **Deleting** state, the forwarding rules are being deleted.
- * *   If the forwarding rules cannot be found, the forwarding rules are deleted.
+ * @description The **DeleteRules** operation is asynchronous. After you call this operation, the system returns a request ID, but the forwarding rules are not immediately deleted. The deletion task is still running in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the deletion status of the forwarding rules:
+ * - If the forwarding rules are in the **Deleting** state, the forwarding rules are being deleted.
+ * - If the status of the forwarding rules cannot be queried, the forwarding rules are deleted.
  *
  * @param request DeleteRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1699,11 +1703,11 @@ DeleteRulesResponse Client::deleteRulesWithOptions(const DeleteRulesRequest &req
 }
 
 /**
- * @summary Deletes one or more forwarding rules from a listener at a time.
+ * @summary Deletes multiple forwarding rules under the same listener.
  *
- * @description **DeleteRules** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of forwarding rules.
- * *   If the forwarding rules are in the **Deleting** state, the forwarding rules are being deleted.
- * *   If the forwarding rules cannot be found, the forwarding rules are deleted.
+ * @description The **DeleteRules** operation is asynchronous. After you call this operation, the system returns a request ID, but the forwarding rules are not immediately deleted. The deletion task is still running in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the deletion status of the forwarding rules:
+ * - If the forwarding rules are in the **Deleting** state, the forwarding rules are being deleted.
+ * - If the status of the forwarding rules cannot be queried, the forwarding rules are deleted.
  *
  * @param request DeleteRulesRequest
  * @return DeleteRulesResponse
@@ -1822,7 +1826,7 @@ DeleteServerGroupResponse Client::deleteServerGroup(const DeleteServerGroupReque
 }
 
 /**
- * @summary 查询资源预留
+ * @summary Queries the details of a Load Balancer Capacity Unit (LCU) reservation.
  *
  * @param request DescribeCapacityReservationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1853,7 +1857,7 @@ DescribeCapacityReservationResponse Client::describeCapacityReservationWithOptio
 }
 
 /**
- * @summary 查询资源预留
+ * @summary Queries the details of a Load Balancer Capacity Unit (LCU) reservation.
  *
  * @param request DescribeCapacityReservationRequest
  * @return DescribeCapacityReservationResponse
@@ -1951,8 +1955,8 @@ DescribeZonesResponse Client::describeZones(const DescribeZonesRequest &request)
  * @summary Disassociates an Internet Shared Bandwidth instance from an Application Load Balancer (ALB) instance.
  *
  * @description **DetachCommonBandwidthPackageFromLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214359.html) operation to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the EIP bandwidth plan is being disassociated from the ALB instance.
- * *   If an ALB instance is in the **Active** state, the EIP bandwidth plan is disassociated from the ALB instance.
+ * - If an ALB instance is in the **Configuring** state, the EIP bandwidth plan is being disassociated from the ALB instance.
+ * - If an ALB instance is in the **Active** state, the EIP bandwidth plan is disassociated from the ALB instance.
  *
  * @param request DetachCommonBandwidthPackageFromLoadBalancerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2002,8 +2006,8 @@ DetachCommonBandwidthPackageFromLoadBalancerResponse Client::detachCommonBandwid
  * @summary Disassociates an Internet Shared Bandwidth instance from an Application Load Balancer (ALB) instance.
  *
  * @description **DetachCommonBandwidthPackageFromLoadBalancer** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214359.html) operation to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the EIP bandwidth plan is being disassociated from the ALB instance.
- * *   If an ALB instance is in the **Active** state, the EIP bandwidth plan is disassociated from the ALB instance.
+ * - If an ALB instance is in the **Configuring** state, the EIP bandwidth plan is being disassociated from the ALB instance.
+ * - If an ALB instance is in the **Active** state, the EIP bandwidth plan is disassociated from the ALB instance.
  *
  * @param request DetachCommonBandwidthPackageFromLoadBalancerRequest
  * @return DetachCommonBandwidthPackageFromLoadBalancerResponse
@@ -2014,7 +2018,7 @@ DetachCommonBandwidthPackageFromLoadBalancerResponse Client::detachCommonBandwid
 }
 
 /**
- * @summary Disables deletion protection for an Application Load Balancer (ALB) instance.
+ * @summary Shuts down deletion protection for a specified load balancing instance.
  *
  * @param request DisableDeletionProtectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2053,7 +2057,7 @@ DisableDeletionProtectionResponse Client::disableDeletionProtectionWithOptions(c
 }
 
 /**
- * @summary Disables deletion protection for an Application Load Balancer (ALB) instance.
+ * @summary Shuts down deletion protection for a specified load balancing instance.
  *
  * @param request DisableDeletionProtectionRequest
  * @return DisableDeletionProtectionResponse
@@ -2064,7 +2068,7 @@ DisableDeletionProtectionResponse Client::disableDeletionProtection(const Disabl
 }
 
 /**
- * @summary Disables the access log feature for a Application Load Balancer (ALB) instance.
+ * @summary Performs a shutdown of access logging for a specified load balancing instance.
  *
  * @param request DisableLoadBalancerAccessLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2103,7 +2107,7 @@ DisableLoadBalancerAccessLogResponse Client::disableLoadBalancerAccessLogWithOpt
 }
 
 /**
- * @summary Disables the access log feature for a Application Load Balancer (ALB) instance.
+ * @summary Performs a shutdown of access logging for a specified load balancing instance.
  *
  * @param request DisableLoadBalancerAccessLogRequest
  * @return DisableLoadBalancerAccessLogResponse
@@ -2119,13 +2123,13 @@ DisableLoadBalancerAccessLogResponse Client::disableLoadBalancerAccessLog(const 
  * @description ### Prerequisites
  * An ALB instance is created and IPv4/IPv6 dual stack is enabled for the instance. You can call the [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html) operation and set **AddressIpVersion** to **DualStack** to create a dual-stack ALB instance.
  * > If you set **AddressIpVersion** to **DualStack**:
- * *   If you set **AddressType** to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
- * *   If you set **AddressType** to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
+ * - If you set **AddressType** to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
+ * - If you set **AddressType** to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
  * ### Description
- * *   After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType** is changed to **Intranet** and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
- * *   **DisableLoadBalancerIpv6Internet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
- *     *   If the ALB instance is in the **Configuring** state, the network type of the IPv6 address that is used by the ALB instance is being changed.
- *     *   If the ALB instance is in the **Active** state, the network type of the IPv6 address that is used by the ALB instance is changed.
+ * - After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType** is changed to **Intranet** and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
+ * - **DisableLoadBalancerIpv6Internet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
+ *   - If the ALB instance is in the **Configuring** state, the network type of the IPv6 address that is used by the ALB instance is being changed.
+ *   - If the ALB instance is in the **Active** state, the network type of the IPv6 address that is used by the ALB instance is changed.
  *
  * @param request DisableLoadBalancerIpv6InternetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2169,13 +2173,13 @@ DisableLoadBalancerIpv6InternetResponse Client::disableLoadBalancerIpv6InternetW
  * @description ### Prerequisites
  * An ALB instance is created and IPv4/IPv6 dual stack is enabled for the instance. You can call the [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html) operation and set **AddressIpVersion** to **DualStack** to create a dual-stack ALB instance.
  * > If you set **AddressIpVersion** to **DualStack**:
- * *   If you set **AddressType** to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
- * *   If you set **AddressType** to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
+ * - If you set **AddressType** to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
+ * - If you set **AddressType** to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
  * ### Description
- * *   After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType** is changed to **Intranet** and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
- * *   **DisableLoadBalancerIpv6Internet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
- *     *   If the ALB instance is in the **Configuring** state, the network type of the IPv6 address that is used by the ALB instance is being changed.
- *     *   If the ALB instance is in the **Active** state, the network type of the IPv6 address that is used by the ALB instance is changed.
+ * - After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType** is changed to **Intranet** and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
+ * - **DisableLoadBalancerIpv6Internet** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
+ *   - If the ALB instance is in the **Configuring** state, the network type of the IPv6 address that is used by the ALB instance is being changed.
+ *   - If the ALB instance is in the **Active** state, the network type of the IPv6 address that is used by the ALB instance is changed.
  *
  * @param request DisableLoadBalancerIpv6InternetRequest
  * @return DisableLoadBalancerIpv6InternetResponse
@@ -2248,9 +2252,11 @@ DissociateAclsFromListenerResponse Client::dissociateAclsFromListener(const Diss
 }
 
 /**
- * @summary Disassociates additional certificates from a listener.
+ * @summary Dissociates one or more additional certificates from a listener.
  *
- * @description **DissociateAdditionalCertificatesFromListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListListenerCertificates](https://help.aliyun.com/document_detail/214354.html) operation to query the status of the task. - If an additional certificate is in the **Dissociating** state, the additional certificate is being disassociated. - If an additional certificate is in the **Dissociated** state, the additional certificate is disassociated.
+ * @description **DissociateAdditionalCertificatesFromListener** is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [](t2324486.xdita#)to query the status of the dissociation task:
+ * - If an additional certificate is in the **Dissociating** state, the dissociation is in progress.
+ * - If an additional certificate is in the **Dissociated** state, the dissociation is complete.
  *
  * @param request DissociateAdditionalCertificatesFromListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2293,9 +2299,11 @@ DissociateAdditionalCertificatesFromListenerResponse Client::dissociateAdditiona
 }
 
 /**
- * @summary Disassociates additional certificates from a listener.
+ * @summary Dissociates one or more additional certificates from a listener.
  *
- * @description **DissociateAdditionalCertificatesFromListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListListenerCertificates](https://help.aliyun.com/document_detail/214354.html) operation to query the status of the task. - If an additional certificate is in the **Dissociating** state, the additional certificate is being disassociated. - If an additional certificate is in the **Dissociated** state, the additional certificate is disassociated.
+ * @description **DissociateAdditionalCertificatesFromListener** is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [](t2324486.xdita#)to query the status of the dissociation task:
+ * - If an additional certificate is in the **Dissociating** state, the dissociation is in progress.
+ * - If an additional certificate is in the **Dissociated** state, the dissociation is complete.
  *
  * @param request DissociateAdditionalCertificatesFromListenerRequest
  * @return DissociateAdditionalCertificatesFromListenerResponse
@@ -2306,7 +2314,7 @@ DissociateAdditionalCertificatesFromListenerResponse Client::dissociateAdditiona
 }
 
 /**
- * @summary Enables deletion protection for a resource.
+ * @summary Enables deletion protection for a specified resource.
  *
  * @param request EnableDeletionProtectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2345,7 +2353,7 @@ EnableDeletionProtectionResponse Client::enableDeletionProtectionWithOptions(con
 }
 
 /**
- * @summary Enables deletion protection for a resource.
+ * @summary Enables deletion protection for a specified resource.
  *
  * @param request EnableDeletionProtectionRequest
  * @return EnableDeletionProtectionResponse
@@ -2528,7 +2536,7 @@ GetHealthCheckTemplateAttributeResponse Client::getHealthCheckTemplateAttribute(
 }
 
 /**
- * @summary Queries the details about a listener.
+ * @summary Queries the details of a listener.
  *
  * @param request GetListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2559,7 +2567,7 @@ GetListenerAttributeResponse Client::getListenerAttributeWithOptions(const GetLi
 }
 
 /**
- * @summary Queries the details about a listener.
+ * @summary Queries the details of a listener.
  *
  * @param request GetListenerAttributeRequest
  * @return GetListenerAttributeResponse
@@ -2948,7 +2956,7 @@ ListAsynJobsResponse Client::listAsynJobs(const ListAsynJobsRequest &request) {
 }
 
 /**
- * @summary Queries health check templates in a region.
+ * @summary Queries the health check templates in a specified region.
  *
  * @param request ListHealthCheckTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2999,7 +3007,7 @@ ListHealthCheckTemplatesResponse Client::listHealthCheckTemplatesWithOptions(con
 }
 
 /**
- * @summary Queries health check templates in a region.
+ * @summary Queries the health check templates in a specified region.
  *
  * @param request ListHealthCheckTemplatesRequest
  * @return ListHealthCheckTemplatesResponse
@@ -3068,7 +3076,7 @@ ListListenerCertificatesResponse Client::listListenerCertificates(const ListList
 }
 
 /**
- * @summary Queries the listeners in a region.
+ * @summary Queries the listeners in a specified region.
  *
  * @param request ListListenersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3119,7 +3127,7 @@ ListListenersResponse Client::listListenersWithOptions(const ListListenersReques
 }
 
 /**
- * @summary Queries the listeners in a region.
+ * @summary Queries the listeners in a specified region.
  *
  * @param request ListListenersRequest
  * @return ListListenersResponse
@@ -3130,7 +3138,7 @@ ListListenersResponse Client::listListeners(const ListListenersRequest &request)
 }
 
 /**
- * @summary Queries the configurations of instances.
+ * @summary Queries instance configurations.
  *
  * @param request ListLoadBalancersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3217,7 +3225,7 @@ ListLoadBalancersResponse Client::listLoadBalancersWithOptions(const ListLoadBal
 }
 
 /**
- * @summary Queries the configurations of instances.
+ * @summary Queries instance configurations.
  *
  * @param request ListLoadBalancersRequest
  * @return ListLoadBalancersResponse
@@ -3228,7 +3236,7 @@ ListLoadBalancersResponse Client::listLoadBalancers(const ListLoadBalancersReque
 }
 
 /**
- * @summary Queries the forwarding rules in a region.
+ * @summary Queries forwarding rules in a specified region.
  *
  * @param request ListRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3283,7 +3291,7 @@ ListRulesResponse Client::listRulesWithOptions(const ListRulesRequest &request, 
 }
 
 /**
- * @summary Queries the forwarding rules in a region.
+ * @summary Queries forwarding rules in a specified region.
  *
  * @param request ListRulesRequest
  * @return ListRulesResponse
@@ -3398,7 +3406,7 @@ ListSecurityPolicyRelationsResponse Client::listSecurityPolicyRelations(const Li
 }
 
 /**
- * @summary Queries servers in a server group.
+ * @summary Queries the servers in a server group.
  *
  * @param request ListServerGroupServersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3445,7 +3453,7 @@ ListServerGroupServersResponse Client::listServerGroupServersWithOptions(const L
 }
 
 /**
- * @summary Queries servers in a server group.
+ * @summary Queries the servers in a server group.
  *
  * @param request ListServerGroupServersRequest
  * @return ListServerGroupServersResponse
@@ -3616,7 +3624,7 @@ ListTagKeysResponse Client::listTagKeys(const ListTagKeysRequest &request) {
 }
 
 /**
- * @summary Queries the tags of resources.
+ * @summary Queries the tags of specified resources.
  *
  * @param request ListTagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3663,7 +3671,7 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
 }
 
 /**
- * @summary Queries the tags of resources.
+ * @summary Queries the tags of specified resources.
  *
  * @param request ListTagResourcesRequest
  * @return ListTagResourcesResponse
@@ -3804,9 +3812,9 @@ LoadBalancerJoinSecurityGroupResponse Client::loadBalancerJoinSecurityGroup(cons
 /**
  * @summary Removes an Application Load Balancer (ALB) instance from a security group.
  *
- * @description *   LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
- *     *   If the task is in the Succeeded state, the ALB instance is removed from the security group.
- *     *   If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
+ * @description - LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
+ *   - If the task is in the Succeeded state, the ALB instance is removed from the security group.
+ *   - If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
  *
  * @param request LoadBalancerLeaveSecurityGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3851,9 +3859,9 @@ LoadBalancerLeaveSecurityGroupResponse Client::loadBalancerLeaveSecurityGroupWit
 /**
  * @summary Removes an Application Load Balancer (ALB) instance from a security group.
  *
- * @description *   LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
- *     *   If the task is in the Succeeded state, the ALB instance is removed from the security group.
- *     *   If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
+ * @description - LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
+ *   - If the task is in the Succeeded state, the ALB instance is removed from the security group.
+ *   - If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
  *
  * @param request LoadBalancerLeaveSecurityGroupRequest
  * @return LoadBalancerLeaveSecurityGroupResponse
@@ -3864,7 +3872,12 @@ LoadBalancerLeaveSecurityGroupResponse Client::loadBalancerLeaveSecurityGroup(co
 }
 
 /**
- * @summary 修改资源预留
+ * @summary Creates or modifies a capacity reservation.
+ *
+ * @description **ModifyCapacityReservation** is an asynchronous operation. The system returns a request ID, but the capacity reservation is not yet complete and the reservation task continues to run in the background. You can call DescribeCapacityReservation to query the status of the capacity reservation:
+ *    - **Pending**: The capacity reservation is in progress.
+ *    - **Provisioned**: The capacity reservation is complete.
+ *    - **Rebalancing**: The capacity reservation is being redistributed across zones.
  *
  * @param request ModifyCapacityReservationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3911,7 +3924,12 @@ ModifyCapacityReservationResponse Client::modifyCapacityReservationWithOptions(c
 }
 
 /**
- * @summary 修改资源预留
+ * @summary Creates or modifies a capacity reservation.
+ *
+ * @description **ModifyCapacityReservation** is an asynchronous operation. The system returns a request ID, but the capacity reservation is not yet complete and the reservation task continues to run in the background. You can call DescribeCapacityReservation to query the status of the capacity reservation:
+ *    - **Pending**: The capacity reservation is in progress.
+ *    - **Provisioned**: The capacity reservation is complete.
+ *    - **Rebalancing**: The capacity reservation is being redistributed across zones.
  *
  * @param request ModifyCapacityReservationRequest
  * @return ModifyCapacityReservationResponse
@@ -4037,12 +4055,12 @@ RemoveEntriesFromAclResponse Client::removeEntriesFromAcl(const RemoveEntriesFro
  * @summary Removes backend servers from a server group.
  *
  * @description **RemoveServersFromServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
- *     *   If the server group is in the **Configuring** state, the server group is being modified.
- *     *   If the server group is in the **Available** state, the server group is running.
- * 2.  You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
- *     *   If the backend server is in the **Removing** state, the backend server is being removed from the server group.
- *     *   If the backend server cannot be found, the backend server is no longer in the server group.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
+ *    - If the server group is in the **Configuring** state, the server group is being modified.
+ *    - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
+ *    - If the backend server is in the **Removing** state, the backend server is being removed from the server group.
+ *    - If the backend server cannot be found, the backend server is no longer in the server group.
  *
  * @param request RemoveServersFromServerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4088,12 +4106,12 @@ RemoveServersFromServerGroupResponse Client::removeServersFromServerGroupWithOpt
  * @summary Removes backend servers from a server group.
  *
  * @description **RemoveServersFromServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
- *     *   If the server group is in the **Configuring** state, the server group is being modified.
- *     *   If the server group is in the **Available** state, the server group is running.
- * 2.  You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
- *     *   If the backend server is in the **Removing** state, the backend server is being removed from the server group.
- *     *   If the backend server cannot be found, the backend server is no longer in the server group.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
+ *    - If the server group is in the **Configuring** state, the server group is being modified.
+ *    - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
+ *    - If the backend server is in the **Removing** state, the backend server is being removed from the server group.
+ *    - If the backend server cannot be found, the backend server is no longer in the server group.
  *
  * @param request RemoveServersFromServerGroupRequest
  * @return RemoveServersFromServerGroupResponse
@@ -4104,15 +4122,15 @@ RemoveServersFromServerGroupResponse Client::removeServersFromServerGroup(const 
 }
 
 /**
- * @summary Replaces backend servers in a server group.
+ * @summary Replaces backend servers in a backend server group.
  *
- * @description **ReplaceServersInServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- *     *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- *     *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- *     *   If a backend server is in the **Replacing** state, it indicates that the server is being removed from the server group and a new server is added to the server group.
- *     *   If a backend server is in the \\*\\*Available\\*\\* state, it indicates that the server is running.
+ * @description The **ReplaceServersInServerGroup** operation is asynchronous. After a request ID is returned, the backend server replacement task is still being processed in the background.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
+ *     - If the server group is in the **Configuring** state, the server group is being modified.
+ *     - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
+ *     - If the backend server is in the **Replacing** state, the server group is removing the server and adding a new server.
+ *     - If the backend server is in the **Available** state, the backend server is running.
  *
  * @param request ReplaceServersInServerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4165,15 +4183,15 @@ ReplaceServersInServerGroupResponse Client::replaceServersInServerGroupWithOptio
 }
 
 /**
- * @summary Replaces backend servers in a server group.
+ * @summary Replaces backend servers in a backend server group.
  *
- * @description **ReplaceServersInServerGroup** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- *     *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- *     *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- *     *   If a backend server is in the **Replacing** state, it indicates that the server is being removed from the server group and a new server is added to the server group.
- *     *   If a backend server is in the \\*\\*Available\\*\\* state, it indicates that the server is running.
+ * @description The **ReplaceServersInServerGroup** operation is asynchronous. After a request ID is returned, the backend server replacement task is still being processed in the background.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
+ *     - If the server group is in the **Configuring** state, the server group is being modified.
+ *     - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
+ *     - If the backend server is in the **Replacing** state, the server group is removing the server and adding a new server.
+ *     - If the backend server is in the **Available** state, the backend server is running.
  *
  * @param request ReplaceServersInServerGroupRequest
  * @return ReplaceServersInServerGroupResponse
@@ -4184,11 +4202,11 @@ ReplaceServersInServerGroupResponse Client::replaceServersInServerGroup(const Re
 }
 
 /**
- * @summary Enables a listener.
+ * @summary Starts the specified listener.
  *
- * @description **StartListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
- * *   If a listener is in the **Configuring** state, the listener is being enabled.
- * *   If a listener is in the **Running** state, the listener is enabled.
+ * @description The **StartListener** API operation is asynchronous. The system returns a request ID, but the listener has not been started and the start task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the start status of the listener:
+ * - If the listener is in the **Configuring** state, the listener is being started.
+ * - If the listener is in the **Running** state, the listener is started.
  *
  * @param request StartListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4227,11 +4245,11 @@ StartListenerResponse Client::startListenerWithOptions(const StartListenerReques
 }
 
 /**
- * @summary Enables a listener.
+ * @summary Starts the specified listener.
  *
- * @description **StartListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
- * *   If a listener is in the **Configuring** state, the listener is being enabled.
- * *   If a listener is in the **Running** state, the listener is enabled.
+ * @description The **StartListener** API operation is asynchronous. The system returns a request ID, but the listener has not been started and the start task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the start status of the listener:
+ * - If the listener is in the **Configuring** state, the listener is being started.
+ * - If the listener is in the **Running** state, the listener is started.
  *
  * @param request StartListenerRequest
  * @return StartListenerResponse
@@ -4242,9 +4260,10 @@ StartListenerResponse Client::startListener(const StartListenerRequest &request)
 }
 
 /**
- * @summary Removes an elastic IP address (EIP) or a virtual IP address (VIP) of a zone from a DNS record.
+ * @summary Removes the EIP or VIP of a zone from DNS resolution.
  *
- * @description This operation is supported by Application Load Balancer (ALB) instances that use static IP addresses. The zone cannot be removed if the ALB instance has only one available zone.
+ * @description Only ALB instances in fixed IP mode are supported.
+ * You cannot remove a zone from an ALB instance if the instance has only one zone in the Active state.
  *
  * @param request StartShiftLoadBalancerZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4287,9 +4306,10 @@ StartShiftLoadBalancerZonesResponse Client::startShiftLoadBalancerZonesWithOptio
 }
 
 /**
- * @summary Removes an elastic IP address (EIP) or a virtual IP address (VIP) of a zone from a DNS record.
+ * @summary Removes the EIP or VIP of a zone from DNS resolution.
  *
- * @description This operation is supported by Application Load Balancer (ALB) instances that use static IP addresses. The zone cannot be removed if the ALB instance has only one available zone.
+ * @description Only ALB instances in fixed IP mode are supported.
+ * You cannot remove a zone from an ALB instance if the instance has only one zone in the Active state.
  *
  * @param request StartShiftLoadBalancerZonesRequest
  * @return StartShiftLoadBalancerZonesResponse
@@ -4300,11 +4320,11 @@ StartShiftLoadBalancerZonesResponse Client::startShiftLoadBalancerZones(const St
 }
 
 /**
- * @summary Disables a listener.
+ * @summary Stops a specified listener.
  *
- * @description **StopListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
- * *   If a listener is in the **Configuring** state, the listener is being disabled.
- * *   If a listener is in the **Stopped** state, the listener is disabled.
+ * @description The **StopListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately stopped. The stop task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the stop status of the listener:
+ * - If the listener is in the **Configuring** state, the listener is being stopped.
+ * - If the listener is in the **Stopped** state, the listener is stopped.
  *
  * @param request StopListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4343,11 +4363,11 @@ StopListenerResponse Client::stopListenerWithOptions(const StopListenerRequest &
 }
 
 /**
- * @summary Disables a listener.
+ * @summary Stops a specified listener.
  *
- * @description **StopListener** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
- * *   If a listener is in the **Configuring** state, the listener is being disabled.
- * *   If a listener is in the **Stopped** state, the listener is disabled.
+ * @description The **StopListener** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately stopped. The stop task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the stop status of the listener:
+ * - If the listener is in the **Configuring** state, the listener is being stopped.
+ * - If the listener is in the **Stopped** state, the listener is stopped.
  *
  * @param request StopListenerRequest
  * @return StopListenerResponse
@@ -4358,7 +4378,7 @@ StopListenerResponse Client::stopListener(const StopListenerRequest &request) {
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Adds tags to a specified resource.
  *
  * @param request TagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4397,7 +4417,7 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Adds tags to a specified resource.
  *
  * @param request TagResourcesRequest
  * @return TagResourcesResponse
@@ -4408,7 +4428,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Removes tags from resources.
+ * @summary Deletes the tags configured on a resource.
  *
  * @param request UnTagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4455,7 +4475,7 @@ UnTagResourcesResponse Client::unTagResourcesWithOptions(const UnTagResourcesReq
 }
 
 /**
- * @summary Removes tags from resources.
+ * @summary Deletes the tags configured on a resource.
  *
  * @param request UnTagResourcesRequest
  * @return UnTagResourcesResponse
@@ -4466,11 +4486,11 @@ UnTagResourcesResponse Client::unTagResources(const UnTagResourcesRequest &reque
 }
 
 /**
- * @summary Updates AScript rules.
+ * @summary Updates programmable scripts.
  *
- * @description **UpdateAScripts** is an an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of an AScript rule.
- * *   If the rule is in the **Configuring** state, the rule is being updated.
- * *   If the rule is in the **Available** state, the rule is updated.
+ * @description **UpdateAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the programmable script is not yet updated, and the update task is still running in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the update status of the programmable script:
+ *    - If the programmable script is in the **Configuring** state, the programmable script is being updated.
+ *    - If the programmable script is in the **Available** state, the programmable script is updated.
  *
  * @param request UpdateAScriptsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4509,11 +4529,11 @@ UpdateAScriptsResponse Client::updateAScriptsWithOptions(const UpdateAScriptsReq
 }
 
 /**
- * @summary Updates AScript rules.
+ * @summary Updates programmable scripts.
  *
- * @description **UpdateAScripts** is an an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of an AScript rule.
- * *   If the rule is in the **Configuring** state, the rule is being updated.
- * *   If the rule is in the **Available** state, the rule is updated.
+ * @description **UpdateAScripts** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the programmable script is not yet updated, and the update task is still running in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the update status of the programmable script:
+ *    - If the programmable script is in the **Configuring** state, the programmable script is being updated.
+ *    - If the programmable script is in the **Available** state, the programmable script is updated.
  *
  * @param request UpdateAScriptsRequest
  * @return UpdateAScriptsResponse
@@ -4524,7 +4544,7 @@ UpdateAScriptsResponse Client::updateAScripts(const UpdateAScriptsRequest &reque
 }
 
 /**
- * @summary Updates the attributes of an access control list (ACL), such as the name.
+ * @summary Updates the attributes of an ACL, such as its name.
  *
  * @param request UpdateAclAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4567,7 +4587,7 @@ UpdateAclAttributeResponse Client::updateAclAttributeWithOptions(const UpdateAcl
 }
 
 /**
- * @summary Updates the attributes of an access control list (ACL), such as the name.
+ * @summary Updates the attributes of an ACL, such as its name.
  *
  * @param request UpdateAclAttributeRequest
  * @return UpdateAclAttributeResponse
@@ -4578,7 +4598,71 @@ UpdateAclAttributeResponse Client::updateAclAttribute(const UpdateAclAttributeRe
 }
 
 /**
- * @summary Modifies the attributes, such as the name and protocol, of a health check template.
+ * @summary Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.
+ *
+ * @description - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+ * - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+ * - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+ * - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+ *
+ * @param request UpdateAddressIpVersionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAddressIpVersionResponse
+ */
+UpdateAddressIpVersionResponse Client::updateAddressIpVersionWithOptions(const UpdateAddressIpVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAddressIpVersion()) {
+    query["AddressIpVersion"] = request.getAddressIpVersion();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasLoadBalancerId()) {
+    query["LoadBalancerId"] = request.getLoadBalancerId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAddressIpVersion"},
+    {"version" , "2020-06-16"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAddressIpVersionResponse>();
+}
+
+/**
+ * @summary Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.
+ *
+ * @description - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+ * - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+ * - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+ * - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+ *
+ * @param request UpdateAddressIpVersionRequest
+ * @return UpdateAddressIpVersionResponse
+ */
+UpdateAddressIpVersionResponse Client::updateAddressIpVersion(const UpdateAddressIpVersionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAddressIpVersionWithOptions(request, runtime);
+}
+
+/**
+ * @summary This operation updates the attributes of a health check template, such as its name and health check protocol.
  *
  * @param request UpdateHealthCheckTemplateAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4665,7 +4749,7 @@ UpdateHealthCheckTemplateAttributeResponse Client::updateHealthCheckTemplateAttr
 }
 
 /**
- * @summary Modifies the attributes, such as the name and protocol, of a health check template.
+ * @summary This operation updates the attributes of a health check template, such as its name and health check protocol.
  *
  * @param request UpdateHealthCheckTemplateAttributeRequest
  * @return UpdateHealthCheckTemplateAttributeResponse
@@ -4676,11 +4760,11 @@ UpdateHealthCheckTemplateAttributeResponse Client::updateHealthCheckTemplateAttr
 }
 
 /**
- * @summary Updates the attributes of a listener, such as the name and the default action.
+ * @summary Updates the configurations of a listener, such as the name and default actions.
  *
- * @description **UpdateListenerAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task.
- * *   If a listener is in the **Configuring** state, the configuration of the listener is being modified.
- * *   If a listener is in the **Running** state, the configuration of the listener is modified.
+ * @description The **UpdateListenerAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener configurations are not immediately updated. The update task continues to run in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the listener configurations:
+ * - If the listener is in the **Configuring** state, the listener configurations are being updated.
+ * - If the listener is in the **Running** state, the listener configurations are updated.
  *
  * @param request UpdateListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4767,11 +4851,11 @@ UpdateListenerAttributeResponse Client::updateListenerAttributeWithOptions(const
 }
 
 /**
- * @summary Updates the attributes of a listener, such as the name and the default action.
+ * @summary Updates the configurations of a listener, such as the name and default actions.
  *
- * @description **UpdateListenerAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task.
- * *   If a listener is in the **Configuring** state, the configuration of the listener is being modified.
- * *   If a listener is in the **Running** state, the configuration of the listener is modified.
+ * @description The **UpdateListenerAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the listener configurations are not immediately updated. The update task continues to run in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the listener configurations:
+ * - If the listener is in the **Configuring** state, the listener configurations are being updated.
+ * - If the listener is in the **Running** state, the listener configurations are updated.
  *
  * @param request UpdateListenerAttributeRequest
  * @return UpdateListenerAttributeResponse
@@ -4782,12 +4866,12 @@ UpdateListenerAttributeResponse Client::updateListenerAttribute(const UpdateList
 }
 
 /**
- * @summary Updates the log configuration of a listener, such as the access log configuration.
+ * @summary Updates the log-related attributes of a listener, such as access logs.
  *
- * @description **UpdateListenerLogConfig** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task:
- * *   If a listener is in the **Configuring** state, the log configuration of the listener is being modified.
- * *   If a listener is in the **Running** state, the log configuration of the listener is modified.
- * > You can update the log configuration of a listener only after you enable the access log feature.
+ * @description The **UpdateListenerLogConfig** operation is asynchronous. The system returns a request ID, but the log configuration of the listener is not immediately updated. The update task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the log configuration:
+ * - If the listener is in the **Configuring** state, the log configuration is being updated.
+ * - If the listener is in the **Running** state, the log configuration is updated.
+ * > You can update the log configuration of a listener only after you enable the access log feature for the instance.
  *
  * @param request UpdateListenerLogConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4834,12 +4918,12 @@ UpdateListenerLogConfigResponse Client::updateListenerLogConfigWithOptions(const
 }
 
 /**
- * @summary Updates the log configuration of a listener, such as the access log configuration.
+ * @summary Updates the log-related attributes of a listener, such as access logs.
  *
- * @description **UpdateListenerLogConfig** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task:
- * *   If a listener is in the **Configuring** state, the log configuration of the listener is being modified.
- * *   If a listener is in the **Running** state, the log configuration of the listener is modified.
- * > You can update the log configuration of a listener only after you enable the access log feature.
+ * @description The **UpdateListenerLogConfig** operation is asynchronous. The system returns a request ID, but the log configuration of the listener is not immediately updated. The update task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the log configuration:
+ * - If the listener is in the **Configuring** state, the log configuration is being updated.
+ * - If the listener is in the **Running** state, the log configuration is updated.
+ * > You can update the log configuration of a listener only after you enable the access log feature for the instance.
  *
  * @param request UpdateListenerLogConfigRequest
  * @return UpdateListenerLogConfigResponse
@@ -4850,15 +4934,15 @@ UpdateListenerLogConfigResponse Client::updateListenerLogConfig(const UpdateList
 }
 
 /**
- * @summary Modifies the network type of an Application Load Balancer (ALB) instance.
+ * @summary Changes the network type of an Application Load Balancer (ALB) instance.
  *
- * @description ## Prerequisites
- * *   An ALB instance is created. For more information about how to create an ALB instance, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
- * *   If you want to change the network type from internal-facing to Internet-facing, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
- * ## Usage notes
- * **UpdateLoadBalancerAddressTypeConfig** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the network type is being changed.
- * *   If an ALB instance is in the **Active** state, the network type has been changed.
+ * @description Before you begin:
+ * - You have created an ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+ * - To change the network type of an ALB instance from private network to public network using this operation, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
+ * Usage notes:
+ * **UpdateLoadBalancerAddressTypeConfig** is an asynchronous operation. After a request is sent, the system returns a request ID, but the network type of the ALB instance is not yet changed. The change node continues in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the network type change status of the ALB instance:
+ * - If the ALB instance is in the **Configuring** state, the load balancing instance network type is being changed.
+ * - If the ALB instance is in the **Active** state, the load balancing instance network type has been changed successfully.
  *
  * @param request UpdateLoadBalancerAddressTypeConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4909,15 +4993,15 @@ UpdateLoadBalancerAddressTypeConfigResponse Client::updateLoadBalancerAddressTyp
 }
 
 /**
- * @summary Modifies the network type of an Application Load Balancer (ALB) instance.
+ * @summary Changes the network type of an Application Load Balancer (ALB) instance.
  *
- * @description ## Prerequisites
- * *   An ALB instance is created. For more information about how to create an ALB instance, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
- * *   If you want to change the network type from internal-facing to Internet-facing, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
- * ## Usage notes
- * **UpdateLoadBalancerAddressTypeConfig** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the network type is being changed.
- * *   If an ALB instance is in the **Active** state, the network type has been changed.
+ * @description Before you begin:
+ * - You have created an ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+ * - To change the network type of an ALB instance from private network to public network using this operation, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
+ * Usage notes:
+ * **UpdateLoadBalancerAddressTypeConfig** is an asynchronous operation. After a request is sent, the system returns a request ID, but the network type of the ALB instance is not yet changed. The change node continues in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the network type change status of the ALB instance:
+ * - If the ALB instance is in the **Configuring** state, the load balancing instance network type is being changed.
+ * - If the ALB instance is in the **Active** state, the load balancing instance network type has been changed successfully.
  *
  * @param request UpdateLoadBalancerAddressTypeConfigRequest
  * @return UpdateLoadBalancerAddressTypeConfigResponse
@@ -4928,11 +5012,11 @@ UpdateLoadBalancerAddressTypeConfigResponse Client::updateLoadBalancerAddressTyp
 }
 
 /**
- * @summary Modifies the attributes of an Application Load Balancer (ALB) instance, such as the name and the configuration read-only mode.
+ * @summary Updates the property of a load balancing instance, such as the name and modification protection settings.
  *
- * @description **UpdateLoadBalancerAttribute** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If the ALB instance is in the **Configuring** state, the ALB instance is being modified.
- * *   If the ALB instance is in the **Active** state, the ALB instance is modified.
+ * @description The **UpdateLoadBalancerAttribute** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the property of the application load balancing instance is not immediately updated. The update task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the update status of the application load balancing instance property:
+ * - When the property of the application load balancing instance is in the **Configuring** state, it indicates that the property is being updated.
+ * - When the property of the application load balancing instance is in the **Active** state, it indicates that the property is updated.
  *
  * @param request UpdateLoadBalancerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4979,11 +5063,11 @@ UpdateLoadBalancerAttributeResponse Client::updateLoadBalancerAttributeWithOptio
 }
 
 /**
- * @summary Modifies the attributes of an Application Load Balancer (ALB) instance, such as the name and the configuration read-only mode.
+ * @summary Updates the property of a load balancing instance, such as the name and modification protection settings.
  *
- * @description **UpdateLoadBalancerAttribute** is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If the ALB instance is in the **Configuring** state, the ALB instance is being modified.
- * *   If the ALB instance is in the **Active** state, the ALB instance is modified.
+ * @description The **UpdateLoadBalancerAttribute** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the property of the application load balancing instance is not immediately updated. The update task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the update status of the application load balancing instance property:
+ * - When the property of the application load balancing instance is in the **Configuring** state, it indicates that the property is being updated.
+ * - When the property of the application load balancing instance is in the **Active** state, it indicates that the property is updated.
  *
  * @param request UpdateLoadBalancerAttributeRequest
  * @return UpdateLoadBalancerAttributeResponse
@@ -4994,12 +5078,12 @@ UpdateLoadBalancerAttributeResponse Client::updateLoadBalancerAttribute(const Up
 }
 
 /**
- * @summary Changes the edition of an Application Load Balancer (ALB) instance.
+ * @summary Changes the current load balancing edition.
  *
- * @description *   You can only upgrade a basic ALB instance to a standard ALB instance or a WAF-enabled ALB instance. You cannot downgrade a standard ALB instance or a WAF-enabled ALB instance to a basic ALB instance. For more information, see [Upgrade an ALB instance](https://help.aliyun.com/document_detail/214654.html).
- * *   **UpdateLoadBalancerEdition** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
- *     *   If the ALB instance is in the **Configuring** state, the edition of the ALB instance is being modified.
- *     *   If the ALB instance is in the **Active** state, the edition of the ALB instance is modified.
+ * @description - ALB instances can only be upgraded from Basic Edition to Standard Edition or WAF-enhanced Edition, or downgraded from WAF-enhanced Edition to Standard Edition. Downgrading from Standard Edition or WAF-enhanced Edition to Basic Edition is not supported. For more information, see [Upgrade the feature edition of an instance](https://help.aliyun.com/document_detail/214654.html).
+ * - The **UpdateLoadBalancerEdition** operation is asynchronous. After you invoke the operation, the system returns a request ID, but the application load balancing edition has not been modified. The modification node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the modification status of the application load balancing edition:
+ *     - If the application load balancing edition is in the **Configuring** state, the edition is being modified.
+ *     - If the application load balancing edition is in the **Active** state, the edition is successfully modified.
  *
  * @param request UpdateLoadBalancerEditionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5042,12 +5126,12 @@ UpdateLoadBalancerEditionResponse Client::updateLoadBalancerEditionWithOptions(c
 }
 
 /**
- * @summary Changes the edition of an Application Load Balancer (ALB) instance.
+ * @summary Changes the current load balancing edition.
  *
- * @description *   You can only upgrade a basic ALB instance to a standard ALB instance or a WAF-enabled ALB instance. You cannot downgrade a standard ALB instance or a WAF-enabled ALB instance to a basic ALB instance. For more information, see [Upgrade an ALB instance](https://help.aliyun.com/document_detail/214654.html).
- * *   **UpdateLoadBalancerEdition** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
- *     *   If the ALB instance is in the **Configuring** state, the edition of the ALB instance is being modified.
- *     *   If the ALB instance is in the **Active** state, the edition of the ALB instance is modified.
+ * @description - ALB instances can only be upgraded from Basic Edition to Standard Edition or WAF-enhanced Edition, or downgraded from WAF-enhanced Edition to Standard Edition. Downgrading from Standard Edition or WAF-enhanced Edition to Basic Edition is not supported. For more information, see [Upgrade the feature edition of an instance](https://help.aliyun.com/document_detail/214654.html).
+ * - The **UpdateLoadBalancerEdition** operation is asynchronous. After you invoke the operation, the system returns a request ID, but the application load balancing edition has not been modified. The modification node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the modification status of the application load balancing edition:
+ *     - If the application load balancing edition is in the **Configuring** state, the edition is being modified.
+ *     - If the application load balancing edition is in the **Active** state, the edition is successfully modified.
  *
  * @param request UpdateLoadBalancerEditionRequest
  * @return UpdateLoadBalancerEditionResponse
@@ -5058,12 +5142,12 @@ UpdateLoadBalancerEditionResponse Client::updateLoadBalancerEdition(const Update
 }
 
 /**
- * @summary Modifies the zones of an Application Load Balancer (ALB) instance.
+ * @summary Modifies the active zone property of an application load balancing instance.
  *
- * @description **UpdateLoadBalancerZones** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the zones are being modified.
- * *   If an ALB instance is in the **Active** state, the zones are modified.
- * > You may be charged after you call UpdateLoadBalancerZones.
+ * @description The **UpdateLoadBalancerZones** API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the active zone property of the application load balancing instance is not immediately modified. The modification node is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the modification status of the active zone property:
+ * - If the application load balancing instance is in the **Configuring** state, the active zone property is being modified.
+ * - If the application load balancing instance is in the **Active** state, the active zone property is modified.
+ * > Invoking the UpdateLoadBalancerZones operation may incur fees.
  *
  * @param request UpdateLoadBalancerZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5110,12 +5194,12 @@ UpdateLoadBalancerZonesResponse Client::updateLoadBalancerZonesWithOptions(const
 }
 
 /**
- * @summary Modifies the zones of an Application Load Balancer (ALB) instance.
+ * @summary Modifies the active zone property of an application load balancing instance.
  *
- * @description **UpdateLoadBalancerZones** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
- * *   If an ALB instance is in the **Configuring** state, the zones are being modified.
- * *   If an ALB instance is in the **Active** state, the zones are modified.
- * > You may be charged after you call UpdateLoadBalancerZones.
+ * @description The **UpdateLoadBalancerZones** API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the active zone property of the application load balancing instance is not immediately modified. The modification node is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the modification status of the active zone property:
+ * - If the application load balancing instance is in the **Configuring** state, the active zone property is being modified.
+ * - If the application load balancing instance is in the **Active** state, the active zone property is modified.
+ * > Invoking the UpdateLoadBalancerZones operation may incur fees.
  *
  * @param request UpdateLoadBalancerZonesRequest
  * @return UpdateLoadBalancerZonesResponse
@@ -5126,14 +5210,14 @@ UpdateLoadBalancerZonesResponse Client::updateLoadBalancerZones(const UpdateLoad
 }
 
 /**
- * @summary Updates a forwarding rule, such as the match condition, action, and name.
+ * @summary Updates the attributes of a forwarding rule, such as conditions, actions, and name.
  *
- * @description *   **UpdateRuleAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule:
- *     *   If a forwarding rule is in the **Configuring** state, the forwarding rule is being updated.
- *     *   If a forwarding rule is in the **Available** state, the forwarding rule is updated.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
- *     *   Number of conditions: You can specify at most 5 for a basic Application Load Balancer (ALB) instance, at most 10 for a standard ALB instance, and at most 10 for a WAF-enabled ALB instance.
- *     *   Number of actions: You can specify at most 3 for a basic ALB instance, at most 5 for a standard ALB instance, and at most 5 for a WAF-enabled ALB instance.
+ * @description - **UpdateRuleAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the forwarding rule attributes are not yet updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
+ *     - If the forwarding rule attributes are in the **Configuring** state, the attributes are being updated.
+ *     - If the forwarding rule attributes are in the **Available** state, the attributes are updated.
+ * - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a forwarding rule is as follows:
+ *     - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enabled Edition.
+ *     - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enabled Edition.
  *
  * @param request UpdateRuleAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5188,14 +5272,14 @@ UpdateRuleAttributeResponse Client::updateRuleAttributeWithOptions(const UpdateR
 }
 
 /**
- * @summary Updates a forwarding rule, such as the match condition, action, and name.
+ * @summary Updates the attributes of a forwarding rule, such as conditions, actions, and name.
  *
- * @description *   **UpdateRuleAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule:
- *     *   If a forwarding rule is in the **Configuring** state, the forwarding rule is being updated.
- *     *   If a forwarding rule is in the **Available** state, the forwarding rule is updated.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
- *     *   Number of conditions: You can specify at most 5 for a basic Application Load Balancer (ALB) instance, at most 10 for a standard ALB instance, and at most 10 for a WAF-enabled ALB instance.
- *     *   Number of actions: You can specify at most 3 for a basic ALB instance, at most 5 for a standard ALB instance, and at most 5 for a WAF-enabled ALB instance.
+ * @description - **UpdateRuleAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the forwarding rule attributes are not yet updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
+ *     - If the forwarding rule attributes are in the **Configuring** state, the attributes are being updated.
+ *     - If the forwarding rule attributes are in the **Available** state, the attributes are updated.
+ * - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a forwarding rule is as follows:
+ *     - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enabled Edition.
+ *     - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enabled Edition.
  *
  * @param request UpdateRuleAttributeRequest
  * @return UpdateRuleAttributeResponse
@@ -5206,14 +5290,14 @@ UpdateRuleAttributeResponse Client::updateRuleAttribute(const UpdateRuleAttribut
 }
 
 /**
- * @summary Modifies the attributes of forwarding rules.
+ * @summary Updates the attributes of forwarding rules in batches.
  *
- * @description **UpdateRulesAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the task.
- * *   If a forwarding rule is in the **Configuring** state, the forwarding rule is being updated.
- * *   If a forwarding rule is in the **Available** state, the forwarding rule is updated.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the maximum number of conditions and the maximum number of actions in each forwarding rule:
- *     *   Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
- *     *   Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+ * @description **UpdateRulesAttribute** is an asynchronous operation. The system returns a request ID, but the forwarding rule attributes are not immediately updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
+ * - If the attributes of multiple forwarding rules are in the **Configuring** state, the forwarding rule attributes are being updated in batches.
+ * - If the attributes of multiple forwarding rules are in the **Available** state, the forwarding rule attributes are successfully updated in batches.
+ * - The maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a single forwarding rule are as follows:
+ *     - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request UpdateRulesAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5258,14 +5342,14 @@ UpdateRulesAttributeResponse Client::updateRulesAttributeWithOptions(const Updat
 }
 
 /**
- * @summary Modifies the attributes of forwarding rules.
+ * @summary Updates the attributes of forwarding rules in batches.
  *
- * @description **UpdateRulesAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the task.
- * *   If a forwarding rule is in the **Configuring** state, the forwarding rule is being updated.
- * *   If a forwarding rule is in the **Available** state, the forwarding rule is updated.
- * *   You can set **RuleConditions** and **RuleActions** to add conditions and actions to a forwarding rule. Take note of the following limits on the maximum number of conditions and the maximum number of actions in each forwarding rule:
- *     *   Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
- *     *   Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+ * @description **UpdateRulesAttribute** is an asynchronous operation. The system returns a request ID, but the forwarding rule attributes are not immediately updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
+ * - If the attributes of multiple forwarding rules are in the **Configuring** state, the forwarding rule attributes are being updated in batches.
+ * - If the attributes of multiple forwarding rules are in the **Available** state, the forwarding rule attributes are successfully updated in batches.
+ * - The maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a single forwarding rule are as follows:
+ *     - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
+ *     - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
  *
  * @param request UpdateRulesAttributeRequest
  * @return UpdateRulesAttributeResponse
@@ -5276,12 +5360,12 @@ UpdateRulesAttributeResponse Client::updateRulesAttribute(const UpdateRulesAttri
 }
 
 /**
- * @summary Updates the attributes of a security policy, such as the TLS protocol version and the supported cipher suites.
+ * @summary Updates the attributes of a security policy, such as the security protocol version and cipher suite.
  *
- * @description ##
- * **UpdateSecurityPolicyAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the status of the task.
- * *   If a security policy is in the **Configuring** state, the security policy is being updated.
- * *   If a security policy is in the **Available** state, the security policy is updated.
+ * @description ## Usage notes
+ * The **UpdateSecurityPolicyAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the security policy attributes are not immediately updated. The update task is still running in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the update status of the security policy attributes:
+ * - If the security policy is in the **Configuring** state, the attributes are being updated.
+ * - If the security policy is in the **Available** state, the attributes are updated.
  *
  * @param request UpdateSecurityPolicyAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5332,12 +5416,12 @@ UpdateSecurityPolicyAttributeResponse Client::updateSecurityPolicyAttributeWithO
 }
 
 /**
- * @summary Updates the attributes of a security policy, such as the TLS protocol version and the supported cipher suites.
+ * @summary Updates the attributes of a security policy, such as the security protocol version and cipher suite.
  *
- * @description ##
- * **UpdateSecurityPolicyAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the status of the task.
- * *   If a security policy is in the **Configuring** state, the security policy is being updated.
- * *   If a security policy is in the **Available** state, the security policy is updated.
+ * @description ## Usage notes
+ * The **UpdateSecurityPolicyAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the security policy attributes are not immediately updated. The update task is still running in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the update status of the security policy attributes:
+ * - If the security policy is in the **Configuring** state, the attributes are being updated.
+ * - If the security policy is in the **Available** state, the attributes are updated.
  *
  * @param request UpdateSecurityPolicyAttributeRequest
  * @return UpdateSecurityPolicyAttributeResponse
@@ -5348,12 +5432,11 @@ UpdateSecurityPolicyAttributeResponse Client::updateSecurityPolicyAttribute(cons
 }
 
 /**
- * @summary Modifies the configurations of a server group, such as health checks, session persistence, the server group name, the routing algorithm, and the protocol.
+ * @summary Updates the configurations of a server group, such as health checks, session persistence, name, scheduling algorithm, and health check protocol.
  *
- * @description ## Description
- * **UpdateServerGroupAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group:
- * *   If a server group is in the **Configuring** state, the configuration of the server group is being modified.
- * *   If a server group is in the **Available** state, the configuration of the server group is modified.
+ * @description The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
+ * - If the server group configurations are in the **Configuring** state, the configurations are being updated.
+ * - If the server group configurations are in the **Available** state, the configurations are updated.
  *
  * @param request UpdateServerGroupAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5384,6 +5467,10 @@ UpdateServerGroupAttributeResponse Client::updateServerGroupAttributeWithOptions
 
   if (!!request.hasIpVersionAffinityMode()) {
     query["IpVersionAffinityMode"] = request.getIpVersionAffinityMode();
+  }
+
+  if (!!request.hasIpv6Enabled()) {
+    query["Ipv6Enabled"] = request.getIpv6Enabled();
   }
 
   if (!!request.hasScheduler()) {
@@ -5436,12 +5523,11 @@ UpdateServerGroupAttributeResponse Client::updateServerGroupAttributeWithOptions
 }
 
 /**
- * @summary Modifies the configurations of a server group, such as health checks, session persistence, the server group name, the routing algorithm, and the protocol.
+ * @summary Updates the configurations of a server group, such as health checks, session persistence, name, scheduling algorithm, and health check protocol.
  *
- * @description ## Description
- * **UpdateServerGroupAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group:
- * *   If a server group is in the **Configuring** state, the configuration of the server group is being modified.
- * *   If a server group is in the **Available** state, the configuration of the server group is modified.
+ * @description The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
+ * - If the server group configurations are in the **Configuring** state, the configurations are being updated.
+ * - If the server group configurations are in the **Available** state, the configurations are updated.
  *
  * @param request UpdateServerGroupAttributeRequest
  * @return UpdateServerGroupAttributeResponse
@@ -5452,15 +5538,15 @@ UpdateServerGroupAttributeResponse Client::updateServerGroupAttribute(const Upda
 }
 
 /**
- * @summary Modifies the configurations, such as the backend server weight and description, of a server group.
+ * @summary Updates the configurations of backend servers in a server group, such as weights and descriptions.
  *
- * @description **UpdateServerGroupServersAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- *     *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- *     *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- *     *   If a backend server is in the **Configuring** state, it indicates that the backend server is being modified.
- *     *   If a backend server is in the **Available** state, it indicates that the backend server is running.
+ * @description **UpdateServerGroupServersAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the backend server configurations are not yet updated, and the update task is still running in the background.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
+ *     - If the server group is in the **Configuring** state, the server group is being modified.
+ *     - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
+ *     - If the backend server is in the **Configuring** state, the backend server is being modified.
+ *     - If the backend server is in the **Available** state, the backend server is running.
  *
  * @param request UpdateServerGroupServersAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5509,15 +5595,15 @@ UpdateServerGroupServersAttributeResponse Client::updateServerGroupServersAttrib
 }
 
 /**
- * @summary Modifies the configurations, such as the backend server weight and description, of a server group.
+ * @summary Updates the configurations of backend servers in a server group, such as weights and descriptions.
  *
- * @description **UpdateServerGroupServersAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
- * 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
- *     *   If a server group is in the **Configuring** state, it indicates that the server group is being modified.
- *     *   If a server group is in the **Available** state, it indicates that the server group is running.
- * 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
- *     *   If a backend server is in the **Configuring** state, it indicates that the backend server is being modified.
- *     *   If a backend server is in the **Available** state, it indicates that the backend server is running.
+ * @description **UpdateServerGroupServersAttribute** is an asynchronous operation. After a request is sent, the system returns a request ID. However, the backend server configurations are not yet updated, and the update task is still running in the background.
+ * 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
+ *     - If the server group is in the **Configuring** state, the server group is being modified.
+ *     - If the server group is in the **Available** state, the server group is running.
+ * 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
+ *     - If the backend server is in the **Configuring** state, the backend server is being modified.
+ *     - If the backend server is in the **Available** state, the backend server is running.
  *
  * @param request UpdateServerGroupServersAttributeRequest
  * @return UpdateServerGroupServersAttributeResponse

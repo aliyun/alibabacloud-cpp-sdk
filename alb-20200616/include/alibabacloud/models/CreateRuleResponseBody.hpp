@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The forwarding rule ID.
+    // The ID of the forwarding rule.
     shared_ptr<string> ruleId_ {};
   };
 

@@ -128,9 +128,11 @@ namespace Models
         shared_ptr<string> loadBalancerId_ {};
         // The association status between the ACL and the listener.
         // 
-        // *   **Associating**
-        // *   **Associated**
-        // *   **Dissociating**
+        // - **Associating**
+        // 
+        // - **Associated**
+        // 
+        // - **Dissociating**
         shared_ptr<string> status_ {};
       };
 

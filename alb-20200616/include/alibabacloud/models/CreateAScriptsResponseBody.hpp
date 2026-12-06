@@ -62,7 +62,7 @@ namespace Models
 
 
     protected:
-      // The AScript rule ID.
+      // The programmable script ID.
       shared_ptr<string> AScriptId_ {};
     };
 
@@ -92,7 +92,7 @@ namespace Models
 
 
   protected:
-    // The AScript rule IDs.
+    // The list of programmable script IDs.
     shared_ptr<vector<CreateAScriptsResponseBody::AScriptIds>> AScriptIds_ {};
     // The asynchronous task ID.
     shared_ptr<string> jobId_ {};

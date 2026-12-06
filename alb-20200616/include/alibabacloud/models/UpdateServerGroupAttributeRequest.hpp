@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(HealthCheckConfig, healthCheckConfig_);
       DARABONBA_PTR_TO_JSON(IpVersionAffinityMode, ipVersionAffinityMode_);
+      DARABONBA_PTR_TO_JSON(Ipv6Enabled, ipv6Enabled_);
       DARABONBA_PTR_TO_JSON(Scheduler, scheduler_);
       DARABONBA_PTR_TO_JSON(ServerGroupId, serverGroupId_);
       DARABONBA_PTR_TO_JSON(ServerGroupName, serverGroupName_);
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(HealthCheckConfig, healthCheckConfig_);
       DARABONBA_PTR_FROM_JSON(IpVersionAffinityMode, ipVersionAffinityMode_);
+      DARABONBA_PTR_FROM_JSON(Ipv6Enabled, ipv6Enabled_);
       DARABONBA_PTR_FROM_JSON(Scheduler, scheduler_);
       DARABONBA_PTR_FROM_JSON(ServerGroupId, serverGroupId_);
       DARABONBA_PTR_FROM_JSON(ServerGroupName, serverGroupName_);
@@ -94,11 +96,11 @@ namespace Models
 
 
     protected:
-      // The type of the parameter. Only query strings are supported.
+      // The parameter type. Only QueryString is supported.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
-      // The value of the parameter used for consistent hashing.
+      // The consistent hashing parameter value.
       // 
       // This parameter is required.
       shared_ptr<string> value_ {};
@@ -160,34 +162,31 @@ namespace Models
 
 
     protected:
-      // The cookie to be configured on the server.
+      // The cookie that is configured on the server.
       // 
-      // The cookie must be 1 to 200 characters in length and can contain only ASCII characters and digits. It cannot contain commas (,), semicolons (;), or space characters. It cannot start with a dollar sign ($).
+      // The cookie must be 1 to 200 characters in length, and can contain only ASCII letters and digits. It cannot contain commas (,), semicolons (;), or spaces, and cannot start with a dollar sign ($).
       // 
-      // > This parameter takes effect when the **StickySessionEnabled** parameter is set to **true** and the **StickySessionType** parameter is set to **Server**.
+      // > This parameter takes effect only when **StickySessionEnabled** is set to **true** and **StickySessionType** is set to **Server** for the server group.
       shared_ptr<string> cookie_ {};
-      // The timeout period of a cookie. Unit: seconds.
+      // The timeout period of the cookie. Unit: seconds.
       // 
       // Valid values: **1** to **86400**.
       // 
-      // > This parameter takes effect when the **StickySessionEnabled** parameter is set to **true** and the **StickySessionType** parameter is set to **Insert**.
+      // > This parameter takes effect only when **StickySessionEnabled** is set to **true** and **StickySessionType** is set to **Insert** for the server group.
       shared_ptr<int32_t> cookieTimeout_ {};
       // Specifies whether to enable session persistence. Valid values:
       // 
-      // *   **true**
-      // *   **false** (default)
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> stickySessionEnabled_ {};
-      // The method that is used to handle a cookie. Valid values:
+      // The processing method for the Cookie. Valid values:
       // 
-      // *   **Insert**: inserts a cookie.
+      // - **Insert**: inserts a Cookie.
+      // When a client accesses for the first time, load balancing inserts a Cookie into the returned request (that is, inserts SERVERID into the HTTP or HTTPS response packet). The next time the client accesses with this Cookie, load balancing forwards the request to the previously recorded backend server.
+      // - **Server**: rewrites a Cookie.
+      // When load balancing detects a user-defined Cookie, it rewrites the original Cookie. The next time the client accesses with the new Cookie, load balancing forwards the request to the previously recorded backend server.
       // 
-      // ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
-      // 
-      // *   **Server**: rewrites a cookie.
-      // 
-      // When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
-      // 
-      // > This parameter takes effect when the **StickySessionEnabled** parameter is set to **true** for the server group.
+      // > This parameter takes effect only when **StickySessionEnabled** is **true** for the current server group.
       shared_ptr<string> stickySessionType_ {};
     };
 
@@ -229,12 +228,14 @@ namespace Models
 
 
     protected:
-      // The duration of a slow start.
-      shared_ptr<int32_t> slowStartDuration_ {};
-      // Indicates whether slow starts are enabled. Valid values:
+      // The slow start duration.
       // 
-      // *   **true**
-      // *   **false**
+      // Valid values: **30** to **900**.
+      shared_ptr<int32_t> slowStartDuration_ {};
+      // Specifies whether to enable slow start.
+      // 
+      // - **true**: enables slow start.
+      // - **false**: disables slow start.
       shared_ptr<bool> slowStartEnabled_ {};
     };
 
@@ -370,80 +371,88 @@ namespace Models
 
 
     protected:
-      // The HTTP status codes that indicate healthy backend servers.
+      // The list of normal status codes for health checks.
       shared_ptr<vector<string>> healthCheckCodes_ {};
-      // The backend port that is used for health checks.
+      // The port of the backend server for the health check.
       // 
       // Valid values: **0** to **65535**.
       // 
-      // If you set the value to **0**, the backend port is used for health checks.
+      // A value of **0** indicates that the port of the backend server is used for the health check.
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to **true**.
+      // > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
       shared_ptr<int32_t> healthCheckConnectPort_ {};
-      // Specifies whether to enable the health check feature. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Specifies whether to enable health checks. Valid values:
+      // - **true**: enables health checks.
+      // - **false**: disables health checks.
       shared_ptr<bool> healthCheckEnabled_ {};
       // The domain name that is used for health checks.
       // 
-      // *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+      // - **Use the internal IP address of the backend server** (default): The internal IP address of the backend server is used as the domain name for health checks.
       // 
-      // *   **Custom Domain Name**: Enter a domain name.
+      // - **Specify a domain name**: Enter a domain name.
       // 
-      //     *   The domain name must be 1 to 80 characters in length.
-      //     *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-      //     *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-      //     *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-      //     *   The domain name cannot start or end with a hyphen (-).
+      //   - The domain name must be 1 to 80 characters in length.
       // 
-      // >  This parameter takes effect only if **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC**.
+      //   - It can contain lowercase letters, digits, hyphens (-), and periods (.).
+      // 
+      //   - It must contain at least one period (.), and cannot start or end with a period (.).
+      // 
+      //   - The rightmost domain label can contain only letters, and cannot contain digits or hyphens (-).
+      // 
+      //   - It cannot start or end with a hyphen (-).
+      // 
+      // > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC**.
       shared_ptr<string> healthCheckHost_ {};
-      // The HTTP version that is used for health checks. Valid values:
+      // The HTTP version for health checks. Valid values:
       // 
-      // *   **HTTP1.0**
-      // *   **HTTP1.1**
+      // - **HTTP1.0**
+      // - **HTTP1.1**
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to true and **HealthCheckProtocol** to **HTTP** or **HTTPS**.
+      // > This parameter takes effect only when **HealthCheckEnabled** is set to true and **HealthCheckProtocol** is set to **HTTP** or **HTTPS** for the server group.
       shared_ptr<string> healthCheckHttpVersion_ {};
-      // The interval at which health checks are performed. Unit: seconds.
+      // The time interval for the health check. Unit: seconds. 
       // 
       // Valid values: **1** to **50**.
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to **true**.
+      // > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
       shared_ptr<int32_t> healthCheckInterval_ {};
       // The HTTP method that is used for health checks. Valid values:
       // 
-      // *   **GET**: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
-      // *   **POST**: gRPC health checks use the POST method by default.
-      // *   **HEAD**: HTTP and HTTPS health checks use the HEAD method by default.
+      // - **GET**: If the length of the response packet exceeds 8 KB, the packet is truncated. However, the truncation does not affect the health check result.
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to true and **HealthCheckProtocol** to **HTTP**, **HTTPS**, or **gRPC**.
+      // - **POST**: By default, gRPC listeners use the POST method for health checks.
+      // 
+      // - **HEAD**: By default, HTTP and HTTPS listeners use the HEAD method for health checks.
+      // 
+      // > This parameter takes effect only when **HealthCheckEnabled** is set to true and **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC** for the server group.
       shared_ptr<string> healthCheckMethod_ {};
-      // The URL that is used for health checks.
+      // The path of the forwarding rule for the health check.
       // 
-      // The URL must be 1 to 80 characters in length, and can contain letters, digits, and the following special characters: `- / . % ? # & =`. It can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : \\" , +`. The URL must start with a forward slash (`/`).
+      // The value must be 1 to 80 characters in length and can contain only letters, digits, and the following special characters: `-/.%?#&=` and `_;~!()*[]@$^:\",+`. The URL must start with `/`.
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to **true** and **HealthCheckProtocol** to **HTTP** or **HTTPS**.
+      // > This parameter takes effect only when **HealthCheckEnabled** is **true** and **HealthCheckProtocol** is set to **HTTP** or **HTTPS** for the current server group.
       shared_ptr<string> healthCheckPath_ {};
-      // The protocol that you want to use for health checks. Valid values:
+      // The health check protocol. Valid values:
       // 
-      // *   **HTTP**: HTTP health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers.
-      // *   **HTTPS**: HTTPS health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers. HTTPS supports encryption and provides higher security than HTTP.
-      // *   **TCP**: TCP health checks send TCP SYN packets to a backend server to probe the availability of backend servers.
-      // *   **gRPC**: gRPC health checks send POST or GET requests to a backend server to check whether the backend server is healthy.
+      // - **HTTP**: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy.
+      // 
+      // - **HTTPS**: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy. (Data is encrypted, making it more secure than HTTP.)
+      // 
+      // - **TCP**: sends SYN handshake packets to check whether the server port is alive.
+      // 
+      // - **gRPC**: sends POST or GET requests to check whether the server application is healthy.
       shared_ptr<string> healthCheckProtocol_ {};
-      // The timeout period of a health check response. If a backend ECS instance does not respond within the specified timeout period, the ECS instance fails the health check. Unit: seconds.
+      // The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is determined as failed. Unit: seconds.
       // 
       // Valid values: **1** to **300**.
       // 
-      // >  This parameter takes effect only if you set **HealthCheckEnabled** to **true**.
+      // > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
       shared_ptr<int32_t> healthCheckTimeout_ {};
-      // The number of times that an unhealthy backend server must consecutively pass health checks before it can be declared healthy. In this case, the health check status of the backend server changes from **fail** to **success**.
+      // The number of consecutive successful health checks that must occur before the health check status of a backend server changes from **fail** to **success**.
       // 
       // Valid values: **2** to **10**.
       shared_ptr<int32_t> healthyThreshold_ {};
-      // The number of times that a healthy backend server must consecutively fail health checks before it can be declared unhealthy. In this case, the health check status of the backend server changes from **success** to **fail**.
+      // The number of consecutive failed health checks that must occur before the health check status of a backend server changes from **success** to **fail**.
       // 
       // Valid values: **2** to **10**.
       shared_ptr<int32_t> unhealthyThreshold_ {};
@@ -487,12 +496,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable connection draining. Valid values:
+      // Specifies whether to enable connection draining.
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**: enables connection draining.
+      // - **false**: disables connection draining.
       shared_ptr<bool> connectionDrainEnabled_ {};
-      // The timeout period of connection draining.
+      // The connection draining timeout period.
       // 
       // Valid values: **0** to **900**.
       shared_ptr<int32_t> connectionDrainTimeout_ {};
@@ -500,8 +509,8 @@ namespace Models
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
         && this->connectionDrainConfig_ == nullptr && this->crossZoneEnabled_ == nullptr && this->dryRun_ == nullptr && this->healthCheckConfig_ == nullptr && this->ipVersionAffinityMode_ == nullptr
-        && this->scheduler_ == nullptr && this->serverGroupId_ == nullptr && this->serverGroupName_ == nullptr && this->serviceName_ == nullptr && this->slowStartConfig_ == nullptr
-        && this->stickySessionConfig_ == nullptr && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr; };
+        && this->ipv6Enabled_ == nullptr && this->scheduler_ == nullptr && this->serverGroupId_ == nullptr && this->serverGroupName_ == nullptr && this->serviceName_ == nullptr
+        && this->slowStartConfig_ == nullptr && this->stickySessionConfig_ == nullptr && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -546,6 +555,13 @@ namespace Models
     void deleteIpVersionAffinityMode() { this->ipVersionAffinityMode_ = nullptr;};
     inline string getIpVersionAffinityMode() const { DARABONBA_PTR_GET_DEFAULT(ipVersionAffinityMode_, "") };
     inline UpdateServerGroupAttributeRequest& setIpVersionAffinityMode(string ipVersionAffinityMode) { DARABONBA_PTR_SET_VALUE(ipVersionAffinityMode_, ipVersionAffinityMode) };
+
+
+    // ipv6Enabled Field Functions 
+    bool hasIpv6Enabled() const { return this->ipv6Enabled_ != nullptr;};
+    void deleteIpv6Enabled() { this->ipv6Enabled_ = nullptr;};
+    inline bool getIpv6Enabled() const { DARABONBA_PTR_GET_DEFAULT(ipv6Enabled_, false) };
+    inline UpdateServerGroupAttributeRequest& setIpv6Enabled(bool ipv6Enabled) { DARABONBA_PTR_SET_VALUE(ipv6Enabled_, ipv6Enabled) };
 
 
     // scheduler Field Functions 
@@ -613,63 +629,73 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
     shared_ptr<string> clientToken_ {};
-    // The configurations of connection draining.
+    // The connection draining configuration.
     // 
-    // After connection draining is enabled, SLB remains data transmission for a period of time after a backend server is removed or declared unhealthy.
-    // 
-    // > *   Basic SLB instances do not support connection draining. Standard and WAF-enabled SLB instances support connection draining.
-    // > *   Server groups of the server and IP types support connection draining. Server groups of the Function Compute type do not support connection draining.
+    // After you enable connection draining, load balancing enables normal transmission of existing connections within a specified period of time after a backend server is removed or a health check fails.
+    // > 
+    // > - Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.
+    // > - Server groups of the server type and IP type support connection draining. Function Compute types do not support it.
     shared_ptr<UpdateServerGroupAttributeRequest::ConnectionDrainConfig> connectionDrainConfig_ {};
-    // Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
+    // Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
     // 
-    // *   **true** (default)
-    // *   **false**
+    // - **true**: enables cross-AZ load balancing (default).
     // 
-    // > *   Basic ALB instances do not support server groups that have cross-zone load balancing disabled. Only Standard and WAF-enabled ALB instances support server groups that have cross-zone load balancing.
-    // >*   Cross-zone load balancing can be disabled for server groups of the server and IP type, but not for server groups of the Function Compute type.
-    // >*   When cross-zone load balancing is disabled, session persistence cannot be enabled.
+    // - **false**: disables cross-AZ load balancing.
+    // 
+    // > 
+    // > - Basic Edition instances do not support attaching server groups with cross-AZ load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support it.
+    // > - Server groups of the server type and IP type support disabling cross-AZ load balancing. Function Compute types do not support it.
+    // > - When cross-AZ load balancing is disabled, session persistence cannot be enabled.
     shared_ptr<bool> crossZoneEnabled_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-    // 
-    // *   **true**: checks the request without performing the operation. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx` HTTP status code is returned and the operation is performed.
+    // Specifies whether to only precheck the request. Valid values:
+    // - **true**: prechecks the request without modifying the resources. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+    // - **false** (default): sends the request. If the request passes the precheck, the HTTP `2xx` status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
-    // The configuration of health checks.
+    // The health check configuration struct.
     shared_ptr<UpdateServerGroupAttributeRequest::HealthCheckConfig> healthCheckConfig_ {};
+    // The IP version affinity mode. Valid values:
+    // - NonAffinity (default): non-affinity mode.
+    // - Affinity: affinity mode.  
+    // 
+    // This parameter takes effect only when Ipv6Enabled is set to true.
     shared_ptr<string> ipVersionAffinityMode_ {};
+    // Specifies whether to enable IPv6.
+    shared_ptr<bool> ipv6Enabled_ {};
     // The scheduling algorithm. Valid values:
     // 
-    // *   **Wrr**: the weighted round robin algorithm. Backend servers that have higher weights receive more requests than those that have lower weights.
-    // *   **Wlc**: the weighted least connections algorithm. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
-    // *   **Sch**: the consistent hashing algorithm. Requests from the same source IP address are distributed to the same backend server.
+    // - **Wrr**: weighted round-robin. Backend servers with higher weights receive more requests.
+    // - **Wlc**: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+    // - **Sch**: consistent hashing. Requests with the same hash factor are scheduled to the same backend server. If the UchConfig parameter is not configured, the default hash factor is the source IP address, and requests from the same source IP address are distributed to the same backend server. If the UchConfig parameter is configured, the hash factor is the URL parameter, and requests with the same URL parameter are distributed to the same backend server.
     shared_ptr<string> scheduler_ {};
-    // The server group ID.
+    // The ID of the server group.
     // 
     // This parameter is required.
     shared_ptr<string> serverGroupId_ {};
-    // The server group name.
-    // 
-    // The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
+    // The name of the server group. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter, a Chinese character, or a digit.
     shared_ptr<string> serverGroupName_ {};
-    // This parameter is available only if the ALB Ingress controller is used. In this case, set this parameter to the name of the `Kubernetes Service` that is associated with the server group.
+    // The name of the `K8s Service` that corresponds to the server group. This parameter applies only to ALB Ingress scenarios.
     shared_ptr<string> serviceName_ {};
-    // The configurations of slow starts.
+    // The slow start configuration.
     // 
-    // After slow starts are enabled, ALB prefetches data to newly added backend servers. Requests distributed to the backend servers gradually increase.
-    // 
-    // > *   Basic ALB instances do not support slow starts. Standard and WAF-enabled ALB instances support slow starts.
-    // >*   Server groups of the instance and IP types support slow starts. Server groups of the Function Compute type do not support slow starts.
-    // >*   Slow start is supported only by the weighted round-robin scheduling algorithm.
+    // After you enable slow start, the number of requests forwarded to newly added backend servers in the backend server group linearly increases within the specified warm-up period.
+    // >
+    // > - Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support it.
+    // > - Server groups of the server type and IP type support slow start. Function Compute types do not support it.
+    // > - Slow start can only be enabled when the backend scheduling algorithm is the weighted round-robin algorithm.
     shared_ptr<UpdateServerGroupAttributeRequest::SlowStartConfig> slowStartConfig_ {};
-    // The configuration of session persistence.
+    // The session persistence configuration struct.
     shared_ptr<UpdateServerGroupAttributeRequest::StickySessionConfig> stickySessionConfig_ {};
-    // The configurations of consistent hashing based on URLs.
+    // The URL consistent hashing parameter settings.
     shared_ptr<UpdateServerGroupAttributeRequest::UchConfig> uchConfig_ {};
-    // Specifies whether to enable persistent TCP connections.
+    // Specifies whether to enable backend keep-alive.
+    // 
+    // - **true**: enables backend keep-alive.
+    // 
+    // - **false**: disables backend keep-alive.
     shared_ptr<bool> upstreamKeepaliveEnabled_ {};
   };
 

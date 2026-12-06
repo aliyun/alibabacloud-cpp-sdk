@@ -101,13 +101,13 @@ namespace Models
 
 
       protected:
-        // The attribute name.
+        // The attribute name of the AScript script.
         // 
-        // Set the value to **EsDebug**, which specifies that when requests carry the _es_dbg parameter whose value is the specified key, the debugging header is enabled to output the execution result.
+        // The only valid value is **EsDebug**: when a request carries the _es_dbg parameter and the value matches the key configured here, the corresponding debug response headers are enabled to output rule execution records.
         // 
         // This parameter is required.
         shared_ptr<string> attributeKey_ {};
-        // The attribute value, which must be 1 to 128 characters in length, and can contain letters and digits.
+        // The attribute value. The value can contain uppercase and lowercase letters or digits and must be 1 to 128 characters in length.
         // 
         // This parameter is required.
         shared_ptr<string> attributeValue_ {};
@@ -160,27 +160,29 @@ namespace Models
 
 
     protected:
-      // The rule ID.
+      // The ID of the programmable script.
       // 
       // This parameter is required.
       shared_ptr<string> AScriptId_ {};
-      // The name of the AScript rule.
+      // The name of the programmable script.
       // 
-      // The name must be 2 to 128 character in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
+      // The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. The name must start with a letter, a Chinese character, or a digit.
       shared_ptr<string> AScriptName_ {};
-      // Specifies whether to enable the AScript rule. Valid values:
+      // Specifies whether to enable the programmable script. Valid values:
       // 
-      // *   **true**
-      // *   **false** (default)
+      // - **true**: enables the programmable script.
+      // 
+      // - **false** (default): does not enable the programmable script.
       shared_ptr<bool> enabled_ {};
-      // Specifies whether to enable the extended attributes of the Ascript rule. Valid values:
+      // Specifies whether to enable extended attributes for the programmable script. Valid values:
       // 
-      // *   true
-      // *   false (false)
+      // - true: enables extended attributes.
+      // 
+      // - false (default): does not enable extended attributes.
       shared_ptr<bool> extAttributeEnabled_ {};
-      // The extended attribute.
+      // The extended attributes.
       shared_ptr<vector<AScripts::ExtAttributes>> extAttributes_ {};
-      // The content of the AScript rule.
+      // The content of the programmable script.
       shared_ptr<string> scriptContent_ {};
     };
 
@@ -210,18 +212,17 @@ namespace Models
 
 
   protected:
-    // The information about the AScript rule.
+    // The list of programmable scripts.
     shared_ptr<vector<UpdateAScriptsRequest::AScripts>> AScripts_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
     // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
     // 
-    // >  If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** value as the **ClientToken** value. The **RequestId** value of each API request is different.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-    // 
-    // *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // *   **false**(default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+    // Specifies whether to perform a dry run. Valid values:
+    // - **true**: performs a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
   };
 

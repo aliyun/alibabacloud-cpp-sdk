@@ -63,12 +63,14 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ActionType, actionType_);
           DARABONBA_PTR_TO_JSON(HealthCheckEnabled, healthCheckEnabled_);
           DARABONBA_PTR_TO_JSON(NonNormalServers, nonNormalServers_);
+          DARABONBA_PTR_TO_JSON(ServerCount, serverCount_);
           DARABONBA_PTR_TO_JSON(ServerGroupId, serverGroupId_);
         };
         friend void from_json(const Darabonba::Json& j, ServerGroupInfos& obj) { 
           DARABONBA_PTR_FROM_JSON(ActionType, actionType_);
           DARABONBA_PTR_FROM_JSON(HealthCheckEnabled, healthCheckEnabled_);
           DARABONBA_PTR_FROM_JSON(NonNormalServers, nonNormalServers_);
+          DARABONBA_PTR_FROM_JSON(ServerCount, serverCount_);
           DARABONBA_PTR_FROM_JSON(ServerGroupId, serverGroupId_);
         };
         ServerGroupInfos() = default ;
@@ -156,26 +158,33 @@ namespace Models
 
 
           protected:
-            // The HTTP status code returned from the server, for example, **302**.
+            // The actual response code returned by the backend server, such as **302**.
             // 
-            // > A value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+            // > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
             shared_ptr<string> actualResponse_ {};
-            // The HTTP status code returned after backend servers pass health checks.
+            // The expected response code from the backend server.
             // 
-            // Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+            // Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
             // 
-            // > A value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+            // > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
             shared_ptr<string> expectedResponse_ {};
-            // The reason why the value of **Status** is Unhealthy. Only forwarding rules for HTTP and HTTPS listeners support this parameter.
+            // The detailed reason when **Status** is abnormal.
+            // Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
+            // - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
             // 
-            // *   **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
-            // *   **CONNECT_FAILED**: ALB failed to connect to the backend server.
-            // *   **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
-            // *   **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
-            // *   **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
-            // *   **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
-            // *   **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
-            // *   **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+            // - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
+            // 
+            // - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
+            // 
+            // - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
+            // 
+            // - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
+            // 
+            // - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
+            // 
+            // - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+            // 
+            // - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
             shared_ptr<string> reasonCode_ {};
           };
 
@@ -219,25 +228,28 @@ namespace Models
 
 
         protected:
-          // The backend port.
+          // The backend server port.
           shared_ptr<int32_t> port_ {};
-          // The cause for the unhealthy state of the backend servers.
+          // The reason for the abnormal state.
           shared_ptr<NonNormalServers::Reason> reason_ {};
-          // The ID of the backend server.
+          // The backend server ID.
           shared_ptr<string> serverId_ {};
-          // The IP address of the server group.
+          // The backend server group IP address.
           shared_ptr<string> serverIp_ {};
-          // The status of the health check. Valid values: Valid values:
+          // The health check status. Valid values:
           // 
-          // *   **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
-          // *   **Unhealthy**: indicates that the backend server consecutively fails health checks.
-          // *   **Unused**: indicates that the weight of the backend server is 0.
-          // *   **Unavailable**: indicates that health checks are disabled.
+          // - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
+          // 
+          // - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
+          // 
+          // - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the ALB instance.
+          // 
+          // - **Unavailable**: Not enabled. Health check is not enabled.
           shared_ptr<string> status_ {};
         };
 
         virtual bool empty() const override { return this->actionType_ == nullptr
-        && this->healthCheckEnabled_ == nullptr && this->nonNormalServers_ == nullptr && this->serverGroupId_ == nullptr; };
+        && this->healthCheckEnabled_ == nullptr && this->nonNormalServers_ == nullptr && this->serverCount_ == nullptr && this->serverGroupId_ == nullptr; };
         // actionType Field Functions 
         bool hasActionType() const { return this->actionType_ != nullptr;};
         void deleteActionType() { this->actionType_ = nullptr;};
@@ -261,6 +273,13 @@ namespace Models
         inline ServerGroupInfos& setNonNormalServers(vector<ServerGroupInfos::NonNormalServers> && nonNormalServers) { DARABONBA_PTR_SET_RVALUE(nonNormalServers_, nonNormalServers) };
 
 
+        // serverCount Field Functions 
+        bool hasServerCount() const { return this->serverCount_ != nullptr;};
+        void deleteServerCount() { this->serverCount_ = nullptr;};
+        inline int64_t getServerCount() const { DARABONBA_PTR_GET_DEFAULT(serverCount_, 0L) };
+        inline ServerGroupInfos& setServerCount(int64_t serverCount) { DARABONBA_PTR_SET_VALUE(serverCount_, serverCount) };
+
+
         // serverGroupId Field Functions 
         bool hasServerGroupId() const { return this->serverGroupId_ != nullptr;};
         void deleteServerGroupId() { this->serverGroupId_ = nullptr;};
@@ -269,13 +288,15 @@ namespace Models
 
 
       protected:
-        // The action specified for the server group.
+        // The server group usage type.
         shared_ptr<string> actionType_ {};
-        // Indicates whether health checks are enabled. If **on** is returned, it indicates that health checks are enabled.
+        // The health check status. Valid values: **on**: Health check is enabled.
         shared_ptr<string> healthCheckEnabled_ {};
-        // A list of unhealthy backend servers.
+        // The list of backend servers in abnormal state.
         shared_ptr<vector<ServerGroupInfos::NonNormalServers>> nonNormalServers_ {};
-        // The ID of the server group that is associated with the listener.
+        // The number of servers in the server group.
+        shared_ptr<int64_t> serverCount_ {};
+        // The associated server group ID.
         shared_ptr<string> serverGroupId_ {};
       };
 
@@ -298,9 +319,9 @@ namespace Models
 
 
     protected:
-      // The ID of the forwarding rule.
+      // The forwarding rule ID.
       shared_ptr<string> ruleId_ {};
-      // The server groups.
+      // The list of server groups.
       shared_ptr<vector<RuleHealthStatus::ServerGroupInfos>> serverGroupInfos_ {};
     };
 
@@ -335,12 +356,14 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ActionType, actionType_);
           DARABONBA_PTR_TO_JSON(HealthCheckEnabled, healthCheckEnabled_);
           DARABONBA_PTR_TO_JSON(NonNormalServers, nonNormalServers_);
+          DARABONBA_PTR_TO_JSON(ServerCount, serverCount_);
           DARABONBA_PTR_TO_JSON(ServerGroupId, serverGroupId_);
         };
         friend void from_json(const Darabonba::Json& j, ServerGroupInfos& obj) { 
           DARABONBA_PTR_FROM_JSON(ActionType, actionType_);
           DARABONBA_PTR_FROM_JSON(HealthCheckEnabled, healthCheckEnabled_);
           DARABONBA_PTR_FROM_JSON(NonNormalServers, nonNormalServers_);
+          DARABONBA_PTR_FROM_JSON(ServerCount, serverCount_);
           DARABONBA_PTR_FROM_JSON(ServerGroupId, serverGroupId_);
         };
         ServerGroupInfos() = default ;
@@ -428,26 +451,33 @@ namespace Models
 
 
           protected:
-            // The HTTP status code returned from the server, for example, **302**.
+            // The actual response code returned by the backend server, such as **302**.
             // 
-            // > A value is returned only if `ReasonCode` is set to **RESPONSE_MISMATCH**.
+            // > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
             shared_ptr<string> actualResponse_ {};
-            // The HTTP status code returned after backend servers pass health checks.
+            // The expected response code from the backend server.
             // 
-            // Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+            // Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
             // 
-            // > This value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+            // > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
             shared_ptr<string> expectedResponse_ {};
-            // The reason why the value of **Status** is Unhealthy. Only HTTP and HTTPS listeners support this parameter.
+            // The detailed reason when **Status** is abnormal.
+            // Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
+            // - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
             // 
-            // *   **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
-            // *   **CONNECT_FAILED**: ALB failed to connect to the backend server.
-            // *   **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
-            // *   **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
-            // *   **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
-            // *   **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
-            // *   **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
-            // *   **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+            // - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
+            // 
+            // - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
+            // 
+            // - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
+            // 
+            // - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
+            // 
+            // - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
+            // 
+            // - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+            // 
+            // - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
             shared_ptr<string> reasonCode_ {};
           };
 
@@ -491,25 +521,28 @@ namespace Models
 
 
         protected:
-          // The backend port.
+          // The backend server port.
           shared_ptr<int32_t> port_ {};
-          // The cause for the unhealthy state of the backend servers.
+          // The reason for the abnormal state.
           shared_ptr<NonNormalServers::Reason> reason_ {};
-          // The ID of the backend server.
+          // The backend server ID.
           shared_ptr<string> serverId_ {};
-          // The IP address of the backend server.
+          // The backend server IP address.
           shared_ptr<string> serverIp_ {};
-          // The status of the health check. Valid values: Valid values:
+          // The health check status. Valid values:
           // 
-          // *   **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
-          // *   **Unhealthy**: indicates that the backend server consecutively fails health checks.
-          // *   **Unused**: indicates that the weight of the backend server is 0.
-          // *   **Unavailable**: indicates that health checks are disabled.
+          // - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
+          // 
+          // - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
+          // 
+          // - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the Application Load Balancer (ALB) instance.
+          // 
+          // - **Unavailable**: Not enabled. Health check is not enabled.
           shared_ptr<string> status_ {};
         };
 
         virtual bool empty() const override { return this->actionType_ == nullptr
-        && this->healthCheckEnabled_ == nullptr && this->nonNormalServers_ == nullptr && this->serverGroupId_ == nullptr; };
+        && this->healthCheckEnabled_ == nullptr && this->nonNormalServers_ == nullptr && this->serverCount_ == nullptr && this->serverGroupId_ == nullptr; };
         // actionType Field Functions 
         bool hasActionType() const { return this->actionType_ != nullptr;};
         void deleteActionType() { this->actionType_ = nullptr;};
@@ -533,6 +566,13 @@ namespace Models
         inline ServerGroupInfos& setNonNormalServers(vector<ServerGroupInfos::NonNormalServers> && nonNormalServers) { DARABONBA_PTR_SET_RVALUE(nonNormalServers_, nonNormalServers) };
 
 
+        // serverCount Field Functions 
+        bool hasServerCount() const { return this->serverCount_ != nullptr;};
+        void deleteServerCount() { this->serverCount_ = nullptr;};
+        inline int32_t getServerCount() const { DARABONBA_PTR_GET_DEFAULT(serverCount_, 0) };
+        inline ServerGroupInfos& setServerCount(int32_t serverCount) { DARABONBA_PTR_SET_VALUE(serverCount_, serverCount) };
+
+
         // serverGroupId Field Functions 
         bool hasServerGroupId() const { return this->serverGroupId_ != nullptr;};
         void deleteServerGroupId() { this->serverGroupId_ = nullptr;};
@@ -541,16 +581,18 @@ namespace Models
 
 
       protected:
-        // The action specified for the server group. Valid values:
+        // The server group usage type. Valid values:
         // 
-        // *   **ForwardGroup**: distributes requests to server groups.
-        // *   **TrafficMirror**: mirrors requests to server groups.
+        // - **ForwardGroup**: Forward to the server group.
+        // - **TrafficMirror**: Mirror traffic to the server group.
         shared_ptr<string> actionType_ {};
-        // Indicates whether health checks are enabled. If **on** is returned, it indicates that health checks are enabled.
+        // The health check status. Valid values: **on**: Health check is enabled.
         shared_ptr<string> healthCheckEnabled_ {};
-        // A list of unhealthy backend servers.
+        // The list of backend servers in abnormal state.
         shared_ptr<vector<ServerGroupInfos::NonNormalServers>> nonNormalServers_ {};
-        // The ID of the server group that is associated with the listener.
+        // The number of servers in the server group.
+        shared_ptr<int32_t> serverCount_ {};
+        // The associated server group ID.
         shared_ptr<string> serverGroupId_ {};
       };
 
@@ -587,13 +629,13 @@ namespace Models
 
 
     protected:
-      // The listener ID.
+      // The listener ID of the instance.
       shared_ptr<string> listenerId_ {};
       // The listener port.
       shared_ptr<int32_t> listenerPort_ {};
       // The listener protocol.
       shared_ptr<string> listenerProtocol_ {};
-      // The information about the server group.
+      // The server group information.
       shared_ptr<vector<ListenerHealthStatus::ServerGroupInfos>> serverGroupInfos_ {};
     };
 
@@ -632,16 +674,15 @@ namespace Models
 
 
   protected:
-    // The health check status of the server groups associated with the listener.
+    // The health check status list of server groups associated with the listener.
     shared_ptr<vector<GetListenerHealthStatusResponseBody::ListenerHealthStatus>> listenerHealthStatus_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If **NextToken** was returned in the previous query, specify the value to obtain the next set of results.
+    // Indicates whether a next query token exists. Valid values:
+    // - If **NextToken** is empty, no next query exists.
+    // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The health check status of the forwarding rules.
+    // The health status list of forwarding rules.
     shared_ptr<vector<GetListenerHealthStatusResponseBody::RuleHealthStatus>> ruleHealthStatus_ {};
   };
 

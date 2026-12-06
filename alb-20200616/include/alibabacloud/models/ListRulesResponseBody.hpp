@@ -113,9 +113,9 @@ namespace Models
 
 
       protected:
-        // The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         shared_ptr<string> key_ {};
-        // The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag value. The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         shared_ptr<string> value_ {};
       };
 
@@ -186,7 +186,7 @@ namespace Models
 
 
         protected:
-          // The source IP addresses.
+          // The source IP addresses to match.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -220,7 +220,7 @@ namespace Models
 
 
         protected:
-          // The response status codes.
+          // The list of response status codes.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -264,9 +264,9 @@ namespace Models
 
 
         protected:
-          // The key of the HTTP header. The header key must be 1 to 40 characters in length, It can contain letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
+          // The key of the response HTTP header. The key must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
           shared_ptr<string> key_ {};
-          // The values of the HTTP header.
+          // The list of response HTTP header values.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -327,9 +327,9 @@ namespace Models
 
 
           protected:
-            // They key of the query string. The key must be 1 to 100 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+            // The query string key. The key must be 1 to 100 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The key cannot contain spaces or `#[]{}\|<>&`.
             shared_ptr<string> key_ {};
-            // The value of the query string. The value must be 1 to 128 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+            // The query string value. The value must be 1 to 128 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The value cannot contain spaces or `#[]{}\|<>&`.
             shared_ptr<string> value_ {};
           };
 
@@ -344,7 +344,7 @@ namespace Models
 
 
         protected:
-          // The query string.
+          // The query strings.
           shared_ptr<vector<QueryStringConfig::Values>> values_ {};
         };
 
@@ -378,7 +378,7 @@ namespace Models
 
 
         protected:
-          // The URLs to which requests are forwarded.
+          // The forwarding paths.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -490,9 +490,9 @@ namespace Models
 
 
         protected:
-          // The key of the header. The header key must be 1 to 40 characters in length. It can contain letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
+          // The header field key. The key must be 1 to 40 characters in length and can contain letters a to z, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
           shared_ptr<string> key_ {};
-          // The value of the header.
+          // The header field values.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -553,9 +553,9 @@ namespace Models
 
 
           protected:
-            // The cookie key. The cookie key must be 1 to 100 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+            // The cookie key. The key must be 1 to 100 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The key cannot contain spaces or `#[]{}\|<>&`.
             shared_ptr<string> key_ {};
-            // The cookie value. The cookie value must be 1 to 128 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+            // The cookie value. The value must be 1 to 128 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The value cannot contain spaces or `#[]{}\|<>&`.
             shared_ptr<string> value_ {};
           };
 
@@ -570,7 +570,7 @@ namespace Models
 
 
         protected:
-          // The cookie value.
+          // The cookie values.
           shared_ptr<vector<CookieConfig::Values>> values_ {};
         };
 
@@ -666,33 +666,39 @@ namespace Models
 
 
       protected:
-        // The key-value pairs of the cookie.
+        // The cookie configuration.
         shared_ptr<RuleConditions::CookieConfig> cookieConfig_ {};
-        // The configuration of the header.
+        // The header field configuration.
         shared_ptr<RuleConditions::HeaderConfig> headerConfig_ {};
-        // The configuration of the hosts.
+        // The hostname configuration.
         shared_ptr<RuleConditions::HostConfig> hostConfig_ {};
-        // The configurations of the request methods.
+        // The request method configuration.
         shared_ptr<RuleConditions::MethodConfig> methodConfig_ {};
-        // The configurations of the forwarding URLs.
+        // The forwarding path configuration.
         shared_ptr<RuleConditions::PathConfig> pathConfig_ {};
-        // The configurations of the query strings.
+        // The query string configuration.
         shared_ptr<RuleConditions::QueryStringConfig> queryStringConfig_ {};
-        // The HTTP header in responses.
+        // The response HTTP header configuration.
         shared_ptr<RuleConditions::ResponseHeaderConfig> responseHeaderConfig_ {};
-        // The configurations of the response status codes.
+        // The response status code configuration.
         shared_ptr<RuleConditions::ResponseStatusCodeConfig> responseStatusCodeConfig_ {};
-        // Traffic matching based on source IP addresses.
+        // The source IP-based service traffic matching configuration.
         shared_ptr<RuleConditions::SourceIpConfig> sourceIpConfig_ {};
-        // The type of forwarding rule. Valid values:
+        // The type of the forwarding rule. Valid values:
         // 
-        // *   **Host**: Responses are forwarded based on hosts.
-        // *   **Path**: Responses are forwarded based on URLs.
-        // *   **Header**: Responses are forwarded based on HTTP headers.
-        // *   **QueryString**: Responses are forwarded based on query strings.
-        // *   **Method**: Responses are forwarded based on request methods.
-        // *   **Cookie**: Responses are forwarded based on cookies.
-        // *   **SourceIp**: Responses are forwarded based on source IP addresses.
+        // - **Host**: host.
+        // 
+        // - **Path**: path.
+        // 
+        // - **Header**: HTTP header field.
+        // 
+        // - **QueryString**: query character string.
+        // 
+        // - **Method**: request method.
+        // 
+        // - **Cookie**: cookie.
+        // 
+        // - **SourceIp**: source IP address.
         shared_ptr<string> type_ {};
       };
 
@@ -813,9 +819,9 @@ namespace Models
 
 
             protected:
-              // The ID of the server group.
+              // The server group ID.
               shared_ptr<string> serverGroupId_ {};
-              // The weight of the server group. Valid values: **0** to **100**.
+              // The weight. Valid values: **0** to **100**.
               shared_ptr<int32_t> weight_ {};
             };
 
@@ -830,7 +836,7 @@ namespace Models
 
 
           protected:
-            // The server group to which traffic is mirrored.
+            // The configuration for mirroring traffic to a server group.
             shared_ptr<vector<MirrorGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
           };
 
@@ -853,9 +859,9 @@ namespace Models
 
 
         protected:
-          // The configuration of the server group to which traffic is mirrored.
+          // The configuration for mirroring traffic to a server group.
           shared_ptr<TrafficMirrorConfig::MirrorGroupConfig> mirrorGroupConfig_ {};
-          // The destination to which traffic is mirrored. The destination can be a server group.
+          // The destination of traffic mirroring, which can be a server group.
           shared_ptr<string> targetType_ {};
         };
 
@@ -897,11 +903,11 @@ namespace Models
 
 
         protected:
-          // The number of requests per IP address. Valid values: **1 to 100000**.
+          // The QPS for each IP address. Valid values: **1** to **100000**.
           // 
-          // >  If both the **QPS** and **PerIpQps** parameters are specified, the value of the **QPS** parameter is smaller than the value of the PerIpQps parameter.
+          // > If you configure both the **QPS** and **PerIpQps** parameters, the value of **PerIpQps** must be smaller than the value of **QPS**.
           shared_ptr<int32_t> perIpQps_ {};
-          // The number of queries per second (QPS). Valid values: **1** to **100000**.
+          // The queries per second (QPS). Valid values: **1** to **100000**.
           shared_ptr<int32_t> QPS_ {};
         };
 
@@ -952,21 +958,18 @@ namespace Models
 
 
         protected:
-          // The hostname to which requests are redirected. Valid values:
-          // 
-          // *   **${host}** (default): If ${host} is returned, no other characters are appended.
-          // 
-          // *   A custom value. Make sure that the custom value meets the following requirements:
-          // 
-          //     *   The hostname must be 3 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (\\*), and question marks (?).
-          //     *   The hostname must contain at least one period (.) but cannot start or end with a period (.).
-          //     *   The rightmost domain label can contain only letters and wildcard characters. It cannot contain digits or hyphens (-).
-          //     *   The domain labels cannot start or end with a hyphen (-).
-          //     *   You can use asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+          // The host address to redirect to. Valid values:
+          // - **${host}** (default): this value cannot be concatenated with other characters.
+          // - Other values. The character set and format restrictions are as follows:
+          //     - The hostname must be 3 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), periods (.), asterisks (\*), and question marks (?).
+          //     - The hostname must contain at least one period (.) and cannot start or end with a period (.).
+          //     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-).
+          //     - Hyphens (-) cannot appear at the beginning or end of other domain labels.
+          //     - Asterisks (\*) and question marks (?) can appear at any position within a domain label.
           shared_ptr<string> host_ {};
-          // The URL to which requests are redirected. The URL must be 1 to 128 characters in length, and can contain letters, digits, asterisks (\\*), question marks (?), and the following special characters: `$ - _ . + / & ~ @ :`. It must start with a forward slash (/) and does not contain the following special characters: `" % # ; ! ( ) [ ] ^ , "`.
+          // The destination path for the internal redirect. The path must be 1 to 128 characters in length, start with a forward slash (/), and can contain letters, digits, asterisks (\*), question marks (?), and `$-_.+/&~@:`. The characters `"%#;!()[]^," ` are not supported.
           shared_ptr<string> path_ {};
-          // The query string of the URL to which requests are redirected. The query string must be 1 to 128 characters in length, and can contain printable characters, excluding uppercase letters and the following special characters: `# [ ] { } \\ | < > &`.
+          // The query string for the internal redirect. The query string must be 1 to 128 characters in length and can contain lowercase letters and visible characters. The characters `#[]{}\|<>&` are not supported.
           shared_ptr<string> query_ {};
         };
 
@@ -998,10 +1001,10 @@ namespace Models
 
 
         protected:
-          // The key of the header to be removed. The header key must be 1 to 40 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The header keys specified in RemoveHeader must be unique.
+          // The name of the header field to remove. The name must be 1 to 40 characters in length and can contain lowercase and uppercase letters a to z, digits, underscores (_), and hyphens (-). The header field name cannot be used more than once in RemoveHeader.
           // 
-          // *   If Direction is set to Request, the specified headers are removed from requests. The following header keys are not supported (not case-sensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, and `authority`.
-          // *   If Direction is set to Response, the specified headers are removed from responses. The following header keys are not supported (not case-sensitive): `connection`, `upgrade`, `content-length`, and `transfer-encoding`.
+          // * Request direction (Direction is set to Request): the header name cannot be set to the following fields (case-insensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`.
+          // * Response direction (Direction is set to Response): the header name cannot be set to the following fields (case-insensitive): `connection`, `upgrade`, `content-length`, `transfer-encoding`.
           shared_ptr<string> key_ {};
         };
 
@@ -1079,42 +1082,35 @@ namespace Models
 
 
         protected:
-          // The hostname to which requests are redirected. Valid values:
-          // 
-          // *   **${host}** (default): If ${host} is returned, no other characters are appended.
-          // 
-          // *   A custom value. Make sure that the custom value meets the following requirements:
-          // 
-          //     *   The hostname must be 3 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (\\*), and question marks (?).
-          //     *   The hostname must contain at least one period (.) but cannot start or end with a period (.).
-          //     *   The rightmost domain label can contain only letters and wildcard characters. It cannot contain digits or hyphens (-).
-          //     *   The domain labels cannot start or end with a hyphen (-).
-          //     *   You can use asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+          // The host address to redirect to. Valid values:
+          // - **${host}** (default): this value cannot be concatenated with other characters.
+          // - Other values. The character set and format restrictions are as follows:
+          //     - The hostname must be 3 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), periods (.), asterisks (\*), and question marks (?).
+          //     - The hostname must contain at least one period (.) and cannot start or end with a period (.).
+          //     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-).
+          //     - Hyphens (-) cannot appear at the beginning or end of other domain labels.
+          //     - Asterisks (\*) and question marks (?) can appear at any position within a domain label.
           shared_ptr<string> host_ {};
-          // The forwarding method. Valid values: **301**, **302**, **303**, **307**, and **308**.
+          // The redirect type. Valid values: **301**, **302**, **303**, **307**, and **308**.
           shared_ptr<string> httpCode_ {};
-          // The URL to which requests are redirected. Valid values:
-          // 
-          // *   **${path}** (default): You can reference \\*\\*${host}**, **${protocol}**, and**${port}**. The URL can consist of **${host}**,**${protocol}**, and **${port}\\*\\*. Each variable can be used only once. The preceding variables can be used at the same time or combined with a custom value.
-          // 
-          // *   A custom value. Make sure that the custom value meets the following requirements:
-          // 
-          //     *   The URL must be 1 to 128 characters in length.
-          //     *   It must start with a forward slash (/) and can contain letters, digits, and the following special characters: `$ - _ .+ / & ~ @ :`. It cannot contain the following special characters: `" % # ; ! ( ) [ ] ^ , "`. You can use asterisks (\\*) and question marks (?) as wildcard characters.
+          // The path to redirect to. Valid values:
+          // - **${path}** (default): you can reference **${host}**, **${protocol}**, and **${port}**, which consist of **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. These variables can be used together or concatenated with strings from the following valid character set.
+          // - Other values. The character set and format restrictions are as follows:
+          //     - The path must be 1 to 128 characters in length.
+          //     - The path must start with a forward slash (/) and can contain letters, digits, and the special characters `$-_.+/&~@:`. The characters `"%#;!()[]^," ` are not supported. Asterisks (\*) and question marks (?) are supported as wildcards.
           shared_ptr<string> path_ {};
-          // The port to which requests are redirected. Valid values:
-          // 
-          // *   **${port}** (default): If ${port} is returned, no other characters are appended.
-          // *   Other valid values: **1 to 63335**.
+          // The port to redirect to. Valid values:
+          // - **${port}** (default): this value cannot be used with other characters.
+          // - Other values: **1** to **63335**.
           shared_ptr<string> port_ {};
-          // The redirect protocol. Valid values:
+          // The protocol to redirect to. Valid values:
+          // - **${protocol}** (default): this value cannot be concatenated with other characters.
+          // - **HTTP** or **HTTPS**.
           // 
-          // *   **${protocol}** (default): If ${protocol} is returned, no other characters are appended.
-          // *   **HTTP** or **HTTPS**
-          // 
-          // >  HTTPS listeners supports only HTTPS redirects.
+          //     
+          // > HTTPS listeners support only redirects to HTTPS.
           shared_ptr<string> protocol_ {};
-          // The query string of the URL to which requests are redirected. The query string must be 1 to 128 characters in length, and can contain printable characters, excluding uppercase letters and the following special characters: `# [ ] { } \\ | < > &`.
+          // The query string to redirect to. The query string must be 1 to 128 characters in length and can contain lowercase letters and visible characters. The characters `#[]{}\|<>&` are not supported.
           shared_ptr<string> query_ {};
         };
 
@@ -1165,29 +1161,28 @@ namespace Models
 
 
         protected:
-          // The key of the header. The header key must be 1 to 40 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The header key specified in `InsertHeader` must be unique.
+          // The name of the header field to insert. The name must be 1 to 40 characters in length and can contain lowercase and uppercase letters a to z, digits, underscores (_), and hyphens (-). The header field name cannot be used more than once in `InsertHeader`.
           // 
-          // >  **Cookie** and **Host** are not supported.
+          // > You cannot use **Cookie** or **Host** as the header field name.
           shared_ptr<string> key_ {};
-          // The value of the header to be inserted.
+          // The content of the header field to insert.
           // 
-          // *   If **ValueType** is set to **SystemDefined**, you can set the Value parameter to one of the following values:
-          // 
-          //     *   **ClientSrcPort**: the client port.
-          //     *   **ClientSrcIp**: the IP address of the client.
-          //     *   **Protocol**: the request protocol (HTTP or HTTPS).
-          //     *   **SLBId**: the ID of the ALB instance.
-          //     *   **SLBPort**: the listener port.
-          // 
-          // *   If **ValueType** is set to **UserDefined**, you can specify a custom header value. The header value must be 1 to 128 characters in length, and can contain wildcard characters, such as asterisks (\\*) and question marks (?), and printable characters whose ASCII values are `larger than or equal to 32 and smaller than 127`. The header value cannot start or end with a space character.
-          // 
-          // *   If **ValueType** is set to **ReferenceHeader**, you can reference a value from a request header. The header value must be 1 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+          // - If **ValueType** is set to **SystemDefined**, the following values are supported:
+          //     - **ClientSrcPort**: the client port.
+          //     - **ClientSrcIp**: the client IP address.
+          //     - **Protocol**: the protocol used by the client request (HTTP or HTTPS).
+          //     - **SLBId**: the load balancing instance ID.
+          //     - **SLBPort**: the load balancing instance listener port.
+          // - If **ValueType** is set to **UserDefined**: you can specify a custom header field content. The content must be 1 to 128 characters in length and can contain wildcards such as asterisks (\*) and question marks (?), as well as printable characters with ASCII values in the range of `ch >= 32 && ch < 127`. The content cannot start or end with a space.
+          // - If **ValueType** is set to **ReferenceHeader**: you can reference a field from the request header. The value must be 1 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), and underscores (_).
           shared_ptr<string> value_ {};
-          // The type of the header value. Valid values:
+          // The content type of the header field. Valid values:
           // 
-          // *   **UserDefined**: a user-defined header value.
-          // *   **ReferenceHeader**: a header value that is referenced from a request header.
-          // *   **SystemDefined:** a system-defined header value.
+          // - **UserDefined**: user-defined.
+          // 
+          // - **ReferenceHeader**: references a field from the client request header.
+          // 
+          // - **SystemDefined**: system-defined.
           shared_ptr<string> valueType_ {};
         };
 
@@ -1250,9 +1245,9 @@ namespace Models
 
 
           protected:
-            // The server group to which requests are forwarded.
+            // The ID of the destination server group to which requests are forwarded.
             shared_ptr<string> serverGroupId_ {};
-            // The weight of the server group. Valid values: **0** to **100**.
+            // The weight. Valid values: **0** to **100**.
             shared_ptr<int32_t> weight_ {};
           };
 
@@ -1294,9 +1289,9 @@ namespace Models
 
 
           protected:
-            // If the value of N in ServerGroupTuple.N is larger than 1, you can enable or disable session persistence for server groups.
+            // Specifies whether to enable session persistence across server groups when multiple server groups are specified.
             shared_ptr<bool> enabled_ {};
-            // If Enabled is set to True, you can specify a session persistence timeout period.
+            // The timeout period for session persistence when Enabled is set to true. Unit: seconds. Valid values: 1 to 86400.
             shared_ptr<int32_t> timeout_ {};
           };
 
@@ -1321,9 +1316,9 @@ namespace Models
 
 
         protected:
-          // The session persistence configurations of the server group.
+          // The session persistence configuration across server groups.
           shared_ptr<ForwardGroupConfig::ServerGroupStickySession> serverGroupStickySession_ {};
-          // The server groups to which requests are forwarded.
+          // The list of destination server groups to which requests are forwarded.
           shared_ptr<vector<ForwardGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
         };
 
@@ -1374,13 +1369,13 @@ namespace Models
 
 
         protected:
-          // The content of the custom response. The content can be up to 1 KB in size, and can contain only ASCII characters.
+          // The fixed content to return. The content can be up to 1 KB in size and can contain only ASCII characters.
           shared_ptr<string> content_ {};
-          // The format of the response.
+          // The format of the fixed content to return.
           // 
           // Valid values: **text/plain**, **text/css**, **text/html**, **application/javascript**, and **application/json**.
           shared_ptr<string> contentType_ {};
-          // The HTTP status code in responses. Valid values: **HTTP_2xx**, **HTTP_4xx**, and **HTTP_5xx**. **x** is a digit.
+          // The HTTP response code to return. Only numeric strings in the format of **HTTP_2xx**, **HTTP_4xx**, and **HTTP_5xx** are supported, where **x** is any digit.
           shared_ptr<string> httpCode_ {};
         };
 
@@ -1466,20 +1461,20 @@ namespace Models
 
 
         protected:
-          // Indicates whether credentials can be carried in CORS requests. Valid values:
+          // Specifies whether credentials are allowed. Valid values:
           // 
-          // *   **on**
-          // *   **off**
+          // - **on**: Credentials are allowed.
+          // - **off**: Credentials are not allowed.
           shared_ptr<string> allowCredentials_ {};
-          // The allowed headers of CORS requests.
+          // The allowed cross-origin headers.
           shared_ptr<vector<string>> allowHeaders_ {};
-          // The allowed HTTP methods of CORS requests.
+          // The HTTP methods allowed for cross-origin access.
           shared_ptr<vector<string>> allowMethods_ {};
-          // The allowed origins of CORS requests.
+          // The allowed origins.
           shared_ptr<vector<string>> allowOrigin_ {};
           // The headers that can be exposed.
           shared_ptr<vector<string>> exposeHeaders_ {};
-          // The maximum cache time of dry runs in the browser. Unit: seconds.
+          // The maximum cache time for preflight requests in the browser. Unit: seconds.
           // 
           // Valid values: **-1** to **172800**.
           shared_ptr<int64_t> maxAge_ {};
@@ -1586,40 +1581,43 @@ namespace Models
       protected:
         // The CORS configuration.
         shared_ptr<RuleActions::CorsConfig> corsConfig_ {};
-        // The configuration of the custom response.
+        // The fixed response configuration.
         shared_ptr<RuleActions::FixedResponseConfig> fixedResponseConfig_ {};
-        // The configurations of the server groups.
+        // The forward group configuration.
         shared_ptr<RuleActions::ForwardGroupConfig> forwardGroupConfig_ {};
-        // The key of the header to be inserted.
+        // The insert header field configuration.
         shared_ptr<RuleActions::InsertHeaderConfig> insertHeaderConfig_ {};
-        // The priority of the action. Valid values: **1 to 50000**. A smaller value indicates a higher priority. The actions of a forwarding rule are applied in descending order of priority. This parameter cannot empty. The priority of each action within a forwarding rule must be unique.
+        // The order in which the forwarding rule action is executed. Valid values: **1** to **50000**. Actions are executed in ascending order of value. The value cannot be empty or duplicated.
         shared_ptr<int32_t> order_ {};
-        // The configuration of the redirect action.
+        // The redirect configuration.
         shared_ptr<RuleActions::RedirectConfig> redirectConfig_ {};
-        // The HTTP header to be removed.
+        // The remove HTTP header configuration.
         shared_ptr<RuleActions::RemoveHeaderConfig> removeHeaderConfig_ {};
-        // The configuration of the rewrite action.
+        // The rewrite configuration.
         shared_ptr<RuleActions::RewriteConfig> rewriteConfig_ {};
-        // The configuration of traffic throttling.
+        // The traffic throttling configuration.
         shared_ptr<RuleActions::TrafficLimitConfig> trafficLimitConfig_ {};
-        // The configuration of traffic mirroring.
+        // The traffic mirror configuration.
         shared_ptr<RuleActions::TrafficMirrorConfig> trafficMirrorConfig_ {};
-        // The action. Valid values:
+        // The action type. Valid values:
         // 
-        // *   **ForwardGroup**: distributes requests to multiple vServer groups.
-        // *   **Redirect**: redirects requests.
-        // *   **FixedResponse**: returns a custom response.
-        // *   **Rewrite**: rewrites requests.
-        // *   **InsertHeader**: inserts headers.
-        // *   **RemoveHeaderConfig**: removes headers.
-        // *   **TrafficLimitConfig**: throttles network traffic.
-        // *   **TrafficMirrorConfig**: mirrors network traffic.
-        // *   **CorsConfig**: forwards requests based on CORS.
+        // - **ForwardGroup**: forwards requests to multiple virtual server groups.
         // 
-        // The preceding actions can be classified into two broad types:
+        // - **Redirect**: redirects requests.
         // 
-        // *   **FinalType**: Each forwarding rule can contain only one FinalType action, which is performed at the end. You can specify only one of **ForwardGroup**, **Redirect**, and **FixedResponse**.
-        // *   **ExtType**: Each forwarding rule can contain one or more **ExtType** actions, which are performed before the **FinalType** action. If you want to specify an ExtType action, you must also specify a **FinalType** action. You can specify multiple **InsertHeader** actions or one **Rewrite** action.
+        // - **FixedResponse**: returns a fixed response.
+        // 
+        // - **Rewrite**: rewrites requests.
+        // 
+        // - **InsertHeader**: inserts a header field.
+        // 
+        // - **RemoveHeaderConfig**: deletes a header field.
+        // 
+        // - **TrafficLimitConfig**: throttles traffic.
+        // 
+        // - **TrafficMirrorConfig**: mirrors traffic.
+        // 
+        // - **CorsConfig**: enables cross-origin resource sharing (CORS).
         shared_ptr<string> type_ {};
       };
 
@@ -1703,34 +1701,37 @@ namespace Models
 
 
     protected:
-      // The direction to which the forwarding rule is applied. Valid values:
+      // The direction of the forwarding rule. Valid values:
       // 
-      // *   Request (default): The forwarding rule is applied to requests. The forwarding action is performed on packets that are forwarded from clients to ALB.
-      // *   Responses: The forwarding rule is applied to responses. The forwarding action is performed on packets that are returned from backend servers to ALB.
+      // * Request (default): request-based. Condition matching and corresponding processing are performed on requests sent from clients to ALB.
       // 
-      // >  Basic ALB instances support only the Response direction.
+      // * Response: response-based. Condition matching and corresponding processing are performed on responses returned from backend server groups to ALB.
+      // 
+      // > ALB Basic Edition instances do not support the Response type.
       shared_ptr<string> direction_ {};
-      // The ID of the listener that is associated with the forwarding rule.
+      // The ID of the listener to which the forwarding rule belongs.
       shared_ptr<string> listenerId_ {};
-      // The ID of the Application Load Balancer (ALB) instance that is associated with the forwarding rule.
+      // The instance ID of the load balancing instance to which the forwarding rule belongs.
       shared_ptr<string> loadBalancerId_ {};
-      // The priority of the forwarding rule. Valid values: **1 to 10000**. A smaller value indicates a higher priority.
+      // The rule priority. Valid values: **1** to **10000**. A smaller value indicates a higher priority.
       // 
-      // >  The priority of each forwarding rule added to a listener must be unique.
+      // > Rule priorities must be unique within the same listener.
       shared_ptr<int32_t> priority_ {};
-      // The action of the forwarding rule.
+      // The list of forwarding rule actions.
       shared_ptr<vector<Rules::RuleActions>> ruleActions_ {};
-      // The conditions of the forwarding rule.
+      // The list of forwarding rule conditions.
       shared_ptr<vector<Rules::RuleConditions>> ruleConditions_ {};
-      // The ID of the forwarding rule.
+      // The forwarding rule ID.
       shared_ptr<string> ruleId_ {};
-      // The name of the forwarding rule. The name must be 2 to 128 letters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
+      // The name of the forwarding rule. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
       shared_ptr<string> ruleName_ {};
       // The status of the forwarding rule. Valid values:
       // 
-      // *   **Provisioning**: The forwarding rule is being created.
-      // *   **Configuring**: The forwarding rule is being modified.
-      // *   **Available**: The forwarding rule is available.
+      // - **Provisioning**: being created.
+      // 
+      // - **Configuring**: being modified.
+      // 
+      // - **Available**: running.
       shared_ptr<string> ruleStatus_ {};
       // The tags.
       shared_ptr<vector<Rules::Tags>> tags_ {};
@@ -1776,18 +1777,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned.
+    // The maximum number of records returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+    // Indicates whether a next query exists. Valid values:
+    // - If **NextToken** is empty, no next query exists.
+    // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The details about the forwarding rule.
+    // The list of forwarding rules.
     shared_ptr<vector<ListRulesResponseBody::Rules>> rules_ {};
-    // The total number of entries returned.
+    // The total number of data records returned for the current request.
     shared_ptr<int32_t> totalCount_ {};
   };
 
