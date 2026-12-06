@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The result of the dataset creation.
+    // The dataset creation result.
     shared_ptr<CreateDataSetResponseBody::DataSetRecordStatistic> dataSetRecordStatistic_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -97,28 +97,22 @@ namespace Models
     // The data ingestion ID.
     shared_ptr<string> dataIngestionId_ {};
     // The data ingestion mode. Valid values:
-    // 
     // - realtime
-    // 
     // - scan
     shared_ptr<string> dataIngestionMode_ {};
     // The data source ID.
     shared_ptr<string> dataSourceId_ {};
-    // The language of the response messages. Valid values:
-    // 
+    // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
-    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The normalization rule ID.
     shared_ptr<string> normalizationRuleId_ {};
-    // The region of the Data Management center for threat analysis. Select the region where your assets are located. Valid values:
-    // 
-    // - cn-hangzhou: The assets are in the Chinese mainland.
-    // 
-    // - ap-southeast-1: The assets are in a region outside China.
+    // The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The user ID of a member. An administrator can perform operations on behalf of this member.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

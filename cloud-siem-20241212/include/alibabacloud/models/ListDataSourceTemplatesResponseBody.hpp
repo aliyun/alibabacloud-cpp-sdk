@@ -170,23 +170,23 @@ namespace Models
 
 
     protected:
-      // Indicates whether automatic discovery of new users is enabled. Valid values:
+      // Specifies whether to automatically discover new users. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> autoScanNew_ {};
-      // The creation time. This value is a UNIX timestamp in milliseconds.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The data source origin. Valid values:
+      // The data source. Valid values:
       // - center
       // - custom
       shared_ptr<string> dataSourceFrom_ {};
-      // Indicates whether automatic discovery of new data sources is enabled.
+      // Specifies whether to automatically discover new datasources.
       shared_ptr<bool> dataSourceRecognizeEnabled_ {};
-      // The data source recognizer.
+      // The datasource recognizer.
       shared_ptr<string> dataSourceRecognizer_ {};
-      // The data source template ID.
+      // The datasource template ID.
       shared_ptr<string> dataSourceTemplateId_ {};
-      // The data source template name.
+      // The datasource template name.
       shared_ptr<string> dataSourceTemplateName_ {};
       // The matching rule for the Simple Log Service project name.
       shared_ptr<string> logProjectPattern_ {};
@@ -196,7 +196,7 @@ namespace Models
       shared_ptr<string> logStorePattern_ {};
       // The list of user IDs for batch data ingestion.
       shared_ptr<vector<string>> logUserIds_ {};
-      // The update time. This value is a UNIX timestamp in milliseconds.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -233,9 +233,9 @@ namespace Models
 
 
   protected:
-    // The list of data source templates.
+    // The list of datasource templates.
     shared_ptr<vector<ListDataSourceTemplatesResponseBody::DataSourceTemplates>> dataSourceTemplates_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<string> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<string> pageSize_ {};

@@ -103,15 +103,15 @@ namespace Models
 
 
     protected:
-      // The creation time.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The normalization rule expression.
+      // The expression of the normalization rule.
       shared_ptr<string> normalizationRuleExpression_ {};
-      // The normalization rule ID.
+      // The ID of the normalization rule.
       shared_ptr<string> normalizationRuleId_ {};
       // The normalization rule version.
       shared_ptr<int32_t> normalizationRuleVersion_ {};
-      // The update time.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -155,15 +155,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return.
+    // The maximum number of entries returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+    // The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The list of normalization rule versions.
     shared_ptr<vector<ListNormalizationRuleVersionsResponseBody::NormalizationRuleVersions>> normalizationRuleVersions_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of records. The current operation response does not return this field.
     shared_ptr<int32_t> totalCount_ {};
   };
 

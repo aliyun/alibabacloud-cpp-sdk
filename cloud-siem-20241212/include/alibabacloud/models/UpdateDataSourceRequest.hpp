@@ -119,17 +119,17 @@ namespace Models
 
 
     protected:
-      // The data source. Valid values:
+      // The source of the data. Valid values:
       // - center
       // - custom
       shared_ptr<string> dataSourceStoreFrom_ {};
-      // The log storage ID.
+      // The ID of the log storage.
       shared_ptr<string> dataSourceStoreId_ {};
-      // The Simple Log Service project name.
+      // The name of the Simple Log Service project.
       shared_ptr<string> logProjectName_ {};
-      // The ID of the log storage region.
+      // The log storage region ID.
       shared_ptr<string> logRegionId_ {};
-      // The Simple Log Service Logstore name.
+      // The name of the Simple Log Service Logstore.
       shared_ptr<string> logStoreName_ {};
     };
 
@@ -231,39 +231,39 @@ namespace Models
 
 
   protected:
-    // The data source. Valid values:
+    // The source of the data. Valid values:
     // - center
     // - custom
     shared_ptr<string> dataSourceFrom_ {};
-    // The data source ID. This parameter is required and specifies the ID of the data source to update. If it is not provided, the API returns a 400 error.
+    // The ID of the data source. Note: This parameter is actually required and is used to specify the ID of the data source to be updated. If you do not specify this parameter, the API returns a 400 error.
     shared_ptr<string> dataSourceId_ {};
-    // The data source name.
+    // The name of the data source.
     shared_ptr<string> dataSourceName_ {};
     // Specifies whether to automatically discover new Logstores.
     shared_ptr<bool> dataSourceRecognizeEnabled_ {};
     // The list of Simple Log Service Logstores.
     shared_ptr<vector<UpdateDataSourceRequest::DataSourceStores>> dataSourceStores_ {};
-    // The language of the response messages. Valid values:
+    // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
-    // - **en**: English. This parameter is required. If it is not provided, the service returns a 400 error.
+    // - **en**: English. This parameter is actually required. If you do not specify this parameter, the service returns a 400 error.
     shared_ptr<string> lang_ {};
-    // The Simple Log Service project name.
+    // The name of the Simple Log Service project.
     shared_ptr<string> logProjectName_ {};
-    // The ID of the log storage region.
+    // The log storage region ID.
     shared_ptr<string> logRegionId_ {};
-    // The Simple Log Service Logstore name.
+    // The name of the Simple Log Service Logstore.
     shared_ptr<string> logStoreName_ {};
-    // The user ID for data ingestion.
+    // The ID of the user for data ingestion.
     shared_ptr<int64_t> logUserId_ {};
     // The field used to sort the rule list. Valid values:
-    // - GmtModified: Sort by modification time.
-    // - Id: Sort by rule ID (default).
+    // - GmtModified: Sorts by modification time.
+    // - Id: Sorts by rule ID (default).
     shared_ptr<string> orderField_ {};
-    // The region where the data management center of the threat analysis service is located. Select the management center region based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside China.
+    // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The user ID of the member account that the administrator switches to.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

@@ -61,11 +61,11 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required. If you do not specify this parameter, the service returns a 400 error "The specified Lang can not be empty.". Specify a language code explicitly.
+    // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly specify the language code.
     shared_ptr<string> lang_ {};
-    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Your assets are located in the Chinese mainland.
+    // - ap-southeast-1: Your assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

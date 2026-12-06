@@ -301,7 +301,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a product.
        *
-       * @description The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request CreateProductRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -312,7 +312,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a product.
        *
-       * @description The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request CreateProductRequest
        * @return CreateProductResponse
@@ -343,8 +343,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a vendor.
        *
-       * @description Creates a vendor.
-       * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
+       * @description Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error "The order doesn\\"t exist or is expired.". Purchase or renew the service before you call this operation.
        *
        * @param request CreateVendorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -355,8 +354,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a vendor.
        *
-       * @description Creates a vendor.
-       * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
+       * @description Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error "The order doesn\\"t exist or is expired.". Purchase or renew the service before you call this operation.
        *
        * @param request CreateVendorRequest
        * @return CreateVendorResponse
@@ -366,7 +364,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes an ingestion policy.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request DeleteDataIngestionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -377,7 +375,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes an ingestion policy.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request DeleteDataIngestionRequest
        * @return DeleteDataIngestionResponse
@@ -422,7 +420,7 @@ namespace CloudSiem20241212
        * @summary Deletes a data source.
        *
        * @description Deletes a specified data source.
-       * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
+       * Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.
        *
        * @param request DeleteDataSourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -434,7 +432,7 @@ namespace CloudSiem20241212
        * @summary Deletes a data source.
        *
        * @description Deletes a specified data source.
-       * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
+       * Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.
        *
        * @param request DeleteDataSourceRequest
        * @return DeleteDataSourceResponse
@@ -490,7 +488,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a normalization rule.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteNormalizationRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -501,7 +499,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a normalization rule.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteNormalizationRuleRequest
        * @return DeleteNormalizationRuleResponse
@@ -511,7 +509,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a normalization rule version.
        *
-       * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteNormalizationRuleVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -522,7 +520,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a normalization rule version.
        *
-       * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteNormalizationRuleVersionRequest
        * @return DeleteNormalizationRuleVersionResponse
@@ -553,7 +551,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a product.
        *
-       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteProductRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -564,7 +562,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a product.
        *
-       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request DeleteProductRequest
        * @return DeleteProductResponse
@@ -595,7 +593,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a vendor.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request DeleteVendorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -606,7 +604,7 @@ namespace CloudSiem20241212
       /**
        * @summary Deletes a vendor.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request DeleteVendorRequest
        * @return DeleteVendorResponse
@@ -614,10 +612,9 @@ namespace CloudSiem20241212
       Models::DeleteVendorResponse deleteVendor(const Models::DeleteVendorRequest &request);
 
       /**
-       * @summary Stops a collection policy.
+       * @summary Stops the ingestion policy.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+       * @description Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param request DisableDataIngestionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -626,10 +623,9 @@ namespace CloudSiem20241212
       Models::DisableDataIngestionResponse disableDataIngestionWithOptions(const Models::DisableDataIngestionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops a collection policy.
+       * @summary Stops the ingestion policy.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+       * @description Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param request DisableDataIngestionRequest
        * @return DisableDataIngestionResponse
@@ -639,7 +635,7 @@ namespace CloudSiem20241212
       /**
        * @summary Starts the access policy.
        *
-       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request EnableDataIngestionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -650,7 +646,7 @@ namespace CloudSiem20241212
       /**
        * @summary Starts the access policy.
        *
-       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request EnableDataIngestionRequest
        * @return EnableDataIngestionResponse
@@ -876,7 +872,7 @@ namespace CloudSiem20241212
       Models::GetDataStorageResponse getDataStorage(const Models::GetDataStorageRequest &request);
 
       /**
-       * @summary Retrieves the count of detection rules.
+       * @summary Retrieves the counts of detection rules.
        *
        * @param request GetDetectionStatisticRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -885,7 +881,7 @@ namespace CloudSiem20241212
       Models::GetDetectionStatisticResponse getDetectionStatisticWithOptions(const Models::GetDetectionStatisticRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the count of detection rules.
+       * @summary Retrieves the counts of detection rules.
        *
        * @param request GetDetectionStatisticRequest
        * @return GetDetectionStatisticResponse
@@ -1006,9 +1002,9 @@ namespace CloudSiem20241212
       Models::GetNormalizationRuleResponse getNormalizationRule(const Models::GetNormalizationRuleRequest &request);
 
       /**
-       * @summary Retrieves the normalization rule version information.
+       * @summary Retrieves the information about a standardization rule version.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request GetNormalizationRuleVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1017,9 +1013,9 @@ namespace CloudSiem20241212
       Models::GetNormalizationRuleVersionResponse getNormalizationRuleVersionWithOptions(const Models::GetNormalizationRuleVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the normalization rule version information.
+       * @summary Retrieves the information about a standardization rule version.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request GetNormalizationRuleVersionRequest
        * @return GetNormalizationRuleVersionResponse
@@ -1199,7 +1195,7 @@ namespace CloudSiem20241212
       /**
        * @summary Queries data ingestion templates.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request ListDataIngestionTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1210,7 +1206,7 @@ namespace CloudSiem20241212
       /**
        * @summary Queries data ingestion templates.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request ListDataIngestionTemplatesRequest
        * @return ListDataIngestionTemplatesResponse
@@ -1258,7 +1254,7 @@ namespace CloudSiem20241212
       Models::ListDataSetRecordsResponse listDataSetRecords(const Models::ListDataSetRecordsRequest &request);
 
       /**
-       * @summary Retrieves a list of datasets.
+       * @summary Retrieves the list of data sets.
        *
        * @param tmpReq ListDataSetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1267,7 +1263,7 @@ namespace CloudSiem20241212
       Models::ListDataSetsResponse listDataSetsWithOptions(const Models::ListDataSetsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of datasets.
+       * @summary Retrieves the list of data sets.
        *
        * @param request ListDataSetsRequest
        * @return ListDataSetsResponse
@@ -1275,10 +1271,9 @@ namespace CloudSiem20241212
       Models::ListDataSetsResponse listDataSets(const Models::ListDataSetsRequest &request);
 
       /**
-       * @summary Queries data source templates.
+       * @summary Queries datasource templates.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param tmpReq ListDataSourceTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1287,10 +1282,9 @@ namespace CloudSiem20241212
       Models::ListDataSourceTemplatesResponse listDataSourceTemplatesWithOptions(const Models::ListDataSourceTemplatesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries data source templates.
+       * @summary Queries datasource templates.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param request ListDataSourceTemplatesRequest
        * @return ListDataSourceTemplatesResponse
@@ -1491,9 +1485,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationRuleCapacitiesResponse listNormalizationRuleCapacities(const Models::ListNormalizationRuleCapacitiesRequest &request);
 
       /**
-       * @summary Retrieves a list of normalization rule versions.
+       * @summary Retrieves the list of normalization rule versions.
        *
-       * @description The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListNormalizationRuleVersionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1502,9 +1496,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationRuleVersionsResponse listNormalizationRuleVersionsWithOptions(const Models::ListNormalizationRuleVersionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of normalization rule versions.
+       * @summary Retrieves the list of normalization rule versions.
        *
-       * @description The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListNormalizationRuleVersionsRequest
        * @return ListNormalizationRuleVersionsResponse
@@ -1577,9 +1571,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationSecurityDomainsResponse listNormalizationSecurityDomains(const Models::ListNormalizationSecurityDomainsRequest &request);
 
       /**
-       * @summary Retrieves a list of products.
+       * @summary List products
        *
-       * @description The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param tmpReq ListProductsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1588,9 +1582,9 @@ namespace CloudSiem20241212
       Models::ListProductsResponse listProductsWithOptions(const Models::ListProductsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of products.
+       * @summary List products
        *
-       * @description The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListProductsRequest
        * @return ListProductsResponse
@@ -1726,10 +1720,9 @@ namespace CloudSiem20241212
       Models::ListUpgradeItemsResponse listUpgradeItems(const Models::ListUpgradeItemsRequest &request);
 
       /**
-       * @summary Retrieves the list of vendors.
+       * @summary Retrieves a list of vendors.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param tmpReq ListVendorsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1738,10 +1731,9 @@ namespace CloudSiem20241212
       Models::ListVendorsResponse listVendorsWithOptions(const Models::ListVendorsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of vendors.
+       * @summary Retrieves a list of vendors.
        *
-       * @description Notifications are subject to frequency and time restrictions.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request ListVendorsRequest
        * @return ListVendorsResponse
@@ -1949,9 +1941,9 @@ namespace CloudSiem20241212
       Models::UpdateDataConnectorResponse updateDataConnector(const Models::UpdateDataConnectorRequest &request);
 
       /**
-       * @summary Updates a data ingestion policy.
+       * @summary Updates the ingestion policy.
        *
-       * @description Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
+       * @description Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param request UpdateDataIngestionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1960,9 +1952,9 @@ namespace CloudSiem20241212
       Models::UpdateDataIngestionResponse updateDataIngestionWithOptions(const Models::UpdateDataIngestionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a data ingestion policy.
+       * @summary Updates the ingestion policy.
        *
-       * @description Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
+       * @description Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
        *
        * @param request UpdateDataIngestionRequest
        * @return UpdateDataIngestionResponse
@@ -1970,9 +1962,9 @@ namespace CloudSiem20241212
       Models::UpdateDataIngestionResponse updateDataIngestion(const Models::UpdateDataIngestionRequest &request);
 
       /**
-       * @summary Updates a data ingestion template.
+       * @summary Updates the data ingestion template.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request UpdateDataIngestionTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1981,9 +1973,9 @@ namespace CloudSiem20241212
       Models::UpdateDataIngestionTemplateResponse updateDataIngestionTemplateWithOptions(const Models::UpdateDataIngestionTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a data ingestion template.
+       * @summary Updates the data ingestion template.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request UpdateDataIngestionTemplateRequest
        * @return UpdateDataIngestionTemplateResponse
@@ -1993,7 +1985,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a dataset.
        *
-       * @description Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request UpdateDataSetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2004,7 +1996,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a dataset.
        *
-       * @description Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request UpdateDataSetRequest
        * @return UpdateDataSetResponse
@@ -2035,7 +2027,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a data source.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDataSourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2046,7 +2038,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a data source.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDataSourceRequest
        * @return UpdateDataSourceResponse
@@ -2056,7 +2048,7 @@ namespace CloudSiem20241212
       /**
        * @summary Modifies a data source template.
        *
-       * @description The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param tmpReq UpdateDataSourceTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2067,7 +2059,7 @@ namespace CloudSiem20241212
       /**
        * @summary Modifies a data source template.
        *
-       * @description The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDataSourceTemplateRequest
        * @return UpdateDataSourceTemplateResponse
@@ -2199,7 +2191,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a product.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateProductRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2210,7 +2202,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a product.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateProductRequest
        * @return UpdateProductResponse

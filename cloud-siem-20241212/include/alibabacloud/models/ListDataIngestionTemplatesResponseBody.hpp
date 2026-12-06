@@ -164,7 +164,7 @@ namespace Models
       // - realtime
       // - scan
       shared_ptr<string> dataIngestionMode_ {};
-      // The data accessed state. Valid values:
+      // The accessed state of data ingestion. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> dataIngestionStatus_ {};
@@ -221,13 +221,13 @@ namespace Models
 
 
   protected:
-    // The list of data ingestion templates.
+    // The data ingestion templates.
     shared_ptr<vector<ListDataIngestionTemplatesResponseBody::DataIngestionTemplates>> dataIngestionTemplates_ {};
-    // The current page number.
+    // The page number.
     shared_ptr<string> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<string> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

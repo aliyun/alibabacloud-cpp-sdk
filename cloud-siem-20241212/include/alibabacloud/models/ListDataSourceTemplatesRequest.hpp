@@ -87,22 +87,22 @@ namespace Models
 
 
   protected:
-    // The list of data source template IDs.
+    // The list of datasource template IDs.
     shared_ptr<vector<string>> dataSourceTemplateIds_ {};
-    // The language of the response. Valid values:
+    // The language of the returned message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
-    // This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.
+    // This parameter is actually required. If it is not provided, the API returns a 400 error (The specified Lang can not be empty.). Valid values include zh and en.
     shared_ptr<string> lang_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<string> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<string> pageSize_ {};
-    // The region where the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: Chinese mainland. Your assets reside in the Chinese mainland.
-    // - ap-southeast-1: Outside China. Your assets reside outside China.
+    // The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located in regions outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the member to which the administrator switches the view.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

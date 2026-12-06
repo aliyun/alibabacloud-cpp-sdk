@@ -38,8 +38,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DetectionRuleOnlineCount, detectionRuleOnlineCount_);
         DARABONBA_PTR_TO_JSON(DetectionRuleTemplateCount, detectionRuleTemplateCount_);
         DARABONBA_PTR_TO_JSON(DetectionRuleTestCount, detectionRuleTestCount_);
+        DARABONBA_PTR_TO_JSON(EntityAggregationRuleCount, entityAggregationRuleCount_);
         DARABONBA_PTR_TO_JSON(GraphComputeRuleCount, graphComputeRuleCount_);
         DARABONBA_PTR_TO_JSON(PassthroughRuleCount, passthroughRuleCount_);
+        DARABONBA_PTR_TO_JSON(ScheduleRuleCount, scheduleRuleCount_);
         DARABONBA_PTR_TO_JSON(WindowRuleCount, windowRuleCount_);
       };
       friend void from_json(const Darabonba::Json& j, DetectionStatistic& obj) { 
@@ -47,8 +49,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(DetectionRuleOnlineCount, detectionRuleOnlineCount_);
         DARABONBA_PTR_FROM_JSON(DetectionRuleTemplateCount, detectionRuleTemplateCount_);
         DARABONBA_PTR_FROM_JSON(DetectionRuleTestCount, detectionRuleTestCount_);
+        DARABONBA_PTR_FROM_JSON(EntityAggregationRuleCount, entityAggregationRuleCount_);
         DARABONBA_PTR_FROM_JSON(GraphComputeRuleCount, graphComputeRuleCount_);
         DARABONBA_PTR_FROM_JSON(PassthroughRuleCount, passthroughRuleCount_);
+        DARABONBA_PTR_FROM_JSON(ScheduleRuleCount, scheduleRuleCount_);
         DARABONBA_PTR_FROM_JSON(WindowRuleCount, windowRuleCount_);
       };
       DetectionStatistic() = default ;
@@ -63,8 +67,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->aiPoweredAggregationRuleCount_ == nullptr
-        && this->detectionRuleOnlineCount_ == nullptr && this->detectionRuleTemplateCount_ == nullptr && this->detectionRuleTestCount_ == nullptr && this->graphComputeRuleCount_ == nullptr && this->passthroughRuleCount_ == nullptr
-        && this->windowRuleCount_ == nullptr; };
+        && this->detectionRuleOnlineCount_ == nullptr && this->detectionRuleTemplateCount_ == nullptr && this->detectionRuleTestCount_ == nullptr && this->entityAggregationRuleCount_ == nullptr && this->graphComputeRuleCount_ == nullptr
+        && this->passthroughRuleCount_ == nullptr && this->scheduleRuleCount_ == nullptr && this->windowRuleCount_ == nullptr; };
       // aiPoweredAggregationRuleCount Field Functions 
       bool hasAiPoweredAggregationRuleCount() const { return this->aiPoweredAggregationRuleCount_ != nullptr;};
       void deleteAiPoweredAggregationRuleCount() { this->aiPoweredAggregationRuleCount_ = nullptr;};
@@ -93,6 +97,13 @@ namespace Models
       inline DetectionStatistic& setDetectionRuleTestCount(int32_t detectionRuleTestCount) { DARABONBA_PTR_SET_VALUE(detectionRuleTestCount_, detectionRuleTestCount) };
 
 
+      // entityAggregationRuleCount Field Functions 
+      bool hasEntityAggregationRuleCount() const { return this->entityAggregationRuleCount_ != nullptr;};
+      void deleteEntityAggregationRuleCount() { this->entityAggregationRuleCount_ = nullptr;};
+      inline int32_t getEntityAggregationRuleCount() const { DARABONBA_PTR_GET_DEFAULT(entityAggregationRuleCount_, 0) };
+      inline DetectionStatistic& setEntityAggregationRuleCount(int32_t entityAggregationRuleCount) { DARABONBA_PTR_SET_VALUE(entityAggregationRuleCount_, entityAggregationRuleCount) };
+
+
       // graphComputeRuleCount Field Functions 
       bool hasGraphComputeRuleCount() const { return this->graphComputeRuleCount_ != nullptr;};
       void deleteGraphComputeRuleCount() { this->graphComputeRuleCount_ = nullptr;};
@@ -105,6 +116,13 @@ namespace Models
       void deletePassthroughRuleCount() { this->passthroughRuleCount_ = nullptr;};
       inline int32_t getPassthroughRuleCount() const { DARABONBA_PTR_GET_DEFAULT(passthroughRuleCount_, 0) };
       inline DetectionStatistic& setPassthroughRuleCount(int32_t passthroughRuleCount) { DARABONBA_PTR_SET_VALUE(passthroughRuleCount_, passthroughRuleCount) };
+
+
+      // scheduleRuleCount Field Functions 
+      bool hasScheduleRuleCount() const { return this->scheduleRuleCount_ != nullptr;};
+      void deleteScheduleRuleCount() { this->scheduleRuleCount_ = nullptr;};
+      inline int32_t getScheduleRuleCount() const { DARABONBA_PTR_GET_DEFAULT(scheduleRuleCount_, 0) };
+      inline DetectionStatistic& setScheduleRuleCount(int32_t scheduleRuleCount) { DARABONBA_PTR_SET_VALUE(scheduleRuleCount_, scheduleRuleCount) };
 
 
       // windowRuleCount Field Functions 
@@ -123,10 +141,14 @@ namespace Models
       shared_ptr<int32_t> detectionRuleTemplateCount_ {};
       // The number of test rules.
       shared_ptr<int32_t> detectionRuleTestCount_ {};
+      // The number of entity aggregation rules.
+      shared_ptr<int32_t> entityAggregationRuleCount_ {};
       // The number of graph computing rules.
       shared_ptr<int32_t> graphComputeRuleCount_ {};
       // The number of alert pass-through rules.
       shared_ptr<int32_t> passthroughRuleCount_ {};
+      // The number of scheduled aggregation rules.
+      shared_ptr<int32_t> scheduleRuleCount_ {};
       // The number of same-type aggregation rules.
       shared_ptr<int32_t> windowRuleCount_ {};
     };
@@ -150,7 +172,7 @@ namespace Models
 
 
   protected:
-    // The detection rule counts.
+    // The counts of detection rules.
     shared_ptr<GetDetectionStatisticResponseBody::DetectionStatistic> detectionStatistic_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

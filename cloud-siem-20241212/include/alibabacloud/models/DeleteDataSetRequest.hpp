@@ -71,8 +71,8 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> dataSetId_ {};
     // The language of the response message. Valid values:
-    // - **zh** (default): Chinese
-    // - **en**: English
+    // - **zh** (default): Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
     // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland.
