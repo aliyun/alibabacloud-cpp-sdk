@@ -117,19 +117,19 @@ namespace Models
 
 
   protected:
-    // The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+    // The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
     shared_ptr<bool> autoRenewal_ {};
-    // The list of instance IDs for which to query the auto-renewal status.
+    // The list of instance IDs for which you want to query the auto-renewal status.
     shared_ptr<vector<string>> instanceIdList_ {};
-    // The maximum number of entries to return per query.
+    // The maximum number of records to return for a single query.
     shared_ptr<int32_t> maxResults_ {};
-    // The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+    // The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
     shared_ptr<string> nextToken_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
     // The maximum number of entries per page. Maximum value: 500. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource type. Valid value: CorePackage (core-hour package).
+    // The resource type. Valid value: CorePackage for core-hour packages.
     shared_ptr<string> resourceType_ {};
     // The list of resource types.
     shared_ptr<vector<string>> resourceTypeList_ {};

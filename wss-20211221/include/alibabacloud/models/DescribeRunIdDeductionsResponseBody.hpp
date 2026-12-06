@@ -185,9 +185,9 @@ namespace Models
 
 
     protected:
-      // The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+      // The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
       shared_ptr<string> agentType_ {};
-      // The end time of the period. The time is in ISO 8601 format and displayed in UTC.
+      // The end time of the period. The time is in ISO 8601 format and UTC time zone.
       shared_ptr<string> endTime_ {};
       // The grouped resource type to which the deduction record belongs.
       shared_ptr<string> groupResourceType_ {};
@@ -195,7 +195,7 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The identifier of the called large language model. This field is used to distinguish the consumption of each model when grouping by model.
       shared_ptr<string> model_ {};
-      // The ID of the credit or package.
+      // The credit or package ID.
       shared_ptr<string> packageId_ {};
       // The resource ID.
       shared_ptr<string> resourceId_ {};
@@ -203,11 +203,11 @@ namespace Models
       shared_ptr<string> resourceType_ {};
       // The unique ID of the run.
       shared_ptr<string> runId_ {};
-      // The start time. The time is in ISO 8601 format and displayed in UTC.
+      // The start time. The time is in ISO 8601 format and UTC time zone.
       shared_ptr<string> startTime_ {};
       // The summary of the large language model call.
       shared_ptr<string> summary_ {};
-      // The usage duration. Unit: seconds. Do not use this field in AI scenarios.
+      // The usage duration. Unit: seconds. Do not use this field for AI scenarios.
       shared_ptr<int64_t> usedTime_ {};
       // The used credits.
       shared_ptr<string> usedTimeDecimal_ {};
@@ -286,19 +286,19 @@ namespace Models
     shared_ptr<vector<DescribeRunIdDeductionsResponseBody::Deductions>> deductions_ {};
     // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
     shared_ptr<string> nextToken_ {};
     // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};
-    // The Settings for the number of entries per page during paging in a paged query.
+    // The paging Settings for the number of entries per page in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The total number of core-hour package deduction details returned.
     shared_ptr<int64_t> totalCount_ {};
-    // The total usage duration. Unit: seconds. Do not use this field in AI scenarios.
+    // The total usage duration. Unit: seconds. Do not use this field for AI scenarios.
     shared_ptr<int64_t> totalUsedTime_ {};
-    // The total used credits that meet the conditions.
+    // The total credits used that meet the specified conditions.
     shared_ptr<string> totalUsedTimeDecimal_ {};
   };
 

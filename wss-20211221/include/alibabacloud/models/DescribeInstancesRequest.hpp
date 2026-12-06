@@ -112,25 +112,25 @@ namespace Models
 
 
   protected:
-    // The list of sold instance IDs, which is used to specify the instances for this operation.
+    // The list of sold instance IDs. This parameter is used to specify the instances for the current operation.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The maximum number of records to return per query.
+    // The maximum number of entries to return per query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+    // The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
     shared_ptr<string> nextToken_ {};
     // Specifies whether to query only instances that are not associated with a business resource ID. Valid values:
     // - true: Queries only unassociated instances.
-    // - false or empty: Does not filter by this condition.
+    // - false or not specified: Does not filter by this condition.
     shared_ptr<bool> noResourceId_ {};
-    // The list of instance property names to be filtered.
+    // The list of instance property names for filtering.
     shared_ptr<vector<string>> propertyKeyList_ {};
     // The list of associated business resource IDs.
     shared_ptr<vector<string>> resourceIds_ {};
-    // The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+    // The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of instance statuses used for filtering. You can use NORMAL, DELETED, PENDING, and EXPIRED. ARCHIVED indicates the historical archived status.
+    // The list of instance statuses for filtering. Valid values: NORMAL, DELETED, PENDING, EXPIRED, and ARCHIVED. ARCHIVED indicates the historical archived status.
     shared_ptr<vector<string>> stateList_ {};
   };
 

@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // A JSON string of the AgentId list. Example: `["agent-1","agent-2"]`.
+    // The JSON string of the agent ID list. Example: `["agent-1","agent-2"]`.
     shared_ptr<vector<string>> agentIds_ {};
     // The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
     shared_ptr<string> agentType_ {};
     // The business type.
     shared_ptr<string> bizType_ {};
-    // The number of entries per page.
+    // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the `nextToken` value from the previous response.
+    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
     shared_ptr<string> nextToken_ {};
   };
 

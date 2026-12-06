@@ -46,8 +46,10 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const CallDetails& obj) { 
         DARABONBA_PTR_TO_JSON(AgentType, agentType_);
+        DARABONBA_PTR_TO_JSON(BatchId, batchId_);
         DARABONBA_PTR_TO_JSON(CallStatus, callStatus_);
         DARABONBA_PTR_TO_JSON(CallTime, callTime_);
+        DARABONBA_PTR_TO_JSON(CallType, callType_);
         DARABONBA_PTR_TO_JSON(FirstTokenLatencyMs, firstTokenLatencyMs_);
         DARABONBA_PTR_TO_JSON(GatewayRegion, gatewayRegion_);
         DARABONBA_PTR_TO_JSON(HttpStatusCode, httpStatusCode_);
@@ -57,12 +59,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Points, points_);
         DARABONBA_PTR_TO_JSON(PointsBreakdown, pointsBreakdown_);
         DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+        DARABONBA_PTR_TO_JSON(UpstreamRequestId, upstreamRequestId_);
         DARABONBA_PTR_TO_JSON(WyId, wyId_);
       };
       friend void from_json(const Darabonba::Json& j, CallDetails& obj) { 
         DARABONBA_PTR_FROM_JSON(AgentType, agentType_);
+        DARABONBA_PTR_FROM_JSON(BatchId, batchId_);
         DARABONBA_PTR_FROM_JSON(CallStatus, callStatus_);
         DARABONBA_PTR_FROM_JSON(CallTime, callTime_);
+        DARABONBA_PTR_FROM_JSON(CallType, callType_);
         DARABONBA_PTR_FROM_JSON(FirstTokenLatencyMs, firstTokenLatencyMs_);
         DARABONBA_PTR_FROM_JSON(GatewayRegion, gatewayRegion_);
         DARABONBA_PTR_FROM_JSON(HttpStatusCode, httpStatusCode_);
@@ -72,6 +77,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Points, points_);
         DARABONBA_PTR_FROM_JSON(PointsBreakdown, pointsBreakdown_);
         DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+        DARABONBA_PTR_FROM_JSON(UpstreamRequestId, upstreamRequestId_);
         DARABONBA_PTR_FROM_JSON(WyId, wyId_);
       };
       CallDetails() = default ;
@@ -163,14 +169,21 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->agentType_ == nullptr
-        && this->callStatus_ == nullptr && this->callTime_ == nullptr && this->firstTokenLatencyMs_ == nullptr && this->gatewayRegion_ == nullptr && this->httpStatusCode_ == nullptr
-        && this->inputToken_ == nullptr && this->instanceId_ == nullptr && this->model_ == nullptr && this->points_ == nullptr && this->pointsBreakdown_ == nullptr
-        && this->requestId_ == nullptr && this->wyId_ == nullptr; };
+        && this->batchId_ == nullptr && this->callStatus_ == nullptr && this->callTime_ == nullptr && this->callType_ == nullptr && this->firstTokenLatencyMs_ == nullptr
+        && this->gatewayRegion_ == nullptr && this->httpStatusCode_ == nullptr && this->inputToken_ == nullptr && this->instanceId_ == nullptr && this->model_ == nullptr
+        && this->points_ == nullptr && this->pointsBreakdown_ == nullptr && this->requestId_ == nullptr && this->upstreamRequestId_ == nullptr && this->wyId_ == nullptr; };
       // agentType Field Functions 
       bool hasAgentType() const { return this->agentType_ != nullptr;};
       void deleteAgentType() { this->agentType_ = nullptr;};
       inline string getAgentType() const { DARABONBA_PTR_GET_DEFAULT(agentType_, "") };
       inline CallDetails& setAgentType(string agentType) { DARABONBA_PTR_SET_VALUE(agentType_, agentType) };
+
+
+      // batchId Field Functions 
+      bool hasBatchId() const { return this->batchId_ != nullptr;};
+      void deleteBatchId() { this->batchId_ = nullptr;};
+      inline string getBatchId() const { DARABONBA_PTR_GET_DEFAULT(batchId_, "") };
+      inline CallDetails& setBatchId(string batchId) { DARABONBA_PTR_SET_VALUE(batchId_, batchId) };
 
 
       // callStatus Field Functions 
@@ -185,6 +198,13 @@ namespace Models
       void deleteCallTime() { this->callTime_ = nullptr;};
       inline string getCallTime() const { DARABONBA_PTR_GET_DEFAULT(callTime_, "") };
       inline CallDetails& setCallTime(string callTime) { DARABONBA_PTR_SET_VALUE(callTime_, callTime) };
+
+
+      // callType Field Functions 
+      bool hasCallType() const { return this->callType_ != nullptr;};
+      void deleteCallType() { this->callType_ = nullptr;};
+      inline string getCallType() const { DARABONBA_PTR_GET_DEFAULT(callType_, "") };
+      inline CallDetails& setCallType(string callType) { DARABONBA_PTR_SET_VALUE(callType_, callType) };
 
 
       // firstTokenLatencyMs Field Functions 
@@ -252,6 +272,13 @@ namespace Models
       inline CallDetails& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+      // upstreamRequestId Field Functions 
+      bool hasUpstreamRequestId() const { return this->upstreamRequestId_ != nullptr;};
+      void deleteUpstreamRequestId() { this->upstreamRequestId_ = nullptr;};
+      inline string getUpstreamRequestId() const { DARABONBA_PTR_GET_DEFAULT(upstreamRequestId_, "") };
+      inline CallDetails& setUpstreamRequestId(string upstreamRequestId) { DARABONBA_PTR_SET_VALUE(upstreamRequestId_, upstreamRequestId) };
+
+
       // wyId Field Functions 
       bool hasWyId() const { return this->wyId_ != nullptr;};
       void deleteWyId() { this->wyId_ = nullptr;};
@@ -262,29 +289,39 @@ namespace Models
     protected:
       // The product or agent type associated with the invocation, which retains the original value from the deduction record. If no match is found or the query fails, this parameter is not returned.
       shared_ptr<string> agentType_ {};
-      // The invocation status. Valid values: SUCCESS (successful, HTTP 2xx), RATE_LIMITED (throttled, HTTP 429), TIMEOUT (timed out, HTTP 504), and FAILED (other failure statuses).
+      // The ID of the batch task to which the invocation belongs. Multiple sub-requests under the same task share the same BatchId.
+      shared_ptr<string> batchId_ {};
+      // The invocation status. Valid values:
+      // - SUCCESS: The invocation is successful (HTTP 2xx).
+      // - RATE_LIMITED: The invocation is throttled (429).
+      // - TIMEOUT: The invocation times out (504).
+      // - FAILED: The invocation fails due to other reasons.
       shared_ptr<string> callStatus_ {};
-      // The time of the model invocation log, in ISO 8601 format and UTC+08:00 time zone.
+      // The time of the model invocation log, in the ISO 8601 standard and UTC+08:00 time zone.
       shared_ptr<string> callTime_ {};
-      // The latency of the first token, in milliseconds. If the invocation fails or no first token data exists, this parameter is empty.
+      // The source type of the invocation. This is not the success or failure status.
+      shared_ptr<string> callType_ {};
+      // The latency of the first token, in milliseconds. If the invocation fails or no first token data is available, this parameter is empty.
       shared_ptr<int64_t> firstTokenLatencyMs_ {};
       // The actual data region of the invocation log.
       shared_ptr<string> gatewayRegion_ {};
       // The HTTP status code returned by the AI gateway.
       shared_ptr<int32_t> httpStatusCode_ {};
-      // The number of original input tokens. If no valid data exists, this parameter is empty.
+      // The number of original input tokens. If no valid data is available, this parameter is empty.
       shared_ptr<int64_t> inputToken_ {};
       // The instance ID of the product associated with the model invocation.
       shared_ptr<string> instanceId_ {};
       // The ID of the actually invoked model. If the actual model is missing, the requested model is used as a fallback.
       shared_ptr<string> model_ {};
-      // The actual deducted points matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.
+      // The actual deducted points that are matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.
       shared_ptr<string> points_ {};
-      // The point breakdown of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point types are returned. The sum of the five point types equals Points, and a true zero value is returned as the string 0.
+      // The point composition of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point items are returned. The sum of the five items equals Points, and a true zero value is returned as the string 0.
       shared_ptr<CallDetails::PointsBreakdown> pointsBreakdown_ {};
-      // The request ID of the AI gateway invocation, which is different from the request ID of the outer API operation.
+      // The request ID of the AI gateway invocation. This ID is different from the request ID of the outer API operation.
       shared_ptr<string> requestId_ {};
-      // The ID of the user who initiated the model invocation. If no valid data exists, this parameter is empty.
+      // The upstream request ID of a single sub-request, which corresponds to response.request_id in the batch result file. This ID is used to associate results and troubleshoot upstream issues.
+      shared_ptr<string> upstreamRequestId_ {};
+      // The ID of the user who initiated the model invocation. If no valid data is available, this parameter is empty.
       shared_ptr<string> wyId_ {};
     };
 
@@ -343,15 +380,15 @@ namespace Models
 
 
   protected:
-    // The list of AI invocation details on the current page. If no records exist, an empty array is returned.
+    // The list of AI invocation details on the current page. If no records are found, an empty array is returned.
     shared_ptr<vector<DescribeAICallDetailsResponseBody::CallDetails>> callDetails_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The actual end time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.
+    // The actual end time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.
     shared_ptr<string> queryEndTime_ {};
-    // The actual start time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.
+    // The actual start time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.
     shared_ptr<string> queryStartTime_ {};
     // The request ID of the current API operation, which is used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

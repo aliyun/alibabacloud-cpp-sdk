@@ -76,9 +76,9 @@ namespace Models
 
 
     protected:
-      // The base time in the YYYY-MM-DD format.
+      // The base time. The format is YYYY-MM-DD.
       shared_ptr<string> baseTime_ {};
-      // The time period unit. For more information, see the `PeriodUnit` enumeration.
+      // The unit of the time period. For more information, see the PeriodUnit enum.
       shared_ptr<string> periodUnit_ {};
     };
 
@@ -126,15 +126,15 @@ namespace Models
 
 
   protected:
-    // The end time of the query. UNIX timestamp, in milliseconds.
+    // The end time of the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The list of instance IDs in JSON array format.
+    // The list of instance IDs. The value is a JSON array.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The list of time periods in JSON array format. Each element is a `PeriodParam` object.
+    // The list of time periods. The value is a JSON array, and each element is a PeriodParam object.
     shared_ptr<vector<DescribeDeductionStatisticRequest::Periods>> periods_ {};
-    // The list of resource types in JSON array format.
+    // The list of resource types. The value is a JSON array.
     shared_ptr<vector<string>> resourceTypes_ {};
-    // The start time of the query. UNIX timestamp, in milliseconds.
+    // The start time of the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
   };
 

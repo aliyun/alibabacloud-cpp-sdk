@@ -102,7 +102,7 @@ namespace Models
 
 
       protected:
-        // **The consumption duration, in seconds.**
+        // **The consumption duration in seconds.**
         shared_ptr<int64_t> consumeSecond_ {};
         // **The time period.**
         shared_ptr<string> period_ {};
@@ -157,9 +157,9 @@ namespace Models
 
 
       protected:
-        // The consumption duration, in seconds.
+        // The consumption duration in seconds.
         shared_ptr<int64_t> consumeSecond_ {};
-        // The deduction date in the YYYY-MM-DD format.
+        // The deduction date. The format is YYYY-MM-DD.
         shared_ptr<string> deductionDate_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
@@ -315,25 +315,25 @@ namespace Models
       protected:
         // The Alibaba Cloud UID.
         shared_ptr<int64_t> aliUid_ {};
-        // The creation time in the YYYY-MM-DD HH:mm:ss format.
+        // The creation time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
-        // The end time in the YYYY-MM-DD HH:mm:ss format.
+        // The end time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> endTime_ {};
-        // The expiration time in the YYYY-MM-DD HH:mm:ss format.
+        // The expiration time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> expiredTime_ {};
         // The group ID.
         shared_ptr<string> groupId_ {};
         // The group resource type.
         shared_ptr<string> groupResourceType_ {};
-        // Indicates whether LingXiao is excluded.
+        // Specifies whether Lingxiao is not used.
         shared_ptr<bool> noLx_ {};
-        // The source when LingXiao is excluded.
+        // The source when Lingxiao is not used.
         shared_ptr<string> noLxSource_ {};
         // The resource ID.
         shared_ptr<string> resourceId_ {};
         // The group resource type.
         shared_ptr<string> resourceType_ {};
-        // The start time in the YYYY-MM-DD HH:mm:ss format.
+        // The start time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> startTime_ {};
         // The status.
         shared_ptr<string> status_ {};
@@ -373,11 +373,11 @@ namespace Models
 
 
     protected:
-      // **The list of available core-hour package resources.**
+      // **The active core-hour package resources.**
       shared_ptr<vector<Data::AvailableCorePackages>> availableCorePackages_ {};
-      // The deduction details.
+      // The details of the deduction data.
       shared_ptr<vector<Data::Deductions>> deductions_ {};
-      // **The list of usage records.**
+      // **The usage list.**
       shared_ptr<vector<Data::Usages>> usages_ {};
     };
 

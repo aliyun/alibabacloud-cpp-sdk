@@ -79,7 +79,7 @@ namespace Models
     // - JzYearlyOwn: Jz annual exclusive.
     shared_ptr<string> sceneType_ {};
     // The usage type. Valid values:
-    // - User: Returns the used amount, remaining amount, and consumption trend of the user\\"s currently active credit packages.
+    // - User: Returns the used amount, remaining amount, and consumption trend of the user\"s currently active credit packages.
     // - CreditPackage: Requires CreditPackageId. Returns the total amount and remaining amount of the specified credit package.
     // - Agent: Requires AgentId. Returns the cumulative credit usage, cumulative allocated quota, and the percentage of both.
     // - EndUser: Requires the Wuying ID. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.

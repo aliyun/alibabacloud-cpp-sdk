@@ -115,7 +115,7 @@ namespace Models
       protected:
         // The instance property name.
         shared_ptr<string> key_ {};
-        // The instance property value, which corresponds to the Key in the same entry.
+        // The instance property value. This value corresponds to the Key in the same item.
         shared_ptr<string> value_ {};
       };
 
@@ -202,21 +202,21 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID to which the resource belongs.
+      // The ID of the Alibaba Cloud account to which the resource belongs.
       shared_ptr<int64_t> aliUid_ {};
-      // The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+      // The expiration time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> expiredTime_ {};
-      // The sold instance ID, which is used to identify the purchased instance.
+      // The sold instance ID. This parameter is used to identify the purchased instance.
       shared_ptr<string> instanceId_ {};
-      // The instance type identifier.
+      // The instance specification identifier.
       shared_ptr<string> instanceType_ {};
       // The list of instance properties. Each item contains the property name Key and the property value Value.
       shared_ptr<vector<Instances::PropertyList>> propertyList_ {};
-      // The associated business resource ID, which is used to distinguish from the sold instance ID.
+      // The associated business resource ID. This parameter is used to distinguish from the sold instance ID.
       shared_ptr<string> resourceId_ {};
-      // The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+      // The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
       shared_ptr<string> resourceType_ {};
-      // The effective time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+      // The effective time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> startTime_ {};
       // The instance status. Valid values:
       // - NORMAL: Normal.
@@ -225,9 +225,9 @@ namespace Models
       // - EXPIRED: Expired.
       // - ARCHIVED: Historical archived status.
       shared_ptr<string> state_ {};
-      // The total metering quota included in the instance, using the same unit as UsedTime. A CorePackage core-hour package is metered in core-seconds. For example, 360000 indicates 100 core-hours.
+      // The total metering quota of the instance. The unit is the same as that of UsedTime. CorePackage (core-hour package) is metered in core-seconds. For example, 360000 indicates 100 core-hours.
       shared_ptr<int32_t> totalTime_ {};
-      // The consumed metering quota of the instance. For a CorePackage core-hour package, the unit is core-seconds. Divide by 3600 to convert to core-hours. For other resource types, read according to the corresponding metering criteria.
+      // The consumed metering quota of the instance. For CorePackage (core-hour package), the unit is core-seconds. Divide the value by 3600 to convert it to core-hours. For other resource types, read the value based on the corresponding metering standard.
       shared_ptr<int32_t> usedTime_ {};
     };
 
@@ -264,13 +264,13 @@ namespace Models
 
 
   protected:
-    // The list of sold instances that meet the query conditions.
+    // The list of sold instances that match the query conditions.
     shared_ptr<vector<DescribeInstancesResponseBody::Instances>> instances_ {};
-    // The maximum number of records to return per query.
+    // The maximum number of entries to return per query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+    // The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request, which can be used to troubleshoot call issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

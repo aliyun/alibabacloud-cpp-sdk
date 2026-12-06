@@ -310,7 +310,7 @@ namespace Models
       shared_ptr<string> deductionRequestId_ {};
       // The deduction types.
       shared_ptr<string> deductionType_ {};
-      // The Cloud Desktop ID.
+      // The cloud desktop ID.
       shared_ptr<string> desktopId_ {};
       // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
@@ -324,15 +324,15 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The status of the core-hour package.
       shared_ptr<string> instanceState_ {};
-      // The instance specifications for the deduction.
+      // The instance specifications of the deduction.
       shared_ptr<string> instanceType_ {};
-      // The memory. Unit: MB.
+      // The memory size. Unit: MB.
       shared_ptr<int64_t> memory_ {};
       // The model.
       shared_ptr<string> model_ {};
       // The operating system type of the cloud desktop.
       shared_ptr<string> osType_ {};
-      // The ID of the credit package.
+      // The credit package ID.
       shared_ptr<string> packageId_ {};
       // The region ID of the cloud desktop.
       shared_ptr<string> regionId_ {};
@@ -350,9 +350,9 @@ namespace Models
       shared_ptr<float> usedCoreTime_ {};
       // The usage duration. Unit: seconds.
       shared_ptr<int64_t> usedTime_ {};
-      // The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.
+      // The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.
       shared_ptr<string> usedTimeDecimal_ {};
-      // The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
+      // The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
       shared_ptr<int64_t> usedTimeWithScale_ {};
     };
 
@@ -422,17 +422,17 @@ namespace Models
     shared_ptr<vector<DescribePackageDeductionsResponseBody::Deductions>> deductions_ {};
     // The current page number.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of entries per page in the Settings for paging during a paged query.
+    // The number of entries per page in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of core-hour package deduction details queried.
+    // The total number of deduction details of the core-hour package.
     shared_ptr<int64_t> totalCount_ {};
-    // The total deducted core-hours.
+    // The total number of deducted core-hours.
     shared_ptr<float> totalUsedCoreTime_ {};
     // The total usage duration.
     shared_ptr<int64_t> totalUsedTime_ {};
-    // The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
+    // The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
     shared_ptr<string> totalUsedTimeDecimal_ {};
   };
 

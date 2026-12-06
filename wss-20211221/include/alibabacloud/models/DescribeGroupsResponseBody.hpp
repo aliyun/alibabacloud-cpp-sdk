@@ -173,7 +173,7 @@ namespace Models
         protected:
           // The list of contact group names.
           shared_ptr<vector<string>> contactGroupNames_ {};
-          // The last trigger time.
+          // The last time the alert was triggered.
           shared_ptr<string> lastTriggeredAt_ {};
           // The percentage of the quota alert threshold.
           shared_ptr<int32_t> thresholdPercent_ {};
@@ -315,7 +315,7 @@ namespace Models
       protected:
         // The Alibaba Cloud user ID.
         shared_ptr<int64_t> aliUid_ {};
-        // The expiration time. The time is in ISO 8601 format and the UTC time zone.
+        // The expiration time in ISO 8601 format in the UTC time zone.
         shared_ptr<string> expiredTime_ {};
         // Specifies whether the instance is on a free trial.
         shared_ptr<bool> freeTrial_ {};
@@ -323,19 +323,19 @@ namespace Models
         shared_ptr<string> groupResourceType_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The purchase period.
+        // The purchase cycle.
         shared_ptr<int32_t> period_ {};
-        // The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> periodEndTime_ {};
-        // The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> periodStartTime_ {};
-        // The period unit.
+        // The cycle unit.
         shared_ptr<string> periodUnit_ {};
         // Specifies whether priority deduction is enabled.
         shared_ptr<bool> priorityDeduction_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The start time. The time is in ISO 8601 format and the UTC time zone.
+        // The start time in ISO 8601 format in the UTC time zone.
         shared_ptr<string> startTime_ {};
         // The state.
         shared_ptr<string> state_ {};

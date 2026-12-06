@@ -297,7 +297,7 @@ namespace Models
 
 
   protected:
-    // The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+    // The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
     shared_ptr<string> agentType_ {};
     // The list of agent types.
     shared_ptr<vector<string>> agentTypes_ {};
@@ -307,7 +307,7 @@ namespace Models
     shared_ptr<string> bizType_ {};
     // The consumption WyId.
     shared_ptr<string> consumeWyId_ {};
-    // The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.
+    // The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.
     shared_ptr<vector<string>> consumeWyIds_ {};
     // The request ID.
     shared_ptr<string> deductionRequestId_ {};
@@ -315,7 +315,7 @@ namespace Models
     shared_ptr<vector<string>> deductionTypes_ {};
     // The end time of the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.
+    // The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.
     shared_ptr<vector<string>> groupByFields_ {};
     // The list of grouped resource types.
     shared_ptr<vector<string>> groupResourceTypes_ {};
@@ -325,19 +325,19 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The instance ID type. Do not specify this parameter for non-knowledge base scenarios.
     shared_ptr<string> instanceIdType_ {};
-    // The list of cloud computer IDs. If this field is specified, the PackageIds field is required.
+    // The list of cloud computer IDs. If this field is specified, the `PackageIds` field is required.
     shared_ptr<vector<string>> instanceIds_ {};
     // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
     // The model name.
     shared_ptr<string> model_ {};
-    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
     shared_ptr<string> nextToken_ {};
     // The list of core-hour package IDs in JSON format.
     shared_ptr<vector<string>> packageIds_ {};
     // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};
-    // The Settings for the number of entries per page during paging in a paged query.
+    // The paging Settings for the number of entries per page in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The resource type.
     shared_ptr<string> resourceType_ {};

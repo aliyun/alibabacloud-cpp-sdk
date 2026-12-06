@@ -135,9 +135,9 @@ namespace Models
         //    - Linux
         // - RootDiskSize (GiB): 80
         // - RootDiskCategory: [Enum] 
-        //    - cloud_efficiency (ultra cloud disk)
-        //    - cloud_auto (ESSD AutoPL cloud disk)
-        //    - cloud_essd (enhanced standard SSD, supported only by specific instance types)
+        //    - cloud_efficiency (Ultra cloud disk)
+        //    - cloud_auto (Auto cloud disk)
+        //    - cloud_essd (Enhanced standard SSD, supported only by specific instance types)
         // - RootPerformanceLevel: [Enum] 
         //    - PL0
         //    - PL1
@@ -261,24 +261,24 @@ namespace Models
       shared_ptr<bool> buyChange_ {};
       // The product modules.
       shared_ptr<vector<OrderItems::Components>> components_ {};
-      // The list of instance IDs.
+      // The instance IDs.
       shared_ptr<vector<string>> instanceIds_ {};
       // The callback URL after the order is paid. Specify the URL to receive the payment result based on your business requirements.
       shared_ptr<string> paidCallBackUrl_ {};
       // The subscription period. Valid values:
       // 
-      // - If `PeriodUnit` is set to `Year`, valid values are 1, 2, 3, and 5.
+      // - When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.
       // 
-      // - If `PeriodUnit` is set to `Month`, valid values are 1, 2, 3, and 6.
+      // - When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
       shared_ptr<int32_t> period_ {};
-      // The unit of the subscription period for the subscription instance.
+      // The unit of the subscription period for subscription instances.
       // 
       // > This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.
       shared_ptr<string> periodUnit_ {};
-      // The ID of the promotion.
+      // The promotion ID.
       shared_ptr<string> promotionId_ {};
-      // The list of resource IDs.
-      // > For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to `create`.
+      // The resource IDs.
+      // > For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.
       shared_ptr<vector<string>> resourceIds_ {};
       // The resource type.
       // > This parameter is case-sensitive. Make sure that the spelling is correct.

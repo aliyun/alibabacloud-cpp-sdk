@@ -94,7 +94,7 @@ namespace Models
       protected:
         // The description of the promotion rule.
         shared_ptr<string> description_ {};
-        // The pricing rule ID. The value is an integer.
+        // The ID of the pricing rule. The value is an integer.
         shared_ptr<int64_t> ruleId_ {};
       };
 
@@ -251,7 +251,7 @@ namespace Models
 
 
         protected:
-          // The promotion activity ID.
+          // The ID of the promotion activity.
           shared_ptr<string> activityId_ {};
           // Indicates whether the promotion activity is in effect.
           shared_ptr<bool> effective_ {};
@@ -259,17 +259,17 @@ namespace Models
           shared_ptr<string> endTimestamp_ {};
           // The description of the promotion rule.
           shared_ptr<string> optionCode_ {};
-          // The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.
+          // The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.
           shared_ptr<string> priceBreakReduceValue_ {};
-          // The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.
+          // The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.
           shared_ptr<string> priceBreakThreshold_ {};
-          // The description of the promotion.
+          // The description of the promotion information.
           shared_ptr<string> promotionDesc_ {};
-          // The promotion ID.
+          // The ID of the promotion activity.
           shared_ptr<string> promotionId_ {};
-          // The promotion name.
+          // The name of the promotion activity.
           shared_ptr<string> promotionName_ {};
-          // Indicates whether the promotion is selected.
+          // Indicates whether the promotion activity is selected.
           shared_ptr<bool> selected_ {};
           // The start time of the promotion activity. The value is a UNIX timestamp in milliseconds.
           shared_ptr<string> startTimestamp_ {};
@@ -369,7 +369,7 @@ namespace Models
             shared_ptr<float> originalPrice_ {};
             // The resource type.
             shared_ptr<string> resourceType_ {};
-            // The savings plan recommended price.
+            // The recommended price of the savings plan.
             shared_ptr<float> savingPlanRecommendPrice_ {};
             // The actual payment price. The value is the original price minus the discount.
             shared_ptr<float> tradePrice_ {};
@@ -461,15 +461,15 @@ namespace Models
           protected:
             // The discounted price.
             shared_ptr<float> discountPrice_ {};
-            // The module code.
+            // The code of the module.
             shared_ptr<string> moduleCode_ {};
-            // The module name.
+            // The name of the module.
             shared_ptr<string> moduleName_ {};
-            // The module value.
+            // The value of the module.
             shared_ptr<string> moduleValue_ {};
             // The original price.
             shared_ptr<float> originalPrice_ {};
-            // The savings plan discount price.
+            // The discount price of the savings plan.
             shared_ptr<float> savingPlanDiscountPrice_ {};
             // The actual payment price. The value is the original price minus the discount.
             shared_ptr<float> tradePrice_ {};
@@ -577,7 +577,7 @@ namespace Models
 
 
       protected:
-        // The currency unit. CNY for the China site. USD for the international site.
+        // The currency unit. CNY for the Chinese site and USD for the international site.
         shared_ptr<string> currency_ {};
         // The discounted price.
         shared_ptr<float> discountPrice_ {};

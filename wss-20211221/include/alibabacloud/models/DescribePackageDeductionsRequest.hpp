@@ -255,9 +255,9 @@ namespace Models
     shared_ptr<vector<string>> agentTypes_ {};
     // The business type.
     shared_ptr<string> bizType_ {};
-    // The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+    // The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
     shared_ptr<string> consumeWyId_ {};
-    // The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+    // The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
     shared_ptr<vector<string>> consumeWyIds_ {};
     // The request ID.
     shared_ptr<string> deductionRequestId_ {};
@@ -265,13 +265,13 @@ namespace Models
     shared_ptr<vector<string>> deductionTypes_ {};
     // The end time of the query. The time is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The list of resource group types.
+    // The list of group resource types.
     shared_ptr<vector<string>> groupResourceTypes_ {};
     // The instance ID, such as ecd-xxx.
     shared_ptr<string> instanceId_ {};
     // The instance ID type.
     shared_ptr<string> instanceIdType_ {};
-    // The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.
+    // The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.
     shared_ptr<vector<string>> instanceIds_ {};
     // The model name.
     shared_ptr<string> model_ {};
@@ -279,7 +279,7 @@ namespace Models
     shared_ptr<vector<string>> packageIds_ {};
     // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};
-    // The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.
+    // The number of entries per page in the paging settings for a paged query. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The resource type.
     shared_ptr<string> resourceType_ {};
@@ -291,7 +291,7 @@ namespace Models
     shared_ptr<vector<string>> runIdList_ {};
     // The start time of the query. The time is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+    // The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
     shared_ptr<string> wyId_ {};
   };
 

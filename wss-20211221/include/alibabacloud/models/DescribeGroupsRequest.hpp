@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The end time of the period.
+    // The end time of the cycle. Use a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The list of group resource types.
     shared_ptr<vector<string>> groupResourceTypes_ {};
@@ -146,11 +146,13 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<vector<string>> resourceIds_ {};
-    // The start time of the period.
+    // The start time of the cycle. Use a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // The list of states.
     shared_ptr<vector<string>> states_ {};
-    // The effective period used for the query.
+    // Specifies whether to query by the effective cycle of the resource. Valid values:
+    // - true: Uses StartTime and EndTime to filter the start time of the cycle.
+    // - false: Filters the creation time.
     shared_ptr<bool> timeUsingPeriod_ {};
   };
 

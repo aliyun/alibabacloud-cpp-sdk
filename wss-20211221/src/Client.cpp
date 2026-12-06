@@ -41,11 +41,11 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.
+ * @summary Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.
  *
- * @description <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace before you call this operation.
- * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace before you call this operation.
- * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
+ * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace.
+ * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
  *
  * @param tmpReq CreateMultiOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -98,11 +98,11 @@ CreateMultiOrderResponse Client::createMultiOrderWithOptions(const CreateMultiOr
 }
 
 /**
- * @summary Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.
+ * @summary Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.
  *
- * @description <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace before you call this operation.
- * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace before you call this operation.
- * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
+ * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace.
+ * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
  *
  * @param request CreateMultiOrderRequest
  * @return CreateMultiOrderResponse
@@ -113,17 +113,17 @@ CreateMultiOrderResponse Client::createMultiOrder(const CreateMultiOrderRequest 
 }
 
 /**
- * @summary Performs a paging query for AI model invocation records based on specified conditions.
+ * @summary Performs a paging query for AI model invocation records that meet specified conditions.
  *
  * @description ## Request description
- * - This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.
- * - You can filter results by model invocation request ID, requested model, and user ID.
- * - Query results are returned in descending order of invocation time.
- * - By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.
- * - You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.
- * - The product of PageNumber and PageSize cannot exceed 1,000,000.
- * - If BizType is not specified, the default value is Enterprise Edition.
- * - If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.
+ * - This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.
+ * - You can filter the results by model invocation request ID, requested model, and user ID.
+ * - Paging query results are returned in descending order of invocation time.
+ * - By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.
+ * - The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.
+ * - The product of `PageNumber` and `PageSize` cannot exceed 1,000,000.
+ * - If `BizType` is not specified, the default value is Enterprise Edition.
+ * - If `GatewayRegion` is not specified, the default value is Shanghai for the China site and Singapore for the international site.
  *
  * @param request DescribeAICallDetailsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -186,17 +186,17 @@ DescribeAICallDetailsResponse Client::describeAICallDetailsWithOptions(const Des
 }
 
 /**
- * @summary Performs a paging query for AI model invocation records based on specified conditions.
+ * @summary Performs a paging query for AI model invocation records that meet specified conditions.
  *
  * @description ## Request description
- * - This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.
- * - You can filter results by model invocation request ID, requested model, and user ID.
- * - Query results are returned in descending order of invocation time.
- * - By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.
- * - You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.
- * - The product of PageNumber and PageSize cannot exceed 1,000,000.
- * - If BizType is not specified, the default value is Enterprise Edition.
- * - If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.
+ * - This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.
+ * - You can filter the results by model invocation request ID, requested model, and user ID.
+ * - Paging query results are returned in descending order of invocation time.
+ * - By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.
+ * - The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.
+ * - The product of `PageNumber` and `PageSize` cannot exceed 1,000,000.
+ * - If `BizType` is not specified, the default value is Enterprise Edition.
+ * - If `GatewayRegion` is not specified, the default value is Shanghai for the China site and Singapore for the international site.
  *
  * @param request DescribeAICallDetailsRequest
  * @return DescribeAICallDetailsResponse
@@ -207,14 +207,14 @@ DescribeAICallDetailsResponse Client::describeAICallDetails(const DescribeAICall
 }
 
 /**
- * @summary Queries the list of agents and usage summary information under the current username.
+ * @summary Queries the list of agents and usage summary information for the current user.
  *
- * @description ## Operation description
- * - **Paging**: Use the `NextToken` and `MaxResults` parameters for paging. Set `NextToken` to an empty character string for the first request.
- * - **Filtering**: Use the `AgentType` and `AgentIds` parameters to filter the returned agent list.
- * - **Status filtering**: Use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
- * - **Sorting**: Results are sorted by `id` in ascending order by default.
- * - **Additional parameter for anonymous edition**: The `FillInstance` parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.
+ * @description ## Request description
+ * - **Paging support**: Paging is implemented by using the `NextToken` and `MaxResults` parameters. For the first request, set `NextToken` to an empty string.
+ * - **Filter conditions**: You can use the `AgentType` and `AgentIds` parameters to filter the returned list of agents.
+ * - **Status filtering**: You can use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
+ * - **Sorting**: By default, the results are sorted in ascending order by `id`.
+ * - **Additional parameters for the anonymous version**: The `FillInstance` parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.
  *
  * @param request DescribeCreditPackageAgentsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -261,14 +261,14 @@ DescribeCreditPackageAgentsResponse Client::describeCreditPackageAgentsWithOptio
 }
 
 /**
- * @summary Queries the list of agents and usage summary information under the current username.
+ * @summary Queries the list of agents and usage summary information for the current user.
  *
- * @description ## Operation description
- * - **Paging**: Use the `NextToken` and `MaxResults` parameters for paging. Set `NextToken` to an empty character string for the first request.
- * - **Filtering**: Use the `AgentType` and `AgentIds` parameters to filter the returned agent list.
- * - **Status filtering**: Use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
- * - **Sorting**: Results are sorted by `id` in ascending order by default.
- * - **Additional parameter for anonymous edition**: The `FillInstance` parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.
+ * @description ## Request description
+ * - **Paging support**: Paging is implemented by using the `NextToken` and `MaxResults` parameters. For the first request, set `NextToken` to an empty string.
+ * - **Filter conditions**: You can use the `AgentType` and `AgentIds` parameters to filter the returned list of agents.
+ * - **Status filtering**: You can use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
+ * - **Sorting**: By default, the results are sorted in ascending order by `id`.
+ * - **Additional parameters for the anonymous version**: The `FillInstance` parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.
  *
  * @param request DescribeCreditPackageAgentsRequest
  * @return DescribeCreditPackageAgentsResponse
@@ -357,15 +357,15 @@ DescribeCreditUsageInfoResponse Client::describeCreditUsageInfo(const DescribeCr
 }
 
 /**
- * @summary Retrieves resource deduction and usage statistics based on specified conditions.
+ * @summary Retrieves statistics on resource deductions and usage under specified conditions.
  *
  * @description ## Request description
- * - This operation supports GET and POST methods.
- * - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
- * - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
- * - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
- * - Pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which control the number and pagination of returned results.
- * - If the `resourceTypes` parameter contains invalid values or the `periods` parameter fails JSON parsing, a `SalesClientException` exception is thrown.
+ * - This operation supports the GET and POST methods.
+ * - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
+ * - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
+ * - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
+ * - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
+ * - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
  *
  * @param request DescribeDeductionStatisticRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -412,15 +412,15 @@ DescribeDeductionStatisticResponse Client::describeDeductionStatisticWithOptions
 }
 
 /**
- * @summary Retrieves resource deduction and usage statistics based on specified conditions.
+ * @summary Retrieves statistics on resource deductions and usage under specified conditions.
  *
  * @description ## Request description
- * - This operation supports GET and POST methods.
- * - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
- * - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
- * - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
- * - Pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which control the number and pagination of returned results.
- * - If the `resourceTypes` parameter contains invalid values or the `periods` parameter fails JSON parsing, a `SalesClientException` exception is thrown.
+ * - This operation supports the GET and POST methods.
+ * - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
+ * - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
+ * - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
+ * - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
+ * - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
  *
  * @param request DescribeDeductionStatisticRequest
  * @return DescribeDeductionStatisticResponse
@@ -463,9 +463,9 @@ DescribeDeliveryAddressResponse Client::describeDeliveryAddress() {
 }
 
 /**
- * @summary Queries deduction group information.
+ * @summary Queries the information about deduction groups.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying.
  *
  * @param request DescribeGroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -532,9 +532,9 @@ DescribeGroupsResponse Client::describeGroupsWithOptions(const DescribeGroupsReq
 }
 
 /**
- * @summary Queries deduction group information.
+ * @summary Queries the information about deduction groups.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying.
  *
  * @param request DescribeGroupsRequest
  * @return DescribeGroupsResponse
@@ -547,7 +547,7 @@ DescribeGroupsResponse Client::describeGroups(const DescribeGroupsRequest &reque
 /**
  * @summary Queries the renewal methods.
  *
- * @description Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.
+ * @description Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.
  *
  * @param request DescribeInstanceAutoRenewalAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -612,7 +612,7 @@ DescribeInstanceAutoRenewalAttributeResponse Client::describeInstanceAutoRenewal
 /**
  * @summary Queries the renewal methods.
  *
- * @description Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.
+ * @description Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.
  *
  * @param request DescribeInstanceAutoRenewalAttributeRequest
  * @return DescribeInstanceAutoRenewalAttributeResponse
@@ -623,9 +623,9 @@ DescribeInstanceAutoRenewalAttributeResponse Client::describeInstanceAutoRenewal
 }
 
 /**
- * @summary Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+ * @summary Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
  *
- * @description Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+ * @description Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
  *
  * @param request DescribeInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -684,9 +684,9 @@ DescribeInstancesResponse Client::describeInstancesWithOptions(const DescribeIns
 }
 
 /**
- * @summary Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+ * @summary Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
  *
- * @description Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+ * @description Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
  *
  * @param request DescribeInstancesRequest
  * @return DescribeInstancesResponse
@@ -697,9 +697,9 @@ DescribeInstancesResponse Client::describeInstances(const DescribeInstancesReque
 }
 
 /**
- * @summary Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
+ * @summary Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
  *
  * @param request DescribeMultiPriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -742,9 +742,9 @@ DescribeMultiPriceResponse Client::describeMultiPriceWithOptions(const DescribeM
 }
 
 /**
- * @summary Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
+ * @summary Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+ * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
  *
  * @param request DescribeMultiPriceRequest
  * @return DescribeMultiPriceResponse
@@ -885,11 +885,11 @@ DescribePackageDeductionsResponse Client::describePackageDeductions(const Descri
  *
  * @description ## Request description
  * - This operation supports the GET and POST methods.
- * - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
- * - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
- * - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
- * - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
- * - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
+ * - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
+ * - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
+ * - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
+ * - The pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which are used to control the number of returned results and pagination.
+ * - If the `resourceTypes` parameter contains invalid values or the JSON parsing of the `periods` parameter fails, a `SalesClientException` is thrown.
  *
  * @param request DescribeRunIdDeductionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1028,11 +1028,11 @@ DescribeRunIdDeductionsResponse Client::describeRunIdDeductionsWithOptions(const
  *
  * @description ## Request description
  * - This operation supports the GET and POST methods.
- * - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
- * - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
- * - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
- * - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
- * - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
+ * - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
+ * - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
+ * - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
+ * - The pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which are used to control the number of returned results and pagination.
+ * - If the `resourceTypes` parameter contains invalid values or the JSON parsing of the `periods` parameter fails, a `SalesClientException` is thrown.
  *
  * @param request DescribeRunIdDeductionsRequest
  * @return DescribeRunIdDeductionsResponse
@@ -1105,14 +1105,14 @@ ModifyInstancePropertiesResponse Client::modifyInstanceProperties(const ModifyIn
 }
 
 /**
- * @summary Sets the credit usage quota for a specified Agent.
+ * @summary Sets the credit quota for specified agents.
  *
- * @description ## Operation description
- * You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.
- * ### Before you begin
- * - The `AgentType` parameter specifies the type of Agent for which you want to set the quota, such as `JVSClaw` or `OpenClaw`.
- * - The `AgentIds` parameter is an array that can contain up to 100 Agent IDs.
- * - The `CreditQuota` parameter specifies the credit usage quota for each Agent.
+ * @description ## Request description
+ * You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.
+ * ### Precautions
+ * - The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.
+ * - The AgentIds parameter is an array that can contain up to 100 agent IDs.
+ * - The CreditQuota parameter specifies the credit quota for each agent.
  * ### Examples
  *
  * @param request SetAgentCreditQuotaRequest
@@ -1160,14 +1160,14 @@ SetAgentCreditQuotaResponse Client::setAgentCreditQuotaWithOptions(const SetAgen
 }
 
 /**
- * @summary Sets the credit usage quota for a specified Agent.
+ * @summary Sets the credit quota for specified agents.
  *
- * @description ## Operation description
- * You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.
- * ### Before you begin
- * - The `AgentType` parameter specifies the type of Agent for which you want to set the quota, such as `JVSClaw` or `OpenClaw`.
- * - The `AgentIds` parameter is an array that can contain up to 100 Agent IDs.
- * - The `CreditQuota` parameter specifies the credit usage quota for each Agent.
+ * @description ## Request description
+ * You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.
+ * ### Precautions
+ * - The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.
+ * - The AgentIds parameter is an array that can contain up to 100 agent IDs.
+ * - The CreditQuota parameter specifies the credit quota for each agent.
  * ### Examples
  *
  * @param request SetAgentCreditQuotaRequest
