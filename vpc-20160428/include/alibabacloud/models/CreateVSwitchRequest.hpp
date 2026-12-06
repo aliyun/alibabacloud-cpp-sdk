@@ -100,11 +100,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+      // The tag key of the resource. You can specify a maximum of 20 tag keys. If you specify this parameter, you cannot specify an empty string.
       // 
       // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+      // The tag value of the resource. You can specify a maximum of 20 tag values. If you specify this parameter, you can specify an empty string.
       // 
       // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
@@ -237,9 +237,9 @@ namespace Models
 
 
   protected:
-    // The CIDR block of the vSwitch. The vSwitch CIDR block must meet the following requirements: 
+    // The CIDR block of the vSwitch. The CIDR block of the vSwitch must meet the following requirements: 
     // 
-    // - The mask length of the vSwitch CIDR block ranges from 16 to 29 bits.  
+    // - The mask length of the vSwitch CIDR block must be 16 to 29 bits.  
     // 
     // - The vSwitch CIDR block must be a subset of the VPC CIDR block. 
     // 
@@ -250,7 +250,7 @@ namespace Models
     // > After a vSwitch is created, you cannot modify its CIDR block.
     shared_ptr<string> cidrBlock_ {};
     // The subnet mask of the IPv4 CIDR block of the vSwitch.
-    // > The mask length of the IPv4 CIDR block of the vSwitch ranges from 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.
+    // > The mask length of the IPv4 CIDR block of the vSwitch must be 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.
     shared_ptr<int32_t> cidrMask_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
@@ -270,7 +270,7 @@ namespace Models
     // > Only 64 is supported.
     shared_ptr<int32_t> ipv6CidrMask_ {};
     // Specifies whether to create an IPv6-only vSwitch. Valid values:
-    // - false (default): creates a regular vSwitch (not IPv6-only).
+    // - false: creates a standard vSwitch. This is the default value.
     // 
     // - true: creates an IPv6-only vSwitch.
     shared_ptr<bool> ipv6Only_ {};

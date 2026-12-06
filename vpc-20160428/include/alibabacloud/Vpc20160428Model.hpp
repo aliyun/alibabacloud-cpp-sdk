@@ -754,6 +754,9 @@
 #include <alibabacloud/models/EnableVpcIpv4GatewayRequest.hpp>
 #include <alibabacloud/models/EnableVpcIpv4GatewayResponseBody.hpp>
 #include <alibabacloud/models/EnableVpcIpv4GatewayResponse.hpp>
+#include <alibabacloud/models/GetAvailableVSwitchCidrRequest.hpp>
+#include <alibabacloud/models/GetAvailableVSwitchCidrResponseBody.hpp>
+#include <alibabacloud/models/GetAvailableVSwitchCidrResponse.hpp>
 #include <alibabacloud/models/GetDhcpOptionsSetRequest.hpp>
 #include <alibabacloud/models/GetDhcpOptionsSetResponseBody.hpp>
 #include <alibabacloud/models/GetDhcpOptionsSetResponse.hpp>

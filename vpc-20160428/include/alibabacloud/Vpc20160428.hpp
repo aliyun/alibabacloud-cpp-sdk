@@ -1422,18 +1422,18 @@ namespace Vpc20160428
       Models::CreateFlowLogResponse createFlowLog(const Models::CreateFlowLogRequest &request);
 
       /**
-       * @summary Creates a DNAT entry in a DNAT table.
+       * @summary Adds a DNAT entry to a DNAT table.
        *
-       * @description Each DNAT entry consists of five components: **ExternalIp**, **ExternalPort**, **IpProtocol**, **InternalIp**, and **InternalPort**. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on **ExternalIp:ExternalPort** to **InternalIp:InternalPort**, and routes the response packets back to the original sender.
-       * When you call this operation to add a DNAT entry, take note of the following items: 
+       * @description Each DNAT entry consists of five parts: **ExternalIp**, **ExternalPort**, **IpProtocol**, **InternalIp**, and **InternalPort**. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on **ExternalIp:ExternalPort** to **InternalIp:InternalPort**, and routes the response packets back to the original source.
+       * When you call this operation to add a DNAT entry, note the following items: 
        *      
-       * - The **CreateForwardEntry** operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) operation to query the status of the DNAT entry:
+       * - The **CreateForwardEntry** operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
        *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being added. In this state, you can only perform query operations.
        *     - If the DNAT entry is in the **Available** state, the DNAT entry is added.
        *  
-       * - The combination of the **ExternalIp**, **ExternalPort**, and **IpProtocol** fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.
+       * - The combination of the **ExternalIp**, **ExternalPort**, and **IpProtocol** fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.
        * - The combination of the **InternalIp**, **InternalPort**, and **IpProtocol** fields of all DNAT entries must also be unique.
-       * - The IP addresses specified by the **ExternalIp** and **InternalIp** fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.
+       * - The IP addresses specified in the **ExternalIp** and **InternalIp** fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.
        * - You can add up to 100 DNAT entries to a DNAT table.
        * - An IP address configured with IP mapping in a DNAT entry (an EIP used by an Internet NAT gateway or a NAT IP address used by a VPC NAT gateway) cannot be used by other DNAT or SNAT entries.
        *
@@ -1444,18 +1444,18 @@ namespace Vpc20160428
       Models::CreateForwardEntryResponse createForwardEntryWithOptions(const Models::CreateForwardEntryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a DNAT entry in a DNAT table.
+       * @summary Adds a DNAT entry to a DNAT table.
        *
-       * @description Each DNAT entry consists of five components: **ExternalIp**, **ExternalPort**, **IpProtocol**, **InternalIp**, and **InternalPort**. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on **ExternalIp:ExternalPort** to **InternalIp:InternalPort**, and routes the response packets back to the original sender.
-       * When you call this operation to add a DNAT entry, take note of the following items: 
+       * @description Each DNAT entry consists of five parts: **ExternalIp**, **ExternalPort**, **IpProtocol**, **InternalIp**, and **InternalPort**. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on **ExternalIp:ExternalPort** to **InternalIp:InternalPort**, and routes the response packets back to the original source.
+       * When you call this operation to add a DNAT entry, note the following items: 
        *      
-       * - The **CreateForwardEntry** operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) operation to query the status of the DNAT entry:
+       * - The **CreateForwardEntry** operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
        *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being added. In this state, you can only perform query operations.
        *     - If the DNAT entry is in the **Available** state, the DNAT entry is added.
        *  
-       * - The combination of the **ExternalIp**, **ExternalPort**, and **IpProtocol** fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.
+       * - The combination of the **ExternalIp**, **ExternalPort**, and **IpProtocol** fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.
        * - The combination of the **InternalIp**, **InternalPort**, and **IpProtocol** fields of all DNAT entries must also be unique.
-       * - The IP addresses specified by the **ExternalIp** and **InternalIp** fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.
+       * - The IP addresses specified in the **ExternalIp** and **InternalIp** fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.
        * - You can add up to 100 DNAT entries to a DNAT table.
        * - An IP address configured with IP mapping in a DNAT entry (an EIP used by an Internet NAT gateway or a NAT IP address used by a VPC NAT gateway) cannot be used by other DNAT or SNAT entries.
        *
@@ -1751,13 +1751,13 @@ namespace Vpc20160428
        * @summary Creates an enhanced Internet NAT gateway or a VPC NAT gateway.
        *
        * @description When you call this operation, take note of the following items:
-       * - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
-       * - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.
-       * - The **CreateNatGateway** operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) operation to query the status of the NAT gateway.
+       * - When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
+       * - After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.
+       * - The **CreateNatGateway** operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways) operation to query the status of the NAT gateway.
        *     - If the NAT gateway is in the **Creating** state, the NAT gateway is being created. In this state, you can only perform query operations.
        *     - If the NAT gateway is in the **Available** state, the NAT gateway is created.
        *  
-       *  It typically takes 1 to 3 minutes to create a NAT gateway.
+       *  It takes 1 to 3 minutes to create a NAT gateway.
        *
        * @param tmpReq CreateNatGatewayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1769,13 +1769,13 @@ namespace Vpc20160428
        * @summary Creates an enhanced Internet NAT gateway or a VPC NAT gateway.
        *
        * @description When you call this operation, take note of the following items:
-       * - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
-       * - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.
-       * - The **CreateNatGateway** operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) operation to query the status of the NAT gateway.
+       * - When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
+       * - After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.
+       * - The **CreateNatGateway** operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways) operation to query the status of the NAT gateway.
        *     - If the NAT gateway is in the **Creating** state, the NAT gateway is being created. In this state, you can only perform query operations.
        *     - If the NAT gateway is in the **Available** state, the NAT gateway is created.
        *  
-       *  It typically takes 1 to 3 minutes to create a NAT gateway.
+       *  It takes 1 to 3 minutes to create a NAT gateway.
        *
        * @param request CreateNatGatewayRequest
        * @return CreateNatGatewayResponse
@@ -2368,14 +2368,14 @@ namespace Vpc20160428
       /**
        * @summary Creates a vSwitch.
        *
-       * @description Take note of the following items when you call this operation to create a vSwitch:
-       * - You can create a maximum of 150 vSwitches in each VPC.
+       * @description When you call this operation to create a vSwitch, take note of the following items:
+       * - Each VPC supports a maximum of 150 vSwitches.
        * - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
-       * - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
+       * - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.
        * - Each cloud service instance can belong to only one vSwitch.
        * - vSwitches do not support multicast or broadcast.
        * - After a vSwitch is created, you cannot modify its CIDR block.
-       * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+       * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the creation status of the vSwitch:
        *     - If the vSwitch is in the **Pending** state, the vSwitch is being configured.
        *     - If the vSwitch is in the **Available** state, the vSwitch is active.
        * - The **CreateVSwitch** operation does not support concurrent creation of vSwitches in the same VPC.
@@ -2390,14 +2390,14 @@ namespace Vpc20160428
       /**
        * @summary Creates a vSwitch.
        *
-       * @description Take note of the following items when you call this operation to create a vSwitch:
-       * - You can create a maximum of 150 vSwitches in each VPC.
+       * @description When you call this operation to create a vSwitch, take note of the following items:
+       * - Each VPC supports a maximum of 150 vSwitches.
        * - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
-       * - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
+       * - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.
        * - Each cloud service instance can belong to only one vSwitch.
        * - vSwitches do not support multicast or broadcast.
        * - After a vSwitch is created, you cannot modify its CIDR block.
-       * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+       * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the creation status of the vSwitch:
        *     - If the vSwitch is in the **Pending** state, the vSwitch is being configured.
        *     - If the vSwitch is in the **Available** state, the vSwitch is active.
        * - The **CreateVSwitch** operation does not support concurrent creation of vSwitches in the same VPC.
@@ -5325,7 +5325,7 @@ namespace Vpc20160428
       Models::DescribeTagKeysResponse describeTagKeys(const Models::DescribeTagKeysRequest &request);
 
       /**
-       * @summary Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.
+       * @summary Queries the tag keys for Express Connect.
        *
        * @param request DescribeTagKeysForExpressConnectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5334,7 +5334,7 @@ namespace Vpc20160428
       Models::DescribeTagKeysForExpressConnectResponse describeTagKeysForExpressConnectWithOptions(const Models::DescribeTagKeysForExpressConnectRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.
+       * @summary Queries the tag keys for Express Connect.
        *
        * @param request DescribeTagKeysForExpressConnectRequest
        * @return DescribeTagKeysForExpressConnectResponse
@@ -5424,7 +5424,7 @@ namespace Vpc20160428
       Models::DescribeVSwitchesResponse describeVSwitches(const Models::DescribeVSwitchesRequest &request);
 
       /**
-       * @summary Queries a created VBR failover group by calling the DescribeVbrHa operation.
+       * @summary Queries created VBR failover groups.
        *
        * @param request DescribeVbrHaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5433,7 +5433,7 @@ namespace Vpc20160428
       Models::DescribeVbrHaResponse describeVbrHaWithOptions(const Models::DescribeVbrHaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a created VBR failover group by calling the DescribeVbrHa operation.
+       * @summary Queries created VBR failover groups.
        *
        * @param request DescribeVbrHaRequest
        * @return DescribeVbrHaResponse
@@ -5632,7 +5632,7 @@ namespace Vpc20160428
       Models::DescribeVpnCrossAccountAuthorizationsResponse describeVpnCrossAccountAuthorizations(const Models::DescribeVpnCrossAccountAuthorizationsRequest &request);
 
       /**
-       * @summary Queries the details of a specified VPN gateway.
+       * @summary Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.
        *
        * @param request DescribeVpnGatewayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5641,7 +5641,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewayResponse describeVpnGatewayWithOptions(const Models::DescribeVpnGatewayRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a specified VPN gateway.
+       * @summary Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.
        *
        * @param request DescribeVpnGatewayRequest
        * @return DescribeVpnGatewayResponse
@@ -5666,7 +5666,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewayAvailableZonesResponse describeVpnGatewayAvailableZones(const Models::DescribeVpnGatewayAvailableZonesRequest &request);
 
       /**
-       * @summary Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.
+       * @summary Queries VPN gateways created in a specified region.
        *
        * @param request DescribeVpnGatewaysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5675,7 +5675,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewaysResponse describeVpnGatewaysWithOptions(const Models::DescribeVpnGatewaysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.
+       * @summary Queries VPN gateways created in a specified region.
        *
        * @param request DescribeVpnGatewaysRequest
        * @return DescribeVpnGatewaysResponse
@@ -5952,12 +5952,12 @@ namespace Vpc20160428
       /**
        * @summary Enables an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state.
        *
-       * @description When you invoke this operation, note the following items:
-       * - You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).
-       * - A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.
-       * - The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.
-       * - The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-       * If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).
+       * @description Take note of the following items when you call this operation:
+       * - You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).
+       * - A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.
+       * - The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.
+       * - The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+       * If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).
        *
        * @param request EnablePhysicalConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5968,12 +5968,12 @@ namespace Vpc20160428
       /**
        * @summary Enables an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state.
        *
-       * @description When you invoke this operation, note the following items:
-       * - You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).
-       * - A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.
-       * - The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.
-       * - The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-       * If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).
+       * @description Take note of the following items when you call this operation:
+       * - You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).
+       * - A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.
+       * - The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.
+       * - The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+       * If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).
        *
        * @param request EnablePhysicalConnectionRequest
        * @return EnablePhysicalConnectionResponse
@@ -6031,6 +6031,23 @@ namespace Vpc20160428
        * @return EnableVpcIpv4GatewayResponse
        */
       Models::EnableVpcIpv4GatewayResponse enableVpcIpv4Gateway(const Models::EnableVpcIpv4GatewayRequest &request);
+
+      /**
+       * @summary Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.
+       *
+       * @param request GetAvailableVSwitchCidrRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAvailableVSwitchCidrResponse
+       */
+      Models::GetAvailableVSwitchCidrResponse getAvailableVSwitchCidrWithOptions(const Models::GetAvailableVSwitchCidrRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.
+       *
+       * @param request GetAvailableVSwitchCidrRequest
+       * @return GetAvailableVSwitchCidrResponse
+       */
+      Models::GetAvailableVSwitchCidrResponse getAvailableVSwitchCidr(const Models::GetAvailableVSwitchCidrRequest &request);
 
       /**
        * @summary Queries a created DHCP options set by calling the GetDhcpOptionsSet operation.
@@ -7171,10 +7188,10 @@ namespace Vpc20160428
       /**
        * @summary Modifies a specified DNAT entry.
        *
-       * @description - **ModifyForwardEntry** is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) to query the status of the DNAT entry:
-       *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.
-       *     - If the DNAT entry is in the **Available** state, the DNAT entry has been modified.
-       * - **ModifyForwardEntry** does not support concurrent modifications of the same DNAT entry.
+       * @description - The **ModifyForwardEntry** operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
+       *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being modified. In this state, you can only perform query operations.
+       *     - If the DNAT entry is in the **Available** state, the DNAT entry is modified.
+       * - The **ModifyForwardEntry** operation does not support concurrent modifications to the same DNAT entry.
        *
        * @param request ModifyForwardEntryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7185,10 +7202,10 @@ namespace Vpc20160428
       /**
        * @summary Modifies a specified DNAT entry.
        *
-       * @description - **ModifyForwardEntry** is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) to query the status of the DNAT entry:
-       *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.
-       *     - If the DNAT entry is in the **Available** state, the DNAT entry has been modified.
-       * - **ModifyForwardEntry** does not support concurrent modifications of the same DNAT entry.
+       * @description - The **ModifyForwardEntry** operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
+       *     - If the DNAT entry is in the **Pending** state, the DNAT entry is being modified. In this state, you can only perform query operations.
+       *     - If the DNAT entry is in the **Available** state, the DNAT entry is modified.
+       * - The **ModifyForwardEntry** operation does not support concurrent modifications to the same DNAT entry.
        *
        * @param request ModifyForwardEntryRequest
        * @return ModifyForwardEntryResponse
@@ -7678,6 +7695,13 @@ namespace Vpc20160428
       /**
        * @summary Modifies the configuration of a router interface.
        *
+       * @description When you call this operation, note the following status and role constraints:
+       * - The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.
+       * - To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.
+       * - You cannot modify interfaces with the NotLinked role by calling this operation.
+       * - You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.
+       * - You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).
+       *
        * @param request ModifyRouterInterfaceAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ModifyRouterInterfaceAttributeResponse
@@ -7687,17 +7711,27 @@ namespace Vpc20160428
       /**
        * @summary Modifies the configuration of a router interface.
        *
+       * @description When you call this operation, note the following status and role constraints:
+       * - The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.
+       * - To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.
+       * - You cannot modify interfaces with the NotLinked role by calling this operation.
+       * - You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.
+       * - You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).
+       *
        * @param request ModifyRouterInterfaceAttributeRequest
        * @return ModifyRouterInterfaceAttributeResponse
        */
       Models::ModifyRouterInterfaceAttributeResponse modifyRouterInterfaceAttribute(const Models::ModifyRouterInterfaceAttributeRequest &request);
 
       /**
-       * @summary Modifies the specification of a router interface.
+       * @summary Modifies the specifications of a router interface.
        *
-       * @description After you call this operation, the router interface enters the Activating (**Activating**) state. After the activation succeeds, the router interface enters the Active (**Active**) state. 
-       *       
-       * > You cannot modify the specification of a router interface that has an overdue payment.
+       * @description ## Before you begin
+       * - Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).
+       * - The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).
+       * - Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+       * After you call this API operation, the router interface enters the **Activating** state. After the activation succeeds, it enters the **Active** state.
+       * > You cannot modify the specifications of a router interface that has an overdue payment.
        *
        * @param request ModifyRouterInterfaceSpecRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7706,11 +7740,14 @@ namespace Vpc20160428
       Models::ModifyRouterInterfaceSpecResponse modifyRouterInterfaceSpecWithOptions(const Models::ModifyRouterInterfaceSpecRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the specification of a router interface.
+       * @summary Modifies the specifications of a router interface.
        *
-       * @description After you call this operation, the router interface enters the Activating (**Activating**) state. After the activation succeeds, the router interface enters the Active (**Active**) state. 
-       *       
-       * > You cannot modify the specification of a router interface that has an overdue payment.
+       * @description ## Before you begin
+       * - Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).
+       * - The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).
+       * - Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+       * After you call this API operation, the router interface enters the **Activating** state. After the activation succeeds, it enters the **Active** state.
+       * > You cannot modify the specifications of a router interface that has an overdue payment.
        *
        * @param request ModifyRouterInterfaceSpecRequest
        * @return ModifyRouterInterfaceSpecResponse
@@ -7835,8 +7872,8 @@ namespace Vpc20160428
       /**
        * @summary Modifies the configurations of a specified vSwitch.
        *
-       * @description - The **ModifyVSwitchAttribute** operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the modification status of the vSwitch:
-       *     - If the vSwitch is in the **Pending** state, the configurations of the vSwitch are being modified.
+       * @description - The **ModifyVSwitchAttribute** operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the modification status of the vSwitch:
+       *     - If the vSwitch is in the **Pending** state, the configurations are being modified.
        *     - If the vSwitch is in the **Available** state, the vSwitch is available.
        * - The **ModifyVSwitchAttribute** operation does not support concurrent modifications to the configurations of the same vSwitch.
        *
@@ -7849,8 +7886,8 @@ namespace Vpc20160428
       /**
        * @summary Modifies the configurations of a specified vSwitch.
        *
-       * @description - The **ModifyVSwitchAttribute** operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the modification status of the vSwitch:
-       *     - If the vSwitch is in the **Pending** state, the configurations of the vSwitch are being modified.
+       * @description - The **ModifyVSwitchAttribute** operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the modification status of the vSwitch:
+       *     - If the vSwitch is in the **Pending** state, the configurations are being modified.
        *     - If the vSwitch is in the **Available** state, the vSwitch is available.
        * - The **ModifyVSwitchAttribute** operation does not support concurrent modifications to the configurations of the same vSwitch.
        *
@@ -8290,7 +8327,7 @@ namespace Vpc20160428
       Models::OpenFlowLogServiceResponse openFlowLogService(const Models::OpenFlowLogServiceRequest &request);
 
       /**
-       * @summary Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.
+       * @summary Enables the outbound traffic service.
        *
        * @param request OpenPhysicalConnectionServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8299,7 +8336,7 @@ namespace Vpc20160428
       Models::OpenPhysicalConnectionServiceResponse openPhysicalConnectionServiceWithOptions(const Models::OpenPhysicalConnectionServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.
+       * @summary Enables the outbound traffic service.
        *
        * @param request OpenPhysicalConnectionServiceRequest
        * @return OpenPhysicalConnectionServiceResponse
@@ -8687,7 +8724,7 @@ namespace Vpc20160428
       Models::RevokeInstanceFromCenResponse revokeInstanceFromCen(const Models::RevokeInstanceFromCenRequest &request);
 
       /**
-       * @summary Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.
+       * @summary Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.
        *
        * @param tmpReq RevokeInstanceFromVbrRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8696,7 +8733,7 @@ namespace Vpc20160428
       Models::RevokeInstanceFromVbrResponse revokeInstanceFromVbrWithOptions(const Models::RevokeInstanceFromVbrRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.
+       * @summary Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.
        *
        * @param request RevokeInstanceFromVbrRequest
        * @return RevokeInstanceFromVbrResponse
@@ -8742,9 +8779,13 @@ namespace Vpc20160428
       Models::SetHighDefinitionMonitorLogStatusResponse setHighDefinitionMonitorLogStatus(const Models::SetHighDefinitionMonitorLogStatusRequest &request);
 
       /**
-       * @summary Starts a failover test job for Express Connect.
+       * @summary Starts an Express Connect failover test job.
        *
        * @description Only failover test jobs in the **Pending** state can be started.
+       * ## Before you begin
+       * 1. The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.
+       * 2. Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.
+       * 3. Use the JobId to call this operation to start the test.
        *
        * @param request StartFailoverTestJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8753,9 +8794,13 @@ namespace Vpc20160428
       Models::StartFailoverTestJobResponse startFailoverTestJobWithOptions(const Models::StartFailoverTestJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts a failover test job for Express Connect.
+       * @summary Starts an Express Connect failover test job.
        *
        * @description Only failover test jobs in the **Pending** state can be started.
+       * ## Before you begin
+       * 1. The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.
+       * 2. Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.
+       * 3. Use the JobId to call this operation to start the test.
        *
        * @param request StartFailoverTestJobRequest
        * @return StartFailoverTestJobResponse
@@ -9061,6 +9106,12 @@ namespace Vpc20160428
       /**
        * @summary Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.
        *
+       * @description This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+       * Note:
+       * - Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.
+       * - This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.
+       * - This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.
+       *
        * @param request UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UnassociatePhysicalConnectionFromVirtualBorderRouterResponse
@@ -9069,6 +9120,12 @@ namespace Vpc20160428
 
       /**
        * @summary Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.
+       *
+       * @description This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+       * Note:
+       * - Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.
+       * - This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.
+       * - This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.
        *
        * @param request UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
        * @return UnassociatePhysicalConnectionFromVirtualBorderRouterResponse
@@ -9466,7 +9523,7 @@ namespace Vpc20160428
       Models::UpdateTrafficMirrorSessionAttributeResponse updateTrafficMirrorSessionAttribute(const Models::UpdateTrafficMirrorSessionAttributeRequest &request);
 
       /**
-       * @summary Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.
+       * @summary Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.
        *
        * @param request UpdateVirtualBorderBandwidthRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9475,7 +9532,7 @@ namespace Vpc20160428
       Models::UpdateVirtualBorderBandwidthResponse updateVirtualBorderBandwidthWithOptions(const Models::UpdateVirtualBorderBandwidthRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.
+       * @summary Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.
        *
        * @param request UpdateVirtualBorderBandwidthRequest
        * @return UpdateVirtualBorderBandwidthResponse

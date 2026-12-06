@@ -220,7 +220,7 @@ namespace Models
   protected:
     // The billing status of the VPN gateway. Valid values:
     // 
-    // - **Normal**: Normal.
+    // - **Normal**: normal.
     // 
     // - **FinancialLocked**: locked due to overdue payment.
     shared_ptr<string> businessStatus_ {};

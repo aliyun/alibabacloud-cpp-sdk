@@ -112,11 +112,11 @@ namespace Models
 
 
   protected:
-    // The time when the VBR was created. The time is displayed in the ISO 8601 standard in UTC. The format is YYYY-MM-DDThh:mm:ss.
+    // The creation time of the VBR. The time is displayed in ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDThh:mm:ss.
     shared_ptr<string> creationTime_ {};
     // The description of the VBR failover group.
     // 
-    // The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+    // The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
     // The name of the VBR failover group.
     shared_ptr<string> name_ {};
@@ -128,7 +128,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status of the VBR failover group. Valid values:
     // 
-    // - **Creating**: being created.
+    // - **Creating**: The failover group is being created.
     // 
     // - **Active**: Normal.
     shared_ptr<string> status_ {};

@@ -78,6 +78,8 @@ namespace Models
     // The response code.
     shared_ptr<string> code_ {};
     // The HTTP status code.
+    // 
+    // > This field returns 0 when the call is successful. To determine whether the modification is successful, check whether Success is true and Code is "200". Do not use a value of 0 for this field to determine failure.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The response message.
     shared_ptr<string> message_ {};
