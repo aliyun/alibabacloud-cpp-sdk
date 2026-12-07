@@ -103,10 +103,10 @@ namespace Models
 
 
   protected:
-    // The alert type. Valid values:
-    // - Scheduling Error: An error occurred while building the schedule.
-    // - PlayBack Warning: An exception occurred while pulling the address when adding a source.
-    // - info: Information.
+    // Filters alerts by category. Pass the category identifier numbers, separated by commas. Valid values:
+    // - 0: Scheduling error (SchedulingError).
+    // - 1: Playback alert (PlayBackWarning).
+    // - 2: Information (Info).
     shared_ptr<string> category_ {};
     // The end time.
     shared_ptr<string> gmtEnd_ {};
@@ -116,13 +116,13 @@ namespace Models
     shared_ptr<int32_t> pageNo_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource ARN of the source or program.
+    // The ARN of the resource to which the alert belongs. The server performs an exact match query based on the entire string. A source resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/<sourceLocationName>/<sourceName> (use liveSource for live sources). A program resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>. Image quality consistency alerts between a source and a program are recorded under the program resource. To query alerts by channel, use ListChannelAlerts.
     // 
     // This parameter is required.
     shared_ptr<string> resourceArn_ {};
-    // The sorting parameter. By default, items are sorted in descending order of creation time.
+    // The sorting parameter. By default, alerts are sorted in descending order of creation time.
     shared_ptr<string> sortBy_ {};
-    // Sorts items by modification time.
+    // Sorts the results by modification time.
     shared_ptr<string> sortByModifiedTime_ {};
   };
 

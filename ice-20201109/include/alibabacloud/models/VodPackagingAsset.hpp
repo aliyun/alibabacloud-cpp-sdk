@@ -77,7 +77,7 @@ namespace Models
     protected:
       // The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
       shared_ptr<string> media_ {};
-      // The input type. Currently, only OSS is supported.
+      // The input type. Currently, only Object Storage Service (OSS) is supported.
       shared_ptr<string> type_ {};
     };
 
@@ -121,15 +121,15 @@ namespace Models
 
 
   protected:
-    // The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.
+    // The asset name. It must be unique per user, have a maximum length of 128 characters, and match the format [A-Za-z0-9_-]+.
     shared_ptr<string> assetName_ {};
-    // The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
+    // The content ID in the digital rights management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
     shared_ptr<string> contentId_ {};
     // The creation time. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
     shared_ptr<string> createTime_ {};
-    // The name of the packaging group.
+    // The name of the packaging group to which the VOD packaging asset belongs, which is used to associate the packaging configurations and playback domain names of the group.
     shared_ptr<string> groupName_ {};
-    // The input configuration of the asset.
+    // The asset input configuration.
     shared_ptr<VodPackagingAsset::Input> input_ {};
   };
 

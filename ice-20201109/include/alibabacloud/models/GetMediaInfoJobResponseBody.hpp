@@ -393,7 +393,7 @@ namespace Models
           shared_ptr<string> duration_ {};
           // The frame rate.
           shared_ptr<string> fps_ {};
-          // Indicates whether B-frames exist. Valid values:
+          // Specifies whether B-frames are present. Valid values:
           // - 0: No B-frames.
           // - 1: One B-frame.
           // - 2: Multiple consecutive B-frames.
@@ -412,11 +412,11 @@ namespace Models
           shared_ptr<string> pixFmt_ {};
           // The encoder profile.
           shared_ptr<string> profile_ {};
-          // The video rotation angle.
+          // The rotation angle of the video.
           shared_ptr<string> rotate_ {};
           // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time, in seconds.
+          // The start time. Unit: seconds.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timeBase_ {};
@@ -556,11 +556,11 @@ namespace Models
         protected:
           // The video bitrate.
           shared_ptr<string> bitrate_ {};
-          // The video duration in seconds.
+          // The video duration. Unit: seconds.
           shared_ptr<string> duration_ {};
           // The file name.
           shared_ptr<string> fileName_ {};
-          // The file size.
+          // The file size. Unit: bytes.
           shared_ptr<string> fileSize_ {};
           // The file status.
           shared_ptr<string> fileStatus_ {};
@@ -753,7 +753,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration, in seconds.
+          // The duration. Unit: seconds.
           shared_ptr<string> duration_ {};
           // The stream index.
           shared_ptr<string> index_ {};
@@ -761,11 +761,11 @@ namespace Models
           shared_ptr<string> lang_ {};
           // The sample format.
           shared_ptr<string> sampleFmt_ {};
-          // The sample rate in Hz.
+          // The sample rate. Unit: Hz.
           shared_ptr<string> sampleRate_ {};
-          // The start time, in seconds.
+          // The start time. Unit: seconds.
           shared_ptr<string> startTime_ {};
-          // The time base.
+          // The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
           shared_ptr<string> timebase_ {};
         };
 
@@ -845,11 +845,7 @@ namespace Models
 
 
       protected:
-        // The media value:
-        //       
-        // - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-        //      
-        // - If the type is Media, the value is a media asset ID.
+        // The media value. If Type is set to OSS, this parameter is a URL that supports the OSS and HTTP protocols. If Type is set to Media, this parameter is a media asset ID.
         shared_ptr<string> media_ {};
         // The media object type. Valid values: 
         // - OSS: OSS file.
@@ -961,9 +957,9 @@ namespace Models
 
 
     protected:
-      // Indicates whether the job is processed asynchronously.
+      // Specifies whether asynchronous processing is enabled.
       shared_ptr<bool> async_ {};
-      // The job completion time in ISO 8601 format, in UTC.
+      // The time when the job was completed. The time is in ISO 8601 format and displayed in UTC (ending with Z).
       shared_ptr<string> finishTime_ {};
       // The job input.
       shared_ptr<MediaInfoJob::Input> input_ {};
@@ -986,7 +982,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The job submission information.
       Darabonba::Json submitResultJson_ {};
-      // The job submission time in ISO 8601 format, in UTC.
+      // The time when the job was submitted. The time is in ISO 8601 format and displayed in UTC (ending with Z).
       shared_ptr<string> submitTime_ {};
       // The job source. Valid values: 
       // 
@@ -1019,7 +1015,7 @@ namespace Models
 
 
   protected:
-    // MediaInfoJobDTO
+    // The media information job details.
     shared_ptr<GetMediaInfoJobResponseBody::MediaInfoJob> mediaInfoJob_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

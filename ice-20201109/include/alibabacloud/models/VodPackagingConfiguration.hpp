@@ -87,14 +87,15 @@ namespace Models
 
 
   protected:
-    // The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
+    // The name of the packaging configuration. The name must be unique per user, can be up to 128 characters in length, and must be in the `[A-Za-z0-9_-]+` format.
     shared_ptr<string> configurationName_ {};
-    // The creation time.
+    // The time when the configuration was created. This value is returned by the service.
     shared_ptr<string> createTime_ {};
-    // The description of the packaging configuration.
+    // The description of the packaging configuration, which specifies the protocol, segment, or business purpose.
     shared_ptr<string> description_ {};
-    // The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
+    // The name of the packaging group to which the configuration belongs. It can be up to 128 characters in length and must be in the `[A-Za-z0-9_-]+` format.
     shared_ptr<string> groupName_ {};
+    // The specific packaging parameters of the `VodPackagingConfig` type.
     shared_ptr<VodPackagingConfig> packageConfig_ {};
     // The packaging type. Valid values:
     // - HLS: HLS protocol playback format.

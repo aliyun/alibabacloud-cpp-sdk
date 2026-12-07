@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The channel information.
     shared_ptr<ChannelAssemblyChannel> channel_ {};
-    // **Request ID**
+    // **The request ID.**
     shared_ptr<string> requestId_ {};
   };
 

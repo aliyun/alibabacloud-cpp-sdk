@@ -122,10 +122,10 @@ namespace Models
 
 
     protected:
-      // The category. Valid values:
-      // - Scheduling Error: An error occurred while building the schedule.
-      // - PlayBack Warning: An exception occurred while pulling the address when adding a source.
-      // - info: Information.
+      // The alert category identifier, returned as a number by the server. Valid values:
+      // - 0: Scheduling error (SchedulingError).
+      // - 1: Playback alert (PlayBackWarning).
+      // - 2: Information (Info).
       shared_ptr<string> category_ {};
       // The error code.
       shared_ptr<string> code_ {};
@@ -137,7 +137,7 @@ namespace Models
       shared_ptr<string> message_ {};
       // The ARNs of related resources.
       shared_ptr<string> relatedResourceArns_ {};
-      // The resource ARN.
+      // The ARN of the resource.
       shared_ptr<string> resourceArn_ {};
     };
 
@@ -181,11 +181,11 @@ namespace Models
 
 
   protected:
-    // The alert list.
+    // The list of alerts.
     shared_ptr<vector<ListAlertsResponseBody::Alerts>> alerts_ {};
     // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 100.
+    // The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // **The request ID.**
     shared_ptr<string> requestId_ {};

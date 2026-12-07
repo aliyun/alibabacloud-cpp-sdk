@@ -507,9 +507,9 @@ namespace ICE20201109
       Models::CreateAuditResponse createAudit(const Models::CreateAuditRequest &request);
 
       /**
-       * @summary Creates a digital human training task and configures the basic information and training material information for the digital human.
+       * @summary Creates a digital human training task and configures the basic information and training materials for the digital human.
        *
-       * @description This operation only initializes the training task information and does not submit the training. To formally submit the training, call the [SubmitAvatarTrainingJob](https://help.aliyun.com/document_detail/2526196.html) operation.
+       * @description This operation initializes the training task information but does not submit the training job.
        *
        * @param request CreateAvatarTrainingJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -518,9 +518,9 @@ namespace ICE20201109
       Models::CreateAvatarTrainingJobResponse createAvatarTrainingJobWithOptions(const Models::CreateAvatarTrainingJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a digital human training task and configures the basic information and training material information for the digital human.
+       * @summary Creates a digital human training task and configures the basic information and training materials for the digital human.
        *
-       * @description This operation only initializes the training task information and does not submit the training. To formally submit the training, call the [SubmitAvatarTrainingJob](https://help.aliyun.com/document_detail/2526196.html) operation.
+       * @description This operation initializes the training task information but does not submit the training job.
        *
        * @param request CreateAvatarTrainingJobRequest
        * @return CreateAvatarTrainingJobResponse
@@ -528,7 +528,9 @@ namespace ICE20201109
       Models::CreateAvatarTrainingJobResponse createAvatarTrainingJob(const Models::CreateAvatarTrainingJobRequest &request);
 
       /**
-       * @summary Creates a channel in MediaWeaver.
+       * @summary Creates a channel.
+       *
+       * @description Calls the CreateChannel operation to create a channel.
        *
        * @param request CreateChannelRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -537,7 +539,9 @@ namespace ICE20201109
       Models::CreateChannelResponse createChannelWithOptions(const Models::CreateChannelRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a channel in MediaWeaver.
+       * @summary Creates a channel.
+       *
+       * @description Calls the CreateChannel operation to create a channel.
        *
        * @param request CreateChannelRequest
        * @return CreateChannelResponse
@@ -1242,7 +1246,7 @@ namespace ICE20201109
       Models::CreateYikeProductionResponse createYikeProduction(const Models::CreateYikeProductionRequest &request);
 
       /**
-       * @summary Creates a Yike user.
+       * @summary Creates a Yike sub-user.
        *
        * @param request CreateYikeUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1251,7 +1255,7 @@ namespace ICE20201109
       Models::CreateYikeUserResponse createYikeUserWithOptions(const Models::CreateYikeUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a Yike user.
+       * @summary Creates a Yike sub-user.
        *
        * @param request CreateYikeUserRequest
        * @return CreateYikeUserResponse
@@ -2299,7 +2303,7 @@ namespace ICE20201109
       Models::DescribePlayListResponse describePlayList(const Models::DescribePlayListRequest &request);
 
       /**
-       * @summary Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
+       * @summary Queries the details of a Real-time Conversational AI agent instance.
        *
        * @param request DescribeRtcRobotInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2308,7 +2312,7 @@ namespace ICE20201109
       Models::DescribeRtcRobotInstanceResponse describeRtcRobotInstanceWithOptions(const Models::DescribeRtcRobotInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
+       * @summary Queries the details of a Real-time Conversational AI agent instance.
        *
        * @param request DescribeRtcRobotInstanceRequest
        * @return DescribeRtcRobotInstanceResponse
@@ -4188,7 +4192,7 @@ namespace ICE20201109
       Models::ListCustomizedVoiceJobsResponse listCustomizedVoiceJobs(const Models::ListCustomizedVoiceJobsRequest &request);
 
       /**
-       * @summary Lists all personalized voices of the current user.
+       * @summary Lists all personalized voices for the current user.
        *
        * @param request ListCustomizedVoicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4197,7 +4201,7 @@ namespace ICE20201109
       Models::ListCustomizedVoicesResponse listCustomizedVoicesWithOptions(const Models::ListCustomizedVoicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists all personalized voices of the current user.
+       * @summary Lists all personalized voices for the current user.
        *
        * @param request ListCustomizedVoicesRequest
        * @return ListCustomizedVoicesResponse
@@ -6147,7 +6151,7 @@ namespace ICE20201109
       Models::StartMediaLiveChannelResponse startMediaLiveChannel(const Models::StartMediaLiveChannelRequest &request);
 
       /**
-       * @summary Starts a Real-time Conversational AI agent instance and joins an RTC call.
+       * @summary Starts an RTC interactive AI agent instance and joins an RTC call.
        *
        * @param tmpReq StartRtcRobotInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6156,7 +6160,7 @@ namespace ICE20201109
       Models::StartRtcRobotInstanceResponse startRtcRobotInstanceWithOptions(const Models::StartRtcRobotInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts a Real-time Conversational AI agent instance and joins an RTC call.
+       * @summary Starts an RTC interactive AI agent instance and joins an RTC call.
        *
        * @param request StartRtcRobotInstanceRequest
        * @return StartRtcRobotInstanceResponse
@@ -7481,7 +7485,9 @@ namespace ICE20201109
       Models::UpdateCategoryResponse updateCategory(const Models::UpdateCategoryRequest &request);
 
       /**
-       * @summary Modifies a MediaWeaver channel.
+       * @summary Updates a channel.
+       *
+       * @description Calls the UpdateChannel operation to update a channel.
        *
        * @param request UpdateChannelRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7490,7 +7496,9 @@ namespace ICE20201109
       Models::UpdateChannelResponse updateChannelWithOptions(const Models::UpdateChannelRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a MediaWeaver channel.
+       * @summary Updates a channel.
+       *
+       * @description Calls the UpdateChannel operation to update a channel.
        *
        * @param request UpdateChannelRequest
        * @return UpdateChannelResponse

@@ -151,23 +151,21 @@ namespace Models
 
 
   protected:
-    // The authentication token for joining the RTC channel.
+    // The token for joining the RTC channel.
     shared_ptr<string> authToken_ {};
     // The channel ID.
     shared_ptr<string> channelId_ {};
-    // The advanced configuration of the AI agent.
+    // The advanced configuration of the agent.
     shared_ptr<DescribeRtcRobotInstanceResponseBody::Config> config_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The instance status. Valid values:
-    // 
     // - Executing: Running.
-    // 
     // - Finished: Finished.
     shared_ptr<string> status_ {};
-    // The custom user information.
+    // The custom user data.
     shared_ptr<string> userData_ {};
-    // The ID of the AI agent in the channel.
+    // The ID of the agent in the channel.
     shared_ptr<string> userId_ {};
   };
 

@@ -379,9 +379,9 @@ namespace Models
           shared_ptr<string> avgFps_ {};
           // The bitrate.
           shared_ptr<string> bitRate_ {};
-          // The full codec name.
+          // The codec long name.
           shared_ptr<string> codecLongName_ {};
-          // The codec format.
+          // The codec name.
           shared_ptr<string> codecName_ {};
           // The codec tag.
           shared_ptr<string> codecTag_ {};
@@ -391,13 +391,13 @@ namespace Models
           shared_ptr<string> codecTimeBase_ {};
           // The display aspect ratio.
           shared_ptr<string> dar_ {};
-          // The duration, in seconds.
+          // The duration. Unit: seconds.
           shared_ptr<string> duration_ {};
           // The frame rate.
           shared_ptr<string> fps_ {};
-          // Indicates whether B-frames are present. Valid values:
-          // - 0: No B-frames.
-          // - 1: One B-frame.
+          // Specifies whether B-frames are included. Valid values:
+          // - 0: No B-frames. 
+          // - 1: One B-frame. 
           // - 2: Multiple consecutive B-frames.
           shared_ptr<string> hasBFrames_ {};
           // The height.
@@ -421,7 +421,7 @@ namespace Models
           shared_ptr<string> rotate_ {};
           // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time, in seconds.
+          // The start time. Unit: seconds.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timeBase_ {};
@@ -570,8 +570,8 @@ namespace Models
           // The file status.
           shared_ptr<string> fileStatus_ {};
           // The file type. Valid values:
-          // - source_file: source file.
-          // - transcode_file: transcoded file.
+          // - source_file: Source file.
+          // - transcode_file: Transcoded file.
           shared_ptr<string> fileType_ {};
           // The file URL.
           shared_ptr<string> fileUrl_ {};
@@ -750,9 +750,9 @@ namespace Models
           shared_ptr<string> channelLayout_ {};
           // The number of channels.
           shared_ptr<string> channels_ {};
-          // The full codec name.
+          // The codec long name.
           shared_ptr<string> codecLongName_ {};
-          // The codec format.
+          // The codec name.
           shared_ptr<string> codecName_ {};
           // The codec tag.
           shared_ptr<string> codecTag_ {};
@@ -760,7 +760,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The codec time base.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration, in seconds.
+          // The duration. Unit: seconds.
           shared_ptr<string> duration_ {};
           // The stream index.
           shared_ptr<string> index_ {};
@@ -770,9 +770,9 @@ namespace Models
           shared_ptr<string> sampleFmt_ {};
           // The sample rate. Unit: Hz.
           shared_ptr<string> sampleRate_ {};
-          // The start time, in seconds.
+          // The start time. Unit: seconds.
           shared_ptr<string> startTime_ {};
-          // The time base.
+          // The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
           shared_ptr<string> timebase_ {};
         };
 
@@ -853,12 +853,12 @@ namespace Models
 
       protected:
         // The media value.
-        // - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-        // - If the type is Media, the value is a media asset ID.
+        // - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+        // - If Type is set to Media, the value is a media asset ID.
         shared_ptr<string> media_ {};
         // The media object type. Valid values:
         // - OSS: OSS file.
-        // - Media: media asset ID.
+        // - Media: Media asset ID.
         shared_ptr<string> type_ {};
       };
 
@@ -984,17 +984,17 @@ namespace Models
       shared_ptr<Jobs::ScheduleConfig> scheduleConfig_ {};
       // The job status. Valid values:
       // - Init: Submitted.
-      // - Success: Succeeded.
+      // - Success: Successful.
       // - Fail: Failed.
       shared_ptr<string> status_ {};
       // The job submission information.
       Darabonba::Json submitResultJson_ {};
       // The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> submitTime_ {};
-      // The job source. Valid values:
+      // The source of the job. Valid values:
       // - API: API.
-      // - WorkFlow: workflow.
-      // - Console: console.
+      // - WorkFlow: Workflow.
+      // - Console: Console.
       shared_ptr<string> triggerSource_ {};
       // The user data.
       shared_ptr<string> userData_ {};

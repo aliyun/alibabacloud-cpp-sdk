@@ -60,6 +60,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const CustomizedVoiceList& obj) { 
           DARABONBA_PTR_TO_JSON(DemoAudioMediaId, demoAudioMediaId_);
           DARABONBA_PTR_TO_JSON(Gender, gender_);
+          DARABONBA_PTR_TO_JSON(ModelId, modelId_);
           DARABONBA_PTR_TO_JSON(Scenario, scenario_);
           DARABONBA_PTR_TO_JSON(Type, type_);
           DARABONBA_PTR_TO_JSON(VoiceDesc, voiceDesc_);
@@ -69,6 +70,7 @@ namespace Models
         friend void from_json(const Darabonba::Json& j, CustomizedVoiceList& obj) { 
           DARABONBA_PTR_FROM_JSON(DemoAudioMediaId, demoAudioMediaId_);
           DARABONBA_PTR_FROM_JSON(Gender, gender_);
+          DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
           DARABONBA_PTR_FROM_JSON(Scenario, scenario_);
           DARABONBA_PTR_FROM_JSON(Type, type_);
           DARABONBA_PTR_FROM_JSON(VoiceDesc, voiceDesc_);
@@ -87,8 +89,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->demoAudioMediaId_ == nullptr
-        && this->gender_ == nullptr && this->scenario_ == nullptr && this->type_ == nullptr && this->voiceDesc_ == nullptr && this->voiceId_ == nullptr
-        && this->voiceName_ == nullptr; };
+        && this->gender_ == nullptr && this->modelId_ == nullptr && this->scenario_ == nullptr && this->type_ == nullptr && this->voiceDesc_ == nullptr
+        && this->voiceId_ == nullptr && this->voiceName_ == nullptr; };
         // demoAudioMediaId Field Functions 
         bool hasDemoAudioMediaId() const { return this->demoAudioMediaId_ != nullptr;};
         void deleteDemoAudioMediaId() { this->demoAudioMediaId_ = nullptr;};
@@ -101,6 +103,13 @@ namespace Models
         void deleteGender() { this->gender_ = nullptr;};
         inline string getGender() const { DARABONBA_PTR_GET_DEFAULT(gender_, "") };
         inline CustomizedVoiceList& setGender(string gender) { DARABONBA_PTR_SET_VALUE(gender_, gender) };
+
+
+        // modelId Field Functions 
+        bool hasModelId() const { return this->modelId_ != nullptr;};
+        void deleteModelId() { this->modelId_ = nullptr;};
+        inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+        inline CustomizedVoiceList& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
 
 
         // scenario Field Functions 
@@ -139,20 +148,22 @@ namespace Models
 
 
       protected:
-        // The media asset ID of the demo audio.
+        // The ID of the demo audio media asset.
         shared_ptr<string> demoAudioMediaId_ {};
         // The gender. Valid values:
         // - female: Female.
         // - male: Male.
         shared_ptr<string> gender_ {};
+        // The ID of the voice cloning model.
+        shared_ptr<string> modelId_ {};
         // The scenario. Valid values:
         // - story: Story.
         // - interaction: Interaction.
         // - navigation: Navigation.
         shared_ptr<string> scenario_ {};
         // The voice type. Valid values:
-        // - Basic: Basic edition.
-        // - Standard: Standard edition.
+        //   - Basic: Basic edition.
+        //   - Standard: Standard edition.
         shared_ptr<string> type_ {};
         // The voice description.
         shared_ptr<string> voiceDesc_ {};
@@ -213,7 +224,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The returned result.
     shared_ptr<ListCustomizedVoicesResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

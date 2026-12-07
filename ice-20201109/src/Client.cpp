@@ -1441,9 +1441,9 @@ CreateAuditResponse Client::createAudit(const CreateAuditRequest &request) {
 }
 
 /**
- * @summary Creates a digital human training task and configures the basic information and training material information for the digital human.
+ * @summary Creates a digital human training task and configures the basic information and training materials for the digital human.
  *
- * @description This operation only initializes the training task information and does not submit the training. To formally submit the training, call the [SubmitAvatarTrainingJob](https://help.aliyun.com/document_detail/2526196.html) operation.
+ * @description This operation initializes the training task information but does not submit the training job.
  *
  * @param request CreateAvatarTrainingJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1498,9 +1498,9 @@ CreateAvatarTrainingJobResponse Client::createAvatarTrainingJobWithOptions(const
 }
 
 /**
- * @summary Creates a digital human training task and configures the basic information and training material information for the digital human.
+ * @summary Creates a digital human training task and configures the basic information and training materials for the digital human.
  *
- * @description This operation only initializes the training task information and does not submit the training. To formally submit the training, call the [SubmitAvatarTrainingJob](https://help.aliyun.com/document_detail/2526196.html) operation.
+ * @description This operation initializes the training task information but does not submit the training job.
  *
  * @param request CreateAvatarTrainingJobRequest
  * @return CreateAvatarTrainingJobResponse
@@ -1511,7 +1511,9 @@ CreateAvatarTrainingJobResponse Client::createAvatarTrainingJob(const CreateAvat
 }
 
 /**
- * @summary Creates a channel in MediaWeaver.
+ * @summary Creates a channel.
+ *
+ * @description Calls the CreateChannel operation to create a channel.
  *
  * @param request CreateChannelRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1570,7 +1572,9 @@ CreateChannelResponse Client::createChannelWithOptions(const CreateChannelReques
 }
 
 /**
- * @summary Creates a channel in MediaWeaver.
+ * @summary Creates a channel.
+ *
+ * @description Calls the CreateChannel operation to create a channel.
  *
  * @param request CreateChannelRequest
  * @return CreateChannelResponse
@@ -3677,7 +3681,7 @@ CreateYikeProductionResponse Client::createYikeProduction(const CreateYikeProduc
 }
 
 /**
- * @summary Creates a Yike user.
+ * @summary Creates a Yike sub-user.
  *
  * @param request CreateYikeUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3724,7 +3728,7 @@ CreateYikeUserResponse Client::createYikeUserWithOptions(const CreateYikeUserReq
 }
 
 /**
- * @summary Creates a Yike user.
+ * @summary Creates a Yike sub-user.
  *
  * @param request CreateYikeUserRequest
  * @return CreateYikeUserResponse
@@ -6431,7 +6435,7 @@ DescribePlayListResponse Client::describePlayList(const DescribePlayListRequest 
 }
 
 /**
- * @summary Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
+ * @summary Queries the details of a Real-time Conversational AI agent instance.
  *
  * @param request DescribeRtcRobotInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6462,7 +6466,7 @@ DescribeRtcRobotInstanceResponse Client::describeRtcRobotInstanceWithOptions(con
 }
 
 /**
- * @summary Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
+ * @summary Queries the details of a Real-time Conversational AI agent instance.
  *
  * @param request DescribeRtcRobotInstanceRequest
  * @return DescribeRtcRobotInstanceResponse
@@ -11341,7 +11345,7 @@ ListCustomizedVoiceJobsResponse Client::listCustomizedVoiceJobs(const ListCustom
 }
 
 /**
- * @summary Lists all personalized voices of the current user.
+ * @summary Lists all personalized voices for the current user.
  *
  * @param request ListCustomizedVoicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11380,7 +11384,7 @@ ListCustomizedVoicesResponse Client::listCustomizedVoicesWithOptions(const ListC
 }
 
 /**
- * @summary Lists all personalized voices of the current user.
+ * @summary Lists all personalized voices for the current user.
  *
  * @param request ListCustomizedVoicesRequest
  * @return ListCustomizedVoicesResponse
@@ -17327,7 +17331,7 @@ StartMediaLiveChannelResponse Client::startMediaLiveChannel(const StartMediaLive
 }
 
 /**
- * @summary Starts a Real-time Conversational AI agent instance and joins an RTC call.
+ * @summary Starts an RTC interactive AI agent instance and joins an RTC call.
  *
  * @param tmpReq StartRtcRobotInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17384,7 +17388,7 @@ StartRtcRobotInstanceResponse Client::startRtcRobotInstanceWithOptions(const Sta
 }
 
 /**
- * @summary Starts a Real-time Conversational AI agent instance and joins an RTC call.
+ * @summary Starts an RTC interactive AI agent instance and joins an RTC call.
  *
  * @param request StartRtcRobotInstanceRequest
  * @return StartRtcRobotInstanceResponse
@@ -21403,7 +21407,9 @@ UpdateCategoryResponse Client::updateCategory(const UpdateCategoryRequest &reque
 }
 
 /**
- * @summary Modifies a MediaWeaver channel.
+ * @summary Updates a channel.
+ *
+ * @description Calls the UpdateChannel operation to update a channel.
  *
  * @param request UpdateChannelRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21454,7 +21460,9 @@ UpdateChannelResponse Client::updateChannelWithOptions(const UpdateChannelReques
 }
 
 /**
- * @summary Modifies a MediaWeaver channel.
+ * @summary Updates a channel.
+ *
+ * @description Calls the UpdateChannel operation to update a channel.
  *
  * @param request UpdateChannelRequest
  * @return UpdateChannelResponse

@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The description of the digital human. The description can be up to 1000 characters in length.
+    // The description of the digital human. The description can be up to 1,000 characters in length.
     shared_ptr<string> avatarDescription_ {};
     // The name of the digital human. The name can be up to 7 characters in length.
     // 
@@ -102,24 +102,24 @@ namespace Models
     shared_ptr<string> avatarName_ {};
     // The type of the digital human.
     shared_ptr<string> avatarType_ {};
-    // - The media asset ID of the avatar image. The ID is 32 characters in length.
-    // - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
-    // - The image must have equal width and height.
+    // - The media asset ID of the profile picture, which is 32 characters in length.
+    // - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
+    // - The width and height of the image must be the same.
     shared_ptr<string> portrait_ {};
-    // The thumbnail URL.
-    // - After training succeeds, the thumbnail is uploaded to this address.
-    // - The URL must be a valid public OSS URL under the current user.
-    // - The URL can be up to 512 characters in length.
+    // The URL of the thumbnail.
+    // - After the training succeeds, the thumbnail is uploaded to this URL.
+    // - The URL must be a valid public OSS URL under your account.
+    // - The URL cannot exceed 512 characters in length.
     shared_ptr<string> thumbnail_ {};
-    // Specifies whether the training video supports a transparent channel.
-    // >Notice: Make sure that this setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.</notice>
+    // Specifies whether the training video supports an alpha channel.
+    // >Notice: Make sure that the current setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.
     shared_ptr<bool> transparent_ {};
     // The media asset ID of the training video.
     // - The ID is 32 characters in length.
-    // - Supported formats: mp4, mov, and webm.
-    // - The duration of the material must be between 5 minutes and 15 minutes.
+    // - The MP4, MOV, and WebM formats are supported.
+    // - The duration of the material must be between 5 and 15 minutes.
     // - The resolution of the material must be 1920 × 1080 or 1080 × 1920.
-    // - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
+    // - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
     shared_ptr<string> video_ {};
   };
 

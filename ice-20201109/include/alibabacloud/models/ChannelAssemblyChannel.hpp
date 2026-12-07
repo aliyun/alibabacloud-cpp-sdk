@@ -128,9 +128,9 @@ namespace Models
     protected:
       // The name of the channel.
       shared_ptr<string> channelName_ {};
-      // The streaming protocol. Only HTTP Live Streaming (HLS) is supported.
+      // The output format.
       shared_ptr<string> format_ {};
-      // The name of the manifest file.
+      // The name of the manifest.
       shared_ptr<string> manifestName_ {};
       // The manifest settings.
       shared_ptr<string> manifestSettings_ {};
@@ -231,29 +231,29 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable access control.
+    // Specifies whether access control is enabled.
     shared_ptr<bool> accessPolicy_ {};
-    // The token for accessing the channel.
+    // The playback token of the channel.
     shared_ptr<string> accessToken_ {};
-    // The ARN of the channel.
+    // The ARN of the resource.
     shared_ptr<string> arn_ {};
     // The name of the channel.
     shared_ptr<string> channelName_ {};
-    // The tier of the channel. Valid values: basic and standard.
+    // The tier of the channel.
     shared_ptr<string> channelTier_ {};
-    // The source location of the filler slate.
+    // The name of the filler source location.
     shared_ptr<string> fillerSourceLocationName_ {};
-    // The source name of the filler slate.
+    // The name of the filler source.
     shared_ptr<string> fillerSourceName_ {};
-    // The time when the channel was created.
+    // The creation time.
     shared_ptr<string> gmtCreate_ {};
-    // The time when the channel was last modified.
+    // The modification time.
     shared_ptr<string> gmtModified_ {};
-    // The channel output configurations.
+    // The output configurations of the channel.
     shared_ptr<vector<ChannelAssemblyChannel::OutPutConfigList>> outPutConfigList_ {};
-    // The playback mode. Valid values: loop and linear.
+    // The playback mode.
     shared_ptr<string> playbackMode_ {};
-    // The channel status. A value of 0 specifies stopped. A value of 1 specifies running.
+    // The status of the channel.
     shared_ptr<int32_t> state_ {};
   };
 

@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable access control.
+    // Specifies whether access control is enabled.
     shared_ptr<bool> accessPolicy_ {};
-    // The token for accessing the channel.
+    // The access token for channel playback.
     shared_ptr<string> accessToken_ {};
-    // The name of the channel.
+    // The channel name.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The source location of the filler slate.
+    // The filler source location.
     shared_ptr<string> fillerSourceLocationName_ {};
-    // The name of the filler slate.
+    // The filler source name.
     shared_ptr<string> fillerSourceName_ {};
     // The channel output configurations.
     // 
