@@ -98,7 +98,7 @@ namespace Models
 
 
     protected:
-      // The time when the session was created, in ISO 8601 format.
+      // The session creation time in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
       // Indicates whether the session is pinned.
       shared_ptr<bool> pinned_ {};

@@ -52,7 +52,7 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The idempotency key for the request. Use the same key and the same business parameters when retrying the same request.
+    // The idempotency key for the request. To retry the same request, use the same key and the same business parameters.
     shared_ptr<string> xOpenAgentIdempotencyKey_ {};
   };
 

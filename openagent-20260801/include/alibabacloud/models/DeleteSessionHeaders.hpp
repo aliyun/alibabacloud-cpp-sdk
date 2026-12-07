@@ -52,7 +52,7 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The idempotency key of the request. Subsequent calls after deletion, including those using the same key, return 404 Session.NotFound.
+    // The idempotency key for the request. Subsequent calls after the session is deleted, including those using the same key, return a 404 Session.NotFound error.
     shared_ptr<string> xOpenAgentIdempotencyKey_ {};
   };
 
