@@ -105,17 +105,17 @@ namespace Models
   protected:
     // Filters the results by exact dataset ID.
     shared_ptr<string> datasetId_ {};
-    // Filters the results by using a fuzzy match on the name in the experiment configuration.
+    // Filters the results by fuzzy match of the name in the experiment configuration.
     shared_ptr<string> experimentName_ {};
-    // Optional. For pagination, use page and pageSize.
+    // Optional. For pagination, use `page` and `pageSize`.
     shared_ptr<int32_t> maxResults_ {};
-    // Optional. For pagination, use page and pageSize.
+    // Optional. For pagination, use `page` and `pageSize`.
     shared_ptr<string> nextToken_ {};
-    // The page number, starting from 0. Default value: 0.
+    // The page number. Pages start from 0. Default value: 0.
     shared_ptr<int32_t> page_ {};
     // The number of entries per page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // Filters the results by using a fuzzy match on the experiment plan name.
+    // Filters the results by fuzzy match of the experiment plan name.
     shared_ptr<string> planName_ {};
     // Filters the results by status.
     shared_ptr<string> status_ {};

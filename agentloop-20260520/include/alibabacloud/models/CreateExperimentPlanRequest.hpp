@@ -16,6 +16,7 @@ namespace Models
   class CreateExperimentPlanRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateExperimentPlanRequest& obj) { 
+      DARABONBA_ANY_TO_JSON(config, config_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(evaluators, evaluators_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(selectedItemIds, selectedItemIds_);
     };
     friend void from_json(const Darabonba::Json& j, CreateExperimentPlanRequest& obj) { 
+      DARABONBA_ANY_FROM_JSON(config, config_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(evaluators, evaluators_);
@@ -50,9 +52,18 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->datasetId_ == nullptr
-        && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr && this->experiments_ == nullptr && this->input_ == nullptr
-        && this->pipelineName_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr && this->selectedItemIds_ == nullptr; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->datasetId_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr && this->experiments_ == nullptr
+        && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr && this->selectedItemIds_ == nullptr; };
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline     const Darabonba::Json & getConfig() const { DARABONBA_GET(config_) };
+    Darabonba::Json & getConfig() { DARABONBA_GET(config_) };
+    inline CreateExperimentPlanRequest& setConfig(const Darabonba::Json & config) { DARABONBA_SET_VALUE(config_, config) };
+    inline CreateExperimentPlanRequest& setConfig(Darabonba::Json && config) { DARABONBA_SET_RVALUE(config_, config) };
+
+
     // datasetId Field Functions 
     bool hasDatasetId() const { return this->datasetId_ != nullptr;};
     void deleteDatasetId() { this->datasetId_ = nullptr;};
@@ -132,23 +143,25 @@ namespace Models
 
 
   protected:
+    // The experiment-level general configuration. The evaluation.scoringCount parameter specifies the number of evaluation times for each data entry. Valid values: 1, 3, and 5. Default value: 1. When you update the configuration, omit the config parameter to retain the original value, or pass an empty object to reset to the default settings.
+    Darabonba::Json config_ {};
     // The ID of the associated dataset. If this parameter is not specified, the execution phase is processed in simple mode.
     shared_ptr<string> datasetId_ {};
     // The description of the experiment plan.
     shared_ptr<string> description_ {};
-    // The list of evaluators. After configuration, evaluation can be automatically triggered when the experiment is completed.
+    // The list of evaluators. After configuration, evaluation is automatically triggered when the experiment is completed.
     shared_ptr<vector<Evaluator>> evaluators_ {};
-    // The type of the experiment. Valid values: `OFFLINE` and `ONLINE`.
+    // The type of the experiment. Set the value to `OFFLINE` or `ONLINE`.
     // 
     // This parameter is required.
     shared_ptr<string> experimentType_ {};
-    // The list of experiment configurations. A maximum of five configurations can be specified. This parameter is optional or can be an empty array for offline experiments. For online experiments, at least one configuration must be specified.
+    // The list of experiment configurations. You can specify up to 5 configurations. For offline experiments, this parameter is optional or can be an empty array. For online experiments, at least one configuration must be specified.
     // 
     // This parameter is required.
     shared_ptr<vector<ExperimentConfig>> experiments_ {};
     // Optional.
     Darabonba::Json input_ {};
-    // The name of the associated data processing pipeline. This parameter is optional. After association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
+    // The name of the associated data processing pipeline. This parameter is optional. After the association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
     shared_ptr<string> pipelineName_ {};
     // The name of the experiment plan. The name must be unique within the same account in the same AgentSpace.
     // 

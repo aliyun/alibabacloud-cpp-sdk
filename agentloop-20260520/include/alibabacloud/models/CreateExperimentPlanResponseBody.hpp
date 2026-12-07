@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The message.
+    // The prompt message.
     shared_ptr<string> message_ {};
     // The ID of the experiment plan.
     shared_ptr<string> planId_ {};

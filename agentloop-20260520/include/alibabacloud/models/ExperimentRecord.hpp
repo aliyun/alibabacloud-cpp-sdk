@@ -18,6 +18,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ExperimentRecord& obj) { 
       DARABONBA_PTR_TO_JSON(completedAt, completedAt_);
       DARABONBA_PTR_TO_JSON(completedTasks, completedTasks_);
+      DARABONBA_ANY_TO_JSON(config, config_);
       DARABONBA_PTR_TO_JSON(dataSourceType, dataSourceType_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(datasetProject, datasetProject_);
@@ -42,6 +43,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ExperimentRecord& obj) { 
       DARABONBA_PTR_FROM_JSON(completedAt, completedAt_);
       DARABONBA_PTR_FROM_JSON(completedTasks, completedTasks_);
+      DARABONBA_ANY_FROM_JSON(config, config_);
       DARABONBA_PTR_FROM_JSON(dataSourceType, dataSourceType_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(datasetProject, datasetProject_);
@@ -75,11 +77,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->completedAt_ == nullptr
-        && this->completedTasks_ == nullptr && this->dataSourceType_ == nullptr && this->datasetId_ == nullptr && this->datasetProject_ == nullptr && this->errorMessage_ == nullptr
-        && this->evaluationTaskId_ == nullptr && this->evaluators_ == nullptr && this->executedAt_ == nullptr && this->experimentConfig_ == nullptr && this->experimentPlanId_ == nullptr
-        && this->failedTasks_ == nullptr && this->input_ == nullptr && this->modelNames_ == nullptr && this->planName_ == nullptr && this->progress_ == nullptr
-        && this->querySql_ == nullptr && this->recordId_ == nullptr && this->recordName_ == nullptr && this->selectedItemIds_ == nullptr && this->status_ == nullptr
-        && this->totalTasks_ == nullptr; };
+        && this->completedTasks_ == nullptr && this->config_ == nullptr && this->dataSourceType_ == nullptr && this->datasetId_ == nullptr && this->datasetProject_ == nullptr
+        && this->errorMessage_ == nullptr && this->evaluationTaskId_ == nullptr && this->evaluators_ == nullptr && this->executedAt_ == nullptr && this->experimentConfig_ == nullptr
+        && this->experimentPlanId_ == nullptr && this->failedTasks_ == nullptr && this->input_ == nullptr && this->modelNames_ == nullptr && this->planName_ == nullptr
+        && this->progress_ == nullptr && this->querySql_ == nullptr && this->recordId_ == nullptr && this->recordName_ == nullptr && this->selectedItemIds_ == nullptr
+        && this->status_ == nullptr && this->totalTasks_ == nullptr; };
     // completedAt Field Functions 
     bool hasCompletedAt() const { return this->completedAt_ != nullptr;};
     void deleteCompletedAt() { this->completedAt_ = nullptr;};
@@ -92,6 +94,15 @@ namespace Models
     void deleteCompletedTasks() { this->completedTasks_ = nullptr;};
     inline int32_t getCompletedTasks() const { DARABONBA_PTR_GET_DEFAULT(completedTasks_, 0) };
     inline ExperimentRecord& setCompletedTasks(int32_t completedTasks) { DARABONBA_PTR_SET_VALUE(completedTasks_, completedTasks) };
+
+
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline     const Darabonba::Json & getConfig() const { DARABONBA_GET(config_) };
+    Darabonba::Json & getConfig() { DARABONBA_GET(config_) };
+    inline ExperimentRecord& setConfig(const Darabonba::Json & config) { DARABONBA_SET_VALUE(config_, config) };
+    inline ExperimentRecord& setConfig(Darabonba::Json && config) { DARABONBA_SET_RVALUE(config_, config) };
 
 
     // dataSourceType Field Functions 
@@ -245,10 +256,12 @@ namespace Models
 
 
   protected:
-    // The completion timestamp in milliseconds.
+    // The completion time in milliseconds.
     shared_ptr<int64_t> completedAt_ {};
     // The number of completed tasks.
     shared_ptr<int32_t> completedTasks_ {};
+    // The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.
+    Darabonba::Json config_ {};
     // The data source type. Valid values: simple, dataset-full, and dataset-partial.
     shared_ptr<string> dataSourceType_ {};
     // The dataset ID.
@@ -261,7 +274,7 @@ namespace Models
     shared_ptr<string> evaluationTaskId_ {};
     // The list of evaluators.
     shared_ptr<vector<Evaluator>> evaluators_ {};
-    // The execution timestamp in milliseconds.
+    // The execution time in milliseconds.
     shared_ptr<int64_t> executedAt_ {};
     // The list of experiment configurations.
     shared_ptr<vector<ExperimentConfig>> experimentConfig_ {};

@@ -344,11 +344,11 @@ namespace AgentLoop20260520
        * @summary Creates a pipeline.
        *
        * @description ## OSS import
-       * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
-       * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
-       * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores the time window. If a time field is passed, the value must be an integer.
-       * - A successful creation indicates that the submission is accepted. Call `ListPipelineRuns` with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
-       * ### OSS creation request example
+       * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
+       * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
+       * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
+       * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+       * ### Sample OSS creation request
        * ```json
        * {
        *   "pipelineName": "robot_import_example",
@@ -370,11 +370,11 @@ namespace AgentLoop20260520
        * @summary Creates a pipeline.
        *
        * @description ## OSS import
-       * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
-       * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
-       * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores the time window. If a time field is passed, the value must be an integer.
-       * - A successful creation indicates that the submission is accepted. Call `ListPipelineRuns` with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
-       * ### OSS creation request example
+       * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
+       * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
+       * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
+       * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+       * ### Sample OSS creation request
        * ```json
        * {
        *   "pipelineName": "robot_import_example",
@@ -857,7 +857,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries an experiment plan.
        *
-       * @description Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+       * @description Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
        *
        * @param request GetExperimentPlanRequest
        * @param headers map
@@ -869,7 +869,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries an experiment plan.
        *
-       * @description Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+       * @description Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
        *
        * @param request GetExperimentPlanRequest
        * @return GetExperimentPlanResponse
@@ -879,7 +879,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries the details of an experiment run.
        *
-       * @description Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
+       * @description Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
        *
        * @param request GetExperimentRunRequest
        * @param headers map
@@ -891,7 +891,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries the details of an experiment run.
        *
-       * @description Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
+       * @description Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
        *
        * @param request GetExperimentRunRequest
        * @return GetExperimentRunResponse
@@ -1191,7 +1191,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries a list of experiment runs.
        *
-       * @description Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.
+       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
        *
        * @param request ListExperimentRunsRequest
        * @param headers map
@@ -1203,7 +1203,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries a list of experiment runs.
        *
-       * @description Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.
+       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
        *
        * @param request ListExperimentRunsRequest
        * @return ListExperimentRunsResponse
@@ -1271,7 +1271,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
        *
-       * @description Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
+       * @description Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
        *
        * @param request ListPipelinesRequest
        * @param headers map
@@ -1283,7 +1283,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
        *
-       * @description Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
+       * @description Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
        *
        * @param request ListPipelinesRequest
        * @return ListPipelinesResponse
@@ -1651,7 +1651,7 @@ namespace AgentLoop20260520
       /**
        * @summary Updates an experiment plan.
        *
-       * @description Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.
+       * @description Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.
        *
        * @param request UpdateExperimentPlanRequest
        * @param headers map
@@ -1663,7 +1663,7 @@ namespace AgentLoop20260520
       /**
        * @summary Updates an experiment plan.
        *
-       * @description Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.
+       * @description Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.
        *
        * @param request UpdateExperimentPlanRequest
        * @return UpdateExperimentPlanResponse

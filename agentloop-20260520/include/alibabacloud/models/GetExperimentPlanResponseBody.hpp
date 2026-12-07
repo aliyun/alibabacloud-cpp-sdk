@@ -16,6 +16,7 @@ namespace Models
   class GetExperimentPlanResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetExperimentPlanResponseBody& obj) { 
+      DARABONBA_ANY_TO_JSON(config, config_);
       DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(description, description_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
     };
     friend void from_json(const Darabonba::Json& j, GetExperimentPlanResponseBody& obj) { 
+      DARABONBA_ANY_FROM_JSON(config, config_);
       DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(description, description_);
@@ -60,10 +62,19 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->createdAt_ == nullptr
-        && this->datasetId_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr && this->experiments_ == nullptr
-        && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planId_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr
-        && this->requestId_ == nullptr && this->selectedItemIds_ == nullptr && this->status_ == nullptr && this->updatedAt_ == nullptr; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->createdAt_ == nullptr && this->datasetId_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr
+        && this->experiments_ == nullptr && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planId_ == nullptr && this->planName_ == nullptr
+        && this->querySql_ == nullptr && this->requestId_ == nullptr && this->selectedItemIds_ == nullptr && this->status_ == nullptr && this->updatedAt_ == nullptr; };
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline     const Darabonba::Json & getConfig() const { DARABONBA_GET(config_) };
+    Darabonba::Json & getConfig() { DARABONBA_GET(config_) };
+    inline GetExperimentPlanResponseBody& setConfig(const Darabonba::Json & config) { DARABONBA_SET_VALUE(config_, config) };
+    inline GetExperimentPlanResponseBody& setConfig(Darabonba::Json && config) { DARABONBA_SET_RVALUE(config_, config) };
+
+
     // createdAt Field Functions 
     bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
     void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -178,6 +189,8 @@ namespace Models
 
 
   protected:
+    // The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+    Darabonba::Json config_ {};
     // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
     // The ID of the associated dataset.

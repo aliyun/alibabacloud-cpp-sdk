@@ -16,6 +16,7 @@ namespace Models
   class UpdateExperimentPlanRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpdateExperimentPlanRequest& obj) { 
+      DARABONBA_ANY_TO_JSON(config, config_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(datasetProject, datasetProject_);
       DARABONBA_PTR_TO_JSON(description, description_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(selectedItemIds, selectedItemIds_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateExperimentPlanRequest& obj) { 
+      DARABONBA_ANY_FROM_JSON(config, config_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(datasetProject, datasetProject_);
       DARABONBA_PTR_FROM_JSON(description, description_);
@@ -52,9 +54,19 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->datasetId_ == nullptr
-        && this->datasetProject_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr && this->experiments_ == nullptr
-        && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr && this->selectedItemIds_ == nullptr; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->datasetId_ == nullptr && this->datasetProject_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr
+        && this->experiments_ == nullptr && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr
+        && this->selectedItemIds_ == nullptr; };
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline     const Darabonba::Json & getConfig() const { DARABONBA_GET(config_) };
+    Darabonba::Json & getConfig() { DARABONBA_GET(config_) };
+    inline UpdateExperimentPlanRequest& setConfig(const Darabonba::Json & config) { DARABONBA_SET_VALUE(config_, config) };
+    inline UpdateExperimentPlanRequest& setConfig(Darabonba::Json && config) { DARABONBA_SET_RVALUE(config_, config) };
+
+
     // datasetId Field Functions 
     bool hasDatasetId() const { return this->datasetId_ != nullptr;};
     void deleteDatasetId() { this->datasetId_ = nullptr;};
@@ -141,6 +153,8 @@ namespace Models
 
 
   protected:
+    // The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.
+    Darabonba::Json config_ {};
     // The ID of the associated dataset.
     shared_ptr<string> datasetId_ {};
     // Optional.
@@ -151,11 +165,11 @@ namespace Models
     shared_ptr<vector<Evaluator>> evaluators_ {};
     // The type of the experiment.
     shared_ptr<string> experimentType_ {};
-    // The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.
+    // The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.
     shared_ptr<vector<ExperimentConfig>> experiments_ {};
     // Optional.
     Darabonba::Json input_ {};
-    // The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.
+    // The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.
     shared_ptr<string> pipelineName_ {};
     // The name of the experiment plan.
     shared_ptr<string> planName_ {};
