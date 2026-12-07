@@ -79,11 +79,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The number of pending items with the PENDING primary status.
+    // The number of pending items with the primary status of PENDING.
     shared_ptr<int64_t> pendingCount_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of unread items where the readAt field of the handler is empty.
+    // The number of unread items where the readAt field of the assignee is empty.
     shared_ptr<int64_t> unreadCount_ {};
   };
 

@@ -161,7 +161,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether retries are supported.
+    // Specifies whether retries are supported.
     shared_ptr<bool> retryable_ {};
     // The source session version identifier.
     shared_ptr<int64_t> sourceEpoch_ {};
@@ -171,7 +171,7 @@ namespace Models
     shared_ptr<string> status_ {};
     // The target work session ID.
     shared_ptr<string> targetSessionId_ {};
-    // The message sequence number up to which the conversion is performed.
+    // The sequence number of the last converted message.
     shared_ptr<int64_t> throughSequence_ {};
     // The work session mode.
     shared_ptr<string> workMode_ {};

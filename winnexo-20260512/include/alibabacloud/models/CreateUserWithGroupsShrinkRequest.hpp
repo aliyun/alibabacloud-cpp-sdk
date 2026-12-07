@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If this parameter is passed, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The display name of the user. The name must be unique within the tenant and can be up to 100 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> displayName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The Base64-encoded ciphertext of the password encrypted by using the RSA-OAEP-SHA256 algorithm.
     // 
     // This parameter is required.
     shared_ptr<string> passwordEncrypted_ {};
-    // The list of initial system role codes. If this parameter is not passed, the default value is APPLICATION_USER.
+    // The list of initial system role codes. If this parameter is not passed, `APPLICATION_USER` is used by default.
     shared_ptr<string> roleCodesShrink_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using `--tenant-id`.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using `--tenant-id`.
     shared_ptr<string> tenantId_ {};
     // The list of initial user group IDs. You can specify up to 100 user group IDs. All user groups must belong to the current tenant.
     shared_ptr<string> userGroupIdsShrink_ {};

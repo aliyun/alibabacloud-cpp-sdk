@@ -116,7 +116,7 @@ namespace Models
     protected:
       // The number of visible nodes that have succeeded or been skipped.
       shared_ptr<int64_t> completedCount_ {};
-      // The total number of visible nodes in the current graph. This value is not fixed to six nodes.
+      // The total number of visible nodes in the current graph, which is not fixed to six.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -196,13 +196,13 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital employee.
+      // The identifier of the handler or digital worker.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
       // The display name of the node.
       shared_ptr<string> nodeName_ {};
-      // The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+      // The actual node type, such as AGENT, HUMAN, or CONDITION.
       shared_ptr<string> nodeType_ {};
       // The running status of the node.
       shared_ptr<string> status_ {};
@@ -284,13 +284,13 @@ namespace Models
     protected:
       // The display name of the current handler.
       shared_ptr<string> handler_ {};
-      // The identifier of the handler or digital employee.
+      // The identifier of the handler or digital worker.
       shared_ptr<string> handlerId_ {};
       // The nodeKey of the actual running node.
       shared_ptr<string> nodeId_ {};
       // The display name of the node.
       shared_ptr<string> nodeName_ {};
-      // The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+      // The actual node type, such as AGENT, HUMAN, or CONDITION.
       shared_ptr<string> nodeType_ {};
       // The running status of the node.
       shared_ptr<string> status_ {};
@@ -477,7 +477,7 @@ namespace Models
 
 
   protected:
-    // The unique external requirement ID within the workspace.
+    // The unique external requirement ID in the workspace.
     shared_ptr<string> businessId_ {};
     // The business status code from the unified POP response wrapper.
     shared_ptr<string> code_ {};
@@ -511,9 +511,9 @@ namespace Models
     shared_ptr<int64_t> revision_ {};
     // The ID of the current run. This ID changes after a restart.
     shared_ptr<string> runId_ {};
-    // The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+    // The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
     shared_ptr<string> runtimeStatus_ {};
-    // The time when the current plan node was first started. This value is null if the node has not been executed.
+    // The time when the current plan node started for the first time. This value is null if the node has not been executed.
     shared_ptr<string> startedAt_ {};
     // The runtime status version.
     shared_ptr<int64_t> stateVersion_ {};

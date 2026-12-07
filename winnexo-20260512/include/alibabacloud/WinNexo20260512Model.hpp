@@ -750,6 +750,9 @@
 #include <alibabacloud/models/SubmitTodoShrinkRequest.hpp>
 #include <alibabacloud/models/SubmitTodoResponseBody.hpp>
 #include <alibabacloud/models/SubmitTodoResponse.hpp>
+#include <alibabacloud/models/SubmitWorkflowNodeMessageRequest.hpp>
+#include <alibabacloud/models/SubmitWorkflowNodeMessageResponseBody.hpp>
+#include <alibabacloud/models/SubmitWorkflowNodeMessageResponse.hpp>
 #include <alibabacloud/models/SyncOrgStructureRequest.hpp>
 #include <alibabacloud/models/SyncOrgStructureShrinkRequest.hpp>
 #include <alibabacloud/models/SyncOrgStructureResponseBody.hpp>

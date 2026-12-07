@@ -165,7 +165,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The output item ID.
     shared_ptr<string> outputItemId_ {};
@@ -173,26 +173,26 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The unique identifier of the function session.
     shared_ptr<string> sessionId_ {};
-    // The current sharing scope. Valid values: PUBLIC and SPECIFIED.
+    // The current sharing scope: PUBLIC or SPECIFIED.
     shared_ptr<string> shareAccessType_ {};
-    // Specifies whether sharing is enabled.
+    // Specifies whether to enable sharing.
     shared_ptr<bool> shareEnabled_ {};
     // The time when sharing was last enabled, in ISO 8601 format.
     shared_ptr<string> shareEnabledAt_ {};
-    // The relative path for in-site sharing. This parameter is empty when sharing is disabled.
+    // The relative path for internal sharing. This parameter is empty when sharing is disabled.
     shared_ptr<string> sharePath_ {};
-    // The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
+    // The sharing token. This parameter is returned when sharing is enabled. You can use this token to access the public sharing preview API operation.
     shared_ptr<string> shareToken_ {};
-    // The current absolute sharing URL. This parameter is empty when sharing is disabled.
+    // The absolute URL of the current share. This parameter is empty when sharing is disabled.
     shared_ptr<string> shareUrl_ {};
-    // The current list of specified user group IDs.
+    // The list of currently specified user group IDs.
     shared_ptr<vector<string>> shareUserGroupIds_ {};
-    // The current list of specified user IDs.
+    // The list of currently specified user IDs.
     shared_ptr<vector<int64_t>> shareUserIds_ {};
     // The type of the current permission. Valid values:
-    // - period: period type
-    // - objective: objective type
-    // - kr: key result type
+    // - period: Period type.
+    // - objective: Objective type.
+    // - kr: Key result type.
     shared_ptr<string> targetType_ {};
   };
 

@@ -188,15 +188,15 @@ namespace Models
     protected:
       // The model tier.
       shared_ptr<string> modelMode_ {};
-      // The step name. This field can be empty for drafts but is required upon submission.
+      // The step name. This can be empty for drafts but is required upon submission.
       shared_ptr<string> name_ {};
-      // The name of the agent owner.
+      // The name of the AI agent owner.
       shared_ptr<string> ownerAgentName_ {};
-      // The owner type. Valid values: MEMBER (human) and AGENT (agent).
+      // The owner type. Valid values: MEMBER (human) and AGENT (AI agent).
       shared_ptr<string> ownerType_ {};
       // The user ID of the human owner.
       shared_ptr<int64_t> ownerUserId_ {};
-      // Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.
+      // Specifies whether to manually review deliverables. Default value: false. This can only be enabled for digital workers. Review tasks are automatically sent to the owner.
       shared_ptr<bool> reviewOutput_ {};
       // The list of reviewer user IDs.
       shared_ptr<vector<int64_t>> reviewerUserIds_ {};
@@ -204,7 +204,7 @@ namespace Models
       shared_ptr<int64_t> sortOrder_ {};
       // The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.
       shared_ptr<string> specification_ {};
-      // The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+      // The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
       shared_ptr<vector<Darabonba::Json>> specificationJson_ {};
       // The step ID.
       shared_ptr<string> stepId_ {};
@@ -349,17 +349,17 @@ namespace Models
     shared_ptr<string> description_ {};
     // The node dependency edges. Each item contains from and to fields that reference stable step IDs.
     shared_ptr<vector<Darabonba::Json>> edges_ {};
-    // The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
+    // The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
     shared_ptr<string> effectiveVersion_ {};
     // The creation time in ISO 8601 format.
     shared_ptr<string> gmtCreate_ {};
     // The modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
-    // The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+    // The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
     Darabonba::Json layout_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The step name. This field can be empty for drafts but is required upon submission.
+    // The step name. This can be empty for drafts but is required upon submission.
     shared_ptr<string> name_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
@@ -369,7 +369,7 @@ namespace Models
     shared_ptr<vector<SetWorkflowTemplateEffectiveVersionResponseBody::Steps>> steps_ {};
     // The template ID.
     shared_ptr<string> templateId_ {};
-    // The version number to which the returned content belongs.
+    // The version number of the requested content.
     shared_ptr<string> version_ {};
     // The change description for this version. An empty value indicates that no description is provided.
     shared_ptr<string> versionDescription_ {};

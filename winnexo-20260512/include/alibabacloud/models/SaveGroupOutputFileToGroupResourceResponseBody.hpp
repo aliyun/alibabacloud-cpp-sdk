@@ -107,7 +107,7 @@ namespace Models
       shared_ptr<string> errorMessage_ {};
       // The deliverable detail ID.
       shared_ptr<string> itemId_ {};
-      // The source ID of the newly created resource, returned when the operation is successful.
+      // The sourceId of the newly created resource, returned when the operation is successful.
       shared_ptr<string> sourceId_ {};
       // Indicates whether the operation is successful.
       shared_ptr<bool> success_ {};

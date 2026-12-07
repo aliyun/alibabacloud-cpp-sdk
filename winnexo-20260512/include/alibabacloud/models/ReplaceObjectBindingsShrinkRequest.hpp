@@ -86,19 +86,19 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The new list of object bindings for full replacement. Passing an empty list clears all bindings.
+    // The new list of object bindings for full replacement. Pass an empty list to clear all bindings.
     // 
     // This parameter is required.
     shared_ptr<string> objectBindingsShrink_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+    // The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};
-    // The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

@@ -131,7 +131,7 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The message.
     shared_ptr<string> message_ {};
-    // The mirror name.
+    // The image name.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

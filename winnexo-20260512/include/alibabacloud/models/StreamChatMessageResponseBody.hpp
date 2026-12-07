@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The incremental content of the current SSE frame.
     shared_ptr<string> content_ {};
-    // The Server-Sent Events (SSE) event stream payload. Upon success, the response consists of raw text/event-stream frames and must be consumed frame by frame in a streaming manner.
+    // The Server-Sent Events (SSE) event stream payload. On success, the response is a raw text/event-stream frame, which must be consumed frame by frame in a streaming manner.
     Darabonba::Json data_ {};
     // The status code description.
     shared_ptr<string> message_ {};

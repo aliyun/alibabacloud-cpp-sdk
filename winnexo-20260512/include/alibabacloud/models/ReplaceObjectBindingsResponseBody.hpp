@@ -89,7 +89,7 @@ namespace Models
       shared_ptr<string> graphName_ {};
       // The ID of the bound object.
       shared_ptr<string> objectId_ {};
-      // The object type to attach, such as customer or project.
+      // The object type of the attached object, such as customer or project.
       shared_ptr<string> objectType_ {};
     };
 
@@ -141,7 +141,7 @@ namespace Models
     shared_ptr<vector<ReplaceObjectBindingsResponseBody::ObjectBindings>> objectBindings_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+    // The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
     shared_ptr<string> sourceId_ {};
   };
 

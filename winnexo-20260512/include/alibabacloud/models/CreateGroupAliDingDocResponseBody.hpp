@@ -139,7 +139,7 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The source project ID.
     shared_ptr<string> sourceId_ {};
-    // The running status of the task.
+    // The task execution status.
     shared_ptr<string> status_ {};
   };
 

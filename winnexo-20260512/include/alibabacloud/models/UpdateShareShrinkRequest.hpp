@@ -151,9 +151,9 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The output item ID.
     shared_ptr<string> outputItemId_ {};
@@ -164,19 +164,19 @@ namespace Models
     // The session ID.
     shared_ptr<string> sessionId_ {};
     // The sharing scope. Valid values:
-    // - PUBLIC: accessible to all users
-    // - SPECIFIED: accessible to specified users or user groups
+    // - PUBLIC: Accessible to all.
+    // - SPECIFIED: Accessible to specified users or user groups.
     shared_ptr<string> shareAccessType_ {};
-    // Specifies whether sharing is enabled.
+    // Specifies whether to enable sharing.
     shared_ptr<bool> shareEnabled_ {};
     // The list of user group IDs for the specified scope. Pass an empty array to clear the list.
     shared_ptr<string> shareUserGroupIdsShrink_ {};
     // The list of platform user IDs for the specified scope. Pass an empty array to clear the list.
     shared_ptr<string> shareUserIdsShrink_ {};
     // The type of the current permission. Valid values:
-    // - period: period type
-    // - objective: objective type
-    // - kr: key result type
+    // - period: Period type.
+    // - objective: Objective type.
+    // - kr: Key result type.
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};

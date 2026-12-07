@@ -123,9 +123,9 @@ namespace Models
 
 
       protected:
-        // The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        // The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
         shared_ptr<string> id_ {};
-        // The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+        // The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
         shared_ptr<string> type_ {};
       };
 
@@ -157,11 +157,11 @@ namespace Models
 
 
     protected:
-      // The overridden executor. A null value indicates that the default value is used.
+      // The overridden executor. A null value indicates that the default is used.
       shared_ptr<Overrides::Executor> executor_ {};
-      // The overridden model runtime profile. A null value indicates that the default value is used.
+      // The overridden model runtime profile. A null value indicates that the default is used.
       shared_ptr<string> model_ {};
-      // The list of overridden responsible user IDs. A null value indicates that the default value is used.
+      // The list of overridden responsible user IDs. A null value indicates that the default is used.
       shared_ptr<vector<int64_t>> responsibleUserIds_ {};
     };
 
@@ -203,9 +203,9 @@ namespace Models
 
 
     protected:
-      // The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+      // The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
       shared_ptr<string> id_ {};
-      // The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+      // The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
       shared_ptr<string> type_ {};
     };
 
@@ -247,9 +247,9 @@ namespace Models
 
 
     protected:
-      // The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+      // The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
       shared_ptr<string> id_ {};
-      // The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+      // The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
       shared_ptr<string> type_ {};
     };
 
@@ -388,11 +388,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether the current user can edit this node.
+    // Indicates whether the current user can edit this node.
     shared_ptr<bool> canEdit_ {};
     // The common business status code.
     shared_ptr<string> code_ {};
-    // The configuration version. This value is used as the expectedVersion parameter when you update or restore the configuration.
+    // The configuration version. This value is used as the expectedVersion when you update or restore the configuration.
     shared_ptr<int64_t> configVersion_ {};
     // The default executor for the template.
     shared_ptr<ResetWorkflowNodeConfigurationResponseBody::DefaultExecutor> defaultExecutor_ {};
@@ -406,21 +406,21 @@ namespace Models
     shared_ptr<string> effectiveModel_ {};
     // The list of user IDs of the currently effective responsible users.
     shared_ptr<vector<string>> effectiveResponsibleUserIds_ {};
-    // The ID of the current physical plan.
+    // The current physical plan ID.
     shared_ptr<string> instanceId_ {};
     // The common error description.
     shared_ptr<string> message_ {};
-    // The key of the business node.
+    // The business node key.
     shared_ptr<string> nodeId_ {};
-    // The override values for the instance. If a field is null, the default value from the template is used.
+    // The instance override values. If a field is null, the default value from the template is used.
     shared_ptr<ResetWorkflowNodeConfigurationResponseBody::Overrides> overrides_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The state refresh cursor. This value cannot be used as a configuration version.
     shared_ptr<int64_t> stateVersion_ {};
-    // The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.
+    // The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.
     shared_ptr<string> updatedAt_ {};
-    // The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.
+    // The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.
     shared_ptr<int64_t> updatedBy_ {};
   };
 

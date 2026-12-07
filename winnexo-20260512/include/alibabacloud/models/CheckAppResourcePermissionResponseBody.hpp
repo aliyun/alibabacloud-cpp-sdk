@@ -102,11 +102,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The target permission.
     shared_ptr<string> permission_ {};
-    // The request tracking ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The dot-separated resource key, where the first segment is the APP application key.
+    // The dot-separated resource key starting with the APP application key.
     shared_ptr<string> resourceKey_ {};
-    // The resource type. Set this parameter to APP_RESOURCE.
+    // The resource type. Set the value to APP_RESOURCE.
     shared_ptr<string> resourceType_ {};
   };
 

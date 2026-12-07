@@ -79,11 +79,11 @@ namespace Models
     shared_ptr<string> appToken_ {};
     // The ID of the last received Server-Sent Events (SSE) event, used for resuming the stream after a disconnection. If not specified, the full stream is replayed from the beginning.
     shared_ptr<string> lastEventId_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The tenant ID.
+    // The ID of the effective tenant.
     shared_ptr<string> tenantId_ {};
   };
 

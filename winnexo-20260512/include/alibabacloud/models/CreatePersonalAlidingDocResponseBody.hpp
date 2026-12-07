@@ -125,7 +125,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The publicly accessible URL of the AliDing online document.
+    // The publicly accessible URL of the DingTalk online document.
     shared_ptr<string> filePublicUrl_ {};
     // The timestamp when the customer group was created, in milliseconds.
     shared_ptr<string> gmtCreate_ {};
@@ -141,7 +141,7 @@ namespace Models
     shared_ptr<string> sourceId_ {};
     // The call status. Valid values:
     // - **PENDING**: Waiting for receipt.
-    // - **SUCCESS**: Successful.
+    // - **SUCCESS**: Succeeded.
     // - **FAILED**: Failed.
     // - **TIMEOUT**: Timed out.
     shared_ptr<string> status_ {};

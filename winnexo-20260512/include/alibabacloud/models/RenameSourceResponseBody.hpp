@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The last modified time in ISO8601 format.
+    // The last modified time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
     // The status code description.
     shared_ptr<string> message_ {};
@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The data source ID.
+    // The ID of the data source.
     shared_ptr<string> sourceId_ {};
     // The data source status.
     shared_ptr<string> status_ {};

@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The ID of the target personal directory. If not specified, the default directory of the user is automatically resolved.
+    // The ID of the target personal directory. If not provided, the default directory of the user is automatically resolved.
     shared_ptr<string> directoryId_ {};
     // The project group ID.
     // 
@@ -118,15 +118,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> itemIds_ {};
-    // The save mode. Valid values: link (creates a link with 1:1 idempotence, and editing the deliverable synchronizes the resource) and copy (creates a copy with no limit on the number of times, and creates a snapshot).
+    // The save mode. Valid values:
+    // - link: Link. The operation is 1:1 idempotent, and editing the deliverable synchronizes the resource.
+    // - copy: Copy. The operation has no frequency limit and creates a snapshot.
     // 
     // This parameter is required.
     shared_ptr<string> mode_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

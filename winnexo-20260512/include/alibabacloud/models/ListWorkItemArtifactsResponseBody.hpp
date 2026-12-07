@@ -134,11 +134,11 @@ namespace Models
 
 
       protected:
-        // The ID of the artifact.
+        // The artifact ID.
         shared_ptr<string> id_ {};
         // The reference data type.
         shared_ptr<string> kind_ {};
-        // The OpenAPI access URL for the artifact.
+        // The OpenAPI artifact access URL.
         shared_ptr<string> url_ {};
       };
 
@@ -261,11 +261,11 @@ namespace Models
 
 
     protected:
-      // The ID of the artifact.
+      // The artifact ID.
       shared_ptr<string> artifactId_ {};
       // The artifact key.
       shared_ptr<string> artifactKey_ {};
-      // The attempt sequence number of the node.
+      // The node attempt sequence number.
       shared_ptr<int64_t> attemptSeq_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
@@ -273,25 +273,25 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The node key.
       shared_ptr<string> nodeKey_ {};
-      // The ID of the plan.
+      // The plan ID.
       shared_ptr<string> planId_ {};
       // The reference information.
       shared_ptr<Items::Ref> ref_ {};
-      // The ID of the run.
+      // The run ID.
       shared_ptr<string> runId_ {};
       // The SHA-256 hash of the content.
       shared_ptr<string> sha256_ {};
-      // The size of the artifact in bytes.
+      // The artifact size in bytes.
       shared_ptr<int64_t> sizeBytes_ {};
       // The artifact summary.
       shared_ptr<string> summary_ {};
       // The artifact title.
       shared_ptr<string> title_ {};
-      // The turn sequence number of the session.
+      // The conversation turn sequence number.
       shared_ptr<int64_t> turnSeq_ {};
       // The artifact type.
       shared_ptr<string> type_ {};
-      // The ID of the work item.
+      // The work item ID.
       shared_ptr<string> workItemId_ {};
     };
 

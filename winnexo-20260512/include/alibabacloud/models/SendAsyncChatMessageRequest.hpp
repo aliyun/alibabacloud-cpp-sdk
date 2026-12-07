@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_SENDASYNCCHATMESSAGEREQUEST_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(enableWebSearch, enableWebSearch_);
       DARABONBA_PTR_TO_JSON(files, files_);
       DARABONBA_PTR_TO_JSON(locale, locale_);
+      DARABONBA_PTR_TO_JSON(mcpCredentialParameters, mcpCredentialParameters_);
       DARABONBA_PTR_TO_JSON(model, model_);
       DARABONBA_PTR_TO_JSON(opsUserCode, opsUserCode_);
       DARABONBA_PTR_TO_JSON(opsUserId, opsUserId_);
@@ -50,6 +52,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(enableWebSearch, enableWebSearch_);
       DARABONBA_PTR_FROM_JSON(files, files_);
       DARABONBA_PTR_FROM_JSON(locale, locale_);
+      DARABONBA_PTR_FROM_JSON(mcpCredentialParameters, mcpCredentialParameters_);
       DARABONBA_PTR_FROM_JSON(model, model_);
       DARABONBA_PTR_FROM_JSON(opsUserCode, opsUserCode_);
       DARABONBA_PTR_FROM_JSON(opsUserId, opsUserId_);
@@ -351,7 +354,7 @@ namespace Models
 
 
     protected:
-      // The file ID returned by uploadChatFile.
+      // The file ID, which is returned by the uploadChatFile operation.
       // 
       // This parameter is required.
       shared_ptr<string> fileId_ {};
@@ -450,7 +453,7 @@ namespace Models
 
 
       protected:
-        // The file name of the attachment.
+        // The name of the attachment file.
         shared_ptr<string> fileName_ {};
         // The public access URL of the attachment. This parameter is optional.
         shared_ptr<string> filePublicUrl_ {};
@@ -531,9 +534,9 @@ namespace Models
     protected:
       // The annotation content entered by the user.
       shared_ptr<string> annotation_ {};
-      // The list of attachments associated with the output annotation. This parameter is only used when type is output_annotation.
+      // The list of attachments associated with the output annotation. This parameter is only applicable when type is set to output_annotation.
       shared_ptr<vector<ContextItems::AnnotationFiles>> annotationFiles_ {};
-      // The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided at the same time.
+      // The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided.
       shared_ptr<string> content_ {};
       // The ID of the referenced or annotated output file.
       shared_ptr<string> fileId_ {};
@@ -545,16 +548,16 @@ namespace Models
       shared_ptr<string> messageId_ {};
       // The name of the sender of the referenced or annotated message.
       shared_ptr<string> senderName_ {};
-      // The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, or output_annotation.
+      // The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, and output_annotation.
       shared_ptr<string> type_ {};
     };
 
     virtual bool empty() const override { return this->appToken_ == nullptr
         && this->autoPreference_ == nullptr && this->content_ == nullptr && this->contentType_ == nullptr && this->contextItems_ == nullptr && this->digitalEmployeeName_ == nullptr
         && this->directChat_ == nullptr && this->directMaxHistoryRounds_ == nullptr && this->enableWebSearch_ == nullptr && this->files_ == nullptr && this->locale_ == nullptr
-        && this->model_ == nullptr && this->opsUserCode_ == nullptr && this->opsUserId_ == nullptr && this->reuseLastSession_ == nullptr && this->segments_ == nullptr
-        && this->sessionId_ == nullptr && this->stream_ == nullptr && this->taskExecution_ == nullptr && this->tenantId_ == nullptr && this->thinkingEnabled_ == nullptr
-        && this->thinkingLevel_ == nullptr && this->workMode_ == nullptr; };
+        && this->mcpCredentialParameters_ == nullptr && this->model_ == nullptr && this->opsUserCode_ == nullptr && this->opsUserId_ == nullptr && this->reuseLastSession_ == nullptr
+        && this->segments_ == nullptr && this->sessionId_ == nullptr && this->stream_ == nullptr && this->taskExecution_ == nullptr && this->tenantId_ == nullptr
+        && this->thinkingEnabled_ == nullptr && this->thinkingLevel_ == nullptr && this->workMode_ == nullptr; };
     // appToken Field Functions 
     bool hasAppToken() const { return this->appToken_ != nullptr;};
     void deleteAppToken() { this->appToken_ = nullptr;};
@@ -638,6 +641,15 @@ namespace Models
     void deleteLocale() { this->locale_ = nullptr;};
     inline string getLocale() const { DARABONBA_PTR_GET_DEFAULT(locale_, "") };
     inline SendAsyncChatMessageRequest& setLocale(string locale) { DARABONBA_PTR_SET_VALUE(locale_, locale) };
+
+
+    // mcpCredentialParameters Field Functions 
+    bool hasMcpCredentialParameters() const { return this->mcpCredentialParameters_ != nullptr;};
+    void deleteMcpCredentialParameters() { this->mcpCredentialParameters_ = nullptr;};
+    inline const map<string, string> & getMcpCredentialParameters() const { DARABONBA_PTR_GET_CONST(mcpCredentialParameters_, map<string, string>) };
+    inline map<string, string> getMcpCredentialParameters() { DARABONBA_PTR_GET(mcpCredentialParameters_, map<string, string>) };
+    inline SendAsyncChatMessageRequest& setMcpCredentialParameters(const map<string, string> & mcpCredentialParameters) { DARABONBA_PTR_SET_VALUE(mcpCredentialParameters_, mcpCredentialParameters) };
+    inline SendAsyncChatMessageRequest& setMcpCredentialParameters(map<string, string> && mcpCredentialParameters) { DARABONBA_PTR_SET_RVALUE(mcpCredentialParameters_, mcpCredentialParameters) };
 
 
     // model Field Functions 
@@ -731,7 +743,7 @@ namespace Models
   protected:
     // The platform application token issued by the console. If this parameter is provided, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The AUTO preference. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is null, the session setting is inherited. An empty value resets the preference to none.
+    // The preference for the auto tier. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is set to null, the session setting is inherited. An empty value resets the preference to none.
     shared_ptr<string> autoPreference_ {};
     // The body of the user message.
     // 
@@ -745,37 +757,39 @@ namespace Models
     shared_ptr<vector<string>> digitalEmployeeName_ {};
     // **[Deprecated]** Use workMode=direct instead. If this parameter is set to true, winnexo_chat is retained and the request is processed in direct mode at the request level.
     shared_ptr<bool> directChat_ {};
-    // The maximum number of historical rounds referenced in the current turn for the direct mode. The value must be an integer from 0 to 100. Default value: 0. Invalid values fall back to the original single-round path. This parameter is ignored in non-direct modes.
+    // The maximum number of historical turns referenced in the current turn for the direct mode. The value must be an integer ranging from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.
     Darabonba::Json directMaxHistoryRounds_ {};
-    // Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is provided), the task configuration prevails.
+    // Specifies whether to enable web search. Default value: false. In task execution scenarios where taskExecution is provided, the task configuration takes precedence.
     shared_ptr<bool> enableWebSearch_ {};
-    // The list of file references. Each item is an object, and fileId is required (returned by uploadChatFile).
+    // The list of file references. Each item is an object, and the fileId parameter is required. The file ID is returned by the uploadChatFile operation.
     shared_ptr<vector<SendAsyncChatMessageRequest::Files>> files_ {};
     // The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.
     shared_ptr<string> locale_ {};
-    // The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.
+    // The Model Context Protocol (MCP) credential parameters used for the current chat turn. The keys are case-sensitive placeholder names, and the values are strings. After the asynchronous receipt is returned, the backend continues to use the values of the current turn. You must pass these parameters again for the next turn in the same session.
+    shared_ptr<map<string, string>> mcpCredentialParameters_ {};
+    // The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names. The value is case-insensitive. If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.
     shared_ptr<string> model_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided (CLI scenario). Default value: false, which means a new session is created.
+    // Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided, which is typically used in CLI scenarios. Default value: false. If this parameter is set to false, a new session is created.
     shared_ptr<bool> reuseLastSession_ {};
     // The structured segments in the message, such as session or object mentions.
     shared_ptr<vector<SendAsyncChatMessageRequest::Segments>> segments_ {};
     // The session ID. If this parameter is not provided, a new session is created.
     shared_ptr<string> sessionId_ {};
-    // Specifies whether to use streaming generation. This API always generates background content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.
+    // Specifies whether to use streaming generation. This API always generates backend content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.
     shared_ptr<bool> stream_ {};
-    // The task execution metadata returned by executeScheduledTask. If this parameter is provided, the request is processed through the task execution pipeline.
+    // The task execution metadata returned by the executeScheduledTask operation. If this parameter is provided, the request is processed through the task execution pipeline.
     shared_ptr<SendAsyncChatMessageRequest::TaskExecution> taskExecution_ {};
     // The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
-    // Specifies whether to explicitly override the thinking mode for the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+    // Specifies whether to explicitly override the thinking mode for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.
     shared_ptr<bool> thinkingEnabled_ {};
-    // The explicit override for the thinking intensity in the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+    // The thinking intensity explicitly overridden for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.
     shared_ptr<string> thinkingLevel_ {};
-    // The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.
+    // The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. By default, continued chats inherit the session mode. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is provided, it takes effect as work. If directChat is set to true, this parameter is ignored.
     shared_ptr<string> workMode_ {};
   };
 

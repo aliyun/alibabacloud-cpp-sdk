@@ -86,15 +86,15 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The corpId of the activated enterprise.
+    // The corpId of the enterprise.
     // 
     // This parameter is required.
     shared_ptr<string> corpId_ {};
-    // The name of the organization.
+    // The organization name.
     shared_ptr<string> corpName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You can specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You can specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The tenant ID.
     shared_ptr<string> tenantId_ {};

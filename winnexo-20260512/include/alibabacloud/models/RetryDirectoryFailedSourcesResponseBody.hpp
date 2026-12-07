@@ -174,7 +174,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
+    // The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.
     shared_ptr<string> directoryId_ {};
     // The number of resources successfully enqueued for retry.
     shared_ptr<int64_t> enqueuedCount_ {};
@@ -184,7 +184,7 @@ namespace Models
     shared_ptr<int64_t> failedCount_ {};
     // The list of failed data sources.
     shared_ptr<vector<RetryDirectoryFailedSourcesResponseBody::FailedSources>> failedSources_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

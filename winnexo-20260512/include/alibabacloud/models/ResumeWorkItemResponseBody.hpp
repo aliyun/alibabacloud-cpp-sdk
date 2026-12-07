@@ -208,11 +208,11 @@ namespace Models
 
 
     protected:
-      // The attachment ID.
+      // The ID of the attachment.
       shared_ptr<string> attachmentId_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
-      // The access URL of the attachment, which uses an OpenAPI 302 redirect.
+      // The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
       shared_ptr<string> refUrl_ {};
       // The resource ID of the attachment.
       shared_ptr<string> resourceId_ {};
@@ -584,55 +584,55 @@ namespace Models
     shared_ptr<string> acceptanceCriteria_ {};
     // The applied status version.
     shared_ptr<int64_t> appliedStatusVersion_ {};
-    // The list of attachments.
+    // The list of input attachments.
     shared_ptr<vector<ResumeWorkItemResponseBody::Attachments>> attachments_ {};
     // The business status (seven states).
     shared_ptr<string> businessStatus_ {};
-    // Specifies whether the caller can delete the work item.
+    // Indicates whether the caller can delete the work item.
     shared_ptr<bool> canDelete_ {};
-    // Specifies whether the caller can manage the work item.
+    // Indicates whether the caller can manage the work item.
     shared_ptr<bool> canManage_ {};
-    // Specifies whether the visibility scope can be adjusted independently.
+    // Indicates whether the visibility scope can be adjusted independently.
     shared_ptr<bool> canManageVisibility_ {};
-    // Specifies whether the caller can rename the work item.
+    // Indicates whether the caller can rename the work item.
     shared_ptr<bool> canRename_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The collaboration workspace ID.
+    // The ID of the collaboration space.
     shared_ptr<string> collaborationGroupId_ {};
     // The list of user IDs of the collaborators.
     shared_ptr<vector<int64_t>> collaboratorUserIds_ {};
-    // The associated conversation ID.
+    // The ID of the associated conversation.
     shared_ptr<string> conversationId_ {};
     // The creation time, in ISO 8601 format.
     shared_ptr<string> createdAt_ {};
     // The user ID of the creator.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The creation source. Valid values: DEFAULT and TASK.
+    // The creation source. Valid values: DEFAULT, TASK.
     shared_ptr<string> creationType_ {};
-    // The current physical plan ID.
+    // The ID of the current physical plan.
     shared_ptr<string> currentPlanId_ {};
     // The current revision number.
     shared_ptr<int64_t> currentRevision_ {};
-    // The current run ID.
+    // The ID of the current run.
     shared_ptr<string> currentRunId_ {};
-    // The current run sequence number.
+    // The sequence number of the current run.
     shared_ptr<int64_t> currentRunSeq_ {};
-    // The current step name.
+    // The name of the current step.
     shared_ptr<string> currentStepName_ {};
     // The description.
     shared_ptr<string> description_ {};
     // The input snapshot version.
     shared_ptr<int64_t> inputVersion_ {};
-    // The work item type.
+    // The type of the work item.
     shared_ptr<string> itemType_ {};
     // The time when the work item last entered the processing state, in ISO 8601 format.
     shared_ptr<string> lastProcessingAt_ {};
-    // Specifies whether the topic is a free exploration topic during the compatibility period.
+    // Indicates whether the topic is a free exploration topic during the compatibility period.
     shared_ptr<bool> legacyTopic_ {};
-    // The list of user IDs of visible members.
+    // The list of user IDs of the visible members.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
     // The modification time, in ISO 8601 format.
     shared_ptr<string> modifiedAt_ {};
@@ -668,13 +668,13 @@ namespace Models
     shared_ptr<int64_t> version_ {};
     // The visibility scope.
     shared_ptr<string> visibility_ {};
-    // The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+    // The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
     shared_ptr<string> visibilitySource_ {};
-    // The work item ID.
+    // The ID of the work item.
     shared_ptr<string> workItemId_ {};
     // The workflow status projection (four states).
     shared_ptr<string> workflowStatus_ {};
-    // The list of bound workflow template IDs.
+    // The list of IDs of the bound workflow templates.
     shared_ptr<vector<string>> workflowTemplateIds_ {};
   };
 
