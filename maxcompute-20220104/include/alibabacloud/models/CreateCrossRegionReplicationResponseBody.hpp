@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cross-region replication task returned after the task is created.
+    // The ID of the cross-region replication task returned after the task is successfully created.
     shared_ptr<int64_t> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};

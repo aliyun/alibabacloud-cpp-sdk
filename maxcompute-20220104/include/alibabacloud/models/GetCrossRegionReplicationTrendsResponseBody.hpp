@@ -122,15 +122,15 @@ namespace Models
 
 
       protected:
-        // The statistical date to which the trend record belongs.
+        // The date to which the trend record belongs.
         shared_ptr<string> dateTime_ {};
         // The name of the MaxCompute project that serves as the replication source.
         shared_ptr<string> projectName_ {};
-        // The amount of replicated data in the backup region on the statistical date.
+        // The volume of replicated data in the backup region for the date.
         shared_ptr<int64_t> replicatedDataSize_ {};
-        // The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.
+        // The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.
         shared_ptr<int64_t> replicationFlowSize_ {};
-        // The total data volume of the source project on the statistical date.
+        // The total data volume of the source project for the date.
         shared_ptr<int64_t> totalDataSize_ {};
       };
 
@@ -145,7 +145,7 @@ namespace Models
 
 
     protected:
-      // The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.
+      // The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.
       shared_ptr<vector<Data::CrossRegionReplicationTrends>> crossRegionReplicationTrends_ {};
     };
 
@@ -189,7 +189,7 @@ namespace Models
 
 
   protected:
-    // The query result, which contains a list of daily cross-region replication trends.
+    // The query result, which includes a list of daily cross-region replication trends.
     shared_ptr<GetCrossRegionReplicationTrendsResponseBody::Data> data_ {};
     // The error code returned when the request fails. If the date is not a valid yyyy-MM-dd date, ILLEGAL_ARGUMENT is returned.
     shared_ptr<string> errorCode_ {};

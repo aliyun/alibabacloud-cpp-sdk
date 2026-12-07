@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
+    // Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
     shared_ptr<string> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the request fails.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code of the request. The value is 200 if the request succeeds.
+    // The HTTP status code of the request. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can provide this value for troubleshooting.
+    // The unique identifier of the request. Provide this value for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

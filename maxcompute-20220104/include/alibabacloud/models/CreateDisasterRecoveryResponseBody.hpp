@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The zone-disaster recovery configuration ID of the project returned after the creation succeeds. The data type is long.
     shared_ptr<int64_t> data_ {};
-    // The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.
+    // The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the request fails.
     shared_ptr<string> errorMsg_ {};

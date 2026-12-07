@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // This parameter is optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant that performs the operation.
+    // Optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant to which the operation belongs.
     shared_ptr<string> tenantId_ {};
   };
 

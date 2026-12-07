@@ -395,7 +395,7 @@ CancelAgentChatResponse Client::cancelAgentChat(const CancelAgentChatRequest &re
 /**
  * @summary Provides the public endpoint for the MaxAgent service.
  *
- * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+ * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
  *
  * @param request ChatSseRequest
  * @param headers ChatSseHeaders
@@ -509,7 +509,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 /**
  * @summary Provides the public endpoint for the MaxAgent service.
  *
- * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+ * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
  *
  * @param request ChatSseRequest
  * @param headers ChatSseHeaders
@@ -609,7 +609,7 @@ ChatSseResponse Client::chatSseWithOptions(const ChatSseRequest &request, const 
 /**
  * @summary Provides the public endpoint for the MaxAgent service.
  *
- * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+ * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
  *
  * @param request ChatSseRequest
  * @return ChatSseResponse
@@ -833,7 +833,7 @@ CreateCrossRegionReplicationResponse Client::createCrossRegionReplication(const 
 }
 
 /**
- * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+ * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
  *
  * @param request CreateDisasterRecoveryRequest
  * @param headers map
@@ -876,7 +876,7 @@ CreateDisasterRecoveryResponse Client::createDisasterRecoveryWithOptions(const C
 }
 
 /**
- * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+ * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
  *
  * @param request CreateDisasterRecoveryRequest
  * @return CreateDisasterRecoveryResponse
@@ -1896,7 +1896,7 @@ DeleteComputeQuotaPlanResponse Client::deleteComputeQuotaPlan(const string &nick
 }
 
 /**
- * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+ * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
  *
  * @param request DeleteCrossRegionReplicationRequest
  * @param headers map
@@ -1929,7 +1929,7 @@ DeleteCrossRegionReplicationResponse Client::deleteCrossRegionReplicationWithOpt
 }
 
 /**
- * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+ * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
  *
  * @param request DeleteCrossRegionReplicationRequest
  * @return DeleteCrossRegionReplicationResponse
@@ -1941,7 +1941,7 @@ DeleteCrossRegionReplicationResponse Client::deleteCrossRegionReplication(const 
 }
 
 /**
- * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+ * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
  *
  * @param request DeleteDisasterRecoveryRequest
  * @param headers map
@@ -1974,7 +1974,7 @@ DeleteDisasterRecoveryResponse Client::deleteDisasterRecoveryWithOptions(const s
 }
 
 /**
- * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+ * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
  *
  * @param request DeleteDisasterRecoveryRequest
  * @return DeleteDisasterRecoveryResponse
@@ -3158,7 +3158,7 @@ GetComputeQuotaScheduleResponse Client::getComputeQuotaSchedule(const string &ni
 }
 
 /**
- * @summary Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+ * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
  *
  * @param request GetConversationMessagesRequest
  * @param headers map
@@ -3199,7 +3199,7 @@ GetConversationMessagesResponse Client::getConversationMessagesWithOptions(const
 }
 
 /**
- * @summary Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+ * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
  *
  * @param request GetConversationMessagesRequest
  * @return GetConversationMessagesResponse
@@ -3211,7 +3211,7 @@ GetConversationMessagesResponse Client::getConversationMessages(const string &co
 }
 
 /**
- * @summary Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+ * @summary Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
  *
  * @param request GetCrossRegionReplicationTrendsRequest
  * @param headers map
@@ -3256,7 +3256,7 @@ GetCrossRegionReplicationTrendsResponse Client::getCrossRegionReplicationTrendsW
 }
 
 /**
- * @summary Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+ * @summary Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
  *
  * @param request GetCrossRegionReplicationTrendsRequest
  * @return GetCrossRegionReplicationTrendsResponse
@@ -3265,6 +3265,100 @@ GetCrossRegionReplicationTrendsResponse Client::getCrossRegionReplicationTrends(
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getCrossRegionReplicationTrendsWithOptions(projectName, request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the number of diagnostic tasks.
+ *
+ * @param request GetDiagnosisCountRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDiagnosisCountResponse
+ */
+GetDiagnosisCountResponse Client::getDiagnosisCountWithOptions(const GetDiagnosisCountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFrom()) {
+    query["from"] = request.getFrom();
+  }
+
+  if (!!request.hasTo()) {
+    query["to"] = request.getTo();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDiagnosisCount"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/jobinsight/count")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDiagnosisCountResponse>();
+}
+
+/**
+ * @summary Retrieves the number of diagnostic tasks.
+ *
+ * @param request GetDiagnosisCountRequest
+ * @return GetDiagnosisCountResponse
+ */
+GetDiagnosisCountResponse Client::getDiagnosisCount(const GetDiagnosisCountRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getDiagnosisCountWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+ *
+ * @param request GetDisasterRecoveryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDisasterRecoveryResponse
+ */
+GetDisasterRecoveryResponse Client::getDisasterRecoveryWithOptions(const string &projectName, const GetDisasterRecoveryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDisasterRecovery"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveries/" , Darabonba::Encode::Encoder::percentEncode(projectName))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDisasterRecoveryResponse>();
+}
+
+/**
+ * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+ *
+ * @param request GetDisasterRecoveryRequest
+ * @return GetDisasterRecoveryResponse
+ */
+GetDisasterRecoveryResponse Client::getDisasterRecovery(const string &projectName, const GetDisasterRecoveryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getDisasterRecoveryWithOptions(projectName, request, headers, runtime);
 }
 
 /**
@@ -3382,6 +3476,97 @@ GetEffectivePlanResponse Client::getEffectivePlan(const string &nickname, const 
 }
 
 /**
+ * @summary Retrieves the fault information of a job.
+ *
+ * @param tmpReq GetErrorMsgRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetErrorMsgResponse
+ */
+GetErrorMsgResponse Client::getErrorMsgWithOptions(const string &project, const string &instance, const GetErrorMsgRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetErrorMsgShrinkRequest request = GetErrorMsgShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetErrorMsg"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/errorMsg")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetErrorMsgResponse>();
+}
+
+/**
+ * @summary Retrieves the fault information of a job.
+ *
+ * @param request GetErrorMsgRequest
+ * @return GetErrorMsgResponse
+ */
+GetErrorMsgResponse Client::getErrorMsg(const string &project, const string &instance, const GetErrorMsgRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getErrorMsgWithOptions(project, instance, request, headers, runtime);
+}
+
+/**
  * @summary Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
  *
  * @param request GetExistUserResourceRegionRequest
@@ -3473,6 +3658,97 @@ GetFunctionInfoResponse Client::getFunctionInfo(const string &projectName, const
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getFunctionInfoWithOptions(projectName, functionName, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+ *
+ * @param tmpReq GetFuxiSensorRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetFuxiSensorResponse
+ */
+GetFuxiSensorResponse Client::getFuxiSensorWithOptions(const string &project, const string &instance, const GetFuxiSensorRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetFuxiSensorShrinkRequest request = GetFuxiSensorShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetFuxiSensor"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/fuxisensor")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetFuxiSensorResponse>();
+}
+
+/**
+ * @summary Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+ *
+ * @param request GetFuxiSensorRequest
+ * @return GetFuxiSensorResponse
+ */
+GetFuxiSensorResponse Client::getFuxiSensor(const string &project, const string &instance, const GetFuxiSensorRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getFuxiSensorWithOptions(project, instance, request, headers, runtime);
 }
 
 /**
@@ -4045,6 +4321,55 @@ GetLogviewDownloadUrlResponse Client::getLogviewDownloadUrl(const string &projec
 }
 
 /**
+ * @summary Retrieves the download URL for the LogView table.
+ *
+ * @param request GetLogviewTableDownloadUrlRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLogviewTableDownloadUrlResponse
+ */
+GetLogviewTableDownloadUrlResponse Client::getLogviewTableDownloadUrlWithOptions(const string &project, const string &instance, const GetLogviewTableDownloadUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExtendParams()) {
+    query["extendParams"] = request.getExtendParams();
+  }
+
+  if (!!request.hasUseVpcEndpoint()) {
+    query["useVpcEndpoint"] = request.getUseVpcEndpoint();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetLogviewTableDownloadUrl"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/logviewTable/downloadUrl")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLogviewTableDownloadUrlResponse>();
+}
+
+/**
+ * @summary Retrieves the download URL for the LogView table.
+ *
+ * @param request GetLogviewTableDownloadUrlRequest
+ * @return GetLogviewTableDownloadUrlResponse
+ */
+GetLogviewTableDownloadUrlResponse Client::getLogviewTableDownloadUrl(const string &project, const string &instance, const GetLogviewTableDownloadUrlRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getLogviewTableDownloadUrlWithOptions(project, instance, request, headers, runtime);
+}
+
+/**
  * @summary Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
  *
  * @param request GetMaterializedViewRequest
@@ -4177,6 +4502,97 @@ GetMaterializedViewsUtilityByProjectResponse Client::getMaterializedViewsUtility
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getMaterializedViewsUtilityByProjectWithOptions(projectName, request, headers, runtime);
+}
+
+/**
+ * @summary Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+ *
+ * @param tmpReq GetMatrixByParserTypeAndIdRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetMatrixByParserTypeAndIdResponse
+ */
+GetMatrixByParserTypeAndIdResponse Client::getMatrixByParserTypeAndIdWithOptions(const string &project, const string &instance, const string &parserType, const string &matrixItem, const GetMatrixByParserTypeAndIdRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetMatrixByParserTypeAndIdShrinkRequest request = GetMatrixByParserTypeAndIdShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetMatrixByParserTypeAndId"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/type/" , Darabonba::Encode::Encoder::percentEncode(parserType) , "/matrix/" , Darabonba::Encode::Encoder::percentEncode(matrixItem))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetMatrixByParserTypeAndIdResponse>();
+}
+
+/**
+ * @summary Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+ *
+ * @param request GetMatrixByParserTypeAndIdRequest
+ * @return GetMatrixByParserTypeAndIdResponse
+ */
+GetMatrixByParserTypeAndIdResponse Client::getMatrixByParserTypeAndId(const string &project, const string &instance, const string &parserType, const string &matrixItem, const GetMatrixByParserTypeAndIdRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getMatrixByParserTypeAndIdWithOptions(project, instance, parserType, matrixItem, request, headers, runtime);
 }
 
 /**
@@ -4828,6 +5244,97 @@ GetNetworkLinkResponse Client::getNetworkLink(const string &networkLinkName, con
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getNetworkLinkWithOptions(networkLinkName, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+ *
+ * @param tmpReq GetOperationHistoryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetOperationHistoryResponse
+ */
+GetOperationHistoryResponse Client::getOperationHistoryWithOptions(const string &project, const string &instance, const GetOperationHistoryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetOperationHistoryShrinkRequest request = GetOperationHistoryShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetOperationHistory"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/operationHistory")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetOperationHistoryResponse>();
+}
+
+/**
+ * @summary Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+ *
+ * @param request GetOperationHistoryRequest
+ * @return GetOperationHistoryResponse
+ */
+GetOperationHistoryResponse Client::getOperationHistory(const string &project, const string &instance, const GetOperationHistoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getOperationHistoryWithOptions(project, instance, request, headers, runtime);
 }
 
 /**
@@ -5556,6 +6063,67 @@ GetRunningJobsResponse Client::getRunningJobs(const GetRunningJobsRequest &reque
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getRunningJobsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+ *
+ * @param request GetSQLJobDiagnosisRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSQLJobDiagnosisResponse
+ */
+GetSQLJobDiagnosisResponse Client::getSQLJobDiagnosisWithOptions(const GetSQLJobDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasJobInsightId()) {
+    query["jobInsightId"] = request.getJobInsightId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSQLJobDiagnosis"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/jobinsight/sql")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSQLJobDiagnosisResponse>();
+}
+
+/**
+ * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+ *
+ * @param request GetSQLJobDiagnosisRequest
+ * @return GetSQLJobDiagnosisResponse
+ */
+GetSQLJobDiagnosisResponse Client::getSQLJobDiagnosis(const GetSQLJobDiagnosisRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSQLJobDiagnosisWithOptions(request, headers, runtime);
 }
 
 /**
@@ -6313,6 +6881,97 @@ GetStorageSummaryComparedResponse Client::getStorageSummaryCompared(const string
 }
 
 /**
+ * @summary Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+ *
+ * @param tmpReq GetSubStatusHistoryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSubStatusHistoryResponse
+ */
+GetSubStatusHistoryResponse Client::getSubStatusHistoryWithOptions(const string &project, const string &instance, const GetSubStatusHistoryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetSubStatusHistoryShrinkRequest request = GetSubStatusHistoryShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSubStatusHistory"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/subStatusHistory")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSubStatusHistoryResponse>();
+}
+
+/**
+ * @summary Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+ *
+ * @param request GetSubStatusHistoryRequest
+ * @return GetSubStatusHistoryResponse
+ */
+GetSubStatusHistoryResponse Client::getSubStatusHistory(const string &project, const string &instance, const GetSubStatusHistoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSubStatusHistoryWithOptions(project, instance, request, headers, runtime);
+}
+
+/**
  * @summary Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
  *
  * @param request GetTableInfoRequest
@@ -6359,6 +7018,97 @@ GetTableInfoResponse Client::getTableInfo(const string &projectName, const strin
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getTableInfoWithOptions(projectName, tableName, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+ *
+ * @param tmpReq GetTaskTypeRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetTaskTypeResponse
+ */
+GetTaskTypeResponse Client::getTaskTypeWithOptions(const string &project, const string &instance, const GetTaskTypeRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetTaskTypeShrinkRequest request = GetTaskTypeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetTaskType"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/taskType")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetTaskTypeResponse>();
+}
+
+/**
+ * @summary Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+ *
+ * @param request GetTaskTypeRequest
+ * @return GetTaskTypeResponse
+ */
+GetTaskTypeResponse Client::getTaskType(const string &project, const string &instance, const GetTaskTypeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getTaskTypeWithOptions(project, instance, request, headers, runtime);
 }
 
 /**
@@ -7674,7 +8424,72 @@ ListConversationsResponse Client::listConversations(const ListConversationsReque
 }
 
 /**
- * @summary Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+ * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+ *
+ * @param request ListCrossRegionRepTablesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCrossRegionRepTablesResponse
+ */
+ListCrossRegionRepTablesResponse Client::listCrossRegionRepTablesWithOptions(const string &projectName, const ListCrossRegionRepTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBackupRegion()) {
+    query["backupRegion"] = request.getBackupRegion();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSchemaName()) {
+    query["schemaName"] = request.getSchemaName();
+  }
+
+  if (!!request.hasTableName()) {
+    query["tableName"] = request.getTableName();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListCrossRegionRepTables"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/crossRegionReplications/" , Darabonba::Encode::Encoder::percentEncode(projectName) , "/tables")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCrossRegionRepTablesResponse>();
+}
+
+/**
+ * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+ *
+ * @param request ListCrossRegionRepTablesRequest
+ * @return ListCrossRegionRepTablesResponse
+ */
+ListCrossRegionRepTablesResponse Client::listCrossRegionRepTables(const string &projectName, const ListCrossRegionRepTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listCrossRegionRepTablesWithOptions(projectName, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
  *
  * @param request ListCrossRegionReplicationsRequest
  * @param headers map
@@ -7731,7 +8546,7 @@ ListCrossRegionReplicationsResponse Client::listCrossRegionReplicationsWithOptio
 }
 
 /**
- * @summary Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+ * @summary Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
  *
  * @param request ListCrossRegionReplicationsRequest
  * @return ListCrossRegionReplicationsResponse
@@ -7740,6 +8555,230 @@ ListCrossRegionReplicationsResponse Client::listCrossRegionReplications(const Li
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listCrossRegionReplicationsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+ *
+ * @param request ListDisasterRecoveriesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDisasterRecoveriesResponse
+ */
+ListDisasterRecoveriesResponse Client::listDisasterRecoveriesWithOptions(const ListDisasterRecoveriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDisasterRecoveries"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveries")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDisasterRecoveriesResponse>();
+}
+
+/**
+ * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+ *
+ * @param request ListDisasterRecoveriesRequest
+ * @return ListDisasterRecoveriesResponse
+ */
+ListDisasterRecoveriesResponse Client::listDisasterRecoveries(const ListDisasterRecoveriesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listDisasterRecoveriesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+ *
+ * @param request ListDisasterRecoveryAzRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDisasterRecoveryAzResponse
+ */
+ListDisasterRecoveryAzResponse Client::listDisasterRecoveryAzWithOptions(const string &projectName, const ListDisasterRecoveryAzRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDisasterRecoveryAz"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveries/" , Darabonba::Encode::Encoder::percentEncode(projectName) , "/az")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDisasterRecoveryAzResponse>();
+}
+
+/**
+ * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+ *
+ * @param request ListDisasterRecoveryAzRequest
+ * @return ListDisasterRecoveryAzResponse
+ */
+ListDisasterRecoveryAzResponse Client::listDisasterRecoveryAz(const string &projectName, const ListDisasterRecoveryAzRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listDisasterRecoveryAzWithOptions(projectName, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+ *
+ * @param request ListDisasterRecoveryPartitionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDisasterRecoveryPartitionsResponse
+ */
+ListDisasterRecoveryPartitionsResponse Client::listDisasterRecoveryPartitionsWithOptions(const string &projectName, const string &tableName, const ListDisasterRecoveryPartitionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPartitionName()) {
+    query["partitionName"] = request.getPartitionName();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  if (!!request.hasSchemaName()) {
+    query["schemaName"] = request.getSchemaName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDisasterRecoveryPartitions"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveries/" , Darabonba::Encode::Encoder::percentEncode(projectName) , "/tables/" , Darabonba::Encode::Encoder::percentEncode(tableName) , "/partitions")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDisasterRecoveryPartitionsResponse>();
+}
+
+/**
+ * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+ *
+ * @param request ListDisasterRecoveryPartitionsRequest
+ * @return ListDisasterRecoveryPartitionsResponse
+ */
+ListDisasterRecoveryPartitionsResponse Client::listDisasterRecoveryPartitions(const string &projectName, const string &tableName, const ListDisasterRecoveryPartitionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listDisasterRecoveryPartitionsWithOptions(projectName, tableName, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+ *
+ * @param request ListDisasterRecoveryTablesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDisasterRecoveryTablesResponse
+ */
+ListDisasterRecoveryTablesResponse Client::listDisasterRecoveryTablesWithOptions(const string &projectName, const ListDisasterRecoveryTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  if (!!request.hasSchemaName()) {
+    query["schemaName"] = request.getSchemaName();
+  }
+
+  if (!!request.hasTableName()) {
+    query["tableName"] = request.getTableName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDisasterRecoveryTables"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveries/" , Darabonba::Encode::Encoder::percentEncode(projectName) , "/tables")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDisasterRecoveryTablesResponse>();
+}
+
+/**
+ * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+ *
+ * @param request ListDisasterRecoveryTablesRequest
+ * @return ListDisasterRecoveryTablesResponse
+ */
+ListDisasterRecoveryTablesResponse Client::listDisasterRecoveryTables(const string &projectName, const ListDisasterRecoveryTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listDisasterRecoveryTablesWithOptions(projectName, request, headers, runtime);
 }
 
 /**
@@ -9684,6 +10723,63 @@ ListPeriodicTasksResponse Client::listPeriodicTasks(const string &project, const
 }
 
 /**
+ * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+ *
+ * @param request ListProjectDrProgressRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListProjectDrProgressResponse
+ */
+ListProjectDrProgressResponse Client::listProjectDrProgressWithOptions(const ListProjectDrProgressRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListProjectDrProgress"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/disasterRecoveriesProgress")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListProjectDrProgressResponse>();
+}
+
+/**
+ * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+ *
+ * @param request ListProjectDrProgressRequest
+ * @return ListProjectDrProgressResponse
+ */
+ListProjectDrProgressResponse Client::listProjectDrProgress(const ListProjectDrProgressRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listProjectDrProgressWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
  *
  * @param request ListProjectMvRecommendationsRequest
@@ -11241,6 +12337,97 @@ LivyProxyResponse Client::livyProxy(const string &livyServerName, const LivyProx
 }
 
 /**
+ * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+ *
+ * @param tmpReq MessageInfoRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return MessageInfoResponse
+ */
+MessageInfoResponse Client::messageInfoWithOptions(const string &project, const string &instance, const MessageInfoRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  MessageInfoShrinkRequest request = MessageInfoShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "MessageInfo"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/message")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<MessageInfoResponse>();
+}
+
+/**
+ * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+ *
+ * @param request MessageInfoRequest
+ * @return MessageInfoResponse
+ */
+MessageInfoResponse Client::messageInfo(const string &project, const string &instance, const MessageInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return messageInfoWithOptions(project, instance, request, headers, runtime);
+}
+
+/**
  * @summary Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
  *
  * @param request OperateOdpsCatalogRequest
@@ -12504,6 +13691,97 @@ RetryMmsTaskResponse Client::retryMmsTask(const string &sourceId, const string &
 }
 
 /**
+ * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+ *
+ * @param tmpReq SaveLogviewRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SaveLogviewResponse
+ */
+SaveLogviewResponse Client::saveLogviewWithOptions(const string &project, const string &instance, const SaveLogviewRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SaveLogviewShrinkRequest request = SaveLogviewShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExtendParams()) {
+    request.setExtendParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExtendParams(), "extendParams", "json"));
+  }
+
+  if (!!tmpReq.hasSubkeys()) {
+    request.setSubkeysShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSubkeys(), "subkeys", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccessId()) {
+    query["accessId"] = request.getAccessId();
+  }
+
+  if (!!request.hasAccessKey()) {
+    query["accessKey"] = request.getAccessKey();
+  }
+
+  if (!!request.hasAuthType()) {
+    query["authType"] = request.getAuthType();
+  }
+
+  if (!!request.hasExtendParamsShrink()) {
+    query["extendParams"] = request.getExtendParamsShrink();
+  }
+
+  if (!!request.hasH()) {
+    query["h"] = request.getH();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasSubkeysShrink()) {
+    query["subkeys"] = request.getSubkeysShrink();
+  }
+
+  if (!!request.hasToken()) {
+    query["token"] = request.getToken();
+  }
+
+  if (!!request.hasYunKp()) {
+    query["yunKp"] = request.getYunKp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SaveLogview"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/inner/logview/project/" , Darabonba::Encode::Encoder::percentEncode(project) , "/instance/" , Darabonba::Encode::Encoder::percentEncode(instance) , "/save")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SaveLogviewResponse>();
+}
+
+/**
+ * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+ *
+ * @param request SaveLogviewRequest
+ * @return SaveLogviewResponse
+ */
+SaveLogviewResponse Client::saveLogview(const string &project, const string &instance, const SaveLogviewRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return saveLogviewWithOptions(project, instance, request, headers, runtime);
+}
+
+/**
  * @summary Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
  *
  * @param request SetTableStorageTierRequest
@@ -13065,7 +14343,7 @@ SumStorageMetricsByTypeResponse Client::sumStorageMetricsByType(const SumStorage
 }
 
 /**
- * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+ * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
  *
  * @param request SwitchCrossRegionReplicationRequest
  * @param headers map
@@ -13098,7 +14376,7 @@ SwitchCrossRegionReplicationResponse Client::switchCrossRegionReplicationWithOpt
 }
 
 /**
- * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+ * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
  *
  * @param request SwitchCrossRegionReplicationRequest
  * @return SwitchCrossRegionReplicationResponse
@@ -13213,6 +14491,63 @@ TriggerMmsTimerResponse Client::triggerMmsTimer(const string &sourceId, const st
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return triggerMmsTimerWithOptions(sourceId, timerId, request, headers, runtime);
+}
+
+/**
+ * @summary Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+ *
+ * @param request TriggerSQLJobDiagnosisRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TriggerSQLJobDiagnosisResponse
+ */
+TriggerSQLJobDiagnosisResponse Client::triggerSQLJobDiagnosisWithOptions(const TriggerSQLJobDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["instanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasProjectName()) {
+    query["projectName"] = request.getProjectName();
+  }
+
+  if (!!request.hasRegion()) {
+    query["region"] = request.getRegion();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "TriggerSQLJobDiagnosis"},
+    {"version" , "2022-01-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/jobinsight/sql")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TriggerSQLJobDiagnosisResponse>();
+}
+
+/**
+ * @summary Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+ *
+ * @param request TriggerSQLJobDiagnosisRequest
+ * @return TriggerSQLJobDiagnosisResponse
+ */
+TriggerSQLJobDiagnosisResponse Client::triggerSQLJobDiagnosis(const TriggerSQLJobDiagnosisRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return triggerSQLJobDiagnosisWithOptions(request, headers, runtime);
 }
 
 /**

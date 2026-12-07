@@ -176,17 +176,17 @@ namespace Models
       protected:
         // The ID of the backup region for the replication task.
         shared_ptr<string> backupRegion_ {};
-        // The time when the replication task was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+        // The creation time of the replication task. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> createTime_ {};
         // The ID of the cross-region replication task.
         shared_ptr<int64_t> id_ {};
-        // The time when the last security snapshot was backed up. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+        // The time of the most recent backup security snapshot. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> lastBackupTime_ {};
         // The name of the MaxCompute project that serves as the replication source.
         shared_ptr<string> projectName_ {};
         // The ID of the region where the source project resides.
         shared_ptr<string> region_ {};
-        // The cross-region replication traffic of the task on the current day.
+        // The cross-region replication transfer volume of the task on the current day.
         shared_ptr<int64_t> repFlowDataSize_ {};
         // The amount of data replicated in the backup region.
         shared_ptr<int64_t> replicatedDataSize_ {};

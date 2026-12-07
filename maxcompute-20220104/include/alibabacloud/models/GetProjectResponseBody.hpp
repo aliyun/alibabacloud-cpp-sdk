@@ -158,10 +158,10 @@ namespace Models
 
 
         protected:
-          // If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
+          // If project data protection is enabled, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
           shared_ptr<string> exceptionPolicy_ {};
-          // Specifies whether to enable the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
-          // <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) for the project to prohibit or allow the data stream out of the project. The default enabling status is disabled.
+          // Specifies whether the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+          // <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) is enabled for the project to prohibit or allow data streams out of the project. The default enabling status is disabled.
           shared_ptr<bool> protected_ {};
         };
 
@@ -227,29 +227,29 @@ namespace Models
 
 
       protected:
-        // Specifies whether to use the <props="china">[Download permission control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
-        // <props="intl">[Download permission control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+        // Specifies whether <props="china">[download control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
+        // <props="intl">[download control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) is used. By default, this feature is disabled.
         shared_ptr<bool> enableDownloadPrivilege_ {};
-        // Specifies whether to enable IAM permissions. Valid values:
+        // Specifies whether IAM permissions are enabled. Valid values:
         // 
         // - true: Enabled.
         // - false: Disabled.
         shared_ptr<bool> enableNamespacePrivilege_ {};
-        // Specifies whether to use the <props="china">[Label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
-        // <props="intl">[Label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+        // Specifies whether <props="china">[label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
+        // <props="intl">[label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) is used. By default, this feature is disabled.
         shared_ptr<bool> labelSecurity_ {};
-        // Specifies whether to allow object creators to have access permissions on the objects. By default, this is allowed.
+        // Specifies whether object creators are granted access permissions on the objects they create. By default, this feature is enabled.
         shared_ptr<bool> objectCreatorHasAccessPermission_ {};
-        // Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.
+        // Specifies whether object creators are granted the permission to authorize access to the objects they create. By default, this feature is enabled.
         shared_ptr<bool> objectCreatorHasGrantPermission_ {};
-        // The <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
-        // <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
+        // <props="china">[Data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+        // <props="intl">[Data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
         shared_ptr<SecurityProperties::ProjectProtection> projectProtection_ {};
-        // Specifies whether to use the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
-        // <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature. By default, this feature is enabled.
+        // Specifies whether <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
+        // <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) is used. By default, this feature is enabled.
         shared_ptr<bool> usingAcl_ {};
-        // Specifies whether to use the <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
-        // <props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature. By default, this feature is enabled.
+        // Specifies whether <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
+        // <props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) is used. By default, this feature is enabled.
         shared_ptr<bool> usingPolicy_ {};
       };
 
@@ -424,15 +424,15 @@ namespace Models
 
 
           protected:
-            // The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+            // The number of days after the last access time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastAccessTime` of the table or partition.
             // 
             // > If the LastAccessTime of the table or partition is empty:
-            // > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
-            // > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
+            // > - For tables or partitions created before October 1, 2023, the calculation is based on 00:00:00 on October 1, 2023, in the UTC+0 time zone by default.
+            // > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
             shared_ptr<int64_t> daysAfterLastAccessGreaterThan_ {};
-            // The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
+            // The number of days after the last modification time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastModifiedTime` of the table or partition.
             shared_ptr<int64_t> daysAfterLastModificationGreaterThan_ {};
-            // The number of days since the last storage type conversion.
+            // The number of days since the last storage tier conversion.
             shared_ptr<int64_t> daysAfterLastTierModificationGreaterThan_ {};
           };
 
@@ -483,15 +483,15 @@ namespace Models
 
 
           protected:
-            // The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+            // The number of days after the last access time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastAccessTime` of the table or partition.
             // 
             // > If the LastAccessTime of the table or partition is empty:
-            // > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
-            // > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
+            // > - For tables or partitions created before October 1, 2023, the calculation is based on 00:00:00 on October 1, 2023, in the UTC+0 time zone by default.
+            // > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
             shared_ptr<int64_t> daysAfterLastAccessGreaterThan_ {};
-            // The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
+            // The number of days after the last modification time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastModifiedTime` of the table or partition.
             shared_ptr<int64_t> daysAfterLastModificationGreaterThan_ {};
-            // The number of days since the last storage type conversion.
+            // The number of days since the last storage tier conversion.
             shared_ptr<int64_t> daysAfterLastTierModificationGreaterThan_ {};
           };
 
@@ -516,9 +516,9 @@ namespace Models
 
 
         protected:
-          // The identifier for long-term storage.
+          // The long-term storage identifier.
           shared_ptr<TableLifecycleConfig::TierToLongterm> tierToLongterm_ {};
-          // The identifier for low-frequency storage.
+          // The low-frequency storage identifier.
           shared_ptr<TableLifecycleConfig::TierToLowFrequency> tierToLowFrequency_ {};
         };
 
@@ -563,9 +563,9 @@ namespace Models
           // The lifecycle type. Valid values:
           // - **mandatory**: The LIFECYCLE clause is required. You must specify a lifecycle for the table.
           // - **optional**: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.
-          // - **inherit**: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of odps.table.lifecycle.value.
+          // - **inherit**: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is the value of the odps.table.lifecycle.value property.
           shared_ptr<string> type_ {};
-          // The lifecycle of the table, in days. Valid values: 1 to 37231. Default value: 37231.
+          // The lifecycle of the table in days. Valid values: 1 to 37231. Default value: 37231.
           shared_ptr<string> value_ {};
         };
 
@@ -673,12 +673,12 @@ namespace Models
 
 
         protected:
-          // The size of backup storage.
+          // The backup storage size.
           shared_ptr<int64_t> projectBackupSize_ {};
           // The total storage usage.
           shared_ptr<int64_t> projectTotalSize_ {};
-          // The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-          // <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+          // <props="china">[Tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+          // <props="intl">[Tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
           shared_ptr<StorageTierInfo::StorageTierSize> storageTierSize_ {};
         };
 
@@ -762,12 +762,12 @@ namespace Models
           shared_ptr<string> foreignServerName_ {};
           // The external server type.
           shared_ptr<string> foreignServerType_ {};
-          // Specifies whether the project is an external project of <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
-          // <props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide).
+          // Specifies whether the project is a <props="china">[Data Lakehouse 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
+          // <props="intl">[Data Lakehouse 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide) external project.
           shared_ptr<string> isExternalCatalogBound_ {};
           // The table format of the external project.
           shared_ptr<string> tableFormat_ {};
-          // The data folder mapped to the external project. The folder format depends on the external server type.
+          // The data catalog mapped to the external project. The catalog format depends on the external server type.
           shared_ptr<string> warehouse_ {};
         };
 
@@ -818,13 +818,13 @@ namespace Models
 
 
         protected:
-          // The data encryption algorithm. Valid algorithms supported by the key include AES256, AESCTR, and RC4.
+          // The data encryption algorithm. The encryption algorithms supported by the key include AES256, AESCTR, and RC4.
           shared_ptr<string> algorithm_ {};
-          // Specifies whether to enable data encryption for the project. For more information about data encryption, see 
+          // Specifies whether data encryption is enabled for the project. For more information about data encryption, see
           // <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
           // <props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
           shared_ptr<bool> enable_ {};
-          // The type of key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a built-in key created within MaxCompute.
+          // The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key is a default key created internally by MaxCompute.
           shared_ptr<string> key_ {};
         };
 
@@ -995,60 +995,60 @@ namespace Models
         shared_ptr<bool> allowFullScan_ {};
         // The quota for automatic materialized views, in GB.
         shared_ptr<int64_t> autoMvQuotaGb_ {};
-        // The parent resource group of the data transfer service EPS resource attached to the project. You can ignore this parameter.
+        // The parent group of the Data Transmission EPS resource group attached to the project. You can ignore this parameter.
         shared_ptr<string> elderTunnelQuota_ {};
-        // Specifies whether to enable automatic materialized views.
+        // Specifies whether automatic materialized views are enabled.
         shared_ptr<bool> enableAutoMv_ {};
-        // Specifies whether to enable data masking.
+        // Specifies whether data masking is enabled.
         shared_ptr<bool> enableDataMasking_ {};
-        // Specifies whether to enable the DECIMAL data type of MaxCompute 2.0 for the project.
+        // Specifies whether the DECIMAL data type of MaxCompute V2.0 is enabled for the project.
         shared_ptr<bool> enableDecimal2_ {};
-        // Specifies whether to enable disaster recovery.
+        // Specifies whether disaster recovery is enabled.
         shared_ptr<bool> enableDr_ {};
-        // Specifies whether to force-enable the cache for external tables.
+        // Specifies whether the foreign table cache is forcibly enabled.
         shared_ptr<bool> enableFdcCacheForce_ {};
-        // Specifies whether to enable <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-        // <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage).
+        // Specifies whether <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+        // <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) is enabled.
         shared_ptr<bool> enableTieredStorage_ {};
-        // Specifies whether to enable routing for the data transfer EPS resource group.
-        // - true: Data transfer tasks submitted by default in this project use the bound data transfer EPS resource group.
-        // - false: Data transfer tasks submitted by default in this project use the shared resource group of the data transfer service.
+        // Specifies whether routing for the Data Transmission EPS resource group is enabled.
+        // - true: Data Transmission Service tasks submitted by default in this project use the bound Data Transmission EPS resource group.
+        // - false: Data Transmission Service tasks submitted by default in this project use the Data Transmission Service shared resource group.
         shared_ptr<bool> enableTunnelQuotaRoute_ {};
         // The storage encryption properties.
         shared_ptr<Properties::Encryption> encryption_ {};
         // The properties of the external project.
         shared_ptr<Properties::ExternalProjectProperties> externalProjectProperties_ {};
-        // The cache quota for external tables.
+        // The foreign table cache quota.
         shared_ptr<string> fdcQuota_ {};
-        // The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version.
+        // The retention period of backup data in days. During this period, you can restore the current version to any backed-up data version.
         // Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
         shared_ptr<int64_t> retentionDays_ {};
         // The maximum consumption threshold for a single SQL statement.
         // Unit: Scanned data volume (GB) × Complexity.
         shared_ptr<string> sqlMeteringMax_ {};
-        // The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-        // <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+        // <props="china">[Tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+        // <props="intl">[Tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
         shared_ptr<Properties::StorageTierInfo> storageTierInfo_ {};
         // The lifecycle properties of tables.
         shared_ptr<Properties::TableLifecycle> tableLifecycle_ {};
-        // The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
-        // <props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna). After you configure this parameter, the system automatically converts the tiered storage type based on the rules.
+        // <props="china">[Tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
+        // <props="intl">[Tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna) properties. After configuration, the system automatically triggers the conversion of tiered storage types based on these rules.
         shared_ptr<Properties::TableLifecycleConfig> tableLifecycleConfig_ {};
-        // The time zone of the project, which is the `odps.sql.timezone` property.
+        // The time zone of the project, which corresponds to the `odps.sql.timezone` property.
         shared_ptr<string> timezone_ {};
-        // The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
-        // <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
+        // The <props="china">[Data Transmission Service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
+        // <props="intl">[Data Transmission Service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
         // 
-        // - Default (shared EPS resource group of the data transfer service): The project is not allowed to use the subscription EPS resource group of the data transfer service. Regardless of the default data transfer service EPS resource group configured, data transfer tasks committed by default in this project automatically use the Default EPS resource group.
+        // - Default (Data Transmission Service shared EPS resource group): The project is not allowed to use Data Transmission Service (subscription) EPS resource groups. Regardless of the default Data Transmission EPS resource group setting, Data Transmission EPS resource tasks committed by default in this project automatically use the Default EPS resource group.
         // 
-        // - Subscription EPS resource group of the data transfer service: The project is allowed to use the subscription EPS resource group of the data transfer service.
+        // - Data Transmission Service (subscription) EPS resource group: The project is allowed to use Data Transmission Service (subscription) EPS resource groups.
         shared_ptr<string> tunnelQuota_ {};
-        // The data type version. Valid values:
-        // - **1**: V1.0
-        // - **2**: V2.0
-        // - **hive**: Hive-compatible type
+        // The data type edition. Valid values:
+        // - **1**: Edition 1.0.
+        // - **2**: Edition 2.0.
+        // - **hive**: Hive-compatible edition.
         // 
-        // For more information about the differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
+        // For more information about the differences among the three data type editions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
         // <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
         shared_ptr<string> typeSystem_ {};
       };
@@ -1057,10 +1057,12 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const IpWhiteList& obj) { 
           DARABONBA_PTR_TO_JSON(ipList, ipList_);
+          DARABONBA_PTR_TO_JSON(pvlIdList, pvlIdList_);
           DARABONBA_PTR_TO_JSON(vpcIpList, vpcIpList_);
         };
         friend void from_json(const Darabonba::Json& j, IpWhiteList& obj) { 
           DARABONBA_PTR_FROM_JSON(ipList, ipList_);
+          DARABONBA_PTR_FROM_JSON(pvlIdList, pvlIdList_);
           DARABONBA_PTR_FROM_JSON(vpcIpList, vpcIpList_);
         };
         IpWhiteList() = default ;
@@ -1075,12 +1077,19 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->ipList_ == nullptr
-        && this->vpcIpList_ == nullptr; };
+        && this->pvlIdList_ == nullptr && this->vpcIpList_ == nullptr; };
         // ipList Field Functions 
         bool hasIpList() const { return this->ipList_ != nullptr;};
         void deleteIpList() { this->ipList_ = nullptr;};
         inline string getIpList() const { DARABONBA_PTR_GET_DEFAULT(ipList_, "") };
         inline IpWhiteList& setIpList(string ipList) { DARABONBA_PTR_SET_VALUE(ipList_, ipList) };
+
+
+        // pvlIdList Field Functions 
+        bool hasPvlIdList() const { return this->pvlIdList_ != nullptr;};
+        void deletePvlIdList() { this->pvlIdList_ = nullptr;};
+        inline string getPvlIdList() const { DARABONBA_PTR_GET_DEFAULT(pvlIdList_, "") };
+        inline IpWhiteList& setPvlIdList(string pvlIdList) { DARABONBA_PTR_SET_VALUE(pvlIdList_, pvlIdList) };
 
 
         // vpcIpList Field Functions 
@@ -1093,10 +1102,12 @@ namespace Models
       protected:
         // The IP address whitelist for the Internet and Alibaba Cloud service interconnection network.
         // 
-        // > If you configure only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network, access from the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access from VPCs is denied.
+        // > If only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network is configured, access over the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access over VPCs is denied.
         shared_ptr<string> ipList_ {};
+        // The list of PrivateLink endpoint IDs that are allowed to access the project. Separate multiple IDs with commas.
+        shared_ptr<string> pvlIdList_ {};
         // The IP address whitelist for VPCs.
-        // > If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and Alibaba Cloud service interconnection network is denied.
+        // > If only the IP address whitelist for VPCs is configured, access over VPCs is restricted by the configuration, and all access over the Internet and Alibaba Cloud service interconnection network is denied.
         shared_ptr<string> vpcIpList_ {};
       };
 
@@ -1229,12 +1240,15 @@ namespace Models
     protected:
       // The project description.
       shared_ptr<string> comment_ {};
-      // The total storage capacity. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size of the project after data compression.
+      // The total storage capacity.
+      // Indicates the current storage size of the project. This storage size is consistent with the metering caliber, which is the logical storage size after compression collected at the project level.
       shared_ptr<string> costStorage_ {};
-      // The creation time. The value is a UNIX timestamp in milliseconds.
+      // The creation time.
+      // The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createdTime_ {};
-      // The default compute quota. This parameter is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume the default quota resources. For more information about compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
-      // <props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
+      // The default compute quota.
+      // Used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume resources from the default quota. For more information about compute resource usage, see <props="china">[Use of computing resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
+      // <props="intl">[Use of computing resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
       shared_ptr<string> defaultQuota_ {};
       // The IP address whitelist.
       shared_ptr<Data::IpWhiteList> ipWhiteList_ {};
@@ -1258,14 +1272,15 @@ namespace Models
       // - **FROZEN**: Frozen.
       // - **DELETING**: Deleting.
       shared_ptr<string> status_ {};
-      // The list of members who are assigned the `Super_Administrator` role in the project.
+      // The list of members who have the `Super_Administrator` role in the project.
       shared_ptr<vector<string>> superAdmins_ {};
-      // Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
-      // <props="intl">[Schema operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
+      // Specifies whether schema-based storage is supported.
+      // MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema-related operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+      // <props="intl">[Schema-related operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
       shared_ptr<bool> threeTierModel_ {};
       // The project type. Valid values:
-      // - **managed**: internal project
-      // - **external**: external project
+      // - **managed**: Internal project.
+      // - **external**: External project.
       shared_ptr<string> type_ {};
     };
 
@@ -1316,11 +1331,11 @@ namespace Models
     // The error message.
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code.
-    // - 1xx: Informational response - the request was received and is being processed.
-    // - 2xx: Success - the request action was successfully received, understood, and accepted by the server.
-    // - 3xx: Redirection - the request was redirected, and further action is required to complete the request.
-    // - 4xx: Client error - the request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
-    // - 5xx: Server error - the server failed to fulfill the request due to other reasons.
+    // - 1xx: Informational response. The request was received and is being processed.
+    // - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
+    // - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+    // - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
+    // - 5xx: Server error. The server failed to fulfill the request due to other reasons.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

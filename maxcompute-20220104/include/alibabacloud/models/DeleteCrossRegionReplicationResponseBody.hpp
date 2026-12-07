@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // Returns success when the request succeeds.
+    // The value returned when the request succeeds. The value is success.
     shared_ptr<string> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -83,7 +83,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. Provide this value for troubleshooting.
+    // The unique identifier of the request. You can provide this value for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

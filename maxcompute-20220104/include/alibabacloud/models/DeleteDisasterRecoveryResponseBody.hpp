@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The data returned when the request is successful. The value is success. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
+    // The returned data. The value is success if the request is processed successfully. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
     shared_ptr<string> data_ {};
-    // The error code returned when the request fails. For example, if you request to disable disaster recovery during initialization, ILLEGAL_REQUEST is returned.
+    // The error code returned when the request fails. For example, if you request to disable disaster recovery while it is being initialized, ILLEGAL_REQUEST is returned.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the request fails.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery initialization is in progress.
+    // The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery is being initialized.
     shared_ptr<int32_t> httpCode_ {};
     // The unique identifier of the request. You can provide this value for troubleshooting.
     shared_ptr<string> requestId_ {};

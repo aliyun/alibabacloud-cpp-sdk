@@ -135,7 +135,7 @@ namespace MaxCompute20220104
       /**
        * @summary Provides the public endpoint for the MaxAgent service.
        *
-       * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+       * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
        *
        * @param request ChatSseRequest
        * @param headers ChatSseHeaders
@@ -147,7 +147,7 @@ namespace MaxCompute20220104
       /**
        * @summary Provides the public endpoint for the MaxAgent service.
        *
-       * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+       * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
        *
        * @param request ChatSseRequest
        * @param headers ChatSseHeaders
@@ -159,7 +159,7 @@ namespace MaxCompute20220104
       /**
        * @summary Provides the public endpoint for the MaxAgent service.
        *
-       * @description Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+       * @description Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
        *
        * @param request ChatSseRequest
        * @return ChatSseResponse
@@ -259,7 +259,7 @@ namespace MaxCompute20220104
       Models::CreateCrossRegionReplicationResponse createCrossRegionReplication(const Models::CreateCrossRegionReplicationRequest &request);
 
       /**
-       * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+       * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
        *
        * @param request CreateDisasterRecoveryRequest
        * @param headers map
@@ -269,7 +269,7 @@ namespace MaxCompute20220104
       Models::CreateDisasterRecoveryResponse createDisasterRecoveryWithOptions(const Models::CreateDisasterRecoveryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+       * @summary Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
        *
        * @param request CreateDisasterRecoveryRequest
        * @return CreateDisasterRecoveryResponse
@@ -631,7 +631,7 @@ namespace MaxCompute20220104
       Models::DeleteComputeQuotaPlanResponse deleteComputeQuotaPlan(const string &nickname, const string &planName);
 
       /**
-       * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+       * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
        *
        * @param request DeleteCrossRegionReplicationRequest
        * @param headers map
@@ -641,7 +641,7 @@ namespace MaxCompute20220104
       Models::DeleteCrossRegionReplicationResponse deleteCrossRegionReplicationWithOptions(const string &projectName, const Models::DeleteCrossRegionReplicationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+       * @summary Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
        *
        * @param request DeleteCrossRegionReplicationRequest
        * @return DeleteCrossRegionReplicationResponse
@@ -649,7 +649,7 @@ namespace MaxCompute20220104
       Models::DeleteCrossRegionReplicationResponse deleteCrossRegionReplication(const string &projectName, const Models::DeleteCrossRegionReplicationRequest &request);
 
       /**
-       * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+       * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
        *
        * @param request DeleteDisasterRecoveryRequest
        * @param headers map
@@ -659,7 +659,7 @@ namespace MaxCompute20220104
       Models::DeleteDisasterRecoveryResponse deleteDisasterRecoveryWithOptions(const string &projectName, const Models::DeleteDisasterRecoveryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+       * @summary Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
        *
        * @param request DeleteDisasterRecoveryRequest
        * @return DeleteDisasterRecoveryResponse
@@ -1133,7 +1133,7 @@ namespace MaxCompute20220104
       Models::GetComputeQuotaScheduleResponse getComputeQuotaSchedule(const string &nickname, const Models::GetComputeQuotaScheduleRequest &request);
 
       /**
-       * @summary Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+       * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
        *
        * @param request GetConversationMessagesRequest
        * @param headers map
@@ -1143,7 +1143,7 @@ namespace MaxCompute20220104
       Models::GetConversationMessagesResponse getConversationMessagesWithOptions(const string &conversationId, const Models::GetConversationMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+       * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
        *
        * @param request GetConversationMessagesRequest
        * @return GetConversationMessagesResponse
@@ -1151,7 +1151,7 @@ namespace MaxCompute20220104
       Models::GetConversationMessagesResponse getConversationMessages(const string &conversationId, const Models::GetConversationMessagesRequest &request);
 
       /**
-       * @summary Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+       * @summary Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
        *
        * @param request GetCrossRegionReplicationTrendsRequest
        * @param headers map
@@ -1161,12 +1161,48 @@ namespace MaxCompute20220104
       Models::GetCrossRegionReplicationTrendsResponse getCrossRegionReplicationTrendsWithOptions(const string &projectName, const Models::GetCrossRegionReplicationTrendsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+       * @summary Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
        *
        * @param request GetCrossRegionReplicationTrendsRequest
        * @return GetCrossRegionReplicationTrendsResponse
        */
       Models::GetCrossRegionReplicationTrendsResponse getCrossRegionReplicationTrends(const string &projectName, const Models::GetCrossRegionReplicationTrendsRequest &request);
+
+      /**
+       * @summary Retrieves the number of diagnostic tasks.
+       *
+       * @param request GetDiagnosisCountRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDiagnosisCountResponse
+       */
+      Models::GetDiagnosisCountResponse getDiagnosisCountWithOptions(const Models::GetDiagnosisCountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the number of diagnostic tasks.
+       *
+       * @param request GetDiagnosisCountRequest
+       * @return GetDiagnosisCountResponse
+       */
+      Models::GetDiagnosisCountResponse getDiagnosisCount(const Models::GetDiagnosisCountRequest &request);
+
+      /**
+       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+       *
+       * @param request GetDisasterRecoveryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDisasterRecoveryResponse
+       */
+      Models::GetDisasterRecoveryResponse getDisasterRecoveryWithOptions(const string &projectName, const Models::GetDisasterRecoveryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+       *
+       * @param request GetDisasterRecoveryRequest
+       * @return GetDisasterRecoveryResponse
+       */
+      Models::GetDisasterRecoveryResponse getDisasterRecovery(const string &projectName, const Models::GetDisasterRecoveryRequest &request);
 
       /**
        * @summary Queries the planned and actual resource usage of Elastic Compute Service (ECS) quotas for the tenant and region of the current call. You can aggregate CPU and memory metrics by average or maximum value. The maximum query time range is 7 days.
@@ -1205,6 +1241,24 @@ namespace MaxCompute20220104
       Models::GetEffectivePlanResponse getEffectivePlan(const string &nickname, const Models::GetEffectivePlanRequest &request);
 
       /**
+       * @summary Retrieves the fault information of a job.
+       *
+       * @param tmpReq GetErrorMsgRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetErrorMsgResponse
+       */
+      Models::GetErrorMsgResponse getErrorMsgWithOptions(const string &project, const string &instance, const Models::GetErrorMsgRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the fault information of a job.
+       *
+       * @param request GetErrorMsgRequest
+       * @return GetErrorMsgResponse
+       */
+      Models::GetErrorMsgResponse getErrorMsg(const string &project, const string &instance, const Models::GetErrorMsgRequest &request);
+
+      /**
        * @summary Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
        *
        * @param request GetExistUserResourceRegionRequest
@@ -1239,6 +1293,24 @@ namespace MaxCompute20220104
        * @return GetFunctionInfoResponse
        */
       Models::GetFunctionInfoResponse getFunctionInfo(const string &projectName, const string &functionName, const Models::GetFunctionInfoRequest &request);
+
+      /**
+       * @summary Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+       *
+       * @param tmpReq GetFuxiSensorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetFuxiSensorResponse
+       */
+      Models::GetFuxiSensorResponse getFuxiSensorWithOptions(const string &project, const string &instance, const Models::GetFuxiSensorRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+       *
+       * @param request GetFuxiSensorRequest
+       * @return GetFuxiSensorResponse
+       */
+      Models::GetFuxiSensorResponse getFuxiSensor(const string &project, const string &instance, const Models::GetFuxiSensorRequest &request);
 
       /**
        * @summary Queries whether the current tenant supports creating multi-zone MaxCompute projects in the requested region.
@@ -1447,6 +1519,24 @@ namespace MaxCompute20220104
       Models::GetLogviewDownloadUrlResponse getLogviewDownloadUrl(const string &project, const string &instance, const Models::GetLogviewDownloadUrlRequest &request);
 
       /**
+       * @summary Retrieves the download URL for the LogView table.
+       *
+       * @param request GetLogviewTableDownloadUrlRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLogviewTableDownloadUrlResponse
+       */
+      Models::GetLogviewTableDownloadUrlResponse getLogviewTableDownloadUrlWithOptions(const string &project, const string &instance, const Models::GetLogviewTableDownloadUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the download URL for the LogView table.
+       *
+       * @param request GetLogviewTableDownloadUrlRequest
+       * @return GetLogviewTableDownloadUrlResponse
+       */
+      Models::GetLogviewTableDownloadUrlResponse getLogviewTableDownloadUrl(const string &project, const string &instance, const Models::GetLogviewTableDownloadUrlRequest &request);
+
+      /**
        * @summary Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
        *
        * @param request GetMaterializedViewRequest
@@ -1499,6 +1589,24 @@ namespace MaxCompute20220104
        * @return GetMaterializedViewsUtilityByProjectResponse
        */
       Models::GetMaterializedViewsUtilityByProjectResponse getMaterializedViewsUtilityByProject(const string &projectName, const Models::GetMaterializedViewsUtilityByProjectRequest &request);
+
+      /**
+       * @summary Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+       *
+       * @param tmpReq GetMatrixByParserTypeAndIdRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetMatrixByParserTypeAndIdResponse
+       */
+      Models::GetMatrixByParserTypeAndIdResponse getMatrixByParserTypeAndIdWithOptions(const string &project, const string &instance, const string &parserType, const string &matrixItem, const Models::GetMatrixByParserTypeAndIdRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+       *
+       * @param request GetMatrixByParserTypeAndIdRequest
+       * @return GetMatrixByParserTypeAndIdResponse
+       */
+      Models::GetMatrixByParserTypeAndIdResponse getMatrixByParserTypeAndId(const string &project, const string &instance, const string &parserType, const string &matrixItem, const Models::GetMatrixByParserTypeAndIdRequest &request);
 
       /**
        * @param request GetMetricRequest
@@ -1785,6 +1893,24 @@ namespace MaxCompute20220104
       Models::GetNetworkLinkResponse getNetworkLink(const string &networkLinkName, const Models::GetNetworkLinkRequest &request);
 
       /**
+       * @summary Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+       *
+       * @param tmpReq GetOperationHistoryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetOperationHistoryResponse
+       */
+      Models::GetOperationHistoryResponse getOperationHistoryWithOptions(const string &project, const string &instance, const Models::GetOperationHistoryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+       *
+       * @param request GetOperationHistoryRequest
+       * @return GetOperationHistoryResponse
+       */
+      Models::GetOperationHistoryResponse getOperationHistory(const string &project, const string &instance, const Models::GetOperationHistoryRequest &request);
+
+      /**
        * @summary Obtains the information about a package.
        *
        * @param request GetPackageRequest
@@ -2033,6 +2159,24 @@ namespace MaxCompute20220104
       Models::GetRunningJobsResponse getRunningJobs(const Models::GetRunningJobsRequest &request);
 
       /**
+       * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+       *
+       * @param request GetSQLJobDiagnosisRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSQLJobDiagnosisResponse
+       */
+      Models::GetSQLJobDiagnosisResponse getSQLJobDiagnosisWithOptions(const Models::GetSQLJobDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+       *
+       * @param request GetSQLJobDiagnosisRequest
+       * @return GetSQLJobDiagnosisResponse
+       */
+      Models::GetSQLJobDiagnosisResponse getSQLJobDiagnosis(const Models::GetSQLJobDiagnosisRequest &request);
+
+      /**
        * @summary Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
        *
        * @description Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
@@ -2255,6 +2399,24 @@ namespace MaxCompute20220104
       Models::GetStorageSummaryComparedResponse getStorageSummaryCompared(const string &type, const Models::GetStorageSummaryComparedRequest &request);
 
       /**
+       * @summary Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+       *
+       * @param tmpReq GetSubStatusHistoryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSubStatusHistoryResponse
+       */
+      Models::GetSubStatusHistoryResponse getSubStatusHistoryWithOptions(const string &project, const string &instance, const Models::GetSubStatusHistoryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+       *
+       * @param request GetSubStatusHistoryRequest
+       * @return GetSubStatusHistoryResponse
+       */
+      Models::GetSubStatusHistoryResponse getSubStatusHistory(const string &project, const string &instance, const Models::GetSubStatusHistoryRequest &request);
+
+      /**
        * @summary Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
        *
        * @param request GetTableInfoRequest
@@ -2271,6 +2433,24 @@ namespace MaxCompute20220104
        * @return GetTableInfoResponse
        */
       Models::GetTableInfoResponse getTableInfo(const string &projectName, const string &tableName, const Models::GetTableInfoRequest &request);
+
+      /**
+       * @summary Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+       *
+       * @param tmpReq GetTaskTypeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetTaskTypeResponse
+       */
+      Models::GetTaskTypeResponse getTaskTypeWithOptions(const string &project, const string &instance, const Models::GetTaskTypeRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+       *
+       * @param request GetTaskTypeRequest
+       * @return GetTaskTypeResponse
+       */
+      Models::GetTaskTypeResponse getTaskType(const string &project, const string &instance, const Models::GetTaskTypeRequest &request);
 
       /**
        * @summary Queries the MaxCompute tenant ID and the settings for a specified region.
@@ -2697,7 +2877,25 @@ namespace MaxCompute20220104
       Models::ListConversationsResponse listConversations(const Models::ListConversationsRequest &request);
 
       /**
-       * @summary Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+       * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+       *
+       * @param request ListCrossRegionRepTablesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListCrossRegionRepTablesResponse
+       */
+      Models::ListCrossRegionRepTablesResponse listCrossRegionRepTablesWithOptions(const string &projectName, const Models::ListCrossRegionRepTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+       *
+       * @param request ListCrossRegionRepTablesRequest
+       * @return ListCrossRegionRepTablesResponse
+       */
+      Models::ListCrossRegionRepTablesResponse listCrossRegionRepTables(const string &projectName, const Models::ListCrossRegionRepTablesRequest &request);
+
+      /**
+       * @summary Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
        *
        * @param request ListCrossRegionReplicationsRequest
        * @param headers map
@@ -2707,12 +2905,84 @@ namespace MaxCompute20220104
       Models::ListCrossRegionReplicationsResponse listCrossRegionReplicationsWithOptions(const Models::ListCrossRegionReplicationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+       * @summary Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
        *
        * @param request ListCrossRegionReplicationsRequest
        * @return ListCrossRegionReplicationsResponse
        */
       Models::ListCrossRegionReplicationsResponse listCrossRegionReplications(const Models::ListCrossRegionReplicationsRequest &request);
+
+      /**
+       * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+       *
+       * @param request ListDisasterRecoveriesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDisasterRecoveriesResponse
+       */
+      Models::ListDisasterRecoveriesResponse listDisasterRecoveriesWithOptions(const Models::ListDisasterRecoveriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+       *
+       * @param request ListDisasterRecoveriesRequest
+       * @return ListDisasterRecoveriesResponse
+       */
+      Models::ListDisasterRecoveriesResponse listDisasterRecoveries(const Models::ListDisasterRecoveriesRequest &request);
+
+      /**
+       * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+       *
+       * @param request ListDisasterRecoveryAzRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDisasterRecoveryAzResponse
+       */
+      Models::ListDisasterRecoveryAzResponse listDisasterRecoveryAzWithOptions(const string &projectName, const Models::ListDisasterRecoveryAzRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+       *
+       * @param request ListDisasterRecoveryAzRequest
+       * @return ListDisasterRecoveryAzResponse
+       */
+      Models::ListDisasterRecoveryAzResponse listDisasterRecoveryAz(const string &projectName, const Models::ListDisasterRecoveryAzRequest &request);
+
+      /**
+       * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+       *
+       * @param request ListDisasterRecoveryPartitionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDisasterRecoveryPartitionsResponse
+       */
+      Models::ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitionsWithOptions(const string &projectName, const string &tableName, const Models::ListDisasterRecoveryPartitionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+       *
+       * @param request ListDisasterRecoveryPartitionsRequest
+       * @return ListDisasterRecoveryPartitionsResponse
+       */
+      Models::ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitions(const string &projectName, const string &tableName, const Models::ListDisasterRecoveryPartitionsRequest &request);
+
+      /**
+       * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+       *
+       * @param request ListDisasterRecoveryTablesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDisasterRecoveryTablesResponse
+       */
+      Models::ListDisasterRecoveryTablesResponse listDisasterRecoveryTablesWithOptions(const string &projectName, const Models::ListDisasterRecoveryTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+       *
+       * @param request ListDisasterRecoveryTablesRequest
+       * @return ListDisasterRecoveryTablesResponse
+       */
+      Models::ListDisasterRecoveryTablesResponse listDisasterRecoveryTables(const string &projectName, const Models::ListDisasterRecoveryTablesRequest &request);
 
       /**
        * @summary Queries the supported MaxCompute service endpoints and Tunnel data transfer endpoints in a specified region. Results are grouped by Internet, VPC, and Alibaba Cloud product interconnect network. Only configured network types for the region are returned.
@@ -3249,6 +3519,24 @@ namespace MaxCompute20220104
       Models::ListPeriodicTasksResponse listPeriodicTasks(const string &project, const Models::ListPeriodicTasksRequest &request);
 
       /**
+       * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+       *
+       * @param request ListProjectDrProgressRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListProjectDrProgressResponse
+       */
+      Models::ListProjectDrProgressResponse listProjectDrProgressWithOptions(const Models::ListProjectDrProgressRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+       *
+       * @param request ListProjectDrProgressRequest
+       * @return ListProjectDrProgressResponse
+       */
+      Models::ListProjectDrProgressResponse listProjectDrProgress(const Models::ListProjectDrProgressRequest &request);
+
+      /**
        * @summary Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
        *
        * @param request ListProjectMvRecommendationsRequest
@@ -3711,6 +3999,24 @@ namespace MaxCompute20220104
       Models::LivyProxyResponse livyProxy(const string &livyServerName, const Models::LivyProxyRequest &request);
 
       /**
+       * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+       *
+       * @param tmpReq MessageInfoRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MessageInfoResponse
+       */
+      Models::MessageInfoResponse messageInfoWithOptions(const string &project, const string &instance, const Models::MessageInfoRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+       *
+       * @param request MessageInfoRequest
+       * @return MessageInfoResponse
+       */
+      Models::MessageInfoResponse messageInfo(const string &project, const string &instance, const Models::MessageInfoRequest &request);
+
+      /**
        * @summary Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
        *
        * @param request OperateOdpsCatalogRequest
@@ -4117,6 +4423,24 @@ namespace MaxCompute20220104
       Models::RetryMmsTaskResponse retryMmsTask(const string &sourceId, const string &taskId, const Models::RetryMmsTaskRequest &request);
 
       /**
+       * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+       *
+       * @param tmpReq SaveLogviewRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SaveLogviewResponse
+       */
+      Models::SaveLogviewResponse saveLogviewWithOptions(const string &project, const string &instance, const Models::SaveLogviewRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+       *
+       * @param request SaveLogviewRequest
+       * @return SaveLogviewResponse
+       */
+      Models::SaveLogviewResponse saveLogview(const string &project, const string &instance, const Models::SaveLogviewRequest &request);
+
+      /**
        * @summary Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
        *
        * @param request SetTableStorageTierRequest
@@ -4327,7 +4651,7 @@ namespace MaxCompute20220104
       Models::SumStorageMetricsByTypeResponse sumStorageMetricsByType(const Models::SumStorageMetricsByTypeRequest &request);
 
       /**
-       * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+       * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
        *
        * @param request SwitchCrossRegionReplicationRequest
        * @param headers map
@@ -4337,7 +4661,7 @@ namespace MaxCompute20220104
       Models::SwitchCrossRegionReplicationResponse switchCrossRegionReplicationWithOptions(const string &projectName, const Models::SwitchCrossRegionReplicationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+       * @summary Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
        *
        * @param request SwitchCrossRegionReplicationRequest
        * @return SwitchCrossRegionReplicationResponse
@@ -4389,6 +4713,24 @@ namespace MaxCompute20220104
        * @return TriggerMmsTimerResponse
        */
       Models::TriggerMmsTimerResponse triggerMmsTimer(const string &sourceId, const string &timerId, const Models::TriggerMmsTimerRequest &request);
+
+      /**
+       * @summary Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+       *
+       * @param request TriggerSQLJobDiagnosisRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TriggerSQLJobDiagnosisResponse
+       */
+      Models::TriggerSQLJobDiagnosisResponse triggerSQLJobDiagnosisWithOptions(const Models::TriggerSQLJobDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+       *
+       * @param request TriggerSQLJobDiagnosisRequest
+       * @return TriggerSQLJobDiagnosisResponse
+       */
+      Models::TriggerSQLJobDiagnosisResponse triggerSQLJobDiagnosis(const Models::TriggerSQLJobDiagnosisRequest &request);
 
       /**
        * @summary Removes tags from MaxCompute resources of a specified type in a specified region. You can specify tag keys or request to remove all tags from the resources.
