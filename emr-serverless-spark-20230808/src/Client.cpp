@@ -1555,7 +1555,7 @@ DeleteRayClusterResponse Client::deleteRayCluster(const string &workspaceId, con
 }
 
 /**
- * @summary Deletes a ciphertext.
+ * @summary Deletes the ciphertext.
  *
  * @param request DeleteSecretValueRequest
  * @param headers map
@@ -1582,7 +1582,7 @@ DeleteSecretValueResponse Client::deleteSecretValueWithOptions(const string &wor
 }
 
 /**
- * @summary Deletes a ciphertext.
+ * @summary Deletes the ciphertext.
  *
  * @param request DeleteSecretValueRequest
  * @return DeleteSecretValueResponse
@@ -2205,7 +2205,7 @@ GetRayClusterResponse Client::getRayCluster(const string &workspaceId, const str
 }
 
 /**
- * @summary Retrieves Ray Job information.
+ * @summary Retrieves Ray job information.
  *
  * @param request GetRayJobRequest
  * @param headers map
@@ -2232,7 +2232,7 @@ GetRayJobResponse Client::getRayJobWithOptions(const string &workspaceId, const 
 }
 
 /**
- * @summary Retrieves Ray Job information.
+ * @summary Retrieves Ray job information.
  *
  * @param request GetRayJobRequest
  * @return GetRayJobResponse
@@ -3714,7 +3714,7 @@ ListReleaseVersionsResponse Client::listReleaseVersions(const ListReleaseVersion
 }
 
 /**
- * @summary Lists secrets.
+ * @summary Lists ciphertexts.
  *
  * @param request ListSecretValueRequest
  * @param headers map
@@ -3741,7 +3741,7 @@ ListSecretValueResponse Client::listSecretValueWithOptions(const string &workspa
 }
 
 /**
- * @summary Lists secrets.
+ * @summary Lists ciphertexts.
  *
  * @param request ListSecretValueRequest
  * @return ListSecretValueResponse
@@ -4195,6 +4195,110 @@ RefreshLivyComputeTokenResponse Client::refreshLivyComputeToken(const string &wo
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return refreshLivyComputeTokenWithOptions(workspaceBizId, livyComputeId, tokenId, request, headers, runtime);
+}
+
+/**
+ * @summary Deletes a user.
+ *
+ * @param request RemoveMemberRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveMemberResponse
+ */
+RemoveMemberResponse Client::removeMemberWithOptions(const RemoveMemberRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMemberArn()) {
+    query["memberArn"] = request.getMemberArn();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["regionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveMember"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/auth/member")},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveMemberResponse>();
+}
+
+/**
+ * @summary Deletes a user.
+ *
+ * @param request RemoveMemberRequest
+ * @return RemoveMemberResponse
+ */
+RemoveMemberResponse Client::removeMember(const RemoveMemberRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return removeMemberWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Revokes a list of roles from a user.
+ *
+ * @param request RevokeRoleFromUsersRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RevokeRoleFromUsersResponse
+ */
+RevokeRoleFromUsersResponse Client::revokeRoleFromUsersWithOptions(const RevokeRoleFromUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["regionId"] = request.getRegionId();
+  }
+
+  json body = {};
+  if (!!request.hasRoleArn()) {
+    body["roleArn"] = request.getRoleArn();
+  }
+
+  if (!!request.hasUserArns()) {
+    body["userArns"] = request.getUserArns();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "RevokeRoleFromUsers"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/auth/roles/revoke")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RevokeRoleFromUsersResponse>();
+}
+
+/**
+ * @summary Revokes a list of roles from a user.
+ *
+ * @param request RevokeRoleFromUsersRequest
+ * @return RevokeRoleFromUsersResponse
+ */
+RevokeRoleFromUsersResponse Client::revokeRoleFromUsers(const RevokeRoleFromUsersRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return revokeRoleFromUsersWithOptions(request, headers, runtime);
 }
 
 /**

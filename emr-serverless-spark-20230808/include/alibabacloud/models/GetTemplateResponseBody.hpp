@@ -90,18 +90,18 @@ namespace Models
     // The returned data.
     shared_ptr<Template> data_ {};
     // - If success is false, a business error code is returned.
-    // 
-    // - If success is true, an empty value is returned.
+    //  
+    // - If success is true, null is returned.
     shared_ptr<string> errorCode_ {};
-    // - Returns an error message if success is false.
+    // - If success is false, a business error message is returned.
     // 
-    // - Returns an empty value if success is true.
+    // - If success is true, null is returned.
     shared_ptr<string> errorMessage_ {};
-    // The HTTP status code.
+    // Id of the request
     shared_ptr<string> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

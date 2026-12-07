@@ -112,7 +112,10 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const TokenDetails& obj) { 
           DARABONBA_PTR_TO_JSON(enableThinking, enableThinking_);
           DARABONBA_PTR_TO_JSON(inputModality, inputModality_);
+          DARABONBA_PTR_TO_JSON(itemCode, itemCode_);
+          DARABONBA_PTR_TO_JSON(meterKind, meterKind_);
           DARABONBA_PTR_TO_JSON(modelName, modelName_);
+          DARABONBA_PTR_TO_JSON(quantity, quantity_);
           DARABONBA_PTR_TO_JSON(tokenRange, tokenRange_);
           DARABONBA_PTR_TO_JSON(tokenSource, tokenSource_);
           DARABONBA_PTR_TO_JSON(tokenUsed, tokenUsed_);
@@ -120,7 +123,10 @@ namespace Models
         friend void from_json(const Darabonba::Json& j, TokenDetails& obj) { 
           DARABONBA_PTR_FROM_JSON(enableThinking, enableThinking_);
           DARABONBA_PTR_FROM_JSON(inputModality, inputModality_);
+          DARABONBA_PTR_FROM_JSON(itemCode, itemCode_);
+          DARABONBA_PTR_FROM_JSON(meterKind, meterKind_);
           DARABONBA_PTR_FROM_JSON(modelName, modelName_);
+          DARABONBA_PTR_FROM_JSON(quantity, quantity_);
           DARABONBA_PTR_FROM_JSON(tokenRange, tokenRange_);
           DARABONBA_PTR_FROM_JSON(tokenSource, tokenSource_);
           DARABONBA_PTR_FROM_JSON(tokenUsed, tokenUsed_);
@@ -137,7 +143,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->enableThinking_ == nullptr
-        && this->inputModality_ == nullptr && this->modelName_ == nullptr && this->tokenRange_ == nullptr && this->tokenSource_ == nullptr && this->tokenUsed_ == nullptr; };
+        && this->inputModality_ == nullptr && this->itemCode_ == nullptr && this->meterKind_ == nullptr && this->modelName_ == nullptr && this->quantity_ == nullptr
+        && this->tokenRange_ == nullptr && this->tokenSource_ == nullptr && this->tokenUsed_ == nullptr; };
         // enableThinking Field Functions 
         bool hasEnableThinking() const { return this->enableThinking_ != nullptr;};
         void deleteEnableThinking() { this->enableThinking_ = nullptr;};
@@ -152,11 +159,32 @@ namespace Models
         inline TokenDetails& setInputModality(string inputModality) { DARABONBA_PTR_SET_VALUE(inputModality_, inputModality) };
 
 
+        // itemCode Field Functions 
+        bool hasItemCode() const { return this->itemCode_ != nullptr;};
+        void deleteItemCode() { this->itemCode_ = nullptr;};
+        inline string getItemCode() const { DARABONBA_PTR_GET_DEFAULT(itemCode_, "") };
+        inline TokenDetails& setItemCode(string itemCode) { DARABONBA_PTR_SET_VALUE(itemCode_, itemCode) };
+
+
+        // meterKind Field Functions 
+        bool hasMeterKind() const { return this->meterKind_ != nullptr;};
+        void deleteMeterKind() { this->meterKind_ = nullptr;};
+        inline string getMeterKind() const { DARABONBA_PTR_GET_DEFAULT(meterKind_, "") };
+        inline TokenDetails& setMeterKind(string meterKind) { DARABONBA_PTR_SET_VALUE(meterKind_, meterKind) };
+
+
         // modelName Field Functions 
         bool hasModelName() const { return this->modelName_ != nullptr;};
         void deleteModelName() { this->modelName_ = nullptr;};
         inline string getModelName() const { DARABONBA_PTR_GET_DEFAULT(modelName_, "") };
         inline TokenDetails& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
+
+
+        // quantity Field Functions 
+        bool hasQuantity() const { return this->quantity_ != nullptr;};
+        void deleteQuantity() { this->quantity_ = nullptr;};
+        inline int64_t getQuantity() const { DARABONBA_PTR_GET_DEFAULT(quantity_, 0L) };
+        inline TokenDetails& setQuantity(int64_t quantity) { DARABONBA_PTR_SET_VALUE(quantity_, quantity) };
 
 
         // tokenRange Field Functions 
@@ -185,9 +213,15 @@ namespace Models
         shared_ptr<string> enableThinking_ {};
         // The input modality.
         shared_ptr<string> inputModality_ {};
-        // The model name.
+        // The metering item.
+        shared_ptr<string> itemCode_ {};
+        // The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.
+        shared_ptr<string> meterKind_ {};
+        // The name of the model.
         shared_ptr<string> modelName_ {};
-        // The input token range.
+        // The quantity.
+        shared_ptr<int64_t> quantity_ {};
+        // The range of input tokens.
         shared_ptr<string> tokenRange_ {};
         // The source of the tokens, such as input or output.
         shared_ptr<string> tokenSource_ {};
@@ -490,9 +524,9 @@ namespace Models
       // 
       // - PYTHON
       shared_ptr<string> codeType_ {};
-      // The configuration overrides for the Spark job run.
+      // The configuration overrides for the Spark job.
       shared_ptr<JobRun::ConfigurationOverrides> configurationOverrides_ {};
-      // The version displayed in the console.
+      // The version actually displayed in the console.
       shared_ptr<string> displayReleaseVersion_ {};
       // The end time of the job run. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
@@ -500,31 +534,31 @@ namespace Models
       shared_ptr<string> environmentId_ {};
       // The execution timeout period.
       shared_ptr<int32_t> executionTimeoutSeconds_ {};
-      // The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.
+      // The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.
       shared_ptr<int64_t> firstReportTime_ {};
-      // Specifies whether the Fusion engine acceleration is enabled.
+      // Specifies whether Fusion engine acceleration is enabled.
       shared_ptr<bool> fusion_ {};
       // The information about the Spark driver.
       shared_ptr<JobDriver> jobDriver_ {};
       // The job run ID.
       shared_ptr<string> jobRunId_ {};
-      // The execution log path.
+      // The path to the execution log.
       shared_ptr<RunLog> log_ {};
-      // The job run name.
+      // The name of the job run.
       shared_ptr<string> name_ {};
       // The download URL of the notebook file. This parameter is returned only when the job type is NOTEBOOK.
       shared_ptr<string> notebookAccessUrl_ {};
       // The priority of the job run.
       shared_ptr<string> priority_ {};
-      // The database engine version of the Spark DPI engine for the node.
+      // The Spark DPI engine version used to run the job.
       shared_ptr<string> releaseVersion_ {};
       // The UID of the user who created the job run.
       shared_ptr<string> resourceOwnerId_ {};
-      // The name of the resource queue for the job run.
+      // The name of the queue used to run the job.
       shared_ptr<string> resourceQueueId_ {};
       // The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.
       shared_ptr<int64_t> resourceStartupDurationMs_ {};
-      // The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
+      // The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
       shared_ptr<int64_t> runDurationMs_ {};
       // The state of the job run.
       shared_ptr<string> state_ {};

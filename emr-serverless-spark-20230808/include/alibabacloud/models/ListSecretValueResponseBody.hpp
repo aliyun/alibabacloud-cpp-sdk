@@ -127,7 +127,7 @@ namespace Models
     protected:
       // The comment.
       shared_ptr<string> comment_ {};
-      // The secret content.
+      // The ciphertext content.
       shared_ptr<string> content_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
@@ -135,11 +135,11 @@ namespace Models
       shared_ptr<string> creator_ {};
       // The nickname of the creator.
       shared_ptr<string> creatorName_ {};
-      // The secret name.
+      // The ciphertext name.
       shared_ptr<string> name_ {};
-      // The secret ID.
+      // The ciphertext ID.
       shared_ptr<string> secretId_ {};
-      // The secret type. The value is fixed to secret.
+      // The ciphertext type. The value is fixed to secret.
       shared_ptr<string> secretType_ {};
     };
 
@@ -164,7 +164,7 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The list of secrets.
+    // The list of ciphertexts.
     shared_ptr<vector<ListSecretValueResponseBody::Secrets>> secrets_ {};
   };
 

@@ -60,6 +60,8 @@ namespace Models
 
 
   protected:
+    // The list of member ARNs.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> memberArns_ {};
     // The workspace ID.

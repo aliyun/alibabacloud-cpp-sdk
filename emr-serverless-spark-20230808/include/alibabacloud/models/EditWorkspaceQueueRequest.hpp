@@ -100,7 +100,7 @@ namespace Models
 
 
     protected:
-      // The resource limit for the workspace queue.
+      // The maximum resource limit for the workspace queue.
       shared_ptr<int64_t> cu_ {};
       // The number of GPUs.
       shared_ptr<int32_t> gpu_ {};
@@ -178,7 +178,7 @@ namespace Models
   protected:
     // The description.
     shared_ptr<string> description_ {};
-    // The queue environment type.
+    // The environment type of the queue.
     shared_ptr<vector<string>> environments_ {};
     // The list of GPU instance types.
     shared_ptr<vector<string>> gpuSpec_ {};

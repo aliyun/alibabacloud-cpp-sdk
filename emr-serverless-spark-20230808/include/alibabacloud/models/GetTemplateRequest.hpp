@@ -59,8 +59,9 @@ namespace Models
   protected:
     // The region ID.
     shared_ptr<string> regionId_ {};
+    // The business ID of the Spark task template.
     shared_ptr<string> templateBizId_ {};
-    // The template type.
+    // The templatetype.
     shared_ptr<string> templateType_ {};
   };
 

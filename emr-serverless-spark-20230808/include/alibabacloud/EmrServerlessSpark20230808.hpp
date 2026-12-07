@@ -431,7 +431,7 @@ namespace EmrServerlessSpark20230808
       Models::DeleteRayClusterResponse deleteRayCluster(const string &workspaceId, const string &clusterId);
 
       /**
-       * @summary Deletes a ciphertext.
+       * @summary Deletes the ciphertext.
        *
        * @param request DeleteSecretValueRequest
        * @param headers map
@@ -441,7 +441,7 @@ namespace EmrServerlessSpark20230808
       Models::DeleteSecretValueResponse deleteSecretValueWithOptions(const string &workspaceId, const string &secretId, const Models::DeleteSecretValueRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a ciphertext.
+       * @summary Deletes the ciphertext.
        *
        * @param request DeleteSecretValueRequest
        * @return DeleteSecretValueResponse
@@ -679,7 +679,7 @@ namespace EmrServerlessSpark20230808
       Models::GetRayClusterResponse getRayCluster(const string &workspaceId, const string &clusterId);
 
       /**
-       * @summary Retrieves Ray Job information.
+       * @summary Retrieves Ray job information.
        *
        * @param request GetRayJobRequest
        * @param headers map
@@ -689,7 +689,7 @@ namespace EmrServerlessSpark20230808
       Models::GetRayJobResponse getRayJobWithOptions(const string &workspaceId, const string &submissionId, const Models::GetRayJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves Ray Job information.
+       * @summary Retrieves Ray job information.
        *
        * @param request GetRayJobRequest
        * @return GetRayJobResponse
@@ -1165,7 +1165,7 @@ namespace EmrServerlessSpark20230808
       Models::ListReleaseVersionsResponse listReleaseVersions(const Models::ListReleaseVersionsRequest &request);
 
       /**
-       * @summary Lists secrets.
+       * @summary Lists ciphertexts.
        *
        * @param request ListSecretValueRequest
        * @param headers map
@@ -1175,7 +1175,7 @@ namespace EmrServerlessSpark20230808
       Models::ListSecretValueResponse listSecretValueWithOptions(const string &workspaceId, const Models::ListSecretValueRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists secrets.
+       * @summary Lists ciphertexts.
        *
        * @param request ListSecretValueRequest
        * @return ListSecretValueResponse
@@ -1307,6 +1307,42 @@ namespace EmrServerlessSpark20230808
        * @return RefreshLivyComputeTokenResponse
        */
       Models::RefreshLivyComputeTokenResponse refreshLivyComputeToken(const string &workspaceBizId, const string &livyComputeId, const string &tokenId, const Models::RefreshLivyComputeTokenRequest &request);
+
+      /**
+       * @summary Deletes a user.
+       *
+       * @param request RemoveMemberRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RemoveMemberResponse
+       */
+      Models::RemoveMemberResponse removeMemberWithOptions(const Models::RemoveMemberRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a user.
+       *
+       * @param request RemoveMemberRequest
+       * @return RemoveMemberResponse
+       */
+      Models::RemoveMemberResponse removeMember(const Models::RemoveMemberRequest &request);
+
+      /**
+       * @summary Revokes a list of roles from a user.
+       *
+       * @param request RevokeRoleFromUsersRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RevokeRoleFromUsersResponse
+       */
+      Models::RevokeRoleFromUsersResponse revokeRoleFromUsersWithOptions(const Models::RevokeRoleFromUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Revokes a list of roles from a user.
+       *
+       * @param request RevokeRoleFromUsersRequest
+       * @return RevokeRoleFromUsersResponse
+       */
+      Models::RevokeRoleFromUsersResponse revokeRoleFromUsers(const Models::RevokeRoleFromUsersRequest &request);
 
       /**
        * @summary Starts a cache cluster.

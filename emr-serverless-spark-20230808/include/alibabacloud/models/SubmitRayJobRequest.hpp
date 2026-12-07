@@ -189,11 +189,11 @@ namespace Models
       shared_ptr<string> gpuSpec_ {};
       // The worker group name.
       shared_ptr<string> groupName_ {};
-      // The maximum number of workers when automatic scaling is enabled.
+      // The maximum number of workers after auto-scaling is enabled.
       shared_ptr<int32_t> maxReplica_ {};
       // The memory size, in Gi.
       shared_ptr<string> memory_ {};
-      // The minimum number of workers when automatic scaling is enabled.
+      // The minimum number of workers after auto-scaling is enabled.
       shared_ptr<int32_t> minReplica_ {};
       // The queue name.
       shared_ptr<string> queueName_ {};
@@ -333,13 +333,13 @@ namespace Models
     protected:
       // The number of CPU cores.
       shared_ptr<string> cpu_ {};
-      // The Ray DPI engine database engine version.
+      // The Ray DPI engine version.
       shared_ptr<string> displayReleaseVersion_ {};
-      // Specifies whether to enable auto-scaling for worker nodes.
+      // Specifies whether to enable auto scaling for workers.
       shared_ptr<bool> enableAutoScaling_ {};
       // The GPU instance type.
       shared_ptr<string> gpuSpec_ {};
-      // The idle time for worker nodes after auto-scaling is enabled.
+      // The worker idle time after auto scaling is enabled.
       shared_ptr<int32_t> idleTimeoutSeconds_ {};
       // The memory size, in Gi.
       shared_ptr<string> memory_ {};
@@ -508,11 +508,11 @@ namespace Models
 
 
   protected:
-    // The job timeout period, which includes the cluster creation and job execution time. The job is canceled if it exceeds this period.
+    // The job timeout period, which includes the cluster creation time and job execution time. If this period is exceeded, the job is canceled.
     shared_ptr<int32_t> activeDeadlineSeconds_ {};
-    // The ID of the existing Ray cluster.
+    // The ID of the existing Ray cluster to submit to. This parameter is not fully supported. Do not use it.
     shared_ptr<string> clusterId_ {};
-    // The Ray DPI engine database engine version number.
+    // The Ray DPI engine version number.
     shared_ptr<string> displayReleaseVersion_ {};
     // The entrypoint command.
     shared_ptr<string> entrypoint_ {};
@@ -524,7 +524,7 @@ namespace Models
     shared_ptr<string> entrypointNumGpus_ {};
     // The custom resource request JSON string for the entrypoint job.
     shared_ptr<string> entrypointResources_ {};
-    // The JSON string for additional parameters.
+    // The JSON string for extra parameters.
     shared_ptr<string> extraParam_ {};
     // The parameters of the Ray cluster head node.
     shared_ptr<SubmitRayJobRequest::HeadSpec> headSpec_ {};

@@ -368,7 +368,7 @@ namespace Models
         shared_ptr<int64_t> gpuMemorySize_ {};
         // The number of GPU instances.
         shared_ptr<int32_t> gpuNum_ {};
-        // The GPU model.
+        // The GPU instance type.
         shared_ptr<string> gpuSpec_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
@@ -488,7 +488,8 @@ namespace Models
       protected:
         // The amount of resources currently allocated.
         shared_ptr<string> allocatedResource_ {};
-        // Specifies whether auto-renewal is enabled for the resource. Valid values:
+        // Specifies whether auto-renewal is enabled for the resource.
+        // 
         // - true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.
         // - false: Auto-renewal is disabled. The resource is stopped upon expiration.
         shared_ptr<bool> autoRenewal_ {};
@@ -512,9 +513,11 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Features& obj) { 
           DARABONBA_PTR_TO_JSON(fineGrainedAuthz, fineGrainedAuthz_);
+          DARABONBA_PTR_TO_JSON(systemComponentMetering, systemComponentMetering_);
         };
         friend void from_json(const Darabonba::Json& j, Features& obj) { 
           DARABONBA_PTR_FROM_JSON(fineGrainedAuthz, fineGrainedAuthz_);
+          DARABONBA_PTR_FROM_JSON(systemComponentMetering, systemComponentMetering_);
         };
         Features() = default ;
         Features(const Features &) = default ;
@@ -527,7 +530,8 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->fineGrainedAuthz_ == nullptr; };
+        virtual bool empty() const override { return this->fineGrainedAuthz_ == nullptr
+        && this->systemComponentMetering_ == nullptr; };
         // fineGrainedAuthz Field Functions 
         bool hasFineGrainedAuthz() const { return this->fineGrainedAuthz_ != nullptr;};
         void deleteFineGrainedAuthz() { this->fineGrainedAuthz_ = nullptr;};
@@ -535,9 +539,18 @@ namespace Models
         inline Features& setFineGrainedAuthz(bool fineGrainedAuthz) { DARABONBA_PTR_SET_VALUE(fineGrainedAuthz_, fineGrainedAuthz) };
 
 
+        // systemComponentMetering Field Functions 
+        bool hasSystemComponentMetering() const { return this->systemComponentMetering_ != nullptr;};
+        void deleteSystemComponentMetering() { this->systemComponentMetering_ = nullptr;};
+        inline bool getSystemComponentMetering() const { DARABONBA_PTR_GET_DEFAULT(systemComponentMetering_, false) };
+        inline Features& setSystemComponentMetering(bool systemComponentMetering) { DARABONBA_PTR_SET_VALUE(systemComponentMetering_, systemComponentMetering) };
+
+
       protected:
-        // Specifies whether fine-grained permissions are enabled for the workspace.
+        // Specifies whether fine-grained access control is enabled for the workspace.
         shared_ptr<bool> fineGrainedAuthz_ {};
+        // Specifies whether system components are metered at a fixed 2 CUs.
+        shared_ptr<bool> systemComponentMetering_ {};
       };
 
       virtual bool empty() const override { return this->autoRenew_ == nullptr
@@ -769,21 +782,21 @@ namespace Models
       shared_ptr<bool> autoRenew_ {};
       // The auto-renewal duration. This parameter is required for subscription resources.
       shared_ptr<int32_t> autoRenewPeriod_ {};
-      // The auto-renewal cycle. This parameter is required for subscription resources.
+      // The auto-renewal epoch. This parameter is required for subscription resources.
       shared_ptr<string> autoRenewPeriodUnit_ {};
       // The time when the workspace was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The DLF catalog information.
       shared_ptr<string> dlfCatalogId_ {};
-      // The type of the associated DLF.
+      // The type of the bound DLF.
       shared_ptr<string> dlfType_ {};
-      // The duration of the subscription period. This parameter is required for subscription resources.
+      // The subscription duration. This parameter is required for subscription resources.
       shared_ptr<int32_t> duration_ {};
       // The time when the workspace was released.
       shared_ptr<int64_t> endTime_ {};
       // The reason for the failure.
       shared_ptr<string> failReason_ {};
-      // The features of the workspace.
+      // The workspace features.
       shared_ptr<Workspace::Features> features_ {};
       // The list of GPU instance types.
       shared_ptr<vector<string>> gpuSpec_ {};
@@ -795,7 +808,7 @@ namespace Models
       shared_ptr<string> paymentStatus_ {};
       // The billing method.
       shared_ptr<string> paymentType_ {};
-      // The information about the subscription resource quota.
+      // The information about the upfront resource quota.
       shared_ptr<Workspace::PrePaidQuota> prePaidQuota_ {};
       // The list of GPU subscriptions.
       shared_ptr<vector<Workspace::PrePaidQuotaGpu>> prePaidQuotaGpu_ {};
@@ -803,13 +816,13 @@ namespace Models
       shared_ptr<string> ramRoleName_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The reason for the workspace release.
+      // The reason why the workspace was released.
       shared_ptr<string> releaseType_ {};
-      // The ID of the resource group.
+      // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
       // The UID of the creator.
       shared_ptr<string> resourceOwnerId_ {};
-      // The resource specification.
+      // The resource specifications.
       shared_ptr<string> resourceSpec_ {};
       // The information about the workspace status change.
       shared_ptr<Workspace::StateChangeReason> stateChangeReason_ {};
@@ -844,7 +857,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The workspace object.
     shared_ptr<GetWorkspaceResponseBody::Workspace> workspace_ {};

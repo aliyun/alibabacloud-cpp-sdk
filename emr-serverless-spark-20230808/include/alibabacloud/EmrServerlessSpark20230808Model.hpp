@@ -243,6 +243,12 @@
 #include <alibabacloud/models/RefreshLivyComputeTokenRequest.hpp>
 #include <alibabacloud/models/RefreshLivyComputeTokenResponseBody.hpp>
 #include <alibabacloud/models/RefreshLivyComputeTokenResponse.hpp>
+#include <alibabacloud/models/RemoveMemberRequest.hpp>
+#include <alibabacloud/models/RemoveMemberResponseBody.hpp>
+#include <alibabacloud/models/RemoveMemberResponse.hpp>
+#include <alibabacloud/models/RevokeRoleFromUsersRequest.hpp>
+#include <alibabacloud/models/RevokeRoleFromUsersResponseBody.hpp>
+#include <alibabacloud/models/RevokeRoleFromUsersResponse.hpp>
 #include <alibabacloud/models/StartCacheClusterRequest.hpp>
 #include <alibabacloud/models/StartCacheClusterResponseBody.hpp>
 #include <alibabacloud/models/StartCacheClusterResponse.hpp>
