@@ -119,7 +119,7 @@ namespace Models
     // The ID of the container cluster to query.
     // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     // 
-    // This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (ACK) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
+    // This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
@@ -127,13 +127,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
-    // The list of destination objects. The metric descriptions are as follows:
+    // The list of destination objects. The included metric descriptions are as follows:
     // 
-    // - targetId: The ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
-    // - ports: The list of destination port ranges.
+    // - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+    // - ports: the list of destination port ranges.
+    // 
+    // The value of this parameter is a JSON array character string.
     Darabonba::Json dstTargetList_ {};
-    // The interception mode. Valid values:
-    // - **1**: Block Mode.
+    // The block mode. Valid values:
+    // - **1**: Block mode.
     // - **2**: Alert mode.
     // - **3**: Allow mode.
     // 
@@ -147,18 +149,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // Specifies whether to enable the rule. Valid values:
+    // Specifies whether the rule is enabled. Valid values:
     // - **0**: Disabled.
     // - **1**: Enabled.
     // 
     // This parameter is required.
     shared_ptr<int32_t> ruleSwitch_ {};
     // The type of the rule. Valid values:
-    // - customize: user-defined rule
+    // - customize: custom rule.
     shared_ptr<string> ruleType_ {};
-    // The source object. The metric description is as follows:
+    // The source object. The included metric descriptions are as follows:
     // 
-    // - targetId: The ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+    // - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
     Darabonba::Json srcTarget_ {};
   };
 

@@ -400,24 +400,24 @@ namespace Models
   protected:
     // The list of check items added to the policy.
     shared_ptr<vector<CreateCheckConfigRequest::AddedCheck>> addedCheck_ {};
-    // Configures the check policy by passing the regulation IDs.
+    // Configures the check policy by using the specified regulation IDs.
     // 
     // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.
     shared_ptr<CreateCheckConfigRequest::ConfigRequirementIds> configRequirementIds_ {};
-    // Configures the check policy by passing the standard IDs.
+    // Configures the check policy by using the specified standard IDs.
     // 
     // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the standard IDs.
     shared_ptr<CreateCheckConfigRequest::ConfigStandardIds> configStandardIds_ {};
     // The execution time in a cycle. The value indicates the day of the week.
     shared_ptr<vector<int32_t>> cycleDays_ {};
-    // The specific day of the month for reminders. Valid values: 1 to 31.
+    // The specific days of the month for reminders. Valid values: 1 to 31.
     shared_ptr<vector<int32_t>> daysOfMonth_ {};
     // Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:
     // 
     // - **true**: Enabled.
     // - **false**: Disabled.
     shared_ptr<bool> enableAddCheck_ {};
-    // Specifies whether to enable automatic periodic checks. Valid values:
+    // Specifies whether to enable automatic periodic detection. Valid values:
     // 
     // - **true**: Enabled.
     // - **false**: Disabled.
@@ -426,7 +426,7 @@ namespace Models
     // 
     // > The interval between the start timestamp and the end timestamp cannot exceed **7** days.
     shared_ptr<int32_t> endTime_ {};
-    // The end time of policy execution.
+    // The end time of the policy execution.
     shared_ptr<int32_t> endTimeSeconds_ {};
     // The frequency type. Valid values:
     // - DAILY: Daily.
@@ -443,7 +443,7 @@ namespace Models
     // 
     // > The interval between the start timestamp and the end timestamp cannot exceed **7** days.
     shared_ptr<int32_t> startTime_ {};
-    // The start time of policy execution.
+    // The start time of the policy execution.
     shared_ptr<int32_t> startTimeSeconds_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};

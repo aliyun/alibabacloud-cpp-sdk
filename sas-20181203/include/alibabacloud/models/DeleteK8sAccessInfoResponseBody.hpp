@@ -49,8 +49,8 @@ namespace Models
 
   protected:
     // The processing result. Valid values:
-    // - **true**: Success.
-    // - **false**: Failure.
+    // - **true**: Succeeded.
+    // - **false**: Failed.
     shared_ptr<bool> data_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

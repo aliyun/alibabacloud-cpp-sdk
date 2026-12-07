@@ -81,7 +81,7 @@ namespace Models
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
     // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.
+    // The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
     shared_ptr<string> clusterId_ {};
     // The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
     // 

@@ -84,23 +84,21 @@ namespace Models
 
 
   protected:
-    // The IP address that is specified in the policy.
+    // The IP address blocked to prevent brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The traffic direction that is specified in the policy. Valid values:
-    // 
-    // *   **in**: inbound
-    // *   **out**: outbound
+    // The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
+    // - **in**: Inbound.
+    // - **out**: Outbound.
     shared_ptr<string> bound_ {};
-    // The ID of the policy that you want to enable.
-    // 
-    // > You can call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to query the IDs of policies.
+    // The ID of the blocking record for brute-force attacks to be enabled.
+    // > This parameter must be the ID of a system-generated blocking record returned by [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) and does not apply to custom blocking records returned by [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~). For custom blocking records, use the [EnableCustomBlockRecord](~~EnableCustomBlockRecord~~) operation.
     shared_ptr<int64_t> id_ {};
     // The port number.
     shared_ptr<string> port_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The UUID of the server.
+    // The UUID of the server to which the brute-force attacks prevention rule applies.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

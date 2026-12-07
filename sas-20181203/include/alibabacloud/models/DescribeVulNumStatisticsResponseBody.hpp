@@ -149,15 +149,15 @@ namespace Models
 
 
   protected:
-    // The number of scanner application vulnerability records in the assets.
+    // The number of records for scanner application vulnerabilities in the assets.
     shared_ptr<int32_t> appCnt_ {};
     // The number of scanner application vulnerabilities in the assets.
     shared_ptr<int32_t> appNum_ {};
-    // The number of handled Web-CMS vulnerabilities.
+    // The number of handled CMS vulnerabilities.
     shared_ptr<int32_t> cmsDealedTotalNum_ {};
-    // The number of the Web-CMS vulnerability in the assets.
+    // The number of Web-CMS vulnerability records in the assets.
     shared_ptr<int32_t> cmsNum_ {};
-    // The number of the Linux system vulnerability in the assets.
+    // The number of Linux system vulnerability records in the assets.
     shared_ptr<int32_t> cveNum_ {};
     // The number of emergency vulnerabilities in the assets.
     shared_ptr<int32_t> emgNum_ {};
@@ -165,11 +165,11 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The number of middleware vulnerabilities in the assets.
     shared_ptr<int32_t> scaNum_ {};
-    // The number of the Windows system vulnerability in the assets.
+    // The number of Windows system vulnerability records in the assets.
     shared_ptr<int32_t> sysNum_ {};
     // The number of high-priority vulnerabilities.
     shared_ptr<int32_t> vulAsapSum_ {};
-    // **[Deprecated]** This field is deprecated.
+    // **[Deprecated]**
     shared_ptr<int32_t> vulDealedTotalNum_ {};
     // The number of medium-priority vulnerabilities.
     shared_ptr<int32_t> vulLaterSum_ {};

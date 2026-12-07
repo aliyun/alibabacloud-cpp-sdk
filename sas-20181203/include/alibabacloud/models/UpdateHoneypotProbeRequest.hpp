@@ -89,7 +89,7 @@ namespace Models
   protected:
     // The ARP check type.
     shared_ptr<bool> arp_ {};
-    // The name of the probe.
+    // The probe name.
     shared_ptr<string> displayName_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
@@ -98,8 +98,8 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The ping detection type.
     shared_ptr<bool> ping_ {};
-    // The ID of the probe.
-    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value.
+    // The probe ID.
+    // >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> probeId_ {};

@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ContainerName, containerName_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
+      DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ContainerName, containerName_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
+      DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkId_ == nullptr
-        && this->checkWarningId_ == nullptr && this->containerName_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->checkWarningId_ == nullptr && this->containerName_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr
+        && this->sourceIp_ == nullptr && this->uuid_ == nullptr; };
     // checkId Field Functions 
     bool hasCheckId() const { return this->checkId_ != nullptr;};
     void deleteCheckId() { this->checkId_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline DescribeCheckWarningDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
+    // source Field Functions 
+    bool hasSource() const { return this->source_ != nullptr;};
+    void deleteSource() { this->source_ = nullptr;};
+    inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+    inline DescribeCheckWarningDetailRequest& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -95,12 +104,12 @@ namespace Models
 
   protected:
     // The ID of the check item.
-    // > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is specified, the Uuid parameter is required.
+    // > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is not empty, the Uuid parameter is required.
     shared_ptr<string> checkId_ {};
     // The ID of the check item alert.
     // 
     // > To query the details of a specified check item, you must provide the check item alert ID. You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain the ID.
-    // >Notice: This parameter is required if both the Uuid and CheckId parameters are left empty.
+    // >Notice: If both the Uuid and CheckId parameters are left empty, this parameter is required.
     shared_ptr<int64_t> checkWarningId_ {};
     // The name of the container.
     shared_ptr<string> containerName_ {};
@@ -108,13 +117,19 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The ID of the Alibaba Cloud account for the member accounts in the resource folder.
+    // The primary account ID of the member accounts in the resource folder.
     // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The business source. Valid values:
+    // - default: Server baseline
+    // - agentless: AI full-disk investigation - server security check
+    // - ecs_image: AI full-disk investigation - custom image security check
+    // - ecs_snapshot: AI full-disk investigation - snapshot security check
+    shared_ptr<string> source_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
     // The UUID of the server to query.
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is specified, the CheckId parameter is required.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is not empty, the CheckId parameter is required.
     shared_ptr<string> uuid_ {};
   };
 

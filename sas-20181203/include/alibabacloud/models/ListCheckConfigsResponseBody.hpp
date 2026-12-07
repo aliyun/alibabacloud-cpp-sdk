@@ -210,7 +210,7 @@ namespace Models
       shared_ptr<int64_t> cloudProductCount_ {};
       // The policy ID.
       shared_ptr<string> configId_ {};
-      // The specific days of the month for reminders. Valid values: 1 to 31.
+      // The specific days of the month for monthly reminders. Valid values: 1 to 31.
       shared_ptr<vector<int32_t>> daysOfMonth_ {};
       // The check cycle. You can specify multiple days, separated by commas. Valid values:
       // 
@@ -250,7 +250,7 @@ namespace Models
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
-      // Indicates whether the policy is the default policy.
+      // Specifies whether the policy is the default policy.
       shared_ptr<bool> isDefault_ {};
       // The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:
       // 
@@ -263,7 +263,7 @@ namespace Models
       shared_ptr<int32_t> startTimeSeconds_ {};
       // The policy name.
       shared_ptr<string> strategyName_ {};
-      // Leave this parameter empty.
+      // Do not specify this parameter.
       shared_ptr<string> type_ {};
     };
 
