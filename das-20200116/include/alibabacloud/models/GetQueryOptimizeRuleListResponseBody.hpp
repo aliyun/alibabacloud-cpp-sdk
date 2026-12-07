@@ -112,11 +112,11 @@ namespace Models
 
 
       protected:
-        // The name of the tag.
+        // The rule name. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         shared_ptr<string> name_ {};
-        // A reserved parameter.
+        // The reserved parameter.
         shared_ptr<string> ruleId_ {};
-        // The type of the tag. **Predefined** is returned, which indicates that the tag is added by the system.
+        // The rule type. Currently, only **Predefined** (system-defined) is supported.
         shared_ptr<string> type_ {};
       };
 
@@ -160,15 +160,15 @@ namespace Models
 
 
     protected:
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<string> extra_ {};
-      // The information about tags.
+      // The list of rules.
       shared_ptr<vector<Data::List>> list_ {};
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<int32_t> pageNo_ {};
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -212,9 +212,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The returned status code.
     shared_ptr<string> code_ {};
-    // The detailed information.
+    // The list of details.
     shared_ptr<GetQueryOptimizeRuleListResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
@@ -222,9 +222,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

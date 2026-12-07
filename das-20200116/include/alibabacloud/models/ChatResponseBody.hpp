@@ -269,11 +269,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The response content.
     shared_ptr<string> content_ {};
-    // Specifies whether the content is incremental.
+    // Indicates whether the content is incremental.
     shared_ptr<string> delta_ {};
     // The step type for STEP_STARTED, such as task.
     shared_ptr<string> kind_ {};
-    // The display name of the sub-agent for STEP_STARTED.
+    // The display name of the child agent for STEP_STARTED.
     shared_ptr<string> label_ {};
     // [HdmApiClient] instance is not managed by the agent
     shared_ptr<string> message_ {};
@@ -281,7 +281,7 @@ namespace Models
     shared_ptr<string> messageId_ {};
     // The extension key.
     shared_ptr<string> name_ {};
-    // The original ID of the tool call.
+    // The originating ID of the tool call.
     shared_ptr<string> originatingToolCallId_ {};
     // The parent agent ID.
     shared_ptr<string> parentAgentId_ {};
@@ -291,7 +291,7 @@ namespace Models
     shared_ptr<string> role_ {};
     // The run ID.
     shared_ptr<string> runId_ {};
-    // The name of the execution step.
+    // The execution step name.
     shared_ptr<string> stepName_ {};
     // The step status for STEP_FINISHED, such as completed.
     shared_ptr<string> stepStatus_ {};
@@ -301,9 +301,9 @@ namespace Models
     shared_ptr<string> threadId_ {};
     // The event timestamp.
     shared_ptr<int64_t> timestamp_ {};
-    // The fault that occurs when you invoke tool calling.
+    // The fault that occurred during the tool calling invoke.
     shared_ptr<string> toolCallError_ {};
-    // The ID of the tool calling to invoke.
+    // The tool calling invoke ID.
     shared_ptr<string> toolCallId_ {};
     // The tool name.
     shared_ptr<string> toolCallName_ {};

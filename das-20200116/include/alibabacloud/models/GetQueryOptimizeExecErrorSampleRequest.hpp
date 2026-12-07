@@ -69,9 +69,7 @@ namespace Models
     // The database engine. Valid values:
     // 
     // - **MySQL**
-    // 
     // - **PolarDBMySQL**
-    // 
     // - **PostgreSQL**
     // 
     // This parameter is required.
@@ -80,11 +78,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The SQL template ID. You can call the [GetQueryOptimizeExecErrorStats](https://help.aliyun.com/document_detail/405235.html) operation to obtain the SQL template ID.
+    // The SQL template ID. You can call the [GetQueryOptimizeExecErrorStats](https://help.aliyun.com/document_detail/405235.html) operation to query the SQL template ID.
     // 
     // This parameter is required.
     shared_ptr<string> sqlId_ {};
-    // The date to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The date when the data is queried. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<string> time_ {};

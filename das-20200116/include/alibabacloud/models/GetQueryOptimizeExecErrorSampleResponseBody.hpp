@@ -151,15 +151,15 @@ namespace Models
       protected:
         // The name of the database.
         shared_ptr<string> dbname_ {};
-        // The error code returned.
+        // The error code.
         shared_ptr<string> errorCode_ {};
         // The IP address of the client that executes the SQL statement.
         shared_ptr<string> origHost_ {};
         // The SQL template ID.
         shared_ptr<string> sqlId_ {};
-        // The content of the SQL statement that failed to be executed.
+        // The text of the failed SQL statement.
         shared_ptr<string> sqlText_ {};
-        // The point in time when the failed SQL statement was executed. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        // The time when the failed SQL statement was executed. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> timestamp_ {};
         // The username of the client that executes the SQL statement.
         shared_ptr<string> user_ {};
@@ -207,13 +207,13 @@ namespace Models
     protected:
       // A reserved parameter.
       shared_ptr<string> extra_ {};
-      // The queried data.
+      // The list of returned information.
       shared_ptr<vector<Data::List>> list_ {};
       // A reserved parameter.
       shared_ptr<int32_t> pageNo_ {};
       // A reserved parameter.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -257,9 +257,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The returned status code.
     shared_ptr<string> code_ {};
-    // The detailed information.
+    // The list of detailed information.
     shared_ptr<GetQueryOptimizeExecErrorSampleResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
@@ -267,9 +267,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

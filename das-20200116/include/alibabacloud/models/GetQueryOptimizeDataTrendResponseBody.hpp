@@ -112,25 +112,18 @@ namespace Models
 
 
       protected:
-        // The name of the metric. Valid values:
+        // The name of the metric. The metrics and their meanings are as follows:
         // 
-        // - **sqlExecuteCount**: the number of executions of slow SQL queries.
-        // 
-        // - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL queries compared to the previous day.
-        // 
+        // - **sqlExecuteCount**: the number of executions of slow SQL statements.
+        // - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements compared to the previous day.
         // - **sqlCount**: the number of slow SQL templates.
-        // 
         // - **sqlCountDiff**: the difference in the number of slow SQL templates compared to the previous day.
-        // 
-        // - **optimizedSqlExecuteCount**: the number of optimizable executions of slow SQL queries.
-        // 
-        // - **optimizedSqlExecuteCountDiff**: the difference in the number of optimizable executions of slow SQL queries compared to the previous day.
-        // 
-        // - **optimizedSqlCount**: the number of optimizable slow SQL templates.
-        // 
-        // - **optimizedSqlCountDiff**: the difference in the number of optimizable slow SQL templates compared to the previous day.
+        // - **optimizedSqlExecuteCount**: the number of executions of slow SQL statements recommended for optimization.
+        // - **optimizedSqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements recommended for optimization compared to the previous day.
+        // - **optimizedSqlCount**: the number of slow SQL statements recommended for optimization.
+        // - **optimizedSqlCountDiff**: the difference in the number of slow SQL statements recommended for optimization compared to the previous day.
         shared_ptr<string> kpi_ {};
-        // The data timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        // The data timestamp. Specify the time in the UNIX timestamp format. Unit: milliseconds.
         shared_ptr<int64_t> timestamp_ {};
         // The value of the metric.
         shared_ptr<double> value_ {};
@@ -178,13 +171,13 @@ namespace Models
     protected:
       // The reserved parameter.
       shared_ptr<string> extra_ {};
-      // The details of the trend data.
+      // The list of trend data.
       shared_ptr<vector<Data::List>> list_ {};
       // The reserved parameter.
       shared_ptr<int32_t> pageNo_ {};
       // The reserved parameter.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of data entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -228,9 +221,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The returned status code.
     shared_ptr<string> code_ {};
-    // The detailed information.
+    // The list of detailed information.
     shared_ptr<GetQueryOptimizeDataTrendResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
@@ -238,9 +231,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

@@ -42,14 +42,20 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
+        DARABONBA_PTR_TO_JSON(EndDate, endDate_);
         DARABONBA_PTR_TO_JSON(ReportDate, reportDate_);
         DARABONBA_PTR_TO_JSON(ReportId, reportId_);
+        DARABONBA_PTR_TO_JSON(ReportType, reportType_);
+        DARABONBA_PTR_TO_JSON(StartDate, startDate_);
         DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(EndDate, endDate_);
         DARABONBA_PTR_FROM_JSON(ReportDate, reportDate_);
         DARABONBA_PTR_FROM_JSON(ReportId, reportId_);
+        DARABONBA_PTR_FROM_JSON(ReportType, reportType_);
+        DARABONBA_PTR_FROM_JSON(StartDate, startDate_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
       };
       Data() = default ;
@@ -64,12 +70,20 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->reportDate_ == nullptr && this->reportId_ == nullptr && this->status_ == nullptr; };
+        && this->endDate_ == nullptr && this->reportDate_ == nullptr && this->reportId_ == nullptr && this->reportType_ == nullptr && this->startDate_ == nullptr
+        && this->status_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // endDate Field Functions 
+      bool hasEndDate() const { return this->endDate_ != nullptr;};
+      void deleteEndDate() { this->endDate_ = nullptr;};
+      inline string getEndDate() const { DARABONBA_PTR_GET_DEFAULT(endDate_, "") };
+      inline Data& setEndDate(string endDate) { DARABONBA_PTR_SET_VALUE(endDate_, endDate) };
 
 
       // reportDate Field Functions 
@@ -86,6 +100,20 @@ namespace Models
       inline Data& setReportId(string reportId) { DARABONBA_PTR_SET_VALUE(reportId_, reportId) };
 
 
+      // reportType Field Functions 
+      bool hasReportType() const { return this->reportType_ != nullptr;};
+      void deleteReportType() { this->reportType_ = nullptr;};
+      inline string getReportType() const { DARABONBA_PTR_GET_DEFAULT(reportType_, "") };
+      inline Data& setReportType(string reportType) { DARABONBA_PTR_SET_VALUE(reportType_, reportType) };
+
+
+      // startDate Field Functions 
+      bool hasStartDate() const { return this->startDate_ != nullptr;};
+      void deleteStartDate() { this->startDate_ = nullptr;};
+      inline string getStartDate() const { DARABONBA_PTR_GET_DEFAULT(startDate_, "") };
+      inline Data& setStartDate(string startDate) { DARABONBA_PTR_SET_VALUE(startDate_, startDate) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -94,13 +122,19 @@ namespace Models
 
 
     protected:
-      // The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
-      // The date of diagnosis, in the YYYY-MM-DD format.
+      // The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+      shared_ptr<string> endDate_ {};
+      // The diagnosis date. The format is YYYY-MM-DD.
       shared_ptr<string> reportDate_ {};
       // The ID of the report.
       shared_ptr<string> reportId_ {};
-      // The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
+      // The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+      shared_ptr<string> reportType_ {};
+      // The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+      shared_ptr<string> startDate_ {};
+      // The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
       shared_ptr<string> status_ {};
     };
 
@@ -148,7 +182,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // List<ReportStatus>
     shared_ptr<vector<GetInstanceGroupInspectReportListResponseBody::Data>> data_ {};
-    // The returned message.
+    // The message returned for the request.
     // >If the request is successful, **Successful** is returned. If the request fails, an exception message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The ID of the request.

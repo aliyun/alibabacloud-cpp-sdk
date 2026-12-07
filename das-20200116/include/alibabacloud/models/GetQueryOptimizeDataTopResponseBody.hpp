@@ -116,11 +116,10 @@ namespace Models
         shared_ptr<string> instanceId_ {};
         // The metric name. Valid values:
         // 
-        // - **sqlExecuteCount**: the number of slow SQL executions.
-        // 
-        // - **optimizedSqlExecuteCount**: the number of slow SQL executions that need to be optimized.
+        // - **sqlExecuteCount**: the number of slow SQL query executions.
+        // - **optimizedSqlExecuteCount**: the number of executions of slow SQL queries that are recommended for optimization.
         shared_ptr<string> type_ {};
-        // The metric value.
+        // The value of the metric.
         shared_ptr<double> value_ {};
       };
 
@@ -166,13 +165,13 @@ namespace Models
     protected:
       // The reserved parameter.
       shared_ptr<string> extra_ {};
-      // The information about the instances.
+      // The list of ranking information.
       shared_ptr<vector<Data::List>> list_ {};
       // The reserved parameter.
       shared_ptr<int32_t> pageNo_ {};
       // The reserved parameter.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of data entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -216,9 +215,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The returned status code.
     shared_ptr<string> code_ {};
-    // The detailed information.
+    // The list of detailed information.
     shared_ptr<GetQueryOptimizeDataTopResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
@@ -227,7 +226,6 @@ namespace Models
     // Indicates whether the request was successful. Valid values:
     // 
     // - **true**: The request was successful.
-    // 
     // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };

@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // Optional. The agent ID used for the service. You can specify the agent generated after enabling the DAS agent or a manually created agent. If not specified, the default agent is used.
+    // Optional. The agent ID used for the service. You can specify the agent generated after enabling DAS Agent or a manually created agent. If not specified, the default agent is used.
     shared_ptr<string> agentId_ {};
     // The forwarded properties.
     shared_ptr<string> forwardedProps_ {};

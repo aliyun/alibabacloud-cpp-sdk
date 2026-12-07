@@ -221,7 +221,7 @@ namespace Models
         // 
         // - **SESSION_IGNORED_USER**: The session of the account does not need to be terminated.
         // 
-        // - **SESSION_INTERNAL_USER_OR_COMMAND**: The session is a session initiated by or a command run by an Alibaba Cloud O\\&M account.
+        // - **SESSION_INTERNAL_USER_OR_COMMAND**: The session is a session initiated by or a command run by an Alibaba Cloud O\&M account.
         // 
         // - **SESSION_KILL_TASK_TIMEOUT**: Timeout occurs when the session is terminated.
         // 
@@ -315,7 +315,7 @@ namespace Models
 
 
     protected:
-      // The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\\&M accounts of Alibaba Cloud, and **Binlog Dump** sessions.
+      // The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\&M accounts of Alibaba Cloud, and **Binlog Dump** sessions.
       shared_ptr<int64_t> ignoredUserSessionCount_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};

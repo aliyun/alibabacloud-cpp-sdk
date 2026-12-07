@@ -141,6 +141,9 @@
 #include <alibabacloud/models/DescribeTopHotKeysRequest.hpp>
 #include <alibabacloud/models/DescribeTopHotKeysResponseBody.hpp>
 #include <alibabacloud/models/DescribeTopHotKeysResponse.hpp>
+#include <alibabacloud/models/DescribeTopKeysRequest.hpp>
+#include <alibabacloud/models/DescribeTopKeysResponseBody.hpp>
+#include <alibabacloud/models/DescribeTopKeysResponse.hpp>
 #include <alibabacloud/models/DisableAllSqlConcurrencyControlRulesRequest.hpp>
 #include <alibabacloud/models/DisableAllSqlConcurrencyControlRulesResponseBody.hpp>
 #include <alibabacloud/models/DisableAllSqlConcurrencyControlRulesResponse.hpp>

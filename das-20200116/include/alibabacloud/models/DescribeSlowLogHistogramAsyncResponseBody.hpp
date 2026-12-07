@@ -284,10 +284,10 @@ namespace Models
             // The number of executions.
             shared_ptr<vector<int64_t>> count_ {};
             // The instance role ID.
-            // > This field is supported only by ApsaraDB for MongoDB instances.
+            // > Supported only by ApsaraDB for MongoDB instances.
             shared_ptr<string> insId_ {};
             // The instance role.
-            // > This field is supported only by ApsaraDB for MongoDB instances.
+            // > Supported only by ApsaraDB for MongoDB instances.
             shared_ptr<string> insRole_ {};
             // The number of slow query logs on the physical node.
             shared_ptr<int64_t> totalCount_ {};
@@ -338,10 +338,10 @@ namespace Models
           // The number of slow query logs.
           shared_ptr<vector<int64_t>> count_ {};
           // The trend metrics.
-          // > This field is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<vector<Item::InsItems>> insItems_ {};
           // The instance role.
-          // > This field is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> insRole_ {};
           // The node ID.
           shared_ptr<string> nodeId_ {};
@@ -844,38 +844,38 @@ namespace Models
 
 
       protected:
-        // The average CPU processing time. Unit: seconds.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // The average CPU time. Unit: seconds.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgCPUTime_ {};
         // The average number of scanned documents.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<double>> avgDocExamined_ {};
-        // The average number of fetched rows.
+        // The average number of pulled rows.
         shared_ptr<vector<double>> avgFrows_ {};
         // The average number of I/O writes.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgIOWrites_ {};
-        // The average number of scanned index rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // The average number of scanned index keys.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<double>> avgKeysExamined_ {};
         // The average number of rows affected by the last statement.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgLastRowsCountAffected_ {};
         // The average lock wait time, in seconds.
         shared_ptr<vector<double>> avgLockTime_ {};
         // The average number of logical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgLogicalIOReads_ {};
         // The average number of physical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgPhysicalIOReads_ {};
         // The average number of returned rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<double>> avgReturnNum_ {};
         // The average number of rows.
         shared_ptr<vector<double>> avgRows_ {};
         // The average number of affected rows.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> avgRowsCountAffected_ {};
         // The average number of scanned rows.
         shared_ptr<vector<double>> avgRowsExamined_ {};
@@ -885,66 +885,66 @@ namespace Models
         shared_ptr<vector<double>> avgRt_ {};
         // The average number of requests.
         shared_ptr<vector<double>> avgScnt_ {};
-        // The CPU processing time. Unit: seconds.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // The CPU time. Unit: seconds.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> CPUTime_ {};
         // The trend of the number of slow query logs.
         shared_ptr<vector<int64_t>> count_ {};
         // The number of scanned documents.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> docExamined_ {};
-        // The number of rows fetched by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+        // The number of rows pulled by the compute nodes (CN) of a PolarDB-X 2.0 database.
         // 
-        // > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        // > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         shared_ptr<vector<int64_t>> frows_ {};
         // The number of I/O writes.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> IOWrites_ {};
         // The trend metrics.
         shared_ptr<vector<DataItem::Item>> item_ {};
-        // The number of scanned index rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // The number of scanned index keys.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> keysExamined_ {};
         // The number of rows affected by the last statement.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> lastRowsCountAffected_ {};
         // The total lock wait time, in seconds.
         shared_ptr<vector<double>> lockTime_ {};
         // The number of logical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> logicalIOReads_ {};
-        // The maximum CPU processing time. Unit: seconds.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // The maximum CPU time. Unit: seconds.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<double>> maxCPUTime_ {};
         // The maximum number of scanned documents.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> maxDocExamined_ {};
-        // The maximum number of fetched rows.
+        // The maximum number of pulled rows.
         shared_ptr<vector<int64_t>> maxFrows_ {};
         // The maximum number of I/O writes.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> maxIOWrites_ {};
-        // The maximum number of scanned index rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // The maximum number of scanned index keys.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> maxKeysExamined_ {};
         // The maximum number of rows affected by the last statement.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> maxLastRowsCountAffected_ {};
         // The maximum lock wait time, in seconds.
         shared_ptr<vector<double>> maxLockTime_ {};
         // The maximum number of logical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> maxLogicalIOReads_ {};
         // The maximum number of physical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> maxPhysicalIOReads_ {};
         // The maximum number of returned rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> maxReturnNum_ {};
         // The maximum number of rows.
         shared_ptr<vector<int64_t>> maxRows_ {};
         // The maximum number of affected rows.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> maxRowsCountAffected_ {};
         // The maximum number of scanned rows.
         shared_ptr<vector<int64_t>> maxRowsExamined_ {};
@@ -955,34 +955,34 @@ namespace Models
         // The maximum number of requests.
         shared_ptr<vector<int64_t>> maxScnt_ {};
         // The number of physical reads.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> physicalIOReads_ {};
         // The number of returned rows.
-        // > This field is supported only by ApsaraDB for MongoDB instances.
+        // > Supported only by ApsaraDB for MongoDB instances.
         shared_ptr<vector<int64_t>> returnNum_ {};
         // The total number of rows updated or returned by the compute nodes of a PolarDB-X 2.0 database instance.
         // 
-        // > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        // > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         shared_ptr<vector<int64_t>> rows_ {};
         // The number of affected rows.
-        // >Only ApsaraDB RDS for SQL Server instances are supported.
+        // > Supported only for ApsaraDB RDS for SQL Server instances.
         shared_ptr<vector<int64_t>> rowsCountAffected_ {};
         // The total number of scanned rows.
-        // > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        // > This field is currently supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         shared_ptr<vector<int64_t>> rowsExamined_ {};
         // The number of returned rows.
         shared_ptr<vector<int64_t>> rowsSent_ {};
         // The total execution duration, in seconds.
         shared_ptr<vector<double>> rt_ {};
-        // The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+        // The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database.
         // 
-        // > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        // > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         shared_ptr<vector<int64_t>> scnt_ {};
-        // The total number of records queried.
+        // The total number of queried records.
         shared_ptr<int64_t> total_ {};
         // The total number of slow query logs.
         shared_ptr<int64_t> totalCount_ {};
-        // The timestamp. This field is used only for relational databases.
+        // This field is used only for relational databases.
         shared_ptr<vector<int64_t>> ts_ {};
         // Unused. Reserved field.
         shared_ptr<vector<int64_t>> tsEnd_ {};
@@ -1054,7 +1054,7 @@ namespace Models
       shared_ptr<Data::DataItem> data_ {};
       // The error code.
       shared_ptr<int32_t> errorCode_ {};
-      // Indicates whether the task is completed.
+      // Indicates whether the operation is complete.
       shared_ptr<bool> isFinish_ {};
       // The error message.
       shared_ptr<string> message_ {};
@@ -1063,9 +1063,9 @@ namespace Models
       // The result ID.
       shared_ptr<string> resultId_ {};
       // The current state. Valid values:
-      // - **RUNNING**: The task is running.
-      // - **SUCCESS**: The task was successful.
-      // - **FAIL**: The task failed.
+      // - **RUNNING**: Running.
+      // - **SUCCESS**: Successful.
+      // - **FAIL**: Failed.
       shared_ptr<string> state_ {};
       // The request time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
@@ -1111,11 +1111,11 @@ namespace Models
 
 
   protected:
-    // The returned status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // The AsyncResult<Histogram>.
+    // The returned histogram data for slow query log statistics.
     shared_ptr<DescribeSlowLogHistogramAsyncResponseBody::Data> data_ {};
-    // The message returned for the request.
+    // The message returned.
     // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.

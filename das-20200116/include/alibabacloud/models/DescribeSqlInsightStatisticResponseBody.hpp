@@ -946,11 +946,11 @@ namespace Models
           shared_ptr<double> avgRowsReturned_ {};
           // The average number of updated rows per execution.
           shared_ptr<double> avgRowsUpdated_ {};
-          // The average execution time per execution, in milliseconds.
+          // The average execution time, in milliseconds.
           shared_ptr<double> avgRt_ {};
           // The average number of scanned rows.
           // 
-          // > This operation does not return this field. To obtain the average number of scanned rows, use **AvgRowsExamined**.
+          // > This operation does not return this field. Use **AvgRowsExamined** for the average number of scanned rows.
           shared_ptr<double> avgScanRows_ {};
           // The average number of requests sent from PolarDB-X compute nodes to data nodes.
           // 
@@ -960,9 +960,9 @@ namespace Models
           // 
           // > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
           shared_ptr<double> avgWrites_ {};
-          // The total number of executions for the SQL template within the statistical period.
+          // The total number of executions for the SQL template within the statistical interval.
           shared_ptr<int64_t> count_ {};
-          // The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.
+          // The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.
           shared_ptr<double> countRate_ {};
           // The total CPU time consumed by SQL execution, in microseconds.
           // 
@@ -972,9 +972,9 @@ namespace Models
           shared_ptr<string> database_ {};
           // The error code returned by the SQL execution.
           // 
-          // > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use **ErrorCount**.
+          // > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use **ErrorCount** for error statistics.
           shared_ptr<string> errorCode_ {};
-          // The number of execution errors for the SQL template within the statistical period.
+          // The number of execution errors for the SQL template within the statistical interval.
           shared_ptr<int64_t> errorCount_ {};
           // The time when the SQL template first appeared. The time is a UNIX timestamp in milliseconds.
           // 
@@ -990,7 +990,7 @@ namespace Models
           shared_ptr<string> hash_ {};
           // The endpoint of the instance to which the statistical data belongs.
           // 
-          // > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+          // > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
           shared_ptr<string> ip_ {};
           // The total lock wait time, in milliseconds.
           // 
@@ -1000,7 +1000,7 @@ namespace Models
           // 
           // > Data is available only when **Version** is **1**.
           shared_ptr<double> logicalRead_ {};
-          // The maximum CPU time consumed in a single execution, in microseconds.
+          // The maximum CPU time in a single execution, in microseconds.
           // 
           // > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
           shared_ptr<int64_t> maxCpuTime_ {};
@@ -1014,7 +1014,7 @@ namespace Models
           shared_ptr<int64_t> maxPhysicalRead_ {};
           // The maximum number of scanned rows in a single execution.
           // 
-          // > This operation does not return this field. To obtain the number of scanned rows, use **RowsExamined** and **AvgRowsExamined**.
+          // > This operation does not return this field. Use **RowsExamined** and **AvgRowsExamined** for the number of scanned rows.
           shared_ptr<int64_t> maxRowsExamined_ {};
           // The maximum number of returned rows in a single execution.
           shared_ptr<int64_t> maxRowsReturned_ {};
@@ -1024,7 +1024,7 @@ namespace Models
           // 
           // > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
           shared_ptr<int64_t> maxWrites_ {};
-          // The minimum CPU time consumed in a single execution, in microseconds.
+          // The minimum CPU time in a single execution, in microseconds.
           // 
           // > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
           shared_ptr<int64_t> minCpuTime_ {};
@@ -1046,15 +1046,15 @@ namespace Models
           shared_ptr<int64_t> minWrites_ {};
           // The display alias configured for the source access address.
           // 
-          // > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). In other scenarios, the value is null.
+          // > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). For other scenarios, the value is null.
           shared_ptr<string> originAlias_ {};
           // The source address of the client that initiated the SQL statement.
           // 
-          // > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistics.
+          // > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistic.
           shared_ptr<string> originHost_ {};
           // The parameter content of the SQL sample.
           // 
-          // > This operation returns aggregated statistics at the template level and does not return this field.
+          // > This operation returns aggregated statistics at the template dimension and does not return this field.
           shared_ptr<string> params_ {};
           // The total number of physical asynchronous reads.
           // 
@@ -1070,11 +1070,11 @@ namespace Models
           shared_ptr<double> physicalSyncRead_ {};
           // The connection port of the instance to which the statistical data belongs.
           // 
-          // > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+          // > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
           shared_ptr<int32_t> port_ {};
           // The parameterized SQL template text, which is the statement with constants in the SQL replaced by placeholders.
           shared_ptr<string> psql_ {};
-          // The total number of updated and returned rows for PolarDB-X compute nodes.
+          // The total number of updated and returned rows on PolarDB-X compute nodes.
           // 
           // > This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.
           shared_ptr<int64_t> rows_ {};
@@ -1082,15 +1082,15 @@ namespace Models
           shared_ptr<int64_t> rowsExamined_ {};
           // The total number of returned rows for the SQL template within the statistical period.
           shared_ptr<int64_t> rowsReturned_ {};
-          // The total execution time of the SQL template within the statistical period, in milliseconds.
+          // The total execution duration for the SQL template within the statistical period, in milliseconds.
           // 
           // > For PolarDB-X compute nodes (where **Role** is **polarx_cn**) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.
           shared_ptr<double> rt_ {};
-          // The number of times the execution duration exceeded 1 second.
+          // The number of times the SQL statement takes more than 1 second to execute.
           // 
-          // > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+          // > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
           shared_ptr<int64_t> rtGreaterThanOneSecondCount_ {};
-          // The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.
+          // The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.
           shared_ptr<double> rtRate_ {};
           // The type identifier of the sample data.
           // 
@@ -1098,7 +1098,7 @@ namespace Models
           shared_ptr<string> sampleType_ {};
           // The number of scanned rows for a single SQL statement.
           // 
-          // > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
+          // > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
           shared_ptr<int64_t> scanRows_ {};
           // The total number of requests sent from PolarDB-X compute nodes to data nodes.
           // 
@@ -1108,9 +1108,9 @@ namespace Models
           // 
           // > The statistical results return the SQL template (**Psql**) and do not return this field.
           shared_ptr<string> sql_ {};
-          // The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.
+          // The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.
           shared_ptr<string> sqlId_ {};
-          // The SQL text after unified processing of parameter values, used in sample data scenarios.
+          // The SQL text with unified processing applied to parameter values, used in sample data scenarios.
           // 
           // > This operation does not return this field.
           shared_ptr<string> sqlNew_ {};
@@ -1132,50 +1132,50 @@ namespace Models
           shared_ptr<vector<string>> tables_ {};
           // The database thread ID that executed the SQL statement.
           // 
-          // > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.
+          // > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.
           shared_ptr<string> threadId_ {};
-          // The execution time proportion.
+          // The execution duration proportion.
           // 
-          // > This operation returns the execution time proportion through **RtRate** and does not return this field.
+          // > This operation returns the execution duration proportion through **RtRate** and does not return this field.
           shared_ptr<double> timeRate_ {};
           // The data timestamp, which is a UNIX timestamp in milliseconds.
           // 
-          // > The statistical results are aggregated at the SQL template dimension and do not return this field.
+          // > The statistical results are aggregated at the SQL template level and do not return this field.
           shared_ptr<int64_t> timestamp_ {};
           // The total number of affected rows.
           // 
           // > This field is returned only for Lindorm instances. For other engines, the value is null.
           shared_ptr<int64_t> totalAffectRows_ {};
-          // The total execution time of the SQL statement.
+          // The total execution duration of the SQL statement.
           // 
-          // > This operation does not return this field. Use **Rt** for the total execution time.
+          // > This operation does not return this field. Use **Rt** for the total execution duration.
           shared_ptr<int64_t> totalRt_ {};
           // The total number of scanned rows.
           // 
           // > This operation does not return this field. Use **RowsExamined** for the total number of scanned rows.
           shared_ptr<int64_t> totalScanRows_ {};
-          // The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.
+          // The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.
           // 
           // > This field is returned only when the request parameter **DoFillTrend** is set to **true** and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.
           shared_ptr<vector<List::Trend>> trend_ {};
           // The number of updated rows for a single SQL statement.
           // 
-          // > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
+          // > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
           shared_ptr<int64_t> updateRows_ {};
           // The database username that executed the SQL statement.
           // 
-          // > When **Type** is **FullRequestUser**, this field is the aggregation dimension for this statistic.
+          // > When **Type** is **FullRequestUser**, this field is the aggregation dimension for the statistical record.
           shared_ptr<string> user_ {};
-          // The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is **1**. Otherwise, the value is **0**. Valid values:
+          // The version of the SQL Explorer data collection link. The value **1** is returned when the instance collects logical read or lock wait data. Otherwise, **0** is returned. Valid values:
           // 
           // - **0**: V0 basic collection link.
-          // - **1**: V1 collection link, which collects four additional metrics based on V0: **LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**.
+          // - **1**: V1 collection link, which collects four additional metrics (**LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**) based on V0.
           // 
           // > When **0** is returned, the preceding extended metrics have no data.
           shared_ptr<int32_t> version_ {};
           // The VPC ID of the instance to which the statistical data belongs.
           // 
-          // > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+          // > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
           shared_ptr<string> vpcId_ {};
           // The total number of logical writes.
           // 
@@ -1305,7 +1305,7 @@ namespace Models
       // 
       // > Returned only when **State** is **SUCCESS**.
       shared_ptr<Data::DataItem> data_ {};
-      // The error code for the failed asynchronous query.
+      // The error code returned when the asynchronous query fails.
       // 
       // > This field is returned only when the query fails.
       shared_ptr<int32_t> errorCode_ {};
@@ -1314,7 +1314,7 @@ namespace Models
       // - **true**: **State** is **SUCCESS** or **FAIL**.
       // - **false**: **State** is **RUNNING**.
       shared_ptr<bool> isFinish_ {};
-      // The error description for the failed asynchronous query.
+      // The error description returned when the asynchronous query fails.
       // 
       // > This field is returned only when the query fails.
       shared_ptr<string> message_ {};
@@ -1324,7 +1324,7 @@ namespace Models
       shared_ptr<string> requestKey_ {};
       // The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.
       // 
-      // > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
+      // > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
       shared_ptr<string> resultId_ {};
       // The current state of the asynchronous query. Valid values:
       // 

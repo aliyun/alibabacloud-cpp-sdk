@@ -84,7 +84,7 @@ namespace Models
 
 
     protected:
-      // The name of the Simple Log Service Logstore for real-time log delivery.
+      // The name of the Simple Log Service Logstore used for real-time log delivery.
       shared_ptr<string> logstore_ {};
       // The project.
       shared_ptr<string> project_ {};
@@ -143,8 +143,8 @@ namespace Models
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // - true: The request was successful.
-    // - false: The request failed.
+    // * true: The request was successful.
+    // * false: The request failed.
     shared_ptr<string> success_ {};
   };
 

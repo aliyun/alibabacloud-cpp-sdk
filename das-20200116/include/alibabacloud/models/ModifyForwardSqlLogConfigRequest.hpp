@@ -82,7 +82,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> service_ {};
-    // The source of the task. Valid values:
+    // The task source. Valid values:
     // - TOP_KEY: enables top key delivery.
     // 
     // This parameter is required.

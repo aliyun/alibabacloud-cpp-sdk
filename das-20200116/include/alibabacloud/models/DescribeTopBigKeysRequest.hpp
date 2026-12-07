@@ -85,7 +85,7 @@ namespace Models
     // 
     // - Only data within the last four days can be queried.
     // 
-    // - The maximum interval between the **start time** and the\\*\\* end time\\*\\* is 3 hours.
+    // - The maximum interval between the **start time** and the\*\* end time\*\* is 3 hours.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};

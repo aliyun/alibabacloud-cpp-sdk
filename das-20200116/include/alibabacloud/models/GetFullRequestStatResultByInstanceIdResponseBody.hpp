@@ -406,9 +406,9 @@ namespace Models
         protected:
           // The average number of scanned rows.
           // 
-          // > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+          // > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
           shared_ptr<double> avgExaminedRows_ {};
-          // The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+          // The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
           shared_ptr<int64_t> avgFetchRows_ {};
           // The average lock wait time, in seconds.
           shared_ptr<double> avgLockWaitTime_ {};
@@ -420,17 +420,17 @@ namespace Models
           shared_ptr<int64_t> avgPhysicalSyncRead_ {};
           // The average number of returned rows.
           shared_ptr<double> avgReturnedRows_ {};
-          // The average time to execute.
+          // The average execution duration.
           shared_ptr<double> avgRt_ {};
           // The average SQL count.
           shared_ptr<int64_t> avgSqlCount_ {};
           // The average number of updated rows.
           // 
-          // > This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.
+          // > This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.
           shared_ptr<int64_t> avgUpdatedRows_ {};
           // The total number of executions.
           shared_ptr<int64_t> count_ {};
-          // The proportion of times the statements execute.
+          // The proportion of executions.
           shared_ptr<double> countRate_ {};
           // The name of the database.
           shared_ptr<string> database_ {};
@@ -438,9 +438,9 @@ namespace Models
           shared_ptr<int64_t> errorCount_ {};
           // The total number of scanned rows.
           // 
-          // > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+          // > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
           shared_ptr<int64_t> examinedRows_ {};
-          // The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+          // The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
           shared_ptr<int64_t> fetchRows_ {};
           // The network address of the instance.
           shared_ptr<string> ip_ {};
@@ -456,17 +456,17 @@ namespace Models
           shared_ptr<int64_t> port_ {};
           // The SQL template.
           shared_ptr<string> psql_ {};
-          // The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.
+          // The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
           shared_ptr<int64_t> rows_ {};
           // The number of SQL statements whose execution time is greater than 1 second.
           shared_ptr<int64_t> rtGreaterThanOneSecondCount_ {};
-          // The execution time proportion.
+          // The proportion of execution time.
           shared_ptr<double> rtRate_ {};
           // The number of SQL statements.
           shared_ptr<int64_t> sqlCount_ {};
           // The SQL ID.
           shared_ptr<string> sqlId_ {};
-          // The total number of changed rows.
+          // The total number of updated rows.
           shared_ptr<int64_t> sumUpdatedRows_ {};
           // The name of the database table.
           shared_ptr<vector<string>> tables_ {};
@@ -566,11 +566,11 @@ namespace Models
       shared_ptr<string> resultId_ {};
       // The execution status of the asynchronous request. Valid values:
       // 
-      // - **RUNNING**: running.
+      // - **RUNNING**: The request is running.
       // 
-      // - **SUCCESS**: successful.
+      // - **SUCCESS**: The request succeeded.
       // 
-      // - **FAIL**: failed.
+      // - **FAIL**: The request failed.
       shared_ptr<string> state_ {};
       // The execution time. The time is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
@@ -616,15 +616,15 @@ namespace Models
 
 
   protected:
-    // The returned status code.
+    // The returned HTTP status code.
     shared_ptr<int64_t> code_ {};
     // The returned data.
     shared_ptr<GetFullRequestStatResultByInstanceIdResponseBody::Data> data_ {};
-    // The message returned for the request.
+    // The returned message.
     // 
     // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 

@@ -121,17 +121,16 @@ namespace Models
 
 
       protected:
-        // The severity level. Valid values:
+        // The suggestion level. Valid values:
         // 
-        // - **INFO**
-        // 
-        // - **WARN**
+        // - **INFO**: Information.
+        // - **WARN**: Warning.
         shared_ptr<string> level_ {};
-        // The tag ID.
+        // The IDs of the rules. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         shared_ptr<string> ruleId_ {};
-        // The suggestion.
+        // The Solutions. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         shared_ptr<string> solution_ {};
-        // The reserved parameter.
+        // A reserved parameter.
         shared_ptr<string> solutionExt_ {};
       };
 
@@ -175,15 +174,15 @@ namespace Models
 
 
     protected:
-      // The reserved parameter.
+      // A reserved parameter.
       shared_ptr<string> extra_ {};
-      // The optimization suggestions.
+      // The list of governance suggestions.
       shared_ptr<vector<Data::List>> list_ {};
-      // The reserved parameter.
+      // A reserved parameter.
       shared_ptr<int32_t> pageNo_ {};
-      // The reserved parameter.
+      // A reserved parameter.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -227,19 +226,18 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The returned status code.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The list of details.
     shared_ptr<GetQueryOptimizeSolutionResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

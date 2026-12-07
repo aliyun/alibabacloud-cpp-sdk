@@ -666,152 +666,145 @@ namespace Models
 
 
       protected:
-        // Average SQL execution duration, in milliseconds.
+        // The average SQL execution duration. Unit: milliseconds.
         shared_ptr<double> avgLatency_ {};
-        // Total number of executions.
+        // The total number of executions.
         shared_ptr<int64_t> count_ {};
-        // Percentage of total executions.
+        // The proportion of executions.
         shared_ptr<double> countRate_ {};
-        // Ratio of CPU execution time to total SQL execution time.
+        // The ratio of the CPU execution time to the total SQL execution time.
         shared_ptr<double> cpuRate_ {};
-        // CPU runtime, in milliseconds.
+        // The CPU execution time. Unit: milliseconds.
         shared_ptr<double> cpuTime_ {};
-        // Data read time, in milliseconds.
+        // The readable data timestamp. Unit: milliseconds.
         shared_ptr<double> dataReadTime_ {};
-        // Number of readable data nodes.
+        // The number of readable data nodes.
         shared_ptr<int32_t> dataReads_ {};
-        // Data write time, in milliseconds.
+        // The data write time. Unit: milliseconds.
         shared_ptr<double> dataWriteTime_ {};
-        // Number of writable data nodes.
+        // The number of writable data nodes.
         shared_ptr<int32_t> dataWrites_ {};
-        // Database name.
+        // The database name.
         shared_ptr<string> db_ {};
-        // Actual runtime, in milliseconds.
+        // The actual execution time. Unit: milliseconds.
         shared_ptr<double> elapsedTime_ {};
-        // Number of errors.
+        // The number of errors.
         shared_ptr<int64_t> errCount_ {};
-        // First execution time, in Unix time format, in milliseconds.
+        // The first execution time in the UNIX timestamp format. Unit: milliseconds.
         shared_ptr<int64_t> firstTime_ {};
-        // Indicates whether a full table scan occurred. Valid values:
+        // Specifies whether a full table scan is performed. Valid values:
         // 
         // - **true**: Yes.
-        // 
         // - **false**: No.
         shared_ptr<bool> fullScan_ {};
-        // Primary key ID.
+        // The primary key ID.
         shared_ptr<int64_t> id_ {};
-        // Instance ID.
+        // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // Last update time, in Unix time format, in milliseconds.
+        // The last modification time in the UNIX timestamp format. Unit: milliseconds.
         shared_ptr<int64_t> lastTime_ {};
-        // Average lock wait time, in milliseconds.
+        // The average lock wait time. Unit: milliseconds.
         shared_ptr<double> lockLatencyAvg_ {};
-        // Logical database ID.
+        // The logical database ID.
         shared_ptr<int64_t> logicId_ {};
-        // Number of logical nodes.
+        // The number of logical nodes.
         shared_ptr<int64_t> logicReads_ {};
-        // Maximum execution duration, in milliseconds.
+        // The maximum execution duration. Unit: milliseconds.
         shared_ptr<double> maxLatency_ {};
-        // Number of mutex spins.
+        // The number of mutex spins.
         shared_ptr<int32_t> mutexSpins_ {};
-        // Number of mutex waits.
+        // The number of mutex waits.
         shared_ptr<int32_t> mutexWaits_ {};
-        // Node ID.
-        // 
-        // > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.
+        // The node ID.
+        // > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.
         shared_ptr<string> nodeId_ {};
-        // Number of physical asynchronous nodes.
+        // The number of physical asynchronous nodes.
         shared_ptr<int64_t> physicalAsyncReads_ {};
-        // Number of physical nodes.
+        // The number of physical nodes.
         shared_ptr<int64_t> physicalReads_ {};
-        // SQL template.
+        // The SQL template.
         shared_ptr<string> psql_ {};
-        // Number of redo nodes.
+        // The number of redo nodes.
         shared_ptr<int64_t> redoWrites_ {};
-        // Number of rows affected.
+        // The number of affected rows.
         shared_ptr<int64_t> rowsAffected_ {};
-        // Average number of rows affected.
+        // The average number of affected rows.
         shared_ptr<double> rowsAffectedAvg_ {};
-        // Total number of rows scanned.
+        // The total number of scanned rows.
         shared_ptr<int64_t> rowsExamined_ {};
-        // Average number of rows scanned.
+        // The average number of scanned rows.
         shared_ptr<double> rowsExaminedAvg_ {};
-        // Average number of rows sent.
+        // The average number of sent rows.
         shared_ptr<double> rowsSendAvg_ {};
-        // Number of rows returned.
+        // The number of returned rows.
         shared_ptr<int64_t> rowsSent_ {};
-        // Average number of rows returned per SQL statement.
+        // The average number of rows returned per SQL statement.
         shared_ptr<double> rowsSentAvg_ {};
-        // Number of rows sorted.
+        // The number of sorted rows.
         shared_ptr<int64_t> rowsSorted_ {};
-        // Percentage of total execution duration.
+        // The proportion of the execution duration.
         shared_ptr<double> rtRate_ {};
-        // Indicates whether read/write splitting is enabled. Valid values:
+        // Specifies whether read/write splitting is enabled. Valid values:
         // 
         // - **0**: Disabled.
-        // 
         // - **1**: Enabled.
         shared_ptr<int32_t> rwlockOsWaits_ {};
-        // Read/write splitting parameter.
+        // The read/write splitting parameter.
         shared_ptr<int32_t> rwlockSpinRounds_ {};
-        // Indicates whether multiple index scans are enabled. Valid values:
+        // Specifies whether multiple index scanning is enabled. Valid values:
         // 
         // - **0**: Disabled.
-        // 
         // - **1**: Enabled.
         shared_ptr<int32_t> rwlockSpinWaits_ {};
-        // The average number of connections that perform table scans without using an index.
-        // >Notice: If this parameter value is not 0, carefully check the indexes of the table.
+        // The average number of joins that perform table scans without using indexes.
+        // >Notice: If the value of this parameter is not 0, carefully check the indexes of the table.
         shared_ptr<double> selectFullJoinAvg_ {};
-        // Average number of range joins.
+        // The average number of range joins.
         shared_ptr<double> selectFullRangeJoinAvg_ {};
-        // Average range selection.
+        // The average selection range.
         shared_ptr<double> selectRangeAvg_ {};
-        // Average number of scans.
+        // The average number of scans.
         shared_ptr<double> selectScanAvg_ {};
-        // Semi-synchronous replication delay, in milliseconds.
+        // The semi-synchronous delay time. Unit: milliseconds.
         shared_ptr<double> semisyncDelayTime_ {};
-        // Server lock time, in milliseconds.
+        // The server lock time. Unit: milliseconds.
         shared_ptr<double> serverLockTime_ {};
-        // Number of merge passes required by the sort algorithm.
+        // The number of merge passes that the sorting algorithm must perform.
         shared_ptr<int64_t> sortMergePasses_ {};
-        // Average number of range-based sorts.
+        // The average number of range sorts.
         shared_ptr<double> sortRangeAvg_ {};
-        // Average number of sorted rows.
+        // The average number of sorted rows.
         shared_ptr<double> sortRowsAvg_ {};
-        // Average number of sorted scans.
+        // The average number of sort scans.
         shared_ptr<double> sortScanAvg_ {};
-        // SQL template ID.
+        // The SQL template ID.
         shared_ptr<string> sqlId_ {};
-        // SQL type. Valid values:
-        // 
+        // The SQL type. Valid values:
         // - **SELECT**
-        // 
         // - **UPDATE**
-        // 
         // - **DELETE**
         shared_ptr<string> sqlType_ {};
-        // Database table names.
+        // The database table name.
         shared_ptr<vector<string>> tables_ {};
-        // Reserved parameter.
+        // The reserved parameter.
         shared_ptr<double> timerWaitAvg_ {};
-        // Data timestamp in Unix time format, in milliseconds.
+        // The data date in the UNIX timestamp format. Unit: milliseconds.
         shared_ptr<int64_t> timestamp_ {};
-        // Number of temporary disk tables.
+        // The number of temporary disk tables.
         shared_ptr<int64_t> tmpDiskTables_ {};
-        // Average number of temporary disk tables.
+        // The average number of temporary disk tables.
         shared_ptr<double> tmpDiskTablesAvg_ {};
-        // Number of temporary tables.
+        // The number of temporary tables.
         shared_ptr<int64_t> tmpTables_ {};
-        // Average number of temporary tables.
+        // The average number of temporary tables.
         shared_ptr<double> tmpTablesAvg_ {};
-        // Total execution duration, in milliseconds.
+        // The total execution duration. Unit: milliseconds.
         shared_ptr<double> totalLatency_ {};
-        // Transaction lock time, in milliseconds.
+        // The storage transaction lock time. Unit: milliseconds.
         shared_ptr<double> transactionLockTime_ {};
-        // User ID.
+        // The user ID.
         shared_ptr<string> userId_ {};
-        // Number of warnings.
+        // The number of warnings.
         shared_ptr<int64_t> warnCount_ {};
       };
 
@@ -857,15 +850,15 @@ namespace Models
 
 
     protected:
-      // Reserved parameter.
+      // The reserved parameter.
       Darabonba::Json extra_ {};
-      // Detailed information list.
+      // The list of details.
       shared_ptr<vector<Data::List>> list_ {};
-      // Page number.
+      // The page number.
       shared_ptr<int64_t> pageNo_ {};
-      // Maximum number of records per page.
+      // The maximum number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // Total number of records.
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -909,21 +902,19 @@ namespace Models
 
 
   protected:
-    // Response status code.
+    // The response status code.
     shared_ptr<int64_t> code_ {};
-    // Response data.
+    // The response data.
     shared_ptr<GetPfsSqlSummariesResponseBody::Data> data_ {};
-    // Response message.
-    // 
-    // > If the request succeeds, this parameter returns **Successful**. If it fails, it returns error details such as an error code.
+    // The response message.
+    // >If the request is successful, this parameter returns **Successful**. If the request fails, this parameter returns the exception information, such as the error code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: Succeeded.
-    // 
-    // - **false**: Failed.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

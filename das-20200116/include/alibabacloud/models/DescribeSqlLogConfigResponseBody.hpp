@@ -251,13 +251,14 @@ namespace Models
     protected:
       // Indicates whether cold data storage is enabled. Valid values:
       // - **true**: Enabled.
-      // - **false**: Not enabled.
+      // - **false**: Disabled.
       shared_ptr<bool> coldEnable_ {};
       // The cold data storage duration. Unit: days.
       shared_ptr<int32_t> coldRetention_ {};
-      // The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.
+      // The start time of cold data storage. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> coldStartTime_ {};
       // The collector version. Valid values:
+      // 
       // - **MYSQL_V0**: MySQL V0.
       // - **MYSQL_V1**: MySQL V1.
       // - **MYSQL_V2**: MySQL V2.
@@ -270,43 +271,43 @@ namespace Models
       shared_ptr<bool> enable_ {};
       // Indicates whether hot data storage is enabled. Valid values:
       // - **true**: Enabled.
-      // - **false**: Not enabled.
+      // - **false**: Disabled.
       shared_ptr<bool> hotEnable_ {};
       // The hot data storage duration. Unit: days.
       shared_ptr<int32_t> hotRetention_ {};
-      // The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.
+      // The start time of hot data storage. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> hotStartTime_ {};
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<string> logFilter_ {};
       // Indicates whether SQL Explorer is enabled. Valid values:
       // - **true**: Enabled.
-      // - **false**: Not enabled.
+      // - **false**: Disabled.
       shared_ptr<bool> requestEnable_ {};
-      // The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+      // The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> requestStartTime_ {};
-      // The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.
+      // The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> requestStopTime_ {};
       // The total data storage duration, which is the sum of **HotRetention** and **ColdRetention**. Unit: days.
       shared_ptr<int32_t> retention_ {};
       // Indicates whether DAS Enterprise Edition is enabled. Valid values:
       // - **true**: Enabled.
-      // - **false**: Not enabled.
+      // - **false**: Disabled.
       shared_ptr<bool> sqlLogEnable_ {};
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<string> sqlLogSource_ {};
       // The data migration status. Valid values:
       // 
-      // - **FINISH**: Historical data migration is complete.
+      // - **FINISH**: Historical data migration is completed.
       // - **RUNNING**: Historical data migration is in progress.
       // - **FAILURE**: Historical data migration failed.
       shared_ptr<string> sqlLogState_ {};
-      // The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+      // The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> sqlLogVisibleTime_ {};
-      // A reserved parameter.
+      // The reserved parameter.
       shared_ptr<bool> supportMigration_ {};
-      // Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.
+      // Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.
       shared_ptr<bool> supportSecurityAudit_ {};
-      // The latest DAS Enterprise Edition version supported by the current instance. Valid values:
+      // The latest supported DAS Enterprise Edition version. Valid values:
       // - **SQL_LOG_V0**: Enterprise Edition V0.
       // - **SQL_LOG_V1**: Enterprise Edition V1.
       // - **SQL_LOG_V2**: Enterprise Edition V2.
@@ -314,7 +315,7 @@ namespace Models
       // - **SQL_LOG_NOT_ENABLE**: Enterprise Edition is not enabled.
       // - **SQL_LOG_NOT_SUPPORT**: Enterprise Edition is not supported.
       shared_ptr<string> supportVersion_ {};
-      // The current DAS Enterprise Edition version that is enabled. Valid values:
+      // The enabled DAS Enterprise Edition version. Valid values:
       // - **SQL_LOG_V0**: Enterprise Edition V0.
       // - **SQL_LOG_V1**: Enterprise Edition V1.
       // - **SQL_LOG_V2**: Enterprise Edition V2.
@@ -369,9 +370,9 @@ namespace Models
     // The returned data.
     shared_ptr<DescribeSqlLogConfigResponseBody::Data> data_ {};
     // The returned message.
-    // >If the request is successful, **Successful** is returned. If the request fails, an error message is returned, such as an error code.
+    // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // * **true**: The request was successful.

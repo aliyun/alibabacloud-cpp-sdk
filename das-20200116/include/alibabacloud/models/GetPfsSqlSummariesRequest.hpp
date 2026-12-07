@@ -121,45 +121,43 @@ namespace Models
 
 
   protected:
-    // Sort in ascending order. Default is **false**.
+    // Specifies whether to sort the results in ascending order. Default value: **false**.
     // 
-    // - **true**: Yes.
-    // 
-    // - **false**: No.
+    // - **true**: yes
+    // - **false**: no
     shared_ptr<bool> asc_ {};
-    // End time of the query, in Unix timestamp format, in milliseconds.
-    // 
-    // > The end time must be later than the start time. You can query data for any seven-day period within the last 30 days.
+    // The end time of the query. The time is a UNIX timestamp in milliseconds.
+    // > The end time must be later than the start time. You can query data for a maximum of seven days within the last month.
     shared_ptr<int64_t> endTime_ {};
-    // Database instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Keywords in the SQL text. Separate multiple keywords with spaces.
+    // The keywords in the SQL text. Separate multiple keywords with spaces.
     shared_ptr<string> keywords_ {};
-    // Node ID.
+    // The node ID.
     // 
-    // > Provide a node ID for RDS MySQL Cluster Edition or PolarDB for MySQL database instances.
+    // > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.
     shared_ptr<string> nodeId_ {};
-    // Field to sort by. Default is **count**.
+    // The field by which to sort the results. Default value: **count**.
     // 
-    // - **count**: Number of executions.
+    // - **count**: the number of executions.
     // 
-    // - **avgLatency**: Average execution time.
+    // - **avgLatency**: the average execution time.
     // 
-    // - **rowsExamined**: Total number of scanned rows.
+    // - **rowsExamined**: the total number of scanned rows.
     // 
-    // - **rowsExaminedAvg**: Average number of scanned rows.
+    // - **rowsExaminedAvg**: the average number of scanned rows.
     // 
-    // - **rowsSentAvg**: Average number of returned rows.
+    // - **rowsSentAvg**: the average number of returned rows.
     shared_ptr<string> orderBy_ {};
-    // Page number for paged queries. Start from 1. Default is 1.
+    // The page number for the paging query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // Maximum number of records per page for paged queries. Default is 10. Maximum is 100.
+    // The maximum number of records per page for the paging query. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // SQL ID.
+    // The SQL ID.
     // 
-    // > If you specify an SQL ID, the system returns statistics for that SQL ID only. If you leave this parameter empty, the system returns statistics for the entire database instance.
+    // > If you specify an SQL ID, the operation queries the full request data for the specified SQL ID. If you leave this parameter empty, the operation queries the full request data for the entire database instance.
     shared_ptr<string> sqlId_ {};
-    // Start time of the query, in Unix timestamp format, in milliseconds.
+    // The start time of the query. The time is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
   };
 

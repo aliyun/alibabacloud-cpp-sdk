@@ -75,16 +75,17 @@ namespace Models
 
 
   protected:
-    // Optional. The additional information, which is a JSON string.
+    // The additional information, which is a JSON string. This parameter is optional.
     shared_ptr<string> extraInfo_ {};
+    // The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.
     shared_ptr<string> imageKeys_ {};
     // The natural language description of the query.
     // 
     // This parameter is required.
     shared_ptr<string> query_ {};
-    // Optional. The session ID, which is a UUID string. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+    // The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.
     shared_ptr<string> sessionId_ {};
-    // Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+    // The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&A belongs. If this parameter is not specified, the default value is yaochi.
     shared_ptr<string> source_ {};
   };
 
