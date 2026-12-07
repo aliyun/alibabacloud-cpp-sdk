@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether SASE service authorization is obtained.
+    // Indicates whether SASE service authorization has been granted.
     shared_ptr<bool> authorize_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};

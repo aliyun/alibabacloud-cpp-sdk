@@ -94,9 +94,9 @@ namespace Models
     shared_ptr<string> endUserId_ {};
     // The phone number of the convenience account.
     shared_ptr<string> phone_ {};
-    // The real nickname of the convenience account.
+    // The actual nickname of the convenience account.
     shared_ptr<string> realNickName_ {};
-    // The remarks of the convenience account.
+    // The remarks for the convenience account.
     shared_ptr<string> remark_ {};
   };
 

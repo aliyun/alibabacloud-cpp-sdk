@@ -108,7 +108,7 @@ namespace Models
   protected:
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of resources in the resource ownership check results.
+    // The list of resources in the resource ownership check result.
     shared_ptr<vector<VerifyResourceOwnershipUniqueResponseBody::Resources>> resources_ {};
   };
 

@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The business channel.
     shared_ptr<string> businessChannel_ {};
-    // The list of logon policy IDs in the desired order.
+    // The list of logon policy IDs arranged in the target order.
     shared_ptr<vector<string>> policyIds_ {};
   };
 

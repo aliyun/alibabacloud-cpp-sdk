@@ -21,7 +21,7 @@ namespace EdsUser20210308
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Associates the specified user groups with the specified logon policy.
+       * @summary Associates specified user groups with a specified logon policy.
        *
        * @param request AttachUserLoginPolicyUserGroupsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace EdsUser20210308
       Models::AttachUserLoginPolicyUserGroupsResponse attachUserLoginPolicyUserGroupsWithOptions(const Models::AttachUserLoginPolicyUserGroupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Associates the specified user groups with the specified logon policy.
+       * @summary Associates specified user groups with a specified logon policy.
        *
        * @param request AttachUserLoginPolicyUserGroupsRequest
        * @return AttachUserLoginPolicyUserGroupsResponse
@@ -55,6 +55,23 @@ namespace EdsUser20210308
       Models::AuthorizeSaseResponse authorizeSase(const Models::AuthorizeSaseRequest &request);
 
       /**
+       * @summary Deletes custom user properties in batches.
+       *
+       * @param request BatchDeleteUserPropertiesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchDeleteUserPropertiesResponse
+       */
+      Models::BatchDeleteUserPropertiesResponse batchDeleteUserPropertiesWithOptions(const Models::BatchDeleteUserPropertiesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes custom user properties in batches.
+       *
+       * @param request BatchDeleteUserPropertiesRequest
+       * @return BatchDeleteUserPropertiesResponse
+       */
+      Models::BatchDeleteUserPropertiesResponse batchDeleteUserProperties(const Models::BatchDeleteUserPropertiesRequest &request);
+
+      /**
        * @summary Grants or revokes local administrator permissions on a cloud desktop for a convenience account.
        *
        * @description A convenience account with local administrator permissions can install software or modify specific system settings on the cloud desktop.
@@ -74,6 +91,40 @@ namespace EdsUser20210308
        * @return BatchSetDesktopManagerResponse
        */
       Models::BatchSetDesktopManagerResponse batchSetDesktopManager(const Models::BatchSetDesktopManagerRequest &request);
+
+      /**
+       * @summary Sets custom user properties in batches.
+       *
+       * @param request BatchSetUserPropertiesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchSetUserPropertiesResponse
+       */
+      Models::BatchSetUserPropertiesResponse batchSetUserPropertiesWithOptions(const Models::BatchSetUserPropertiesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets custom user properties in batches.
+       *
+       * @param request BatchSetUserPropertiesRequest
+       * @return BatchSetUserPropertiesResponse
+       */
+      Models::BatchSetUserPropertiesResponse batchSetUserProperties(const Models::BatchSetUserPropertiesRequest &request);
+
+      /**
+       * @summary Cancels SASE tasks.
+       *
+       * @param request CancelSaseTasksRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CancelSaseTasksResponse
+       */
+      Models::CancelSaseTasksResponse cancelSaseTasksWithOptions(const Models::CancelSaseTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Cancels SASE tasks.
+       *
+       * @param request CancelSaseTasksRequest
+       * @return CancelSaseTasksResponse
+       */
+      Models::CancelSaseTasksResponse cancelSaseTasks(const Models::CancelSaseTasksRequest &request);
 
       /**
        * @summary Modifies the logon password of a user in administrator activation mode.
@@ -262,7 +313,7 @@ namespace EdsUser20210308
       Models::DeleteResourceGroupResponse deleteResourceGroup(const Models::DeleteResourceGroupRequest &request);
 
       /**
-       * @summary 初始化TenantAlias
+       * @summary Deletes the identity provider metadata of a specified SAML identity source.
        *
        * @param request DeleteSamlIdpMetadataRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -271,7 +322,7 @@ namespace EdsUser20210308
       Models::DeleteSamlIdpMetadataResponse deleteSamlIdpMetadataWithOptions(const Models::DeleteSamlIdpMetadataRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 初始化TenantAlias
+       * @summary Deletes the identity provider metadata of a specified SAML identity source.
        *
        * @param request DeleteSamlIdpMetadataRequest
        * @return DeleteSamlIdpMetadataResponse
@@ -345,6 +396,23 @@ namespace EdsUser20210308
        * @return DescribeGroupsResponse
        */
       Models::DescribeGroupsResponse describeGroups(const Models::DescribeGroupsRequest &request);
+
+      /**
+       * @summary Queries the content of an API key.
+       *
+       * @param request DescribeKeyContentRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeKeyContentResponse
+       */
+      Models::DescribeKeyContentResponse describeKeyContentWithOptions(const Models::DescribeKeyContentRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the content of an API key.
+       *
+       * @param request DescribeKeyContentRequest
+       * @return DescribeKeyContentResponse
+       */
+      Models::DescribeKeyContentResponse describeKeyContent(const Models::DescribeKeyContentRequest &request);
 
       /**
        * @summary Queries the virtual MFA devices bound to convenience accounts.
@@ -487,6 +555,40 @@ namespace EdsUser20210308
       Models::DescribeUsersResponse describeUsers(const Models::DescribeUsersRequest &request);
 
       /**
+       * @summary Queries the basic information of users.
+       *
+       * @param request DescribeUsersBasicInfoRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeUsersBasicInfoResponse
+       */
+      Models::DescribeUsersBasicInfoResponse describeUsersBasicInfoWithOptions(const Models::DescribeUsersBasicInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the basic information of users.
+       *
+       * @param request DescribeUsersBasicInfoRequest
+       * @return DescribeUsersBasicInfoResponse
+       */
+      Models::DescribeUsersBasicInfoResponse describeUsersBasicInfo(const Models::DescribeUsersBasicInfoRequest &request);
+
+      /**
+       * @summary Queries the basic user information by WyId.
+       *
+       * @param request DescribeUsersBasicInfoByWyIdRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeUsersBasicInfoByWyIdResponse
+       */
+      Models::DescribeUsersBasicInfoByWyIdResponse describeUsersBasicInfoByWyIdWithOptions(const Models::DescribeUsersBasicInfoByWyIdRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the basic user information by WyId.
+       *
+       * @param request DescribeUsersBasicInfoByWyIdRequest
+       * @return DescribeUsersBasicInfoByWyIdResponse
+       */
+      Models::DescribeUsersBasicInfoByWyIdResponse describeUsersBasicInfoByWyId(const Models::DescribeUsersBasicInfoByWyIdRequest &request);
+
+      /**
        * @summary Dissociates the specified user groups from the logon policy.
        *
        * @param request DetachUserLoginPolicyUserGroupsRequest
@@ -502,6 +604,23 @@ namespace EdsUser20210308
        * @return DetachUserLoginPolicyUserGroupsResponse
        */
       Models::DetachUserLoginPolicyUserGroupsResponse detachUserLoginPolicyUserGroups(const Models::DetachUserLoginPolicyUserGroupsRequest &request);
+
+      /**
+       * @summary Imports users from a file.
+       *
+       * @param request FileImportUsersRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FileImportUsersResponse
+       */
+      Models::FileImportUsersResponse fileImportUsersWithOptions(const Models::FileImportUsersRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Imports users from a file.
+       *
+       * @param request FileImportUsersRequest
+       * @return FileImportUsersResponse
+       */
+      Models::FileImportUsersResponse fileImportUsers(const Models::FileImportUsersRequest &request);
 
       /**
        * @summary Queries convenience account information filtered by user property.
@@ -618,6 +737,23 @@ namespace EdsUser20210308
       Models::InitTenantAliasResponse initTenantAlias(const Models::InitTenantAliasRequest &request);
 
       /**
+       * @summary Queries all AD workspaces for a tenant.
+       *
+       * @param request ListAdOfficeSitesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAdOfficeSitesResponse
+       */
+      Models::ListAdOfficeSitesResponse listAdOfficeSitesWithOptions(const Models::ListAdOfficeSitesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries all AD workspaces for a tenant.
+       *
+       * @param request ListAdOfficeSitesRequest
+       * @return ListAdOfficeSitesResponse
+       */
+      Models::ListAdOfficeSitesResponse listAdOfficeSites(const Models::ListAdOfficeSitesRequest &request);
+
+      /**
        * @summary Queries the list of user properties under the current account.
        *
        * @param request ListPropertyRequest
@@ -730,7 +866,7 @@ namespace EdsUser20210308
       Models::ModifyIdpStatusResponse modifyIdpStatus(const Models::ModifyIdpStatusRequest &request);
 
       /**
-       * @summary Enables or disables the logon method associated with a specified identity source.
+       * @summary Enables or disables the logon method for a specified identity source.
        *
        * @param request ModifyLoginMethodStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -739,7 +875,7 @@ namespace EdsUser20210308
       Models::ModifyLoginMethodStatusResponse modifyLoginMethodStatusWithOptions(const Models::ModifyLoginMethodStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables or disables the logon method associated with a specified identity source.
+       * @summary Enables or disables the logon method for a specified identity source.
        *
        * @param request ModifyLoginMethodStatusRequest
        * @return ModifyLoginMethodStatusResponse
@@ -798,7 +934,7 @@ namespace EdsUser20210308
       Models::ModifyUserBasicInfoResponse modifyUserBasicInfo(const Models::ModifyUserBasicInfoRequest &request);
 
       /**
-       * @summary Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+       * @summary Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
        *
        * @param request ModifyUserLoginPolicyOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -807,12 +943,29 @@ namespace EdsUser20210308
       Models::ModifyUserLoginPolicyOrderResponse modifyUserLoginPolicyOrderWithOptions(const Models::ModifyUserLoginPolicyOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+       * @summary Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
        *
        * @param request ModifyUserLoginPolicyOrderRequest
        * @return ModifyUserLoginPolicyOrderResponse
        */
       Models::ModifyUserLoginPolicyOrderResponse modifyUserLoginPolicyOrder(const Models::ModifyUserLoginPolicyOrderRequest &request);
+
+      /**
+       * @summary Sets the password expiration period in days for the specified users in batches.
+       *
+       * @param request ModifyUserPasswordExpireDaysRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyUserPasswordExpireDaysResponse
+       */
+      Models::ModifyUserPasswordExpireDaysResponse modifyUserPasswordExpireDaysWithOptions(const Models::ModifyUserPasswordExpireDaysRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets the password expiration period in days for the specified users in batches.
+       *
+       * @param request ModifyUserPasswordExpireDaysRequest
+       * @return ModifyUserPasswordExpireDaysResponse
+       */
+      Models::ModifyUserPasswordExpireDaysResponse modifyUserPasswordExpireDays(const Models::ModifyUserPasswordExpireDaysRequest &request);
 
       /**
        * @summary Modifies the logon policy.
@@ -864,6 +1017,23 @@ namespace EdsUser20210308
        * @return MoveUserOrgResponse
        */
       Models::MoveUserOrgResponse moveUserOrg(const Models::MoveUserOrgRequest &request);
+
+      /**
+       * @summary Processes a third-party application key.
+       *
+       * @param request OperateThirdAppSecretsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return OperateThirdAppSecretsResponse
+       */
+      Models::OperateThirdAppSecretsResponse operateThirdAppSecretsWithOptions(const Models::OperateThirdAppSecretsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Processes a third-party application key.
+       *
+       * @param request OperateThirdAppSecretsRequest
+       * @return OperateThirdAppSecretsResponse
+       */
+      Models::OperateThirdAppSecretsResponse operateThirdAppSecrets(const Models::OperateThirdAppSecretsRequest &request);
 
       /**
        * @summary Queries the user synchronization status.
@@ -1074,6 +1244,23 @@ namespace EdsUser20210308
       Models::SetManagerUserResponse setManagerUser(const Models::SetManagerUserRequest &request);
 
       /**
+       * @summary Sets custom user property values.
+       *
+       * @param request SetUserPropertiesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SetUserPropertiesResponse
+       */
+      Models::SetUserPropertiesResponse setUserPropertiesWithOptions(const Models::SetUserPropertiesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets custom user property values.
+       *
+       * @param request SetUserPropertiesRequest
+       * @return SetUserPropertiesResponse
+       */
+      Models::SetUserPropertiesResponse setUserProperties(const Models::SetUserPropertiesRequest &request);
+
+      /**
        * @summary Associates a user property with a specified user.
        *
        * @param request SetUserPropertyValueRequest
@@ -1089,6 +1276,23 @@ namespace EdsUser20210308
        * @return SetUserPropertyValueResponse
        */
       Models::SetUserPropertyValueResponse setUserPropertyValue(const Models::SetUserPropertyValueRequest &request);
+
+      /**
+       * @summary Stops a user synchronization task.
+       *
+       * @param request StopSyncRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return StopSyncResponse
+       */
+      Models::StopSyncResponse stopSyncWithOptions(const Models::StopSyncRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Stops a user synchronization task.
+       *
+       * @param request StopSyncRequest
+       * @return StopSyncResponse
+       */
+      Models::StopSyncResponse stopSync(const Models::StopSyncRequest &request);
 
       /**
        * @summary Enables or disables the workspace logon feature.
@@ -1155,6 +1359,23 @@ namespace EdsUser20210308
        * @return TransferResourcesOutofGroupResponse
        */
       Models::TransferResourcesOutofGroupResponse transferResourcesOutofGroup(const Models::TransferResourcesOutofGroupRequest &request);
+
+      /**
+       * @summary Transfers user resources.
+       *
+       * @param request TransferUserResourcesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TransferUserResourcesResponse
+       */
+      Models::TransferUserResourcesResponse transferUserResourcesWithOptions(const Models::TransferUserResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Transfers user resources.
+       *
+       * @param request TransferUserResourcesRequest
+       * @return TransferUserResourcesResponse
+       */
+      Models::TransferUserResourcesResponse transferUserResources(const Models::TransferUserResourcesRequest &request);
 
       /**
        * @summary Unlocks the virtual MFA device bound to a convenience account.

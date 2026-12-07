@@ -62,9 +62,9 @@ namespace Models
   protected:
     // The channel.
     shared_ptr<string> businessChannel_ {};
-    // The ID of the logon policy to which the user groups are associated.
+    // The ID of the logon policy to which you want to associate the user groups.
     shared_ptr<string> policyId_ {};
-    // The IDs of the user groups to be associated.
+    // The list of user group IDs to associate.
     shared_ptr<vector<string>> userGroupIds_ {};
   };
 

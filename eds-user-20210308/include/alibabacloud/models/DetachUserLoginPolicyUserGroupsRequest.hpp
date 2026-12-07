@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The channel.
     shared_ptr<string> businessChannel_ {};
-    // The IDs of the user groups to dissociate.
+    // The list of user group IDs to dissociate.
     shared_ptr<vector<string>> userGroupIds_ {};
   };
 

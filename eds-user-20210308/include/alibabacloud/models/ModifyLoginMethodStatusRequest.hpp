@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> businessChannel_ {};
     // Specifies whether to enable the specified logon method.
     shared_ptr<bool> enable_ {};
-    // The ID of the identity source associated with the logon method.
+    // The ID of the identity source corresponding to the logon method.
     shared_ptr<string> idpId_ {};
   };
 

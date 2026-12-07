@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The business channel.
     shared_ptr<string> businessChannel_ {};
+    // The ID of the SAML identity source whose metadata you want to delete.
     shared_ptr<string> idpId_ {};
   };
 

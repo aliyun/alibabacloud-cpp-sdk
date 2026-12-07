@@ -65,7 +65,7 @@ namespace Models
     shared_ptr<vector<ThirdApp>> apps_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that meet the query conditions.
+    // The total number of records that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

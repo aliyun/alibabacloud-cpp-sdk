@@ -80,13 +80,13 @@ namespace Models
   protected:
     // The list of identifiers used to filter third-party applications.
     shared_ptr<vector<string>> appKeys_ {};
-    // The channel.
+    // The business channel.
     shared_ptr<string> businessChannel_ {};
     // The name used to filter third-party applications.
     shared_ptr<string> name_ {};
     // The page number to query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of records to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

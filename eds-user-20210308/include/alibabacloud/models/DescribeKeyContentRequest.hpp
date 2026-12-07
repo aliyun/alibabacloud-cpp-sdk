@@ -1,0 +1,48 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_DESCRIBEKEYCONTENTREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_DESCRIBEKEYCONTENTREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace EdsUser20210308
+{
+namespace Models
+{
+  class DescribeKeyContentRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const DescribeKeyContentRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(KeyId, keyId_);
+    };
+    friend void from_json(const Darabonba::Json& j, DescribeKeyContentRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(KeyId, keyId_);
+    };
+    DescribeKeyContentRequest() = default ;
+    DescribeKeyContentRequest(const DescribeKeyContentRequest &) = default ;
+    DescribeKeyContentRequest(DescribeKeyContentRequest &&) = default ;
+    DescribeKeyContentRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~DescribeKeyContentRequest() = default ;
+    DescribeKeyContentRequest& operator=(const DescribeKeyContentRequest &) = default ;
+    DescribeKeyContentRequest& operator=(DescribeKeyContentRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->keyId_ == nullptr; };
+    // keyId Field Functions 
+    bool hasKeyId() const { return this->keyId_ != nullptr;};
+    void deleteKeyId() { this->keyId_ = nullptr;};
+    inline string getKeyId() const { DARABONBA_PTR_GET_DEFAULT(keyId_, "") };
+    inline DescribeKeyContentRequest& setKeyId(string keyId) { DARABONBA_PTR_SET_VALUE(keyId_, keyId) };
+
+
+  protected:
+    // The ID of the API key to query.
+    shared_ptr<string> keyId_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace EdsUser20210308
+#endif
