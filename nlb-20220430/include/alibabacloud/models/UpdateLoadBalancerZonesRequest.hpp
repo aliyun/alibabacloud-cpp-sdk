@@ -169,7 +169,7 @@ namespace Models
     // 
     // You can use the client to generate the token. Ensure that the token is unique among different requests. Only ASCII characters are allowed.
     // 
-    // > If you do not set this parameter, the value of **RequestId** is used.\\*\\*\\*\\* The value of **RequestId** is different for each request.
+    // > If you do not set this parameter, the value of **RequestId** is used.\*\*\*\* The value of **RequestId** is different for each request.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform a dry run. Valid values:
     // 

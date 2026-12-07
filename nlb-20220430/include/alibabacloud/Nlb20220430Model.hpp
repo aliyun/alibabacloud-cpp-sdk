@@ -129,6 +129,9 @@
 #include <alibabacloud/models/UntagResourcesRequest.hpp>
 #include <alibabacloud/models/UntagResourcesResponseBody.hpp>
 #include <alibabacloud/models/UntagResourcesResponse.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionRequest.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionResponseBody.hpp>
+#include <alibabacloud/models/UpdateAddressIpVersionResponse.hpp>
 #include <alibabacloud/models/UpdateListenerAttributeRequest.hpp>
 #include <alibabacloud/models/UpdateListenerAttributeShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateListenerAttributeResponseBody.hpp>

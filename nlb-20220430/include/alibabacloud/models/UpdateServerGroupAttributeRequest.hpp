@@ -243,7 +243,7 @@ namespace Models
       shared_ptr<string> healthCheckType_ {};
       // The health check path.
       // 
-      // The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters `-/.%?#&=`, and extension characters `_;~!()*[]@$^:\\",+`. It must start with a forward slash (/).
+      // The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters `-/.%?#&=`, and extension characters `_;~!()*[]@$^:\",+`. It must start with a forward slash (/).
       // > This parameter takes effect only when **HealthCheckType** is set to **HTTP**.
       shared_ptr<string> healthCheckUrl_ {};
       // The number of consecutive successful health checks required to change the health status of a backend server from **Failed** to **Success**. Valid values: **2** to **10**.

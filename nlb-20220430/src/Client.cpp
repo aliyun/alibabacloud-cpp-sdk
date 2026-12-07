@@ -2119,14 +2119,13 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Associates a security group with a Network Load Balancer (NLB) instance.
+ * @summary Attaches an existing security group to a Network Load Balancing (NLB) instance.
  *
- * @description *   Make sure that you have created a security group. For more information about how to create a security group, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
- * *   An NLB instance can be associated with up to four security groups.
- * *   You can query the security groups that are associated with an NLB instance by calling the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation.
- * *   LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the status of a task.
- *     *   If the task is in the **Succeeded** state, the security group is associated.
- *     *   If the task is in the **Processing** state, the security group is being associated. In this case, you can perform only query operations.
+ * @description - Make sure that you have created a security group. For more information, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
+ * - You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the security groups attached to the instance.
+ * - LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the attachment status of the security group:
+ *     - If the task status is **Succeeded**, the security group is attached.
+ *     - If the task status is **Processing**, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.
  *
  * @param request LoadBalancerJoinSecurityGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2173,14 +2172,13 @@ LoadBalancerJoinSecurityGroupResponse Client::loadBalancerJoinSecurityGroupWithO
 }
 
 /**
- * @summary Associates a security group with a Network Load Balancer (NLB) instance.
+ * @summary Attaches an existing security group to a Network Load Balancing (NLB) instance.
  *
- * @description *   Make sure that you have created a security group. For more information about how to create a security group, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
- * *   An NLB instance can be associated with up to four security groups.
- * *   You can query the security groups that are associated with an NLB instance by calling the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation.
- * *   LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the status of a task.
- *     *   If the task is in the **Succeeded** state, the security group is associated.
- *     *   If the task is in the **Processing** state, the security group is being associated. In this case, you can perform only query operations.
+ * @description - Make sure that you have created a security group. For more information, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
+ * - You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the security groups attached to the instance.
+ * - LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the attachment status of the security group:
+ *     - If the task status is **Succeeded**, the security group is attached.
+ *     - If the task status is **Processing**, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.
  *
  * @param request LoadBalancerJoinSecurityGroupRequest
  * @return LoadBalancerJoinSecurityGroupResponse
@@ -2729,6 +2727,64 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
+ * @summary UpdateAddressIpVersion
+ *
+ * @param request UpdateAddressIpVersionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAddressIpVersionResponse
+ */
+UpdateAddressIpVersionResponse Client::updateAddressIpVersionWithOptions(const UpdateAddressIpVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAddressIpVersion()) {
+    body["AddressIpVersion"] = request.getAddressIpVersion();
+  }
+
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDryRun()) {
+    body["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasLoadBalancerId()) {
+    body["LoadBalancerId"] = request.getLoadBalancerId();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UpdateAddressIpVersion"},
+    {"version" , "2022-04-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAddressIpVersionResponse>();
+}
+
+/**
+ * @summary UpdateAddressIpVersion
+ *
+ * @param request UpdateAddressIpVersionRequest
+ * @return UpdateAddressIpVersionResponse
+ */
+UpdateAddressIpVersionResponse Client::updateAddressIpVersion(const UpdateAddressIpVersionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAddressIpVersionWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates the configuration of a Network Load Balancer (NLB) listener.
  *
  * @param tmpReq UpdateListenerAttributeRequest
@@ -2985,7 +3041,9 @@ UpdateLoadBalancerAttributeResponse Client::updateLoadBalancerAttribute(const Up
 }
 
 /**
- * @summary create operation
+ * @summary Enables or disables the deletion protection feature.
+ *
+ * @description > You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/445873.html) operation to query the details about deletion protection and the configuration read-only mode.
  *
  * @param request UpdateLoadBalancerProtectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3044,7 +3102,9 @@ UpdateLoadBalancerProtectionResponse Client::updateLoadBalancerProtectionWithOpt
 }
 
 /**
- * @summary create operation
+ * @summary Enables or disables the deletion protection feature.
+ *
+ * @description > You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/445873.html) operation to query the details about deletion protection and the configuration read-only mode.
  *
  * @param request UpdateLoadBalancerProtectionRequest
  * @return UpdateLoadBalancerProtectionResponse
