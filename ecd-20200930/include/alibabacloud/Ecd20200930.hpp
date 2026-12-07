@@ -480,7 +480,7 @@ namespace Ecd20200930
       Models::CancelCreateImageResponse cancelCreateImage(const Models::CancelCreateImageRequest &request);
 
       /**
-       * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+       * @summary Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
        *
        * @param request CheckDcdSupportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -489,7 +489,7 @@ namespace Ecd20200930
       Models::CheckDcdSupportResponse checkDcdSupportWithOptions(const Models::CheckDcdSupportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+       * @summary Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
        *
        * @param request CheckDcdSupportRequest
        * @return CheckDcdSupportResponse
@@ -1541,6 +1541,23 @@ namespace Ecd20200930
       Models::CreateTemplateResponse createTemplate(const Models::CreateTemplateRequest &request);
 
       /**
+       * @summary Creates an Object Storage Service (OSS) path for a user and returns the path.
+       *
+       * @param request CreateUserOssPathRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateUserOssPathResponse
+       */
+      Models::CreateUserOssPathResponse createUserOssPathWithOptions(const Models::CreateUserOssPathRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an Object Storage Service (OSS) path for a user and returns the path.
+       *
+       * @param request CreateUserOssPathRequest
+       * @return CreateUserOssPathResponse
+       */
+      Models::CreateUserOssPathResponse createUserOssPath(const Models::CreateUserOssPathRequest &request);
+
+      /**
        * @summary Creates user tags based on the region ID and a list of tags.
        *
        * @param request CreateUserTagsRequest
@@ -1812,6 +1829,8 @@ namespace Ecd20200930
       Models::DeleteDriveResponse deleteDrive(const Models::DeleteDriveRequest &request);
 
       /**
+       * @summary Deletes a specified Wuying Cloud Computer classroom.
+       *
        * @param request DeleteEduRoomRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteEduRoomResponse
@@ -1819,6 +1838,8 @@ namespace Ecd20200930
       Models::DeleteEduRoomResponse deleteEduRoomWithOptions(const Models::DeleteEduRoomRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Deletes a specified Wuying Cloud Computer classroom.
+       *
        * @param request DeleteEduRoomRequest
        * @return DeleteEduRoomResponse
        */
@@ -2992,8 +3013,8 @@ namespace Ecd20200930
       /**
        * @summary Queries the execution list and status of Cloud Assistant scripts.
        *
-       * @description - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-       * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+       * @description - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+       * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
        *
        * @param request DescribeInvocationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3004,8 +3025,8 @@ namespace Ecd20200930
       /**
        * @summary Queries the execution list and status of Cloud Assistant scripts.
        *
-       * @description - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-       * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+       * @description - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+       * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
        *
        * @param request DescribeInvocationsRequest
        * @return DescribeInvocationsResponse
@@ -3142,7 +3163,7 @@ namespace Ecd20200930
       Models::DescribeOfficeSiteBridgeInfoResponse describeOfficeSiteBridgeInfo(const Models::DescribeOfficeSiteBridgeInfoRequest &request);
 
       /**
-       * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+       * @summary Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
        *
        * @param request DescribeOfficeSiteIpv6InfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3151,7 +3172,7 @@ namespace Ecd20200930
       Models::DescribeOfficeSiteIpv6InfoResponse describeOfficeSiteIpv6InfoWithOptions(const Models::DescribeOfficeSiteIpv6InfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+       * @summary Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
        *
        * @param request DescribeOfficeSiteIpv6InfoRequest
        * @return DescribeOfficeSiteIpv6InfoResponse
@@ -3770,7 +3791,7 @@ namespace Ecd20200930
       Models::DescribeTimerGroupResponse describeTimerGroup(const Models::DescribeTimerGroupRequest &request);
 
       /**
-       * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+       * @summary Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
        *
        * @param request DescribeUnusualDesktopUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3779,7 +3800,7 @@ namespace Ecd20200930
       Models::DescribeUnusualDesktopUserResponse describeUnusualDesktopUserWithOptions(const Models::DescribeUnusualDesktopUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+       * @summary Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
        *
        * @param request DescribeUnusualDesktopUserRequest
        * @return DescribeUnusualDesktopUserResponse
@@ -3819,6 +3840,23 @@ namespace Ecd20200930
        * @return DescribeUserConnectionRecordsResponse
        */
       Models::DescribeUserConnectionRecordsResponse describeUserConnectionRecords(const Models::DescribeUserConnectionRecordsRequest &request);
+
+      /**
+       * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+       *
+       * @param request DescribeUserOssPathRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeUserOssPathResponse
+       */
+      Models::DescribeUserOssPathResponse describeUserOssPathWithOptions(const Models::DescribeUserOssPathRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+       *
+       * @param request DescribeUserOssPathRequest
+       * @return DescribeUserOssPathResponse
+       */
+      Models::DescribeUserOssPathResponse describeUserOssPath(const Models::DescribeUserOssPathRequest &request);
 
       /**
        * @summary Queries the blacklists and whitelists settings for UPM folders.
@@ -4311,6 +4349,23 @@ namespace Ecd20200930
       Models::GetDesktopGroupDetailResponse getDesktopGroupDetail(const Models::GetDesktopGroupDetailRequest &request);
 
       /**
+       * @summary Queries the export status and result URL of file transfer records based on the export task ID.
+       *
+       * @param request GetExportTransferFileRecordsResultRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetExportTransferFileRecordsResultResponse
+       */
+      Models::GetExportTransferFileRecordsResultResponse getExportTransferFileRecordsResultWithOptions(const Models::GetExportTransferFileRecordsResultRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the export status and result URL of file transfer records based on the export task ID.
+       *
+       * @param request GetExportTransferFileRecordsResultRequest
+       * @return GetExportTransferFileRecordsResultResponse
+       */
+      Models::GetExportTransferFileRecordsResultResponse getExportTransferFileRecordsResult(const Models::GetExportTransferFileRecordsResultRequest &request);
+
+      /**
        * @summary Queries whether single sign-on (SSO) is enabled for an office network.
        *
        * @param request GetOfficeSiteSsoStatusRequest
@@ -4328,7 +4383,7 @@ namespace Ecd20200930
       Models::GetOfficeSiteSsoStatusResponse getOfficeSiteSsoStatus(const Models::GetOfficeSiteSsoStatusRequest &request);
 
       /**
-       * @summary Queries the peripheral driver switch status based on the driver owner type.
+       * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
        *
        * @param request GetPeripheralDriverSwitchStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4337,12 +4392,29 @@ namespace Ecd20200930
       Models::GetPeripheralDriverSwitchStatusResponse getPeripheralDriverSwitchStatusWithOptions(const Models::GetPeripheralDriverSwitchStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the peripheral driver switch status based on the driver owner type.
+       * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
        *
        * @param request GetPeripheralDriverSwitchStatusRequest
        * @return GetPeripheralDriverSwitchStatusResponse
        */
       Models::GetPeripheralDriverSwitchStatusResponse getPeripheralDriverSwitchStatus(const Models::GetPeripheralDriverSwitchStatusRequest &request);
+
+      /**
+       * @summary Queries the SAML IdP metadata in the configuration.
+       *
+       * @param request GetSamlIdpMetadataRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSamlIdpMetadataResponse
+       */
+      Models::GetSamlIdpMetadataResponse getSamlIdpMetadataWithOptions(const Models::GetSamlIdpMetadataRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the SAML IdP metadata in the configuration.
+       *
+       * @param request GetSamlIdpMetadataRequest
+       * @return GetSamlIdpMetadataResponse
+       */
+      Models::GetSamlIdpMetadataResponse getSamlIdpMetadata(const Models::GetSamlIdpMetadataRequest &request);
 
       /**
        * @summary Obtains the metadata of a Security Assertion Markup Language (SAML) 2.0-based service provider (SP).
@@ -5986,7 +6058,7 @@ namespace Ecd20200930
       Models::ReleaseIpAddressResponse releaseIpAddress(const Models::ReleaseIpAddressRequest &request);
 
       /**
-       * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+       * @summary Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
        *
        * @param request RemoveDesktopGroupConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5995,7 +6067,7 @@ namespace Ecd20200930
       Models::RemoveDesktopGroupConfigResponse removeDesktopGroupConfigWithOptions(const Models::RemoveDesktopGroupConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+       * @summary Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
        *
        * @param request RemoveDesktopGroupConfigRequest
        * @return RemoveDesktopGroupConfigResponse
@@ -6539,7 +6611,7 @@ namespace Ecd20200930
       Models::StopInvocationResponse stopInvocation(const Models::StopInvocationRequest &request);
 
       /**
-       * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+       * @summary Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
        *
        * @param request StopPostTransferLogToSlsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6548,7 +6620,7 @@ namespace Ecd20200930
       Models::StopPostTransferLogToSlsResponse stopPostTransferLogToSlsWithOptions(const Models::StopPostTransferLogToSlsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+       * @summary Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
        *
        * @param request StopPostTransferLogToSlsRequest
        * @return StopPostTransferLogToSlsResponse

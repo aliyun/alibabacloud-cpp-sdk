@@ -114,11 +114,11 @@ namespace Models
       shared_ptr<string> officeSiteId_ {};
       // The workspace name.
       shared_ptr<string> officeSiteName_ {};
-      // The resource ID, which is the Cloud Desktop ID or Cloud Desktop pool ID.
+      // The resource ID, which is the cloud desktop ID or cloud desktop pool ID.
       shared_ptr<string> resourceId_ {};
-      // The resource name, which is the Cloud Desktop name or Cloud Desktop pool name.
+      // The resource name, which is the cloud desktop name or cloud desktop pool name.
       shared_ptr<string> resourceName_ {};
-      // The resource type. A value of desktop indicates a Cloud Desktop, and a value of desktopGroup indicates a Cloud Desktop pool.
+      // The resource type. A value of desktop indicates a cloud desktop, and a value of desktopGroup indicates a cloud desktop pool.
       shared_ptr<string> resourceType_ {};
       // The name of the unavailable AD domain account.
       shared_ptr<string> unusualUser_ {};
@@ -157,13 +157,13 @@ namespace Models
 
 
   protected:
-    // The token used to start the next query. If NextToken is empty, no more results are available.
+    // The token used to start the next query. If this parameter is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of query results.
     shared_ptr<int32_t> totalCount_ {};
-    // The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and unavailable AD domain account name.
+    // The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and the names of the unavailable AD domain accounts.
     shared_ptr<vector<DescribeUnusualDesktopUserResponseBody::UnusualDesktopUsers>> unusualDesktopUsers_ {};
   };
 

@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total resource plan quota.
+    // The total quota of resource plans.
     shared_ptr<int32_t> totalCount_ {};
-    // The used resource plan quota.
+    // The used quota of resource plans.
     shared_ptr<int32_t> usedCount_ {};
   };
 

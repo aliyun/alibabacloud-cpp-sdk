@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The owner type of the peripheral driver to query.
+    // The ownership type of the peripheral driver to query.
     // 
     // This parameter is required.
     shared_ptr<string> driverOwnerType_ {};

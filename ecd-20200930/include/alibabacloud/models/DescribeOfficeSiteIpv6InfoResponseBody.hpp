@@ -107,7 +107,7 @@ namespace Models
   protected:
     // The IPv6 gateway and Internet bandwidth configurations of the office network.
     shared_ptr<DescribeOfficeSiteIpv6InfoResponseBody::Ipv6Info> ipv6Info_ {};
-    // The unique identifier of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

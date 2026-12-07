@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The name of the blind watermark file to upload.
+    // The name of the blind watermark file to be uploaded.
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};

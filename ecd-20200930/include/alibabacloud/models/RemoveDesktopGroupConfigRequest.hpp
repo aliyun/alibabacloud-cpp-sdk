@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The name of the desktop pool configuration to be removed.
+    // The name of the cloud desktop group configuration to remove.
     shared_ptr<string> configName_ {};
-    // The ID of the desktop pool.
+    // The ID of the cloud desktop group.
     shared_ptr<string> desktopGroupId_ {};
   };
 

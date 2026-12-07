@@ -1443,7 +1443,7 @@ CancelCreateImageResponse Client::cancelCreateImage(const CancelCreateImageReque
 }
 
 /**
- * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+ * @summary Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
  *
  * @param request CheckDcdSupportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1474,7 +1474,7 @@ CheckDcdSupportResponse Client::checkDcdSupportWithOptions(const CheckDcdSupport
 }
 
 /**
- * @summary Checks whether Wuying Workspace in a specified region supports component disks.
+ * @summary Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
  *
  * @param request CheckDcdSupportRequest
  * @return CheckDcdSupportResponse
@@ -6101,6 +6101,48 @@ CreateTemplateResponse Client::createTemplate(const CreateTemplateRequest &reque
 }
 
 /**
+ * @summary Creates an Object Storage Service (OSS) path for a user and returns the path.
+ *
+ * @param request CreateUserOssPathRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateUserOssPathResponse
+ */
+CreateUserOssPathResponse Client::createUserOssPathWithOptions(const CreateUserOssPathRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateUserOssPath"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateUserOssPathResponse>();
+}
+
+/**
+ * @summary Creates an Object Storage Service (OSS) path for a user and returns the path.
+ *
+ * @param request CreateUserOssPathRequest
+ * @return CreateUserOssPathResponse
+ */
+CreateUserOssPathResponse Client::createUserOssPath(const CreateUserOssPathRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createUserOssPathWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates user tags based on the region ID and a list of tags.
  *
  * @param request CreateUserTagsRequest
@@ -6891,6 +6933,8 @@ DeleteDriveResponse Client::deleteDrive(const DeleteDriveRequest &request) {
 }
 
 /**
+ * @summary Deletes a specified Wuying Cloud Computer classroom.
+ *
  * @param request DeleteEduRoomRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return DeleteEduRoomResponse
@@ -6924,6 +6968,8 @@ DeleteEduRoomResponse Client::deleteEduRoomWithOptions(const DeleteEduRoomReques
 }
 
 /**
+ * @summary Deletes a specified Wuying Cloud Computer classroom.
+ *
  * @param request DeleteEduRoomRequest
  * @return DeleteEduRoomResponse
  */
@@ -11207,8 +11253,8 @@ DescribeImagesResponse Client::describeImages(const DescribeImagesRequest &reque
 /**
  * @summary Queries the execution list and status of Cloud Assistant scripts.
  *
- * @description - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
- * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+ * @description - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+ * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
  *
  * @param request DescribeInvocationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11253,6 +11299,10 @@ DescribeInvocationsResponse Client::describeInvocationsWithOptions(const Describ
     query["InvokeStatus"] = request.getInvokeStatus();
   }
 
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
   if (!!request.hasMaxResults()) {
     query["MaxResults"] = request.getMaxResults();
   }
@@ -11285,8 +11335,8 @@ DescribeInvocationsResponse Client::describeInvocationsWithOptions(const Describ
 /**
  * @summary Queries the execution list and status of Cloud Assistant scripts.
  *
- * @description - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
- * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+ * @description - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+ * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
  *
  * @param request DescribeInvocationsRequest
  * @return DescribeInvocationsResponse
@@ -11729,7 +11779,7 @@ DescribeOfficeSiteBridgeInfoResponse Client::describeOfficeSiteBridgeInfo(const 
 }
 
 /**
- * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+ * @summary Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
  *
  * @param request DescribeOfficeSiteIpv6InfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11764,7 +11814,7 @@ DescribeOfficeSiteIpv6InfoResponse Client::describeOfficeSiteIpv6InfoWithOptions
 }
 
 /**
- * @summary Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+ * @summary Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
  *
  * @param request DescribeOfficeSiteIpv6InfoRequest
  * @return DescribeOfficeSiteIpv6InfoResponse
@@ -13685,7 +13735,7 @@ DescribeTimerGroupResponse Client::describeTimerGroup(const DescribeTimerGroupRe
 }
 
 /**
- * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+ * @summary Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
  *
  * @param request DescribeUnusualDesktopUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13728,7 +13778,7 @@ DescribeUnusualDesktopUserResponse Client::describeUnusualDesktopUserWithOptions
 }
 
 /**
- * @summary Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+ * @summary Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
  *
  * @param request DescribeUnusualDesktopUserRequest
  * @return DescribeUnusualDesktopUserResponse
@@ -13896,6 +13946,48 @@ DescribeUserConnectionRecordsResponse Client::describeUserConnectionRecordsWithO
 DescribeUserConnectionRecordsResponse Client::describeUserConnectionRecords(const DescribeUserConnectionRecordsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeUserConnectionRecordsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+ *
+ * @param request DescribeUserOssPathRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeUserOssPathResponse
+ */
+DescribeUserOssPathResponse Client::describeUserOssPathWithOptions(const DescribeUserOssPathRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeUserOssPath"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeUserOssPathResponse>();
+}
+
+/**
+ * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+ *
+ * @param request DescribeUserOssPathRequest
+ * @return DescribeUserOssPathResponse
+ */
+DescribeUserOssPathResponse Client::describeUserOssPath(const DescribeUserOssPathRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeUserOssPathWithOptions(request, runtime);
 }
 
 /**
@@ -15523,6 +15615,48 @@ GetDesktopGroupDetailResponse Client::getDesktopGroupDetail(const GetDesktopGrou
 }
 
 /**
+ * @summary Queries the export status and result URL of file transfer records based on the export task ID.
+ *
+ * @param request GetExportTransferFileRecordsResultRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetExportTransferFileRecordsResultResponse
+ */
+GetExportTransferFileRecordsResultResponse Client::getExportTransferFileRecordsResultWithOptions(const GetExportTransferFileRecordsResultRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetExportTransferFileRecordsResult"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetExportTransferFileRecordsResultResponse>();
+}
+
+/**
+ * @summary Queries the export status and result URL of file transfer records based on the export task ID.
+ *
+ * @param request GetExportTransferFileRecordsResultRequest
+ * @return GetExportTransferFileRecordsResultResponse
+ */
+GetExportTransferFileRecordsResultResponse Client::getExportTransferFileRecordsResult(const GetExportTransferFileRecordsResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getExportTransferFileRecordsResultWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries whether single sign-on (SSO) is enabled for an office network.
  *
  * @param request GetOfficeSiteSsoStatusRequest
@@ -15569,7 +15703,7 @@ GetOfficeSiteSsoStatusResponse Client::getOfficeSiteSsoStatus(const GetOfficeSit
 }
 
 /**
- * @summary Queries the peripheral driver switch status based on the driver owner type.
+ * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
  *
  * @param request GetPeripheralDriverSwitchStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15600,7 +15734,7 @@ GetPeripheralDriverSwitchStatusResponse Client::getPeripheralDriverSwitchStatusW
 }
 
 /**
- * @summary Queries the peripheral driver switch status based on the driver owner type.
+ * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
  *
  * @param request GetPeripheralDriverSwitchStatusRequest
  * @return GetPeripheralDriverSwitchStatusResponse
@@ -15608,6 +15742,52 @@ GetPeripheralDriverSwitchStatusResponse Client::getPeripheralDriverSwitchStatusW
 GetPeripheralDriverSwitchStatusResponse Client::getPeripheralDriverSwitchStatus(const GetPeripheralDriverSwitchStatusRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getPeripheralDriverSwitchStatusWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the SAML IdP metadata in the configuration.
+ *
+ * @param request GetSamlIdpMetadataRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSamlIdpMetadataResponse
+ */
+GetSamlIdpMetadataResponse Client::getSamlIdpMetadataWithOptions(const GetSamlIdpMetadataRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDirectoryId()) {
+    query["DirectoryId"] = request.getDirectoryId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSamlIdpMetadata"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSamlIdpMetadataResponse>();
+}
+
+/**
+ * @summary Queries the SAML IdP metadata in the configuration.
+ *
+ * @param request GetSamlIdpMetadataRequest
+ * @return GetSamlIdpMetadataResponse
+ */
+GetSamlIdpMetadataResponse Client::getSamlIdpMetadata(const GetSamlIdpMetadataRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getSamlIdpMetadataWithOptions(request, runtime);
 }
 
 /**
@@ -21743,7 +21923,7 @@ ReleaseIpAddressResponse Client::releaseIpAddress(const ReleaseIpAddressRequest 
 }
 
 /**
- * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+ * @summary Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
  *
  * @param request RemoveDesktopGroupConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21778,7 +21958,7 @@ RemoveDesktopGroupConfigResponse Client::removeDesktopGroupConfigWithOptions(con
 }
 
 /**
- * @summary Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+ * @summary Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
  *
  * @param request RemoveDesktopGroupConfigRequest
  * @return RemoveDesktopGroupConfigResponse
@@ -23441,7 +23621,7 @@ StopInvocationResponse Client::stopInvocation(const StopInvocationRequest &reque
 }
 
 /**
- * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+ * @summary Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
  *
  * @param request StopPostTransferLogToSlsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23465,7 +23645,7 @@ StopPostTransferLogToSlsResponse Client::stopPostTransferLogToSlsWithOptions(con
 }
 
 /**
- * @summary Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+ * @summary Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
  *
  * @param request StopPostTransferLogToSlsRequest
  * @return StopPostTransferLogToSlsResponse

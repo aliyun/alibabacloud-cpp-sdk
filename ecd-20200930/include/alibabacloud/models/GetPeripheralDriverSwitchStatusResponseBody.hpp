@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the API request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The peripheral driver switch status for the queried owner type.
+    // The enabling status of the peripheral driver for the queried ownership type.
     shared_ptr<string> status_ {};
   };
 

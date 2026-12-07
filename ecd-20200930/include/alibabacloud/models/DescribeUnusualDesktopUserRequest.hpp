@@ -66,12 +66,12 @@ namespace Models
 
 
   protected:
-    // The number of entries to return per page for paging in a paged query.
+    // The number of entries to return per page during paging in a paged query.
     // 
     // - Maximum value: 10.
     // - Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token used to start the next query. If NextToken is empty, no more results are available.
+    // The token used to start the next query. If this parameter is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
@@ -79,8 +79,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The resource type. Valid values:
     // 
-    // - desktop: Cloud Desktop.
-    // - desktopGroup: Cloud Desktop pool.
+    // - desktop: cloud desktop.
+    // - desktopGroup: cloud desktop pool.
     // 
     // Default value: empty. If this parameter is left empty, only the total number of all resources is returned.
     shared_ptr<string> resourceType_ {};
