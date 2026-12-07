@@ -170,7 +170,7 @@ namespace Models
 
 
   protected:
-    // aliuid
+    // The Alibaba Cloud account ID.
     shared_ptr<string> callerAliUid_ {};
     // The client type.
     // 
@@ -178,7 +178,10 @@ namespace Models
     shared_ptr<int32_t> clientType_ {};
     // The ID of the custom task.
     shared_ptr<string> customResourceId_ {};
-    // The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).
+    // The effective status of the custom task. Valid values:
+    // - true: Effective.
+    // - false: Invalid.
+    // - null: All.
     shared_ptr<bool> customResourceStatus_ {};
     // Specifies whether the client is managed.
     shared_ptr<bool> inManage_ {};
@@ -190,17 +193,17 @@ namespace Models
     shared_ptr<string> model_ {};
     // The token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The status of the software client.
+    // The status of the soft client.
     shared_ptr<bool> onlineStatus_ {};
-    // The platform of the software client.
+    // The platform of the soft client.
     shared_ptr<string> platform_ {};
-    // The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
+    // The keyword for fuzzy search. Fuzzy search is supported by SN, alias, and IP address. This parameter is incompatible with exact search parameters.
     shared_ptr<string> searchKeyword_ {};
     // The group ID.
     shared_ptr<string> terminalGroupId_ {};
     // The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
     shared_ptr<vector<string>> uuids_ {};
-    // Specifies whether to return the bound users.
+    // Specifies whether to return the bound user.
     shared_ptr<bool> withBindUser_ {};
   };
 

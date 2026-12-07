@@ -153,7 +153,157 @@ AddTerminalsResponse Client::addTerminals(const AddTerminalsRequest &request) {
 }
 
 /**
- * @summary 绑定免账号登录用户
+ * @summary Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+ *
+ * @param request AutoUpgradeInOneGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AutoUpgradeInOneGroupResponse
+ */
+AutoUpgradeInOneGroupResponse Client::autoUpgradeInOneGroupWithOptions(const AutoUpgradeInOneGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasTerminalGroupId()) {
+    body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  if (!!request.hasWakeUpByAgw()) {
+    body["WakeUpByAgw"] = request.getWakeUpByAgw();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "AutoUpgradeInOneGroup"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AutoUpgradeInOneGroupResponse>();
+}
+
+/**
+ * @summary Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+ *
+ * @param request AutoUpgradeInOneGroupRequest
+ * @return AutoUpgradeInOneGroupResponse
+ */
+AutoUpgradeInOneGroupResponse Client::autoUpgradeInOneGroup(const AutoUpgradeInOneGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return autoUpgradeInOneGroupWithOptions(request, runtime);
+}
+
+/**
+ * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+ *
+ * @param request BatchAddRgToSdnRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchAddRgToSdnResponse
+ */
+BatchAddRgToSdnResponse Client::batchAddRgToSdnWithOptions(const BatchAddRgToSdnRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasOfficeSiteRegion()) {
+    body["OfficeSiteRegion"] = request.getOfficeSiteRegion();
+  }
+
+  if (!!request.hasResourceGroupIdJsonList()) {
+    body["ResourceGroupIdJsonList"] = request.getResourceGroupIdJsonList();
+  }
+
+  if (!!request.hasResourceGroupNameJsonList()) {
+    body["ResourceGroupNameJsonList"] = request.getResourceGroupNameJsonList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "BatchAddRgToSdn"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchAddRgToSdnResponse>();
+}
+
+/**
+ * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+ *
+ * @param request BatchAddRgToSdnRequest
+ * @return BatchAddRgToSdnResponse
+ */
+BatchAddRgToSdnResponse Client::batchAddRgToSdn(const BatchAddRgToSdnRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return batchAddRgToSdnWithOptions(request, runtime);
+}
+
+/**
+ * @summary Unbinds restricted logon devices in batches.
+ *
+ * @param request BatchUnbindDevicesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchUnbindDevicesResponse
+ */
+BatchUnbindDevicesResponse Client::batchUnbindDevicesWithOptions(const BatchUnbindDevicesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  json bodyFlat = {};
+  if (!!request.hasBatchUnbindDevicesParams()) {
+    bodyFlat["BatchUnbindDevicesParams"] = request.getBatchUnbindDevicesParams();
+  }
+
+  body = Darabonba::Core::merge(body,
+    Utils::Utils::query(bodyFlat)
+  );
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "BatchUnbindDevices"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchUnbindDevicesResponse>();
+}
+
+/**
+ * @summary Unbinds restricted logon devices in batches.
+ *
+ * @param request BatchUnbindDevicesRequest
+ * @return BatchUnbindDevicesResponse
+ */
+BatchUnbindDevicesResponse Client::batchUnbindDevices(const BatchUnbindDevicesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return batchUnbindDevicesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Binds a user for passwordless logon.
  *
  * @param request BindAccountLessLoginUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -192,7 +342,7 @@ BindAccountLessLoginUserResponse Client::bindAccountLessLoginUserWithOptions(con
 }
 
 /**
- * @summary 绑定免账号登录用户
+ * @summary Binds a user for passwordless logon.
  *
  * @param request BindAccountLessLoginUserRequest
  * @return BindAccountLessLoginUserResponse
@@ -254,6 +404,133 @@ BindPasswordFreeLoginUserResponse Client::bindPasswordFreeLoginUserWithOptions(c
 BindPasswordFreeLoginUserResponse Client::bindPasswordFreeLoginUser(const BindPasswordFreeLoginUserRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return bindPasswordFreeLoginUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks the binding status of a CNAME domain name.
+ *
+ * @param request CheckCustomDomainCnameBindRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CheckCustomDomainCnameBindResponse
+ */
+CheckCustomDomainCnameBindResponse Client::checkCustomDomainCnameBindWithOptions(const CheckCustomDomainCnameBindRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCustomDomain()) {
+    body["CustomDomain"] = request.getCustomDomain();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CheckCustomDomainCnameBind"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CheckCustomDomainCnameBindResponse>();
+}
+
+/**
+ * @summary Checks the binding status of a CNAME domain name.
+ *
+ * @param request CheckCustomDomainCnameBindRequest
+ * @return CheckCustomDomainCnameBindResponse
+ */
+CheckCustomDomainCnameBindResponse Client::checkCustomDomainCnameBind(const CheckCustomDomainCnameBindRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return checkCustomDomainCnameBindWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks the effective scope of SDN for a specified workspace.
+ *
+ * @param request CheckSdnInEffectRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CheckSdnInEffectResponse
+ */
+CheckSdnInEffectResponse Client::checkSdnInEffectWithOptions(const CheckSdnInEffectRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasOfficeSiteRegion()) {
+    body["OfficeSiteRegion"] = request.getOfficeSiteRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CheckSdnInEffect"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CheckSdnInEffectResponse>();
+}
+
+/**
+ * @summary Checks the effective scope of SDN for a specified workspace.
+ *
+ * @param request CheckSdnInEffectRequest
+ * @return CheckSdnInEffectResponse
+ */
+CheckSdnInEffectResponse Client::checkSdnInEffect(const CheckSdnInEffectRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return checkSdnInEffectWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the custom domain name enablement status for the current tenant.
+ *
+ * @param request CheckTenantCustomDomainRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CheckTenantCustomDomainResponse
+ */
+CheckTenantCustomDomainResponse Client::checkTenantCustomDomainWithOptions(const CheckTenantCustomDomainRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "CheckTenantCustomDomain"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CheckTenantCustomDomainResponse>();
+}
+
+/**
+ * @summary Queries the custom domain name enablement status for the current tenant.
+ *
+ * @param request CheckTenantCustomDomainRequest
+ * @return CheckTenantCustomDomainResponse
+ */
+CheckTenantCustomDomainResponse Client::checkTenantCustomDomain(const CheckTenantCustomDomainRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return checkTenantCustomDomainWithOptions(request, runtime);
 }
 
 /**
@@ -433,6 +710,56 @@ DeleteClientsResponse Client::deleteClients(const DeleteClientsRequest &request)
 }
 
 /**
+ * @summary Deletes a user agent server.
+ *
+ * @param request DeleteCustomProxyServerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteCustomProxyServerResponse
+ */
+DeleteCustomProxyServerResponse Client::deleteCustomProxyServerWithOptions(const DeleteCustomProxyServerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasOfficeSiteRegion()) {
+    body["OfficeSiteRegion"] = request.getOfficeSiteRegion();
+  }
+
+  if (!!request.hasProxyId()) {
+    body["ProxyId"] = request.getProxyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteCustomProxyServer"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteCustomProxyServerResponse>();
+}
+
+/**
+ * @summary Deletes a user agent server.
+ *
+ * @param request DeleteCustomProxyServerRequest
+ * @return DeleteCustomProxyServerResponse
+ */
+DeleteCustomProxyServerResponse Client::deleteCustomProxyServer(const DeleteCustomProxyServerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteCustomProxyServerWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a custom resource.
  *
  * @param request DeleteCustomResourceRequest
@@ -476,6 +803,94 @@ DeleteCustomResourceResponse Client::deleteCustomResourceWithOptions(const Delet
 DeleteCustomResourceResponse Client::deleteCustomResource(const DeleteCustomResourceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteCustomResourceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a specified environment survey report by report ID.
+ *
+ * @param request DeleteEnvTestReportRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteEnvTestReportResponse
+ */
+DeleteEnvTestReportResponse Client::deleteEnvTestReportWithOptions(const DeleteEnvTestReportRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasTestId()) {
+    body["TestId"] = request.getTestId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteEnvTestReport"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteEnvTestReportResponse>();
+}
+
+/**
+ * @summary Deletes a specified environment survey report by report ID.
+ *
+ * @param request DeleteEnvTestReportRequest
+ * @return DeleteEnvTestReportResponse
+ */
+DeleteEnvTestReportResponse Client::deleteEnvTestReport(const DeleteEnvTestReportRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteEnvTestReportWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a specified desktop client management invitation code.
+ *
+ * @param request DeleteInvitationCodeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteInvitationCodeResponse
+ */
+DeleteInvitationCodeResponse Client::deleteInvitationCodeWithOptions(const DeleteInvitationCodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasInvitationCode()) {
+    body["InvitationCode"] = request.getInvitationCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteInvitationCode"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteInvitationCodeResponse>();
+}
+
+/**
+ * @summary Deletes a specified desktop client management invitation code.
+ *
+ * @param request DeleteInvitationCodeRequest
+ * @return DeleteInvitationCodeResponse
+ */
+DeleteInvitationCodeResponse Client::deleteInvitationCode(const DeleteInvitationCodeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteInvitationCodeWithOptions(request, runtime);
 }
 
 /**
@@ -671,6 +1086,48 @@ DescribeClientsResponse Client::describeClients(const DescribeClientsRequest &re
 }
 
 /**
+ * @summary Downloads the template for batch importing restricted logon devices.
+ *
+ * @param request DownloadBindDevicesTemplateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DownloadBindDevicesTemplateResponse
+ */
+DownloadBindDevicesTemplateResponse Client::downloadBindDevicesTemplateWithOptions(const DownloadBindDevicesTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DownloadBindDevicesTemplate"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DownloadBindDevicesTemplateResponse>();
+}
+
+/**
+ * @summary Downloads the template for batch importing restricted logon devices.
+ *
+ * @param request DownloadBindDevicesTemplateRequest
+ * @return DownloadBindDevicesTemplateResponse
+ */
+DownloadBindDevicesTemplateResponse Client::downloadBindDevicesTemplate(const DownloadBindDevicesTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return downloadBindDevicesTemplateWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves custom resource statistics information.
  *
  * @param request GetCustomResourceStatsRequest
@@ -710,6 +1167,98 @@ GetCustomResourceStatsResponse Client::getCustomResourceStatsWithOptions(const G
 GetCustomResourceStatsResponse Client::getCustomResourceStats(const GetCustomResourceStatsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getCustomResourceStatsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the administrators associated with a Linggou Exclusive Edition workspace.
+ *
+ * @param request GetOfficeSiteBindAdminRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetOfficeSiteBindAdminResponse
+ */
+GetOfficeSiteBindAdminResponse Client::getOfficeSiteBindAdminWithOptions(const GetOfficeSiteBindAdminRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasOfficeSiteRegion()) {
+    body["OfficeSiteRegion"] = request.getOfficeSiteRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetOfficeSiteBindAdmin"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetOfficeSiteBindAdminResponse>();
+}
+
+/**
+ * @summary Queries the administrators associated with a Linggou Exclusive Edition workspace.
+ *
+ * @param request GetOfficeSiteBindAdminRequest
+ * @return GetOfficeSiteBindAdminResponse
+ */
+GetOfficeSiteBindAdminResponse Client::getOfficeSiteBindAdmin(const GetOfficeSiteBindAdminRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getOfficeSiteBindAdminWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries or creates a gateway binding token.
+ *
+ * @param request GetOrCreateAgwBindTokenRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetOrCreateAgwBindTokenResponse
+ */
+GetOrCreateAgwBindTokenResponse Client::getOrCreateAgwBindTokenWithOptions(const GetOrCreateAgwBindTokenRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasTerminalGroupId()) {
+    body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetOrCreateAgwBindToken"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetOrCreateAgwBindTokenResponse>();
+}
+
+/**
+ * @summary Queries or creates a gateway binding token.
+ *
+ * @param request GetOrCreateAgwBindTokenRequest
+ * @return GetOrCreateAgwBindTokenResponse
+ */
+GetOrCreateAgwBindTokenResponse Client::getOrCreateAgwBindToken(const GetOrCreateAgwBindTokenRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getOrCreateAgwBindTokenWithOptions(request, runtime);
 }
 
 /**
@@ -767,6 +1316,41 @@ GetOrCreateInvitationCodeResponse Client::getOrCreateInvitationCode(const GetOrC
 }
 
 /**
+ * @summary Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+ *
+ * @param request GetRightsDashboardRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRightsDashboardResponse
+ */
+GetRightsDashboardResponse Client::getRightsDashboardWithOptions(const GetRightsDashboardRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "GetRightsDashboard"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRightsDashboardResponse>();
+}
+
+/**
+ * @summary Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+ *
+ * @param request GetRightsDashboardRequest
+ * @return GetRightsDashboardResponse
+ */
+GetRightsDashboardResponse Client::getRightsDashboard(const GetRightsDashboardRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getRightsDashboardWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the number of terminals.
  *
  * @param request GetTerminalCountRequest
@@ -806,6 +1390,106 @@ GetTerminalCountResponse Client::getTerminalCountWithOptions(const GetTerminalCo
 GetTerminalCountResponse Client::getTerminalCount(const GetTerminalCountRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getTerminalCountWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the password-free logon information of users.
+ *
+ * @param request ListBindAccountLessLoginUserRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListBindAccountLessLoginUserResponse
+ */
+ListBindAccountLessLoginUserResponse Client::listBindAccountLessLoginUserWithOptions(const ListBindAccountLessLoginUserRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientType()) {
+    body["ClientType"] = request.getClientType();
+  }
+
+  json bodyFlat = {};
+  if (!!request.hasEndUserIds()) {
+    bodyFlat["EndUserIds"] = request.getEndUserIds();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  body = Darabonba::Core::merge(body,
+    Utils::Utils::query(bodyFlat)
+  );
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListBindAccountLessLoginUser"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListBindAccountLessLoginUserResponse>();
+}
+
+/**
+ * @summary Queries the password-free logon information of users.
+ *
+ * @param request ListBindAccountLessLoginUserRequest
+ * @return ListBindAccountLessLoginUserResponse
+ */
+ListBindAccountLessLoginUserResponse Client::listBindAccountLessLoginUser(const ListBindAccountLessLoginUserRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listBindAccountLessLoginUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the location of the public IP address of a terminal based on the terminal type.
+ *
+ * @param request ListIpGeolocationRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListIpGeolocationResponse
+ */
+ListIpGeolocationResponse Client::listIpGeolocationWithOptions(const ListIpGeolocationRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientType()) {
+    body["ClientType"] = request.getClientType();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListIpGeolocation"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListIpGeolocationResponse>();
+}
+
+/**
+ * @summary Queries the location of the public IP address of a terminal based on the terminal type.
+ *
+ * @param request ListIpGeolocationRequest
+ * @return ListIpGeolocationResponse
+ */
+ListIpGeolocationResponse Client::listIpGeolocation(const ListIpGeolocationRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listIpGeolocationWithOptions(request, runtime);
 }
 
 /**
@@ -899,6 +1583,72 @@ ListTerminalResponse Client::listTerminal(const ListTerminalRequest &request) {
 }
 
 /**
+ * @summary Queries the list and count of restricted logon clients for users.
+ *
+ * @param request ListUserBindInfosRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListUserBindInfosResponse
+ */
+ListUserBindInfosResponse Client::listUserBindInfosWithOptions(const ListUserBindInfosRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAdDomain()) {
+    body["AdDomain"] = request.getAdDomain();
+  }
+
+  if (!!request.hasClientType()) {
+    body["ClientType"] = request.getClientType();
+  }
+
+  if (!!request.hasDirectoryId()) {
+    body["DirectoryId"] = request.getDirectoryId();
+  }
+
+  json bodyFlat = {};
+  if (!!request.hasEndUserIds()) {
+    bodyFlat["EndUserIds"] = request.getEndUserIds();
+  }
+
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasUserType()) {
+    body["UserType"] = request.getUserType();
+  }
+
+  body = Darabonba::Core::merge(body,
+    Utils::Utils::query(bodyFlat)
+  );
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListUserBindInfos"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListUserBindInfosResponse>();
+}
+
+/**
+ * @summary Queries the list and count of restricted logon clients for users.
+ *
+ * @param request ListUserBindInfosRequest
+ * @return ListUserBindInfosResponse
+ */
+ListUserBindInfosResponse Client::listUserBindInfos(const ListUserBindInfosRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listUserBindInfosWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the distribution of endpoint versions.
  *
  * @param request ListVersionDistributionRequest
@@ -954,6 +1704,60 @@ ListVersionDistributionResponse Client::listVersionDistributionWithOptions(const
 ListVersionDistributionResponse Client::listVersionDistribution(const ListVersionDistributionRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listVersionDistributionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the name of a virtual leased line in a specified workspace.
+ *
+ * @param request ModifySdnNameRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifySdnNameResponse
+ */
+ModifySdnNameResponse Client::modifySdnNameWithOptions(const ModifySdnNameRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasOfficeSiteRegion()) {
+    body["OfficeSiteRegion"] = request.getOfficeSiteRegion();
+  }
+
+  if (!!request.hasSdnId()) {
+    body["SdnId"] = request.getSdnId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifySdnName"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifySdnNameResponse>();
+}
+
+/**
+ * @summary Modifies the name of a virtual leased line in a specified workspace.
+ *
+ * @param request ModifySdnNameRequest
+ * @return ModifySdnNameResponse
+ */
+ModifySdnNameResponse Client::modifySdnName(const ModifySdnNameRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifySdnNameWithOptions(request, runtime);
 }
 
 /**
@@ -1071,7 +1875,57 @@ SetLocationInfoResponse Client::setLocationInfo(const SetLocationInfoRequest &re
 }
 
 /**
- * @summary 解绑免账号登录用户
+ * @summary Sets the office network ID for passwordless logon for a terminal group.
+ *
+ * @param request SetLoginConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetLoginConfigResponse
+ */
+SetLoginConfigResponse Client::setLoginConfigWithOptions(const SetLoginConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMainBizType()) {
+    body["MainBizType"] = request.getMainBizType();
+  }
+
+  if (!!request.hasOfficeSiteId()) {
+    body["OfficeSiteId"] = request.getOfficeSiteId();
+  }
+
+  if (!!request.hasTerminalGroupId()) {
+    body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "SetLoginConfig"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetLoginConfigResponse>();
+}
+
+/**
+ * @summary Sets the office network ID for passwordless logon for a terminal group.
+ *
+ * @param request SetLoginConfigRequest
+ * @return SetLoginConfigResponse
+ */
+SetLoginConfigResponse Client::setLoginConfig(const SetLoginConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setLoginConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Dissociates an account-free logon user.
  *
  * @param request UnbindAccountLessLoginUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1106,7 +1960,7 @@ UnbindAccountLessLoginUserResponse Client::unbindAccountLessLoginUserWithOptions
 }
 
 /**
- * @summary 解绑免账号登录用户
+ * @summary Dissociates an account-free logon user.
  *
  * @param request UnbindAccountLessLoginUserRequest
  * @return UnbindAccountLessLoginUserResponse
@@ -1210,6 +2064,48 @@ UnbindPasswordFreeLoginUserResponse Client::unbindPasswordFreeLoginUserWithOptio
 UnbindPasswordFreeLoginUserResponse Client::unbindPasswordFreeLoginUser(const UnbindPasswordFreeLoginUserRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return unbindPasswordFreeLoginUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Disassociates the specified on-premises device.
+ *
+ * @param request UnbindSdnDeviceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UnbindSdnDeviceResponse
+ */
+UnbindSdnDeviceResponse Client::unbindSdnDeviceWithOptions(const UnbindSdnDeviceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasUuid()) {
+    body["Uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UnbindSdnDevice"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UnbindSdnDeviceResponse>();
+}
+
+/**
+ * @summary Disassociates the specified on-premises device.
+ *
+ * @param request UnbindSdnDeviceRequest
+ * @return UnbindSdnDeviceResponse
+ */
+UnbindSdnDeviceResponse Client::unbindSdnDevice(const UnbindSdnDeviceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return unbindSdnDeviceWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Wyota20210420

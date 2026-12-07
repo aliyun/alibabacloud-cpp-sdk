@@ -55,7 +55,58 @@ namespace Wyota20210420
       Models::AddTerminalsResponse addTerminals(const Models::AddTerminalsRequest &request);
 
       /**
-       * @summary 绑定免账号登录用户
+       * @summary Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+       *
+       * @param request AutoUpgradeInOneGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AutoUpgradeInOneGroupResponse
+       */
+      Models::AutoUpgradeInOneGroupResponse autoUpgradeInOneGroupWithOptions(const Models::AutoUpgradeInOneGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+       *
+       * @param request AutoUpgradeInOneGroupRequest
+       * @return AutoUpgradeInOneGroupResponse
+       */
+      Models::AutoUpgradeInOneGroupResponse autoUpgradeInOneGroup(const Models::AutoUpgradeInOneGroupRequest &request);
+
+      /**
+       * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+       *
+       * @param request BatchAddRgToSdnRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchAddRgToSdnResponse
+       */
+      Models::BatchAddRgToSdnResponse batchAddRgToSdnWithOptions(const Models::BatchAddRgToSdnRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+       *
+       * @param request BatchAddRgToSdnRequest
+       * @return BatchAddRgToSdnResponse
+       */
+      Models::BatchAddRgToSdnResponse batchAddRgToSdn(const Models::BatchAddRgToSdnRequest &request);
+
+      /**
+       * @summary Unbinds restricted logon devices in batches.
+       *
+       * @param request BatchUnbindDevicesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchUnbindDevicesResponse
+       */
+      Models::BatchUnbindDevicesResponse batchUnbindDevicesWithOptions(const Models::BatchUnbindDevicesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Unbinds restricted logon devices in batches.
+       *
+       * @param request BatchUnbindDevicesRequest
+       * @return BatchUnbindDevicesResponse
+       */
+      Models::BatchUnbindDevicesResponse batchUnbindDevices(const Models::BatchUnbindDevicesRequest &request);
+
+      /**
+       * @summary Binds a user for passwordless logon.
        *
        * @param request BindAccountLessLoginUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +115,7 @@ namespace Wyota20210420
       Models::BindAccountLessLoginUserResponse bindAccountLessLoginUserWithOptions(const Models::BindAccountLessLoginUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 绑定免账号登录用户
+       * @summary Binds a user for passwordless logon.
        *
        * @param request BindAccountLessLoginUserRequest
        * @return BindAccountLessLoginUserResponse
@@ -87,6 +138,57 @@ namespace Wyota20210420
        * @return BindPasswordFreeLoginUserResponse
        */
       Models::BindPasswordFreeLoginUserResponse bindPasswordFreeLoginUser(const Models::BindPasswordFreeLoginUserRequest &request);
+
+      /**
+       * @summary Checks the binding status of a CNAME domain name.
+       *
+       * @param request CheckCustomDomainCnameBindRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CheckCustomDomainCnameBindResponse
+       */
+      Models::CheckCustomDomainCnameBindResponse checkCustomDomainCnameBindWithOptions(const Models::CheckCustomDomainCnameBindRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Checks the binding status of a CNAME domain name.
+       *
+       * @param request CheckCustomDomainCnameBindRequest
+       * @return CheckCustomDomainCnameBindResponse
+       */
+      Models::CheckCustomDomainCnameBindResponse checkCustomDomainCnameBind(const Models::CheckCustomDomainCnameBindRequest &request);
+
+      /**
+       * @summary Checks the effective scope of SDN for a specified workspace.
+       *
+       * @param request CheckSdnInEffectRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CheckSdnInEffectResponse
+       */
+      Models::CheckSdnInEffectResponse checkSdnInEffectWithOptions(const Models::CheckSdnInEffectRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Checks the effective scope of SDN for a specified workspace.
+       *
+       * @param request CheckSdnInEffectRequest
+       * @return CheckSdnInEffectResponse
+       */
+      Models::CheckSdnInEffectResponse checkSdnInEffect(const Models::CheckSdnInEffectRequest &request);
+
+      /**
+       * @summary Queries the custom domain name enablement status for the current tenant.
+       *
+       * @param request CheckTenantCustomDomainRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CheckTenantCustomDomainResponse
+       */
+      Models::CheckTenantCustomDomainResponse checkTenantCustomDomainWithOptions(const Models::CheckTenantCustomDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the custom domain name enablement status for the current tenant.
+       *
+       * @param request CheckTenantCustomDomainRequest
+       * @return CheckTenantCustomDomainResponse
+       */
+      Models::CheckTenantCustomDomainResponse checkTenantCustomDomain(const Models::CheckTenantCustomDomainRequest &request);
 
       /**
        * @summary Closes a feedback record by issue ID and specifies the reason for closing.
@@ -160,6 +262,23 @@ namespace Wyota20210420
       Models::DeleteClientsResponse deleteClients(const Models::DeleteClientsRequest &request);
 
       /**
+       * @summary Deletes a user agent server.
+       *
+       * @param request DeleteCustomProxyServerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteCustomProxyServerResponse
+       */
+      Models::DeleteCustomProxyServerResponse deleteCustomProxyServerWithOptions(const Models::DeleteCustomProxyServerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a user agent server.
+       *
+       * @param request DeleteCustomProxyServerRequest
+       * @return DeleteCustomProxyServerResponse
+       */
+      Models::DeleteCustomProxyServerResponse deleteCustomProxyServer(const Models::DeleteCustomProxyServerRequest &request);
+
+      /**
        * @summary Deletes a custom resource.
        *
        * @param request DeleteCustomResourceRequest
@@ -175,6 +294,40 @@ namespace Wyota20210420
        * @return DeleteCustomResourceResponse
        */
       Models::DeleteCustomResourceResponse deleteCustomResource(const Models::DeleteCustomResourceRequest &request);
+
+      /**
+       * @summary Deletes a specified environment survey report by report ID.
+       *
+       * @param request DeleteEnvTestReportRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteEnvTestReportResponse
+       */
+      Models::DeleteEnvTestReportResponse deleteEnvTestReportWithOptions(const Models::DeleteEnvTestReportRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified environment survey report by report ID.
+       *
+       * @param request DeleteEnvTestReportRequest
+       * @return DeleteEnvTestReportResponse
+       */
+      Models::DeleteEnvTestReportResponse deleteEnvTestReport(const Models::DeleteEnvTestReportRequest &request);
+
+      /**
+       * @summary Deletes a specified desktop client management invitation code.
+       *
+       * @param request DeleteInvitationCodeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteInvitationCodeResponse
+       */
+      Models::DeleteInvitationCodeResponse deleteInvitationCodeWithOptions(const Models::DeleteInvitationCodeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified desktop client management invitation code.
+       *
+       * @param request DeleteInvitationCodeRequest
+       * @return DeleteInvitationCodeResponse
+       */
+      Models::DeleteInvitationCodeResponse deleteInvitationCode(const Models::DeleteInvitationCodeRequest &request);
 
       /**
        * @summary Deletes a specified terminal group by terminal group ID.
@@ -228,6 +381,23 @@ namespace Wyota20210420
       Models::DescribeClientsResponse describeClients(const Models::DescribeClientsRequest &request);
 
       /**
+       * @summary Downloads the template for batch importing restricted logon devices.
+       *
+       * @param request DownloadBindDevicesTemplateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DownloadBindDevicesTemplateResponse
+       */
+      Models::DownloadBindDevicesTemplateResponse downloadBindDevicesTemplateWithOptions(const Models::DownloadBindDevicesTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Downloads the template for batch importing restricted logon devices.
+       *
+       * @param request DownloadBindDevicesTemplateRequest
+       * @return DownloadBindDevicesTemplateResponse
+       */
+      Models::DownloadBindDevicesTemplateResponse downloadBindDevicesTemplate(const Models::DownloadBindDevicesTemplateRequest &request);
+
+      /**
        * @summary Retrieves custom resource statistics information.
        *
        * @param request GetCustomResourceStatsRequest
@@ -243,6 +413,40 @@ namespace Wyota20210420
        * @return GetCustomResourceStatsResponse
        */
       Models::GetCustomResourceStatsResponse getCustomResourceStats(const Models::GetCustomResourceStatsRequest &request);
+
+      /**
+       * @summary Queries the administrators associated with a Linggou Exclusive Edition workspace.
+       *
+       * @param request GetOfficeSiteBindAdminRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetOfficeSiteBindAdminResponse
+       */
+      Models::GetOfficeSiteBindAdminResponse getOfficeSiteBindAdminWithOptions(const Models::GetOfficeSiteBindAdminRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the administrators associated with a Linggou Exclusive Edition workspace.
+       *
+       * @param request GetOfficeSiteBindAdminRequest
+       * @return GetOfficeSiteBindAdminResponse
+       */
+      Models::GetOfficeSiteBindAdminResponse getOfficeSiteBindAdmin(const Models::GetOfficeSiteBindAdminRequest &request);
+
+      /**
+       * @summary Queries or creates a gateway binding token.
+       *
+       * @param request GetOrCreateAgwBindTokenRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetOrCreateAgwBindTokenResponse
+       */
+      Models::GetOrCreateAgwBindTokenResponse getOrCreateAgwBindTokenWithOptions(const Models::GetOrCreateAgwBindTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries or creates a gateway binding token.
+       *
+       * @param request GetOrCreateAgwBindTokenRequest
+       * @return GetOrCreateAgwBindTokenResponse
+       */
+      Models::GetOrCreateAgwBindTokenResponse getOrCreateAgwBindToken(const Models::GetOrCreateAgwBindTokenRequest &request);
 
       /**
        * @summary Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
@@ -262,6 +466,23 @@ namespace Wyota20210420
       Models::GetOrCreateInvitationCodeResponse getOrCreateInvitationCode(const Models::GetOrCreateInvitationCodeRequest &request);
 
       /**
+       * @summary Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+       *
+       * @param request GetRightsDashboardRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRightsDashboardResponse
+       */
+      Models::GetRightsDashboardResponse getRightsDashboardWithOptions(const Models::GetRightsDashboardRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+       *
+       * @param request GetRightsDashboardRequest
+       * @return GetRightsDashboardResponse
+       */
+      Models::GetRightsDashboardResponse getRightsDashboard(const Models::GetRightsDashboardRequest &request);
+
+      /**
        * @summary Retrieves the number of terminals.
        *
        * @param request GetTerminalCountRequest
@@ -277,6 +498,40 @@ namespace Wyota20210420
        * @return GetTerminalCountResponse
        */
       Models::GetTerminalCountResponse getTerminalCount(const Models::GetTerminalCountRequest &request);
+
+      /**
+       * @summary Queries the password-free logon information of users.
+       *
+       * @param request ListBindAccountLessLoginUserRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListBindAccountLessLoginUserResponse
+       */
+      Models::ListBindAccountLessLoginUserResponse listBindAccountLessLoginUserWithOptions(const Models::ListBindAccountLessLoginUserRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the password-free logon information of users.
+       *
+       * @param request ListBindAccountLessLoginUserRequest
+       * @return ListBindAccountLessLoginUserResponse
+       */
+      Models::ListBindAccountLessLoginUserResponse listBindAccountLessLoginUser(const Models::ListBindAccountLessLoginUserRequest &request);
+
+      /**
+       * @summary Queries the location of the public IP address of a terminal based on the terminal type.
+       *
+       * @param request ListIpGeolocationRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIpGeolocationResponse
+       */
+      Models::ListIpGeolocationResponse listIpGeolocationWithOptions(const Models::ListIpGeolocationRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the location of the public IP address of a terminal based on the terminal type.
+       *
+       * @param request ListIpGeolocationRequest
+       * @return ListIpGeolocationResponse
+       */
+      Models::ListIpGeolocationResponse listIpGeolocation(const Models::ListIpGeolocationRequest &request);
 
       /**
        * @summary 查询终端列表
@@ -296,6 +551,23 @@ namespace Wyota20210420
       Models::ListTerminalResponse listTerminal(const Models::ListTerminalRequest &request);
 
       /**
+       * @summary Queries the list and count of restricted logon clients for users.
+       *
+       * @param request ListUserBindInfosRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListUserBindInfosResponse
+       */
+      Models::ListUserBindInfosResponse listUserBindInfosWithOptions(const Models::ListUserBindInfosRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list and count of restricted logon clients for users.
+       *
+       * @param request ListUserBindInfosRequest
+       * @return ListUserBindInfosResponse
+       */
+      Models::ListUserBindInfosResponse listUserBindInfos(const Models::ListUserBindInfosRequest &request);
+
+      /**
        * @summary Queries the distribution of endpoint versions.
        *
        * @param request ListVersionDistributionRequest
@@ -311,6 +583,23 @@ namespace Wyota20210420
        * @return ListVersionDistributionResponse
        */
       Models::ListVersionDistributionResponse listVersionDistribution(const Models::ListVersionDistributionRequest &request);
+
+      /**
+       * @summary Modifies the name of a virtual leased line in a specified workspace.
+       *
+       * @param request ModifySdnNameRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifySdnNameResponse
+       */
+      Models::ModifySdnNameResponse modifySdnNameWithOptions(const Models::ModifySdnNameRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the name of a virtual leased line in a specified workspace.
+       *
+       * @param request ModifySdnNameRequest
+       * @return ModifySdnNameResponse
+       */
+      Models::ModifySdnNameResponse modifySdnName(const Models::ModifySdnNameRequest &request);
 
       /**
        * @summary 向终端发送运维命令
@@ -347,7 +636,24 @@ namespace Wyota20210420
       Models::SetLocationInfoResponse setLocationInfo(const Models::SetLocationInfoRequest &request);
 
       /**
-       * @summary 解绑免账号登录用户
+       * @summary Sets the office network ID for passwordless logon for a terminal group.
+       *
+       * @param request SetLoginConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SetLoginConfigResponse
+       */
+      Models::SetLoginConfigResponse setLoginConfigWithOptions(const Models::SetLoginConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets the office network ID for passwordless logon for a terminal group.
+       *
+       * @param request SetLoginConfigRequest
+       * @return SetLoginConfigResponse
+       */
+      Models::SetLoginConfigResponse setLoginConfig(const Models::SetLoginConfigRequest &request);
+
+      /**
+       * @summary Dissociates an account-free logon user.
        *
        * @param request UnbindAccountLessLoginUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -356,7 +662,7 @@ namespace Wyota20210420
       Models::UnbindAccountLessLoginUserResponse unbindAccountLessLoginUserWithOptions(const Models::UnbindAccountLessLoginUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 解绑免账号登录用户
+       * @summary Dissociates an account-free logon user.
        *
        * @param request UnbindAccountLessLoginUserRequest
        * @return UnbindAccountLessLoginUserResponse
@@ -396,6 +702,23 @@ namespace Wyota20210420
        * @return UnbindPasswordFreeLoginUserResponse
        */
       Models::UnbindPasswordFreeLoginUserResponse unbindPasswordFreeLoginUser(const Models::UnbindPasswordFreeLoginUserRequest &request);
+
+      /**
+       * @summary Disassociates the specified on-premises device.
+       *
+       * @param request UnbindSdnDeviceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UnbindSdnDeviceResponse
+       */
+      Models::UnbindSdnDeviceResponse unbindSdnDeviceWithOptions(const Models::UnbindSdnDeviceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disassociates the specified on-premises device.
+       *
+       * @param request UnbindSdnDeviceRequest
+       * @return UnbindSdnDeviceResponse
+       */
+      Models::UnbindSdnDeviceResponse unbindSdnDevice(const Models::UnbindSdnDeviceRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Wyota20210420

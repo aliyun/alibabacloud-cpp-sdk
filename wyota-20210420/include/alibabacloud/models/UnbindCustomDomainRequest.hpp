@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The custom domain name to be dissociated.
+    // The custom domain name to dissociate.
     shared_ptr<string> customDomain_ {};
-    // The business type that corresponds to the custom domain name configuration.
+    // The business type associated with the custom domain name configuration.
     shared_ptr<string> mainBizType_ {};
   };
 

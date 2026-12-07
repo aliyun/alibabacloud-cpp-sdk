@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The ID of the user to be bound.
     shared_ptr<string> endUserId_ {};
+    // The serial number of the hardware terminal to which the passwordless logon user is to be bound.
     shared_ptr<string> serialNumber_ {};
+    // The unique identifier of the terminal to which the passwordless logon user is to be bound.
     shared_ptr<string> uuid_ {};
   };
 

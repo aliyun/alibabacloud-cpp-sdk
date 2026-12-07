@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The serial number of the hardware terminal to dissociate.
     shared_ptr<string> serialNumber_ {};
+    // The unique identifier of the terminal to dissociate.
     shared_ptr<string> uuid_ {};
   };
 

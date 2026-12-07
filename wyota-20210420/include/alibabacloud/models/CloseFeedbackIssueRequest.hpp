@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The reason for closing the feedback issue.
     shared_ptr<string> closeReason_ {};
-    // The ID of the feedback issue to be closed.
+    // The ID of the feedback issue to close.
     shared_ptr<int64_t> issueId_ {};
   };
 

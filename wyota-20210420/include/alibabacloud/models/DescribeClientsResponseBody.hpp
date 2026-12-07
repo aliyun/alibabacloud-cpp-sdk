@@ -235,7 +235,7 @@ namespace Models
       protected:
         // The Bluetooth MAC address.
         shared_ptr<string> bluetooth_ {};
-        // chipId
+        // The chip ID.
         shared_ptr<string> chipId_ {};
         // The CPU information.
         shared_ptr<string> cpu_ {};
@@ -245,7 +245,7 @@ namespace Models
         shared_ptr<string> memory_ {};
         // The storage information.
         shared_ptr<string> storage_ {};
-        // wifi mac
+        // The wireless NIC MAC address.
         shared_ptr<string> wlan_ {};
       };
 
@@ -443,21 +443,21 @@ namespace Models
 
 
       protected:
-        // Specifies whether standalone policies are supported.
+        // Indicates whether standalone policies are supported.
         shared_ptr<bool> enablePolicy_ {};
         // The reason why password-free logon is disabled.
         shared_ptr<string> passwordFreeLoginForbiddenReason_ {};
-        // Specifies whether assisted logon is supported.
+        // Indicates whether assisted logon is supported.
         shared_ptr<bool> supportAssistLogin_ {};
-        // Indicates whether remote diagnostics is supported.
+        // Indicates whether remote diagnostics can be enabled.
         shared_ptr<bool> supportDiagnose_ {};
-        // Specifies whether restricting logon users is supported.
+        // Indicates whether logon user restriction is supported.
         shared_ptr<bool> supportLimitLoginUser_ {};
-        // Specifies whether localDeviceSn is supported.
+        // Indicates whether localDeviceSn is supported.
         shared_ptr<bool> supportLocalDeviceSn_ {};
-        // Specifies whether management is supported.
+        // Indicates whether device management is supported.
         shared_ptr<bool> supportManage_ {};
-        // Specifies whether modifying policies is supported.
+        // Indicates whether policy modification is supported.
         shared_ptr<bool> supportModifyPolicy_ {};
         // Indicates whether password-free logon is supported.
         shared_ptr<bool> supportPasswordFreeLogin_ {};
@@ -465,7 +465,7 @@ namespace Models
         shared_ptr<bool> supportReboot_ {};
         // Indicates whether factory reset is supported.
         shared_ptr<bool> supportReset_ {};
-        // Specifies whether the option to clear the PIN is grayed out.
+        // Indicates whether the option to clear the PIN code is dimmed.
         shared_ptr<bool> supportResetPin_ {};
         // Indicates whether shutdown is supported.
         shared_ptr<bool> supportStop_ {};
@@ -473,13 +473,13 @@ namespace Models
         shared_ptr<bool> supportUpgrade_ {};
         // The reason why assisted logon is disabled.
         shared_ptr<string> unsupportAssistLoginReason_ {};
-        // The reason why management is disabled.
+        // The reason why device management is disabled.
         shared_ptr<string> unsupportManageReason_ {};
         // The reason why localDeviceSn is disabled.
         shared_ptr<string> unsupportedLocalDeviceSnReason_ {};
-        // Specifies whether the version is supported (V7.12.0 and later).
+        // Indicates whether the version is supported (V7.12.0 and later).
         shared_ptr<bool> versionSupported_ {};
-        // Specifies whether the version is outdated and an upgrade is recommended.
+        // Indicates whether the version is too low and an upgrade is recommended.
         shared_ptr<bool> versionTooLow_ {};
       };
 
@@ -806,7 +806,7 @@ namespace Models
 
 
     protected:
-      // aliUid
+      // The Alibaba Cloud account ID.
       shared_ptr<int64_t> aliUid_ {};
       // The alias.
       shared_ptr<string> alias_ {};
@@ -816,13 +816,13 @@ namespace Models
       shared_ptr<int32_t> bindUserCount_ {};
       // The account-free logon user.
       shared_ptr<string> bindUserId_ {};
-      // The system version number.
+      // The system version.
       shared_ptr<string> buildId_ {};
       // The client type.
       shared_ptr<int32_t> clientType_ {};
       // The client version.
       shared_ptr<string> clientVersion_ {};
-      // The ID of the current desktop.
+      // The current desktop.
       shared_ptr<string> currentConnectDesktop_ {};
       // The current logon user.
       shared_ptr<string> currentLoginUser_ {};
@@ -834,13 +834,13 @@ namespace Models
       shared_ptr<string> customResourceName_ {};
       // The status of the custom resource.
       shared_ptr<bool> customResourceStatus_ {};
-      // The ID of the current desktop.
+      // The current desktop.
       shared_ptr<string> desktopId_ {};
-      // The region of the desktop.
+      // The region ID of the desktop.
       shared_ptr<string> desktopRegionId_ {};
       // The operating system of the device.
       shared_ptr<string> deviceOs_ {};
-      // The supported features.
+      // The features and support.
       shared_ptr<Data::FunctionSupport> functionSupport_ {};
       // The hardware information.
       shared_ptr<Data::HardwareInfo> hardwareInfo_ {};
@@ -848,9 +848,9 @@ namespace Models
       shared_ptr<string> hostOsInfo_ {};
       // Indicates whether the terminal is managed.
       shared_ptr<bool> inManage_ {};
-      // The geographic location of the public IP address.
+      // The geolocation of the public IP address.
       shared_ptr<string> ipGeoLocation_ {};
-      // ipv4
+      // The IPv4 address.
       shared_ptr<string> ipv4_ {};
       // The last logon user.
       shared_ptr<string> lastLoginUser_ {};
@@ -862,13 +862,13 @@ namespace Models
       shared_ptr<string> loginUser_ {};
       // The primary business type.
       shared_ptr<string> mainBizType_ {};
-      // The time when the terminal was managed.
+      // The management time, in ISO 8601 format in the UTC time zone, accurate to seconds.
       shared_ptr<string> manageTime_ {};
-      // The timestamp when the terminal was managed.
+      // The management timestamp.
       shared_ptr<int64_t> manageTimestamp_ {};
       // The model.
       shared_ptr<string> model_ {};
-      // The preview image of the device type.
+      // The URL of the preview image for the device type.
       shared_ptr<string> modelPreviewUrl_ {};
       // Indicates whether the terminal is online.
       shared_ptr<bool> online_ {};
@@ -878,21 +878,21 @@ namespace Models
       shared_ptr<string> passwordFreeLoginUser_ {};
       // The type of the device.
       shared_ptr<string> platform_ {};
-      // productName
+      // The product name.
       shared_ptr<string> productName_ {};
       // The public IP address.
       shared_ptr<string> publicIpv4_ {};
-      // The time when the password-free logon user was set.
+      // The time when the password-free logon user was set, in ISO 8601 format in the UTC time zone, accurate to seconds.
       shared_ptr<string> setPasswordFreeLoginUserTime_ {};
       // The terminal group ID.
       shared_ptr<string> terminalGroupId_ {};
-      // The upgrade type, such as Internet or LAN.
+      // The upgrade download type, such as internet or lan.
       shared_ptr<string> upgradeDownloadType_ {};
       // The number of users bound to this device.
       shared_ptr<int32_t> userBindCount_ {};
-      // uuid
+      // The unique identifier of the terminal instance.
       shared_ptr<string> uuid_ {};
-      // appVersion
+      // The operating system application version.
       shared_ptr<string> wosAppVersion_ {};
     };
 

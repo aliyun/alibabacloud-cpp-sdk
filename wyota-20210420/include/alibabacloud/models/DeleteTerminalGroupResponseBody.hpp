@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The status code that indicates the business processing result. If the call fails, use this code along with the error message for troubleshooting.
+    // The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> message_ {};
-    // The request ID used to trace the call.
+    // The ID of the request, which is used to locate the call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+    // Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
     shared_ptr<bool> success_ {};
   };
 
