@@ -168,9 +168,9 @@ namespace Models
       shared_ptr<Data::Records> records_ {};
       // The name of the table.
       shared_ptr<string> title_ {};
-      // The unit of the timestamp.
+      // The unit of the x-axis. The time is measured in ms.
       shared_ptr<string> XUnit_ {};
-      // The total number of messages.
+      // The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).
       shared_ptr<string> YUnit_ {};
     };
 
@@ -193,9 +193,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<OnsTrendGroupOutputTpsResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+    // The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

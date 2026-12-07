@@ -69,11 +69,11 @@ namespace Models
 
 
     protected:
-      // The ID of the instance that you created.
+      // The ID of the created instance.
       shared_ptr<string> instanceId_ {};
-      // The edition of the instance that you created. Valid value:
+      // The type of the created instance. Valid value:
       // 
-      // *   **1**: Standard Edition instances
+      // - **1**: standard instance
       shared_ptr<int32_t> instanceType_ {};
     };
 
@@ -96,9 +96,9 @@ namespace Models
 
 
   protected:
-    // The result returned.
+    // The data returned.
     shared_ptr<OnsInstanceCreateResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The ID of the request. This ID is unique to each request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

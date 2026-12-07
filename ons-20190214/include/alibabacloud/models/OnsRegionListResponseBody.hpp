@@ -167,7 +167,7 @@ namespace Models
 
   protected:
     shared_ptr<OnsRegionListResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The unique ID of the request. This is a common parameter. Use this ID to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

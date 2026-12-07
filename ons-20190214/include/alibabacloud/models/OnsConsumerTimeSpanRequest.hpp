@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the consumer group whose reset time range you want to query.
+    // The ID of the consumer group to query.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance to which the consumer group belongs.
+    // The instance ID corresponding to the consumer group ID to query.
     shared_ptr<string> instanceId_ {};
-    // The topic to which the consumer group subscribes.
+    // The topic subscribed to by the consumer group to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

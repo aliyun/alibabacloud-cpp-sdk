@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // The ID of the instance to which the topic belongs.
+    // The ID of the instance to which the topic that you want to configure belongs.
     shared_ptr<string> instanceId_ {};
-    // The read/write mode that you want to configure for the topic. Valid values:
+    // The read and write mode of the topic. Valid values:
     // 
-    // *   **6**: Both read and write operations are allowed.
-    // *   **4**: Write operations are forbidden.
-    // *   **2**: Read operations are forbidden.
+    // - **6**: Both read and write operations are supported.
+    // - **4**: Write operations are prohibited.
+    // - **2**: Read operations are prohibited.
     // 
     // This parameter is required.
     shared_ptr<int32_t> perm_ {};
-    // The name of the topic that you want to manage.
+    // The name of the topic that you want to configure.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

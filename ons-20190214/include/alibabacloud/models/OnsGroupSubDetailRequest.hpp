@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the consumer group that you want to query.
+    // The ID of the group to query.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance to which the consumer group you want to query belongs.
+    // The instance ID to which the group ID to query belongs.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

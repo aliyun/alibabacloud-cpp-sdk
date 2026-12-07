@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the consumer group that you want to delete.
+    // The ID of the consumer group to be deleted.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.
+    // The ID of the instance to which the group to be deleted belongs.
     shared_ptr<string> instanceId_ {};
   };
 

@@ -285,7 +285,7 @@ namespace Models
 
   protected:
     shared_ptr<OnsInstanceInServiceListResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

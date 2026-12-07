@@ -333,12 +333,12 @@ namespace Models
 
 
     protected:
-      // The page number of the returned page.
+      // The current page number.
       shared_ptr<int64_t> currentPage_ {};
-      // The total number of returned pages.
+      // The maximum number of pages in the query result.
       shared_ptr<int64_t> maxPageCount_ {};
       shared_ptr<MsgFoundDo::MsgFoundList> msgFoundList_ {};
-      // The ID of the query task. The first time you call this operation to query the dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is returned. You can use the task ID to query the details of dead-letter messages on other returned pages.
+      // The ID of the query task returned when the query is created for the first time. This ID is used to retrieve subsequent messages.
       shared_ptr<string> taskId_ {};
     };
 
@@ -361,9 +361,9 @@ namespace Models
 
 
   protected:
-    // The information about dead-letter messages that are queried.
+    // The query result.
     shared_ptr<OnsDLQMessagePageQueryByGroupIdResponseBody::MsgFoundDo> msgFoundDo_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

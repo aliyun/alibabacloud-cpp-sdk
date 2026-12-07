@@ -94,30 +94,31 @@ namespace Models
 
 
   protected:
-    // The timestamp that indicates the beginning of the time range to query. Unit: milliseconds.
+    // The beginning of the time range to query. This value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beginTime_ {};
-    // The timestamp that indicates the end of the time range to query. Unit: milliseconds.
+    // The end of the time range to query. This value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The ID of the consumer group that you want to query.
+    // The ID of the group to query.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance to which the consumer group you want to query belongs.
+    // The ID of the instance to which the group belongs.
     shared_ptr<string> instanceId_ {};
     // The sampling period. Unit: minutes. Valid values: 1, 5, and 10.
     shared_ptr<int64_t> period_ {};
-    // The name of the topic that you want to query.
+    // The name of the topic to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};
-    // The type of information that you want to query. Valid values:
+    // The type of information to query. Valid values:
     // 
-    // *   **0**: the number of messages that are consumed during each sampling period.
-    // *   **1**: the TPS for message consumption during each sampling period.
+    // - **0**: The statistical curve of the total number of consumed messages.
+    // 
+    // - **1**: The statistical curve of the TPS for message consumption.
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

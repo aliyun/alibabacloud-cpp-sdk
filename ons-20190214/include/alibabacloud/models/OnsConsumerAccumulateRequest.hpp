@@ -57,16 +57,17 @@ namespace Models
 
 
   protected:
-    // Specifies whether to query the details of each topic to which the consumer group subscribes. Valid values:
+    // Specifies whether to query the details of each topic. Valid values:
     // 
-    // *   **true**: The details of each topic are queried. You can obtain the details from the **DetailInTopicList** response parameter.
-    // *   **false**: The details of each topic are not queried. This is the default value. If you use this value, the value of the **DetailInTopicList** response parameter is empty.
+    // - **true**: queries the details and returns the details of the **DetailInTopicList** parameter.
+    // 
+    // - **false**: does not query the details. This is the default value. The **DetailInTopicList** parameter is empty.
     shared_ptr<bool> detail_ {};
-    // The ID of the consumer group.
+    // The ID of the consumer group to query.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
   };
 

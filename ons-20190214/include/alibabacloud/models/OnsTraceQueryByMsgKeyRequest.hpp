@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The start of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+    // The beginning of the time range to query. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beginTime_ {};
-    // The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+    // The end of the time range to query. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.
+    // The ID of the instance to which the topic of the message belongs.
     shared_ptr<string> instanceId_ {};
-    // The key of the message that you want to query.
+    // The message key of the message to query.
     // 
     // This parameter is required.
     shared_ptr<string> msgKey_ {};
-    // The topic that contains the message you want to query.
+    // The topic of the message to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

@@ -907,35 +907,37 @@ namespace Models
 
     protected:
       shared_ptr<Data::ConnectionSet> connectionSet_ {};
-      // The consumption mode. Valid values:
+      // The consumption model. Valid values:
       // 
-      // *   **CLUSTERING**: the clustering consumption mode
-      // *   **BROADCASTING**: the broadcasting consumption mode
+      // -  **CLUSTERING**: Clustering consumption mode.
       // 
-      // For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+      // - **BROADCASTING**: Broadcasting consumption mode.
+      // 
+      // For more information about the two subscription modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
       shared_ptr<string> consumeModel_ {};
-      // The TPS for message consumption.
+      // The total consumption TPS.
       shared_ptr<float> consumeTps_ {};
       shared_ptr<Data::ConsumerConnectionInfoList> consumerConnectionInfoList_ {};
-      // The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.
+      // The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.
       shared_ptr<int64_t> delayTime_ {};
       shared_ptr<Data::DetailInTopicList> detailInTopicList_ {};
-      // The ID of the instance
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The most recent point in time when a message was consumed.
+      // The last consumption time.
       // 
-      // The value of this parameter is a UNIX timestamp in milliseconds.
+      // The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastTimestamp_ {};
-      // Indicates whether the consumer group is online.
+      // Indicates whether the client is online.
       shared_ptr<bool> online_ {};
-      // Indicates whether load balancing is performed as expected. Valid values:
+      // Indicates whether client rebalancing is normal. Valid values:
       // 
-      // *   **true**: Load balancing is performed as expected.
-      // *   **false**: Load balancing is not performed as expected.
+      // - **true**: Normal.
+      // 
+      // - **false**: Abnormal.
       shared_ptr<bool> rebalanceOK_ {};
-      // Indicates whether all consumers in the consumer group subscribe to the same topics and tags.
+      // Indicates whether the subscription relationships are consistent.
       shared_ptr<bool> subscriptionSame_ {};
-      // The total number of accumulated messages.
+      // The total number of accumulated messages in the cluster.
       shared_ptr<int64_t> totalDiff_ {};
     };
 
@@ -958,9 +960,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The query results.
     shared_ptr<OnsConsumerStatusResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. Each request ID is unique and active for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

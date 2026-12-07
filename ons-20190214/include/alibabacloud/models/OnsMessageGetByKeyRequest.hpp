@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the instance to which the messages that you want to query belong.
+    // The ID of the instance to which the message belongs.
     shared_ptr<string> instanceId_ {};
-    // The key of the messages that you want to query.
+    // The message key of the message to query.
     // 
     // This parameter is required.
     shared_ptr<string> key_ {};
-    // The topic that contains the messages that you want to query.
+    // The topic of the message to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

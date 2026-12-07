@@ -515,28 +515,30 @@ namespace Models
 
 
     protected:
-      // The point in time when the task was created.
+      // The creation time of the query task.
       shared_ptr<int64_t> createTime_ {};
-      // The ID of the instance
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The ID of the message that is queried.
+      // The message ID that corresponds to the query task.
       shared_ptr<string> msgId_ {};
-      // The key of the message that is queried.
+      // The message key that corresponds to the query task.
       shared_ptr<string> msgKey_ {};
-      // The ID of the task.
+      // The ID of the query task.
       shared_ptr<string> queryId_ {};
-      // The status of the task. Valid values:
+      // The result of the query task. Valid values:
       // 
-      // *   **finish**: The task is complete.
-      // *   **working**: The task is in progress.
-      // *   **removed**: The task is deleted.
+      // - **finish**: The query is complete.
+      // 
+      // - **working**: The query is in progress.
+      // 
+      // - **removed**: The task is deleted.
       shared_ptr<string> status_ {};
-      // The topic in which the message is stored.
+      // The topic of the query task.
       shared_ptr<string> topic_ {};
       shared_ptr<TraceData::TraceList> traceList_ {};
-      // The most recent point in time when the task was updated.
+      // The last update time of the query task.
       shared_ptr<int64_t> updateTime_ {};
-      // The ID of the user who created the task.
+      // The ID of the user who initiated the query.
       shared_ptr<string> userId_ {};
     };
 
@@ -559,9 +561,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The details of the message trace.
+    // The details of the query task results.
     shared_ptr<OnsTraceGetResultResponseBody::TraceData> traceData_ {};
   };
 

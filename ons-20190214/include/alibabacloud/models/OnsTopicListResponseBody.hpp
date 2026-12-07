@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const OnsTopicListResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(Data, data_);
+      DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
     };
     friend void from_json(const Darabonba::Json& j, OnsTopicListResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(Data, data_);
+      DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
     };
     OnsTopicListResponseBody() = default ;
@@ -276,7 +278,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->data_ == nullptr
-        && this->requestId_ == nullptr; };
+        && this->nextToken_ == nullptr && this->requestId_ == nullptr; };
     // data Field Functions 
     bool hasData() const { return this->data_ != nullptr;};
     void deleteData() { this->data_ = nullptr;};
@@ -284,6 +286,13 @@ namespace Models
     inline OnsTopicListResponseBody::Data getData() { DARABONBA_PTR_GET(data_, OnsTopicListResponseBody::Data) };
     inline OnsTopicListResponseBody& setData(const OnsTopicListResponseBody::Data & data) { DARABONBA_PTR_SET_VALUE(data_, data) };
     inline OnsTopicListResponseBody& setData(OnsTopicListResponseBody::Data && data) { DARABONBA_PTR_SET_RVALUE(data_, data) };
+
+
+    // nextToken Field Functions 
+    bool hasNextToken() const { return this->nextToken_ != nullptr;};
+    void deleteNextToken() { this->nextToken_ = nullptr;};
+    inline string getNextToken() const { DARABONBA_PTR_GET_DEFAULT(nextToken_, "") };
+    inline OnsTopicListResponseBody& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
     // requestId Field Functions 
@@ -295,7 +304,9 @@ namespace Models
 
   protected:
     shared_ptr<OnsTopicListResponseBody::Data> data_ {};
-    // The ID of the request. This is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The next token. If this parameter is empty, no next page exists. The client uses this value as the NextToken parameter for the next request.
+    shared_ptr<string> nextToken_ {};
+    // The common parameter. Each request ID is a unique parameter that remains active for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -165,16 +165,17 @@ namespace Models
 
 
     protected:
-      // The ID of the consumer group that you want to query.
+      // The ID of the group to query.
       shared_ptr<string> groupId_ {};
       // The consumption mode. Valid values:
       // 
-      // *   **CLUSTERING**: the clustering consumption mode
-      // *   **BROADCASTING**: the broadcasting consumption mode
+      // - **CLUSTERING**: Cluster subscription.
       // 
-      // For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+      // - **BROADCASTING**: Broadcast subscription.
+      // 
+      // For more information about consumption modes, see [Cluster consumption and broadcast consumption](https://help.aliyun.com/document_detail/43163.html).
       shared_ptr<string> messageModel_ {};
-      // Indicates whether consumers in the group are online.
+      // Indicates whether the consumer is online.
       shared_ptr<bool> online_ {};
       shared_ptr<Data::SubscriptionDataList> subscriptionDataList_ {};
     };
@@ -198,9 +199,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned Data object.
     shared_ptr<OnsGroupSubDetailResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

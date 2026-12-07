@@ -137,7 +137,7 @@ namespace Models
 
   protected:
     shared_ptr<OnsMessageTraceResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The ID of the request. This is a common parameter. Each request has a unique ID. Use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

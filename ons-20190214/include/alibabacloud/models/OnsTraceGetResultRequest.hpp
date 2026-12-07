@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the instance to which the message you want to query belongs.
+    // The ID of the instance that contains the message you want to query.
     shared_ptr<string> instanceId_ {};
-    // The ID of the task that was created to query the trace of the message.
+    // The ID of the task for which to fetch the message trace query results.
     // 
     // This parameter is required.
     shared_ptr<string> queryId_ {};
-    // The topic to which the message belongs.
+    // The topic of the message you want to query.
     shared_ptr<string> topic_ {};
   };
 

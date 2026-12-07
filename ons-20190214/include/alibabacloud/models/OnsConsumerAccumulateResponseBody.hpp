@@ -203,19 +203,24 @@ namespace Models
 
 
     protected:
-      // The transactions per second (TPS) for message consumption performed by consumers in the group.
+      // The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.
       shared_ptr<float> consumeTps_ {};
-      // The consumption latency.
+      // The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.
+      // 
+      // Unit: milliseconds.
       shared_ptr<int64_t> delayTime_ {};
       shared_ptr<Data::DetailInTopicList> detailInTopicList_ {};
-      // The point in time when the latest message consumed by a consumer in the consumer group was produced.
-      shared_ptr<int64_t> lastTimestamp_ {};
-      // Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:
+      // The production time of the most recently consumed message in the consumer instance group under the group ID.
       // 
-      // *   **true**: The consumer group is online.
-      // *   **false**: The consumer group is offline.
+      // Unit: UNIX timestamp in milliseconds.
+      shared_ptr<int64_t> lastTimestamp_ {};
+      // Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:
+      // 
+      // - **true**: The group ID is online.
+      // 
+      // - **false**: The group ID is offline.
       shared_ptr<bool> online_ {};
-      // The total number of accumulated messages in all topics to which the consumer group subscribes.
+      // The total number of backlogged messages for all topics to which the group ID subscribes.
       shared_ptr<int64_t> totalDiff_ {};
     };
 
@@ -238,9 +243,9 @@ namespace Models
 
 
   protected:
-    // The message accumulation information about topics to which the specified consumer subscribes.
+    // The message consumption backlog of the specified consumer.
     shared_ptr<OnsConsumerAccumulateResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

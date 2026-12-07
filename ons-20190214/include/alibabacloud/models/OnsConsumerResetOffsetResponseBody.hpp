@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The request ID. This is a common parameter. Each request has a unique ID that can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

@@ -78,19 +78,19 @@ namespace Models
 
 
     protected:
-      // The point in time when the latest message is ready in the topic. If no message exists in the topic, the return value of this parameter is 0.
+      // The ready time of the latest message in the current topic. If no messages exist in the topic, the value of this parameter is 0.
       // 
       // The value of this parameter is a UNIX timestamp in milliseconds.
       // 
-      // For information about the definition of ready messages and ready time, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+      // For more information about ready messages and ready time, see [Glossary](https://help.aliyun.com/document_detail/29533.html).
       shared_ptr<int64_t> lastTimeStamp_ {};
-      // Indicates the operations that you can perform on the topic. Valid values:
+      // The permission code. Valid values:
       // 
-      // *   **2**: You can publish messages to the topic.
-      // *   **4**: You can subscribe to the topic.
-      // *   **6**: You can publish messages to and subscribe to the topic.
+      // - **2**: Publishing is allowed.
+      // - **4**: Subscribing is allowed.
+      // - **6**: Publishing and subscribing are allowed.
       shared_ptr<int32_t> perm_ {};
-      // The total number of messages in all partitions of the topic.
+      // The total number of messages in all partitions of the current topic.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -113,9 +113,9 @@ namespace Models
 
 
   protected:
-    // The data structure of the queried topic.
+    // The data structure that stores the queried topic information.
     shared_ptr<OnsTopicStatusResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The request ID. This is a common parameter. Each request ID is unique and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

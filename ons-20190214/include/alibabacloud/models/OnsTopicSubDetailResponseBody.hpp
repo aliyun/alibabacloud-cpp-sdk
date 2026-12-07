@@ -168,7 +168,7 @@ namespace Models
 
     protected:
       shared_ptr<Data::SubscriptionDataList> subscriptionDataList_ {};
-      // The topic name.
+      // The name of the topic.
       shared_ptr<string> topic_ {};
     };
 
@@ -191,9 +191,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The data object.
     shared_ptr<OnsTopicSubDetailResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the query task. You can call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation to query the details of the message trace based on the task ID.
+    // The ID of the query task. You must call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation with this task ID to obtain the detailed results.
     shared_ptr<string> queryId_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

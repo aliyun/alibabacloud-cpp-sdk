@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The ID of the ApsaraMQ for RocketMQ Instance.
+    // The ID of the ApsaraMQ for RocketMQ instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The ID of the message that you want to query.
+    // The ID of the message to query. This is the message ID.
     // 
     // This parameter is required.
     shared_ptr<string> msgId_ {};
-    // The name of the topic in which the message you want to query is stored.
+    // The topic of the message to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

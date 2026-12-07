@@ -113,17 +113,21 @@ namespace Models
 
 
       protected:
-        // The name of the attribute. Valid values:
+        // The message attribute. Valid values:
         // 
-        // *   **TRACE_ON**: indicates whether the trace of the message exists.
-        // *   **MSG_REGION**: The region ID of the instance to which the topic belongs.
-        // *   **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
-        // *   **__BORNHOST**: The IP address of the producer client.
-        // *   **UNIQ_KEY**: The ID of the message.
+        // - **TRACE_ON**: Indicates whether a message trace exists.
         // 
-        // For information about the terms that are used in ApsaraMQ for RocketMQ, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+        // - **MSG_REGION**: The region ID of the instance that contains the message topic.
+        // 
+        // - **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
+        // 
+        // - **__BORNHOST**: The IP address of the producer client.
+        // 
+        // - **UNIQ_KEY**: The unique identifier of the message. This is the message ID.
+        // 
+        // For more information, see [Terms](https://help.aliyun.com/document_detail/29533.html).
         shared_ptr<string> name_ {};
-        // The value of the attribute.
+        // The value of the message attribute.
         shared_ptr<string> value_ {};
       };
 
@@ -225,29 +229,29 @@ namespace Models
 
 
     protected:
-      // The string that is obtained after the message body is encrypted by using the Base 64 algorithm.
+      // The message body, which is a Base64-encoded string.
       shared_ptr<string> body_ {};
       // The cyclic redundancy check (CRC) value of the message body.
       shared_ptr<int32_t> bodyCRC_ {};
-      // The information about the message body.
+      // The content of the message body.
       shared_ptr<string> bodyStr_ {};
-      // The producer instance that generated the message.
+      // The client instance that generated the message.
       shared_ptr<string> bornHost_ {};
-      // The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+      // The UNIX timestamp when the message was generated. Unit: milliseconds.
       shared_ptr<int64_t> bornTimestamp_ {};
-      // The ID of the ApsaraMQ for RocketMQ Instance.
+      // The ID of the ApsaraMQ for RocketMQ instance.
       shared_ptr<string> instanceId_ {};
-      // The ID of the message.
+      // The message ID.
       shared_ptr<string> msgId_ {};
-      // The attributes of the message.
+      // The list of message attributes.
       shared_ptr<vector<Data::PropertyList>> propertyList_ {};
-      // The number of retries that ApsaraMQ for RocketMQ performed to send the message to consumers.
+      // The number of times the message consumption is retried.
       shared_ptr<int32_t> reconsumeTimes_ {};
-      // The ApsaraMQ for RocketMQ broker that stores the message.
+      // The server instance where the message is stored.
       shared_ptr<string> storeHost_ {};
       // The size of the message. Unit: KB.
       shared_ptr<int32_t> storeSize_ {};
-      // The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+      // The UNIX timestamp when the message was stored on the server-side. Unit: milliseconds.
       shared_ptr<int64_t> storeTimestamp_ {};
       // The topic to which the message belongs.
       shared_ptr<string> topic_ {};
@@ -272,9 +276,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The query result.
     shared_ptr<OnsMessageDetailResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // A common parameter. The ID of the request. Each request has a unique ID. Use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

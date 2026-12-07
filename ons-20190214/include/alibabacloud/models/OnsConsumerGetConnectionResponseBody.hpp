@@ -168,6 +168,9 @@ namespace Models
 
     protected:
       shared_ptr<Data::ConnectionList> connectionList_ {};
+      // The consumption mode. Valid values:
+      // - CLUSTERING: clustered consumption.
+      // - BROADCASTING: broadcast consumption.
       shared_ptr<string> messageModel_ {};
     };
 
@@ -190,9 +193,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data structure.
     shared_ptr<OnsConsumerGetConnectionResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

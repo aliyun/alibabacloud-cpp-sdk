@@ -229,26 +229,26 @@ namespace Models
 
 
     protected:
-      // The cyclic redundancy check (CRC) value of the message body.
+      // The CRC checksum of the message body.
       shared_ptr<int32_t> bodyCRC_ {};
-      // The producer instance that generated the message.
+      // The producer instance that generates the message.
       shared_ptr<string> bornHost_ {};
-      // The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+      // The timestamp when the message is generated. Unit: milliseconds.
       shared_ptr<int64_t> bornTimestamp_ {};
-      // The ID of the instance
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The ID of the dead-letter message.
+      // The message ID.
       shared_ptr<string> msgId_ {};
       shared_ptr<Data::PropertyList> propertyList_ {};
-      // The number of retries that were performed to send the message to consumers.
+      // The number of times the message is retried for consumption.
       shared_ptr<int32_t> reconsumeTimes_ {};
-      // The ApsaraMQ for RocketMQ broker that stores the message.
+      // The server instance that stores the message.
       shared_ptr<string> storeHost_ {};
       // The size of the message. Unit: KB.
       shared_ptr<int32_t> storeSize_ {};
-      // The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+      // The timestamp when the message is stored on the server. Unit: milliseconds.
       shared_ptr<int64_t> storeTimestamp_ {};
-      // The topic to which the message belongs.
+      // The topic of the message.
       shared_ptr<string> topic_ {};
     };
 
@@ -271,9 +271,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The query result.
     shared_ptr<OnsDLQMessageGetByIdResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID.
+    // The common parameter. The request ID is unique for each request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the instance that contains the topic you want to query.
+    // The instance ID corresponding to the topic to query.
     shared_ptr<string> instanceId_ {};
-    // The name of the topic that you want to query.
+    // The name of the topic to query.
     // 
     // This parameter is required.
     shared_ptr<string> topic_ {};

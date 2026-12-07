@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the consumer group in which you want to query dead-letter messages.
+    // The ID of the consumer group.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance in which the dead-letter message you want to query resides.
+    // The ID of the instance corresponding to the message to be queried.
     shared_ptr<string> instanceId_ {};
-    // The ID of the dead-letter message that you want to send to a consumer group for consumption.
+    // The ID of the message.
     // 
     // This parameter is required.
     shared_ptr<string> msgId_ {};

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the order.
+    // The order ID.
     shared_ptr<string> orderId_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The common parameter. Each request has a unique ID, which is active for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

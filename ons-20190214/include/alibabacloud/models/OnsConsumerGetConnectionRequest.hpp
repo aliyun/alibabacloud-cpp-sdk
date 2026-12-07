@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the consumer group whose client connection status you want to query.
+    // The ID of the group.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The ID of the instance to which the consumer group belongs.
+    // The instance ID corresponding to the group ID.
     shared_ptr<string> instanceId_ {};
   };
 

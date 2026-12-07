@@ -96,15 +96,15 @@ namespace Models
 
 
     protected:
-      // The most recent point in time when a message in the topic was consumed by the customer group.
+      // The latest time when the current consumer group consumed messages from the topic.
       shared_ptr<int64_t> consumeTimeStamp_ {};
-      // The ID of the instance to which the consumer group belongs.
+      // The instance ID corresponding to the consumer group ID to query.
       shared_ptr<string> instanceId_ {};
-      // The point in time when the most recently stored message was published to the topic.
+      // The production time of the latest message currently stored in the topic.
       shared_ptr<int64_t> maxTimeStamp_ {};
-      // The point in time when the earliest stored message was published to the topic.
+      // The production time of the earliest message currently stored in the topic.
       shared_ptr<int64_t> minTimeStamp_ {};
-      // The name of the topic that you want to query.
+      // The topic to query.
       shared_ptr<string> topic_ {};
     };
 
@@ -127,9 +127,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The query result.
     shared_ptr<OnsConsumerTimeSpanResponseBody::Data> data_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+    // The request ID. This is a common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 
