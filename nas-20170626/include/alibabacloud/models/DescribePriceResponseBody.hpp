@@ -470,7 +470,7 @@ namespace Models
 
 
     protected:
-      // The order price information.
+      // The order pricing information.
       shared_ptr<Price::Order> order_ {};
       shared_ptr<Price::Rules> rules_ {};
     };
@@ -494,7 +494,7 @@ namespace Models
 
 
   protected:
-    // The price information, including the order price, commodity details, and discount rules.
+    // The pricing information, including the order price, commodity details, and discount rules.
     shared_ptr<DescribePriceResponseBody::Price> price_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

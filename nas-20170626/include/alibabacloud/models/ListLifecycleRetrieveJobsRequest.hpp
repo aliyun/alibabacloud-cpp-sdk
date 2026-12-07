@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The file system ID.
+    // The ID of the file system.
     shared_ptr<string> fileSystemId_ {};
-    // The page number of the list.
+    // The page number.
     // 
-    // Start value (default value): 1.
+    // Starting value (default value): 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of data retrieval tasks on each page.
+    // The number of data retrieval tasks per page.
     // 
     // Valid values: 1 to 100.
     // 
@@ -93,10 +93,11 @@ namespace Models
     // - completed: Completed.
     // - failed: Failed.
     shared_ptr<string> status_ {};
-    // The storage class. Valid values:
+    // The tiered storage type. Valid values:
     // - InfrequentAccess: IA storage class.
     // - Archive: Archive storage class.
-    // > If StorageType is not specified, data retrieval tasks of all storage classes are returned.
+    // 
+    // > If StorageType is not specified, data retrieval tasks of all storage types are returned.
     shared_ptr<string> storageType_ {};
   };
 

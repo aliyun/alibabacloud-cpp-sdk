@@ -146,15 +146,15 @@ namespace Models
       // 
       // The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
       shared_ptr<string> createTime_ {};
-      // The total number of files read by the data retrieval task.
+      // The total number of files read during the execution of the data retrieval task.
       shared_ptr<int64_t> discoveredFileCount_ {};
-      // The file system ID.
+      // The ID of the file system.
       shared_ptr<string> fileSystemId_ {};
-      // The data retrieval task ID.
+      // The ID of the data retrieval task.
       shared_ptr<string> jobId_ {};
-      // The execution paths of the data retrieval task.
+      // The execution paths specified for the retrieval task.
       shared_ptr<vector<string>> paths_ {};
-      // The number of files successfully retrieved by the data retrieval task.
+      // The number of files successfully retrieved during the execution of the data retrieval task.
       shared_ptr<int64_t> retrievedFileCount_ {};
       // The status of the data retrieval task. Valid values:
       // - active: Running.
@@ -162,11 +162,11 @@ namespace Models
       // - completed: Completed.
       // - failed: Failed.
       shared_ptr<string> status_ {};
-      // The storage class. Valid values:
+      // The tiered storage type. Valid values:
       // - InfrequentAccess: IA storage class.
       // - Archive: Archive storage class.
       shared_ptr<string> storageType_ {};
-      // The time when the task was last updated.
+      // The time when the task was updated.
       // 
       // The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
       shared_ptr<string> updateTime_ {};
@@ -214,9 +214,9 @@ namespace Models
   protected:
     // The collection of data retrieval task information.
     shared_ptr<vector<ListLifecycleRetrieveJobsResponseBody::LifecycleRetrieveJobs>> lifecycleRetrieveJobs_ {};
-    // The page number of the list.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of data retrieval tasks on each page.
+    // The number of data retrieval tasks per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

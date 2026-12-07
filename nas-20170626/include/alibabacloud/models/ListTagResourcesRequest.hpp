@@ -78,18 +78,17 @@ namespace Models
       // 
       // Limits:
       // 
-      // - It cannot be empty or an empty string. 
-      // - It can be up to 128 characters in length.
-      // - It cannot start with `aliyun` or `acs:`.
-      // - It cannot contain `http://` or `https://`.
+      // - The key cannot be empty or an empty string. 
+      // - The key can be up to 128 characters in length.
+      // - The key cannot start with `aliyun` or `acs:`.
+      // - The key cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value.
       // 
       // Limits:
       // 
-      // 
-      // - It can be up to 128 characters in length.
-      // - It cannot contain `http://` or `https://`.
+      // - The value can be up to 128 characters in length.
+      // - The value cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -135,12 +134,12 @@ namespace Models
     // The ID of the target resource. Valid values of N: 1 to 50.
     shared_ptr<vector<string>> resourceId_ {};
     // The resource type. Valid values:
-    // - filesystem: file system
-    // - accesspoint: access point
+    // - filesystem: file system.
+    // - accesspoint: access point.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The array of tags. Array length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
+    // The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};
   };
 

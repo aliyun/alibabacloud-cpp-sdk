@@ -82,6 +82,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Packages, packages_);
           DARABONBA_PTR_TO_JSON(ProtocolType, protocolType_);
           DARABONBA_PTR_TO_JSON(QuorumVswId, quorumVswId_);
+          DARABONBA_PTR_TO_JSON(ReadCache, readCache_);
           DARABONBA_PTR_TO_JSON(RedundancyType, redundancyType_);
           DARABONBA_PTR_TO_JSON(RedundancyVSwitchIds, redundancyVSwitchIds_);
           DARABONBA_PTR_TO_JSON(RegionId, regionId_);
@@ -119,6 +120,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Packages, packages_);
           DARABONBA_PTR_FROM_JSON(ProtocolType, protocolType_);
           DARABONBA_PTR_FROM_JSON(QuorumVswId, quorumVswId_);
+          DARABONBA_PTR_FROM_JSON(ReadCache, readCache_);
           DARABONBA_PTR_FROM_JSON(RedundancyType, redundancyType_);
           DARABONBA_PTR_FROM_JSON(RedundancyVSwitchIds, redundancyVSwitchIds_);
           DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
@@ -316,6 +318,58 @@ namespace Models
 
         protected:
           shared_ptr<vector<string>> redundancyVSwitchId_ {};
+        };
+
+        class ReadCache : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ReadCache& obj) { 
+            DARABONBA_PTR_TO_JSON(ReadCacheCapacity, readCacheCapacity_);
+            DARABONBA_PTR_TO_JSON(Status, status_);
+            DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
+          };
+          friend void from_json(const Darabonba::Json& j, ReadCache& obj) { 
+            DARABONBA_PTR_FROM_JSON(ReadCacheCapacity, readCacheCapacity_);
+            DARABONBA_PTR_FROM_JSON(Status, status_);
+            DARABONBA_PTR_FROM_JSON(UpdateTime, updateTime_);
+          };
+          ReadCache() = default ;
+          ReadCache(const ReadCache &) = default ;
+          ReadCache(ReadCache &&) = default ;
+          ReadCache(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ReadCache() = default ;
+          ReadCache& operator=(const ReadCache &) = default ;
+          ReadCache& operator=(ReadCache &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->readCacheCapacity_ == nullptr
+        && this->status_ == nullptr && this->updateTime_ == nullptr; };
+          // readCacheCapacity Field Functions 
+          bool hasReadCacheCapacity() const { return this->readCacheCapacity_ != nullptr;};
+          void deleteReadCacheCapacity() { this->readCacheCapacity_ = nullptr;};
+          inline int64_t getReadCacheCapacity() const { DARABONBA_PTR_GET_DEFAULT(readCacheCapacity_, 0L) };
+          inline ReadCache& setReadCacheCapacity(int64_t readCacheCapacity) { DARABONBA_PTR_SET_VALUE(readCacheCapacity_, readCacheCapacity) };
+
+
+          // status Field Functions 
+          bool hasStatus() const { return this->status_ != nullptr;};
+          void deleteStatus() { this->status_ = nullptr;};
+          inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+          inline ReadCache& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+          // updateTime Field Functions 
+          bool hasUpdateTime() const { return this->updateTime_ != nullptr;};
+          void deleteUpdateTime() { this->updateTime_ = nullptr;};
+          inline string getUpdateTime() const { DARABONBA_PTR_GET_DEFAULT(updateTime_, "") };
+          inline ReadCache& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
+
+
+        protected:
+          shared_ptr<int64_t> readCacheCapacity_ {};
+          shared_ptr<string> status_ {};
+          shared_ptr<string> updateTime_ {};
         };
 
         class Packages : public Darabonba::Model {
@@ -914,9 +968,9 @@ namespace Models
         && this->createTime_ == nullptr && this->description_ == nullptr && this->encryptType_ == nullptr && this->expiredTime_ == nullptr && this->fileSystemId_ == nullptr
         && this->fileSystemType_ == nullptr && this->KMSKeyId_ == nullptr && this->ldap_ == nullptr && this->meteredArchiveSize_ == nullptr && this->meteredIASize_ == nullptr
         && this->meteredSize_ == nullptr && this->mountTargets_ == nullptr && this->options_ == nullptr && this->packages_ == nullptr && this->protocolType_ == nullptr
-        && this->quorumVswId_ == nullptr && this->redundancyType_ == nullptr && this->redundancyVSwitchIds_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->status_ == nullptr && this->storageType_ == nullptr && this->supportedFeatures_ == nullptr && this->tags_ == nullptr && this->version_ == nullptr
-        && this->vpcId_ == nullptr && this->vscTarget_ == nullptr && this->vswIds_ == nullptr && this->zoneId_ == nullptr; };
+        && this->quorumVswId_ == nullptr && this->readCache_ == nullptr && this->redundancyType_ == nullptr && this->redundancyVSwitchIds_ == nullptr && this->regionId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->storageType_ == nullptr && this->supportedFeatures_ == nullptr && this->tags_ == nullptr
+        && this->version_ == nullptr && this->vpcId_ == nullptr && this->vscTarget_ == nullptr && this->vswIds_ == nullptr && this->zoneId_ == nullptr; };
         // accessPointCount Field Functions 
         bool hasAccessPointCount() const { return this->accessPointCount_ != nullptr;};
         void deleteAccessPointCount() { this->accessPointCount_ = nullptr;};
@@ -1081,6 +1135,15 @@ namespace Models
         inline FileSystem& setQuorumVswId(string quorumVswId) { DARABONBA_PTR_SET_VALUE(quorumVswId_, quorumVswId) };
 
 
+        // readCache Field Functions 
+        bool hasReadCache() const { return this->readCache_ != nullptr;};
+        void deleteReadCache() { this->readCache_ = nullptr;};
+        inline const FileSystem::ReadCache & getReadCache() const { DARABONBA_PTR_GET_CONST(readCache_, FileSystem::ReadCache) };
+        inline FileSystem::ReadCache getReadCache() { DARABONBA_PTR_GET(readCache_, FileSystem::ReadCache) };
+        inline FileSystem& setReadCache(const FileSystem::ReadCache & readCache) { DARABONBA_PTR_SET_VALUE(readCache_, readCache) };
+        inline FileSystem& setReadCache(FileSystem::ReadCache && readCache) { DARABONBA_PTR_SET_RVALUE(readCache_, readCache) };
+
+
         // redundancyType Field Functions 
         bool hasRedundancyType() const { return this->redundancyType_ != nullptr;};
         void deleteRedundancyType() { this->redundancyType_ = nullptr;};
@@ -1203,6 +1266,7 @@ namespace Models
         shared_ptr<FileSystem::Packages> packages_ {};
         shared_ptr<string> protocolType_ {};
         shared_ptr<string> quorumVswId_ {};
+        shared_ptr<FileSystem::ReadCache> readCache_ {};
         shared_ptr<string> redundancyType_ {};
         shared_ptr<FileSystem::RedundancyVSwitchIds> redundancyVSwitchIds_ {};
         shared_ptr<string> regionId_ {};
@@ -1275,7 +1339,7 @@ namespace Models
     shared_ptr<DescribeFileSystemsResponseBody::FileSystems> fileSystems_ {};
     // The page number of the file system list.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of file systems on each page.
+    // The number of file systems per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

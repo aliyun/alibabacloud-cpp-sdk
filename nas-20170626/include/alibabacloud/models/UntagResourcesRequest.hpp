@@ -71,14 +71,15 @@ namespace Models
 
 
   protected:
-    // Specifies whether to unbind all tags from the target file system.
+    // Specifies whether to remove all tags from the target file system.
     // 
-    // This parameter takes effect when TagKey.N is empty.
+    // This parameter takes effect only when TagKey.N is empty.
     // 
     // Valid values:
     // 
-    // - true: Unbinds all tags from the target file system. If a file system has no tags, no processing is performed and success is returned directly.
-    // - false (default): Does not perform the operation and returns success directly.
+    // - true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.
+    // - false: Does not execute the operation and directly returns a success response.
+    // Default value: false.
     shared_ptr<bool> all_ {};
     // The list of resource IDs.
     // 
@@ -94,7 +95,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of tag keys of the resource. You can enter up to 20 tag keys.
+    // The list of tag keys of the resource. You can specify up to 20 tag keys.
     shared_ptr<vector<string>> tagKey_ {};
   };
 

@@ -77,9 +77,9 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @deprecated OpenAPI AddClientToBlackList is deprecated
  *
- * @summary Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+ * @summary Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
  *
- * @description This operation supports only CPFS parallel file systems.
+ * @description This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
  *
  * @param request AddClientToBlackListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -124,9 +124,9 @@ AddClientToBlackListResponse Client::addClientToBlackListWithOptions(const AddCl
 /**
  * @deprecated OpenAPI AddClientToBlackList is deprecated
  *
- * @summary Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+ * @summary Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
  *
- * @description This operation supports only CPFS parallel file systems.
+ * @description This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
  *
  * @param request AddClientToBlackListRequest
  * @return AddClientToBlackListResponse
@@ -799,7 +799,7 @@ CancelFilesetQuotaResponse Client::cancelFilesetQuota(const CancelFilesetQuotaRe
 /**
  * @summary Cancels a data retrieval task that is in the active state.
  *
- * @description This feature is supported only by General-purpose NAS file systems.
+ * @description Only general-purpose NAS file systems support this feature.
  *
  * @param request CancelLifecycleRetrieveJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -808,6 +808,10 @@ CancelFilesetQuotaResponse Client::cancelFilesetQuota(const CancelFilesetQuotaRe
 CancelLifecycleRetrieveJobResponse Client::cancelLifecycleRetrieveJobWithOptions(const CancelLifecycleRetrieveJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasFileSystemId()) {
+    query["FileSystemId"] = request.getFileSystemId();
+  }
+
   if (!!request.hasJobId()) {
     query["JobId"] = request.getJobId();
   }
@@ -832,7 +836,7 @@ CancelLifecycleRetrieveJobResponse Client::cancelLifecycleRetrieveJobWithOptions
 /**
  * @summary Cancels a data retrieval task that is in the active state.
  *
- * @description This feature is supported only by General-purpose NAS file systems.
+ * @description Only general-purpose NAS file systems support this feature.
  *
  * @param request CancelLifecycleRetrieveJobRequest
  * @return CancelLifecycleRetrieveJobResponse
@@ -2043,12 +2047,12 @@ CreateFileResponse Client::createFile(const CreateFileRequest &request) {
  *
  * @description <props="china">
  * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
- * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
- * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+ * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+ * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
  * <props="intl">
  * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
- * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
- * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+ * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+ * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
  *
  * @param request CreateFileSystemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2103,6 +2107,10 @@ CreateFileSystemResponse Client::createFileSystemWithOptions(const CreateFileSys
 
   if (!!request.hasProtocolType()) {
     query["ProtocolType"] = request.getProtocolType();
+  }
+
+  if (!!request.hasReadCacheCapacity()) {
+    query["ReadCacheCapacity"] = request.getReadCacheCapacity();
   }
 
   if (!!request.hasRedundancyType()) {
@@ -2163,12 +2171,12 @@ CreateFileSystemResponse Client::createFileSystemWithOptions(const CreateFileSys
  *
  * @description <props="china">
  * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
- * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
- * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+ * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+ * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
  * <props="intl">
  * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
- * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
- * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+ * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+ * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
  *
  * @param request CreateFileSystemRequest
  * @return CreateFileSystemResponse
@@ -5437,7 +5445,7 @@ DescribeNfsAclResponse Client::describeNfsAcl(const DescribeNfsAclRequest &reque
  *
  * @description Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
  * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
- * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+ * The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
  *
  * @param request DescribePriceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5478,6 +5486,10 @@ DescribePriceResponse Client::describePriceWithOptions(const DescribePriceReques
     query["ProtocolType"] = request.getProtocolType();
   }
 
+  if (!!request.hasReadCacheCapacity()) {
+    query["ReadCacheCapacity"] = request.getReadCacheCapacity();
+  }
+
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
   }
@@ -5512,7 +5524,7 @@ DescribePriceResponse Client::describePriceWithOptions(const DescribePriceReques
  *
  * @description Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
  * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
- * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+ * The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
  *
  * @param request DescribePriceRequest
  * @return DescribePriceResponse
@@ -8488,6 +8500,10 @@ ResetFileSystemResponse Client::resetFileSystem(const ResetFileSystemRequest &re
 RetryLifecycleRetrieveJobResponse Client::retryLifecycleRetrieveJobWithOptions(const RetryLifecycleRetrieveJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasFileSystemId()) {
+    query["FileSystemId"] = request.getFileSystemId();
+  }
+
   if (!!request.hasJobId()) {
     query["JobId"] = request.getJobId();
   }
@@ -9043,7 +9059,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Deletes specified resource tags.
+ * @summary Deletes the specified resource tags.
  *
  * @param request UntagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9086,7 +9102,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Deletes specified resource tags.
+ * @summary Deletes the specified resource tags.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
@@ -9209,10 +9225,10 @@ UpdateRecycleBinAttributeResponse Client::updateRecycleBinAttribute(const Update
 }
 
 /**
- * @summary Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+ * @summary Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
  *
- * @description - Only Extreme NAS file systems and CPFS file systems can be scaled up.
- * - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+ * @description - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
+ * - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
  *
  * @param request UpgradeFileSystemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9237,6 +9253,10 @@ UpgradeFileSystemResponse Client::upgradeFileSystemWithOptions(const UpgradeFile
     query["FileSystemId"] = request.getFileSystemId();
   }
 
+  if (!!request.hasReadCacheCapacity()) {
+    query["ReadCacheCapacity"] = request.getReadCacheCapacity();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -9255,10 +9275,10 @@ UpgradeFileSystemResponse Client::upgradeFileSystemWithOptions(const UpgradeFile
 }
 
 /**
- * @summary Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+ * @summary Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
  *
- * @description - Only Extreme NAS file systems and CPFS file systems can be scaled up.
- * - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+ * @description - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
+ * - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
  *
  * @param request UpgradeFileSystemRequest
  * @return UpgradeFileSystemResponse

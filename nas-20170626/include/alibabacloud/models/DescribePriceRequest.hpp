@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FileSystemType, fileSystemType_);
       DARABONBA_PTR_TO_JSON(HpnZone, hpnZone_);
       DARABONBA_PTR_TO_JSON(ProtocolType, protocolType_);
+      DARABONBA_PTR_TO_JSON(ReadCacheCapacity, readCacheCapacity_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(StorageType, storageType_);
       DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FileSystemType, fileSystemType_);
       DARABONBA_PTR_FROM_JSON(HpnZone, hpnZone_);
       DARABONBA_PTR_FROM_JSON(ProtocolType, protocolType_);
+      DARABONBA_PTR_FROM_JSON(ReadCacheCapacity, readCacheCapacity_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
       DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->capacity_ == nullptr
         && this->dryRun_ == nullptr && this->enableLifecycleRules_ == nullptr && this->enableRecycleBin_ == nullptr && this->encryptType_ == nullptr && this->fileSystemType_ == nullptr
-        && this->hpnZone_ == nullptr && this->protocolType_ == nullptr && this->regionId_ == nullptr && this->storageType_ == nullptr && this->zoneId_ == nullptr; };
+        && this->hpnZone_ == nullptr && this->protocolType_ == nullptr && this->readCacheCapacity_ == nullptr && this->regionId_ == nullptr && this->storageType_ == nullptr
+        && this->zoneId_ == nullptr; };
     // capacity Field Functions 
     bool hasCapacity() const { return this->capacity_ != nullptr;};
     void deleteCapacity() { this->capacity_ = nullptr;};
@@ -108,6 +111,13 @@ namespace Models
     inline DescribePriceRequest& setProtocolType(string protocolType) { DARABONBA_PTR_SET_VALUE(protocolType_, protocolType) };
 
 
+    // readCacheCapacity Field Functions 
+    bool hasReadCacheCapacity() const { return this->readCacheCapacity_ != nullptr;};
+    void deleteReadCacheCapacity() { this->readCacheCapacity_ = nullptr;};
+    inline int64_t getReadCacheCapacity() const { DARABONBA_PTR_GET_DEFAULT(readCacheCapacity_, 0L) };
+    inline DescribePriceRequest& setReadCacheCapacity(int64_t readCacheCapacity) { DARABONBA_PTR_SET_VALUE(readCacheCapacity_, readCacheCapacity) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -132,17 +142,17 @@ namespace Models
   protected:
     // The capacity of the file system. Unit: GiB. The value must be a positive integer and meet the capacity constraints (minimum, maximum, and step size) of the corresponding StorageType.
     // 
-    // The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10,240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
+    // The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
     // 
     // This parameter is required.
     shared_ptr<int64_t> capacity_ {};
     // Specifies whether to perform a trial calculation (lightweight price inquiry). Valid values:
-    // - true: Trial calculation mode. Only returns the display price for estimation. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
-    // - false (default): Order inquiry mode. The pricing result is completely consistent with the order placement process, and returns the billing module details and discount rules.
+    // - true: Trial calculation mode. Only the display price is returned as an estimated bill. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
+    // - false (default): Order price inquiry mode. The pricing result is completely consistent with the order placement process, and the billing module details and discount rules are returned.
     // 
     // Neither mode verifies inventory.
     shared_ptr<bool> dryRun_ {};
-    // Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity General-purpose NAS.
+    // Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity NAS.
     shared_ptr<bool> enableLifecycleRules_ {};
     // Specifies whether to enable the recycle bin feature. Default value: false.
     shared_ptr<bool> enableRecycleBin_ {};
@@ -169,6 +179,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> protocolType_ {};
+    // The read cache capacity.
+    shared_ptr<int64_t> readCacheCapacity_ {};
     // The region ID.
     // 
     // You can call DescribeRegions to query the most recent region list.
@@ -179,7 +191,7 @@ namespace Models
     // - If FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and AgenticFS.
     // - If FileSystemType is set to extreme, valid values are Standard and Advanced.
     // - If FileSystemType is set to cpfs, valid values are Standard, Advanced, Economic, and different baseline specifications.
-    // - If FileSystemType is set to bmcpfs, valid values are the storage specifications for CPFS for Lingjun.
+    // - If FileSystemType is set to bmcpfs, valid values are storage specifications for CPFS for Lingjun.
     // 
     // You can call DescribeSpecifications to query the available storage types for the current configurations.
     // 

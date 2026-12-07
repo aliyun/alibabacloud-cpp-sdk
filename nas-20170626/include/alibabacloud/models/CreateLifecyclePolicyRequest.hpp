@@ -91,7 +91,7 @@ namespace Models
       // The attribute of the rule.
       // 
       // Valid values:
-      // - Atime: the access time of the file.
+      // - Atime: The access time of the file.
       shared_ptr<string> attribute_ {};
       // The threshold of the rule.
       // 
@@ -139,12 +139,12 @@ namespace Models
 
     protected:
       // The attribute of the rule. Valid values:
-      // - RetrieveType: the retrieval method.
+      // - RetrieveType: The retrieval method.
       shared_ptr<string> attribute_ {};
       // The threshold of the rule. Valid values:
       // - RetrieveType
-      //     - AfterVisit: supported when LifecyclePolicyType is set to Auto, which indicates best-effort recall on visit.
-      //     - All: supported when LifecyclePolicyType is set to OnDemand, which indicates retrieving all files.
+      //     - AfterVisit: Supported when LifecyclePolicyType is set to Auto. It indicates best-effort recall on visit.
+      //     - All: Supported when LifecyclePolicyType is set to OnDemand. It indicates retrieving all files.
       shared_ptr<string> threshold_ {};
     };
 
@@ -189,7 +189,7 @@ namespace Models
       // The attribute of the rule.
       // 
       // Valid values:
-      // - Atime: the access time of the file.
+      // - Atime: The access time of the file.
       shared_ptr<string> attribute_ {};
       // The threshold of the rule.
       // 
@@ -287,7 +287,7 @@ namespace Models
 
 
   protected:
-    // The file data expiration and deletion rules. You can configure up to 1 rule.
+    // The file data expiration and deletion rules. You can configure up to one rule.
     shared_ptr<vector<CreateLifecyclePolicyRequest::DeleteRules>> deleteRules_ {};
     // The description of the lifecycle policy.
     // 
@@ -304,44 +304,44 @@ namespace Models
     // > This parameter is required for General-purpose NAS, but not required for CPFS for Lingjun.
     shared_ptr<string> lifecyclePolicyName_ {};
     // The policy type.
-    // - Auto (default): automatic execution.
-    // - OnDemand: on-demand execution.
+    // - Auto: Automatically executed. This is the default value.
+    // - OnDemand: Executed on demand.
     shared_ptr<string> lifecyclePolicyType_ {};
     // The management rule associated with the lifecycle management policy. This parameter is supported only by General-purpose NAS.
     // 
     // Valid values:
     // 
-    // - DEFAULT_ATIME_14: files that have not been accessed for 14 days.
-    // - DEFAULT_ATIME_30: files that have not been accessed for 30 days.
-    // - DEFAULT_ATIME_60: files that have not been accessed for 60 days.
-    // - DEFAULT_ATIME_90: files that have not been accessed for 90 days.
-    // - DEFAULT_ATIME_180: files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
-    // >- If an IA storage class policy is already configured for the directory, the time threshold for the archive storage class policy must be longer than that of the IA storage class policy when you configure the archive storage class policy.
+    // - DEFAULT_ATIME_14: Files that have not been accessed for 14 days.
+    // - DEFAULT_ATIME_30: Files that have not been accessed for 30 days.
+    // - DEFAULT_ATIME_60: Files that have not been accessed for 60 days.
+    // - DEFAULT_ATIME_90: Files that have not been accessed for 90 days.
+    // - DEFAULT_ATIME_180: Files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
+    // > - If an IA storage class policy is already configured for the directory, the time specified in the archive policy must be longer than that in the IA storage class policy when you configure an archive policy.
     // > - This parameter is supported only by General-purpose NAS.
     shared_ptr<string> lifecycleRuleName_ {};
     // The absolute path of the directory associated with the lifecycle management policy. This parameter is supported only by General-purpose NAS.
     // 
     // - General-purpose NAS supports associating only a single directory. The path must start with a forward slash (/) and must be an existing path in the mount target.
     // 
-    // > This parameter is supported only by General-purpose NAS. For General-purpose NAS, configure Paths.N to associate multiple directories at the same time.
-    // >- You must specify either Path or Paths, but not both.
+    // > This parameter is supported only by General-purpose NAS. For General-purpose NAS, we recommend that you configure Paths.N to associate multiple directories at the same time.
+    // > - You must specify either Path or Paths, but not both.
     shared_ptr<string> path_ {};
     // The absolute paths of the directories associated with the lifecycle management policy.
     shared_ptr<vector<string>> paths_ {};
-    // The file data retrieval rules. You can configure up to 1 rule.
+    // The file data retrieval rules. You can configure up to one rule.
     // > This parameter is supported only by CPFS for Lingjun file systems.
     // 
-    // > When LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transition rules (TransitRules) and retrieval rules (RetrieveRules).
+    // > If LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transit rules (TransitRules) and retrieval rules (RetrieveRules).
     shared_ptr<vector<CreateLifecyclePolicyRequest::RetrieveRules>> retrieveRules_ {};
-    // The tiered storage type.
+    // The tiered storage class.
     // - InfrequentAccess: IA storage class.
-    // - Archive: archive storage class.
+    // - Archive: Archive storage class.
     // 
     // > General-purpose NAS supports both InfrequentAccess and Archive. CPFS for Lingjun supports only InfrequentAccess.
     // 
     // This parameter is required.
     shared_ptr<string> storageType_ {};
-    // The file data transit rules. You can configure up to 1 rule.
+    // The file data transit rules. You can configure up to one rule.
     // 
     // > This parameter is supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.
     shared_ptr<vector<CreateLifecyclePolicyRequest::TransitRules>> transitRules_ {};

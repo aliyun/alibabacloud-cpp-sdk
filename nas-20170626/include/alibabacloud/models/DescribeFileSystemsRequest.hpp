@@ -87,18 +87,18 @@ namespace Models
       // Limits:
       // 
       // - Valid values of N: 1 to 20.
-      // - The tag key can be up to 128 characters in length.
-      // - The tag key cannot start with `aliyun` or `acs:`.
-      // - The tag key cannot contain `http://` or `https://`.
+      // - Maximum length: 128 characters.
+      // - Cannot start with `aliyun` or `acs:`.
+      // - Cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value.
       // 
       // Limits:
       // 
       // - Valid values of N: 1 to 20.
-      // - The tag value can be up to 128 characters in length.
-      // - The tag value cannot start with `aliyun` or `acs:`.
-      // - The tag value cannot contain `http://` or `https://`.
+      // - Maximum length: 128 characters.
+      // - Cannot start with `aliyun` or `acs:`.
+      // - Cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -164,39 +164,39 @@ namespace Models
 
 
   protected:
-    // The file system ID.
+    // The ID of the file system.
     // - General-purpose NAS: 31a8e4****.
-    // - Extreme NAS: Must start with extreme-, such as extreme-0015****.
-    // - Cloud Parallel File Storage (CPFS) (locally redundant version): Must start with cpfs-, such as cpfs-125487****.
-    // - CPFS SE (zone-redundant version): Must start with cpfsse-, such as cpfsse-022c71b134****.
+    // - Extreme NAS: must start with extreme-, for example, extreme-0015****.
+    // - Cloud Paralleled File System (CPFS) (locally redundant edition): must start with cpfs-, for example, cpfs-125487****.
+    // - CPFS SE (zone-redundant edition): must start with cpfsse-, for example, cpfsse-022c71b134****.
     shared_ptr<string> fileSystemId_ {};
-    // The file system type.
+    // The type of the file system.
     // 
     // Valid values:
     // 
-    // - all (default): queries all types.
+    // - all (default): Queries all types.
     // - standard: General-purpose NAS.
     // - extreme: Extreme NAS.
-    // - cpfs: Cloud Parallel File Storage (CPFS) (locally redundant version).
-    // - cpfsse: CPFS SE (zone-redundant version).
+    // - cpfs: Cloud Parallel File Storage (locally redundant edition).
+    // - cpfsse: Cloud Parallel File Storage SE (zone-redundant edition).
     // 
-    // > To query multiple types, separate them with commas (,).
+    // > To query multiple types, separate them with commas.
     shared_ptr<string> fileSystemType_ {};
     // The page number of the file system list.
     // 
-    // Default value: 1.
+    // Starting value (default): 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of file systems on each page during a paged query.
+    // The number of file systems to return on each page for a paged query.
     // 
-    // Valid values: 1 to 100.
+    // Valid values for paging: 1 to 100.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     // 
     // You can view the resource group ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups?).
     shared_ptr<string> resourceGroupId_ {};
-    // The storage type. Currently, only CPFS for Lingjun specifications are supported for filtered query. Other file system types (FileSystemType) are not supported. The following specifications are supported:
+    // The storage type. Currently, only the specifications of CPFS for Lingjun are supported for a filtered query. Other file system types are not supported. Valid values:
     // - bm_advance_400
     // - bm_advance_400_large
     // - bm_advance_new
@@ -206,13 +206,13 @@ namespace Models
     // - bm_p400_stepsize_1
     // - bm_p400_stepsize_300
     // 
-    // You can specify multiple specifications separated by commas (,). For example: bm_advance_400,bm_advance_new.
+    // You can specify multiple specifications at the same time. Separate multiple specifications with commas. Example: bm_advance_400,bm_advance_new.
     shared_ptr<string> storageType_ {};
-    // The tag information.
+    // The tags.
     shared_ptr<vector<DescribeFileSystemsRequest::Tag>> tag_ {};
-    // The virtual private cloud (VPC) ID.
+    // The ID of the virtual private cloud (VPC).
     // 
-    // The VPC must be the same as the VPC of the Elastic Computing Service (ECS) server to which you want to mount the file system.
+    // The VPC must be the same as that of the Elastic Computing Service (ECS) server to which you want to mount the file system.
     shared_ptr<string> vpcId_ {};
   };
 

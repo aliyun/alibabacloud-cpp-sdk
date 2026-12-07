@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> lifecyclePolicyId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The request status.
+    // The status of the request.
     // 
     // Valid values:
     // 

@@ -64,13 +64,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fileSystemId_ {};
-    // The list of paths of the directories or files to retrieve. You can specify up to 10 paths.
+    // The list of directories or file paths to retrieve. You can specify up to 10 paths.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> paths_ {};
-    // The tiered storage type. Valid values:
-    // - InfrequentAccess (default): IA storage class.
-    // - Archive: Archive storage.
+    // The tiered storage class. Valid values:
+    // - InfrequentAccess: IA storage class.
+    // - Archive: Archive storage class.
+    // Default value: InfrequentAccess.
     shared_ptr<string> storageType_ {};
   };
 

@@ -78,10 +78,10 @@ namespace Models
       // 
       // Limits:
       // 
-      // - Cannot be empty or an empty string. 
-      // - Maximum length: 128 characters.
-      // - Cannot start with `aliyun` or `acs:`.
-      // - Cannot contain `http://` or `https://`.
+      // - It cannot be empty or an empty string. 
+      // - It can be up to 128 characters in length.
+      // - It cannot start with `aliyun` or `acs:`.
+      // - It cannot contain `http://` or `https://`.
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
@@ -89,8 +89,8 @@ namespace Models
       // 
       // Limits:
       // 
-      // - Maximum length: 128 characters.
-      // - Cannot contain `http://` or `https://`.
+      // - It can be up to 128 characters in length.
+      // - It cannot contain `http://` or `https://`.
       // 
       // This parameter is required.
       shared_ptr<string> value_ {};
@@ -133,17 +133,17 @@ namespace Models
   protected:
     // Specifies whether to perform a dry run on the request.
     shared_ptr<bool> dryRun_ {};
-    // The resource ID. Valid values: 1 to 50.
+    // The resource IDs. You can specify 1 to 50 resource IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
     // The resource type. Valid values:
-    // - filesystem: File system.
-    // - accesspoint: Access point.
+    // - filesystem: file system
+    // - accesspoint: access point
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
+    // The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
     // 
     // This parameter is required.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
