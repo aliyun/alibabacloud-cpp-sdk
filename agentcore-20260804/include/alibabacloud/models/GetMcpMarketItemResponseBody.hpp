@@ -208,11 +208,11 @@ namespace Models
       shared_ptr<string> description_ {};
       // The display metadata of the template.
       Darabonba::Json displayMetadata_ {};
-      // The multilingual display content, organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
+      // The multilingual display content organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
       shared_ptr<map<string, DataI18nValue>> i18n_ {};
       // The icon URL of the MCP marketplace template.
       shared_ptr<string> iconUrl_ {};
-      // The number of times the template has been installed.
+      // The template installation count.
       shared_ptr<int64_t> installCount_ {};
       // The MCP marketplace template ID.
       shared_ptr<string> marketItemId_ {};
@@ -224,7 +224,7 @@ namespace Models
       shared_ptr<string> officialTag_ {};
       // The MCP protocol.
       shared_ptr<string> protocol_ {};
-      // The instructions for the MCP marketplace template.
+      // The usage instructions for the MCP marketplace template.
       shared_ptr<string> readme_ {};
       // The schema version of the template.
       shared_ptr<string> schemaVersion_ {};
@@ -289,7 +289,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The request ID, which is used to locate and troubleshoot the request.
+    // The request ID used to locate and troubleshoot requests.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

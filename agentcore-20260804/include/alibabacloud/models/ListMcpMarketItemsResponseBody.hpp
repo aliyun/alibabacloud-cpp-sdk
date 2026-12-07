@@ -231,13 +231,13 @@ namespace Models
       shared_ptr<string> officialTag_ {};
       // The MCP protocol.
       shared_ptr<string> protocol_ {};
-      // The usage instructions for the MCP marketplace template.
+      // The readme of the MCP marketplace template.
       shared_ptr<string> readme_ {};
-      // The template schema version.
+      // The schema version of the template.
       shared_ptr<string> schemaVersion_ {};
-      // The template input schema, represented as a JSON Schema string.
+      // The input schema of the template, represented as a JSON Schema string.
       shared_ptr<string> templateInputSchema_ {};
-      // The MCP marketplace template version.
+      // The version of the MCP marketplace template.
       shared_ptr<string> templateVersion_ {};
     };
 
@@ -316,7 +316,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of query results.
     shared_ptr<vector<ListMcpMarketItemsResponseBody::Items>> items_ {};
-    // The maximum number of records to return for this query.
+    // The maximum number of records to return in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The response message.
     shared_ptr<string> message_ {};
@@ -326,7 +326,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of records that meet the conditions.
+    // The total number of records that match the conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -125,7 +125,7 @@ namespace Models
       protected:
         // The structured identifier for the detection limitation.
         shared_ptr<string> code_ {};
-        // Explains limitations such as UNKNOWN, not executed, or truncated. This excludes credentials and original responses.
+        // The description of limitations such as UNKNOWN, not executed, or truncated. This field does not contain credentials or original responses.
         shared_ptr<string> message_ {};
       };
 
@@ -244,7 +244,7 @@ namespace Models
       protected:
         // The backend MCP protocol policy. Valid values: legacy or modern.
         shared_ptr<string> backendMcpProtocol_ {};
-        // The actual negotiated or selected and verified origin server MCP date version in YYYY-MM-DD format. This is null when not confirmed. It only displays the origin server protocol date metadata. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It does not control backend requests or the external protocol of the gateway.
+        // The origin server MCP date version actually negotiated or selected and verified in this request, in YYYY-MM-DD format. It is null when unconfirmed. It only displays the origin server protocol date metadata. It can be filled in during creation and modified during updates. If omitted during an update, the current value is retained. It does not control backend requests or the external protocol of the gateway.
         shared_ptr<string> originProtocolVersion_ {};
         // The protocol. Valid values: SSE or StreamableHTTP. The modern policy is only combined with StreamableHTTP.
         shared_ptr<string> protocol_ {};
@@ -299,7 +299,7 @@ namespace Models
       protected:
         // The backend MCP protocol policy. Valid values: legacy or modern.
         shared_ptr<string> backendMcpProtocol_ {};
-        // The actual negotiated or selected and verified origin server MCP date version in YYYY-MM-DD format. This is null when not confirmed. It only displays the origin server protocol date metadata. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It does not control backend requests or the external protocol of the gateway.
+        // The origin server MCP date version actually negotiated or selected and verified in this request, in YYYY-MM-DD format. It is null when unconfirmed. It only displays the origin server protocol date metadata. It can be filled in during creation and modified during updates. If omitted during an update, the current value is retained. It does not control backend requests or the external protocol of the gateway.
         shared_ptr<string> originProtocolVersion_ {};
         // The protocol. Valid values: SSE or StreamableHTTP. The modern policy is only combined with StreamableHTTP.
         shared_ptr<string> protocol_ {};
@@ -402,13 +402,13 @@ namespace Models
       protected:
         // The backend MCP protocol policy. Valid values: legacy or modern.
         shared_ptr<string> backendMcpProtocol_ {};
-        // Indicates whether the origin server declares support for this combination. This is empty when there is no declaration evidence.
+        // Indicates whether the origin server declares support for this combination. This field is empty when there is no declaration evidence.
         shared_ptr<bool> declared_ {};
-        // The list of declared versions. It retains only the date versions actually declared by the origin server and does not infer the full set from a single negotiation.
+        // The list of declared versions. It only retains the date versions actually declared by the origin server and does not infer the full set from a single negotiation.
         shared_ptr<vector<string>> declaredVersions_ {};
         // The desensitized origin server or controlled subsequent endpoint. Sensitive query parameters are not returned.
         shared_ptr<string> endpoint_ {};
-        // The negotiated version. For legacy, it is the negotiated version. For modern, it is the selected and verified date version. This is empty when not confirmed.
+        // The actual version used. For legacy, it is the negotiated version. For modern, it is the selected and verified date version. This field is empty when unconfirmed.
         shared_ptr<string> negotiatedVersion_ {};
         // The protocol. Valid values: SSE or StreamableHTTP. The modern policy is only combined with StreamableHTTP.
         shared_ptr<string> protocol_ {};
@@ -465,11 +465,11 @@ namespace Models
 
 
       protected:
-        // The connection status of the target. Valid values: PASSED, FAILED, NOT_RUN, or UNKNOWN. This is judged only based on the actual target connection evidence for this check.
+        // The target connection status. Valid values: PASSED, FAILED, NOT_RUN, or UNKNOWN. It is judged only based on the actual target connection evidence for this request.
         shared_ptr<string> connectionStatus_ {};
-        // The check result of the API definition. Valid values: PASSED, FAILED, or NOT_RUN. The value is NOT_RUN when no OpenAPI specification is available.
+        // The API definition check result. Valid values: PASSED, FAILED, or NOT_RUN. The value is NOT_RUN when no OpenAPI specification is available.
         shared_ptr<string> definitionStatus_ {};
-        // The actual HTTP status code received. This is empty if the request was not executed or no response was received.
+        // The actual HTTP status code received. It is empty if the request was not executed or no response was received.
         shared_ptr<int32_t> httpStatusCode_ {};
       };
 
@@ -538,13 +538,13 @@ namespace Models
 
 
       protected:
-        // Returns only bounded diagnostic codes. The original error body from the origin server is not returned.
+        // The bounded diagnostic code. The original error body from the origin server is not returned.
         shared_ptr<string> code_ {};
-        // The trimmed and redacted diagnostic information. This excludes credentials or original responses.
+        // The trimmed and redacted diagnostic information. This field does not contain credentials or original responses.
         shared_ptr<string> message_ {};
-        // Indicates whether the operation is suitable for retry under a restricted policy. This does not trigger automatic retries.
+        // Specifies whether the operation is suitable for retry under a restricted policy. This field does not trigger automatic retries.
         shared_ptr<bool> retryable_ {};
-        // The error source, which can be MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. This is determined solely based on actual evidence.
+        // The source of the error. Valid values: MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. This value is determined solely based on actual evidence.
         shared_ptr<string> source_ {};
         // The detection or publishing stage where the error occurred.
         shared_ptr<string> stage_ {};
@@ -638,17 +638,17 @@ namespace Models
       protected:
         // The evidence-verified legacy or modern protocol. This field is empty during HTTP interface checks.
         shared_ptr<string> backendMcpProtocol_ {};
-        // Returns only non-sensitive names and excludes internal platform routing or network identities.
+        // The list of non-sensitive header names. Internal platform routing and network identities are excluded.
         shared_ptr<vector<string>> headerNames_ {};
-        // The selected HTTP method for this check. This field is empty for direct connections.
+        // The HTTP method selected for this check. This field is empty for direct connections.
         shared_ptr<string> method_ {};
-        // The redacted summary of the selected HTTP path for this check. This field is empty for direct connections.
+        // The redacted summary of the HTTP path selected for this check. This field is empty for direct connections.
         shared_ptr<string> path_ {};
         // The evidence-verified MCP transport. This field is empty during HTTP interface checks.
         shared_ptr<string> protocol_ {};
-        // The summary of the origin server target for this check. It does not contain sensitive query parameters or credentials.
+        // The summary of the origin server target for this request. It does not contain sensitive query parameters or credentials.
         shared_ptr<string> target_ {};
-        // The origin server check before creation is fixed to false, which does not indicate that the resource is ready.
+        // This field is fixed to false for origin server checks before creation and does not indicate that the resource is ready.
         shared_ptr<bool> viaGateway_ {};
       };
 
@@ -771,27 +771,27 @@ namespace Models
 
 
     protected:
-      // The check coverage. It describes the target, protocol, or HTTP request conditions for this check and does not prove that the formal gateway and other APIs are available.
+      // The check coverage. It describes the target, protocol, or HTTP request conditions for this request and does not prove that the formal gateway and other APIs are available.
       shared_ptr<Data::Coverage> coverage_ {};
-      // Indicates origin server failures. This field is empty upon success. Origin server 401 errors or connection failures are not uniformly mapped to API exceptions.
+      // The origin server diagnostics. This field indicates origin server failures and is empty upon success. Origin 401 errors or connection failures are not uniformly mapped to API exceptions.
       shared_ptr<Data::Error> error_ {};
-      // The HTTP check result. This is returned only for the HTTP type. The definition and actual request status are separated. This is null for direct connections. A 2xx status code only proves the success of this request and does not prove that business functions or other APIs are available.
+      // The HTTP check result. It is only returned for the HTTP type. The definition is separated from the actual request status. It is null for direct connections. A 2xx status code only proves the success of this request and does not prove that business functions or other APIs are available.
       shared_ptr<Data::HttpResult> httpResult_ {};
-      // The declared and actual test results for controlled endpoints of a single origin server. This is an empty array for the HTTP type.
+      // The declared and actual test results for a single origin server controlled endpoint. This is an empty array for the HTTP type.
       shared_ptr<vector<Data::Observations>> observations_ {};
       // The ID used only to correlate desensitized logs. It is not used for queries, authorization, binding MCPs, or reusing check evidence.
       shared_ptr<string> probeId_ {};
       // The observation time in ISO 8601 UTC format.
       shared_ptr<string> probedAt_ {};
-      // The recommended protocol combination. It only includes verified combinations that the platform can access. This is empty when no combinations are available or for the HTTP type.
+      // The recommended protocol combination. It only comes from verified combinations that the platform can access. This field is empty when no combinations are available or for the HTTP type.
       shared_ptr<Data::Recommendation> recommendation_ {};
-      // The combination actually used for tool queries. Specifying this does not mean verification passed. This is empty for the HTTP type.
+      // The combination actually used for tool queries. Filling in this field does not mean verification passed. It is empty for the HTTP type.
       shared_ptr<Data::SelectedConfiguration> selectedConfiguration_ {};
-      // The stage of the check. Valid values: AUTHORIZE, VALIDATE, RATE_LIMIT, NETWORK, NETWORK_CONTEXT, CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, TOOLS_LIST, HTTP_DEFINITION, HTTP_REQUEST, CLEANUP, EXECUTION, or COMPLETE.
+      // The current check stage. Valid values: AUTHORIZE, VALIDATE, RATE_LIMIT, NETWORK, NETWORK_CONTEXT, CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, TOOLS_LIST, HTTP_DEFINITION, HTTP_REQUEST, CLEANUP, EXECUTION, or COMPLETE.
       shared_ptr<string> stage_ {};
-      // The check result of the origin server. Valid values: SUCCESS, PARTIAL, or FAILED. SUCCESS indicates that the protocol check passed but no capabilities were declared or no tools capability exists. A completely empty tool list also passes. PARTIAL indicates that the tool query failed or was truncated. For HTTP, PARTIAL indicates that only the definition was checked or required evidence is unknown.
+      // The check result of the origin server. Valid values: SUCCESS, PARTIAL, or FAILED. SUCCESS indicates that the protocol check passed but no capabilities were declared or the tools capability is missing. A completely empty tool list also passes. PARTIAL indicates that the tool query failed or was truncated. For HTTP, PARTIAL indicates that only the definition was checked or required evidence is unknown.
       shared_ptr<string> status_ {};
-      // The restricted metadata list for this check. Tools are not executed. An empty array is returned if tools are not declared, the list is completely empty, or the type is HTTP. Refer to toolsStatus and toolsComplete for judgment.
+      // The list of restricted metadata for this request. Tools are not executed. An empty array is returned if tools are not declared, the list is completely empty, or it is the HTTP type. Evaluate this together with toolsStatus and toolsComplete.
       shared_ptr<vector<Data::Tools>> tools_ {};
       // Indicates whether the tool list is complete. The value is true for COMPLETE or EMPTY, and false for TRUNCATED. The value is null if not queried, not declared, or failed. Completeness cannot be determined solely by an empty array.
       shared_ptr<bool> toolsComplete_ {};
@@ -848,17 +848,17 @@ namespace Models
 
 
   protected:
-    // The status code of the API operation. SUCCESS indicates that the operation completed normally. For the origin server result, see data.status.
+    // The API status code. SUCCESS indicates that the API completed normally. For the origin server result, see data.status.
     shared_ptr<string> code_ {};
-    // The read-only, one-time, and bounded probe result. It is not persisted and is not associated with subsequently created MCPs.
+    // The read-only, one-time, and bounded probe result. It is not persisted and is not associated with any subsequently created MCP.
     shared_ptr<ProbeMcpOriginResponseBody::Data> data_ {};
     // The HTTP status code of the POP API request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The processing result of the API operation, excluding the original response from the origin server.
+    // The API processing result, which does not include the original response from the origin server.
     shared_ptr<string> message_ {};
     // The ID used to correlate this API call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API operation was processed successfully. This means that authorization, parameter validation, and execution mechanisms completed normally, which does not equate to a successful origin server check.
+    // Indicates whether the API was processed successfully. This indicates that authorization, parameter checks, and execution mechanisms completed normally, but does not mean the origin server check succeeded.
     shared_ptr<bool> success_ {};
   };
 

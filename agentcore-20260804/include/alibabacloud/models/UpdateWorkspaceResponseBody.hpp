@@ -78,11 +78,13 @@ namespace Models
       class NetworkConfiguration : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const NetworkConfiguration& obj) { 
+          DARABONBA_PTR_TO_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_TO_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_TO_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_TO_JSON(vpc, vpc_);
         };
         friend void from_json(const Darabonba::Json& j, NetworkConfiguration& obj) { 
+          DARABONBA_PTR_FROM_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(vpc, vpc_);
@@ -155,8 +157,15 @@ namespace Models
           shared_ptr<string> vpcId_ {};
         };
 
-        virtual bool empty() const override { return this->publicEgressEnabled_ == nullptr
-        && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        virtual bool empty() const override { return this->privateIngressEnabled_ == nullptr
+        && this->publicEgressEnabled_ == nullptr && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        // privateIngressEnabled Field Functions 
+        bool hasPrivateIngressEnabled() const { return this->privateIngressEnabled_ != nullptr;};
+        void deletePrivateIngressEnabled() { this->privateIngressEnabled_ = nullptr;};
+        inline bool getPrivateIngressEnabled() const { DARABONBA_PTR_GET_DEFAULT(privateIngressEnabled_, false) };
+        inline NetworkConfiguration& setPrivateIngressEnabled(bool privateIngressEnabled) { DARABONBA_PTR_SET_VALUE(privateIngressEnabled_, privateIngressEnabled) };
+
+
         // publicEgressEnabled Field Functions 
         bool hasPublicEgressEnabled() const { return this->publicEgressEnabled_ != nullptr;};
         void deletePublicEgressEnabled() { this->publicEgressEnabled_ = nullptr;};
@@ -181,11 +190,13 @@ namespace Models
 
 
       protected:
+        // The configuration value of the private ingress switch.
+        shared_ptr<bool> privateIngressEnabled_ {};
         // Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The VPC network configuration of the user.
+        // The user VPC network configuration.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -258,7 +269,7 @@ namespace Models
 
 
     protected:
-      // The authorization status of OSS storage.
+      // The OSS storage authorization status.
       shared_ptr<string> authorizationStatus_ {};
       // The name of the private OSS bucket.
       shared_ptr<string> bucketName_ {};
@@ -266,7 +277,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The workspace network configuration.
       shared_ptr<Data::NetworkConfiguration> networkConfiguration_ {};
-      // The ID of the region where the workspace resides.
+      // The region ID of the workspace.
       shared_ptr<string> regionId_ {};
       // The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
       shared_ptr<string> status_ {};

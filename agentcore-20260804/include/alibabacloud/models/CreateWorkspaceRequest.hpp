@@ -64,11 +64,13 @@ namespace Models
       class NetworkConfiguration : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const NetworkConfiguration& obj) { 
+          DARABONBA_PTR_TO_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_TO_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_TO_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_TO_JSON(vpc, vpc_);
         };
         friend void from_json(const Darabonba::Json& j, NetworkConfiguration& obj) { 
+          DARABONBA_PTR_FROM_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(vpc, vpc_);
@@ -141,8 +143,15 @@ namespace Models
           shared_ptr<string> vpcId_ {};
         };
 
-        virtual bool empty() const override { return this->publicEgressEnabled_ == nullptr
-        && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        virtual bool empty() const override { return this->privateIngressEnabled_ == nullptr
+        && this->publicEgressEnabled_ == nullptr && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        // privateIngressEnabled Field Functions 
+        bool hasPrivateIngressEnabled() const { return this->privateIngressEnabled_ != nullptr;};
+        void deletePrivateIngressEnabled() { this->privateIngressEnabled_ = nullptr;};
+        inline bool getPrivateIngressEnabled() const { DARABONBA_PTR_GET_DEFAULT(privateIngressEnabled_, false) };
+        inline NetworkConfiguration& setPrivateIngressEnabled(bool privateIngressEnabled) { DARABONBA_PTR_SET_VALUE(privateIngressEnabled_, privateIngressEnabled) };
+
+
         // publicEgressEnabled Field Functions 
         bool hasPublicEgressEnabled() const { return this->publicEgressEnabled_ != nullptr;};
         void deletePublicEgressEnabled() { this->publicEgressEnabled_ = nullptr;};
@@ -167,11 +176,13 @@ namespace Models
 
 
       protected:
-        // Specifies whether to allow public egress access from the platform. Default value: true. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        // Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.
+        shared_ptr<bool> privateIngressEnabled_ {};
+        // Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // Specifies whether to allow public ingress access. Default value: true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set back to true, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.
+        // Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The VPC network configuration of the user.
+        // The user VPC network configuration.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -222,9 +233,9 @@ namespace Models
 
 
     protected:
-      // If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace to which it belongs is determined by the server reverse lookup result, and CmsWorkspace does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. It must match the current account and region, and the associated CMS workspace must be found through reverse lookup. Otherwise, InvalidParameter is returned.
+      // If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.
       shared_ptr<string> agentSpace_ {};
-      // If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The CMS workspace must match the current account and region. Otherwise, InvalidParameter is returned.
+      // If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.
       shared_ptr<string> cmsWorkspace_ {};
       // The name of the workspace.
       // 
@@ -232,9 +243,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The network configuration of the workspace.
       shared_ptr<Body::NetworkConfiguration> networkConfiguration_ {};
-      // The optional JSON string for the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.
+      // The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.
       shared_ptr<string> scanPolicy_ {};
-      // The storage type of the workspace. PLATFORM indicates platform-managed storage. PRIVATE indicates user private OSS storage.
+      // The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.
       shared_ptr<string> storageType_ {};
     };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The network type used for local debugging. INTERNET indicates public network access. INTRANET indicates access over a virtual private cloud (VPC).
+    // The network type used for local debugging. INTERNET indicates public network access, and INTRANET indicates access over a virtual private cloud (VPC).
     // 
     // This parameter is required.
     shared_ptr<string> networkType_ {};

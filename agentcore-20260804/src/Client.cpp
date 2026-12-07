@@ -6,6 +6,7 @@
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
+#include <darabonba/Convert.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
@@ -98,6 +99,76 @@ AddMemoriesResponse Client::addMemories(const string &workspaceId, const string 
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return addMemoriesWithOptions(workspaceId, memoryStoreName, request, headers, runtime);
+}
+
+/**
+ * @summary Deletes multiple agent files or directories.
+ *
+ * @description Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+ *
+ * @param tmpReq BatchDeleteAgentFilesRequest
+ * @param headers BatchDeleteAgentFilesHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchDeleteAgentFilesResponse
+ */
+BatchDeleteAgentFilesResponse Client::batchDeleteAgentFilesWithOptions(const string &workspaceId, const string &agentId, const BatchDeleteAgentFilesRequest &tmpReq, const BatchDeleteAgentFilesHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BatchDeleteAgentFilesShrinkRequest request = BatchDeleteAgentFilesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasIdempotencyKey()) {
+    realHeaders["Idempotency-Key"] = Darabonba::Convert::stringVal(headers.getIdempotencyKey());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "BatchDeleteAgentFiles"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/actions/batch-delete")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchDeleteAgentFilesResponse>();
+}
+
+/**
+ * @summary Deletes multiple agent files or directories.
+ *
+ * @description Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+ *
+ * @param request BatchDeleteAgentFilesRequest
+ * @return BatchDeleteAgentFilesResponse
+ */
+BatchDeleteAgentFilesResponse Client::batchDeleteAgentFiles(const string &workspaceId, const string &agentId, const BatchDeleteAgentFilesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  BatchDeleteAgentFilesHeaders headers = BatchDeleteAgentFilesHeaders();
+  return batchDeleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
 }
 
 /**
@@ -219,9 +290,290 @@ BatchUploadSkillsViaOssResponse Client::batchUploadSkillsViaOss(const string &wo
 }
 
 /**
+ * @summary Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
+ *
+ * @description Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.
+ *
+ * @param tmpReq BatchValidateVirtualMcpToolsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchValidateVirtualMcpToolsResponse
+ */
+BatchValidateVirtualMcpToolsResponse Client::batchValidateVirtualMcpToolsWithOptions(const string &workspaceId, const BatchValidateVirtualMcpToolsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BatchValidateVirtualMcpToolsShrinkRequest request = BatchValidateVirtualMcpToolsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "BatchValidateVirtualMcpTools"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/mcp-servers/virtual-tools/validations")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchValidateVirtualMcpToolsResponse>();
+}
+
+/**
+ * @summary Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
+ *
+ * @description Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.
+ *
+ * @param request BatchValidateVirtualMcpToolsRequest
+ * @return BatchValidateVirtualMcpToolsResponse
+ */
+BatchValidateVirtualMcpToolsResponse Client::batchValidateVirtualMcpTools(const string &workspaceId, const BatchValidateVirtualMcpToolsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return batchValidateVirtualMcpToolsWithOptions(workspaceId, request, headers, runtime);
+}
+
+/**
+ * @summary 申请知识库资产上传地址
+ *
+ * @description 登记资产上传会话，返回 assetId、uploadId 和实际状态；仅有效的 UPLOADING 会话返回限定其 original 对象的限时 PUT 地址。使用 PUT 上传文件二进制，不使用 JSON 或 multipart 包装，本期文件大小为 1 字节至 50 MiB。clientToken 可选；提供时，省略 assetId 将依据租户、工作空间、知识库和 clientToken 稳定派生资产 ID，便于首次响应丢失后的定位。同时省略 assetId 和 clientToken 时，每次请求创建新资产。未提供 clientToken 时按新的上传意图处理，不保证跨请求重试幂等。覆盖已有资产必须设置 overwrite=true；该参数仅授权覆盖，不强制重新导入。提供 clientToken 时，仅对该资产最近一次 Begin 保存的 token 幂等；后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中且规范化请求相同则复用上传会话，参数不同返回 409，包括 sourceETag 不同；token 不命中则按新的上传意图校验和受理，即使该 token 曾用于更早的上传。来源版本去重独立于 clientToken：指定稳定 assetId、overwrite=true 且提供 sourceETag 时，若来源身份及版本、导入参数和有效处理配置均未变化，即使未提供 clientToken，也可复用当前 uploadId 和加工代次；显式提供且命中最近 token 时仍要求完整规范化请求相同。复用有效 UPLOADING 会话时刷新同一对象路径的签名；复用 PENDING、PROCESSING 或 COMPLETED 会话时返回实际状态且不返回上传地址，PENDING 按相同 taskKey 补交调度，来源版本相同不表示处理完成。客户端 token 幂等命中后的失败状态只返回当前状态；新的上传意图遇到 FAILED、上传意图过期或来源、导入参数、有效处理配置变化时创建新的 uploadId、内部对象路径及加工代次。未提供 sourceETag 时不启用来源版本去重，可使用不同 clientToken 或不提供 clientToken，按新的上传意图重新导入；覆盖已有资产仍须 overwrite=true。新结果发布前仍使用旧发布版本。每个会话的原件对象仍必须禁止覆盖，签名头通过 headers 返回。完成 PUT 上传后，使用返回的 assetId 和 uploadId 调用 CompleteAssetUpload。携带 sourceETag 的 Begin 命中当前上传目标时，PENDING 会按相同 taskKey 补交调度，返回 PENDING、PROCESSING 或 COMPLETED 后无需再次上传或确认；显式提供相同 clientToken 且未传 sourceETag 的 PENDING 重放仍须重试 CompleteAssetUpload，以恢复受理结果未知的调度。
+ *
+ * @param tmpReq BeginAssetUploadRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BeginAssetUploadResponse
+ */
+BeginAssetUploadResponse Client::beginAssetUploadWithOptions(const string &workspaceId, const string &knowledgeBaseId, const BeginAssetUploadRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BeginAssetUploadShrinkRequest request = BeginAssetUploadShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "BeginAssetUpload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/begin-upload")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BeginAssetUploadResponse>();
+}
+
+/**
+ * @summary 申请知识库资产上传地址
+ *
+ * @description 登记资产上传会话，返回 assetId、uploadId 和实际状态；仅有效的 UPLOADING 会话返回限定其 original 对象的限时 PUT 地址。使用 PUT 上传文件二进制，不使用 JSON 或 multipart 包装，本期文件大小为 1 字节至 50 MiB。clientToken 可选；提供时，省略 assetId 将依据租户、工作空间、知识库和 clientToken 稳定派生资产 ID，便于首次响应丢失后的定位。同时省略 assetId 和 clientToken 时，每次请求创建新资产。未提供 clientToken 时按新的上传意图处理，不保证跨请求重试幂等。覆盖已有资产必须设置 overwrite=true；该参数仅授权覆盖，不强制重新导入。提供 clientToken 时，仅对该资产最近一次 Begin 保存的 token 幂等；后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中且规范化请求相同则复用上传会话，参数不同返回 409，包括 sourceETag 不同；token 不命中则按新的上传意图校验和受理，即使该 token 曾用于更早的上传。来源版本去重独立于 clientToken：指定稳定 assetId、overwrite=true 且提供 sourceETag 时，若来源身份及版本、导入参数和有效处理配置均未变化，即使未提供 clientToken，也可复用当前 uploadId 和加工代次；显式提供且命中最近 token 时仍要求完整规范化请求相同。复用有效 UPLOADING 会话时刷新同一对象路径的签名；复用 PENDING、PROCESSING 或 COMPLETED 会话时返回实际状态且不返回上传地址，PENDING 按相同 taskKey 补交调度，来源版本相同不表示处理完成。客户端 token 幂等命中后的失败状态只返回当前状态；新的上传意图遇到 FAILED、上传意图过期或来源、导入参数、有效处理配置变化时创建新的 uploadId、内部对象路径及加工代次。未提供 sourceETag 时不启用来源版本去重，可使用不同 clientToken 或不提供 clientToken，按新的上传意图重新导入；覆盖已有资产仍须 overwrite=true。新结果发布前仍使用旧发布版本。每个会话的原件对象仍必须禁止覆盖，签名头通过 headers 返回。完成 PUT 上传后，使用返回的 assetId 和 uploadId 调用 CompleteAssetUpload。携带 sourceETag 的 Begin 命中当前上传目标时，PENDING 会按相同 taskKey 补交调度，返回 PENDING、PROCESSING 或 COMPLETED 后无需再次上传或确认；显式提供相同 clientToken 且未传 sourceETag 的 PENDING 重放仍须重试 CompleteAssetUpload，以恢复受理结果未知的调度。
+ *
+ * @param request BeginAssetUploadRequest
+ * @return BeginAssetUploadResponse
+ */
+BeginAssetUploadResponse Client::beginAssetUpload(const string &workspaceId, const string &knowledgeBaseId, const BeginAssetUploadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return beginAssetUploadWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
+}
+
+/**
+ * @summary Stops an agent file upload.
+ *
+ * @description Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+ *
+ * @param request CancelAgentFileUploadRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CancelAgentFileUploadResponse
+ */
+CancelAgentFileUploadResponse Client::cancelAgentFileUploadWithOptions(const string &workspaceId, const string &agentId, const string &uploadId, const CancelAgentFileUploadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CancelAgentFileUpload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/uploads/" , Darabonba::Encode::Encoder::percentEncode(uploadId) , "/cancel")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CancelAgentFileUploadResponse>();
+}
+
+/**
+ * @summary Stops an agent file upload.
+ *
+ * @description Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+ *
+ * @param request CancelAgentFileUploadRequest
+ * @return CancelAgentFileUploadResponse
+ */
+CancelAgentFileUploadResponse Client::cancelAgentFileUpload(const string &workspaceId, const string &agentId, const string &uploadId, const CancelAgentFileUploadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return cancelAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+}
+
+/**
+ * @summary Submits an agent file upload.
+ *
+ * @description Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+ *
+ * @param tmpReq CommitAgentFileUploadRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CommitAgentFileUploadResponse
+ */
+CommitAgentFileUploadResponse Client::commitAgentFileUploadWithOptions(const string &workspaceId, const string &agentId, const string &uploadId, const CommitAgentFileUploadRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CommitAgentFileUploadShrinkRequest request = CommitAgentFileUploadShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CommitAgentFileUpload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/uploads/" , Darabonba::Encode::Encoder::percentEncode(uploadId) , "/commit")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CommitAgentFileUploadResponse>();
+}
+
+/**
+ * @summary Submits an agent file upload.
+ *
+ * @description Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+ *
+ * @param request CommitAgentFileUploadRequest
+ * @return CommitAgentFileUploadResponse
+ */
+CommitAgentFileUploadResponse Client::commitAgentFileUpload(const string &workspaceId, const string &agentId, const string &uploadId, const CommitAgentFileUploadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return commitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+}
+
+/**
+ * @summary Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+ *
+ * @description Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+ *
+ * @param tmpReq CompleteAssetUploadRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CompleteAssetUploadResponse
+ */
+CompleteAssetUploadResponse Client::completeAssetUploadWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const CompleteAssetUploadRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CompleteAssetUploadShrinkRequest request = CompleteAssetUploadShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CompleteAssetUpload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId) , "/complete-upload")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CompleteAssetUploadResponse>();
+}
+
+/**
+ * @summary Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+ *
+ * @description Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+ *
+ * @param request CompleteAssetUploadRequest
+ * @return CompleteAssetUploadResponse
+ */
+CompleteAssetUploadResponse Client::completeAssetUpload(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const CompleteAssetUploadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return completeAssetUploadWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
+}
+
+/**
  * @summary Converts an MCP service to free-edit mode.
  *
- * @description Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.
+ * @description Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
  *
  * @param request ConvertMcpToFreeEditRequest
  * @param headers map
@@ -256,7 +608,7 @@ ConvertMcpToFreeEditResponse Client::convertMcpToFreeEditWithOptions(const strin
 /**
  * @summary Converts an MCP service to free-edit mode.
  *
- * @description Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.
+ * @description Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
  *
  * @param request ConvertMcpToFreeEditRequest
  * @return ConvertMcpToFreeEditResponse
@@ -265,6 +617,207 @@ ConvertMcpToFreeEditResponse Client::convertMcpToFreeEdit(const string &workspac
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return convertMcpToFreeEditWithOptions(workspaceId, mcpServerId, request, headers, runtime);
+}
+
+/**
+ * @summary Creates an agent file directory.
+ *
+ * @description Creates a subdirectory in the selected parent directory.
+ *
+ * @param tmpReq CreateAgentDirectoryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentDirectoryResponse
+ */
+CreateAgentDirectoryResponse Client::createAgentDirectoryWithOptions(const string &workspaceId, const string &agentId, const CreateAgentDirectoryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAgentDirectoryShrinkRequest request = CreateAgentDirectoryShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAgentDirectory"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/directories")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentDirectoryResponse>();
+}
+
+/**
+ * @summary Creates an agent file directory.
+ *
+ * @description Creates a subdirectory in the selected parent directory.
+ *
+ * @param request CreateAgentDirectoryRequest
+ * @return CreateAgentDirectoryResponse
+ */
+CreateAgentDirectoryResponse Client::createAgentDirectory(const string &workspaceId, const string &agentId, const CreateAgentDirectoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createAgentDirectoryWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
+ * @summary Requests the download of agent files.
+ *
+ * @description Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+ *
+ * @param tmpReq CreateAgentFileDownloadRequest
+ * @param headers CreateAgentFileDownloadHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentFileDownloadResponse
+ */
+CreateAgentFileDownloadResponse Client::createAgentFileDownloadWithOptions(const string &workspaceId, const string &agentId, const CreateAgentFileDownloadRequest &tmpReq, const CreateAgentFileDownloadHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAgentFileDownloadShrinkRequest request = CreateAgentFileDownloadShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasIdempotencyKey()) {
+    realHeaders["Idempotency-Key"] = Darabonba::Convert::stringVal(headers.getIdempotencyKey());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAgentFileDownload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/downloads")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentFileDownloadResponse>();
+}
+
+/**
+ * @summary Requests the download of agent files.
+ *
+ * @description Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+ *
+ * @param request CreateAgentFileDownloadRequest
+ * @return CreateAgentFileDownloadResponse
+ */
+CreateAgentFileDownloadResponse Client::createAgentFileDownload(const string &workspaceId, const string &agentId, const CreateAgentFileDownloadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  CreateAgentFileDownloadHeaders headers = CreateAgentFileDownloadHeaders();
+  return createAgentFileDownloadWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
+ * @summary Initiates an agent file upload.
+ *
+ * @description After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+ *
+ * @param tmpReq CreateAgentFileUploadRequest
+ * @param headers CreateAgentFileUploadHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentFileUploadResponse
+ */
+CreateAgentFileUploadResponse Client::createAgentFileUploadWithOptions(const string &workspaceId, const string &agentId, const CreateAgentFileUploadRequest &tmpReq, const CreateAgentFileUploadHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAgentFileUploadShrinkRequest request = CreateAgentFileUploadShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasIdempotencyKey()) {
+    realHeaders["Idempotency-Key"] = Darabonba::Convert::stringVal(headers.getIdempotencyKey());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAgentFileUpload"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/uploads")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentFileUploadResponse>();
+}
+
+/**
+ * @summary Initiates an agent file upload.
+ *
+ * @description After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+ *
+ * @param request CreateAgentFileUploadRequest
+ * @return CreateAgentFileUploadResponse
+ */
+CreateAgentFileUploadResponse Client::createAgentFileUpload(const string &workspaceId, const string &agentId, const CreateAgentFileUploadRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  CreateAgentFileUploadHeaders headers = CreateAgentFileUploadHeaders();
+  return createAgentFileUploadWithOptions(workspaceId, agentId, request, headers, runtime);
 }
 
 /**
@@ -581,7 +1134,7 @@ CreateCredentialResponse Client::createCredential(const string &workspaceId, con
 }
 
 /**
- * @summary Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+ * @summary Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
  *
  * @description Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
  * ### Before you begin
@@ -590,7 +1143,7 @@ CreateCredentialResponse Client::createCredential(const string &workspaceId, con
  * | Deployment method | Required configuration |
  * | --- | --- |
  * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
- * | Custom image | artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required. |
+ * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
  * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
  * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
  * ### Code package
@@ -598,9 +1151,9 @@ CreateCredentialResponse Client::createCredential(const string &workspaceId, con
  * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
  * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
  * - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
- * - Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
+ * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
  * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
- * Sample request body for a code package (the runtime environment is subject to the query result):
+ * Sample request body for a code package (the runtime environment is subject to the query results):
  * ```json
  * {
  *   "name": "code-agent",
@@ -624,13 +1177,13 @@ CreateCredentialResponse Client::createCredential(const string &workspaceId, con
  * }
  * ```
  * ### Custom image
- * For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+ * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
  * | Pull method | Configuration |
  * | --- | --- |
- * | Internet | type=public. Do not specify VPC fields. |
+ * | Public network | type=public. Do not specify VPC fields. |
  * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
- * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
- * useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.
+ * If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+ * useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
  * ### Runtime configuration
  * Omitted fields in runtime.hpa use the following default values:
  * | Field | Default value | Valid values and description |
@@ -640,15 +1193,15 @@ CreateCredentialResponse Client::createCredential(const string &workspaceId, con
  * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
  * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
  * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
- * If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
- * If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.
- * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+ * When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+ * When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+ * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
  * File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
- * The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
- * Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.
+ * The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+ * Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
  * ### Query results and retries
- * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
- * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+ * A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+ * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
  *
  * @param tmpReq CreateCustomAgentRequest
  * @param headers map
@@ -693,7 +1246,7 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const string &wor
 }
 
 /**
- * @summary Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+ * @summary Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
  *
  * @description Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
  * ### Before you begin
@@ -702,7 +1255,7 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const string &wor
  * | Deployment method | Required configuration |
  * | --- | --- |
  * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
- * | Custom image | artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required. |
+ * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
  * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
  * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
  * ### Code package
@@ -710,9 +1263,9 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const string &wor
  * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
  * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
  * - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
- * - Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
+ * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
  * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
- * Sample request body for a code package (the runtime environment is subject to the query result):
+ * Sample request body for a code package (the runtime environment is subject to the query results):
  * ```json
  * {
  *   "name": "code-agent",
@@ -736,13 +1289,13 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const string &wor
  * }
  * ```
  * ### Custom image
- * For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+ * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
  * | Pull method | Configuration |
  * | --- | --- |
- * | Internet | type=public. Do not specify VPC fields. |
+ * | Public network | type=public. Do not specify VPC fields. |
  * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
- * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
- * useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.
+ * If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+ * useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
  * ### Runtime configuration
  * Omitted fields in runtime.hpa use the following default values:
  * | Field | Default value | Valid values and description |
@@ -752,15 +1305,15 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const string &wor
  * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
  * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
  * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
- * If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
- * If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.
- * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+ * When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+ * When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+ * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
  * File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
- * The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
- * Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.
+ * The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+ * Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
  * ### Query results and retries
- * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
- * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+ * A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+ * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
  *
  * @param request CreateCustomAgentRequest
  * @return CreateCustomAgentResponse
@@ -772,7 +1325,7 @@ CreateCustomAgentResponse Client::createCustomAgent(const string &workspaceId, c
 }
 
 /**
- * @summary Issues a local debug token for a running high-code agent in a specified workspace. The latest configuration of the agent must take effect. The workspace must enable inbound access for the selected network and complete debug routing preparations. The token is valid for 1 hour from the time of issuance. You can call this operation again to obtain a new token after the token expires.
+ * @summary Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing configured. The token is valid for 1 hour from the time of issuance. After the token expires, you can call this operation again to obtain a new one.
  *
  * @param request CreateCustomAgentDebugTokenRequest
  * @param headers map
@@ -805,7 +1358,7 @@ CreateCustomAgentDebugTokenResponse Client::createCustomAgentDebugTokenWithOptio
 }
 
 /**
- * @summary Issues a local debug token for a running high-code agent in a specified workspace. The latest configuration of the agent must take effect. The workspace must enable inbound access for the selected network and complete debug routing preparations. The token is valid for 1 hour from the time of issuance. You can call this operation again to obtain a new token after the token expires.
+ * @summary Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing configured. The token is valid for 1 hour from the time of issuance. After the token expires, you can call this operation again to obtain a new one.
  *
  * @param request CreateCustomAgentDebugTokenRequest
  * @return CreateCustomAgentDebugTokenResponse
@@ -1332,6 +1885,67 @@ CreateImageCacheResponse Client::createImageCache(const CreateImageCacheRequest 
 }
 
 /**
+ * @summary Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+ *
+ * @description Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+ *
+ * @param tmpReq CreateKnowledgeBaseRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateKnowledgeBaseResponse
+ */
+CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const string &workspaceId, const CreateKnowledgeBaseRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateKnowledgeBaseShrinkRequest request = CreateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateKnowledgeBase"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+ *
+ * @description Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+ *
+ * @param request CreateKnowledgeBaseRequest
+ * @return CreateKnowledgeBaseResponse
+ */
+CreateKnowledgeBaseResponse Client::createKnowledgeBase(const string &workspaceId, const CreateKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createKnowledgeBaseWithOptions(workspaceId, request, headers, runtime);
+}
+
+/**
  * @summary Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
  *
  * @description Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure the model, instructions, and skills.
@@ -1453,12 +2067,12 @@ CreateManagedAgentResponse Client::createManagedAgent(const string &workspaceId,
 }
 
 /**
- * @summary Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query operation to confirm whether the service is ready.
+ * @summary Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.
  *
  * @description Creates an MCP service in a workspace for agents to use the tools provided by the service.
- * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to query whether the service is ready.
+ * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to check whether the service is ready.
  * When deploying with a local code package, first call [GetMcpCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl) to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
- * `clientToken` currently does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.
+ * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.
  *
  * @param tmpReq CreateMcpRequest
  * @param headers map
@@ -1503,12 +2117,12 @@ CreateMcpResponse Client::createMcpWithOptions(const string &workspaceId, const 
 }
 
 /**
- * @summary Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query operation to confirm whether the service is ready.
+ * @summary Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.
  *
  * @description Creates an MCP service in a workspace for agents to use the tools provided by the service.
- * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to query whether the service is ready.
+ * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to check whether the service is ready.
  * When deploying with a local code package, first call [GetMcpCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl) to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
- * `clientToken` currently does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.
+ * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.
  *
  * @param request CreateMcpRequest
  * @return CreateMcpResponse
@@ -2059,9 +2673,9 @@ CreateUserResponse Client::createUser(const string &workspaceId, const CreateUse
 }
 
 /**
- * @summary Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+ * @summary Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
  *
- * @description Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+ * @description Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
  * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
  *
  * @param tmpReq CreateWorkspaceRequest
@@ -2107,9 +2721,9 @@ CreateWorkspaceResponse Client::createWorkspaceWithOptions(const CreateWorkspace
 }
 
 /**
- * @summary Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+ * @summary Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
  *
- * @description Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+ * @description Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
  * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
  *
  * @param request CreateWorkspaceRequest
@@ -2119,6 +2733,61 @@ CreateWorkspaceResponse Client::createWorkspace(const CreateWorkspaceRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return createWorkspaceWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.
+ *
+ * @description Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.
+ *
+ * @param tmpReq CreateWorkspaceCrossAccountAcrConfigRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateWorkspaceCrossAccountAcrConfigResponse
+ */
+CreateWorkspaceCrossAccountAcrConfigResponse Client::createWorkspaceCrossAccountAcrConfigWithOptions(const string &workspaceId, const CreateWorkspaceCrossAccountAcrConfigRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateWorkspaceCrossAccountAcrConfigShrinkRequest request = CreateWorkspaceCrossAccountAcrConfigShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateWorkspaceCrossAccountAcrConfig"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/cross-account-acr-configs")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateWorkspaceCrossAccountAcrConfigResponse>();
+}
+
+/**
+ * @summary Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.
+ *
+ * @description Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.
+ *
+ * @param request CreateWorkspaceCrossAccountAcrConfigRequest
+ * @return CreateWorkspaceCrossAccountAcrConfigResponse
+ */
+CreateWorkspaceCrossAccountAcrConfigResponse Client::createWorkspaceCrossAccountAcrConfig(const string &workspaceId, const CreateWorkspaceCrossAccountAcrConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, request, headers, runtime);
 }
 
 /**
@@ -2217,6 +2886,76 @@ DeleteAccessApplicationResponse Client::deleteAccessApplication(const string &wo
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return deleteAccessApplicationWithOptions(workspaceId, applicationId, request, headers, runtime);
+}
+
+/**
+ * @summary Deletes an agent file or directory.
+ *
+ * @description Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+ *
+ * @param tmpReq DeleteAgentFilesRequest
+ * @param headers DeleteAgentFilesHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAgentFilesResponse
+ */
+DeleteAgentFilesResponse Client::deleteAgentFilesWithOptions(const string &workspaceId, const string &agentId, const DeleteAgentFilesRequest &tmpReq, const DeleteAgentFilesHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  DeleteAgentFilesShrinkRequest request = DeleteAgentFilesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasIdempotencyKey()) {
+    realHeaders["Idempotency-Key"] = Darabonba::Convert::stringVal(headers.getIdempotencyKey());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "DeleteAgentFiles"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/deletions")},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAgentFilesResponse>();
+}
+
+/**
+ * @summary Deletes an agent file or directory.
+ *
+ * @description Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+ *
+ * @param request DeleteAgentFilesRequest
+ * @return DeleteAgentFilesResponse
+ */
+DeleteAgentFilesResponse Client::deleteAgentFiles(const string &workspaceId, const string &agentId, const DeleteAgentFilesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  DeleteAgentFilesHeaders headers = DeleteAgentFilesHeaders();
+  return deleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
 }
 
 /**
@@ -2403,6 +3142,49 @@ DeleteAgentVersionResponse Client::deleteAgentVersion(const string &workspaceId,
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return deleteAgentVersionWithOptions(workspaceId, agentId, agentVersion, request, headers, runtime);
+}
+
+/**
+ * @summary Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+ *
+ * @description Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+ *
+ * @param request DeleteAssetRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAssetResponse
+ */
+DeleteAssetResponse Client::deleteAssetWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const DeleteAssetRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAsset"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAssetResponse>();
+}
+
+/**
+ * @summary Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+ *
+ * @description Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+ *
+ * @param request DeleteAssetRequest
+ * @return DeleteAssetResponse
+ */
+DeleteAssetResponse Client::deleteAsset(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const DeleteAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteAssetWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
 }
 
 /**
@@ -2800,6 +3582,49 @@ DeleteImageCacheResponse Client::deleteImageCache(const string &imageId, const D
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return deleteImageCacheWithOptions(imageId, request, headers, runtime);
+}
+
+/**
+ * @summary Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+ *
+ * @description Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+ *
+ * @param request DeleteKnowledgeBaseRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteKnowledgeBaseResponse
+ */
+DeleteKnowledgeBaseResponse Client::deleteKnowledgeBaseWithOptions(const string &workspaceId, const string &knowledgeBaseId, const DeleteKnowledgeBaseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteKnowledgeBase"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+ *
+ * @description Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+ *
+ * @param request DeleteKnowledgeBaseRequest
+ * @return DeleteKnowledgeBaseResponse
+ */
+DeleteKnowledgeBaseResponse Client::deleteKnowledgeBase(const string &workspaceId, const string &knowledgeBaseId, const DeleteKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteKnowledgeBaseWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
 }
 
 /**
@@ -3467,6 +4292,49 @@ DeleteWorkspaceResponse Client::deleteWorkspace(const string &workspaceId, const
 }
 
 /**
+ * @summary Deletes the shared pull configuration of the current workspace for a specified ACR instance.
+ *
+ * @description Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
+ *
+ * @param request DeleteWorkspaceCrossAccountAcrConfigRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteWorkspaceCrossAccountAcrConfigResponse
+ */
+DeleteWorkspaceCrossAccountAcrConfigResponse Client::deleteWorkspaceCrossAccountAcrConfigWithOptions(const string &workspaceId, const string &instanceId, const DeleteWorkspaceCrossAccountAcrConfigRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteWorkspaceCrossAccountAcrConfig"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/cross-account-acr-configs/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteWorkspaceCrossAccountAcrConfigResponse>();
+}
+
+/**
+ * @summary Deletes the shared pull configuration of the current workspace for a specified ACR instance.
+ *
+ * @description Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
+ *
+ * @param request DeleteWorkspaceCrossAccountAcrConfigRequest
+ * @return DeleteWorkspaceCrossAccountAcrConfigResponse
+ */
+DeleteWorkspaceCrossAccountAcrConfigResponse Client::deleteWorkspaceCrossAccountAcrConfig(const string &workspaceId, const string &instanceId, const DeleteWorkspaceCrossAccountAcrConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
+}
+
+/**
  * @summary Disables the QoderCLI connector in a specified workspace. The connector can be disabled only if no agents are using it. After the connector is disabled, the connector and its service account key configuration are removed.
  *
  * @description Disables the QoderCLI connector in a workspace.
@@ -4029,6 +4897,157 @@ GetAgentCodePackageUploadUrlResponse Client::getAgentCodePackageUploadUrl(const 
 }
 
 /**
+ * @summary Previews the text file of an agent.
+ *
+ * @description Returns the text of the specified file and indicates whether the content is truncated.
+ *
+ * @param request GetAgentFilePreviewRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentFilePreviewResponse
+ */
+GetAgentFilePreviewResponse Client::getAgentFilePreviewWithOptions(const string &workspaceId, const string &agentId, const GetAgentFilePreviewRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPath()) {
+    query["path"] = request.getPath();
+  }
+
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAgentFilePreview"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/preview")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentFilePreviewResponse>();
+}
+
+/**
+ * @summary Previews the text file of an agent.
+ *
+ * @description Returns the text of the specified file and indicates whether the content is truncated.
+ *
+ * @param request GetAgentFilePreviewRequest
+ * @return GetAgentFilePreviewResponse
+ */
+GetAgentFilePreviewResponse Client::getAgentFilePreview(const string &workspaceId, const string &agentId, const GetAgentFilePreviewRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAgentFilePreviewWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries an agent file task.
+ *
+ * @description Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+ *
+ * @param request GetAgentFileTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentFileTaskResponse
+ */
+GetAgentFileTaskResponse Client::getAgentFileTaskWithOptions(const string &workspaceId, const string &agentId, const string &taskId, const GetAgentFileTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAgentFileTask"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/tasks/" , Darabonba::Encode::Encoder::percentEncode(taskId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentFileTaskResponse>();
+}
+
+/**
+ * @summary Queries an agent file task.
+ *
+ * @description Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+ *
+ * @param request GetAgentFileTaskRequest
+ * @return GetAgentFileTaskResponse
+ */
+GetAgentFileTaskResponse Client::getAgentFileTask(const string &workspaceId, const string &agentId, const string &taskId, const GetAgentFileTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAgentFileTaskWithOptions(workspaceId, agentId, taskId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the file space usage of an agent.
+ *
+ * @description Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+ *
+ * @param request GetAgentFileUsageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentFileUsageResponse
+ */
+GetAgentFileUsageResponse Client::getAgentFileUsageWithOptions(const string &workspaceId, const string &agentId, const GetAgentFileUsageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAgentFileUsage"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/usage")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentFileUsageResponse>();
+}
+
+/**
+ * @summary Queries the file space usage of an agent.
+ *
+ * @description Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+ *
+ * @param request GetAgentFileUsageRequest
+ * @return GetAgentFileUsageResponse
+ */
+GetAgentFileUsageResponse Client::getAgentFileUsage(const string &workspaceId, const string &agentId, const GetAgentFileUsageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the details of a specified agent IM channel.
  *
  * @description Queries the details of a specified agent IM channel.
@@ -4295,6 +5314,135 @@ GetAgentVersionResponse Client::getAgentVersion(const string &workspaceId, const
 }
 
 /**
+ * @summary Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+ *
+ * @description Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+ *
+ * @param request GetAssetRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAssetResponse
+ */
+GetAssetResponse Client::getAssetWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const GetAssetRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAsset"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAssetResponse>();
+}
+
+/**
+ * @summary Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+ *
+ * @description Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+ *
+ * @param request GetAssetRequest
+ * @return GetAssetResponse
+ */
+GetAssetResponse Client::getAsset(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const GetAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAssetWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
+}
+
+/**
+ * @summary Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+ *
+ * @description Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+ *
+ * @param request GetAssetDownloadUrlRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAssetDownloadUrlResponse
+ */
+GetAssetDownloadUrlResponse Client::getAssetDownloadUrlWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const GetAssetDownloadUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAssetDownloadUrl"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId) , "/download-url")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAssetDownloadUrlResponse>();
+}
+
+/**
+ * @summary Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+ *
+ * @description Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+ *
+ * @param request GetAssetDownloadUrlRequest
+ * @return GetAssetDownloadUrlResponse
+ */
+GetAssetDownloadUrlResponse Client::getAssetDownloadUrl(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const GetAssetDownloadUrlRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAssetDownloadUrlWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+ *
+ * @description Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+ *
+ * @param request GetChunkRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetChunkResponse
+ */
+GetChunkResponse Client::getChunkWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const string &chunkSeq, const GetChunkRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetChunk"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId) , "/chunks/" , Darabonba::Encode::Encoder::percentEncode(chunkSeq))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetChunkResponse>();
+}
+
+/**
+ * @summary Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+ *
+ * @description Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+ *
+ * @param request GetChunkRequest
+ * @return GetChunkResponse
+ */
+GetChunkResponse Client::getChunk(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const string &chunkSeq, const GetChunkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getChunkWithOptions(workspaceId, knowledgeBaseId, assetId, chunkSeq, request, headers, runtime);
+}
+
+/**
  * @summary Queries the details of a specified credential and returns a list of agents bound to the credential. The credential content is returned in a masked format.
  *
  * @description Queries the details of a specified credential and returns a list of agents bound to the credential.
@@ -4350,21 +5498,21 @@ GetCredentialResponse Client::getCredential(const string &workspaceId, const str
 /**
  * @summary Queries the latest deployment configuration, version processing results, code package or image information, and running instance status of a custom code or image agent.
  *
- * @description Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
+ * @description Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.
  * ### Query configuration processing results
- * After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+ * After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.
  * | Field | Description |
  * | --- | --- |
- * | `latestSpecVersion` | The latest expected configuration version. |
- * | `effectiveSpecVersion` | The currently effective configuration version. |
- * | `latestVersionStatus` | The processing status of the latest expected version. |
- * | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
- * | `status` | The overall status of the agent. |
- * | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
- * The `pending`, `processing`, and `waiting_retry` values indicate that processing is continuing. The `succeeded` value indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
+ * | latestSpecVersion | The latest expected configuration version. |
+ * | effectiveSpecVersion | The currently effective configuration version. |
+ * | latestVersionStatus | The processing status of the latest expected version. |
+ * | latestExecutionError | The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried. |
+ * | status | The overall status of the agent. |
+ * | sandboxPhaseCounts | The snapshot of the number of running instances in each phase. |
+ * `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration has been processed successfully. If the status is `failed`, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.
  * ### Code packages and images
- * In code package mode, `artifact.code.sourceUri` is the saved fixed package URL, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
- * In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. These values may differ. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. The `imageCachePreparation.statusAtAcceptance` parameter only indicates the cache status at the time of acceptance.
+ * In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
+ * In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
  * The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
  *
  * @param request GetCustomAgentRequest
@@ -4394,21 +5542,21 @@ GetCustomAgentResponse Client::getCustomAgentWithOptions(const string &workspace
 /**
  * @summary Queries the latest deployment configuration, version processing results, code package or image information, and running instance status of a custom code or image agent.
  *
- * @description Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
+ * @description Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.
  * ### Query configuration processing results
- * After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+ * After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.
  * | Field | Description |
  * | --- | --- |
- * | `latestSpecVersion` | The latest expected configuration version. |
- * | `effectiveSpecVersion` | The currently effective configuration version. |
- * | `latestVersionStatus` | The processing status of the latest expected version. |
- * | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
- * | `status` | The overall status of the agent. |
- * | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
- * The `pending`, `processing`, and `waiting_retry` values indicate that processing is continuing. The `succeeded` value indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
+ * | latestSpecVersion | The latest expected configuration version. |
+ * | effectiveSpecVersion | The currently effective configuration version. |
+ * | latestVersionStatus | The processing status of the latest expected version. |
+ * | latestExecutionError | The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried. |
+ * | status | The overall status of the agent. |
+ * | sandboxPhaseCounts | The snapshot of the number of running instances in each phase. |
+ * `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration has been processed successfully. If the status is `failed`, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.
  * ### Code packages and images
- * In code package mode, `artifact.code.sourceUri` is the saved fixed package URL, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
- * In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. These values may differ. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. The `imageCachePreparation.statusAtAcceptance` parameter only indicates the cache status at the time of acceptance.
+ * In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
+ * In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
  * The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
  *
  * @param request GetCustomAgentRequest
@@ -5032,6 +6180,49 @@ GetImageCacheResponse Client::getImageCache(const string &imageId, const GetImag
 }
 
 /**
+ * @summary Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+ *
+ * @description Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+ *
+ * @param request GetKnowledgeBaseRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetKnowledgeBaseResponse
+ */
+GetKnowledgeBaseResponse Client::getKnowledgeBaseWithOptions(const string &workspaceId, const string &knowledgeBaseId, const GetKnowledgeBaseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetKnowledgeBase"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+ *
+ * @description Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+ *
+ * @param request GetKnowledgeBaseRequest
+ * @return GetKnowledgeBaseResponse
+ */
+GetKnowledgeBaseResponse Client::getKnowledgeBase(const string &workspaceId, const string &knowledgeBaseId, const GetKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getKnowledgeBaseWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the latest configuration, Harness, skill versions, configuration processing status, and running instance statistics of a managed Harness agent.
  *
  * @description Queries the configuration, skill versions, and running status of a managed Harness agent to view the current configuration and its processing results.
@@ -5215,8 +6406,7 @@ GetMcpCodePackageUploadUrlResponse Client::getMcpCodePackageUploadUrl(const stri
 /**
  * @summary Queries the details of an MCP marketplace template.
  *
- * @description Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
- * Returns the current template version and the installation form schema.
+ * @description Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.
  *
  * @param request GetMcpMarketItemRequest
  * @param headers map
@@ -5245,8 +6435,7 @@ GetMcpMarketItemResponse Client::getMcpMarketItemWithOptions(const string &works
 /**
  * @summary Queries the details of an MCP marketplace template.
  *
- * @description Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
- * Returns the current template version and the installation form schema.
+ * @description Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.
  *
  * @param request GetMcpMarketItemRequest
  * @return GetMcpMarketItemResponse
@@ -5878,6 +7067,49 @@ GetUserResponse Client::getUser(const string &workspaceId, const string &agentCo
 }
 
 /**
+ * @summary Queries the execution status, detailed validation report, and failure causes of an asynchronous validation task for virtual MCP tools.
+ *
+ * @description Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
+ *
+ * @param request GetVirtualMcpToolValidationRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetVirtualMcpToolValidationResponse
+ */
+GetVirtualMcpToolValidationResponse Client::getVirtualMcpToolValidationWithOptions(const string &workspaceId, const string &validationId, const GetVirtualMcpToolValidationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetVirtualMcpToolValidation"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/mcp-servers/virtual-tools/validations/" , Darabonba::Encode::Encoder::percentEncode(validationId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetVirtualMcpToolValidationResponse>();
+}
+
+/**
+ * @summary Queries the execution status, detailed validation report, and failure causes of an asynchronous validation task for virtual MCP tools.
+ *
+ * @description Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
+ *
+ * @param request GetVirtualMcpToolValidationRequest
+ * @return GetVirtualMcpToolValidationResponse
+ */
+GetVirtualMcpToolValidationResponse Client::getVirtualMcpToolValidation(const string &workspaceId, const string &validationId, const GetVirtualMcpToolValidationRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getVirtualMcpToolValidationWithOptions(workspaceId, validationId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI Registry namespace, and current network policies.
  *
  * @description Queries the basic information, associated resources, and network configurations of a workspace to view the status or verify configurations.
@@ -6301,6 +7533,79 @@ ListAgentCodeRuntimesResponse Client::listAgentCodeRuntimes(const string &worksp
 }
 
 /**
+ * @summary Lists the file directory of an agent.
+ *
+ * @description Lists only the direct children of the specified directory and returns the total number of filtered items.
+ *
+ * @param request ListAgentFileEntriesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentFileEntriesResponse
+ */
+ListAgentFileEntriesResponse Client::listAgentFileEntriesWithOptions(const string &workspaceId, const string &agentId, const ListAgentFileEntriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDirectory()) {
+    query["directory"] = request.getDirectory();
+  }
+
+  if (!!request.hasKeyword()) {
+    query["keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasKind()) {
+    query["kind"] = request.getKind();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  if (!!request.hasSkip()) {
+    query["skip"] = request.getSkip();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAgentFileEntries"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/entries")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentFileEntriesResponse>();
+}
+
+/**
+ * @summary Lists the file directory of an agent.
+ *
+ * @description Lists only the direct children of the specified directory and returns the total number of filtered items.
+ *
+ * @param request ListAgentFileEntriesRequest
+ * @return ListAgentFileEntriesResponse
+ */
+ListAgentFileEntriesResponse Client::listAgentFileEntries(const string &workspaceId, const string &agentId, const ListAgentFileEntriesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAgentFileEntriesWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the IM channels of a specified agent.
  *
  * @description Queries the IM channels of a specified agent.
@@ -6551,6 +7856,132 @@ ListAgentVersionsResponse Client::listAgentVersions(const string &workspaceId, c
 }
 
 /**
+ * @summary Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+ *
+ * @description Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+ *
+ * @param request ListAssetsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAssetsResponse
+ */
+ListAssetsResponse Client::listAssetsWithOptions(const string &workspaceId, const string &knowledgeBaseId, const ListAssetsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileNamePrefix()) {
+    query["fileNamePrefix"] = request.getFileNamePrefix();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAssets"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAssetsResponse>();
+}
+
+/**
+ * @summary Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+ *
+ * @description Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+ *
+ * @param request ListAssetsRequest
+ * @return ListAssetsResponse
+ */
+ListAssetsResponse Client::listAssets(const string &workspaceId, const string &knowledgeBaseId, const ListAssetsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAssetsWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+ *
+ * @description Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+ *
+ * @param request ListChunksRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListChunksResponse
+ */
+ListChunksResponse Client::listChunksWithOptions(const string &workspaceId, const string &knowledgeBaseId, const ListChunksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssetId()) {
+    query["assetId"] = request.getAssetId();
+  }
+
+  if (!!request.hasEnabled()) {
+    query["enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasKeyword()) {
+    query["keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListChunks"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/chunks")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListChunksResponse>();
+}
+
+/**
+ * @summary Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+ *
+ * @description Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+ *
+ * @param request ListChunksRequest
+ * @return ListChunksResponse
+ */
+ListChunksResponse Client::listChunks(const string &workspaceId, const string &knowledgeBaseId, const ListChunksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listChunksWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the official and enterprise models available for the enabled QoderCLI connector. The service retrieves models in real time by using the saved API key and organization ID, and deduplicates them by model ID.
  *
  * @description Queries the official and enterprise models available for the enabled QoderCLI connector.
@@ -6734,13 +8165,13 @@ ListCredentialsResponse Client::listCredentials(const string &workspaceId, const
 }
 
 /**
- * @summary Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+ * @summary Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
  *
- * @description Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
- * ### Paging query
- * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.
+ * @description Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+ * ### Paging
+ * If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
  * ### Response content
- * This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent).
+ * This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
  *
  * @param request ListCustomAgentsRequest
  * @param headers map
@@ -6777,13 +8208,13 @@ ListCustomAgentsResponse Client::listCustomAgentsWithOptions(const string &works
 }
 
 /**
- * @summary Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+ * @summary Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
  *
- * @description Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
- * ### Paging query
- * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.
+ * @description Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+ * ### Paging
+ * If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
  * ### Response content
- * This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent).
+ * This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
  *
  * @param request ListCustomAgentsRequest
  * @return ListCustomAgentsResponse
@@ -7281,6 +8712,59 @@ ListImageCachesResponse Client::listImageCaches(const ListImageCachesRequest &re
 }
 
 /**
+ * @summary Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+ *
+ * @description Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+ *
+ * @param request ListKnowledgeBasesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListKnowledgeBasesResponse
+ */
+ListKnowledgeBasesResponse Client::listKnowledgeBasesWithOptions(const string &workspaceId, const ListKnowledgeBasesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListKnowledgeBases"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListKnowledgeBasesResponse>();
+}
+
+/**
+ * @summary Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+ *
+ * @description Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+ *
+ * @param request ListKnowledgeBasesRequest
+ * @return ListKnowledgeBasesResponse
+ */
+ListKnowledgeBasesResponse Client::listKnowledgeBases(const string &workspaceId, const ListKnowledgeBasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listKnowledgeBasesWithOptions(workspaceId, request, headers, runtime);
+}
+
+/**
  * @summary Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
  *
  * @description Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
@@ -7407,6 +8891,59 @@ ListMcpMarketItemsResponse Client::listMcpMarketItems(const string &workspaceId,
 }
 
 /**
+ * @summary Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.
+ *
+ * @description Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.
+ *
+ * @param request ListMcpReferencesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListMcpReferencesResponse
+ */
+ListMcpReferencesResponse Client::listMcpReferencesWithOptions(const string &workspaceId, const string &mcpServerId, const ListMcpReferencesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListMcpReferences"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/mcp-servers/" , Darabonba::Encode::Encoder::percentEncode(mcpServerId) , "/references")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListMcpReferencesResponse>();
+}
+
+/**
+ * @summary Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.
+ *
+ * @description Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.
+ *
+ * @param request ListMcpReferencesRequest
+ * @return ListMcpReferencesResponse
+ */
+ListMcpReferencesResponse Client::listMcpReferences(const string &workspaceId, const string &mcpServerId, const ListMcpReferencesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listMcpReferencesWithOptions(workspaceId, mcpServerId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the list of tools exposed by a specified MCP service and their input and output schemas.
  *
  * @description Queries the list of tools exposed by a specified MCP service and their input and output schemas.
@@ -7460,9 +8997,9 @@ ListMcpToolsResponse Client::listMcpTools(const string &workspaceId, const strin
 }
 
 /**
- * @summary Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+ * @summary Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
  *
- * @description Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+ * @description Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
  *
  * @param request ListMcpsRequest
  * @param headers map
@@ -7474,6 +9011,10 @@ ListMcpsResponse Client::listMcpsWithOptions(const string &workspaceId, const Li
   json query = {};
   if (!!request.hasCustomTag()) {
     query["customTag"] = request.getCustomTag();
+  }
+
+  if (!!request.hasIncludeVirtualConfig()) {
+    query["includeVirtualConfig"] = request.getIncludeVirtualConfig();
   }
 
   if (!!request.hasMaxResults()) {
@@ -7494,6 +9035,10 @@ ListMcpsResponse Client::listMcpsWithOptions(const string &workspaceId, const Li
 
   if (!!request.hasSearchType()) {
     query["searchType"] = request.getSearchType();
+  }
+
+  if (!!request.hasType()) {
+    query["type"] = request.getType();
   }
 
   if (!!request.hasUsageActive()) {
@@ -7519,9 +9064,9 @@ ListMcpsResponse Client::listMcpsWithOptions(const string &workspaceId, const Li
 }
 
 /**
- * @summary Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+ * @summary Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
  *
- * @description Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+ * @description Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
  *
  * @param request ListMcpsRequest
  * @return ListMcpsResponse
@@ -8733,13 +10278,123 @@ ListUsersResponse Client::listUsers(const string &workspaceId, const ListUsersRe
 }
 
 /**
- * @summary Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+ * @summary Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
  *
- * @description Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
- * - Use `nameLike` for fuzzy filtering by name.
- * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
- * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
- * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+ * @description Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
+ *
+ * @param request ListWorkspaceCrossAccountAcrConfigAgentsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListWorkspaceCrossAccountAcrConfigAgentsResponse
+ */
+ListWorkspaceCrossAccountAcrConfigAgentsResponse Client::listWorkspaceCrossAccountAcrConfigAgentsWithOptions(const string &workspaceId, const string &instanceId, const ListWorkspaceCrossAccountAcrConfigAgentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListWorkspaceCrossAccountAcrConfigAgents"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/cross-account-acr-configs/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/agents")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListWorkspaceCrossAccountAcrConfigAgentsResponse>();
+}
+
+/**
+ * @summary Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
+ *
+ * @description Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
+ *
+ * @param request ListWorkspaceCrossAccountAcrConfigAgentsRequest
+ * @return ListWorkspaceCrossAccountAcrConfigAgentsResponse
+ */
+ListWorkspaceCrossAccountAcrConfigAgentsResponse Client::listWorkspaceCrossAccountAcrConfigAgents(const string &workspaceId, const string &instanceId, const ListWorkspaceCrossAccountAcrConfigAgentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listWorkspaceCrossAccountAcrConfigAgentsWithOptions(workspaceId, instanceId, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
+ *
+ * @description Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
+ *
+ * @param request ListWorkspaceCrossAccountAcrConfigsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListWorkspaceCrossAccountAcrConfigsResponse
+ */
+ListWorkspaceCrossAccountAcrConfigsResponse Client::listWorkspaceCrossAccountAcrConfigsWithOptions(const string &workspaceId, const ListWorkspaceCrossAccountAcrConfigsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasKeyword()) {
+    query["keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListWorkspaceCrossAccountAcrConfigs"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/cross-account-acr-configs")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListWorkspaceCrossAccountAcrConfigsResponse>();
+}
+
+/**
+ * @summary Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
+ *
+ * @description Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
+ *
+ * @param request ListWorkspaceCrossAccountAcrConfigsRequest
+ * @return ListWorkspaceCrossAccountAcrConfigsResponse
+ */
+ListWorkspaceCrossAccountAcrConfigsResponse Client::listWorkspaceCrossAccountAcrConfigs(const string &workspaceId, const ListWorkspaceCrossAccountAcrConfigsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listWorkspaceCrossAccountAcrConfigsWithOptions(workspaceId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
+ *
+ * @description Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+ * - Use `nameLike` to filter workspaces by name using fuzzy match.
+ * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+ * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+ * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
  *
  * @param request ListWorkspacesRequest
  * @param headers map
@@ -8780,13 +10435,13 @@ ListWorkspacesResponse Client::listWorkspacesWithOptions(const ListWorkspacesReq
 }
 
 /**
- * @summary Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+ * @summary Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
  *
- * @description Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
- * - Use `nameLike` for fuzzy filtering by name.
- * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
- * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
- * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+ * @description Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+ * - Use `nameLike` to filter workspaces by name using fuzzy match.
+ * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+ * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+ * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
  *
  * @param request ListWorkspacesRequest
  * @return ListWorkspacesResponse
@@ -9038,7 +10693,7 @@ PrepareIdentityProviderSCIMResponse Client::prepareIdentityProviderSCIM(const st
 /**
  * @summary Validates an MCP origin server.
  *
- * @description Validates a single direct MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not passed. The server discovers them automatically, prioritizing the validation of the modern protocol and falling back to the legacy protocol only if the modern one is confirmed to be unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the external protocol conversion compatibility of the gateway. A direct connection protocol check is still considered SUCCESS even if no capabilities are declared. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration, and sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business interfaces defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation interface, does not accept detection-specific headers, and does not execute tools/call. A success response from the interface only indicates that the validation request has been processed. The origin server result is indicated by data.status.
+ * @description Validates a single direct-connect MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not provided. The server discovers them automatically, prioritizing the modern protocol and falling back to the legacy protocol only if the modern one is unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the protocol conversion compatibility of the gateway. If the direct connection protocol check passes but no capabilities are declared, the status is still SUCCESS. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration. It also sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business APIs defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation API, does not accept validation-specific headers, and does not execute tools/call. A success response from the API only indicates that the validation request has been processed. The actual origin server result is indicated by data.status.
  *
  * @param tmpReq ProbeMcpOriginRequest
  * @param headers map
@@ -9079,7 +10734,7 @@ ProbeMcpOriginResponse Client::probeMcpOriginWithOptions(const string &workspace
 /**
  * @summary Validates an MCP origin server.
  *
- * @description Validates a single direct MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not passed. The server discovers them automatically, prioritizing the validation of the modern protocol and falling back to the legacy protocol only if the modern one is confirmed to be unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the external protocol conversion compatibility of the gateway. A direct connection protocol check is still considered SUCCESS even if no capabilities are declared. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration, and sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business interfaces defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation interface, does not accept detection-specific headers, and does not execute tools/call. A success response from the interface only indicates that the validation request has been processed. The origin server result is indicated by data.status.
+ * @description Validates a single direct-connect MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not provided. The server discovers them automatically, prioritizing the modern protocol and falling back to the legacy protocol only if the modern one is unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the protocol conversion compatibility of the gateway. If the direct connection protocol check passes but no capabilities are declared, the status is still SUCCESS. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration. It also sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business APIs defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation API, does not accept validation-specific headers, and does not execute tools/call. A success response from the API only indicates that the validation request has been processed. The actual origin server result is indicated by data.status.
  *
  * @param request ProbeMcpOriginRequest
  * @return ProbeMcpOriginResponse
@@ -9250,6 +10905,55 @@ RedraftSkillVersionResponse Client::redraftSkillVersion(const string &workspaceI
 }
 
 /**
+ * @summary Refreshes the file space usage of an agent.
+ *
+ * @description Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+ *
+ * @param request RefreshAgentFileUsageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RefreshAgentFileUsageResponse
+ */
+RefreshAgentFileUsageResponse Client::refreshAgentFileUsageWithOptions(const string &workspaceId, const string &agentId, const RefreshAgentFileUsageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasServiceEndpointId()) {
+    query["serviceEndpointId"] = request.getServiceEndpointId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RefreshAgentFileUsage"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/agents/" , Darabonba::Encode::Encoder::percentEncode(agentId) , "/file-space/usage/refresh")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RefreshAgentFileUsageResponse>();
+}
+
+/**
+ * @summary Refreshes the file space usage of an agent.
+ *
+ * @description Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+ *
+ * @param request RefreshAgentFileUsageRequest
+ * @return RefreshAgentFileUsageResponse
+ */
+RefreshAgentFileUsageResponse Client::refreshAgentFileUsage(const string &workspaceId, const string &agentId, const RefreshAgentFileUsageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return refreshAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
+}
+
+/**
  * @summary Resets the logon password of a specified user. Specify the user by using agentCoreUserId or username. At least one of the two parameters is required. This operation only supports users who use local password authentication in the workspace. If the password parameter is not specified, the server generates a random password and returns it in the response.
  *
  * @description Resets the logon password of a specified user.
@@ -9307,12 +11011,12 @@ ResetUserPasswordResponse Client::resetUserPassword(const string &workspaceId, c
 /**
  * @summary Resubmits the creation request for an ACR image cache in a specified workspace.
  *
- * @description Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.
+ * @description Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.
  * ### Scope
- * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.
+ * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
  * ### Query retry results
- * A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
- * Currently, `clientToken` is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.
+ * A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+ * Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
  *
  * @param tmpReq RetryImageCacheRequest
  * @param headers map
@@ -9367,12 +11071,12 @@ RetryImageCacheResponse Client::retryImageCacheWithOptions(const string &imageId
 /**
  * @summary Resubmits the creation request for an ACR image cache in a specified workspace.
  *
- * @description Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.
+ * @description Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.
  * ### Scope
- * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.
+ * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
  * ### Query retry results
- * A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
- * Currently, `clientToken` is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.
+ * A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+ * Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
  *
  * @param request RetryImageCacheRequest
  * @return RetryImageCacheResponse
@@ -9467,6 +11171,61 @@ RevokeMemoryResponse Client::revokeMemory(const string &workspaceId, const strin
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return revokeMemoryWithOptions(workspaceId, memoryStoreName, memoryId, request, headers, runtime);
+}
+
+/**
+ * @summary Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+ *
+ * @description Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+ *
+ * @param tmpReq SearchKnowledgeBaseRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SearchKnowledgeBaseResponse
+ */
+SearchKnowledgeBaseResponse Client::searchKnowledgeBaseWithOptions(const string &workspaceId, const string &knowledgeBaseId, const SearchKnowledgeBaseRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SearchKnowledgeBaseShrinkRequest request = SearchKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SearchKnowledgeBase"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/search")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SearchKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+ *
+ * @description Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+ *
+ * @param request SearchKnowledgeBaseRequest
+ * @return SearchKnowledgeBaseResponse
+ */
+SearchKnowledgeBaseResponse Client::searchKnowledgeBase(const string &workspaceId, const string &knowledgeBaseId, const SearchKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return searchKnowledgeBaseWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
 }
 
 /**
@@ -9871,6 +11630,177 @@ UpdateAgentSpecResponse Client::updateAgentSpec(const string &workspaceId, const
 }
 
 /**
+ * @summary Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+ *
+ * @description Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+ *
+ * @param tmpReq UpdateAssetRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAssetResponse
+ */
+UpdateAssetResponse Client::updateAssetWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const UpdateAssetRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAssetShrinkRequest request = UpdateAssetShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAsset"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId))},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAssetResponse>();
+}
+
+/**
+ * @summary Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+ *
+ * @description Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+ *
+ * @param request UpdateAssetRequest
+ * @return UpdateAssetResponse
+ */
+UpdateAssetResponse Client::updateAsset(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const UpdateAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateAssetWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
+}
+
+/**
+ * @summary Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+ *
+ * @description Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+ *
+ * @param tmpReq UpdateChunkRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateChunkResponse
+ */
+UpdateChunkResponse Client::updateChunkWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const string &chunkSeq, const UpdateChunkRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateChunkShrinkRequest request = UpdateChunkShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateChunk"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId) , "/chunks/" , Darabonba::Encode::Encoder::percentEncode(chunkSeq))},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateChunkResponse>();
+}
+
+/**
+ * @summary Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+ *
+ * @description Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+ *
+ * @param request UpdateChunkRequest
+ * @return UpdateChunkResponse
+ */
+UpdateChunkResponse Client::updateChunk(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const string &chunkSeq, const UpdateChunkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateChunkWithOptions(workspaceId, knowledgeBaseId, assetId, chunkSeq, request, headers, runtime);
+}
+
+/**
+ * @summary 批量启停 Chunk
+ *
+ * @description 同步启停同一资产中 1 至 100 个 Chunk。每项必填 chunkSeq、chunkToken、enabled，序号不得重复，不支持正文。请求开始读取当前已发布结果，校验全部令牌后固定目标；已过期令牌整次返回 Chunk.VersionConflict。已有发布结果且未删除即可启停，包括 PENDING、PROCESSING、FAILED，不等待 FC。期间新结果发布不追随、不回滚，也不追加写后版本冲突；新结果不保证继承并发启停。写入允许部分成功，检查 results 和 failedCount。索引异步同步，检索可能短暂延迟。不调用 FC，不需要 clientToken 或轮询。
+ *
+ * @param tmpReq UpdateChunksRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateChunksResponse
+ */
+UpdateChunksResponse Client::updateChunksWithOptions(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const UpdateChunksRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateChunksShrinkRequest request = UpdateChunksShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateChunks"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId) , "/assets/" , Darabonba::Encode::Encoder::percentEncode(assetId) , "/chunks")},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateChunksResponse>();
+}
+
+/**
+ * @summary 批量启停 Chunk
+ *
+ * @description 同步启停同一资产中 1 至 100 个 Chunk。每项必填 chunkSeq、chunkToken、enabled，序号不得重复，不支持正文。请求开始读取当前已发布结果，校验全部令牌后固定目标；已过期令牌整次返回 Chunk.VersionConflict。已有发布结果且未删除即可启停，包括 PENDING、PROCESSING、FAILED，不等待 FC。期间新结果发布不追随、不回滚，也不追加写后版本冲突；新结果不保证继承并发启停。写入允许部分成功，检查 results 和 failedCount。索引异步同步，检索可能短暂延迟。不调用 FC，不需要 clientToken 或轮询。
+ *
+ * @param request UpdateChunksRequest
+ * @return UpdateChunksResponse
+ */
+UpdateChunksResponse Client::updateChunks(const string &workspaceId, const string &knowledgeBaseId, const string &assetId, const UpdateChunksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateChunksWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime);
+}
+
+/**
  * @summary Updates the API key or service account key collection for an enabled QoderCLI connector. When serviceAccountKeys is submitted, the service treats it as the updated complete key collection to perform additions, renames, rotations, and deletions.
  *
  * @description Updates the API key or service account key collection for an enabled QoderCLI connector.
@@ -10015,68 +11945,68 @@ UpdateCredentialResponse Client::updateCredential(const string &workspaceId, con
 }
 
 /**
- * @summary Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.
+ * @summary Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
  *
  * @description Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
  * ### Update rules
- * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+ * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
  * The update rules for each configuration are as follows.
- * | Configuration | Update method and precautions |
+ * | Configuration | Update rules and precautions |
  * | --- | --- |
- * | `name` | Omitted to retain the original name. It cannot be `null` or a blank string. |
- * | `description` | Omitted to retain the original description. Pass `null` to clear the description. |
- * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
- * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
- * | `environment` | The environment variable list is replaced as a whole. You must include all variables that need to be retained. |
- * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
- * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
- * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
- * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
+ * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
+ * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
+ * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+ * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
+ * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
+ * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+ * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
+ * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
+ * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
  * ### Deployment artifacts
  * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
  * | Deployment method | Configuration requirements |
  * | --- | --- |
- * | ACR image | When updating the image tag, also provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
- * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
- * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+ * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+ * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
+ * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
  * **Custom images**
- * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
- * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
- * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
- * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
- * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+ * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
+ * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
+ * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
+ * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
+ * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
  * **Code packages**
- * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.
- * - Call [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the available `languageRuntime`.
- * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
- * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
- * - The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
- * ### Runtime configuration and elasticity
- * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
- * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
+ * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
+ * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
+ * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
+ * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
+ * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
+ * ### Runtime configuration and auto-scaling
+ * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
+ * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
  * | Field | Default value | Description |
  * | --- | --- | --- |
- * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+ * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
  * | `minSandboxCount` | `1` | The minimum number of instances. |
- * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
+ * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
  * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
  * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
  * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
  * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
  * ### Network and mounts
- * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
- * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
- * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
- * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
+ * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+ * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
+ * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
+ * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
  * ### Environment variables
- * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
- * The following methods all clear the environment variables configured by the user:
+ * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+ * The following methods clear the user-configured environment variables:
  * - `environment.variables=[]`.
  * - `environment=null`.
- * - Submit `environment` but omit `variables`, such as `environment={}`.
+ * - Submitting `environment` but omitting `variables`, such as `environment={}`.
  * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
  * ### Health checks and logging
- * Omitting the entire `healthCheck` retains the original configuration. Pass `null` to remove the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
+ * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
  * | Field | Default value |
  * | --- | --- |
  * | `path` | `/healthz` |
@@ -10084,7 +12014,7 @@ UpdateCredentialResponse Client::updateCredential(const string &workspaceId, con
  * | `timeoutSeconds` | `2` seconds |
  * | `unhealthyThreshold` | `3` times |
  * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
- * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
+ * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
  * ### Asynchronous results and retries
  * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
  * | Field | Purpose |
@@ -10092,10 +12022,10 @@ UpdateCredentialResponse Client::updateCredential(const string &workspaceId, con
  * | `latestSpecVersion` | The latest expected configuration version. |
  * | `effectiveSpecVersion` | The effective configuration version. |
  * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
- * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
+ * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
  * | `status` | The overall status of the agent. |
  * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
- * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
+ * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
  * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
  * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
  *
@@ -10142,68 +12072,68 @@ UpdateCustomAgentResponse Client::updateCustomAgentWithOptions(const string &wor
 }
 
 /**
- * @summary Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.
+ * @summary Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
  *
  * @description Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
  * ### Update rules
- * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+ * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
  * The update rules for each configuration are as follows.
- * | Configuration | Update method and precautions |
+ * | Configuration | Update rules and precautions |
  * | --- | --- |
- * | `name` | Omitted to retain the original name. It cannot be `null` or a blank string. |
- * | `description` | Omitted to retain the original description. Pass `null` to clear the description. |
- * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
- * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
- * | `environment` | The environment variable list is replaced as a whole. You must include all variables that need to be retained. |
- * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
- * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
- * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
- * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
+ * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
+ * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
+ * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+ * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
+ * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
+ * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+ * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
+ * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
+ * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
  * ### Deployment artifacts
  * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
  * | Deployment method | Configuration requirements |
  * | --- | --- |
- * | ACR image | When updating the image tag, also provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
- * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
- * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+ * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+ * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
+ * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
  * **Custom images**
- * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
- * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
- * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
- * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
- * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+ * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
+ * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
+ * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
+ * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
+ * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
  * **Code packages**
- * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.
- * - Call [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the available `languageRuntime`.
- * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
- * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
- * - The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
- * ### Runtime configuration and elasticity
- * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
- * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
+ * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
+ * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
+ * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
+ * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
+ * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
+ * ### Runtime configuration and auto-scaling
+ * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
+ * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
  * | Field | Default value | Description |
  * | --- | --- | --- |
- * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+ * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
  * | `minSandboxCount` | `1` | The minimum number of instances. |
- * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
+ * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
  * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
  * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
  * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
  * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
  * ### Network and mounts
- * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
- * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
- * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
- * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
+ * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+ * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
+ * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
+ * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
  * ### Environment variables
- * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
- * The following methods all clear the environment variables configured by the user:
+ * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+ * The following methods clear the user-configured environment variables:
  * - `environment.variables=[]`.
  * - `environment=null`.
- * - Submit `environment` but omit `variables`, such as `environment={}`.
+ * - Submitting `environment` but omitting `variables`, such as `environment={}`.
  * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
  * ### Health checks and logging
- * Omitting the entire `healthCheck` retains the original configuration. Pass `null` to remove the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
+ * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
  * | Field | Default value |
  * | --- | --- |
  * | `path` | `/healthz` |
@@ -10211,7 +12141,7 @@ UpdateCustomAgentResponse Client::updateCustomAgentWithOptions(const string &wor
  * | `timeoutSeconds` | `2` seconds |
  * | `unhealthyThreshold` | `3` times |
  * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
- * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
+ * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
  * ### Asynchronous results and retries
  * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
  * | Field | Purpose |
@@ -10219,10 +12149,10 @@ UpdateCustomAgentResponse Client::updateCustomAgentWithOptions(const string &wor
  * | `latestSpecVersion` | The latest expected configuration version. |
  * | `effectiveSpecVersion` | The effective configuration version. |
  * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
- * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
+ * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
  * | `status` | The overall status of the agent. |
  * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
- * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
+ * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
  * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
  * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
  *
@@ -10503,6 +12433,67 @@ UpdateIdentityProviderSCIMResponse Client::updateIdentityProviderSCIM(const stri
 }
 
 /**
+ * @summary Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+ *
+ * @description Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+ *
+ * @param tmpReq UpdateKnowledgeBaseRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateKnowledgeBaseResponse
+ */
+UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const string &workspaceId, const string &knowledgeBaseId, const UpdateKnowledgeBaseRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateKnowledgeBaseShrinkRequest request = UpdateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateKnowledgeBase"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/knowledge-bases/" , Darabonba::Encode::Encoder::percentEncode(knowledgeBaseId))},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+ *
+ * @description Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+ *
+ * @param request UpdateKnowledgeBaseRequest
+ * @return UpdateKnowledgeBaseResponse
+ */
+UpdateKnowledgeBaseResponse Client::updateKnowledgeBase(const string &workspaceId, const string &knowledgeBaseId, const UpdateKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateKnowledgeBaseWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
+}
+
+/**
  * @summary Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.
  *
  * @description Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.
@@ -10697,7 +12688,7 @@ UpdateMcpResponse Client::updateMcp(const string &workspaceId, const string &mcp
 }
 
 /**
- * @summary Updates the MCP parameters based on a template.
+ * @summary Updates MCP parameters based on a template.
  *
  * @description Updates parameters based on the marketplace template bound to the MCP service to adjust the configuration of the templated service.
  * Updates the parameters exposed by the schema using the same template version bound during MCP creation, without upgrading the template version.
@@ -10749,7 +12740,7 @@ UpdateMcpTemplateConfigResponse Client::updateMcpTemplateConfigWithOptions(const
 }
 
 /**
- * @summary Updates the MCP parameters based on a template.
+ * @summary Updates MCP parameters based on a template.
  *
  * @description Updates parameters based on the marketplace template bound to the MCP service to adjust the configuration of the templated service.
  * Updates the parameters exposed by the schema using the same template version bound during MCP creation, without upgrading the template version.
@@ -11421,9 +13412,10 @@ UpdateUserResponse Client::updateUser(const string &workspaceId, const string &a
 }
 
 /**
- * @summary Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+ * @summary Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
  *
- * @description Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+ * @description Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+ * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
  *
  * @param tmpReq UpdateWorkspaceRequest
  * @param headers map
@@ -11468,9 +13460,10 @@ UpdateWorkspaceResponse Client::updateWorkspaceWithOptions(const string &workspa
 }
 
 /**
- * @summary Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+ * @summary Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
  *
- * @description Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+ * @description Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+ * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
  *
  * @param request UpdateWorkspaceRequest
  * @return UpdateWorkspaceResponse
@@ -11479,6 +13472,61 @@ UpdateWorkspaceResponse Client::updateWorkspace(const string &workspaceId, const
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateWorkspaceWithOptions(workspaceId, request, headers, runtime);
+}
+
+/**
+ * @summary Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
+ *
+ * @description Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+ *
+ * @param tmpReq UpdateWorkspaceCrossAccountAcrConfigRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateWorkspaceCrossAccountAcrConfigResponse
+ */
+UpdateWorkspaceCrossAccountAcrConfigResponse Client::updateWorkspaceCrossAccountAcrConfigWithOptions(const string &workspaceId, const string &instanceId, const UpdateWorkspaceCrossAccountAcrConfigRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateWorkspaceCrossAccountAcrConfigShrinkRequest request = UpdateWorkspaceCrossAccountAcrConfigShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBody()) {
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBodyShrink()) {
+    body["body"] = request.getBodyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateWorkspaceCrossAccountAcrConfig"},
+    {"version" , "2026-08-04"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspaceId) , "/cross-account-acr-configs/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateWorkspaceCrossAccountAcrConfigResponse>();
+}
+
+/**
+ * @summary Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
+ *
+ * @description Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+ *
+ * @param request UpdateWorkspaceCrossAccountAcrConfigRequest
+ * @return UpdateWorkspaceCrossAccountAcrConfigResponse
+ */
+UpdateWorkspaceCrossAccountAcrConfigResponse Client::updateWorkspaceCrossAccountAcrConfig(const string &workspaceId, const string &instanceId, const UpdateWorkspaceCrossAccountAcrConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
 }
 
 /**

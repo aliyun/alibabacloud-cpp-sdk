@@ -138,11 +138,13 @@ namespace Models
       class NetworkConfiguration : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const NetworkConfiguration& obj) { 
+          DARABONBA_PTR_TO_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_TO_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_TO_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_TO_JSON(vpc, vpc_);
         };
         friend void from_json(const Darabonba::Json& j, NetworkConfiguration& obj) { 
+          DARABONBA_PTR_FROM_JSON(privateIngressEnabled, privateIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicEgressEnabled, publicEgressEnabled_);
           DARABONBA_PTR_FROM_JSON(publicIngressEnabled, publicIngressEnabled_);
           DARABONBA_PTR_FROM_JSON(vpc, vpc_);
@@ -209,14 +211,21 @@ namespace Models
         protected:
           // Specifies whether to enable the VPC network.
           shared_ptr<bool> enabled_ {};
-          // The vSwitch IDs.
+          // The list of vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
           // The ID of the user VPC.
           shared_ptr<string> vpcId_ {};
         };
 
-        virtual bool empty() const override { return this->publicEgressEnabled_ == nullptr
-        && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        virtual bool empty() const override { return this->privateIngressEnabled_ == nullptr
+        && this->publicEgressEnabled_ == nullptr && this->publicIngressEnabled_ == nullptr && this->vpc_ == nullptr; };
+        // privateIngressEnabled Field Functions 
+        bool hasPrivateIngressEnabled() const { return this->privateIngressEnabled_ != nullptr;};
+        void deletePrivateIngressEnabled() { this->privateIngressEnabled_ = nullptr;};
+        inline bool getPrivateIngressEnabled() const { DARABONBA_PTR_GET_DEFAULT(privateIngressEnabled_, false) };
+        inline NetworkConfiguration& setPrivateIngressEnabled(bool privateIngressEnabled) { DARABONBA_PTR_SET_VALUE(privateIngressEnabled_, privateIngressEnabled) };
+
+
         // publicEgressEnabled Field Functions 
         bool hasPublicEgressEnabled() const { return this->publicEgressEnabled_ != nullptr;};
         void deletePublicEgressEnabled() { this->publicEgressEnabled_ = nullptr;};
@@ -241,11 +250,13 @@ namespace Models
 
 
       protected:
-        // Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        // The configuration value for the private network ingress switch.
+        shared_ptr<bool> privateIngressEnabled_ {};
+        // Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The VPC network configuration of the user.
+        // The user VPC network configuration.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -363,13 +374,13 @@ namespace Models
 
 
     protected:
-      // The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
+      // The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
       shared_ptr<string> aiRegistryNamespaceId_ {};
       // The OSS storage authorization status.
       shared_ptr<string> authorizationStatus_ {};
       // The name of the private OSS bucket.
       shared_ptr<string> bucketName_ {};
-      // The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
+      // The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
       shared_ptr<string> cmsWorkspaceId_ {};
       // The time when the workspace was created. The time is displayed in the ISO 8601 format.
       // 
@@ -381,11 +392,11 @@ namespace Models
       shared_ptr<Data::NetworkConfiguration> networkConfiguration_ {};
       // The region ID of the workspace.
       shared_ptr<string> regionId_ {};
-      // The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.
+      // The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.
       shared_ptr<string> resourceGroupId_ {};
       // The workspace status.
       shared_ptr<string> status_ {};
-      // The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.
+      // The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.
       shared_ptr<string> statusReason_ {};
       // The storage type of the workspace.
       shared_ptr<string> storageType_ {};
@@ -393,7 +404,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<vector<Data::Tags>> tags_ {};
-      // The tenant ID.
+      // The ID of the tenant.
       shared_ptr<string> tenantId_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

@@ -189,7 +189,11 @@ namespace Models
         protected:
           // The name of the HTTP request header used by the session policy. This parameter applies to ISOLATED_HEADER_FIELD.
           shared_ptr<string> headerName_ {};
-          // The session policy type. A value of AFFINITY indicates session affinity, and ISOLATED_HEADER_FIELD uses the request header specified by headerName to associate sessions. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in requests is returned as AFFINITY.
+          // The session policy type. Valid values:
+          // - AFFINITY: Session affinity.
+          // - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
+          // - ISOLATED_COOKIE: Not recommended.
+          // The compatibility value DISABLED in the request is returned as AFFINITY.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -302,7 +306,10 @@ namespace Models
 
 
         protected:
-          // The compute specification. A value of INTERACTIVE indicates 1 vCPU and 2 GiB of memory, STANDARD indicates 2 vCPUs and 4 GiB of memory, and HEAVY indicates 4 vCPUs and 8 GiB of memory.
+          // The compute specification. Valid values:
+          // - INTERACTIVE: 1 vCPU and 2 GiB of memory.
+          // - STANDARD: 2 vCPUs and 4 GiB of memory.
+          // - HEAVY: 4 vCPUs and 8 GiB of memory.
           // 
           // This parameter is required.
           shared_ptr<string> computeClass_ {};
@@ -411,9 +418,9 @@ namespace Models
 
 
         protected:
-          // The purpose description of the current API path.
+          // The usage description of the current API path.
           shared_ptr<string> description_ {};
-          // The API path for the current protocol.
+          // The API path corresponding to the current protocol.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
@@ -447,14 +454,11 @@ namespace Models
 
 
       protected:
-        // The request header configurations for the current protocol, where the key is the name and the value is a string.
+        // The request header configuration for the current protocol, where the key is the name and the value is a string.
         shared_ptr<map<string, string>> headers_ {};
-        // The list of API paths for the current protocol.
+        // The list of API paths corresponding to the current protocol.
         shared_ptr<vector<Protocol::Paths>> paths_ {};
-        // The invocation protocol type. Valid values:
-        // - agui: AG-UI protocol.
-        // - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        // - custom: Custom protocol.
+        // The invocation protocol type. Valid values: agui: AG-UI protocol; openai-chat-completion: OpenAI Chat Completions compatible protocol; custom: Custom protocol.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -522,7 +526,7 @@ namespace Models
         shared_ptr<string> mountPath_ {};
         // The non-empty relative directory prefix in the currently configured bucket.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+        // Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
         shared_ptr<bool> readOnly_ {};
       };
 
@@ -607,7 +611,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+          // Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access is still limited by the workspace configuration.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -639,7 +643,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether Internet access is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+          // Specifies whether Internet access is allowed on the agent side. The actual access is still limited by the workspace configuration.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -664,9 +668,9 @@ namespace Models
 
 
       protected:
-        // The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side but remains restricted by the workspace configuration.
+        // The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side, but it is still limited by the workspace configuration.
         shared_ptr<Network::AccessInternet> accessInternet_ {};
-        // The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side but remains restricted by the workspace configuration.
+        // The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side, but it is still limited by the workspace configuration.
         shared_ptr<Network::AccessVpc> accessVpc_ {};
       };
 
@@ -744,7 +748,7 @@ namespace Models
 
 
       protected:
-        // The SLS log delivery destination.
+        // The Simple Log Service (SLS) log delivery destination.
         shared_ptr<Logging::Sls> sls_ {};
       };
 
@@ -799,7 +803,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> code_ {};
-        // The description of the reason why the latest configuration is waiting or has failed to execute. Check the code and retryable fields to determine what to do next.
+        // The description of the reason why the latest configuration is waiting or failed to execute. Refer to the code and retryable fields to determine What to do next.
         // 
         // This parameter is required.
         shared_ptr<string> message_ {};
@@ -847,9 +851,9 @@ namespace Models
 
 
       protected:
-        // The image preparation phase. Configuration acceptance does not indicate successful deployment.
+        // The phase of the current image preparation. Configuration acceptance does not mean successful deployment.
         shared_ptr<string> phase_ {};
-        // The task ID submitted from the console for the current submission. This is not the RM operationId.
+        // The task ID submitted from the console for this operation. This is not the RM operationId.
         shared_ptr<string> preparationId_ {};
       };
 
@@ -933,11 +937,11 @@ namespace Models
         shared_ptr<int32_t> intervalSeconds_ {};
         // The HTTP health check path.
         shared_ptr<string> path_ {};
-        // The port accessed for HTTP health checks.
+        // The port for HTTP health check access.
         shared_ptr<int32_t> port_ {};
         // The timeout period for a single health check, in seconds.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The number of consecutive health check failures required to mark the instance as unhealthy.
+        // The number of consecutive health check failures required to mark the agent as unhealthy.
         shared_ptr<int32_t> unhealthyThreshold_ {};
       };
 
@@ -1104,13 +1108,13 @@ namespace Models
 
 
         protected:
-          // This parameter is required when type is set to vpc and must belong to the selected VPC.
+          // This field is required when type is set to vpc and must belong to the selected VPC.
           shared_ptr<string> securityGroupId_ {};
-          // This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+          // This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
           shared_ptr<string> type_ {};
-          // This parameter is required when type is set to vpc and must belong to the selected VPC.
+          // This field is required when type is set to vpc and must belong to the selected VPC.
           shared_ptr<string> vSwitchId_ {};
-          // This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+          // This field is required when type is set to vpc. The associated account and region are verified by the backend.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -1153,13 +1157,14 @@ namespace Models
         shared_ptr<CustomImage::PullNetwork> pullNetwork_ {};
         // The saved HTTPS certificate exception option.
         shared_ptr<bool> skipTlsVerify_ {};
-        // The verified username for the source.
+        // The verified source username.
         shared_ptr<string> username_ {};
       };
 
       class CurrentImage : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const CurrentImage& obj) { 
+          DARABONBA_PTR_TO_JSON(digest, digest_);
           DARABONBA_PTR_TO_JSON(image, image_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(namespace, namespace_);
@@ -1171,6 +1176,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(username, username_);
         };
         friend void from_json(const Darabonba::Json& j, CurrentImage& obj) { 
+          DARABONBA_PTR_FROM_JSON(digest, digest_);
           DARABONBA_PTR_FROM_JSON(image, image_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(namespace, namespace_);
@@ -1248,19 +1254,26 @@ namespace Models
 
 
         protected:
-          // This parameter is required when type is set to vpc and must belong to the selected VPC.
+          // This field is required when type is set to vpc and must belong to the selected VPC.
           shared_ptr<string> securityGroupId_ {};
-          // This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+          // This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
           shared_ptr<string> type_ {};
-          // This parameter is required when type is set to vpc and must belong to the selected VPC.
+          // This field is required when type is set to vpc and must belong to the selected VPC.
           shared_ptr<string> vSwitchId_ {};
-          // This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+          // This field is required when type is set to vpc. The associated account and region are verified by the backend.
           shared_ptr<string> vpcId_ {};
         };
 
-        virtual bool empty() const override { return this->image_ == nullptr
-        && this->instanceId_ == nullptr && this->namespace_ == nullptr && this->pullNetwork_ == nullptr && this->repo_ == nullptr && this->skipTlsVerify_ == nullptr
-        && this->sourceType_ == nullptr && this->tag_ == nullptr && this->username_ == nullptr; };
+        virtual bool empty() const override { return this->digest_ == nullptr
+        && this->image_ == nullptr && this->instanceId_ == nullptr && this->namespace_ == nullptr && this->pullNetwork_ == nullptr && this->repo_ == nullptr
+        && this->skipTlsVerify_ == nullptr && this->sourceType_ == nullptr && this->tag_ == nullptr && this->username_ == nullptr; };
+        // digest Field Functions 
+        bool hasDigest() const { return this->digest_ != nullptr;};
+        void deleteDigest() { this->digest_ = nullptr;};
+        inline string getDigest() const { DARABONBA_PTR_GET_DEFAULT(digest_, "") };
+        inline CurrentImage& setDigest(string digest) { DARABONBA_PTR_SET_VALUE(digest_, digest) };
+
+
         // image Field Functions 
         bool hasImage() const { return this->image_ != nullptr;};
         void deleteImage() { this->image_ = nullptr;};
@@ -1327,21 +1340,23 @@ namespace Models
 
 
       protected:
+        // The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This field is empty if there is no active version or the historical digest is unknown.
+        shared_ptr<string> digest_ {};
         // The original image address for the custom source.
         shared_ptr<string> image_ {};
-        // The instance ID for the ACR source.
+        // The instance ID of the ACR source.
         shared_ptr<string> instanceId_ {};
-        // The namespace for the ACR source.
+        // The namespace of the ACR source.
         shared_ptr<string> namespace_ {};
         // The dedicated pull network for the custom source.
         shared_ptr<CurrentImage::PullNetwork> pullNetwork_ {};
-        // The repository name for the ACR source.
+        // The repository name of the ACR source.
         shared_ptr<string> repo_ {};
         // The certificate exception option for the custom source.
         shared_ptr<bool> skipTlsVerify_ {};
         // The image source type of the current active version.
         shared_ptr<string> sourceType_ {};
-        // The tag for the ACR source.
+        // The tag of the ACR source.
         shared_ptr<string> tag_ {};
         // The source username of the active image.
         shared_ptr<string> username_ {};
@@ -1450,18 +1465,28 @@ namespace Models
         class Container : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Container& obj) { 
+            DARABONBA_PTR_TO_JSON(accountType, accountType_);
             DARABONBA_PTR_TO_JSON(entrypoint, entrypoint_);
+            DARABONBA_PTR_TO_JSON(image, image_);
             DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
+            DARABONBA_PTR_TO_JSON(instanceName, instanceName_);
             DARABONBA_PTR_TO_JSON(namespace, namespace_);
+            DARABONBA_PTR_TO_JSON(pullRoleArn, pullRoleArn_);
             DARABONBA_PTR_TO_JSON(repo, repo_);
+            DARABONBA_PTR_TO_JSON(resolvedDigest, resolvedDigest_);
             DARABONBA_PTR_TO_JSON(tag, tag_);
             DARABONBA_PTR_TO_JSON(type, type_);
           };
           friend void from_json(const Darabonba::Json& j, Container& obj) { 
+            DARABONBA_PTR_FROM_JSON(accountType, accountType_);
             DARABONBA_PTR_FROM_JSON(entrypoint, entrypoint_);
+            DARABONBA_PTR_FROM_JSON(image, image_);
             DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
+            DARABONBA_PTR_FROM_JSON(instanceName, instanceName_);
             DARABONBA_PTR_FROM_JSON(namespace, namespace_);
+            DARABONBA_PTR_FROM_JSON(pullRoleArn, pullRoleArn_);
             DARABONBA_PTR_FROM_JSON(repo, repo_);
+            DARABONBA_PTR_FROM_JSON(resolvedDigest, resolvedDigest_);
             DARABONBA_PTR_FROM_JSON(tag, tag_);
             DARABONBA_PTR_FROM_JSON(type, type_);
           };
@@ -1476,13 +1501,28 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->entrypoint_ == nullptr
-        && this->instanceId_ == nullptr && this->namespace_ == nullptr && this->repo_ == nullptr && this->tag_ == nullptr && this->type_ == nullptr; };
+          virtual bool empty() const override { return this->accountType_ == nullptr
+        && this->entrypoint_ == nullptr && this->image_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->namespace_ == nullptr
+        && this->pullRoleArn_ == nullptr && this->repo_ == nullptr && this->resolvedDigest_ == nullptr && this->tag_ == nullptr && this->type_ == nullptr; };
+          // accountType Field Functions 
+          bool hasAccountType() const { return this->accountType_ != nullptr;};
+          void deleteAccountType() { this->accountType_ = nullptr;};
+          inline string getAccountType() const { DARABONBA_PTR_GET_DEFAULT(accountType_, "") };
+          inline Container& setAccountType(string accountType) { DARABONBA_PTR_SET_VALUE(accountType_, accountType) };
+
+
           // entrypoint Field Functions 
           bool hasEntrypoint() const { return this->entrypoint_ != nullptr;};
           void deleteEntrypoint() { this->entrypoint_ = nullptr;};
           inline string getEntrypoint() const { DARABONBA_PTR_GET_DEFAULT(entrypoint_, "") };
           inline Container& setEntrypoint(string entrypoint) { DARABONBA_PTR_SET_VALUE(entrypoint_, entrypoint) };
+
+
+          // image Field Functions 
+          bool hasImage() const { return this->image_ != nullptr;};
+          void deleteImage() { this->image_ = nullptr;};
+          inline string getImage() const { DARABONBA_PTR_GET_DEFAULT(image_, "") };
+          inline Container& setImage(string image) { DARABONBA_PTR_SET_VALUE(image_, image) };
 
 
           // instanceId Field Functions 
@@ -1492,6 +1532,13 @@ namespace Models
           inline Container& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+          // instanceName Field Functions 
+          bool hasInstanceName() const { return this->instanceName_ != nullptr;};
+          void deleteInstanceName() { this->instanceName_ = nullptr;};
+          inline string getInstanceName() const { DARABONBA_PTR_GET_DEFAULT(instanceName_, "") };
+          inline Container& setInstanceName(string instanceName) { DARABONBA_PTR_SET_VALUE(instanceName_, instanceName) };
+
+
           // namespace Field Functions 
           bool hasNamespace() const { return this->namespace_ != nullptr;};
           void deleteNamespace() { this->namespace_ = nullptr;};
@@ -1499,11 +1546,25 @@ namespace Models
           inline Container& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
 
 
+          // pullRoleArn Field Functions 
+          bool hasPullRoleArn() const { return this->pullRoleArn_ != nullptr;};
+          void deletePullRoleArn() { this->pullRoleArn_ = nullptr;};
+          inline string getPullRoleArn() const { DARABONBA_PTR_GET_DEFAULT(pullRoleArn_, "") };
+          inline Container& setPullRoleArn(string pullRoleArn) { DARABONBA_PTR_SET_VALUE(pullRoleArn_, pullRoleArn) };
+
+
           // repo Field Functions 
           bool hasRepo() const { return this->repo_ != nullptr;};
           void deleteRepo() { this->repo_ = nullptr;};
           inline string getRepo() const { DARABONBA_PTR_GET_DEFAULT(repo_, "") };
           inline Container& setRepo(string repo) { DARABONBA_PTR_SET_VALUE(repo_, repo) };
+
+
+          // resolvedDigest Field Functions 
+          bool hasResolvedDigest() const { return this->resolvedDigest_ != nullptr;};
+          void deleteResolvedDigest() { this->resolvedDigest_ = nullptr;};
+          inline string getResolvedDigest() const { DARABONBA_PTR_GET_DEFAULT(resolvedDigest_, "") };
+          inline Container& setResolvedDigest(string resolvedDigest) { DARABONBA_PTR_SET_VALUE(resolvedDigest_, resolvedDigest) };
 
 
           // tag Field Functions 
@@ -1521,17 +1582,30 @@ namespace Models
 
 
         protected:
-          // The custom executable program and startup parameters. If not configured, the default startup method of the image is used.
+          // The account to which the ACR image belongs. The default value is current. Set this parameter to other for cross-account access.
+          shared_ptr<string> accountType_ {};
+          // The custom executable program and startup parameters. If this parameter is not configured, the default startup method of the image is used.
           shared_ptr<string> entrypoint_ {};
+          // The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal string>, and omit the protocol prefix. Both address formats support direct pull and caching.
+          shared_ptr<string> image_ {};
           // The ID of the ACR instance to which the image repository belongs.
           shared_ptr<string> instanceId_ {};
+          // The instance name in the current workspace mapping. This parameter is empty if the mapping is missing.
+          shared_ptr<string> instanceName_ {};
           // The namespace to which the ACR image repository belongs.
           shared_ptr<string> namespace_ {};
+          // The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This parameter is empty if the mapping is missing.
+          shared_ptr<string> pullRoleArn_ {};
           // The name of the image repository in the ACR namespace.
           shared_ptr<string> repo_ {};
+          // The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This parameter is empty if the digest is missing for historical versions.
+          shared_ptr<string> resolvedDigest_ {};
           // The latest submitted image tag.
           shared_ptr<string> tag_ {};
-          // The source type of the image. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+          // The source type of the image. Valid values:
+          // - acr: ACR image.
+          // - custom: Custom image source.
+          // For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -1588,7 +1662,7 @@ namespace Models
           // 
           // This parameter is required.
           shared_ptr<string> entrypoint_ {};
-          // The code runtime environment identifier of the currently saved configuration. The runtime image uses a saved snapshot, and adding a new version to the directory does not automatically change the existing configuration.
+          // The code runtime environment identifier of the currently saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
           // 
           // This parameter is required.
           shared_ptr<string> languageRuntime_ {};
@@ -1626,11 +1700,11 @@ namespace Models
 
 
       protected:
-        // The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user, and the platform does not install dependencies or build online.
+        // The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or build online.
         shared_ptr<Artifact::Code> code_ {};
         // The latest submitted ACR container image configuration.
         shared_ptr<Artifact::Container> container_ {};
-        // The TCP port listened to by the agent service.
+        // The TCP port listened on by the agent service.
         // 
         // This parameter is required.
         shared_ptr<int32_t> port_ {};
@@ -1696,7 +1770,7 @@ namespace Models
         shared_ptr<string> mountPath_ {};
         // The relative directory within the mounted access point.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+        // Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
         shared_ptr<bool> readOnly_ {};
         // The AgenticFS access point domain name used for mounting.
         shared_ptr<string> server_ {};
@@ -1985,7 +2059,7 @@ namespace Models
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
-      // The unique identifier of the custom code or image agent. You can obtain it from the response of CreateCustomAgent or ListCustomAgents.
+      // The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
       // 
       // This parameter is required.
       shared_ptr<string> agentId_ {};
@@ -1997,15 +2071,15 @@ namespace Models
       shared_ptr<Data::CodePackageInfo> codePackageInfo_ {};
       // The creation method of the agent. For custom code or image agents, the value is CUSTOM.
       shared_ptr<string> createMode_ {};
-      // The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+      // The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
       shared_ptr<string> createdAt_ {};
-      // The image source snapshot of the current active configuration version. This value is null before the initial configuration takes effect and does not indicate the health status.
+      // The image source snapshot of the current active configuration version. This field is null before the first configuration takes effect and does not represent the health status.
       shared_ptr<Data::CurrentImage> currentImage_ {};
       // The recently saved source and the verified username for the source. The source may be in preparation or failed. The password is not returned.
       shared_ptr<Data::CustomImage> customImage_ {};
       // The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
       shared_ptr<string> deployType_ {};
-      // The description of the agent\\"s purpose.
+      // The description of the agent\"s purpose.
       shared_ptr<string> description_ {};
       // The effective configuration version.
       // 
@@ -2013,13 +2087,13 @@ namespace Models
       shared_ptr<int64_t> effectiveSpecVersion_ {};
       // The environment variable configuration for the agent process.
       shared_ptr<Data::Environment> environment_ {};
-      // The HTTP health check configuration for the agent. This parameter is empty if not configured.
+      // The HTTP health check configuration for the agent. This field is empty if not configured.
       shared_ptr<Data::HealthCheck> healthCheck_ {};
       // The ID of the currently associated image cache.
       // 
       // This parameter is required.
       shared_ptr<string> imageCacheId_ {};
-      // The currently associated image preparation task. The phase field indicates the acceptance status. Query the preparation API for real-time progress. A normal save operation does not create an image preparation task.
+      // The currently associated image preparation task. The phase indicates acceptance. To query real-time progress, call the preparation interface. A standard save operation does not create an image preparation task.
       shared_ptr<Data::ImagePreparation> imagePreparation_ {};
       // The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for retry or fails to execute.
       shared_ptr<Data::LatestExecutionError> latestExecutionError_ {};
@@ -2041,9 +2115,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // The network access configuration for the agent. The actual access scope is also restricted by the network configuration of the workspace.
+      // The network access configuration for the agent. The actual access scope is also limited by the network configuration of the workspace.
       shared_ptr<Data::Network> network_ {};
-      // The observability configuration for the high-code agent.
+      // The observability configuration for high-code agents.
       shared_ptr<Data::Observability> observability_ {};
       // The list of recently submitted OSS directory mounts.
       shared_ptr<vector<Data::OssMounts>> ossMounts_ {};
@@ -2053,9 +2127,9 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The ARN of the RAM role used by the agent to access user cloud resources.
       shared_ptr<string> roleArn_ {};
-      // The runtime configuration of the latest commit, including compute specifications, session policy, and elastic policy.
+      // The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.
       shared_ptr<Data::Runtime> runtime_ {};
-      // The count of instances by runtime instance phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.
+      // The count of instances by runtime instance phase. Keys include PENDING (being created or initialized), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. You can use FAILED > 0 to determine whether abnormal instances exist.
       shared_ptr<map<string, int64_t>> sandboxPhaseCounts_ {};
       // The overall status of the agent. Valid values:
       // - Creating: The agent is being created.
@@ -2068,9 +2142,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> status_ {};
-      // The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+      // The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
       shared_ptr<string> updatedAt_ {};
-      // Specifies whether the image cache is enabled.
+      // The image cache switch.
       // 
       // This parameter is required.
       shared_ptr<bool> useImageCache_ {};
@@ -2127,7 +2201,7 @@ namespace Models
 
 
   protected:
-    // The result code of the request. The value is SUCCESS if the request is successful.
+    // The result code of the request. The value is SUCCESS when the request succeeds.
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
@@ -2135,11 +2209,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<GetCustomAgentResponseBody::Data> data_ {};
-    // The HTTP status code of the request. The value is 200 if the request is successful.
+    // The HTTP status code of the request. The value is 200 when the request succeeds.
     // 
     // This parameter is required.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The processing result description of the request. The value is success if the request is successful.
+    // The description of the processing result for the request. The value is success when the request succeeds.
     // 
     // This parameter is required.
     shared_ptr<string> message_ {};

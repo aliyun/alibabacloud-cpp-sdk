@@ -49,12 +49,14 @@ namespace Models
     class Items : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Items& obj) { 
+        DARABONBA_PTR_TO_JSON(definitionDigest, definitionDigest_);
         DARABONBA_PTR_TO_JSON(inputSchema, inputSchema_);
         DARABONBA_PTR_TO_JSON(outputSchema, outputSchema_);
         DARABONBA_PTR_TO_JSON(toolDescription, toolDescription_);
         DARABONBA_PTR_TO_JSON(toolName, toolName_);
       };
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
+        DARABONBA_PTR_FROM_JSON(definitionDigest, definitionDigest_);
         DARABONBA_PTR_FROM_JSON(inputSchema, inputSchema_);
         DARABONBA_PTR_FROM_JSON(outputSchema, outputSchema_);
         DARABONBA_PTR_FROM_JSON(toolDescription, toolDescription_);
@@ -71,8 +73,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->inputSchema_ == nullptr
-        && this->outputSchema_ == nullptr && this->toolDescription_ == nullptr && this->toolName_ == nullptr; };
+      virtual bool empty() const override { return this->definitionDigest_ == nullptr
+        && this->inputSchema_ == nullptr && this->outputSchema_ == nullptr && this->toolDescription_ == nullptr && this->toolName_ == nullptr; };
+      // definitionDigest Field Functions 
+      bool hasDefinitionDigest() const { return this->definitionDigest_ != nullptr;};
+      void deleteDefinitionDigest() { this->definitionDigest_ = nullptr;};
+      inline string getDefinitionDigest() const { DARABONBA_PTR_GET_DEFAULT(definitionDigest_, "") };
+      inline Items& setDefinitionDigest(string definitionDigest) { DARABONBA_PTR_SET_VALUE(definitionDigest_, definitionDigest) };
+
+
       // inputSchema Field Functions 
       bool hasInputSchema() const { return this->inputSchema_ != nullptr;};
       void deleteInputSchema() { this->inputSchema_ = nullptr;};
@@ -102,6 +111,8 @@ namespace Models
 
 
     protected:
+      // The canonical SHA-256 digest of the tool name, description, and input and output schemas.
+      shared_ptr<string> definitionDigest_ {};
       // The input parameter schema of the tool.
       shared_ptr<string> inputSchema_ {};
       // The output parameter schema of the tool.
@@ -187,7 +198,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list data.
     shared_ptr<vector<ListMcpToolsResponseBody::Items>> items_ {};
-    // The maximum number of entries to return per page.
+    // The maximum number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
     // The response message.
     shared_ptr<string> message_ {};
@@ -195,7 +206,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int64_t> totalCount_ {};

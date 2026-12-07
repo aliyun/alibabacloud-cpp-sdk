@@ -145,13 +145,13 @@ namespace Models
 
 
         protected:
-          // The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
+          // The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
           shared_ptr<string> headerName_ {};
           // The session policy type. Valid values:
-          // - AFFINITY: Session affinity.
-          // - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
-          // - ISOLATED_COOKIE: Not recommended.
-          // - DISABLED: A compatibility option. The response returns AFFINITY.
+          // - AFFINITY: session affinity.
+          // - ISOLATED_HEADER_FIELD: associates sessions by using the request header specified by headerName.
+          // - ISOLATED_COOKIE: not recommended.
+          // - DISABLED: a compatibility option. The response returns AFFINITY.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -264,7 +264,7 @@ namespace Models
 
 
         protected:
-          // The compute specification. Valid values:
+          // The computing specification. Valid values:
           // - INTERACTIVE: 1 vCPU and 2 GiB of memory.
           // - STANDARD: 2 vCPUs and 4 GiB of memory.
           // - HEAVY: 4 vCPUs and 8 GiB of memory.
@@ -303,7 +303,7 @@ namespace Models
 
 
       protected:
-        // The compute resource configuration for the agent runtime instance.
+        // The compute resource configuration of the agent runtime instance.
         // 
         // This parameter is required.
         shared_ptr<Runtime::Compute> compute_ {};
@@ -412,14 +412,14 @@ namespace Models
 
 
       protected:
-        // The request header configurations for the current protocol. The key is a non-empty request header name, and the value must be a string.
+        // The request header configuration for the current protocol. The key is a non-empty request header name, and the value must be a string.
         shared_ptr<map<string, string>> headers_ {};
         // The list of API paths corresponding to the current protocol.
         shared_ptr<vector<Protocol::Paths>> paths_ {};
-        // The invoke Protocol Type. Valid values:
+        // The invocation protocol type. Valid values:
         // - agui: AG-UI protocol.
         // - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        // - custom: custom protocol.
+        // - custom: Custom protocol.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -481,13 +481,13 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
+        // The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
         shared_ptr<string> bucketName_ {};
-        // The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+        // The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
+        // The non-empty relative object directory prefix in the bucket. This field is required for each mount item.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+        // Specifies whether the mount is read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
         shared_ptr<bool> readOnly_ {};
       };
 
@@ -572,7 +572,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when configuring accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
+          // Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -604,7 +604,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when configuring accessInternet. For this configuration to take effect, the workspace must also allow Internet access.
+          // Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when you configure accessInternet. For this configuration to take effect, the workspace must also allow Internet access.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -709,7 +709,7 @@ namespace Models
 
 
       protected:
-        // The Simple Log Service log delivery destination. When updating this object, you must specify both project and logstore, and neither can be empty.
+        // The Simple Log Service log delivery destination. When you update this object, you must specify both project and logstore, and neither can be empty.
         shared_ptr<Logging::Sls> sls_ {};
       };
 
@@ -787,17 +787,17 @@ namespace Models
 
 
       protected:
-        // This parameter does not take effect. Omit this parameter.
+        // This parameter does not take effect. Omit this field.
         shared_ptr<int32_t> healthyThreshold_ {};
-        // The interval between two health checks, in seconds. This parameter must be a positive integer. Default value: 10.
+        // The interval between two health checks, in seconds. It must be a positive integer. If omitted, the default value is 10.
         shared_ptr<int32_t> intervalSeconds_ {};
-        // The HTTP health check path. This parameter must start with a forward slash (/). Default value: /healthz.
+        // The HTTP health check path. It must start with a forward slash (/). If omitted, the default value is /healthz.
         shared_ptr<string> path_ {};
-        // The port accessed for health checks. This parameter is required when configuring a health check. Valid values: 1 to 65535.
+        // The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.
         shared_ptr<int32_t> port_ {};
-        // The timeout period for a single health check, in seconds. This parameter must be a positive integer and less than intervalSeconds. Default value: 2.
+        // The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The number of consecutive health check failures required to mark the instance as unhealthy. This parameter must be a positive integer. Default value: 3.
+        // The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.
         shared_ptr<int32_t> unhealthyThreshold_ {};
       };
 
@@ -879,7 +879,7 @@ namespace Models
 
 
       protected:
-        // The complete list of user environment variables. A non-empty list replaces the original list entirely, while an empty array clears the list. The name of each item must be non-empty and unique within the list. The value must be a string, and empty strings are allowed.
+        // The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique within the list. The value must be a string, and empty strings are allowed.
         shared_ptr<vector<Environment::Variables>> variables_ {};
       };
 
@@ -966,13 +966,13 @@ namespace Models
 
 
         protected:
-          // This parameter is required when `type=vpc`. The vSwitch must belong to the selected VPC.
+          // Required when `type=vpc`. It must belong to the selected VPC.
           shared_ptr<string> securityGroupId_ {};
-          // This parameter is required and verified by the backend when submitting `pullNetwork`. The default value for new creations is public network, which is independent of the agent runtime network.
+          // Required when submitting `pullNetwork`. Validated by the backend. The default value for new creations is public network, which is independent of the agent runtime network.
           shared_ptr<string> type_ {};
-          // This parameter is required when `type=vpc`. The vSwitch must belong to the selected VPC.
+          // Required when `type=vpc`. It must belong to the selected VPC.
           shared_ptr<string> vSwitchId_ {};
-          // This parameter is required when `type=vpc`. The associated account and region are verified by the backend.
+          // Required when `type=vpc`. The associated account and region are validated by the backend.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -1016,11 +1016,11 @@ namespace Models
 
 
       protected:
-        // This parameter is required and verified by the backend when submitting `customImage`. The value is the complete `registry[:port]/repository:tag` or `registry[:port]/repository@sha256:digest`. Multi-level paths are supported. It does not include a protocol or user information.
+        // Required when submitting `customImage`. Validated by the backend. The format is `registry[:port]/repository:tag` or `registry[:port]/repository@sha256:digest`. Multi-level paths are supported. It must not contain a protocol or user information.
         shared_ptr<string> image_ {};
         // The password or token for the current repository.
         shared_ptr<string> password_ {};
-        // This parameter is required and verified by the backend when submitting `customImage`. It is the complete independent pull network configuration. For public networks, only pass `type=public`.
+        // Required when submitting `customImage`. Validated by the backend. The complete dedicated pull network configuration. For public network pulling, only pass `type=public`.
         shared_ptr<CustomImage::PullNetwork> pullNetwork_ {};
         // Specifies whether to skip HTTPS certificate verification.
         shared_ptr<bool> skipTlsVerify_ {};
@@ -1054,7 +1054,9 @@ namespace Models
         class Container : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Container& obj) { 
+            DARABONBA_PTR_TO_JSON(accountType, accountType_);
             DARABONBA_PTR_TO_JSON(entrypoint, entrypoint_);
+            DARABONBA_PTR_TO_JSON(image, image_);
             DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
             DARABONBA_PTR_TO_JSON(namespace, namespace_);
             DARABONBA_PTR_TO_JSON(repo, repo_);
@@ -1062,7 +1064,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(type, type_);
           };
           friend void from_json(const Darabonba::Json& j, Container& obj) { 
+            DARABONBA_PTR_FROM_JSON(accountType, accountType_);
             DARABONBA_PTR_FROM_JSON(entrypoint, entrypoint_);
+            DARABONBA_PTR_FROM_JSON(image, image_);
             DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
             DARABONBA_PTR_FROM_JSON(namespace, namespace_);
             DARABONBA_PTR_FROM_JSON(repo, repo_);
@@ -1080,13 +1084,28 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->entrypoint_ == nullptr
-        && this->instanceId_ == nullptr && this->namespace_ == nullptr && this->repo_ == nullptr && this->tag_ == nullptr && this->type_ == nullptr; };
+          virtual bool empty() const override { return this->accountType_ == nullptr
+        && this->entrypoint_ == nullptr && this->image_ == nullptr && this->instanceId_ == nullptr && this->namespace_ == nullptr && this->repo_ == nullptr
+        && this->tag_ == nullptr && this->type_ == nullptr; };
+          // accountType Field Functions 
+          bool hasAccountType() const { return this->accountType_ != nullptr;};
+          void deleteAccountType() { this->accountType_ = nullptr;};
+          inline string getAccountType() const { DARABONBA_PTR_GET_DEFAULT(accountType_, "") };
+          inline Container& setAccountType(string accountType) { DARABONBA_PTR_SET_VALUE(accountType_, accountType) };
+
+
           // entrypoint Field Functions 
           bool hasEntrypoint() const { return this->entrypoint_ != nullptr;};
           void deleteEntrypoint() { this->entrypoint_ = nullptr;};
           inline string getEntrypoint() const { DARABONBA_PTR_GET_DEFAULT(entrypoint_, "") };
           inline Container& setEntrypoint(string entrypoint) { DARABONBA_PTR_SET_VALUE(entrypoint_, entrypoint) };
+
+
+          // image Field Functions 
+          bool hasImage() const { return this->image_ != nullptr;};
+          void deleteImage() { this->image_ = nullptr;};
+          inline string getImage() const { DARABONBA_PTR_GET_DEFAULT(image_, "") };
+          inline Container& setImage(string image) { DARABONBA_PTR_SET_VALUE(image_, image) };
 
 
           // instanceId Field Functions 
@@ -1125,19 +1144,23 @@ namespace Models
 
 
         protected:
+          // The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, set this parameter to other.
+          shared_ptr<string> accountType_ {};
           // The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container configuration without specifying entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.
           shared_ptr<string> entrypoint_ {};
+          // The original image address for cross-account ACR. This parameter is required when you explicitly submit the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal> format, and omit the protocol prefix. Both address formats support direct pull and caching.
+          shared_ptr<string> image_ {};
           // The ID of the ACR instance to which the image repository belongs. This parameter cannot be empty.
           shared_ptr<string> instanceId_ {};
           // The namespace to which the ACR image repository belongs. This parameter cannot be empty.
           shared_ptr<string> namespace_ {};
           // The name of the image repository in the ACR namespace. This parameter cannot be empty.
           shared_ptr<string> repo_ {};
-          // The ACR image tag. This parameter is required when submitting the ACR container configuration and must be a non-empty string, such as v1.0.1. When updating the tag, you must also specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration.
+          // The ACR image tag. This parameter is required when you submit the ACR container configuration and must be a non-empty string, such as v1.0.1. When you update the tag, you must also specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration.
           shared_ptr<string> tag_ {};
           // The type of the image source. Valid values:
           // - acr: ACR image.
-          // - custom: Custom image source.
+          // - custom: custom image source.
           // For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
           shared_ptr<string> type_ {};
         };
@@ -1191,9 +1214,9 @@ namespace Models
         protected:
           // The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
           shared_ptr<string> entrypoint_ {};
-          // The identifier of the code runtime environment, such as python3.12. When creating or switching environments, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated against the current version catalog and is not a fixed enumeration.
+          // The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enum value.
           shared_ptr<string> languageRuntime_ {};
-          // The source URI of the code package. OSS URIs (oss://) or HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, or additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-validated and transferred during creation or update. After saving, a fixed oss:// URI provided by the platform is returned. This fixed URI can be reused for regular updates.
+          // The source URI of the code package. OSS URIs (oss://) and HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, and additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-verified and transferred during creation or update. After the package is saved, the platform returns a fixed oss:// URI. You can reuse this fixed URI for regular updates.
           shared_ptr<string> sourceUri_ {};
         };
 
@@ -1225,11 +1248,11 @@ namespace Models
 
 
       protected:
-        // The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint, and set artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.
+        // The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint, and set artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be included in the package by the caller.
         shared_ptr<Artifact::Code> code_ {};
-        // The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, set type to acr and specify instanceId, namespace, repo, and tag. For a custom source, set type to custom and provide the complete customImage.
+        // The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, set type to acr and specify instanceId, namespace, repo, and tag. For a custom source, set type to custom and submit the complete customImage.
         shared_ptr<Artifact::Container> container_ {};
-        // The TCP port on which the agent service listens. Valid values: 1 to 65535. This parameter is required when submitting the artifact object. If the entire artifact object is omitted, the original artifact configuration is retained.
+        // The TCP port that the agent service listens on. Valid values: 1 to 65535. This parameter is required when you submit the artifact object. If the entire artifact object is omitted, the original artifact configuration is retained.
         shared_ptr<int32_t> port_ {};
       };
 
@@ -1289,13 +1312,13 @@ namespace Models
 
 
       protected:
-        // The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+        // The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The existing non-empty relative directory under the access point. This parameter is required for each mount item. Root directories, absolute paths, or parent directory jumps are not allowed.
+        // The existing non-empty relative directory under the access point. This field is required for each mount item. Root directories, absolute paths, and parent directory traversals are not allowed.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+        // Specifies whether the mount is read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
         shared_ptr<bool> readOnly_ {};
-        // The domain name of the access point. This parameter is required for each mount item. The value is the DomainName in the response of the NAS ListAccessPoints operation. It does not include a protocol, port, or path.
+        // The domain name of the access point. This field is required for each mount item. Use the `DomainName` from the NAS ListAccessPoints response. It must not contain a protocol, port, or path.
         shared_ptr<string> server_ {};
       };
 
@@ -1450,35 +1473,35 @@ namespace Models
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
-      // The NAS storage mount configuration. Currently, the AgenticFS type is supported and used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and `ossMounts` can contain a maximum of 10 items in total. If omitted or set to `[]` during creation, it indicates no mounts. If omitted during an update, the original value is retained. If set to `[]`, the list is cleared. `null` is not accepted.
+      // The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and `ossMounts` can contain a maximum of 10 items in total. If omitted or set to `[]` during creation, no mounts are configured. During an update, if omitted, the original value is retained. If set to `[]`, the list is cleared. `null` is not accepted.
       shared_ptr<vector<Body::AgenticFsMounts>> agenticFsMounts_ {};
-      // The update configuration for the deployment artifact. If the entire artifact object is omitted, the original configuration is retained. When submitting this object, specify the port and the required fields for the selected source. Only one source, either code or container, can be specified.
+      // The deployment artifact update configuration. If the entire artifact object is omitted, the original configuration is retained. When submitting this object, specify the port and the required fields for the selected source. Only one source, either code or container, can be specified.
       shared_ptr<Body::Artifact> artifact_ {};
-      // If omitted, the original source is retained. A complete submission indicates an active update of the custom image. If only the port and startup command change, you do not need to submit this parameter.
+      // If omitted, the original source is retained. Submit the complete object to actively update the custom image. You do not need to submit this object if only the port and startup command change.
       shared_ptr<Body::CustomImage> customImage_ {};
-      // The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Pass `null` to clear the description.
+      // The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Set to `null` to clear the description.
       shared_ptr<string> description_ {};
       // The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and any variables to be retained must be submitted together. Setting variables to an empty array, setting environment to null, or providing environment while omitting variables clears the user-configured environment variables.
       shared_ptr<Body::Environment> environment_ {};
-      // The optional HTTP health check configuration. When this object is provided, port must be specified. Unspecified items use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.
+      // The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.
       shared_ptr<Body::HealthCheck> healthCheck_ {};
-      // The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether the logs are delivered properly.
+      // The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether the logs are delivered properly.
       shared_ptr<Body::Logging> logging_ {};
-      // The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be `null` or a blank name.
+      // The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be `null` or an empty string.
       shared_ptr<string> name_ {};
-      // The network access configuration for the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible scope is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
+      // The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
       shared_ptr<Body::Network> network_ {};
       // The high-code agent observability configuration.
       shared_ptr<Body::Observability> observability_ {};
-      // The list of OSS directory mounts. A maximum of 10 items can be configured in total for OSS mounts and AgenticFS mounts. When you update this parameter, the entire list is replaced. Pass an empty array to clear the mounts.
+      // The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array to clear the mounts.
       shared_ptr<vector<Body::OssMounts>> ossMounts_ {};
-      // The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. When you update this parameter, the entire list is replaced.
+      // The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. During an update, this list is replaced entirely.
       shared_ptr<vector<Body::Protocol>> protocol_ {};
-      // The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions to access the cloud resources.
+      // The ARN of the RAM role that the agent uses to access user cloud resources. The role must have the permissions to access the cloud resources.
       shared_ptr<string> roleArn_ {};
-      // The runtime configuration. If the entire object is omitted, the original configuration is retained. If provided, you must specify both compute and sessionPolicy. Omitted fields in hpa use default values.
+      // The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, you must specify both compute and sessionPolicy. Omitted fields in hpa use default values.
       shared_ptr<Body::Runtime> runtime_ {};
-      // If this parameter is not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. New contracts reject null and invalid types. Existing compatible portals are processed according to migration agreements. In the current phase, the custom source is normalized to false by the console and omitted by the frontend. Explicit true is rejected. Platform copies are still retained.
+      // If omitted during an update, the original value is retained. Explicitly set to `true` or `false`. The system does not automatically default to `false`. New contracts reject `null` and invalid types. Existing compatibility endpoints are handled according to migration agreements.
       shared_ptr<bool> useImageCache_ {};
     };
 
@@ -1501,9 +1524,9 @@ namespace Models
 
 
   protected:
-    // The update configuration of the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting `artifact`, specify `port` and the required fields for the corresponding artifact source. When submitting `runtime`, specify `compute` and `sessionPolicy`, and include the complete `hpa` that needs to be retained. `environment.variables` and other arrays are replaced as complete lists.
+    // The update configuration for the custom code or image agent. Specify at least one top-level field. Omitted top-level fields retain their original values. When submitting `artifact`, specify `port` and the required fields for the corresponding artifact source. When submitting `runtime`, specify `compute` and `sessionPolicy`, and include the complete `hpa` object if you want to retain it. `environment.variables` and other arrays are replaced in their entirety.
     shared_ptr<UpdateCustomAgentRequest::Body> body_ {};
-    // The idempotency token passed as a query parameter. This parameter is required when you explicitly submit a customImage or set container.type to custom. It is optional when you submit an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Requests with the same token but different parameters are rejected.
+    // The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or when container.type is set to custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.
     shared_ptr<string> clientToken_ {};
   };
 

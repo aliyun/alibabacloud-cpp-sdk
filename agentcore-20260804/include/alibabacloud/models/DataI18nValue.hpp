@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> description_ {};
     // The name of the MCP marketplace template in the language.
     shared_ptr<string> name_ {};
-    // The instructions for the MCP marketplace template in the language.
+    // The usage instructions for the MCP marketplace template in the language.
     shared_ptr<string> readme_ {};
   };
 

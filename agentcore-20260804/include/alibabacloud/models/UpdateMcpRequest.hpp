@@ -2,8 +2,8 @@
 #ifndef ALIBABACLOUD_MODELS_UPDATEMCPREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_UPDATEMCPREQUEST_HPP_
 #include <darabonba/Core.hpp>
-#include <map>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -42,10 +42,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(customTags, customTags_);
         DARABONBA_PTR_TO_JSON(deploymentConfig, deploymentConfig_);
         DARABONBA_PTR_TO_JSON(description, description_);
+        DARABONBA_PTR_TO_JSON(expectedRevision, expectedRevision_);
         DARABONBA_PTR_TO_JSON(originProtocolVersion, originProtocolVersion_);
         DARABONBA_PTR_TO_JSON(permissionMode, permissionMode_);
         DARABONBA_PTR_TO_JSON(protocol, protocol_);
         DARABONBA_PTR_TO_JSON(swaggerConfig, swaggerConfig_);
+        DARABONBA_PTR_TO_JSON(virtualConfig, virtualConfig_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(addresses, addresses_);
@@ -54,10 +56,12 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(customTags, customTags_);
         DARABONBA_PTR_FROM_JSON(deploymentConfig, deploymentConfig_);
         DARABONBA_PTR_FROM_JSON(description, description_);
+        DARABONBA_PTR_FROM_JSON(expectedRevision, expectedRevision_);
         DARABONBA_PTR_FROM_JSON(originProtocolVersion, originProtocolVersion_);
         DARABONBA_PTR_FROM_JSON(permissionMode, permissionMode_);
         DARABONBA_PTR_FROM_JSON(protocol, protocol_);
         DARABONBA_PTR_FROM_JSON(swaggerConfig, swaggerConfig_);
+        DARABONBA_PTR_FROM_JSON(virtualConfig, virtualConfig_);
       };
       Body() = default ;
       Body(const Body &) = default ;
@@ -70,6 +74,130 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class VirtualConfig : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const VirtualConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(sources, sources_);
+        };
+        friend void from_json(const Darabonba::Json& j, VirtualConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(sources, sources_);
+        };
+        VirtualConfig() = default ;
+        VirtualConfig(const VirtualConfig &) = default ;
+        VirtualConfig(VirtualConfig &&) = default ;
+        VirtualConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~VirtualConfig() = default ;
+        VirtualConfig& operator=(const VirtualConfig &) = default ;
+        VirtualConfig& operator=(VirtualConfig &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Sources : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Sources& obj) { 
+            DARABONBA_PTR_TO_JSON(mcpServerId, mcpServerId_);
+            DARABONBA_PTR_TO_JSON(tools, tools_);
+          };
+          friend void from_json(const Darabonba::Json& j, Sources& obj) { 
+            DARABONBA_PTR_FROM_JSON(mcpServerId, mcpServerId_);
+            DARABONBA_PTR_FROM_JSON(tools, tools_);
+          };
+          Sources() = default ;
+          Sources(const Sources &) = default ;
+          Sources(Sources &&) = default ;
+          Sources(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Sources() = default ;
+          Sources& operator=(const Sources &) = default ;
+          Sources& operator=(Sources &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Tools : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Tools& obj) { 
+              DARABONBA_PTR_TO_JSON(expectedDigest, expectedDigest_);
+              DARABONBA_PTR_TO_JSON(name, name_);
+            };
+            friend void from_json(const Darabonba::Json& j, Tools& obj) { 
+              DARABONBA_PTR_FROM_JSON(expectedDigest, expectedDigest_);
+              DARABONBA_PTR_FROM_JSON(name, name_);
+            };
+            Tools() = default ;
+            Tools(const Tools &) = default ;
+            Tools(Tools &&) = default ;
+            Tools(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Tools() = default ;
+            Tools& operator=(const Tools &) = default ;
+            Tools& operator=(Tools &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->expectedDigest_ == nullptr
+        && this->name_ == nullptr; };
+            // expectedDigest Field Functions 
+            bool hasExpectedDigest() const { return this->expectedDigest_ != nullptr;};
+            void deleteExpectedDigest() { this->expectedDigest_ = nullptr;};
+            inline string getExpectedDigest() const { DARABONBA_PTR_GET_DEFAULT(expectedDigest_, "") };
+            inline Tools& setExpectedDigest(string expectedDigest) { DARABONBA_PTR_SET_VALUE(expectedDigest_, expectedDigest) };
+
+
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Tools& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+          protected:
+            // Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes it back as-is without calculating it. It is used only as a validation baseline for manual updates and does not freeze the runtime schema.
+            shared_ptr<string> expectedDigest_ {};
+            // Required for virtual MCP. The name of the source tool.
+            shared_ptr<string> name_ {};
+          };
+
+          virtual bool empty() const override { return this->mcpServerId_ == nullptr
+        && this->tools_ == nullptr; };
+          // mcpServerId Field Functions 
+          bool hasMcpServerId() const { return this->mcpServerId_ != nullptr;};
+          void deleteMcpServerId() { this->mcpServerId_ = nullptr;};
+          inline string getMcpServerId() const { DARABONBA_PTR_GET_DEFAULT(mcpServerId_, "") };
+          inline Sources& setMcpServerId(string mcpServerId) { DARABONBA_PTR_SET_VALUE(mcpServerId_, mcpServerId) };
+
+
+          // tools Field Functions 
+          bool hasTools() const { return this->tools_ != nullptr;};
+          void deleteTools() { this->tools_ = nullptr;};
+          inline const vector<Sources::Tools> & getTools() const { DARABONBA_PTR_GET_CONST(tools_, vector<Sources::Tools>) };
+          inline vector<Sources::Tools> getTools() { DARABONBA_PTR_GET(tools_, vector<Sources::Tools>) };
+          inline Sources& setTools(const vector<Sources::Tools> & tools) { DARABONBA_PTR_SET_VALUE(tools_, tools) };
+          inline Sources& setTools(vector<Sources::Tools> && tools) { DARABONBA_PTR_SET_RVALUE(tools_, tools) };
+
+
+        protected:
+          // Required for virtual MCP. The ID of the source MCP in the current workspace.
+          shared_ptr<string> mcpServerId_ {};
+          // Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.
+          shared_ptr<vector<Sources::Tools>> tools_ {};
+        };
+
+        virtual bool empty() const override { return this->sources_ == nullptr; };
+        // sources Field Functions 
+        bool hasSources() const { return this->sources_ != nullptr;};
+        void deleteSources() { this->sources_ = nullptr;};
+        inline const vector<VirtualConfig::Sources> & getSources() const { DARABONBA_PTR_GET_CONST(sources_, vector<VirtualConfig::Sources>) };
+        inline vector<VirtualConfig::Sources> getSources() { DARABONBA_PTR_GET(sources_, vector<VirtualConfig::Sources>) };
+        inline VirtualConfig& setSources(const vector<VirtualConfig::Sources> & sources) { DARABONBA_PTR_SET_VALUE(sources_, sources) };
+        inline VirtualConfig& setSources(vector<VirtualConfig::Sources> && sources) { DARABONBA_PTR_SET_RVALUE(sources_, sources) };
+
+
+      protected:
+        // Required for virtual MCP. Specify 1 to 10 different source MCPs.
+        shared_ptr<vector<VirtualConfig::Sources>> sources_ {};
+      };
+
       class DeploymentConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const DeploymentConfig& obj) { 
@@ -210,21 +338,21 @@ namespace Models
 
 
         protected:
-          // The CPU specification in cores. Default value: 0.25.
+          // The CPU specification, in cores. Default value: 0.25.
           shared_ptr<double> cpu_ {};
-          // The ephemeral disk size in MB. Valid values: 512 or 10240.
+          // The temporary disk size, in MB. Valid values: 512 and 10240.
           shared_ptr<int32_t> diskSize_ {};
           // The environment variables.
           shared_ptr<map<string, string>> environmentVariables_ {};
-          // The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
+          // The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
           shared_ptr<string> executionRoleArn_ {};
-          // The request concurrency per instance. Default value: 200.
+          // The maximum number of concurrent requests per instance. Default value: 200.
           shared_ptr<int32_t> instanceConcurrency_ {};
-          // The memory specification in MB. Default value: 512.
+          // The memory specification, in MB. Default value: 512.
           shared_ptr<int32_t> memory_ {};
           // The service port. Default value: 9000.
           shared_ptr<int32_t> port_ {};
-          // The function timeout period in seconds. Default value: 300.
+          // The function timeout period, in seconds. Default value: 300.
           shared_ptr<int32_t> timeout_ {};
         };
 
@@ -401,7 +529,7 @@ namespace Models
           protected:
             // The name of the OSS bucket.
             shared_ptr<string> bucketName_ {};
-            // The path in the OSS bucket.
+            // The path of the OSS bucket.
             shared_ptr<string> bucketPath_ {};
             // The OSS endpoint.
             shared_ptr<string> endpoint_ {};
@@ -486,11 +614,11 @@ namespace Models
         protected:
           // The network mode.
           shared_ptr<string> networkMode_ {};
-          // The security group ID.
+          // The ID of the security group.
           shared_ptr<string> securityGroupId_ {};
           // The list of vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
-          // The VPC ID.
+          // The ID of the virtual private cloud (VPC).
           shared_ptr<string> vpcId_ {};
         };
 
@@ -598,7 +726,7 @@ namespace Models
 
 
         protected:
-          // The user group ID.
+          // The group ID.
           shared_ptr<int32_t> groupId_ {};
           // The list of NAS mount points.
           shared_ptr<vector<NasConfiguration::MountPoints>> mountPoints_ {};
@@ -673,13 +801,13 @@ namespace Models
         protected:
           // The MCP endpoint path, such as /mcp or /sse.
           shared_ptr<string> endpointPath_ {};
-          // The session concurrency per instance. Currently fixed to 1.
+          // The session concurrency per instance. This value is currently fixed at 1.
           shared_ptr<int32_t> sessionConcurrencyPerInstance_ {};
-          // The session idle timeout period in seconds. Default value: 1800.
+          // The session idle timeout in seconds. Default value: 1800.
           shared_ptr<int32_t> sessionIdleTimeoutSeconds_ {};
           // The maximum session lifetime in seconds. Default value: 21600.
           shared_ptr<int32_t> sessionMaxLifetimeSeconds_ {};
-          // The session mode. This parameter applies only to StreamableHTTP. Default value: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
+          // Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.
           shared_ptr<string> sessionMode_ {};
         };
 
@@ -752,7 +880,7 @@ namespace Models
           shared_ptr<bool> enableInstanceMetrics_ {};
           // Specifies whether to collect request metrics.
           shared_ptr<bool> enableRequestMetrics_ {};
-          // The start rule for splitting Function Compute logs.
+          // The start rule for Function Compute log segmentation.
           shared_ptr<string> logBeginRule_ {};
           // The name of the Logstore.
           shared_ptr<string> logstore_ {};
@@ -865,9 +993,9 @@ namespace Models
 
 
           protected:
-            // The API version of the hook.
+            // The hook API version.
             shared_ptr<string> apiVersion_ {};
-            // The description of the hook.
+            // The hook description.
             shared_ptr<string> description_ {};
             // Specifies whether to enable the hook.
             shared_ptr<bool> enabled_ {};
@@ -875,9 +1003,9 @@ namespace Models
             shared_ptr<string> event_ {};
             // The hook request headers.
             shared_ptr<map<string, string>> headers_ {};
-            // The timeout period of the hook, in milliseconds.
+            // The timeout period in milliseconds.
             shared_ptr<int32_t> timeout_ {};
-            // The callback URL of the hook.
+            // The hook callback URL.
             shared_ptr<string> url_ {};
           };
 
@@ -892,7 +1020,7 @@ namespace Models
 
 
         protected:
-          // The list of hooks executed in array order, including PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks.
+          // Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
           shared_ptr<vector<HookConfiguration::Hooks>> hooks_ {};
         };
 
@@ -905,6 +1033,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(image, image_);
             DARABONBA_PTR_TO_JSON(imageRegistryType, imageRegistryType_);
             DARABONBA_PTR_TO_JSON(mcpRuntimeMode, mcpRuntimeMode_);
+            DARABONBA_PTR_TO_JSON(registryConfig, registryConfig_);
             DARABONBA_PTR_TO_JSON(sourceType, sourceType_);
           };
           friend void from_json(const Darabonba::Json& j, ContainerConfiguration& obj) { 
@@ -914,6 +1043,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(image, image_);
             DARABONBA_PTR_FROM_JSON(imageRegistryType, imageRegistryType_);
             DARABONBA_PTR_FROM_JSON(mcpRuntimeMode, mcpRuntimeMode_);
+            DARABONBA_PTR_FROM_JSON(registryConfig, registryConfig_);
             DARABONBA_PTR_FROM_JSON(sourceType, sourceType_);
           };
           ContainerConfiguration() = default ;
@@ -927,9 +1057,213 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class RegistryConfig : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const RegistryConfig& obj) { 
+              DARABONBA_PTR_TO_JSON(authConfig, authConfig_);
+              DARABONBA_PTR_TO_JSON(certConfig, certConfig_);
+              DARABONBA_PTR_TO_JSON(networkConfig, networkConfig_);
+            };
+            friend void from_json(const Darabonba::Json& j, RegistryConfig& obj) { 
+              DARABONBA_PTR_FROM_JSON(authConfig, authConfig_);
+              DARABONBA_PTR_FROM_JSON(certConfig, certConfig_);
+              DARABONBA_PTR_FROM_JSON(networkConfig, networkConfig_);
+            };
+            RegistryConfig() = default ;
+            RegistryConfig(const RegistryConfig &) = default ;
+            RegistryConfig(RegistryConfig &&) = default ;
+            RegistryConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~RegistryConfig() = default ;
+            RegistryConfig& operator=(const RegistryConfig &) = default ;
+            RegistryConfig& operator=(RegistryConfig &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class NetworkConfig : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const NetworkConfig& obj) { 
+                DARABONBA_PTR_TO_JSON(securityGroupId, securityGroupId_);
+                DARABONBA_PTR_TO_JSON(vSwitchId, vSwitchId_);
+                DARABONBA_PTR_TO_JSON(vpcId, vpcId_);
+              };
+              friend void from_json(const Darabonba::Json& j, NetworkConfig& obj) { 
+                DARABONBA_PTR_FROM_JSON(securityGroupId, securityGroupId_);
+                DARABONBA_PTR_FROM_JSON(vSwitchId, vSwitchId_);
+                DARABONBA_PTR_FROM_JSON(vpcId, vpcId_);
+              };
+              NetworkConfig() = default ;
+              NetworkConfig(const NetworkConfig &) = default ;
+              NetworkConfig(NetworkConfig &&) = default ;
+              NetworkConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~NetworkConfig() = default ;
+              NetworkConfig& operator=(const NetworkConfig &) = default ;
+              NetworkConfig& operator=(NetworkConfig &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->securityGroupId_ == nullptr
+        && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr; };
+              // securityGroupId Field Functions 
+              bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+              void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+              inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+              inline NetworkConfig& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
+
+
+              // vSwitchId Field Functions 
+              bool hasVSwitchId() const { return this->vSwitchId_ != nullptr;};
+              void deleteVSwitchId() { this->vSwitchId_ = nullptr;};
+              inline string getVSwitchId() const { DARABONBA_PTR_GET_DEFAULT(vSwitchId_, "") };
+              inline NetworkConfig& setVSwitchId(string vSwitchId) { DARABONBA_PTR_SET_VALUE(vSwitchId_, vSwitchId) };
+
+
+              // vpcId Field Functions 
+              bool hasVpcId() const { return this->vpcId_ != nullptr;};
+              void deleteVpcId() { this->vpcId_ = nullptr;};
+              inline string getVpcId() const { DARABONBA_PTR_GET_DEFAULT(vpcId_, "") };
+              inline NetworkConfig& setVpcId(string vpcId) { DARABONBA_PTR_SET_VALUE(vpcId_, vpcId) };
+
+
+            protected:
+              // The ID of the security group used to pull images.
+              shared_ptr<string> securityGroupId_ {};
+              // The ID of the vSwitch used to pull images.
+              shared_ptr<string> vSwitchId_ {};
+              // The ID of the VPC where the image registry is located.
+              shared_ptr<string> vpcId_ {};
+            };
+
+            class CertConfig : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const CertConfig& obj) { 
+                DARABONBA_PTR_TO_JSON(insecure, insecure_);
+                DARABONBA_PTR_TO_JSON(rootCaCertBase64, rootCaCertBase64_);
+              };
+              friend void from_json(const Darabonba::Json& j, CertConfig& obj) { 
+                DARABONBA_PTR_FROM_JSON(insecure, insecure_);
+                DARABONBA_PTR_FROM_JSON(rootCaCertBase64, rootCaCertBase64_);
+              };
+              CertConfig() = default ;
+              CertConfig(const CertConfig &) = default ;
+              CertConfig(CertConfig &&) = default ;
+              CertConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~CertConfig() = default ;
+              CertConfig& operator=(const CertConfig &) = default ;
+              CertConfig& operator=(CertConfig &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->insecure_ == nullptr
+        && this->rootCaCertBase64_ == nullptr; };
+              // insecure Field Functions 
+              bool hasInsecure() const { return this->insecure_ != nullptr;};
+              void deleteInsecure() { this->insecure_ = nullptr;};
+              inline bool getInsecure() const { DARABONBA_PTR_GET_DEFAULT(insecure_, false) };
+              inline CertConfig& setInsecure(bool insecure) { DARABONBA_PTR_SET_VALUE(insecure_, insecure) };
+
+
+              // rootCaCertBase64 Field Functions 
+              bool hasRootCaCertBase64() const { return this->rootCaCertBase64_ != nullptr;};
+              void deleteRootCaCertBase64() { this->rootCaCertBase64_ = nullptr;};
+              inline string getRootCaCertBase64() const { DARABONBA_PTR_GET_DEFAULT(rootCaCertBase64_, "") };
+              inline CertConfig& setRootCaCertBase64(string rootCaCertBase64) { DARABONBA_PTR_SET_VALUE(rootCaCertBase64_, rootCaCertBase64) };
+
+
+            protected:
+              // Specifies whether to skip the verification of the image registry TLS certificate. Default value: false.
+              shared_ptr<bool> insecure_ {};
+              // The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+              shared_ptr<string> rootCaCertBase64_ {};
+            };
+
+            class AuthConfig : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const AuthConfig& obj) { 
+                DARABONBA_PTR_TO_JSON(password, password_);
+                DARABONBA_PTR_TO_JSON(userName, userName_);
+              };
+              friend void from_json(const Darabonba::Json& j, AuthConfig& obj) { 
+                DARABONBA_PTR_FROM_JSON(password, password_);
+                DARABONBA_PTR_FROM_JSON(userName, userName_);
+              };
+              AuthConfig() = default ;
+              AuthConfig(const AuthConfig &) = default ;
+              AuthConfig(AuthConfig &&) = default ;
+              AuthConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~AuthConfig() = default ;
+              AuthConfig& operator=(const AuthConfig &) = default ;
+              AuthConfig& operator=(AuthConfig &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->password_ == nullptr
+        && this->userName_ == nullptr; };
+              // password Field Functions 
+              bool hasPassword() const { return this->password_ != nullptr;};
+              void deletePassword() { this->password_ = nullptr;};
+              inline string getPassword() const { DARABONBA_PTR_GET_DEFAULT(password_, "") };
+              inline AuthConfig& setPassword(string password) { DARABONBA_PTR_SET_VALUE(password_, password) };
+
+
+              // userName Field Functions 
+              bool hasUserName() const { return this->userName_ != nullptr;};
+              void deleteUserName() { this->userName_ = nullptr;};
+              inline string getUserName() const { DARABONBA_PTR_GET_DEFAULT(userName_, "") };
+              inline AuthConfig& setUserName(string userName) { DARABONBA_PTR_SET_VALUE(userName_, userName) };
+
+
+            protected:
+              // The image registry password. It is encrypted and stored by the server, and is not returned in queries. Omit this field during updates to retain the existing password.
+              shared_ptr<string> password_ {};
+              // The image registry username.
+              shared_ptr<string> userName_ {};
+            };
+
+            virtual bool empty() const override { return this->authConfig_ == nullptr
+        && this->certConfig_ == nullptr && this->networkConfig_ == nullptr; };
+            // authConfig Field Functions 
+            bool hasAuthConfig() const { return this->authConfig_ != nullptr;};
+            void deleteAuthConfig() { this->authConfig_ = nullptr;};
+            inline const RegistryConfig::AuthConfig & getAuthConfig() const { DARABONBA_PTR_GET_CONST(authConfig_, RegistryConfig::AuthConfig) };
+            inline RegistryConfig::AuthConfig getAuthConfig() { DARABONBA_PTR_GET(authConfig_, RegistryConfig::AuthConfig) };
+            inline RegistryConfig& setAuthConfig(const RegistryConfig::AuthConfig & authConfig) { DARABONBA_PTR_SET_VALUE(authConfig_, authConfig) };
+            inline RegistryConfig& setAuthConfig(RegistryConfig::AuthConfig && authConfig) { DARABONBA_PTR_SET_RVALUE(authConfig_, authConfig) };
+
+
+            // certConfig Field Functions 
+            bool hasCertConfig() const { return this->certConfig_ != nullptr;};
+            void deleteCertConfig() { this->certConfig_ = nullptr;};
+            inline const RegistryConfig::CertConfig & getCertConfig() const { DARABONBA_PTR_GET_CONST(certConfig_, RegistryConfig::CertConfig) };
+            inline RegistryConfig::CertConfig getCertConfig() { DARABONBA_PTR_GET(certConfig_, RegistryConfig::CertConfig) };
+            inline RegistryConfig& setCertConfig(const RegistryConfig::CertConfig & certConfig) { DARABONBA_PTR_SET_VALUE(certConfig_, certConfig) };
+            inline RegistryConfig& setCertConfig(RegistryConfig::CertConfig && certConfig) { DARABONBA_PTR_SET_RVALUE(certConfig_, certConfig) };
+
+
+            // networkConfig Field Functions 
+            bool hasNetworkConfig() const { return this->networkConfig_ != nullptr;};
+            void deleteNetworkConfig() { this->networkConfig_ = nullptr;};
+            inline const RegistryConfig::NetworkConfig & getNetworkConfig() const { DARABONBA_PTR_GET_CONST(networkConfig_, RegistryConfig::NetworkConfig) };
+            inline RegistryConfig::NetworkConfig getNetworkConfig() { DARABONBA_PTR_GET(networkConfig_, RegistryConfig::NetworkConfig) };
+            inline RegistryConfig& setNetworkConfig(const RegistryConfig::NetworkConfig & networkConfig) { DARABONBA_PTR_SET_VALUE(networkConfig_, networkConfig) };
+            inline RegistryConfig& setNetworkConfig(RegistryConfig::NetworkConfig && networkConfig) { DARABONBA_PTR_SET_RVALUE(networkConfig_, networkConfig) };
+
+
+          protected:
+            // The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
+            shared_ptr<RegistryConfig::AuthConfig> authConfig_ {};
+            // The image registry TLS certificate verification configuration.
+            shared_ptr<RegistryConfig::CertConfig> certConfig_ {};
+            // The image pull network configuration. Specify this when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+            shared_ptr<RegistryConfig::NetworkConfig> networkConfig_ {};
+          };
+
           virtual bool empty() const override { return this->acrInstanceId_ == nullptr
         && this->command_ == nullptr && this->entrypoint_ == nullptr && this->image_ == nullptr && this->imageRegistryType_ == nullptr && this->mcpRuntimeMode_ == nullptr
-        && this->sourceType_ == nullptr; };
+        && this->registryConfig_ == nullptr && this->sourceType_ == nullptr; };
           // acrInstanceId Field Functions 
           bool hasAcrInstanceId() const { return this->acrInstanceId_ != nullptr;};
           void deleteAcrInstanceId() { this->acrInstanceId_ = nullptr;};
@@ -976,6 +1310,15 @@ namespace Models
           inline ContainerConfiguration& setMcpRuntimeMode(string mcpRuntimeMode) { DARABONBA_PTR_SET_VALUE(mcpRuntimeMode_, mcpRuntimeMode) };
 
 
+          // registryConfig Field Functions 
+          bool hasRegistryConfig() const { return this->registryConfig_ != nullptr;};
+          void deleteRegistryConfig() { this->registryConfig_ = nullptr;};
+          inline const ContainerConfiguration::RegistryConfig & getRegistryConfig() const { DARABONBA_PTR_GET_CONST(registryConfig_, ContainerConfiguration::RegistryConfig) };
+          inline ContainerConfiguration::RegistryConfig getRegistryConfig() { DARABONBA_PTR_GET(registryConfig_, ContainerConfiguration::RegistryConfig) };
+          inline ContainerConfiguration& setRegistryConfig(const ContainerConfiguration::RegistryConfig & registryConfig) { DARABONBA_PTR_SET_VALUE(registryConfig_, registryConfig) };
+          inline ContainerConfiguration& setRegistryConfig(ContainerConfiguration::RegistryConfig && registryConfig) { DARABONBA_PTR_SET_RVALUE(registryConfig_, registryConfig) };
+
+
           // sourceType Field Functions 
           bool hasSourceType() const { return this->sourceType_ != nullptr;};
           void deleteSourceType() { this->sourceType_ = nullptr;};
@@ -988,15 +1331,17 @@ namespace Models
           shared_ptr<string> acrInstanceId_ {};
           // The startup command.
           shared_ptr<vector<string>> command_ {};
-          // The container entrypoint arguments.
+          // The container entrypoint parameters.
           shared_ptr<vector<string>> entrypoint_ {};
           // The container image address.
           shared_ptr<string> image_ {};
           // The image registry type.
           shared_ptr<string> imageRegistryType_ {};
-          // The MCP runtime mode. Custom containers must currently expose standard MCP themselves. Set the value to SELF_HOSTED.
+          // The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this to SELF_HOSTED.
           shared_ptr<string> mcpRuntimeMode_ {};
-          // The container source type. Currently fixed to CONTAINER_IMAGE.
+          // The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+          shared_ptr<ContainerConfiguration::RegistryConfig> registryConfig_ {};
+          // The container source type. Currently, this is fixed to CONTAINER_IMAGE.
           shared_ptr<string> sourceType_ {};
         };
 
@@ -1051,9 +1396,9 @@ namespace Models
         protected:
           // The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
           shared_ptr<string> codePackageToken_ {};
-          // The complete startup command, passed sequentially as separate arguments. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
+          // The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
           shared_ptr<vector<string>> command_ {};
-          // The code package runtime. Valid values: python3.13, nodejs22, or java17.
+          // The code package runtime. Valid values: python3.13, nodejs22, and java17.
           shared_ptr<string> language_ {};
         };
 
@@ -1119,7 +1464,7 @@ namespace Models
           shared_ptr<string> credentialProviderArn_ {};
           // The credential provider type.
           shared_ptr<string> credentialProviderType_ {};
-          // Specifies whether to enable agent identity.
+          // Specifies whether to enable Agent Identity.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -1170,13 +1515,11 @@ namespace Models
 
 
         protected:
-          // The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+          // The AgentCore credential referenced when the mode is CREDENTIAL.
           shared_ptr<string> credentialId_ {};
           // Specifies whether to enable entry access control.
           shared_ptr<bool> enabled_ {};
-          // The access control mode. Valid values:
-          // - ANONYMOUS: anonymous access
-          // - CREDENTIAL: AgentCore credential authentication
+          // The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
           shared_ptr<string> mode_ {};
         };
 
@@ -1311,7 +1654,7 @@ namespace Models
       protected:
         // The MCP entry access control.
         shared_ptr<DeploymentConfig::AccessControl> accessControl_ {};
-        // The agent identity configuration.
+        // The Agent Identity configuration.
         shared_ptr<DeploymentConfig::AgentIdentityConfiguration> agentIdentityConfiguration_ {};
         // The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
         shared_ptr<string> artifactType_ {};
@@ -1431,7 +1774,7 @@ namespace Models
         protected:
           // The authentication credential.
           shared_ptr<string> credential_ {};
-          // The authentication scheme ID.
+          // The ID of the authentication scheme.
           shared_ptr<string> id_ {};
           // The name.
           shared_ptr<string> name_ {};
@@ -1523,9 +1866,9 @@ namespace Models
 
 
         protected:
-          // The API key used to verify the MCP caller.
+          // The API key used to validate the MCP caller.
           shared_ptr<string> apiKey_ {};
-          // The name of the request header that carries the API key.
+          // The name of the header that carries the API key.
           shared_ptr<string> headerName_ {};
         };
 
@@ -1578,7 +1921,8 @@ namespace Models
 
       virtual bool empty() const override { return this->addresses_ == nullptr
         && this->auth_ == nullptr && this->backendMcpProtocol_ == nullptr && this->customTags_ == nullptr && this->deploymentConfig_ == nullptr && this->description_ == nullptr
-        && this->originProtocolVersion_ == nullptr && this->permissionMode_ == nullptr && this->protocol_ == nullptr && this->swaggerConfig_ == nullptr; };
+        && this->expectedRevision_ == nullptr && this->originProtocolVersion_ == nullptr && this->permissionMode_ == nullptr && this->protocol_ == nullptr && this->swaggerConfig_ == nullptr
+        && this->virtualConfig_ == nullptr; };
       // addresses Field Functions 
       bool hasAddresses() const { return this->addresses_ != nullptr;};
       void deleteAddresses() { this->addresses_ = nullptr;};
@@ -1629,6 +1973,13 @@ namespace Models
       inline Body& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
 
 
+      // expectedRevision Field Functions 
+      bool hasExpectedRevision() const { return this->expectedRevision_ != nullptr;};
+      void deleteExpectedRevision() { this->expectedRevision_ = nullptr;};
+      inline int64_t getExpectedRevision() const { DARABONBA_PTR_GET_DEFAULT(expectedRevision_, 0L) };
+      inline Body& setExpectedRevision(int64_t expectedRevision) { DARABONBA_PTR_SET_VALUE(expectedRevision_, expectedRevision) };
+
+
       // originProtocolVersion Field Functions 
       bool hasOriginProtocolVersion() const { return this->originProtocolVersion_ != nullptr;};
       void deleteOriginProtocolVersion() { this->originProtocolVersion_ = nullptr;};
@@ -1657,27 +2008,40 @@ namespace Models
       inline Body& setSwaggerConfig(string swaggerConfig) { DARABONBA_PTR_SET_VALUE(swaggerConfig_, swaggerConfig) };
 
 
+      // virtualConfig Field Functions 
+      bool hasVirtualConfig() const { return this->virtualConfig_ != nullptr;};
+      void deleteVirtualConfig() { this->virtualConfig_ = nullptr;};
+      inline const Body::VirtualConfig & getVirtualConfig() const { DARABONBA_PTR_GET_CONST(virtualConfig_, Body::VirtualConfig) };
+      inline Body::VirtualConfig getVirtualConfig() { DARABONBA_PTR_GET(virtualConfig_, Body::VirtualConfig) };
+      inline Body& setVirtualConfig(const Body::VirtualConfig & virtualConfig) { DARABONBA_PTR_SET_VALUE(virtualConfig_, virtualConfig) };
+      inline Body& setVirtualConfig(Body::VirtualConfig && virtualConfig) { DARABONBA_PTR_SET_RVALUE(virtualConfig_, virtualConfig) };
+
+
     protected:
       // The list of MCP service addresses.
       shared_ptr<vector<string>> addresses_ {};
-      // The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name/value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential, and apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
+      // The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
       shared_ptr<Body::Auth> auth_ {};
-      // Optional. Valid values: legacy and modern. This parameter is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. The modern value is incompatible with SSE. Updates are rejected if they break existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or Function Compute (FC) session affinity changes are triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
+      // Optional. Valid values: legacy and modern. This is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. modern is incompatible with SSE. The update is rejected if it breaks existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or change to Function Compute (FC) session affinity is triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
       shared_ptr<string> backendMcpProtocol_ {};
       // The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.
       shared_ptr<vector<string>> customTags_ {};
-      // The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. If you do not replace the code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. If you replace the code package, pass a new non-empty token. CodePackageUrl is supported only for CreateMcp and is not supported for updates.
+      // The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.
       shared_ptr<Body::DeploymentConfig> deploymentConfig_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // Optional. The format is YYYY-MM-DD. This parameter can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time verification has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
+      // The current revision that must be passed when updating virtualConfig. If it does not match, a conflict is returned. Modifying the source or tool selection is not allowed during the CREATING or UPDATING state, and McpServer.Publish.InProgress is returned. However, you can still modify only the description and tags.
+      shared_ptr<int64_t> expectedRevision_ {};
+      // Optional. The format is YYYY-MM-DD. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time validation has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
       shared_ptr<string> originProtocolVersion_ {};
-      // PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
+      // The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
       shared_ptr<string> permissionMode_ {};
-      // Optional. Valid values: SSE and StreamableHTTP. If this parameter is omitted or set to the current value, the original protocol is retained. Actual modifications are allowed only when the initial origin probing for a CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modifications are not allowed for update failures after a successful publication.
+      // Optional. Valid values: SSE and StreamableHTTP. If omitted or set to the current value, the original protocol is retained. Actual modification is allowed only when the initial origin probing for CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modification is not allowed for update failures after a successful publication.
       shared_ptr<string> protocol_ {};
-      // If Type is set to HTTP_TO_MCP, specify this field.
+      // This field is required if the type is HTTP_TO_MCP.
       shared_ptr<string> swaggerConfig_ {};
+      // The source and tool selection for a virtual MCP. This is used only for VIRTUAL type, and the tool list is updated only manually.
+      shared_ptr<Body::VirtualConfig> virtualConfig_ {};
     };
 
     virtual bool empty() const override { return this->body_ == nullptr
@@ -1701,7 +2065,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<UpdateMcpRequest::Body> body_ {};
-    // The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring original results based on this identifier.
+    // The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.
     shared_ptr<string> clientToken_ {};
   };
 

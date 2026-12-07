@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The keyword used to filter MCP marketplace templates.
     shared_ptr<string> keyword_ {};
-    // The maximum number of records to return for this query.
+    // The maximum number of records to return in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The MCP type.
     shared_ptr<string> mcpType_ {};

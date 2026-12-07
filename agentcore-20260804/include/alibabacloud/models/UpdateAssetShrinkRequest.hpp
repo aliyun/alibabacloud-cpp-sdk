@@ -1,0 +1,50 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_UPDATEASSETSHRINKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_UPDATEASSETSHRINKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace AgentCore20260804
+{
+namespace Models
+{
+  class UpdateAssetShrinkRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const UpdateAssetShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(body, bodyShrink_);
+    };
+    friend void from_json(const Darabonba::Json& j, UpdateAssetShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(body, bodyShrink_);
+    };
+    UpdateAssetShrinkRequest() = default ;
+    UpdateAssetShrinkRequest(const UpdateAssetShrinkRequest &) = default ;
+    UpdateAssetShrinkRequest(UpdateAssetShrinkRequest &&) = default ;
+    UpdateAssetShrinkRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~UpdateAssetShrinkRequest() = default ;
+    UpdateAssetShrinkRequest& operator=(const UpdateAssetShrinkRequest &) = default ;
+    UpdateAssetShrinkRequest& operator=(UpdateAssetShrinkRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->bodyShrink_ == nullptr; };
+    // bodyShrink Field Functions 
+    bool hasBodyShrink() const { return this->bodyShrink_ != nullptr;};
+    void deleteBodyShrink() { this->bodyShrink_ = nullptr;};
+    inline string getBodyShrink() const { DARABONBA_PTR_GET_DEFAULT(bodyShrink_, "") };
+    inline UpdateAssetShrinkRequest& setBodyShrink(string bodyShrink) { DARABONBA_PTR_SET_VALUE(bodyShrink_, bodyShrink) };
+
+
+  protected:
+    // At least one of name, enabled, metadata, or chunkConfiguration must be provided.
+    // 
+    // This parameter is required.
+    shared_ptr<string> bodyShrink_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace AgentCore20260804
+#endif

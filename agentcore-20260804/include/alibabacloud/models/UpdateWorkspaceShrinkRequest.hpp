@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The request body for updating a workspace.
+    // The update workspace request body.
     shared_ptr<string> bodyShrink_ {};
     // The client idempotency token.
     shared_ptr<string> clientToken_ {};

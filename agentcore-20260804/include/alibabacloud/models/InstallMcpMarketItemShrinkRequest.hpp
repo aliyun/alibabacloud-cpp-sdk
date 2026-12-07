@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.
     shared_ptr<string> bodyShrink_ {};
-    // The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoration of original processing results based on this identifier.
+    // The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.
     shared_ptr<string> clientToken_ {};
-    // The version of the template to install. You can call GetMcpMarketItem to query available versions.
+    // The version of the template to install. You can query available versions by calling GetMcpMarketItem.
     // 
     // This parameter is required.
     shared_ptr<string> templateVersion_ {};

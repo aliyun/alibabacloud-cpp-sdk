@@ -1,0 +1,48 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_GETAGENTFILETASKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_GETAGENTFILETASKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace AgentCore20260804
+{
+namespace Models
+{
+  class GetAgentFileTaskRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const GetAgentFileTaskRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(serviceEndpointId, serviceEndpointId_);
+    };
+    friend void from_json(const Darabonba::Json& j, GetAgentFileTaskRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(serviceEndpointId, serviceEndpointId_);
+    };
+    GetAgentFileTaskRequest() = default ;
+    GetAgentFileTaskRequest(const GetAgentFileTaskRequest &) = default ;
+    GetAgentFileTaskRequest(GetAgentFileTaskRequest &&) = default ;
+    GetAgentFileTaskRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~GetAgentFileTaskRequest() = default ;
+    GetAgentFileTaskRequest& operator=(const GetAgentFileTaskRequest &) = default ;
+    GetAgentFileTaskRequest& operator=(GetAgentFileTaskRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->serviceEndpointId_ == nullptr; };
+    // serviceEndpointId Field Functions 
+    bool hasServiceEndpointId() const { return this->serviceEndpointId_ != nullptr;};
+    void deleteServiceEndpointId() { this->serviceEndpointId_ = nullptr;};
+    inline string getServiceEndpointId() const { DARABONBA_PTR_GET_DEFAULT(serviceEndpointId_, "") };
+    inline GetAgentFileTaskRequest& setServiceEndpointId(string serviceEndpointId) { DARABONBA_PTR_SET_VALUE(serviceEndpointId_, serviceEndpointId) };
+
+
+  protected:
+    // The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The space used during task creation is retained for queries.
+    shared_ptr<string> serviceEndpointId_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace AgentCore20260804
+#endif
