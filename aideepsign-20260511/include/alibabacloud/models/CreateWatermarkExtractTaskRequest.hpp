@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not take effect.
+    // The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.
     shared_ptr<string> clientToken_ {};
     // The file type. Valid values: `image`, `video`, and `audio`. The value must be the same as the `FileType` used when the watermark was embedded.
     // 
     // This parameter is required.
     shared_ptr<string> fileType_ {};
-    // The URL of the file from which you want to extract the watermark. Images and videos are supported. Only the `http` and `https` protocols are supported.
+    // The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. **The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1).**
     shared_ptr<string> fileUrl_ {};
-    // The reserved field. No valid values are available. Do not pass this field when you call this operation.
+    // The reserved field. No valid values are available. Do not pass this field when you call the operation.
     shared_ptr<string> reserved_ {};
   };
 

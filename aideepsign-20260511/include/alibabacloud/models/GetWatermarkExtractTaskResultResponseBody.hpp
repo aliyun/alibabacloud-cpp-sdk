@@ -121,15 +121,15 @@ namespace Models
 
 
   protected:
-    // The average extraction confidence level, which ranges from 0 to 1. This field is returned only when Status is succeeded.
+    // The average extraction confidence level. Valid values: 0 to 1. This parameter is returned only when Status is succeeded.
     shared_ptr<double> avgAcc_ {};
-    // The business error code. `OK` is returned if the request is successful.
+    // The business error code. OK is returned if the request is successful.
     shared_ptr<string> code_ {};
     // Indicates whether a watermark is detected.
     shared_ptr<bool> detected_ {};
-    // The HTTP status code. 200 is returned if the request is successful.
+    // The HTTP status code. A value of 200 is returned if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The cause of the task failure. This field is returned only when Status is failed.
+    // The cause of the task failure. This parameter is returned only when Status is failed.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
@@ -142,7 +142,7 @@ namespace Models
     shared_ptr<bool> success_ {};
     // The ID of the invisible watermark extraction task.
     shared_ptr<string> taskId_ {};
-    // The extracted watermark content. This field is returned only when `Status` is `succeeded` and `Detected=true`.
+    // The extracted watermark content. This parameter is returned only when Status is succeeded and Detected is true.
     shared_ptr<string> watermarkContent_ {};
   };
 

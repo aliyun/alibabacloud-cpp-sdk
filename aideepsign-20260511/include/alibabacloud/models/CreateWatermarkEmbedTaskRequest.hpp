@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.
+    // The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.
     shared_ptr<string> clientToken_ {};
-    // The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is audio, the output is always in WAV format.
+    // The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.
     // 
     // This parameter is required.
     shared_ptr<string> fileType_ {};
-    // The URL of the file to be processed. Images and videos are supported. Only HTTP and HTTPS protocols are supported. Videos must be shorter than 10 minutes and smaller than 100 MB.
+    // The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1). For more information, see the request description.
     shared_ptr<string> fileUrl_ {};
-    // The embedding strength. Valid values: integers from 0 to 3. A higher strength provides better robustness but lower visual quality.
+    // The embedding strength. Valid values: integers from 0 to 3. A higher strength indicates better robustness but lower visual quality.
     // 
     // This parameter is required.
     shared_ptr<string> level_ {};
-    // The reserved field. No valid values are available. Do not pass this field when calling the operation.
+    // The reserved field, which currently has no valid values. Do not pass this field when calling the operation.
     shared_ptr<string> reserved_ {};
-    // The watermark content. The embedded text can be restored from the output file by calling the extraction operation.
+    // The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.
     // 
     // This parameter is required.
     shared_ptr<string> watermarkContent_ {};

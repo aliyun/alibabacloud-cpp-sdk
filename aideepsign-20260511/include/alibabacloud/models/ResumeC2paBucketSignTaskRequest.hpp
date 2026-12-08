@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The Bucket parent task ID returned by CreateC2paBucketSignTask.
+    // The parent task ID for the bucket returned by CreateC2paBucketSignTask.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

@@ -1,0 +1,73 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_EXTRACTTEXTWATERMARKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_EXTRACTTEXTWATERMARKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace AIDeepSign20260511
+{
+namespace Models
+{
+  class ExtractTextWatermarkRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const ExtractTextWatermarkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(FromStart, fromStart_);
+      DARABONBA_PTR_TO_JSON(IncludePoints, includePoints_);
+      DARABONBA_PTR_TO_JSON(Text, text_);
+    };
+    friend void from_json(const Darabonba::Json& j, ExtractTextWatermarkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(FromStart, fromStart_);
+      DARABONBA_PTR_FROM_JSON(IncludePoints, includePoints_);
+      DARABONBA_PTR_FROM_JSON(Text, text_);
+    };
+    ExtractTextWatermarkRequest() = default ;
+    ExtractTextWatermarkRequest(const ExtractTextWatermarkRequest &) = default ;
+    ExtractTextWatermarkRequest(ExtractTextWatermarkRequest &&) = default ;
+    ExtractTextWatermarkRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~ExtractTextWatermarkRequest() = default ;
+    ExtractTextWatermarkRequest& operator=(const ExtractTextWatermarkRequest &) = default ;
+    ExtractTextWatermarkRequest& operator=(ExtractTextWatermarkRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->fromStart_ == nullptr
+        && this->includePoints_ == nullptr && this->text_ == nullptr; };
+    // fromStart Field Functions 
+    bool hasFromStart() const { return this->fromStart_ != nullptr;};
+    void deleteFromStart() { this->fromStart_ = nullptr;};
+    inline bool getFromStart() const { DARABONBA_PTR_GET_DEFAULT(fromStart_, false) };
+    inline ExtractTextWatermarkRequest& setFromStart(bool fromStart) { DARABONBA_PTR_SET_VALUE(fromStart_, fromStart) };
+
+
+    // includePoints Field Functions 
+    bool hasIncludePoints() const { return this->includePoints_ != nullptr;};
+    void deleteIncludePoints() { this->includePoints_ = nullptr;};
+    inline bool getIncludePoints() const { DARABONBA_PTR_GET_DEFAULT(includePoints_, false) };
+    inline ExtractTextWatermarkRequest& setIncludePoints(bool includePoints) { DARABONBA_PTR_SET_VALUE(includePoints_, includePoints) };
+
+
+    // text Field Functions 
+    bool hasText() const { return this->text_ != nullptr;};
+    void deleteText() { this->text_ = nullptr;};
+    inline string getText() const { DARABONBA_PTR_GET_DEFAULT(text_, "") };
+    inline ExtractTextWatermarkRequest& setText(string text) { DARABONBA_PTR_SET_VALUE(text_, text) };
+
+
+  protected:
+    // Specifies whether to start scanning from the beginning of the text.
+    shared_ptr<bool> fromStart_ {};
+    // Specifies whether to return the hit point details in PointsDetailJson.
+    shared_ptr<bool> includePoints_ {};
+    // The Base64-encoded UTF-8 text to be detected. The size limit is 260 KiB based on the decoded raw UTF-8 byte count.
+    // 
+    // This parameter is required.
+    shared_ptr<string> text_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace AIDeepSign20260511
+#endif

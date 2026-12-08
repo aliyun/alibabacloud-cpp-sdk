@@ -98,15 +98,15 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The stop processing status. CANCELING indicates that the stop process is being finalized. Repeated requests may return the completed CANCELED status.
+    // The cancellation status. A value of CANCELING indicates that the task is being canceled. Repeated requests may return the completed CANCELED status.
     shared_ptr<string> status_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
-    // The ID of the bucket batch signing task.
+    // The ID of the batch bucket signing task.
     shared_ptr<string> taskId_ {};
   };
 

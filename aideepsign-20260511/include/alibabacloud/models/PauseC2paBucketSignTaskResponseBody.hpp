@@ -102,9 +102,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The pause processing status. PAUSING is returned if submitted files exist. Otherwise, PAUSED is returned.
+    // The pause processing status. The value is PAUSING if files have been submitted, or PAUSED otherwise.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The bucket batch signing task ID.
     shared_ptr<string> taskId_ {};

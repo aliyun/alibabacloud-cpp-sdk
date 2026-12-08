@@ -82,9 +82,9 @@ namespace Models
 
 
     protected:
-      // The OSS key of the output object.
+      // The OSS object key of the generated video.
       shared_ptr<string> objectKey_ {};
-      // The presigned download URL of the C2PA-signed object stored in OSS.
+      // The presigned download URL for the video stored in OSS after C2PA signing.
       shared_ptr<string> url_ {};
     };
 
@@ -150,15 +150,15 @@ namespace Models
 
 
   protected:
-    // **Business error code.** Returns "OK" if the request succeeds.
+    // **The business error code.** "OK" is returned if the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The cause of the failure. This parameter is returned only when the task status is failed.
+    // The reason for the failure. This parameter is returned only when the task status is failed.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The task status. Valid values: `running`, `succeeded`, and `failed`. Set the polling interval to at least 5 seconds.
+    // The node status. Valid values: running, succeeded, and failed. Poll the node status at a polling interval of no less than 5 seconds.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

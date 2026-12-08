@@ -157,7 +157,7 @@ namespace Models
           shared_ptr<string> desc_ {};
           // The recapture/copy dimension risk label.
           shared_ptr<string> risk_ {};
-          // **Recapture/copy detection score**. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copy.
+          // **Recapture/copy detection score**. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.
           shared_ptr<float> score_ {};
         };
 
@@ -224,7 +224,7 @@ namespace Models
           protected:
             // The bounding box coordinates of the tampered region, in the format of [x1, y1, x2, y2].
             shared_ptr<vector<float>> bbox_ {};
-            // The tampering confidence level of the region. Valid values: 0 to 1.
+            // The tampering confidence of the region. Valid values: 0 to 1.
             shared_ptr<float> score_ {};
           };
 
@@ -478,17 +478,17 @@ namespace Models
     protected:
       // The AI visible watermark. This parameter is generated only in large model mode and is empty in small model mode.
       shared_ptr<string> aiWatermark_ {};
-      // **Basic algorithm detection results**, including multi-dimensional detection scores and risk labels.
+      // **Basic algorithm detection results**, which include multi-dimensional detection scores and risk labels.
       shared_ptr<Tamper::BaseResults> baseResults_ {};
       // The final conclusion.
       shared_ptr<string> finalConclusion_ {};
       // The comprehensive analysis results of the large model.
       shared_ptr<string> llmResult_ {};
-      // The metadata AI identifier. This parameter is always returned.
+      // The metadata AI flag. This parameter is always returned.
       shared_ptr<string> metadataAiFlag_ {};
-      // The source of the metadata AI identifier. This parameter is generated only in large model mode and is empty in small model mode.
+      // The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.
       shared_ptr<string> metadataAiSource_ {};
-      // **Judgment result**. This parameter is always returned.
+      // **Determination result**. This parameter is always returned.
       shared_ptr<string> riskLevel_ {};
     };
 
@@ -614,11 +614,11 @@ namespace Models
 
 
   protected:
-    // **Service error code**. If the request is successful, OK is returned.
+    // **Business error code**. If the request is successful, OK is returned.
     shared_ptr<string> code_ {};
     // The actual detection mode executed. Valid values:
-    // - aigc: AIGC detection only
-    // - tamper: tampering detection
+    // - aigc: AIGC detection only.
+    // - tamper: Tampering detection.
     // This parameter is returned only when Status is succeeded.
     shared_ptr<string> detectMode_ {};
     // **HTTP status code**. If the request is successful, 200 is returned.
@@ -630,10 +630,10 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The task status. Valid values:
-    // - pending: waiting
-    // - running: running
-    // - succeeded: completed
-    // - failed: failed
+    // - pending: The task is waiting.
+    // - running: The task is running.
+    // - succeeded: The task is completed.
+    // - failed: The task failed.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

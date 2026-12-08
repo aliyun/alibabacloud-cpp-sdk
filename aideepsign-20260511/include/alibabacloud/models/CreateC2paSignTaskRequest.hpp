@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AllowOverwrite, allowOverwrite_);
       DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
       DARABONBA_PTR_TO_JSON(BucketRegionId, bucketRegionId_);
+      DARABONBA_PTR_TO_JSON(CawgCredentialId, cawgCredentialId_);
       DARABONBA_PTR_TO_JSON(CustomAssertions, customAssertions_);
       DARABONBA_PTR_TO_JSON(FileUrl, fileUrl_);
       DARABONBA_PTR_TO_JSON(ObjectKey, objectKey_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AllowOverwrite, allowOverwrite_);
       DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
       DARABONBA_PTR_FROM_JSON(BucketRegionId, bucketRegionId_);
+      DARABONBA_PTR_FROM_JSON(CawgCredentialId, cawgCredentialId_);
       DARABONBA_PTR_FROM_JSON(CustomAssertions, customAssertions_);
       DARABONBA_PTR_FROM_JSON(FileUrl, fileUrl_);
       DARABONBA_PTR_FROM_JSON(ObjectKey, objectKey_);
@@ -50,8 +52,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->allowOverwrite_ == nullptr
-        && this->bucketName_ == nullptr && this->bucketRegionId_ == nullptr && this->customAssertions_ == nullptr && this->fileUrl_ == nullptr && this->objectKey_ == nullptr
-        && this->softwareAgent_ == nullptr && this->sourceType_ == nullptr && this->targetBucketName_ == nullptr && this->targetBucketRegion_ == nullptr && this->targetObjectKey_ == nullptr; };
+        && this->bucketName_ == nullptr && this->bucketRegionId_ == nullptr && this->cawgCredentialId_ == nullptr && this->customAssertions_ == nullptr && this->fileUrl_ == nullptr
+        && this->objectKey_ == nullptr && this->softwareAgent_ == nullptr && this->sourceType_ == nullptr && this->targetBucketName_ == nullptr && this->targetBucketRegion_ == nullptr
+        && this->targetObjectKey_ == nullptr; };
     // allowOverwrite Field Functions 
     bool hasAllowOverwrite() const { return this->allowOverwrite_ != nullptr;};
     void deleteAllowOverwrite() { this->allowOverwrite_ = nullptr;};
@@ -71,6 +74,13 @@ namespace Models
     void deleteBucketRegionId() { this->bucketRegionId_ = nullptr;};
     inline string getBucketRegionId() const { DARABONBA_PTR_GET_DEFAULT(bucketRegionId_, "") };
     inline CreateC2paSignTaskRequest& setBucketRegionId(string bucketRegionId) { DARABONBA_PTR_SET_VALUE(bucketRegionId_, bucketRegionId) };
+
+
+    // cawgCredentialId Field Functions 
+    bool hasCawgCredentialId() const { return this->cawgCredentialId_ != nullptr;};
+    void deleteCawgCredentialId() { this->cawgCredentialId_ = nullptr;};
+    inline string getCawgCredentialId() const { DARABONBA_PTR_GET_DEFAULT(cawgCredentialId_, "") };
+    inline CreateC2paSignTaskRequest& setCawgCredentialId(string cawgCredentialId) { DARABONBA_PTR_SET_VALUE(cawgCredentialId_, cawgCredentialId) };
 
 
     // customAssertions Field Functions 
@@ -130,27 +140,29 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow overwriting when the target object already exists. Default value: false. If the target object exists and this parameter is set to false, the creation is rejected. If this parameter is set to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.
+    // Specifies whether to allow overwriting when the destination object already exists. Default value: false. If the destination object exists and this parameter is set to false, the creation is rejected. If this parameter is set to true, existing objects can be overwritten, which supports in-place signing where the destination object key can be the same as the source.
     shared_ptr<bool> allowOverwrite_ {};
-    // The name of the user\\"s OSS bucket where the source file is located. This parameter, together with BucketRegionId and ObjectKey, forms the bucket source. Either this parameter or FileUrl is required.
+    // The name of the user\"s OSS bucket where the source file is located. This parameter, together with BucketRegionId and ObjectKey, forms the bucket source. You must specify either this parameter or FileUrl.
     shared_ptr<string> bucketName_ {};
-    // The region ID of the user\\"s OSS bucket where the source file is located. This parameter, together with BucketName and ObjectKey, forms the bucket source. Either this parameter or FileUrl is required. Example: cn-hangzhou.
+    // The region ID of the user\"s OSS bucket where the source file is located. This parameter, together with BucketName and ObjectKey, forms the bucket source. You must specify either this parameter or FileUrl. Example: cn-hangzhou.
     shared_ptr<string> bucketRegionId_ {};
-    // The optional list of custom assertions. Pass a JSON array string. The original JSON text can be up to 4,096 UTF-8 bytes in length and contain up to 64 assertions. Each item must and can only contain label and data. data supports any JSON value. Objects and arrays can be nested up to 5 levels deep. JSON integers must be within the signed 64-bit range. The assertions are written into the manifest of the signed file and can be read and authenticated for integrity by label. For detailed formats, limits, and examples, refer to the supplementary description of request parameters.
+    // Optional. If you specify the ID of a certificate credential that the current account is authorized to use, CAWG identity signing is enabled. If this parameter is left empty, standard C2PA signing is used.
+    shared_ptr<string> cawgCredentialId_ {};
+    // The optional list of custom assertions. Pass a character string representing a JSON array. The original JSON text can be up to 4,096 UTF-8 bytes in length and contain up to 64 assertions. Each item must and can only contain `label` and `data`. `data` supports any JSON value. Objects and arrays can be nested up to 5 levels deep. JSON integers must be within the signed 64-bit range. The assertions are written into the manifest of the signature file and can be read and authenticated for integrity by `label`. For detailed formats, limits, and examples, see the supplementary description of request parameters.
     shared_ptr<string> customAssertions_ {};
-    // The absolute HTTP or HTTPS URL of signature file to be signed. The URL can be up to 4,096 characters in length and cannot contain URL user info. The URL path must end with a .jpg, .jpeg, .png, .mp4, .flac, .m4a, .mp3, or .wav file name. Signature file extension is case-insensitive. The URL query is not used for file name identification. The source URL must be accessible by the service and directly return an HTTP 200 status code. Redirection is not supported. The size of a single file cannot exceed 800 MiB.
+    // The absolute HTTP or HTTPS URL of signature file to be signed. The URL can be up to 4,096 characters in length and cannot contain URL user information. The URL path must end with a `.jpg`, `.jpeg`, `.png`, `.mp4`, `.flac`, `.m4a`, `.mp3`, or `.wav` file name. Signature file extension is case-insensitive. The URL query is not used for file name identification. The source URL must be accessible by the service and directly return an HTTP 200 status code. Redirection is not supported. The size of a single file cannot exceed 800 MiB.
     shared_ptr<string> fileUrl_ {};
-    // The object key of the source file in the user\\"s OSS bucket. This parameter, together with BucketRegionId and BucketName, forms the bucket source. Either this parameter or FileUrl is required.
+    // The object key of the source file in the user\"s OSS bucket. This parameter, together with BucketRegionId and BucketName, forms the bucket source. You must specify either this parameter or FileUrl.
     shared_ptr<string> objectKey_ {};
-    // The optional name of the software that generated or processed the content. The value can be up to 128 characters in length, such as Example Studio 1.0. This software information is written into the content credentials of the signed file and is independent of SourceType and CustomAssertions.
+    // The optional name of the software that generated or processed the content. The value can be up to 128 characters in length, such as `Example Studio 1.0`. This software information is written into the content credentials of the signature file and is independent of `SourceType` and `CustomAssertions`.
     shared_ptr<string> softwareAgent_ {};
-    // The optional content source type. The value can be up to 128 characters in length. It supports 19 short names and their corresponding full HTTP URIs, and is case-sensitive. Examples include digitalCapture and trainedAlgorithmicMedia. The source declaration is written into the content credentials of the signed file. If this parameter is not specified, no additional source type is declared. The service denies invalid values during the creation phase. For the complete enumeration and URIs, refer to the supplementary description of request parameters.
+    // The optional content source type. The value can be up to 128 characters in length. It supports 19 short names and their corresponding full HTTP URIs, and is case-sensitive. Examples include `digitalCapture` and `trainedAlgorithmicMedia`. The source declaration is written into the content credentials of the signature file. If this parameter is left empty, no additional source type is declared. The service will deny invalid values during the creation phase. For the complete enumeration and URIs, see the supplementary description of request parameters.
     shared_ptr<string> sourceType_ {};
-    // The optional name of the user\\"s OSS bucket to which the signing result is written. If this parameter is empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.
+    // The optional name of the user\"s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned by using SignedFileUrl.
     shared_ptr<string> targetBucketName_ {};
-    // The optional region ID of the user\\"s OSS bucket to which the signing result is written. If this parameter is empty, the source BucketRegionId is reused for same-region writes. For cross-region writes, this parameter must be explicitly specified.
+    // The optional region ID of the user\"s destination OSS bucket to which the signing result is written. If this parameter is left empty, the source BucketRegionId is reused for same-region writes. You must explicitly specify this parameter for cross-region writes.
     shared_ptr<string> targetBucketRegion_ {};
-    // The optional full object key of the signed artifact written to the user\\"s bucket. This parameter must be provided together with TargetBucketName. It must start with ai-deepsign-signed/ and be a full object name with an extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.
+    // The optional full object key of the signing artifact written to the user\"s bucket. This parameter must be provided together with TargetBucketName. It must start with `ai-deepsign-signed/` and be a full object name with an extension, not a directory prefix. The server does not append the `_signed` suffix or a trailing slash.
     shared_ptr<string> targetObjectKey_ {};
   };
 

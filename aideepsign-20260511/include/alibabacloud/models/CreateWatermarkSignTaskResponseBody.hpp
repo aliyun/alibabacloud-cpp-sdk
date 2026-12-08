@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The HTTP status code. 200 is returned if the request is successful.
+    // The HTTP status code. If the request is successful, `200` is returned.
     shared_ptr<string> httpStatusCode_ {};
     // The details of the backend exception.
     shared_ptr<string> message_ {};
@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.
+    // The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.
     shared_ptr<string> taskId_ {};
   };
 

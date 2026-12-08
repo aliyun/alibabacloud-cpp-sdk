@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The opaque task ID returned by CreateC2paSignTask. The ID can be up to 64 characters in length.
+    // The opaque task ID returned by `CreateC2paSignTask`, which contains a maximum of 64 characters.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

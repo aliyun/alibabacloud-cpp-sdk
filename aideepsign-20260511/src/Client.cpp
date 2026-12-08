@@ -41,12 +41,12 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Stops a batch C2PA trusted signing task for a specified OSS bucket.
+ * @summary Stops the batch C2PA trusted signing task for a specified OSS bucket.
  *
- * @description ## Operation description
- * - This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.
- * - When the returned Status is `CANCELING`, the task is completing the stop process. Repeated requests may return the completed `CANCELED` status.
- * - Call GetC2paSignResult to query the task status and final result.
+ * @description ## Request description
+ * - This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.
+ * - If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.
+ * - You can call GetC2paSignResult to query the task status and final result.
  *
  * @param request CancelC2paBucketSignTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -77,12 +77,12 @@ CancelC2paBucketSignTaskResponse Client::cancelC2paBucketSignTaskWithOptions(con
 }
 
 /**
- * @summary Stops a batch C2PA trusted signing task for a specified OSS bucket.
+ * @summary Stops the batch C2PA trusted signing task for a specified OSS bucket.
  *
- * @description ## Operation description
- * - This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.
- * - When the returned Status is `CANCELING`, the task is completing the stop process. Repeated requests may return the completed `CANCELED` status.
- * - Call GetC2paSignResult to query the task status and final result.
+ * @description ## Request description
+ * - This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.
+ * - If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.
+ * - You can call GetC2paSignResult to query the task status and final result.
  *
  * @param request CancelC2paBucketSignTaskRequest
  * @return CancelC2paBucketSignTaskResponse
@@ -95,10 +95,10 @@ CancelC2paBucketSignTaskResponse Client::cancelC2paBucketSignTask(const CancelC2
 /**
  * @summary Creates a batch C2PA content credential signing task for files in a specified OSS bucket.
  *
- * @description Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under `SourcePrefix` and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
- * Before you call this operation, make sure that the `AliyunServiceRoleForAIDeepSign` service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. `SourceType`, `SoftwareAgent`, and `CustomAssertions` are optional parameters. The values specified during creation are applied to each file in the batch.
- * A successful creation only indicates that the task has been accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the status and statistics. You can use `PauseC2paBucketSignTask`, `ResumeC2paBucketSignTask`, and `CancelC2paBucketSignTask` to control the task.
- * The signature files are written to `ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension>` in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as `ai-deepsign-signed/<TaskId>/c2pa_report.json`.
+ * @description Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+ * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+ * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+ * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
  * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.
  *
  * @param request CreateC2paBucketSignTaskRequest
@@ -152,10 +152,10 @@ CreateC2paBucketSignTaskResponse Client::createC2paBucketSignTaskWithOptions(con
 /**
  * @summary Creates a batch C2PA content credential signing task for files in a specified OSS bucket.
  *
- * @description Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under `SourcePrefix` and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
- * Before you call this operation, make sure that the `AliyunServiceRoleForAIDeepSign` service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. `SourceType`, `SoftwareAgent`, and `CustomAssertions` are optional parameters. The values specified during creation are applied to each file in the batch.
- * A successful creation only indicates that the task has been accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the status and statistics. You can use `PauseC2paBucketSignTask`, `ResumeC2paBucketSignTask`, and `CancelC2paBucketSignTask` to control the task.
- * The signature files are written to `ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension>` in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as `ai-deepsign-signed/<TaskId>/c2pa_report.json`.
+ * @description Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+ * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+ * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+ * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
  * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.
  *
  * @param request CreateC2paBucketSignTaskRequest
@@ -169,10 +169,10 @@ CreateC2paBucketSignTaskResponse Client::createC2paBucketSignTask(const CreateC2
 /**
  * @summary Creates a C2PA content credential signing task for a specified file and returns the task ID.
  *
- * @description Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
- * You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
- * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
- * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
+ * @description Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a `TaskId` for querying the result. The size of a single file cannot exceed 800 MiB.
+ * You can declare the content source, software name, and custom business data by using the optional `SourceType`, `SoftwareAgent`, and `CustomAssertions` parameters. This information is written into the content credentials of the signature file.
+ * A successful creation only indicates that the request is accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the final status and signing result.
+ * This operation is independent of the synchronous `SignUserImage` operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
  *
  * @param request CreateC2paSignTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -191,6 +191,10 @@ CreateC2paSignTaskResponse Client::createC2paSignTaskWithOptions(const CreateC2p
 
   if (!!request.hasBucketRegionId()) {
     query["BucketRegionId"] = request.getBucketRegionId();
+  }
+
+  if (!!request.hasCawgCredentialId()) {
+    query["CawgCredentialId"] = request.getCawgCredentialId();
   }
 
   if (!!request.hasCustomAssertions()) {
@@ -245,10 +249,10 @@ CreateC2paSignTaskResponse Client::createC2paSignTaskWithOptions(const CreateC2p
 /**
  * @summary Creates a C2PA content credential signing task for a specified file and returns the task ID.
  *
- * @description Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
- * You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
- * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
- * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
+ * @description Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a `TaskId` for querying the result. The size of a single file cannot exceed 800 MiB.
+ * You can declare the content source, software name, and custom business data by using the optional `SourceType`, `SoftwareAgent`, and `CustomAssertions` parameters. This information is written into the content credentials of the signature file.
+ * A successful creation only indicates that the request is accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the final status and signing result.
+ * This operation is independent of the synchronous `SignUserImage` operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
  *
  * @param request CreateC2paSignTaskRequest
  * @return CreateC2paSignTaskResponse
@@ -263,10 +267,10 @@ CreateC2paSignTaskResponse Client::createC2paSignTask(const CreateC2paSignTaskRe
  *
  * @description ## Request description
  * - This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.
- * - **ImageUrl is required** and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
- * - After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.
+ * - **ImageUrl is required** and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+ * - After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.
  * - If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.
- * - The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.
+ * - The image size must not exceed 10 MB. Detection fails for images that exceed this limit.
  *
  * @param request CreateImageDefectDetectionTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -305,10 +309,10 @@ CreateImageDefectDetectionTaskResponse Client::createImageDefectDetectionTaskWit
  *
  * @description ## Request description
  * - This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.
- * - **ImageUrl is required** and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
- * - After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.
+ * - **ImageUrl is required** and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+ * - After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.
  * - If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.
- * - The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.
+ * - The image size must not exceed 10 MB. Detection fails for images that exceed this limit.
  *
  * @param request CreateImageDefectDetectionTaskRequest
  * @return CreateImageDefectDetectionTaskResponse
@@ -323,9 +327,9 @@ CreateImageDefectDetectionTaskResponse Client::createImageDefectDetectionTask(co
  *
  * @description ## Request description
  * - **ImageUrl** is required and must be a publicly accessible HTTP or HTTPS URL.
- * - Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
- * - The **DetectType** parameter is deprecated. This parameter is still accepted (`tamper` or `aigc`) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and `DetectMode=tamper` is returned. Do not pass this parameter when you invoke the operation.
- * - The **UseTamperSmallModel** parameter specifies whether to use a small model. If it is set to `true`, the small model is used and no large model report is generated. If it is set to `false` or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.
+ * - Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
+ * - The **DetectType** parameter is deprecated. This parameter is still accepted (`tamper` or `aigc`) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and `DetectMode=tamper` is returned. New invokers should not pass this parameter.
+ * - The **UseTamperSmallModel** parameter specifies whether to use a small model. If Settings is `true`, the small model is used and no large model report is generated. If Settings is `false` or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.
  *
  * @param request CreateImageDetectionTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -372,9 +376,9 @@ CreateImageDetectionTaskResponse Client::createImageDetectionTaskWithOptions(con
  *
  * @description ## Request description
  * - **ImageUrl** is required and must be a publicly accessible HTTP or HTTPS URL.
- * - Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
- * - The **DetectType** parameter is deprecated. This parameter is still accepted (`tamper` or `aigc`) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and `DetectMode=tamper` is returned. Do not pass this parameter when you invoke the operation.
- * - The **UseTamperSmallModel** parameter specifies whether to use a small model. If it is set to `true`, the small model is used and no large model report is generated. If it is set to `false` or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.
+ * - Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
+ * - The **DetectType** parameter is deprecated. This parameter is still accepted (`tamper` or `aigc`) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and `DetectMode=tamper` is returned. New invokers should not pass this parameter.
+ * - The **UseTamperSmallModel** parameter specifies whether to use a small model. If Settings is `true`, the small model is used and no large model report is generated. If Settings is `false` or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.
  *
  * @param request CreateImageDetectionTaskRequest
  * @return CreateImageDetectionTaskResponse
@@ -588,7 +592,7 @@ CreateSensitiveScanTaskResponse Client::createSensitiveScanTask(const CreateSens
  * @description ## Request description
  * - This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.
  * - By default, the generated video is automatically embedded with a C2PA digital signature.
- * - After creating the task, use the `TaskId` to call the `GetVideoTaskResult` operation to query the generation result.
+ * - After the task is created, call the `GetVideoTaskResult` operation with the `TaskId` to query the generation result.
  *
  * @param request CreateVideoTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -664,7 +668,7 @@ CreateVideoTaskResponse Client::createVideoTaskWithOptions(const CreateVideoTask
  * @description ## Request description
  * - This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.
  * - By default, the generated video is automatically embedded with a C2PA digital signature.
- * - After creating the task, use the `TaskId` to call the `GetVideoTaskResult` operation to query the generation result.
+ * - After the task is created, call the `GetVideoTaskResult` operation with the `TaskId` to query the generation result.
  *
  * @param request CreateVideoTaskRequest
  * @return CreateVideoTaskResponse
@@ -675,14 +679,22 @@ CreateVideoTaskResponse Client::createVideoTask(const CreateVideoTaskRequest &re
 }
 
 /**
- * @summary Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.
+ * @summary Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.
  *
  * @description ## Request description
- * - **FileUrl** must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
- * - **FileType** must match the actual file type and must be the same during fetch as it was during embedding.
+ * - **Site and file accessibility**: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.** References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
+ * - **FileType** must match the actual file type. The file type specified for extraction must also match the one specified for embedding.
  * - The maximum supported file size is **150 MB**.
- * - The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.
- * - If the commit failed, no node record is created and a synchronization fault is returned directly.
+ * - Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.
+ * - Video duration limit: ≤ 180s.
+ * - The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.
+ * - If the submission fails, no task record is created, and a synchronous error is returned directly.
+ * Supported file formats (input/output)
+ * | Category | Input | Output |
+ * | --- | --- | --- |
+ * | image | JPEG, JPG, PNG, BMP, WEBP | Same as the input format |
+ * | video | MP4, MOV, MKV, AVI, TS | Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input |
+ * | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR | Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input |
  *
  * @param request CreateWatermarkEmbedTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -733,14 +745,22 @@ CreateWatermarkEmbedTaskResponse Client::createWatermarkEmbedTaskWithOptions(con
 }
 
 /**
- * @summary Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.
+ * @summary Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.
  *
  * @description ## Request description
- * - **FileUrl** must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
- * - **FileType** must match the actual file type and must be the same during fetch as it was during embedding.
+ * - **Site and file accessibility**: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.** References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
+ * - **FileType** must match the actual file type. The file type specified for extraction must also match the one specified for embedding.
  * - The maximum supported file size is **150 MB**.
- * - The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.
- * - If the commit failed, no node record is created and a synchronization fault is returned directly.
+ * - Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.
+ * - Video duration limit: ≤ 180s.
+ * - The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.
+ * - If the submission fails, no task record is created, and a synchronous error is returned directly.
+ * Supported file formats (input/output)
+ * | Category | Input | Output |
+ * | --- | --- | --- |
+ * | image | JPEG, JPG, PNG, BMP, WEBP | Same as the input format |
+ * | video | MP4, MOV, MKV, AVI, TS | Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input |
+ * | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR | Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input |
  *
  * @param request CreateWatermarkEmbedTaskRequest
  * @return CreateWatermarkEmbedTaskResponse
@@ -751,13 +771,20 @@ CreateWatermarkEmbedTaskResponse Client::createWatermarkEmbedTask(const CreateWa
 }
 
 /**
- * @summary Submits an image or video file to extract an invisible watermark and returns the task ID.
+ * @summary Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.
  *
  * @description ## Request description
- * - **FileUrl** must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
- * - **FileType must be the same as the one used during embedding**: Make sure that the file type (image, video, or audio) of the file from which you want to fetch the watermark is the same as the file type used when the watermark was embedded.
+ * - **Site and file accessibility**: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.** References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+ * - **FileType must match the embedding type**: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.
+ * - **Region isolation**: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning `Detected=false` (with a prompt in `Message`), and no irrelevant content from the local region is returned.
  * - **File size limit**: The maximum file size is **150 MB**.
- * - **Processing time**: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetch procedure for a 10-second video.
+ * - **Processing duration**: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+ * Supported file formats (input)
+ * | Tier | Input | Output |
+ * | --- | --- | --- |
+ * | image | JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side) | No media artifacts. Returns Detected and watermark content. |
+ * | video | FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS | Same as above |
+ * | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content | Same as above |
  *
  * @param request CreateWatermarkExtractTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -800,13 +827,20 @@ CreateWatermarkExtractTaskResponse Client::createWatermarkExtractTaskWithOptions
 }
 
 /**
- * @summary Submits an image or video file to extract an invisible watermark and returns the task ID.
+ * @summary Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.
  *
  * @description ## Request description
- * - **FileUrl** must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
- * - **FileType must be the same as the one used during embedding**: Make sure that the file type (image, video, or audio) of the file from which you want to fetch the watermark is the same as the file type used when the watermark was embedded.
+ * - **Site and file accessibility**: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.** References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+ * - **FileType must match the embedding type**: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.
+ * - **Region isolation**: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning `Detected=false` (with a prompt in `Message`), and no irrelevant content from the local region is returned.
  * - **File size limit**: The maximum file size is **150 MB**.
- * - **Processing time**: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetch procedure for a 10-second video.
+ * - **Processing duration**: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+ * Supported file formats (input)
+ * | Tier | Input | Output |
+ * | --- | --- | --- |
+ * | image | JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side) | No media artifacts. Returns Detected and watermark content. |
+ * | video | FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS | Same as above |
+ * | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content | Same as above |
  *
  * @param request CreateWatermarkExtractTaskRequest
  * @return CreateWatermarkExtractTaskResponse
@@ -819,7 +853,7 @@ CreateWatermarkExtractTaskResponse Client::createWatermarkExtractTask(const Crea
 /**
  * @summary Submits a combined task for invisible watermark embedding and C2PA signing.
  *
- * @description Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
+ * @description Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
  *
  * @param request CreateWatermarkSignTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -900,7 +934,7 @@ CreateWatermarkSignTaskResponse Client::createWatermarkSignTaskWithOptions(const
 /**
  * @summary Submits a combined task for invisible watermark embedding and C2PA signing.
  *
- * @description Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
+ * @description Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
  *
  * @param request CreateWatermarkSignTaskRequest
  * @return CreateWatermarkSignTaskResponse
@@ -1019,13 +1053,305 @@ DetectImageBasicInfoResponse Client::detectImageBasicInfo(const DetectImageBasic
 }
 
 /**
- * @summary Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.
+ * @summary Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.
  *
  * @description ## Request description
- * - This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.
- * - You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.
- * - For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.
- * - You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.
+ * - This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.
+ * - You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.
+ * - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.
+ * - Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
+ * - The prompt channel participates only in the embedding process and is not returned in the response.
+ * - For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.
+ * - The watermark content is generated by the server and cannot be customized.
+ * - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
+ *
+ * @param request EmbedMultiChannelTextWatermarkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EmbedMultiChannelTextWatermarkResponse
+ */
+EmbedMultiChannelTextWatermarkResponse Client::embedMultiChannelTextWatermarkWithOptions(const EmbedMultiChannelTextWatermarkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasContent()) {
+    query["Content"] = request.getContent();
+  }
+
+  if (!!request.hasPrompt()) {
+    query["Prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasReasoningContent()) {
+    query["ReasoningContent"] = request.getReasoningContent();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "EmbedMultiChannelTextWatermark"},
+    {"version" , "2026-05-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EmbedMultiChannelTextWatermarkResponse>();
+}
+
+/**
+ * @summary Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.
+ *
+ * @description ## Request description
+ * - This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.
+ * - You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.
+ * - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.
+ * - Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
+ * - The prompt channel participates only in the embedding process and is not returned in the response.
+ * - For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.
+ * - The watermark content is generated by the server and cannot be customized.
+ * - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
+ *
+ * @param request EmbedMultiChannelTextWatermarkRequest
+ * @return EmbedMultiChannelTextWatermarkResponse
+ */
+EmbedMultiChannelTextWatermarkResponse Client::embedMultiChannelTextWatermark(const EmbedMultiChannelTextWatermarkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return embedMultiChannelTextWatermarkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Embeds invisible watermarks frame by frame into streaming output text.
+ *
+ * @description ## Request description
+ * - This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.
+ * - The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.
+ * - Each frame synchronously returns the cumulative watermarked full text up to the current point.
+ * - Supported languages are Chinese and English. Other languages are not supported.
+ * - All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.
+ * - Output parameters are Base64-encoded text and must be decoded before publishing.
+ * - The `Content` field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.
+ * - The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.
+ * - Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.
+ *
+ * @param request EmbedStreamingTextWatermarkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EmbedStreamingTextWatermarkResponse
+ */
+EmbedStreamingTextWatermarkResponse Client::embedStreamingTextWatermarkWithOptions(const EmbedStreamingTextWatermarkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasContent()) {
+    query["Content"] = request.getContent();
+  }
+
+  if (!!request.hasContentCommittedBytes()) {
+    query["ContentCommittedBytes"] = request.getContentCommittedBytes();
+  }
+
+  if (!!request.hasIsFinal()) {
+    query["IsFinal"] = request.getIsFinal();
+  }
+
+  if (!!request.hasPrompt()) {
+    query["Prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasReasoningClosed()) {
+    query["ReasoningClosed"] = request.getReasoningClosed();
+  }
+
+  if (!!request.hasReasoningCommittedBytes()) {
+    query["ReasoningCommittedBytes"] = request.getReasoningCommittedBytes();
+  }
+
+  if (!!request.hasReasoningContent()) {
+    query["ReasoningContent"] = request.getReasoningContent();
+  }
+
+  if (!!request.hasWatermarkedContent()) {
+    query["WatermarkedContent"] = request.getWatermarkedContent();
+  }
+
+  if (!!request.hasWatermarkedReasoningContent()) {
+    query["WatermarkedReasoningContent"] = request.getWatermarkedReasoningContent();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "EmbedStreamingTextWatermark"},
+    {"version" , "2026-05-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EmbedStreamingTextWatermarkResponse>();
+}
+
+/**
+ * @summary Embeds invisible watermarks frame by frame into streaming output text.
+ *
+ * @description ## Request description
+ * - This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.
+ * - The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.
+ * - Each frame synchronously returns the cumulative watermarked full text up to the current point.
+ * - Supported languages are Chinese and English. Other languages are not supported.
+ * - All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.
+ * - Output parameters are Base64-encoded text and must be decoded before publishing.
+ * - The `Content` field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.
+ * - The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.
+ * - Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.
+ *
+ * @param request EmbedStreamingTextWatermarkRequest
+ * @return EmbedStreamingTextWatermarkResponse
+ */
+EmbedStreamingTextWatermarkResponse Client::embedStreamingTextWatermark(const EmbedStreamingTextWatermarkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return embedStreamingTextWatermarkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.
+ *
+ * @description ## Request instructions
+ * - This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
+ * - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
+ * - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked=false`.
+ * - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
+ * - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+ * - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.
+ *
+ * @param request EmbedTextWatermarkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EmbedTextWatermarkResponse
+ */
+EmbedTextWatermarkResponse Client::embedTextWatermarkWithOptions(const EmbedTextWatermarkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasContent()) {
+    query["Content"] = request.getContent();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "EmbedTextWatermark"},
+    {"version" , "2026-05-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EmbedTextWatermarkResponse>();
+}
+
+/**
+ * @summary Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.
+ *
+ * @description ## Request instructions
+ * - This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
+ * - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
+ * - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked=false`.
+ * - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
+ * - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+ * - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.
+ *
+ * @param request EmbedTextWatermarkRequest
+ * @return EmbedTextWatermarkResponse
+ */
+EmbedTextWatermarkResponse Client::embedTextWatermark(const EmbedTextWatermarkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return embedTextWatermarkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.
+ *
+ * @description ## Request description
+ * - This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+ * - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
+ * - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+ * - The watermark content is generated by the server and cannot be customized.
+ * - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+ * - If `Detected` is `false` and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.
+ * - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. The default value is `false`. The `IncludePoints` parameter specifies whether to return specific hit point details. By default, hit point details are not returned.
+ *
+ * @param request ExtractTextWatermarkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExtractTextWatermarkResponse
+ */
+ExtractTextWatermarkResponse Client::extractTextWatermarkWithOptions(const ExtractTextWatermarkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFromStart()) {
+    query["FromStart"] = request.getFromStart();
+  }
+
+  if (!!request.hasIncludePoints()) {
+    query["IncludePoints"] = request.getIncludePoints();
+  }
+
+  if (!!request.hasText()) {
+    query["Text"] = request.getText();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ExtractTextWatermark"},
+    {"version" , "2026-05-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExtractTextWatermarkResponse>();
+}
+
+/**
+ * @summary Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.
+ *
+ * @description ## Request description
+ * - This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+ * - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
+ * - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+ * - The watermark content is generated by the server and cannot be customized.
+ * - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+ * - If `Detected` is `false` and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.
+ * - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. The default value is `false`. The `IncludePoints` parameter specifies whether to return specific hit point details. By default, hit point details are not returned.
+ *
+ * @param request ExtractTextWatermarkRequest
+ * @return ExtractTextWatermarkResponse
+ */
+ExtractTextWatermarkResponse Client::extractTextWatermark(const ExtractTextWatermarkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return extractTextWatermarkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the status and results of a single-file or OSS bucket batch C2PA signing task.
+ *
+ * @description ## Request description
+ * - This operation queries the status and final results of a node created by calling `CreateC2paSignTask` or `CreateC2paBucketSignTask`.
+ * - It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.
+ * - For `BUCKET` nodes, intermediate statistics information is not provided when the node is in the `PROCESSING`, `PAUSING`, `PAUSED`, or `CANCELING` state. Complete statistics information and the report location are returned only after the node enters the `SUCCEEDED` or `CANCELED` state.
+ * - A valid `TaskId` must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.
  *
  * @param request GetC2paSignResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1056,13 +1382,13 @@ GetC2paSignResultResponse Client::getC2paSignResultWithOptions(const GetC2paSign
 }
 
 /**
- * @summary Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.
+ * @summary Queries the status and results of a single-file or OSS bucket batch C2PA signing task.
  *
  * @description ## Request description
- * - This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.
- * - You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.
- * - For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.
- * - You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.
+ * - This operation queries the status and final results of a node created by calling `CreateC2paSignTask` or `CreateC2paBucketSignTask`.
+ * - It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.
+ * - For `BUCKET` nodes, intermediate statistics information is not provided when the node is in the `PROCESSING`, `PAUSING`, `PAUSED`, or `CANCELING` state. Complete statistics information and the report location are returned only after the node enters the `SUCCEEDED` or `CANCELED` state.
+ * - A valid `TaskId` must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.
  *
  * @param request GetC2paSignResultRequest
  * @return GetC2paSignResultResponse
@@ -1073,14 +1399,14 @@ GetC2paSignResultResponse Client::getC2paSignResult(const GetC2paSignResultReque
 }
 
 /**
- * @summary Queries the status and result of an image defect detection task, including the abnormality score and reason.
+ * @summary Queries the status and results of an image defect detection task, including the abnormality score and reason.
  *
  * @description ## Request description
- * This operation queries the execution status and result of an image defect detection task created by `CreateImageDefectDetectionTask`. Follow these polling conventions:
- * * **Set the polling interval to at least 5 seconds**: When the task is in the `running` state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.
- * * **Total timeout is 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as `failed` with the message `poll timeout: no result within 30m0s`. After that, the task no longer initiates new downstream query requests.
- * * After the task reaches the `succeeded` or `failed` desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
- * Note: The content in the `Result` field may be HTML-escaped JSON data. Unescape it before parsing.
+ * This operation queries the execution status and results of an image defect detection task created by calling `CreateImageDefectDetectionTask`. Make sure to follow these polling conventions:
+ * * **Recommended polling interval of no less than 5 seconds**: When a task is in the `running` state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.
+ * * **Total timeout of 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as `failed` and attaches the message `poll timeout: no result within 30m0s`. After that, the task no longer initiates new query requests to the downstream service.
+ * * After a task reaches the `succeeded` or `failed` desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+ * Note that the content in the `Result` field may be HTML-escaped JSON data. You must unescape the data before parsing it.
  *
  * @param request GetImageDefectDetectionTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1115,14 +1441,14 @@ GetImageDefectDetectionTaskResultResponse Client::getImageDefectDetectionTaskRes
 }
 
 /**
- * @summary Queries the status and result of an image defect detection task, including the abnormality score and reason.
+ * @summary Queries the status and results of an image defect detection task, including the abnormality score and reason.
  *
  * @description ## Request description
- * This operation queries the execution status and result of an image defect detection task created by `CreateImageDefectDetectionTask`. Follow these polling conventions:
- * * **Set the polling interval to at least 5 seconds**: When the task is in the `running` state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.
- * * **Total timeout is 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as `failed` with the message `poll timeout: no result within 30m0s`. After that, the task no longer initiates new downstream query requests.
- * * After the task reaches the `succeeded` or `failed` desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
- * Note: The content in the `Result` field may be HTML-escaped JSON data. Unescape it before parsing.
+ * This operation queries the execution status and results of an image defect detection task created by calling `CreateImageDefectDetectionTask`. Make sure to follow these polling conventions:
+ * * **Recommended polling interval of no less than 5 seconds**: When a task is in the `running` state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.
+ * * **Total timeout of 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as `failed` and attaches the message `poll timeout: no result within 30m0s`. After that, the task no longer initiates new query requests to the downstream service.
+ * * After a task reaches the `succeeded` or `failed` desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+ * Note that the content in the `Result` field may be HTML-escaped JSON data. You must unescape the data before parsing it.
  *
  * @param request GetImageDefectDetectionTaskResultRequest
  * @return GetImageDefectDetectionTaskResultResponse
@@ -1138,8 +1464,8 @@ GetImageDefectDetectionTaskResultResponse Client::getImageDefectDetectionTaskRes
  * @description ## Request description
  * Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.
  * ## Precautions
- * * Use a valid TaskId for the query.
- * * If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.
+ * * Make sure that you use a valid TaskId for the query.
+ * * If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.
  *
  * @param request GetImageDetectionTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1179,8 +1505,8 @@ GetImageDetectionTaskResultResponse Client::getImageDetectionTaskResultWithOptio
  * @description ## Request description
  * Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.
  * ## Precautions
- * * Use a valid TaskId for the query.
- * * If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.
+ * * Make sure that you use a valid TaskId for the query.
+ * * If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.
  *
  * @param request GetImageDetectionTaskResultRequest
  * @return GetImageDetectionTaskResultResponse
@@ -1363,9 +1689,9 @@ GetSensitiveScanResultResponse Client::getSensitiveScanResult(const GetSensitive
 /**
  * @summary Queries the task result of a video generation node.
  *
- * @description ## Operation description
+ * @description ## Request description
  * - You can call this operation to query the execution status and result of an asynchronous video generation task created by calling `CreateVideoTask`.
- * - Poll the task at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
+ * - Poll the task status at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
  *
  * @param request GetVideoTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1398,9 +1724,9 @@ GetVideoTaskResultResponse Client::getVideoTaskResultWithOptions(const GetVideoT
 /**
  * @summary Queries the task result of a video generation node.
  *
- * @description ## Operation description
+ * @description ## Request description
  * - You can call this operation to query the execution status and result of an asynchronous video generation task created by calling `CreateVideoTask`.
- * - Poll the task at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
+ * - Poll the task status at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
  *
  * @param request GetVideoTaskResultRequest
  * @return GetVideoTaskResultResponse
@@ -1413,12 +1739,12 @@ GetVideoTaskResultResponse Client::getVideoTaskResult(const GetVideoTaskResultRe
 /**
  * @summary Queries the status and download URL of an invisible watermark embedding task.
  *
- * @description ## Operation description
- * - This operation queries the execution status and result of an invisible watermark embedding task created by `CreateWatermarkEmbedTask`.
- * - Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.
- * - **Polling recommendations**: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.
- * - **Timeout mechanism**: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.
- * - When the task status is `succeeded` or `failed`, the task has reached a desired state, and the result no longer changes.
+ * @description ## Request description
+ * - This operation queries the execution status and results of an invisible watermark embedding task created by calling `CreateWatermarkEmbedTask`.
+ * - The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.
+ * - **Polling recommendation**: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.
+ * - **Timeout mechanism**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.
+ * - When the task status is `succeeded` or `failed`, the task reaches the desired state, and the result does not change afterwards.
  *
  * @param request GetWatermarkEmbedTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1455,12 +1781,12 @@ GetWatermarkEmbedTaskResultResponse Client::getWatermarkEmbedTaskResultWithOptio
 /**
  * @summary Queries the status and download URL of an invisible watermark embedding task.
  *
- * @description ## Operation description
- * - This operation queries the execution status and result of an invisible watermark embedding task created by `CreateWatermarkEmbedTask`.
- * - Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.
- * - **Polling recommendations**: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.
- * - **Timeout mechanism**: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.
- * - When the task status is `succeeded` or `failed`, the task has reached a desired state, and the result no longer changes.
+ * @description ## Request description
+ * - This operation queries the execution status and results of an invisible watermark embedding task created by calling `CreateWatermarkEmbedTask`.
+ * - The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.
+ * - **Polling recommendation**: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.
+ * - **Timeout mechanism**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.
+ * - When the task status is `succeeded` or `failed`, the task reaches the desired state, and the result does not change afterwards.
  *
  * @param request GetWatermarkEmbedTaskResultRequest
  * @return GetWatermarkEmbedTaskResultResponse
@@ -1473,10 +1799,10 @@ GetWatermarkEmbedTaskResultResponse Client::getWatermarkEmbedTaskResult(const Ge
 /**
  * @summary Queries the status and extraction results of an invisible watermark extraction task.
  *
- * @description ## Request description
- * - **Polling recommendation**: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).
- * - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to `failed`.
- * - **Final state confirmation**: `succeeded` and `failed` are final states. The results do not change after a task reaches a final state.
+ * @description ## Request notes
+ * - **Polling recommendation**: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).
+ * - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.
+ * - **Final state confirmation**: succeeded and failed are final states. The results do not change after a task reaches a final state.
  *
  * @param request GetWatermarkExtractTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1513,10 +1839,10 @@ GetWatermarkExtractTaskResultResponse Client::getWatermarkExtractTaskResultWithO
 /**
  * @summary Queries the status and extraction results of an invisible watermark extraction task.
  *
- * @description ## Request description
- * - **Polling recommendation**: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).
- * - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to `failed`.
- * - **Final state confirmation**: `succeeded` and `failed` are final states. The results do not change after a task reaches a final state.
+ * @description ## Request notes
+ * - **Polling recommendation**: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).
+ * - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.
+ * - **Final state confirmation**: succeeded and failed are final states. The results do not change after a task reaches a final state.
  *
  * @param request GetWatermarkExtractTaskResultRequest
  * @return GetWatermarkExtractTaskResultResponse
@@ -1527,9 +1853,9 @@ GetWatermarkExtractTaskResultResponse Client::getWatermarkExtractTaskResult(cons
 }
 
 /**
- * @summary Queries the task result of the combined node for invisible watermark embedding and C2PA signing.
+ * @summary Queries the task result of a merged node for invisible watermark embedding and C2PA signing.
  *
- * @description Queries the status and results of a combined task submitted by calling the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.
+ * @description Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.
  *
  * @param request GetWatermarkSignTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1564,9 +1890,9 @@ GetWatermarkSignTaskResultResponse Client::getWatermarkSignTaskResultWithOptions
 }
 
 /**
- * @summary Queries the task result of the combined node for invisible watermark embedding and C2PA signing.
+ * @summary Queries the task result of a merged node for invisible watermark embedding and C2PA signing.
  *
- * @description Queries the status and results of a combined task submitted by calling the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.
+ * @description Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.
  *
  * @param request GetWatermarkSignTaskResultRequest
  * @return GetWatermarkSignTaskResultResponse
@@ -1577,14 +1903,14 @@ GetWatermarkSignTaskResultResponse Client::getWatermarkSignTaskResult(const GetW
 }
 
 /**
- * @summary Pauses a batch C2PA trusted signing task for a specified OSS bucket.
+ * @summary Pauses the batch C2PA trusted signing task for a specified OSS bucket.
  *
- * @description ## Operation description
- * - This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.
- * - The paused state is persisted to the database and remains effective after a service restart.
- * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If submitted files exist, the task first enters the `PAUSING` state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the `PAUSED` state.
- * - Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.
- * - Invoking this operation repeatedly on a task that is already in the `PAUSING` or `PAUSED` state is idempotent and succeeds.
+ * @description ## Request description
+ * - This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.
+ * - The paused state is persisted to the database and remains valid after a service restart.
+ * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If files have been submitted, the task first enters the `PAUSING` state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the `PAUSED` state.
+ * - Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.
+ * - If you invoke this operation repeatedly for a task that is already in the `PAUSING` or `PAUSED` state, the operation is idempotent and succeeds.
  * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be paused.
  *
  * @param request PauseC2paBucketSignTaskRequest
@@ -1616,14 +1942,14 @@ PauseC2paBucketSignTaskResponse Client::pauseC2paBucketSignTaskWithOptions(const
 }
 
 /**
- * @summary Pauses a batch C2PA trusted signing task for a specified OSS bucket.
+ * @summary Pauses the batch C2PA trusted signing task for a specified OSS bucket.
  *
- * @description ## Operation description
- * - This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.
- * - The paused state is persisted to the database and remains effective after a service restart.
- * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If submitted files exist, the task first enters the `PAUSING` state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the `PAUSED` state.
- * - Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.
- * - Invoking this operation repeatedly on a task that is already in the `PAUSING` or `PAUSED` state is idempotent and succeeds.
+ * @description ## Request description
+ * - This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.
+ * - The paused state is persisted to the database and remains valid after a service restart.
+ * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If files have been submitted, the task first enters the `PAUSING` state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the `PAUSED` state.
+ * - Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.
+ * - If you invoke this operation repeatedly for a task that is already in the `PAUSING` or `PAUSED` state, the operation is idempotent and succeeds.
  * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be paused.
  *
  * @param request PauseC2paBucketSignTaskRequest
@@ -1635,14 +1961,14 @@ PauseC2paBucketSignTaskResponse Client::pauseC2paBucketSignTask(const PauseC2paB
 }
 
 /**
- * @summary Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.
+ * @summary Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.
  *
- * @description ## Operation description
- * - This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.
- * - After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.
- * - This operation supports resuming from the `PAUSED` or `PAUSING` state. For tasks already in the `PROCESSING` state, repeated calls are idempotent and succeed.
- * - If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the `PAUSING` or `PAUSED` state again with a new reason recorded.
- * - Before resuming a task that was paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source prefix and output prefix. Otherwise, the task will be auto-paused again.
+ * @description ## Request description
+ * - This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.
+ * - After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.
+ * - This operation supports resumption from the `PAUSED` or `PAUSING` state. Repeated calls for tasks already in the `PROCESSING` state are idempotent and succeed.
+ * - If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the `PAUSING` or `PAUSED` state and record a new cause.
+ * - Before resuming a task paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source and output prefixes. Otherwise, the task will be auto-paused again.
  * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be resumed.
  *
  * @param request ResumeC2paBucketSignTaskRequest
@@ -1674,14 +2000,14 @@ ResumeC2paBucketSignTaskResponse Client::resumeC2paBucketSignTaskWithOptions(con
 }
 
 /**
- * @summary Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.
+ * @summary Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.
  *
- * @description ## Operation description
- * - This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.
- * - After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.
- * - This operation supports resuming from the `PAUSED` or `PAUSING` state. For tasks already in the `PROCESSING` state, repeated calls are idempotent and succeed.
- * - If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the `PAUSING` or `PAUSED` state again with a new reason recorded.
- * - Before resuming a task that was paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source prefix and output prefix. Otherwise, the task will be auto-paused again.
+ * @description ## Request description
+ * - This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.
+ * - After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.
+ * - This operation supports resumption from the `PAUSED` or `PAUSING` state. Repeated calls for tasks already in the `PROCESSING` state are idempotent and succeed.
+ * - If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the `PAUSING` or `PAUSED` state and record a new cause.
+ * - Before resuming a task paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source and output prefixes. Otherwise, the task will be auto-paused again.
  * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be resumed.
  *
  * @param request ResumeC2paBucketSignTaskRequest

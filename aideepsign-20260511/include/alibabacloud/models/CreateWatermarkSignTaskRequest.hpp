@@ -149,33 +149,33 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow overwriting the target object if it already exists. Default value: false. If this parameter is set to false, the creation is rejected when the target object already exists. If this parameter is set to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.
+    // Specifies whether to allow overwriting when the target object already exists. Default value: false. If the default value is used and the target object exists, the creation is rejected. If you set this parameter to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.
     shared_ptr<bool> allowOverwrite_ {};
     // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
     // The optional custom C2PA assertions. The value is a JSON array string. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.
     shared_ptr<string> customAssertions_ {};
-    // The file type. Valid values: image, video, and audio. For audio files, the watermark is always processed through the EAS pipeline, the capacity is always 32 bits (auto_len is invalid), and the file name extension of the signed output is always .wav.
+    // The file type. Valid values: image, video, and audio. For audio files, watermarks are always processed through the EAS pipeline, the capacity is always 32 bits (auto_len is invalid), and the file name extension of the signed output is always .wav.
     // 
     // This parameter is required.
     shared_ptr<string> fileType_ {};
-    // The URL of the file to be processed. You must specify either this parameter or ObjectKey. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The source file name extension is verified based on the intersection of C2PA signing capabilities and watermark tier capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, and the video must be within 10 minutes and 100 MB in size. For audio files, only .flac, .m4a, .mp3, and .wav are supported.
+    // The URL of the file to be processed. You must specify either this parameter or ObjectKey. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The source file name extension is verified based on the intersection of the C2PA signing capabilities and the watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, and the video duration cannot exceed 10 minutes and the file size cannot exceed 100 MB. For audio files, only .flac, .m4a, .mp3, and .wav are supported.
     shared_ptr<string> fileUrl_ {};
     // The watermark embedding strength. Valid values: 0 to 3. Default value: 2. A higher strength indicates better robustness but lower visual quality.
     // 
     // This parameter is required.
     shared_ptr<string> level_ {};
-    // The reserved parameter used to pass extended parameters such as subkeys. Example: subkey:xxx. A subkey is used to isolate different customers under the same primary key and cannot contain commas.
+    // The reserved parameter. It is used to pass extended parameters such as subkeys. Example: subkey:xxx. A subkey is used to isolate different customers under the same primary key and cannot contain commas.
     shared_ptr<string> reserved_ {};
-    // The optional name of the software that generated the content, used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
+    // The optional name of the software that generated the content. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
     shared_ptr<string> softwareAgent_ {};
-    // The optional content source type used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
+    // The optional content source type. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
     shared_ptr<string> sourceType_ {};
-    // The optional name of the user\\"s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.
+    // The optional name of the user\"s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.
     shared_ptr<string> targetBucketName_ {};
-    // The region ID of the user\\"s OSS bucket. This parameter is required when TargetBucketName is not empty. Example: cn-hangzhou.
+    // The region ID of the user\"s OSS bucket. This parameter is required when TargetBucketName is not empty. Example: cn-hangzhou.
     shared_ptr<string> targetBucketRegion_ {};
-    // The optional full object key of the signed output written to the user\\"s bucket. This parameter must be provided together with TargetBucketName. The value must start with ai-deepsign-signed/ and must be a full object name including the file name extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.
+    // The optional full object key of the signed output written to the user\"s bucket. This parameter must be provided together with TargetBucketName. The value must start with ai-deepsign-signed/ and must be a full object name including the file name extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.
     shared_ptr<string> targetObjectKey_ {};
     // The watermark content. The service internally maps the content to an integer watermark ID and restores the original content when the watermark is extracted.
     // 

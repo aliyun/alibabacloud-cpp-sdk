@@ -186,39 +186,39 @@ namespace Models
 
 
   protected:
-    // The business error code for this API call. OK is returned when the call is successful.
+    // The business error code of the API call. `OK` is returned when the call succeeds.
     shared_ptr<string> code_ {};
-    // The error code for a failed task. This parameter is returned only when Status is FAILED.
+    // The error code for a failed task. This parameter is returned only when `Status` is `FAILED`.
     shared_ptr<string> errorCode_ {};
-    // The error message for a failed task. This parameter is returned only when Status is FAILED.
+    // The error message for a failed task. This parameter is returned only when `Status` is `FAILED`.
     shared_ptr<string> errorMessage_ {};
-    // The number of objects that failed to be signed, were skipped, or were terminated in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+    // The number of objects that failed to be signed, were skipped, or were terminated in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
     shared_ptr<int64_t> failedCount_ {};
-    // The HTTP status code. 200 is returned when the API call is successful.
+    // The HTTP status code. `200` is returned when the API call succeeds.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The additional information. success is returned when the API call is successful.
+    // The additional information. `success` is returned when the API call succeeds.
     shared_ptr<string> message_ {};
-    // The destination object key returned when the signing results are written to the user Bucket. This parameter is returned only when a single-file task succeeds.
+    // The destination object key returned when the signing result is written to the user\"s bucket. This parameter is returned only when a single-file task succeeds.
     shared_ptr<string> objectKey_ {};
-    // The temporary download URL returned when a Bucket task enters the CANCELED state and the JSON report is generated successfully. The report covers only the objects discovered before termination.
+    // The temporary download URL returned when a bucket task enters the `CANCELED` state and the JSON report is successfully generated. The report covers only the objects discovered before the task was terminated.
     shared_ptr<string> reportFileUrl_ {};
-    // The object key of the final standard JSON report for the Bucket task. This parameter is returned only when the Bucket task succeeds.
+    // The object key of the final standard JSON report for a bucket task. This parameter is returned only when the bucket task succeeds.
     shared_ptr<string> reportObjectKey_ {};
-    // The request ID of this OpenAPI invocation.
+    // The request ID of the OpenAPI call.
     shared_ptr<string> requestId_ {};
-    // The temporary download URL of the signed file. This parameter is returned only when Status is SUCCEEDED.
+    // The temporary download URL of the signature file. This parameter is returned only when `Status` is `SUCCEEDED`.
     shared_ptr<string> signedFileUrl_ {};
-    // The status of the task. Valid values: PROCESSING, SUCCEEDED, and FAILED.
+    // The task status. Valid values: `PROCESSING`, `SUCCEEDED`, and `FAILED`.
     shared_ptr<string> status_ {};
-    // The number of successfully signed objects in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+    // The number of successfully signed objects in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
     shared_ptr<int64_t> succeededCount_ {};
-    // Indicates whether the query call is successful. This value may still be true even if the task itself fails.
+    // Indicates whether the query call was successful. This value may still be `true` even if the task itself failed.
     shared_ptr<bool> success_ {};
-    // The ID of the C2PA signing task.
+    // The C2PA signing task ID.
     shared_ptr<string> taskId_ {};
-    // The type of the task. Valid values: FILE and BUCKET.
+    // The task type. Valid values: `FILE` and `BUCKET`.
     shared_ptr<string> taskType_ {};
-    // The total number of objects scanned by the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+    // The total number of objects scanned in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
     shared_ptr<int64_t> totalCount_ {};
   };
 
