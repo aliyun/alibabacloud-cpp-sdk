@@ -2317,7 +2317,7 @@ namespace Ecd20200930
       Models::DescribeCenterPolicyListResponse describeCenterPolicyList(const Models::DescribeCenterPolicyListRequest &request);
 
       /**
-       * @summary Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+       * @summary Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
        *
        * @param request DescribeClientEventsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2326,7 +2326,7 @@ namespace Ecd20200930
       Models::DescribeClientEventsResponse describeClientEventsWithOptions(const Models::DescribeClientEventsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+       * @summary Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
        *
        * @param request DescribeClientEventsRequest
        * @return DescribeClientEventsResponse
@@ -3706,7 +3706,7 @@ namespace Ecd20200930
       Models::DescribeSessionStatisticResponse describeSessionStatistic(const Models::DescribeSessionStatisticRequest &request);
 
       /**
-       * @summary Queries the snapshot list and details of a cloud desktop.
+       * @summary Queries a list of snapshots and snapshot details for a cloud desktop.
        *
        * @param request DescribeSnapshotsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3715,7 +3715,7 @@ namespace Ecd20200930
       Models::DescribeSnapshotsResponse describeSnapshotsWithOptions(const Models::DescribeSnapshotsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the snapshot list and details of a cloud desktop.
+       * @summary Queries a list of snapshots and snapshot details for a cloud desktop.
        *
        * @param request DescribeSnapshotsRequest
        * @return DescribeSnapshotsResponse
@@ -3842,7 +3842,7 @@ namespace Ecd20200930
       Models::DescribeUserConnectionRecordsResponse describeUserConnectionRecords(const Models::DescribeUserConnectionRecordsRequest &request);
 
       /**
-       * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+       * @summary Queries the Object Storage Service (OSS) path associated with a specified user.
        *
        * @param request DescribeUserOssPathRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3851,7 +3851,7 @@ namespace Ecd20200930
       Models::DescribeUserOssPathResponse describeUserOssPathWithOptions(const Models::DescribeUserOssPathRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+       * @summary Queries the Object Storage Service (OSS) path associated with a specified user.
        *
        * @param request DescribeUserOssPathRequest
        * @return DescribeUserOssPathResponse

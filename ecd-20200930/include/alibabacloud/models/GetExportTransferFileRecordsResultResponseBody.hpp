@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the export task is completed.
+    // Indicates whether the export task is complete.
     shared_ptr<bool> isCompleted_ {};
-    // The ID of the request.
+    // The unique identifier of the API request.
     shared_ptr<string> requestId_ {};
     // The URL of the exported result file.
     shared_ptr<string> url_ {};

@@ -288,16 +288,16 @@ namespace Models
       shared_ptr<string> creationTime_ {};
       // The creator.
       shared_ptr<string> creator_ {};
-      // The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+      // The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
       // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
       shared_ptr<string> deletionTime_ {};
-      // The description of the snapshot.
+      // The snapshot description.
       shared_ptr<string> description_ {};
       // The ID of the cloud desktop to which the snapshot belongs.
       shared_ptr<string> desktopId_ {};
       // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
-      // The status of the cloud desktop.
+      // The cloud desktop status.
       shared_ptr<string> desktopStatus_ {};
       // The status of the cloud disk to which the snapshot belongs.
       shared_ptr<string> diskStatus_ {};
@@ -305,34 +305,35 @@ namespace Models
       shared_ptr<string> envId_ {};
       // The environment type. This parameter is not publicly available.
       shared_ptr<string> envType_ {};
+      // The ID of the cloud desktop.
       shared_ptr<string> jvsId_ {};
       // The operating system type.
       shared_ptr<string> osType_ {};
-      // The progress of the snapshot creation. Unit: %.
+      // The snapshot creation progress. Unit: %.
       shared_ptr<string> progress_ {};
       // The protocol type.
       shared_ptr<string> protocolType_ {};
-      // The remaining time required to complete the snapshot creation. Unit: seconds.
+      // The remaining time required to create the snapshot. Unit: seconds.
       // 
-      // > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
+      // > If `Status` is `PROGRESSING`, a value of `-1` for `RemainTime` indicates that the remaining time is being calculated.
       shared_ptr<int32_t> remainTime_ {};
-      // The ID of the restore point.
+      // The restore point ID.
       shared_ptr<string> restorePointId_ {};
-      // The name of the restore point.
+      // The restore point name.
       shared_ptr<string> restorePointName_ {};
       // The ID of the snapshot.
       shared_ptr<string> snapshotId_ {};
-      // The name of the snapshot.
+      // The snapshot name.
       shared_ptr<string> snapshotName_ {};
-      // The creation type of the snapshot.
+      // The snapshot creation type.
       shared_ptr<string> snapshotType_ {};
       // The size of the source cloud disk. Unit: GiB.
       shared_ptr<string> sourceDiskSize_ {};
-      // The type of the source cloud disk.
+      // The source cloud disk type.
       shared_ptr<string> sourceDiskType_ {};
-      // The status of the snapshot.
+      // The snapshot status.
       shared_ptr<string> status_ {};
-      // Specifies whether cloud disk encryption is enabled.
+      // Indicates whether cloud disk encryption is enabled.
       shared_ptr<bool> volumeEncryptionEnabled_ {};
       // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
       shared_ptr<string> volumeEncryptionKey_ {};
@@ -366,9 +367,9 @@ namespace Models
   protected:
     // The token for the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The collection of snapshot information.
+    // The snapshot list.
     shared_ptr<vector<DescribeSnapshotsResponseBody::Snapshots>> snapshots_ {};
   };
 

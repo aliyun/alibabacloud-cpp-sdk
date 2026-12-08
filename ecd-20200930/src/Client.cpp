@@ -8355,7 +8355,7 @@ DescribeCenterPolicyListResponse Client::describeCenterPolicyList(const Describe
 }
 
 /**
- * @summary Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+ * @summary Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
  *
  * @param request DescribeClientEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8450,7 +8450,7 @@ DescribeClientEventsResponse Client::describeClientEventsWithOptions(const Descr
 }
 
 /**
- * @summary Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+ * @summary Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
  *
  * @param request DescribeClientEventsRequest
  * @return DescribeClientEventsResponse
@@ -13389,7 +13389,7 @@ DescribeSessionStatisticResponse Client::describeSessionStatistic(const Describe
 }
 
 /**
- * @summary Queries the snapshot list and details of a cloud desktop.
+ * @summary Queries a list of snapshots and snapshot details for a cloud desktop.
  *
  * @param request DescribeSnapshotsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13472,7 +13472,7 @@ DescribeSnapshotsResponse Client::describeSnapshotsWithOptions(const DescribeSna
 }
 
 /**
- * @summary Queries the snapshot list and details of a cloud desktop.
+ * @summary Queries a list of snapshots and snapshot details for a cloud desktop.
  *
  * @param request DescribeSnapshotsRequest
  * @return DescribeSnapshotsResponse
@@ -13949,7 +13949,7 @@ DescribeUserConnectionRecordsResponse Client::describeUserConnectionRecords(cons
 }
 
 /**
- * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+ * @summary Queries the Object Storage Service (OSS) path associated with a specified user.
  *
  * @param request DescribeUserOssPathRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13980,7 +13980,7 @@ DescribeUserOssPathResponse Client::describeUserOssPathWithOptions(const Describ
 }
 
 /**
- * @summary Queries the Object Storage Service (OSS) paths associated with a specified user.
+ * @summary Queries the Object Storage Service (OSS) path associated with a specified user.
  *
  * @param request DescribeUserOssPathRequest
  * @return DescribeUserOssPathResponse

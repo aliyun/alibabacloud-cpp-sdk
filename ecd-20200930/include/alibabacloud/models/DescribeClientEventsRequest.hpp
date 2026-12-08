@@ -191,41 +191,43 @@ namespace Models
 
 
   protected:
-    // The cloud computer ID. If this parameter is not specified, all cloud computers in the region are queried.
+    // The cloud desktop ID. If you do not specify this parameter, all cloud desktops in the region are queried.
     shared_ptr<string> desktopId_ {};
-    // The IP address of the cloud computer. If this parameter is not specified, events of all cloud computers in the region are queried.
+    // The IP address of the cloud desktop. If you do not specify this parameter, the events of all cloud desktops in the region are queried.
     shared_ptr<string> desktopIp_ {};
-    // The name of the cloud computer.
+    // The name of the cloud desktop.
     shared_ptr<string> desktopName_ {};
-    // > This parameter is not publicly available.
+    // > This parameter is unavailable.
     shared_ptr<string> directoryId_ {};
-    // The end time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC+0. If this parameter is not specified, the current time is used.
+    // The end time. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. If you do not specify this parameter, the current time is used.    
+    // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
     shared_ptr<string> endTime_ {};
-    // The logon user information, which is a Resource Access Management (RAM) user ID or AD username. If this parameter is not specified, events of all users in the region are queried.
+    // The logon user information, which is the Resource Access Management (RAM) user ID or the AD username. If you do not specify this parameter, the events of all users in the region are queried.
     shared_ptr<string> endUserId_ {};
     // The list of end user IDs.
     shared_ptr<vector<string>> endUserIds_ {};
-    // The event type to query. If EventTypes is not empty, the EventTypes combination is used as the query filter condition. If both EventTypes and EventType are empty, all events are queried.
+    // The event type to query. If EventTypes is not empty, the combination of EventTypes is used as the query filter condition. If both EventTypes and EventType are empty, all events are queried.
     shared_ptr<string> eventType_ {};
-    // The combination of event types to query. You can specify multiple event types. The query results include all events of the specified types.
+    // The combination of event types to query. You can specify multiple event types. The query result includes all events of the specified types.
     shared_ptr<vector<string>> eventTypes_ {};
     // Specifies whether to include terminal information in the response.
     shared_ptr<bool> fillHardwareInfo_ {};
-    // The language type of the returned information.
+    // The language of the response.
     shared_ptr<string> language_ {};
-    // The number of entries per page for a paged query. Default value: 100.
+    // The number of entries to return per page in a paging query. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+    // The pagination token. Set the value to the NextToken value returned in the last API call.
     shared_ptr<string> nextToken_ {};
-    // The ID of the office network to which the cloud computer belongs. If this parameter is not specified, user events in all office networks in the region are queried.
+    // The ID of the office network to which the cloud desktop belongs. If you do not specify this parameter, the user events in all office networks in the region are queried.
     shared_ptr<string> officeSiteId_ {};
     // The name of the office network.
     shared_ptr<string> officeSiteName_ {};
-    // The region ID. You can call [DescribeRegions](~~DescribeRegions~~) to query the regions supported by Elastic Desktop Service.
+    // The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by Elastic Desktop Service.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The start time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC+0. If this parameter is not specified, events are queried backward from the time specified by `EndTime`.
+    // The start time. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. If you do not specify this parameter, the system queries events backward from the time specified by `EndTime`.   
+    // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
     shared_ptr<string> startTime_ {};
   };
 

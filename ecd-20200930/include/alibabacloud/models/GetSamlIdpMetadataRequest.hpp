@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the office network for which to query the SAML IdP metadata.
+    // The ID of the office network for which you want to query the SAML IdP metadata.
     shared_ptr<string> directoryId_ {};
     // The region ID.
     // 

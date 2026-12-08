@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The Object Storage Service (OSS) path created for the user.
     shared_ptr<string> ossPath_ {};
-    // The unique identifier of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

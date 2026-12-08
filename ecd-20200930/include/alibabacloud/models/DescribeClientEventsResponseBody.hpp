@@ -42,6 +42,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AliUid, aliUid_);
         DARABONBA_PTR_TO_JSON(BytesReceived, bytesReceived_);
         DARABONBA_PTR_TO_JSON(BytesSend, bytesSend_);
+        DARABONBA_PTR_TO_JSON(City, city_);
+        DARABONBA_PTR_TO_JSON(CityEn, cityEn_);
         DARABONBA_PTR_TO_JSON(ClientIp, clientIp_);
         DARABONBA_PTR_TO_JSON(ClientOS, clientOS_);
         DARABONBA_PTR_TO_JSON(ClientVersion, clientVersion_);
@@ -68,6 +70,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AliUid, aliUid_);
         DARABONBA_PTR_FROM_JSON(BytesReceived, bytesReceived_);
         DARABONBA_PTR_FROM_JSON(BytesSend, bytesSend_);
+        DARABONBA_PTR_FROM_JSON(City, city_);
+        DARABONBA_PTR_FROM_JSON(CityEn, cityEn_);
         DARABONBA_PTR_FROM_JSON(ClientIp, clientIp_);
         DARABONBA_PTR_FROM_JSON(ClientOS, clientOS_);
         DARABONBA_PTR_FROM_JSON(ClientVersion, clientVersion_);
@@ -148,7 +152,7 @@ namespace Models
 
 
       protected:
-        // The terminal device model.
+        // The terminal device type.
         shared_ptr<string> model_ {};
         // The terminal type.
         shared_ptr<string> productName_ {};
@@ -157,11 +161,11 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->aliUid_ == nullptr
-        && this->bytesReceived_ == nullptr && this->bytesSend_ == nullptr && this->clientIp_ == nullptr && this->clientOS_ == nullptr && this->clientVersion_ == nullptr
-        && this->description_ == nullptr && this->desktopGroupId_ == nullptr && this->desktopGroupName_ == nullptr && this->desktopId_ == nullptr && this->desktopIp_ == nullptr
-        && this->desktopName_ == nullptr && this->directoryId_ == nullptr && this->directoryType_ == nullptr && this->endUserId_ == nullptr && this->eventId_ == nullptr
-        && this->eventTime_ == nullptr && this->eventType_ == nullptr && this->officeSiteId_ == nullptr && this->officeSiteName_ == nullptr && this->officeSiteType_ == nullptr
-        && this->regionId_ == nullptr && this->status_ == nullptr && this->terminalInfo_ == nullptr; };
+        && this->bytesReceived_ == nullptr && this->bytesSend_ == nullptr && this->city_ == nullptr && this->cityEn_ == nullptr && this->clientIp_ == nullptr
+        && this->clientOS_ == nullptr && this->clientVersion_ == nullptr && this->description_ == nullptr && this->desktopGroupId_ == nullptr && this->desktopGroupName_ == nullptr
+        && this->desktopId_ == nullptr && this->desktopIp_ == nullptr && this->desktopName_ == nullptr && this->directoryId_ == nullptr && this->directoryType_ == nullptr
+        && this->endUserId_ == nullptr && this->eventId_ == nullptr && this->eventTime_ == nullptr && this->eventType_ == nullptr && this->officeSiteId_ == nullptr
+        && this->officeSiteName_ == nullptr && this->officeSiteType_ == nullptr && this->regionId_ == nullptr && this->status_ == nullptr && this->terminalInfo_ == nullptr; };
       // aliUid Field Functions 
       bool hasAliUid() const { return this->aliUid_ != nullptr;};
       void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -181,6 +185,20 @@ namespace Models
       void deleteBytesSend() { this->bytesSend_ = nullptr;};
       inline string getBytesSend() const { DARABONBA_PTR_GET_DEFAULT(bytesSend_, "") };
       inline Events& setBytesSend(string bytesSend) { DARABONBA_PTR_SET_VALUE(bytesSend_, bytesSend) };
+
+
+      // city Field Functions 
+      bool hasCity() const { return this->city_ != nullptr;};
+      void deleteCity() { this->city_ = nullptr;};
+      inline string getCity() const { DARABONBA_PTR_GET_DEFAULT(city_, "") };
+      inline Events& setCity(string city) { DARABONBA_PTR_SET_VALUE(city_, city) };
+
+
+      // cityEn Field Functions 
+      bool hasCityEn() const { return this->cityEn_ != nullptr;};
+      void deleteCityEn() { this->cityEn_ = nullptr;};
+      inline string getCityEn() const { DARABONBA_PTR_GET_DEFAULT(cityEn_, "") };
+      inline Events& setCityEn(string cityEn) { DARABONBA_PTR_SET_VALUE(cityEn_, cityEn) };
 
 
       // clientIp Field Functions 
@@ -333,12 +351,16 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account associated with the event.
+      // The information about the Alibaba Cloud account associated with the event.
       shared_ptr<string> aliUid_ {};
-      // The number of bytes received. Unit: bytes.
+      // The number of received bytes. Unit: bytes.
       shared_ptr<string> bytesReceived_ {};
-      // The number of bytes sent. Unit: bytes.
+      // The number of sent bytes. Unit: bytes.
       shared_ptr<string> bytesSend_ {};
+      // The Chinese name of the city to which the client IP address belongs.
+      shared_ptr<string> city_ {};
+      // The English name of the city to which the client IP address belongs.
+      shared_ptr<string> cityEn_ {};
       // The client IP address.
       shared_ptr<string> clientIp_ {};
       // The client operating system.
@@ -347,29 +369,29 @@ namespace Models
       shared_ptr<string> clientVersion_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The cloud computer pool ID.
+      // The ID of the cloud desktop group.
       shared_ptr<string> desktopGroupId_ {};
-      // The cloud computer pool name.
+      // The name of the cloud desktop group.
       shared_ptr<string> desktopGroupName_ {};
-      // The cloud computer ID.
+      // The ID of the cloud desktop.
       shared_ptr<string> desktopId_ {};
-      // The IP address of the cloud computer.
+      // The IP address of the cloud desktop.
       shared_ptr<string> desktopIp_ {};
-      // The name of the cloud computer.
+      // The name of the cloud desktop.
       shared_ptr<string> desktopName_ {};
-      // The directory ID to which the cloud computer belongs.
+      // The ID of the directory to which the cloud desktop belongs.
       shared_ptr<string> directoryId_ {};
       // The directory type.
       shared_ptr<string> directoryType_ {};
-      // The logon user information, which is a Resource Access Management (RAM) user ID or AD username.
+      // The logon user information, which is the Resource Access Management (RAM) user ID or the Active Directory (AD) username.
       shared_ptr<string> endUserId_ {};
       // The event ID.
       shared_ptr<string> eventId_ {};
-      // The time when the event occurred. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+      // The time when the event occurred. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> eventTime_ {};
       // The event type.
       shared_ptr<string> eventType_ {};
-      // The ID of the office network to which the cloud computer belongs.
+      // The ID of the office network to which the cloud desktop belongs.
       shared_ptr<string> officeSiteId_ {};
       // The name of the office network.
       shared_ptr<string> officeSiteName_ {};
@@ -377,8 +399,8 @@ namespace Models
       shared_ptr<string> officeSiteType_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The status of the event action. This field typically appears in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
-      // - 200: success.
+      // The status of the event action. This field is generally included in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
+      // - 200: Success.
       // - A failure message, such as FailedToGetConnectionTicket.
       shared_ptr<string> status_ {};
       // The terminal information.
@@ -420,11 +442,11 @@ namespace Models
   protected:
     // The user events.
     shared_ptr<vector<DescribeClientEventsResponseBody::Events>> events_ {};
-    // The pagination token for the next query. If NextToken is empty, no more results exist.
+    // The token used to start the next query. An empty NextToken indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int32_t> totalCount_ {};
   };
 
