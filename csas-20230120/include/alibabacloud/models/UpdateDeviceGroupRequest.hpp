@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The description of the device label. Set this parameter to an empty string to clear the description. The description can contain letters, digits, Chinese characters, spaces, periods (.), underscores (_), and hyphens (-).
+    // The description of the device tag. If you pass an empty string, the description is cleared. The description can contain Chinese characters, uppercase and lowercase letters, digits, spaces, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> description_ {};
-    // The ID of the device label.
+    // The ID of the device tag.
     shared_ptr<string> deviceGroupId_ {};
     // The operator of the dynamic device group rule.
     shared_ptr<string> dynamicOperator_ {};
-    // The matching rule of the dynamic device label.
+    // The matching rule for the dynamic device tag.
     shared_ptr<Rule> dynamicRule_ {};
-    // The name of the device label. The name must be 1 to 128 characters in length and can contain letters, digits, Chinese characters, periods (.), underscores (_), and hyphens (-). Spaces are not supported.
+    // The name of the device tag. The name must be 1 to 128 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). Spaces are not supported.
     shared_ptr<string> name_ {};
   };
 

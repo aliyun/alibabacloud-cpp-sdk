@@ -68,7 +68,7 @@ namespace Models
 
 
     protected:
-      // The SASE user ID. You can call ListUsers to query the user ID.
+      // The SASE user ID. You can call ListUsers to query the ID.
       // 
       // This parameter is required.
       shared_ptr<string> userId_ {};
@@ -78,6 +78,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const ReportObjects& obj) { 
         DARABONBA_PTR_TO_JSON(ApplicationId, applicationId_);
+        DARABONBA_PTR_TO_JSON(ChannelId, channelId_);
         DARABONBA_PTR_TO_JSON(DevType, devType_);
         DARABONBA_PTR_TO_JSON(DeviceType, deviceType_);
         DARABONBA_PTR_TO_JSON(FileMd5, fileMd5_);
@@ -87,6 +88,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, ReportObjects& obj) { 
         DARABONBA_PTR_FROM_JSON(ApplicationId, applicationId_);
+        DARABONBA_PTR_FROM_JSON(ChannelId, channelId_);
         DARABONBA_PTR_FROM_JSON(DevType, devType_);
         DARABONBA_PTR_FROM_JSON(DeviceType, deviceType_);
         DARABONBA_PTR_FROM_JSON(FileMd5, fileMd5_);
@@ -106,13 +108,20 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->applicationId_ == nullptr
-        && this->devType_ == nullptr && this->deviceType_ == nullptr && this->fileMd5_ == nullptr && this->reportDomain_ == nullptr && this->scope_ == nullptr
-        && this->softwareId_ == nullptr; };
+        && this->channelId_ == nullptr && this->devType_ == nullptr && this->deviceType_ == nullptr && this->fileMd5_ == nullptr && this->reportDomain_ == nullptr
+        && this->scope_ == nullptr && this->softwareId_ == nullptr; };
       // applicationId Field Functions 
       bool hasApplicationId() const { return this->applicationId_ != nullptr;};
       void deleteApplicationId() { this->applicationId_ = nullptr;};
       inline string getApplicationId() const { DARABONBA_PTR_GET_DEFAULT(applicationId_, "") };
       inline ReportObjects& setApplicationId(string applicationId) { DARABONBA_PTR_SET_VALUE(applicationId_, applicationId) };
+
+
+      // channelId Field Functions 
+      bool hasChannelId() const { return this->channelId_ != nullptr;};
+      void deleteChannelId() { this->channelId_ = nullptr;};
+      inline string getChannelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
+      inline ReportObjects& setChannelId(string channelId) { DARABONBA_PTR_SET_VALUE(channelId_, channelId) };
 
 
       // devType Field Functions 
@@ -158,21 +167,23 @@ namespace Models
 
 
     protected:
-      // The ID of the private access application. This parameter is required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the application ID.
+      // The private network application ID. Required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the ID.
       shared_ptr<string> applicationId_ {};
-      // The operating system of the endpoint. This parameter is required when PolicyType is set to PeripheralBlock. Valid values:
+      // The full outbound file transfer channel ID. Required when PolicyType is set to DlpSend and Scope is set to FileChannel or Channel. Retain the full built-in or custom channel ID.
+      shared_ptr<string> channelId_ {};
+      // The endpoint operating system. Required when PolicyType is set to PeripheralBlock. Valid values:
       // * windows: Windows
       // * macOS: macOS
       shared_ptr<string> devType_ {};
-      // The peripheral channel. This parameter is required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.
+      // The peripheral channel. Required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.
       shared_ptr<string> deviceType_ {};
-      // The MD5 hash of the file. This parameter is required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is not case-sensitive.
+      // The MD5 hash of the file. Required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is case-insensitive.
       shared_ptr<string> fileMd5_ {};
-      // The domain name to be reported. This parameter is required when PolicyType is set to DomainWhitelist or DomainBlacklist. Regular domain names and wildcard domain names starting with *. are supported. Protocols, ports, and paths are not supported.
+      // The report domain name. Required when PolicyType is set to DomainWhitelist or DomainBlacklist. Supports regular domain names or wildcard domain names starting with *. Protocols, ports, and paths are not supported.
       shared_ptr<string> reportDomain_ {};
-      // The reporting granularity for peripherals. This parameter is required when PolicyType is set to PeripheralBlock. Only Channel is supported, which indicates reporting by peripheral channel.
+      // The report granularity for peripheral devices. Required when PolicyType is set to PeripheralBlock. Currently, only Channel is supported, which indicates reporting by peripheral channel.
       shared_ptr<string> scope_ {};
-      // The ID of the blocked software. This parameter is required when PolicyType is set to SoftwareBlock.
+      // The blocked software ID. Required when PolicyType is set to SoftwareBlock.
       shared_ptr<string> softwareId_ {};
     };
 
@@ -225,15 +236,15 @@ namespace Models
 
 
   protected:
-    // The expiration time of the report, which is a UNIX timestamp in seconds. This parameter is required when ValidityType is set to FixedTime or is not specified, and the value must be later than the current time. When ValidityType is set to Permanent, do not specify this parameter or set it to 0.
+    // The report expiration time. It is a UNIX timestamp in seconds. Required when ValidityType is set to FixedTime or not specified, and must be later than the current time. Do not specify this parameter or set it to 0 when ValidityType is set to Permanent.
     shared_ptr<int64_t> endTimestamp_ {};
-    // The policy type. Valid values:
+    // The report policy type. Valid values:
     // * PrivateAccessBlock: private network access
     // * DomainWhitelist: domain name whitelist
     // * DomainBlacklist: domain name blacklist
     // * SoftwareBlock: software blocking
     // * DlpSend: outbound file transfer
-    // * PeripheralBlock: peripheral control
+    // * PeripheralBlock: peripheral device control
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
@@ -241,17 +252,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> reason_ {};
-    // The list of report objects in flat serialization format. You can specify 1 to 100 report objects of the same policy type. The object fields must match the policy type.
+    // The list of report objects in flat serialization format. Supports 1 to 100 report objects of the same policy type. The object fields must match the PolicyType.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateBackendReportRequest::ReportObjects>> reportObjects_ {};
-    // The list of target users in flat serialization format. You can specify 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.
+    // The list of reported users in flat serialization format. Supports 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateBackendReportRequest::Targets>> targets_ {};
-    // The validity type. If you do not specify this parameter, the default value is FixedTime. Valid values:
-    // * FixedTime: The exemption expires at the specified time.
-    // * Permanent: The exemption is permanently valid.
+    // The validity duration type. If not specified, the default value is FixedTime. Valid values:
+    // * FixedTime: expires at a specified time
+    // * Permanent: valid permanently
     shared_ptr<string> validityType_ {};
   };
 

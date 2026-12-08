@@ -96,11 +96,11 @@ namespace Models
     protected:
       // The time when the record was created. The time is in RFC 3339 format and includes time zone information.
       shared_ptr<string> createTime_ {};
-      // The ID of the identifier record, returned as a decimal string. You can use the ID to query or remove the record.
+      // The ID of the identifier record, returned as a decimal string. You can use this ID to query or remove the record.
       shared_ptr<string> identifierId_ {};
       // The identifier type. MAC indicates the MAC address of the network interface controller (NIC), SystemSN indicates the system serial number, and BIOSSN indicates the BIOS serial number.
       shared_ptr<string> identifierType_ {};
-      // The identifier value in the record. MAC addresses are in the lowercase colon-separated format. System serial numbers and BIOS serial numbers are returned as recorded.
+      // The identifier value in the record. MAC addresses use the lowercase colon-separated format. System serial numbers and BIOS serial numbers return the recorded values.
       shared_ptr<string> identifierValue_ {};
     };
 
@@ -148,9 +148,9 @@ namespace Models
     shared_ptr<vector<ListDeviceBelongIdentifiersResponseBody::Identifiers>> identifiers_ {};
     // A reserved pagination field. No valid value is returned in the current version.
     shared_ptr<int32_t> maxResults_ {};
-    // A reserved pagination cursor. No valid value is returned in the current version.
+    // A reserved pagination token. No valid value is returned in the current version.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The request ID. You can use this ID to locate the call.
     shared_ptr<string> requestId_ {};
     // The total number of records that match the filter conditions for the current tenant.
     shared_ptr<int64_t> totalCount_ {};

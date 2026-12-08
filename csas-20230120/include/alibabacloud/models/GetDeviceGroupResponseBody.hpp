@@ -139,14 +139,14 @@ namespace Models
       // The matching rule for the dynamic device group.
       shared_ptr<Rule> dynamicRule_ {};
       // The type of the device group. Valid values:
-      // - **static**: A static device group. Members are terminal devices that are manually added.
+      // - **static**: A static device group. Its members are terminal devices that are manually added.
       // - **dynamic**: A dynamic device group.
       shared_ptr<string> groupType_ {};
       // Indicates whether the device group is a built-in system device group. Valid values:
       // - **true**: The device group is a built-in system device group.
       // - **false**: The device group is a custom device group.
       shared_ptr<string> isDefault_ {};
-      // The IDs of the devices associated with the device group.
+      // The IDs of the terminal devices associated with the device group.
       shared_ptr<vector<string>> matchDevTags_ {};
       // The name of the device group.
       shared_ptr<string> name_ {};

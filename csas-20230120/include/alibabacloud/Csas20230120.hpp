@@ -21,7 +21,7 @@ namespace Csas20230120
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+       * @summary Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
        *
        * @param request AddDeviceBelongIdentifiersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Csas20230120
       Models::AddDeviceBelongIdentifiersResponse addDeviceBelongIdentifiersWithOptions(const Models::AddDeviceBelongIdentifiersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+       * @summary Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
        *
        * @param request AddDeviceBelongIdentifiersRequest
        * @return AddDeviceBelongIdentifiersResponse
@@ -453,7 +453,7 @@ namespace Csas20230120
       Models::CreatePADiagnosisTaskResponse createPADiagnosisTask(const Models::CreatePADiagnosisTaskRequest &request);
 
       /**
-       * @summary Creates a private access application within the current Alibaba Cloud account.
+       * @summary Creates a private access application under the current Alibaba Cloud account.
        *
        * @description By default, you can create up to 500 private access applications.
        *
@@ -464,7 +464,7 @@ namespace Csas20230120
       Models::CreatePrivateAccessApplicationResponse createPrivateAccessApplicationWithOptions(const Models::CreatePrivateAccessApplicationRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a private access application within the current Alibaba Cloud account.
+       * @summary Creates a private access application under the current Alibaba Cloud account.
        *
        * @description By default, you can create up to 500 private access applications.
        *
@@ -1685,7 +1685,7 @@ namespace Csas20230120
       Models::GetPADiagnosisTaskResponse getPADiagnosisTask(const Models::GetPADiagnosisTaskRequest &request);
 
       /**
-       * @summary Queries the details of a private access application within the current Alibaba Cloud account.
+       * @summary Queries the details of a private access application under the current Alibaba Cloud account.
        *
        * @param request GetPrivateAccessApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1694,7 +1694,7 @@ namespace Csas20230120
       Models::GetPrivateAccessApplicationResponse getPrivateAccessApplicationWithOptions(const Models::GetPrivateAccessApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a private access application within the current Alibaba Cloud account.
+       * @summary Queries the details of a private access application under the current Alibaba Cloud account.
        *
        * @param request GetPrivateAccessApplicationRequest
        * @return GetPrivateAccessApplicationResponse
@@ -2148,7 +2148,7 @@ namespace Csas20230120
       Models::ListConnectorsResponse listConnectors(const Models::ListConnectorsRequest &request);
 
       /**
-       * @summary Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+       * @summary Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
        *
        * @param request ListDeviceBelongIdentifiersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2157,7 +2157,7 @@ namespace Csas20230120
       Models::ListDeviceBelongIdentifiersResponse listDeviceBelongIdentifiersWithOptions(const Models::ListDeviceBelongIdentifiersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+       * @summary Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
        *
        * @param request ListDeviceBelongIdentifiersRequest
        * @return ListDeviceBelongIdentifiersResponse
@@ -2616,7 +2616,7 @@ namespace Csas20230120
       Models::ListPrivateAccessApplicationL7SwitchesResponse listPrivateAccessApplicationL7Switches(const Models::ListPrivateAccessApplicationL7SwitchesRequest &request);
 
       /**
-       * @summary Queries the information about all private access applications under the current Alibaba Cloud account.
+       * @summary Queries the details of all private access applications within the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2625,7 +2625,7 @@ namespace Csas20230120
       Models::ListPrivateAccessApplicationsResponse listPrivateAccessApplicationsWithOptions(const Models::ListPrivateAccessApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about all private access applications under the current Alibaba Cloud account.
+       * @summary Queries the details of all private access applications within the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessApplicationsRequest
        * @return ListPrivateAccessApplicationsResponse
@@ -3532,7 +3532,7 @@ namespace Csas20230120
       Models::UpdateConnectorClientResponse updateConnectorClient(const Models::UpdateConnectorClientRequest &request);
 
       /**
-       * @summary Updates a device label.
+       * @summary Updates a device tag.
        *
        * @param tmpReq UpdateDeviceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3541,7 +3541,7 @@ namespace Csas20230120
       Models::UpdateDeviceGroupResponse updateDeviceGroupWithOptions(const Models::UpdateDeviceGroupRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a device label.
+       * @summary Updates a device tag.
        *
        * @param request UpdateDeviceGroupRequest
        * @return UpdateDeviceGroupResponse

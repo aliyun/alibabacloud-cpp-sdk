@@ -27,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(L7ProxyDomainCustom, l7ProxyDomainCustom_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(PortRanges, portRanges_);
+      DARABONBA_PTR_TO_JSON(PortalDisplay, portalDisplayShrink_);
       DARABONBA_PTR_TO_JSON(Protocol, protocol_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(TagIds, tagIds_);
@@ -45,6 +46,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(L7ProxyDomainCustom, l7ProxyDomainCustom_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(PortRanges, portRanges_);
+      DARABONBA_PTR_FROM_JSON(PortalDisplay, portalDisplayShrink_);
       DARABONBA_PTR_FROM_JSON(Protocol, protocol_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(TagIds, tagIds_);
@@ -112,7 +114,8 @@ namespace Models
     virtual bool empty() const override { return this->addressGroups_ == nullptr
         && this->addresses_ == nullptr && this->browserAccessStatus_ == nullptr && this->configMode_ == nullptr && this->description_ == nullptr && this->healthCheckConfigShrink_ == nullptr
         && this->healthCheckMode_ == nullptr && this->l7ConfigShrink_ == nullptr && this->l7ProxyDomainAutomaticPrefix_ == nullptr && this->l7ProxyDomainCustom_ == nullptr && this->name_ == nullptr
-        && this->portRanges_ == nullptr && this->protocol_ == nullptr && this->status_ == nullptr && this->tagIds_ == nullptr && this->unauthorizedAccessConfigShrink_ == nullptr; };
+        && this->portRanges_ == nullptr && this->portalDisplayShrink_ == nullptr && this->protocol_ == nullptr && this->status_ == nullptr && this->tagIds_ == nullptr
+        && this->unauthorizedAccessConfigShrink_ == nullptr; };
     // addressGroups Field Functions 
     bool hasAddressGroups() const { return this->addressGroups_ != nullptr;};
     void deleteAddressGroups() { this->addressGroups_ = nullptr;};
@@ -203,6 +206,13 @@ namespace Models
     inline CreatePrivateAccessApplicationShrinkRequest& setPortRanges(vector<CreatePrivateAccessApplicationShrinkRequest::PortRanges> && portRanges) { DARABONBA_PTR_SET_RVALUE(portRanges_, portRanges) };
 
 
+    // portalDisplayShrink Field Functions 
+    bool hasPortalDisplayShrink() const { return this->portalDisplayShrink_ != nullptr;};
+    void deletePortalDisplayShrink() { this->portalDisplayShrink_ = nullptr;};
+    inline string getPortalDisplayShrink() const { DARABONBA_PTR_GET_DEFAULT(portalDisplayShrink_, "") };
+    inline CreatePrivateAccessApplicationShrinkRequest& setPortalDisplayShrink(string portalDisplayShrink) { DARABONBA_PTR_SET_VALUE(portalDisplayShrink_, portalDisplayShrink) };
+
+
     // protocol Field Functions 
     bool hasProtocol() const { return this->protocol_ != nullptr;};
     void deleteProtocol() { this->protocol_ = nullptr;};
@@ -234,26 +244,26 @@ namespace Models
 
 
   protected:
-    // The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.
+    // The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.
     shared_ptr<vector<AddressGroup>> addressGroups_ {};
     // The collection of private access application addresses. You can enter up to 1,000 private access application addresses.
     shared_ptr<vector<string>> addresses_ {};
-    // The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: **Disabled**. Valid values:
+    // The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: **Disabled**. Valid values:
     // - **Enabled**: enabled.
     // - **Disabled**: disabled.
     shared_ptr<string> browserAccessStatus_ {};
     // The configuration mode. Valid values:
-    // * Empty string: default mode.
-    // * Precise: precise mode.
+    // * Empty string: the default mode.
+    // * Precise: the precise mode.
     shared_ptr<string> configMode_ {};
     // The description of the private access application. The description must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), and spaces.
     shared_ptr<string> description_ {};
-    // The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.
+    // The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.
     shared_ptr<string> healthCheckConfigShrink_ {};
     // The health check mode. Valid values:
-    // * OnAccess: checks upon access without proactive probing.
-    // * Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-    // If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
+    // * OnAccess: Checks upon access without proactive probing.
+    // * Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+    // If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.
     shared_ptr<string> healthCheckMode_ {};
     // The application configuration in browser access mode.
     shared_ptr<string> l7ConfigShrink_ {};
@@ -267,6 +277,8 @@ namespace Models
     shared_ptr<string> name_ {};
     // The collection of port ranges for the private access application. You can enter up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
     shared_ptr<vector<CreatePrivateAccessApplicationShrinkRequest::PortRanges>> portRanges_ {};
+    // The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+    shared_ptr<string> portalDisplayShrink_ {};
     // The protocol of the private access application. Valid values:
     // - **All**: all protocols.
     // - **TCP**

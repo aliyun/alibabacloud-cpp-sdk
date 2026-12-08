@@ -32,6 +32,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ModifyType, modifyType_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(PortRanges, portRanges_);
+      DARABONBA_PTR_TO_JSON(PortalDisplay, portalDisplay_);
       DARABONBA_PTR_TO_JSON(Protocol, protocol_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(TagIds, tagIds_);
@@ -52,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ModifyType, modifyType_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(PortRanges, portRanges_);
+      DARABONBA_PTR_FROM_JSON(PortalDisplay, portalDisplay_);
       DARABONBA_PTR_FROM_JSON(Protocol, protocol_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(TagIds, tagIds_);
@@ -68,6 +70,61 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class PortalDisplay : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const PortalDisplay& obj) { 
+        DARABONBA_PTR_TO_JSON(Client, client_);
+        DARABONBA_PTR_TO_JSON(Mobile, mobile_);
+        DARABONBA_PTR_TO_JSON(Web, web_);
+      };
+      friend void from_json(const Darabonba::Json& j, PortalDisplay& obj) { 
+        DARABONBA_PTR_FROM_JSON(Client, client_);
+        DARABONBA_PTR_FROM_JSON(Mobile, mobile_);
+        DARABONBA_PTR_FROM_JSON(Web, web_);
+      };
+      PortalDisplay() = default ;
+      PortalDisplay(const PortalDisplay &) = default ;
+      PortalDisplay(PortalDisplay &&) = default ;
+      PortalDisplay(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~PortalDisplay() = default ;
+      PortalDisplay& operator=(const PortalDisplay &) = default ;
+      PortalDisplay& operator=(PortalDisplay &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->client_ == nullptr
+        && this->mobile_ == nullptr && this->web_ == nullptr; };
+      // client Field Functions 
+      bool hasClient() const { return this->client_ != nullptr;};
+      void deleteClient() { this->client_ = nullptr;};
+      inline bool getClient() const { DARABONBA_PTR_GET_DEFAULT(client_, false) };
+      inline PortalDisplay& setClient(bool client) { DARABONBA_PTR_SET_VALUE(client_, client) };
+
+
+      // mobile Field Functions 
+      bool hasMobile() const { return this->mobile_ != nullptr;};
+      void deleteMobile() { this->mobile_ = nullptr;};
+      inline bool getMobile() const { DARABONBA_PTR_GET_DEFAULT(mobile_, false) };
+      inline PortalDisplay& setMobile(bool mobile) { DARABONBA_PTR_SET_VALUE(mobile_, mobile) };
+
+
+      // web Field Functions 
+      bool hasWeb() const { return this->web_ != nullptr;};
+      void deleteWeb() { this->web_ = nullptr;};
+      inline bool getWeb() const { DARABONBA_PTR_GET_DEFAULT(web_, false) };
+      inline PortalDisplay& setWeb(bool web) { DARABONBA_PTR_SET_VALUE(web_, web) };
+
+
+    protected:
+      // Specifies whether to display the application on the desktop client portal.
+      shared_ptr<bool> client_ {};
+      // Specifies whether to display the application on the mobile client portal.
+      shared_ptr<bool> mobile_ {};
+      // Specifies whether to display the application on the web portal.
+      shared_ptr<bool> web_ {};
+    };
+
     class PortRanges : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const PortRanges& obj) { 
@@ -115,8 +172,8 @@ namespace Models
     virtual bool empty() const override { return this->addressGroups_ == nullptr
         && this->addresses_ == nullptr && this->applicationId_ == nullptr && this->configMode_ == nullptr && this->description_ == nullptr && this->healthCheckConfig_ == nullptr
         && this->healthCheckMode_ == nullptr && this->l7Config_ == nullptr && this->l7ProxyDomainAutomaticPrefix_ == nullptr && this->l7ProxyDomainCustom_ == nullptr && this->l7ProxyDomainPrivate_ == nullptr
-        && this->modifyType_ == nullptr && this->name_ == nullptr && this->portRanges_ == nullptr && this->protocol_ == nullptr && this->status_ == nullptr
-        && this->tagIds_ == nullptr && this->unauthorizedAccessConfig_ == nullptr; };
+        && this->modifyType_ == nullptr && this->name_ == nullptr && this->portRanges_ == nullptr && this->portalDisplay_ == nullptr && this->protocol_ == nullptr
+        && this->status_ == nullptr && this->tagIds_ == nullptr && this->unauthorizedAccessConfig_ == nullptr; };
     // addressGroups Field Functions 
     bool hasAddressGroups() const { return this->addressGroups_ != nullptr;};
     void deleteAddressGroups() { this->addressGroups_ = nullptr;};
@@ -225,6 +282,15 @@ namespace Models
     inline UpdatePrivateAccessApplicationRequest& setPortRanges(vector<UpdatePrivateAccessApplicationRequest::PortRanges> && portRanges) { DARABONBA_PTR_SET_RVALUE(portRanges_, portRanges) };
 
 
+    // portalDisplay Field Functions 
+    bool hasPortalDisplay() const { return this->portalDisplay_ != nullptr;};
+    void deletePortalDisplay() { this->portalDisplay_ = nullptr;};
+    inline const UpdatePrivateAccessApplicationRequest::PortalDisplay & getPortalDisplay() const { DARABONBA_PTR_GET_CONST(portalDisplay_, UpdatePrivateAccessApplicationRequest::PortalDisplay) };
+    inline UpdatePrivateAccessApplicationRequest::PortalDisplay getPortalDisplay() { DARABONBA_PTR_GET(portalDisplay_, UpdatePrivateAccessApplicationRequest::PortalDisplay) };
+    inline UpdatePrivateAccessApplicationRequest& setPortalDisplay(const UpdatePrivateAccessApplicationRequest::PortalDisplay & portalDisplay) { DARABONBA_PTR_SET_VALUE(portalDisplay_, portalDisplay) };
+    inline UpdatePrivateAccessApplicationRequest& setPortalDisplay(UpdatePrivateAccessApplicationRequest::PortalDisplay && portalDisplay) { DARABONBA_PTR_SET_RVALUE(portalDisplay_, portalDisplay) };
+
+
     // protocol Field Functions 
     bool hasProtocol() const { return this->protocol_ != nullptr;};
     void deleteProtocol() { this->protocol_ = nullptr;};
@@ -262,49 +328,51 @@ namespace Models
     shared_ptr<vector<AddressGroup>> addressGroups_ {};
     // The addresses of the private access application. You can specify up to 1,000 addresses.
     shared_ptr<vector<string>> addresses_ {};
-    // The ID of the private access application. You can obtain the value from the following operations:
-    // - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Lists private access applications.
+    // The ID of the private access application. Valid values:
+    // - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Queries private access applications.
     // - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Creates a private access application.
     // 
     // This parameter is required.
     shared_ptr<string> applicationId_ {};
     // The configuration mode. Valid values:
-    // * Empty string: Default mode.
-    // * Precise: Precise mode.
+    // * Empty string: the default mode.
+    // * Precise: the precise mode.
     shared_ptr<string> configMode_ {};
     // The description of the private access application. The description must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), and spaces.
     shared_ptr<string> description_ {};
-    // The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
+    // The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
     shared_ptr<HealthCheckConfig> healthCheckConfig_ {};
     // The health check mode. Valid values:
-    // * OnAccess: Checks health upon access without active probing.
-    // * Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+    // * OnAccess: checks upon access without active probing.
+    // * Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
     // If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
     shared_ptr<string> healthCheckMode_ {};
-    // The Layer 7 application configuration in browser access mode.
+    // The browser access mode parameter: the Layer 7 application configuration.
     shared_ptr<PAL7Config> l7Config_ {};
-    // The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
+    // The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
     shared_ptr<string> l7ProxyDomainAutomaticPrefix_ {};
-    // The custom proxy domain name in browser access mode.
+    // The browser access mode parameter: the custom proxy domain name.
     shared_ptr<string> l7ProxyDomainCustom_ {};
-    // The private proxy domain name in browser access mode.
+    // The browser access mode parameter: the private proxy domain name.
     shared_ptr<string> l7ProxyDomainPrivate_ {};
     // The modification type of the private access application. Valid values:
-    // - **Cover** (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds** parameters.
-    // - **Append**: Appends the values of the **Addresses**, **PortRanges**, and **TagIds** parameters to the original addresses, port ranges, and tag IDs.
+    // - **Cover** (default): overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds** parameters.
+    // - **Append**: appends the values of the **Addresses**, **PortRanges**, and **TagIds** parameters to the original addresses, port ranges, and tag IDs.
     shared_ptr<string> modifyType_ {};
     // The name of the application.
     shared_ptr<string> name_ {};
     // The port ranges of the private access application. You can specify up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
     shared_ptr<vector<UpdatePrivateAccessApplicationRequest::PortRanges>> portRanges_ {};
+    // The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+    shared_ptr<UpdatePrivateAccessApplicationRequest::PortalDisplay> portalDisplay_ {};
     // The protocol of the private access application. Valid values:
-    // - **All**: All protocols.
+    // - **All**: all protocols.
     // - **TCP**
     // - **UDP**
     shared_ptr<string> protocol_ {};
     // The status of the private access application. Valid values:
-    // - **Enabled**: Enabled.
-    // - **Disabled**: Disabled.
+    // - **Enabled**: enabled.
+    // - **Disabled**: disabled.
     shared_ptr<string> status_ {};
     // The IDs of the private access tags. You can associate up to six custom private access tags with a private access application.
     shared_ptr<vector<string>> tagIds_ {};
