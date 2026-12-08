@@ -55,7 +55,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(MiniProgramCode, miniProgramCode_);
         DARABONBA_PTR_TO_JSON(MiniProgramId, miniProgramId_);
         DARABONBA_PTR_TO_JSON(MiniProgramName, miniProgramName_);
+        DARABONBA_PTR_TO_JSON(MonetizationType, monetizationType_);
         DARABONBA_PTR_TO_JSON(Slogan, slogan_);
+        DARABONBA_PTR_TO_JSON(SubType, subType_);
         DARABONBA_PTR_TO_JSON(UserProfileData, userProfileData_);
         DARABONBA_PTR_TO_JSON(Version, version_);
       };
@@ -72,7 +74,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(MiniProgramCode, miniProgramCode_);
         DARABONBA_PTR_FROM_JSON(MiniProgramId, miniProgramId_);
         DARABONBA_PTR_FROM_JSON(MiniProgramName, miniProgramName_);
+        DARABONBA_PTR_FROM_JSON(MonetizationType, monetizationType_);
         DARABONBA_PTR_FROM_JSON(Slogan, slogan_);
+        DARABONBA_PTR_FROM_JSON(SubType, subType_);
         DARABONBA_PTR_FROM_JSON(UserProfileData, userProfileData_);
         DARABONBA_PTR_FROM_JSON(Version, version_);
       };
@@ -223,7 +227,8 @@ namespace Models
       virtual bool empty() const override { return this->gameEngine_ == nullptr
         && this->gameMaker_ == nullptr && this->gameTypeLevel1_ == nullptr && this->gameTypeLevel2_ == nullptr && this->gameTypeLevel3_ == nullptr && this->gameVersionId_ == nullptr
         && this->gmtModified_ == nullptr && this->icon_ == nullptr && this->introduction_ == nullptr && this->miniProgramCode_ == nullptr && this->miniProgramId_ == nullptr
-        && this->miniProgramName_ == nullptr && this->slogan_ == nullptr && this->userProfileData_ == nullptr && this->version_ == nullptr; };
+        && this->miniProgramName_ == nullptr && this->monetizationType_ == nullptr && this->slogan_ == nullptr && this->subType_ == nullptr && this->userProfileData_ == nullptr
+        && this->version_ == nullptr; };
       // gameEngine Field Functions 
       bool hasGameEngine() const { return this->gameEngine_ != nullptr;};
       void deleteGameEngine() { this->gameEngine_ = nullptr;};
@@ -308,11 +313,25 @@ namespace Models
       inline Content& setMiniProgramName(string miniProgramName) { DARABONBA_PTR_SET_VALUE(miniProgramName_, miniProgramName) };
 
 
+      // monetizationType Field Functions 
+      bool hasMonetizationType() const { return this->monetizationType_ != nullptr;};
+      void deleteMonetizationType() { this->monetizationType_ = nullptr;};
+      inline string getMonetizationType() const { DARABONBA_PTR_GET_DEFAULT(monetizationType_, "") };
+      inline Content& setMonetizationType(string monetizationType) { DARABONBA_PTR_SET_VALUE(monetizationType_, monetizationType) };
+
+
       // slogan Field Functions 
       bool hasSlogan() const { return this->slogan_ != nullptr;};
       void deleteSlogan() { this->slogan_ = nullptr;};
       inline string getSlogan() const { DARABONBA_PTR_GET_DEFAULT(slogan_, "") };
       inline Content& setSlogan(string slogan) { DARABONBA_PTR_SET_VALUE(slogan_, slogan) };
+
+
+      // subType Field Functions 
+      bool hasSubType() const { return this->subType_ != nullptr;};
+      void deleteSubType() { this->subType_ = nullptr;};
+      inline string getSubType() const { DARABONBA_PTR_GET_DEFAULT(subType_, "") };
+      inline Content& setSubType(string subType) { DARABONBA_PTR_SET_VALUE(subType_, subType) };
 
 
       // userProfileData Field Functions 
@@ -344,7 +363,9 @@ namespace Models
       shared_ptr<string> miniProgramCode_ {};
       shared_ptr<int64_t> miniProgramId_ {};
       shared_ptr<string> miniProgramName_ {};
+      shared_ptr<string> monetizationType_ {};
       shared_ptr<string> slogan_ {};
+      shared_ptr<string> subType_ {};
       shared_ptr<Content::UserProfileData> userProfileData_ {};
       shared_ptr<string> version_ {};
     };
