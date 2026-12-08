@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Enable, enable_);
         DARABONBA_PTR_TO_JSON(EnvVars, envVars_);
         DARABONBA_PTR_TO_JSON(GmtCreated, gmtCreated_);
+        DARABONBA_PTR_TO_JSON(IsBuiltIn, isBuiltIn_);
         DARABONBA_PTR_TO_JSON(SkillIconUrl, skillIconUrl_);
         DARABONBA_PTR_TO_JSON(SkillId, skillId_);
         DARABONBA_PTR_TO_JSON(SkillName, skillName_);
@@ -65,6 +66,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Enable, enable_);
         DARABONBA_PTR_FROM_JSON(EnvVars, envVars_);
         DARABONBA_PTR_FROM_JSON(GmtCreated, gmtCreated_);
+        DARABONBA_PTR_FROM_JSON(IsBuiltIn, isBuiltIn_);
         DARABONBA_PTR_FROM_JSON(SkillIconUrl, skillIconUrl_);
         DARABONBA_PTR_FROM_JSON(SkillId, skillId_);
         DARABONBA_PTR_FROM_JSON(SkillName, skillName_);
@@ -214,9 +216,9 @@ namespace Models
 
 
       protected:
-        // The changelog of the skill version.
+        // The change log of the skill version.
         shared_ptr<string> changeLog_ {};
-        // The creation time of the skill version.
+        // The creation time of the skill version. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createdAt_ {};
         // The publish status of the skill version.
         shared_ptr<string> publishStatus_ {};
@@ -232,9 +234,9 @@ namespace Models
 
       virtual bool empty() const override { return this->apiKey_ == nullptr
         && this->author_ == nullptr && this->defaultVersion_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->enable_ == nullptr
-        && this->envVars_ == nullptr && this->gmtCreated_ == nullptr && this->skillIconUrl_ == nullptr && this->skillId_ == nullptr && this->skillName_ == nullptr
-        && this->skillVersions_ == nullptr && this->slug_ == nullptr && this->sourceMarket_ == nullptr && this->sourceMarketName_ == nullptr && this->supplierType_ == nullptr
-        && this->supportAgentList_ == nullptr; };
+        && this->envVars_ == nullptr && this->gmtCreated_ == nullptr && this->isBuiltIn_ == nullptr && this->skillIconUrl_ == nullptr && this->skillId_ == nullptr
+        && this->skillName_ == nullptr && this->skillVersions_ == nullptr && this->slug_ == nullptr && this->sourceMarket_ == nullptr && this->sourceMarketName_ == nullptr
+        && this->supplierType_ == nullptr && this->supportAgentList_ == nullptr; };
       // apiKey Field Functions 
       bool hasApiKey() const { return this->apiKey_ != nullptr;};
       void deleteApiKey() { this->apiKey_ = nullptr;};
@@ -291,6 +293,13 @@ namespace Models
       void deleteGmtCreated() { this->gmtCreated_ = nullptr;};
       inline string getGmtCreated() const { DARABONBA_PTR_GET_DEFAULT(gmtCreated_, "") };
       inline Skills& setGmtCreated(string gmtCreated) { DARABONBA_PTR_SET_VALUE(gmtCreated_, gmtCreated) };
+
+
+      // isBuiltIn Field Functions 
+      bool hasIsBuiltIn() const { return this->isBuiltIn_ != nullptr;};
+      void deleteIsBuiltIn() { this->isBuiltIn_ = nullptr;};
+      inline bool getIsBuiltIn() const { DARABONBA_PTR_GET_DEFAULT(isBuiltIn_, false) };
+      inline Skills& setIsBuiltIn(bool isBuiltIn) { DARABONBA_PTR_SET_VALUE(isBuiltIn_, isBuiltIn) };
 
 
       // skillIconUrl Field Functions 
@@ -365,7 +374,7 @@ namespace Models
       shared_ptr<string> apiKey_ {};
       // The author.
       shared_ptr<string> author_ {};
-      // The current effective version number. If no effective version is available, an empty value is returned.
+      // The current effective version number. If no effective version exists, an empty value is returned.
       shared_ptr<string> defaultVersion_ {};
       // The detailed description of the skill.
       shared_ptr<string> description_ {};
@@ -377,23 +386,25 @@ namespace Models
       shared_ptr<map<string, string>> envVars_ {};
       // The creation time.
       shared_ptr<string> gmtCreated_ {};
+      // Indicates whether the skill is a built-in skill. If the skill ID is in the built-in skill configuration, true is returned. Otherwise, false is returned.
+      shared_ptr<bool> isBuiltIn_ {};
       // The URL of the skill icon.
       shared_ptr<string> skillIconUrl_ {};
-      // The unique identifier of the skill.
+      // The unique ID of the skill.
       shared_ptr<string> skillId_ {};
       // The name in the SKILL.md file.
       shared_ptr<string> skillName_ {};
       // The list of skill versions.
       shared_ptr<vector<Skills::SkillVersions>> skillVersions_ {};
-      // The slug identifier of the skill, which is user-defined and unique within a tenant.
+      // The slug identifier of the skill. It is user-defined and unique within a tenant.
       shared_ptr<string> slug_ {};
-      // The code of the source market.
+      // The code of the source marketplace.
       shared_ptr<string> sourceMarket_ {};
-      // The name of the source market.
+      // The name of the source marketplace.
       shared_ptr<string> sourceMarketName_ {};
       // The supplier type.
       shared_ptr<string> supplierType_ {};
-      // The list of agent tags that support this skill.
+      // The list of agent tags that support using this skill.
       shared_ptr<vector<Skills::SupportAgentList>> supportAgentList_ {};
     };
 
@@ -427,7 +438,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of skill details.
     shared_ptr<vector<ListSkillsResponseBody::Skills>> skills_ {};
-    // The total number of results.
+    // The total number of query results.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -453,7 +453,7 @@ ListSkillAuthedIdentitiesResponse Client::listSkillAuthedIdentities(const ListSk
 }
 
 /**
- * @summary Queries a list of skills.
+ * @summary Queries the list of skills.
  *
  * @param request ListSkillsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -504,7 +504,7 @@ ListSkillsResponse Client::listSkillsWithOptions(const ListSkillsRequest &reques
 }
 
 /**
- * @summary Queries a list of skills.
+ * @summary Queries the list of skills.
  *
  * @param request ListSkillsRequest
  * @return ListSkillsResponse

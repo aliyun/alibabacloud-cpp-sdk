@@ -178,7 +178,7 @@ namespace Models
     protected:
       // The binding status.
       shared_ptr<string> bindStatus_ {};
-      // Indicates whether the cloud desktop is operable.
+      // Indicates whether the cloud desktop can be operated.
       shared_ptr<bool> canOperate_ {};
       // The number of vCPUs.
       shared_ptr<int32_t> cpu_ {};
@@ -271,7 +271,7 @@ namespace Models
 
 
   protected:
-    // The execution result.
+    // The result code.
     shared_ptr<string> code_ {};
     // The details of the cloud desktops.
     shared_ptr<vector<ListGlobalDesktopRuleRelResponseBody::Desktops>> desktops_ {};
@@ -287,7 +287,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
-    // The total number of queried entries.
+    // The total number of entries returned.
     shared_ptr<int64_t> totalCount_ {};
   };
 

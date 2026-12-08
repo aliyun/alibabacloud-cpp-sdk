@@ -156,7 +156,7 @@ namespace Ecd20210602
       Models::ListSkillAuthedIdentitiesResponse listSkillAuthedIdentities(const Models::ListSkillAuthedIdentitiesRequest &request);
 
       /**
-       * @summary Queries a list of skills.
+       * @summary Queries the list of skills.
        *
        * @param request ListSkillsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -165,7 +165,7 @@ namespace Ecd20210602
       Models::ListSkillsResponse listSkillsWithOptions(const Models::ListSkillsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of skills.
+       * @summary Queries the list of skills.
        *
        * @param request ListSkillsRequest
        * @return ListSkillsResponse
