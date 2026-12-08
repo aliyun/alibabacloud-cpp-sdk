@@ -127,22 +127,24 @@ namespace Models
 
   protected:
     // The IDs of the check items.
-    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the value of this parameter.
+    // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
     shared_ptr<vector<int64_t>> checkIds_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
+    // Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // The effective end time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM. The whitelist automatically expires after the specified end time.
+    // The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
     shared_ptr<int64_t> effectEndTime_ {};
-    // The effective start time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be less than or equal to the value of EffectEndTime.
+    // The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
     shared_ptr<int64_t> effectStartTime_ {};
-    // The effective pattern of the whitelist rule. Valid values: PERMANENT (permanently effective, default value) and CUSTOM (custom effective period). If you set this parameter to CUSTOM, you must specify both EffectStartTime and EffectEndTime.
+    // The effective mode of the whitelist.
     shared_ptr<string> effectType_ {};
-    // The instance IDs of the cloud services to be added to the whitelist. Separate multiple instance IDs with commas (,).
+    // The instance IDs of the cloud service instances to be added to the whitelist. Separate multiple instance IDs with commas (,).
     shared_ptr<vector<string>> instanceIds_ {};
-    // The remark. The maximum length is 65,535 bytes.
+    // The remark. The maximum size is 65,535 bytes.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule type. Default value: **WHITE**. Valid values:
     // - **WHITE**: Adds the check items to the whitelist.

@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageName, imageName_);
       DARABONBA_PTR_TO_JSON(Label, label_);
       DARABONBA_PTR_TO_JSON(MaliciousImage, maliciousImage_);
+      DARABONBA_PTR_TO_JSON(RegistryScope, registryScopeShrink_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(Scopes, scopes_);
       DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageName, imageName_);
       DARABONBA_PTR_FROM_JSON(Label, label_);
       DARABONBA_PTR_FROM_JSON(MaliciousImage, maliciousImage_);
+      DARABONBA_PTR_FROM_JSON(RegistryScope, registryScopeShrink_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(Scopes, scopes_);
       DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
@@ -114,13 +116,13 @@ namespace Models
 
 
     protected:
-      // The instance ID of the policy in the cluster.
+      // The policy instance ID in the cluster.
       // > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
       shared_ptr<string> ackPolicyInstanceId_ {};
-      // Specifies whether all namespaces are included. Valid values:
+      // Specifies whether to include all namespaces. Valid values:
       // 
-      // - **0**: no
-      // - **1**: yes
+      // - **0**: No.
+      // - **1**: Yes.
       shared_ptr<int32_t> allNamespace_ {};
       // The ID of the container cluster.
       // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
@@ -133,8 +135,8 @@ namespace Models
 
     virtual bool empty() const override { return this->alarmDetailShrink_ == nullptr
         && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->description_ == nullptr && this->imageName_ == nullptr && this->label_ == nullptr
-        && this->maliciousImage_ == nullptr && this->ruleAction_ == nullptr && this->scopes_ == nullptr && this->strategyId_ == nullptr && this->strategyName_ == nullptr
-        && this->strategyTemplateId_ == nullptr && this->unScanedImage_ == nullptr && this->whiteList_ == nullptr; };
+        && this->maliciousImage_ == nullptr && this->registryScopeShrink_ == nullptr && this->ruleAction_ == nullptr && this->scopes_ == nullptr && this->strategyId_ == nullptr
+        && this->strategyName_ == nullptr && this->strategyTemplateId_ == nullptr && this->unScanedImage_ == nullptr && this->whiteList_ == nullptr; };
     // alarmDetailShrink Field Functions 
     bool hasAlarmDetailShrink() const { return this->alarmDetailShrink_ != nullptr;};
     void deleteAlarmDetailShrink() { this->alarmDetailShrink_ = nullptr;};
@@ -186,6 +188,13 @@ namespace Models
     void deleteMaliciousImage() { this->maliciousImage_ = nullptr;};
     inline bool getMaliciousImage() const { DARABONBA_PTR_GET_DEFAULT(maliciousImage_, false) };
     inline UpdateOpaStrategyNewShrinkRequest& setMaliciousImage(bool maliciousImage) { DARABONBA_PTR_SET_VALUE(maliciousImage_, maliciousImage) };
+
+
+    // registryScopeShrink Field Functions 
+    bool hasRegistryScopeShrink() const { return this->registryScopeShrink_ != nullptr;};
+    void deleteRegistryScopeShrink() { this->registryScopeShrink_ = nullptr;};
+    inline string getRegistryScopeShrink() const { DARABONBA_PTR_GET_DEFAULT(registryScopeShrink_, "") };
+    inline UpdateOpaStrategyNewShrinkRequest& setRegistryScopeShrink(string registryScopeShrink) { DARABONBA_PTR_SET_VALUE(registryScopeShrink_, registryScopeShrink) };
 
 
     // ruleAction Field Functions 
@@ -244,25 +253,27 @@ namespace Models
   protected:
     // The details of the alert content included in the policy.
     shared_ptr<string> alarmDetailShrink_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     // 
-    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
+    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     // >Notice: This parameter is deprecated.</notice>
     shared_ptr<string> clusterName_ {};
-    // The policy description.
+    // The description of the policy.
     shared_ptr<string> description_ {};
     // The list of image names included in the policy.
     shared_ptr<vector<string>> imageName_ {};
     // The list of image tags included in the policy.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the policy supports malicious images from the Internet. Valid values:
+    // Specifies whether the policy applies to malicious images from the Internet. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The action to perform when the policy is triggered. Valid values:
+    // The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+    shared_ptr<string> registryScopeShrink_ {};
+    // The action to perform when the policy is matched. Valid values:
     // 
     // - **1**: Alert.
     // - **2**: Block.
@@ -270,15 +281,15 @@ namespace Models
     shared_ptr<int32_t> ruleAction_ {};
     // The scope.
     shared_ptr<vector<UpdateOpaStrategyNewShrinkRequest::Scopes>> scopes_ {};
-    // The policy ID.
-    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
+    // The ID of the policy.
+    // >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
-    // The policy template ID.
-    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
+    // The ID of the policy template.
+    // >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
-    // Specifies whether the policy supports unscanned images. Valid values:
+    // Specifies whether the policy applies to unscanned images. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.

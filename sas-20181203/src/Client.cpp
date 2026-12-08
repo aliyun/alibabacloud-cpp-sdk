@@ -293,7 +293,7 @@ AddCheckInstanceResultWhiteListResponse Client::addCheckInstanceResultWhiteList(
 }
 
 /**
- * @summary Adds check items to the whitelist for cloud platform configuration checks.
+ * @summary Adds check items to the whitelist for cloud service configuration checks.
  *
  * @param request AddCheckResultWhiteListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -360,7 +360,7 @@ AddCheckResultWhiteListResponse Client::addCheckResultWhiteListWithOptions(const
 }
 
 /**
- * @summary Adds check items to the whitelist for cloud platform configuration checks.
+ * @summary Adds check items to the whitelist for cloud service configuration checks.
  *
  * @param request AddCheckResultWhiteListRequest
  * @return AddCheckResultWhiteListResponse
@@ -5375,7 +5375,7 @@ CreateOpaClusterPluginResponse Client::createOpaClusterPlugin(const CreateOpaClu
 }
 
 /**
- * @summary Creates a risky image blocking policy.
+ * @summary Creates a policy to block risky images.
  *
  * @param tmpReq CreateOpaStrategyNewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5387,6 +5387,10 @@ CreateOpaStrategyNewResponse Client::createOpaStrategyNewWithOptions(const Creat
   Utils::Utils::convert(tmpReq, request);
   if (!!tmpReq.hasAlarmDetail()) {
     request.setAlarmDetailShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAlarmDetail(), "AlarmDetail", "json"));
+  }
+
+  if (!!tmpReq.hasRegistryScope()) {
+    request.setRegistryScopeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRegistryScope(), "RegistryScope", "json"));
   }
 
   json query = {};
@@ -5416,6 +5420,10 @@ CreateOpaStrategyNewResponse Client::createOpaStrategyNewWithOptions(const Creat
 
   if (!!request.hasMaliciousImage()) {
     query["MaliciousImage"] = request.getMaliciousImage();
+  }
+
+  if (!!request.hasRegistryScopeShrink()) {
+    query["RegistryScope"] = request.getRegistryScopeShrink();
   }
 
   if (!!request.hasRuleAction()) {
@@ -5464,7 +5472,7 @@ CreateOpaStrategyNewResponse Client::createOpaStrategyNewWithOptions(const Creat
 }
 
 /**
- * @summary Creates a risky image blocking policy.
+ * @summary Creates a policy to block risky images.
  *
  * @param request CreateOpaStrategyNewRequest
  * @return CreateOpaStrategyNewResponse
@@ -53268,7 +53276,7 @@ UpdateMultiUserInstancesResponse Client::updateMultiUserInstances(const UpdateMu
 }
 
 /**
- * @summary Updates the blocking policy for risky images.
+ * @summary Updates the risky image blocking policy.
  *
  * @param tmpReq UpdateOpaStrategyNewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -53280,6 +53288,10 @@ UpdateOpaStrategyNewResponse Client::updateOpaStrategyNewWithOptions(const Updat
   Utils::Utils::convert(tmpReq, request);
   if (!!tmpReq.hasAlarmDetail()) {
     request.setAlarmDetailShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAlarmDetail(), "AlarmDetail", "json"));
+  }
+
+  if (!!tmpReq.hasRegistryScope()) {
+    request.setRegistryScopeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRegistryScope(), "RegistryScope", "json"));
   }
 
   json query = {};
@@ -53309,6 +53321,10 @@ UpdateOpaStrategyNewResponse Client::updateOpaStrategyNewWithOptions(const Updat
 
   if (!!request.hasMaliciousImage()) {
     query["MaliciousImage"] = request.getMaliciousImage();
+  }
+
+  if (!!request.hasRegistryScopeShrink()) {
+    query["RegistryScope"] = request.getRegistryScopeShrink();
   }
 
   if (!!request.hasRuleAction()) {
@@ -53357,7 +53373,7 @@ UpdateOpaStrategyNewResponse Client::updateOpaStrategyNewWithOptions(const Updat
 }
 
 /**
- * @summary Updates the blocking policy for risky images.
+ * @summary Updates the risky image blocking policy.
  *
  * @param request UpdateOpaStrategyNewRequest
  * @return UpdateOpaStrategyNewResponse

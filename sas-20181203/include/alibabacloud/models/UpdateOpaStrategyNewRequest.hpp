@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageName, imageName_);
       DARABONBA_PTR_TO_JSON(Label, label_);
       DARABONBA_PTR_TO_JSON(MaliciousImage, maliciousImage_);
+      DARABONBA_PTR_TO_JSON(RegistryScope, registryScope_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(Scopes, scopes_);
       DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageName, imageName_);
       DARABONBA_PTR_FROM_JSON(Label, label_);
       DARABONBA_PTR_FROM_JSON(MaliciousImage, maliciousImage_);
+      DARABONBA_PTR_FROM_JSON(RegistryScope, registryScope_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(Scopes, scopes_);
       DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
@@ -114,13 +116,13 @@ namespace Models
 
 
     protected:
-      // The instance ID of the policy in the cluster.
+      // The policy instance ID in the cluster.
       // > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
       shared_ptr<string> ackPolicyInstanceId_ {};
-      // Specifies whether all namespaces are included. Valid values:
+      // Specifies whether to include all namespaces. Valid values:
       // 
-      // - **0**: no
-      // - **1**: yes
+      // - **0**: No.
+      // - **1**: Yes.
       shared_ptr<int32_t> allNamespace_ {};
       // The ID of the container cluster.
       // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
@@ -129,6 +131,175 @@ namespace Models
       // 
       // >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
       shared_ptr<vector<string>> namespaceList_ {};
+    };
+
+    class RegistryScope : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const RegistryScope& obj) { 
+        DARABONBA_PTR_TO_JSON(Clear, clear_);
+        DARABONBA_PTR_TO_JSON(Exclude, exclude_);
+        DARABONBA_PTR_TO_JSON(Include, include_);
+      };
+      friend void from_json(const Darabonba::Json& j, RegistryScope& obj) { 
+        DARABONBA_PTR_FROM_JSON(Clear, clear_);
+        DARABONBA_PTR_FROM_JSON(Exclude, exclude_);
+        DARABONBA_PTR_FROM_JSON(Include, include_);
+      };
+      RegistryScope() = default ;
+      RegistryScope(const RegistryScope &) = default ;
+      RegistryScope(RegistryScope &&) = default ;
+      RegistryScope(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~RegistryScope() = default ;
+      RegistryScope& operator=(const RegistryScope &) = default ;
+      RegistryScope& operator=(RegistryScope &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Include : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Include& obj) { 
+          DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+          DARABONBA_PTR_TO_JSON(Registry, registry_);
+          DARABONBA_PTR_TO_JSON(Repository, repository_);
+        };
+        friend void from_json(const Darabonba::Json& j, Include& obj) { 
+          DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+          DARABONBA_PTR_FROM_JSON(Registry, registry_);
+          DARABONBA_PTR_FROM_JSON(Repository, repository_);
+        };
+        Include() = default ;
+        Include(const Include &) = default ;
+        Include(Include &&) = default ;
+        Include(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Include() = default ;
+        Include& operator=(const Include &) = default ;
+        Include& operator=(Include &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->namespace_ == nullptr
+        && this->registry_ == nullptr && this->repository_ == nullptr; };
+        // namespace Field Functions 
+        bool hasNamespace() const { return this->namespace_ != nullptr;};
+        void deleteNamespace() { this->namespace_ = nullptr;};
+        inline string getNamespace() const { DARABONBA_PTR_GET_DEFAULT(namespace_, "") };
+        inline Include& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
+
+
+        // registry Field Functions 
+        bool hasRegistry() const { return this->registry_ != nullptr;};
+        void deleteRegistry() { this->registry_ = nullptr;};
+        inline string getRegistry() const { DARABONBA_PTR_GET_DEFAULT(registry_, "") };
+        inline Include& setRegistry(string registry) { DARABONBA_PTR_SET_VALUE(registry_, registry) };
+
+
+        // repository Field Functions 
+        bool hasRepository() const { return this->repository_ != nullptr;};
+        void deleteRepository() { this->repository_ = nullptr;};
+        inline string getRepository() const { DARABONBA_PTR_GET_DEFAULT(repository_, "") };
+        inline Include& setRepository(string repository) { DARABONBA_PTR_SET_VALUE(repository_, repository) };
+
+
+      protected:
+        // The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+        shared_ptr<string> namespace_ {};
+        // The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+        shared_ptr<string> registry_ {};
+        // The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+        shared_ptr<string> repository_ {};
+      };
+
+      class Exclude : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Exclude& obj) { 
+          DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+          DARABONBA_PTR_TO_JSON(Registry, registry_);
+          DARABONBA_PTR_TO_JSON(Repository, repository_);
+        };
+        friend void from_json(const Darabonba::Json& j, Exclude& obj) { 
+          DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+          DARABONBA_PTR_FROM_JSON(Registry, registry_);
+          DARABONBA_PTR_FROM_JSON(Repository, repository_);
+        };
+        Exclude() = default ;
+        Exclude(const Exclude &) = default ;
+        Exclude(Exclude &&) = default ;
+        Exclude(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Exclude() = default ;
+        Exclude& operator=(const Exclude &) = default ;
+        Exclude& operator=(Exclude &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->namespace_ == nullptr
+        && this->registry_ == nullptr && this->repository_ == nullptr; };
+        // namespace Field Functions 
+        bool hasNamespace() const { return this->namespace_ != nullptr;};
+        void deleteNamespace() { this->namespace_ = nullptr;};
+        inline string getNamespace() const { DARABONBA_PTR_GET_DEFAULT(namespace_, "") };
+        inline Exclude& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
+
+
+        // registry Field Functions 
+        bool hasRegistry() const { return this->registry_ != nullptr;};
+        void deleteRegistry() { this->registry_ = nullptr;};
+        inline string getRegistry() const { DARABONBA_PTR_GET_DEFAULT(registry_, "") };
+        inline Exclude& setRegistry(string registry) { DARABONBA_PTR_SET_VALUE(registry_, registry) };
+
+
+        // repository Field Functions 
+        bool hasRepository() const { return this->repository_ != nullptr;};
+        void deleteRepository() { this->repository_ = nullptr;};
+        inline string getRepository() const { DARABONBA_PTR_GET_DEFAULT(repository_, "") };
+        inline Exclude& setRepository(string repository) { DARABONBA_PTR_SET_VALUE(repository_, repository) };
+
+
+      protected:
+        // The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+        shared_ptr<string> namespace_ {};
+        // The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+        shared_ptr<string> registry_ {};
+        // The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+        shared_ptr<string> repository_ {};
+      };
+
+      virtual bool empty() const override { return this->clear_ == nullptr
+        && this->exclude_ == nullptr && this->include_ == nullptr; };
+      // clear Field Functions 
+      bool hasClear() const { return this->clear_ != nullptr;};
+      void deleteClear() { this->clear_ = nullptr;};
+      inline bool getClear() const { DARABONBA_PTR_GET_DEFAULT(clear_, false) };
+      inline RegistryScope& setClear(bool clear) { DARABONBA_PTR_SET_VALUE(clear_, clear) };
+
+
+      // exclude Field Functions 
+      bool hasExclude() const { return this->exclude_ != nullptr;};
+      void deleteExclude() { this->exclude_ = nullptr;};
+      inline const vector<RegistryScope::Exclude> & getExclude() const { DARABONBA_PTR_GET_CONST(exclude_, vector<RegistryScope::Exclude>) };
+      inline vector<RegistryScope::Exclude> getExclude() { DARABONBA_PTR_GET(exclude_, vector<RegistryScope::Exclude>) };
+      inline RegistryScope& setExclude(const vector<RegistryScope::Exclude> & exclude) { DARABONBA_PTR_SET_VALUE(exclude_, exclude) };
+      inline RegistryScope& setExclude(vector<RegistryScope::Exclude> && exclude) { DARABONBA_PTR_SET_RVALUE(exclude_, exclude) };
+
+
+      // include Field Functions 
+      bool hasInclude() const { return this->include_ != nullptr;};
+      void deleteInclude() { this->include_ = nullptr;};
+      inline const vector<RegistryScope::Include> & getInclude() const { DARABONBA_PTR_GET_CONST(include_, vector<RegistryScope::Include>) };
+      inline vector<RegistryScope::Include> getInclude() { DARABONBA_PTR_GET(include_, vector<RegistryScope::Include>) };
+      inline RegistryScope& setInclude(const vector<RegistryScope::Include> & include) { DARABONBA_PTR_SET_VALUE(include_, include) };
+      inline RegistryScope& setInclude(vector<RegistryScope::Include> && include) { DARABONBA_PTR_SET_RVALUE(include_, include) };
+
+
+    protected:
+      // Specifies whether to clear the configured sources. Set to true to clear the include and exclude lists.
+      shared_ptr<bool> clear_ {};
+      // The list of sources to exclude. If an image matches both an include item and an exclude item, the exclude item takes precedence.
+      shared_ptr<vector<RegistryScope::Exclude>> exclude_ {};
+      // The list of sources to include in the check. If left empty, all sources are included.
+      shared_ptr<vector<RegistryScope::Include>> include_ {};
     };
 
     class AlarmDetail : public Darabonba::Model {
@@ -220,8 +391,8 @@ namespace Models
 
         protected:
           // The ID of the vulnerability type. Valid values:
-          // - **cve**: system vulnerability
-          // - **app**: application vulnerability
+          // - **cve**: System vulnerability.
+          // - **app**: Application vulnerability.
           shared_ptr<string> id_ {};
           // The name of the vulnerability type. Valid values:
           // - **System vulnerability**
@@ -267,10 +438,10 @@ namespace Models
 
 
         protected:
-          // The vulnerability ID.
+          // The ID of the vulnerability.
           // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> id_ {};
-          // The vulnerability name.
+          // The name of the vulnerability.
           // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> name_ {};
         };
@@ -745,14 +916,14 @@ namespace Models
       shared_ptr<AlarmDetail::MaliciousFile> maliciousFile_ {};
       // The sensitive file information.
       shared_ptr<AlarmDetail::SensitiveFile> sensitiveFile_ {};
-      // The vulnerability information.
+      // The vulnerability item information.
       shared_ptr<AlarmDetail::Vul> vul_ {};
     };
 
     virtual bool empty() const override { return this->alarmDetail_ == nullptr
         && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->description_ == nullptr && this->imageName_ == nullptr && this->label_ == nullptr
-        && this->maliciousImage_ == nullptr && this->ruleAction_ == nullptr && this->scopes_ == nullptr && this->strategyId_ == nullptr && this->strategyName_ == nullptr
-        && this->strategyTemplateId_ == nullptr && this->unScanedImage_ == nullptr && this->whiteList_ == nullptr; };
+        && this->maliciousImage_ == nullptr && this->registryScope_ == nullptr && this->ruleAction_ == nullptr && this->scopes_ == nullptr && this->strategyId_ == nullptr
+        && this->strategyName_ == nullptr && this->strategyTemplateId_ == nullptr && this->unScanedImage_ == nullptr && this->whiteList_ == nullptr; };
     // alarmDetail Field Functions 
     bool hasAlarmDetail() const { return this->alarmDetail_ != nullptr;};
     void deleteAlarmDetail() { this->alarmDetail_ = nullptr;};
@@ -806,6 +977,15 @@ namespace Models
     void deleteMaliciousImage() { this->maliciousImage_ = nullptr;};
     inline bool getMaliciousImage() const { DARABONBA_PTR_GET_DEFAULT(maliciousImage_, false) };
     inline UpdateOpaStrategyNewRequest& setMaliciousImage(bool maliciousImage) { DARABONBA_PTR_SET_VALUE(maliciousImage_, maliciousImage) };
+
+
+    // registryScope Field Functions 
+    bool hasRegistryScope() const { return this->registryScope_ != nullptr;};
+    void deleteRegistryScope() { this->registryScope_ = nullptr;};
+    inline const UpdateOpaStrategyNewRequest::RegistryScope & getRegistryScope() const { DARABONBA_PTR_GET_CONST(registryScope_, UpdateOpaStrategyNewRequest::RegistryScope) };
+    inline UpdateOpaStrategyNewRequest::RegistryScope getRegistryScope() { DARABONBA_PTR_GET(registryScope_, UpdateOpaStrategyNewRequest::RegistryScope) };
+    inline UpdateOpaStrategyNewRequest& setRegistryScope(const UpdateOpaStrategyNewRequest::RegistryScope & registryScope) { DARABONBA_PTR_SET_VALUE(registryScope_, registryScope) };
+    inline UpdateOpaStrategyNewRequest& setRegistryScope(UpdateOpaStrategyNewRequest::RegistryScope && registryScope) { DARABONBA_PTR_SET_RVALUE(registryScope_, registryScope) };
 
 
     // ruleAction Field Functions 
@@ -864,25 +1044,27 @@ namespace Models
   protected:
     // The details of the alert content included in the policy.
     shared_ptr<UpdateOpaStrategyNewRequest::AlarmDetail> alarmDetail_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     // 
-    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
+    // >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     // >Notice: This parameter is deprecated.</notice>
     shared_ptr<string> clusterName_ {};
-    // The policy description.
+    // The description of the policy.
     shared_ptr<string> description_ {};
     // The list of image names included in the policy.
     shared_ptr<vector<string>> imageName_ {};
     // The list of image tags included in the policy.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the policy supports malicious images from the Internet. Valid values:
+    // Specifies whether the policy applies to malicious images from the Internet. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The action to perform when the policy is triggered. Valid values:
+    // The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+    shared_ptr<UpdateOpaStrategyNewRequest::RegistryScope> registryScope_ {};
+    // The action to perform when the policy is matched. Valid values:
     // 
     // - **1**: Alert.
     // - **2**: Block.
@@ -890,15 +1072,15 @@ namespace Models
     shared_ptr<int32_t> ruleAction_ {};
     // The scope.
     shared_ptr<vector<UpdateOpaStrategyNewRequest::Scopes>> scopes_ {};
-    // The policy ID.
-    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
+    // The ID of the policy.
+    // >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
-    // The policy template ID.
-    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
+    // The ID of the policy template.
+    // >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
-    // Specifies whether the policy supports unscanned images. Valid values:
+    // Specifies whether the policy applies to unscanned images. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.

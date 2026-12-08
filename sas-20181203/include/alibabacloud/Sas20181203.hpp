@@ -72,7 +72,7 @@ namespace Sas20181203
       Models::AddCheckInstanceResultWhiteListResponse addCheckInstanceResultWhiteList(const Models::AddCheckInstanceResultWhiteListRequest &request);
 
       /**
-       * @summary Adds check items to the whitelist for cloud platform configuration checks.
+       * @summary Adds check items to the whitelist for cloud service configuration checks.
        *
        * @param request AddCheckResultWhiteListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -81,7 +81,7 @@ namespace Sas20181203
       Models::AddCheckResultWhiteListResponse addCheckResultWhiteListWithOptions(const Models::AddCheckResultWhiteListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds check items to the whitelist for cloud platform configuration checks.
+       * @summary Adds check items to the whitelist for cloud service configuration checks.
        *
        * @param request AddCheckResultWhiteListRequest
        * @return AddCheckResultWhiteListResponse
@@ -1552,7 +1552,7 @@ namespace Sas20181203
       Models::CreateOpaClusterPluginResponse createOpaClusterPlugin(const Models::CreateOpaClusterPluginRequest &request);
 
       /**
-       * @summary Creates a risky image blocking policy.
+       * @summary Creates a policy to block risky images.
        *
        * @param tmpReq CreateOpaStrategyNewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1561,7 +1561,7 @@ namespace Sas20181203
       Models::CreateOpaStrategyNewResponse createOpaStrategyNewWithOptions(const Models::CreateOpaStrategyNewRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a risky image blocking policy.
+       * @summary Creates a policy to block risky images.
        *
        * @param request CreateOpaStrategyNewRequest
        * @return CreateOpaStrategyNewResponse
@@ -16921,7 +16921,7 @@ namespace Sas20181203
       Models::UpdateMultiUserInstancesResponse updateMultiUserInstances(const Models::UpdateMultiUserInstancesRequest &request);
 
       /**
-       * @summary Updates the blocking policy for risky images.
+       * @summary Updates the risky image blocking policy.
        *
        * @param tmpReq UpdateOpaStrategyNewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -16930,7 +16930,7 @@ namespace Sas20181203
       Models::UpdateOpaStrategyNewResponse updateOpaStrategyNewWithOptions(const Models::UpdateOpaStrategyNewRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the blocking policy for risky images.
+       * @summary Updates the risky image blocking policy.
        *
        * @param request UpdateOpaStrategyNewRequest
        * @return UpdateOpaStrategyNewResponse
