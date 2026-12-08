@@ -22,6 +22,9 @@
 #include <alibabacloud/models/GetInstanceAttributeRequest.hpp>
 #include <alibabacloud/models/GetInstanceAttributeResponseBody.hpp>
 #include <alibabacloud/models/GetInstanceAttributeResponse.hpp>
+#include <alibabacloud/models/ListAuditRiskRulesRequest.hpp>
+#include <alibabacloud/models/ListAuditRiskRulesResponseBody.hpp>
+#include <alibabacloud/models/ListAuditRiskRulesResponse.hpp>
 #include <alibabacloud/models/ListColumnsRequest.hpp>
 #include <alibabacloud/models/ListColumnsResponseBody.hpp>
 #include <alibabacloud/models/ListColumnsResponse.hpp>

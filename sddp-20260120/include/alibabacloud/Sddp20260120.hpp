@@ -177,6 +177,23 @@ namespace Sddp20260120
       Models::GetInstanceAttributeResponse getInstanceAttribute(const Models::GetInstanceAttributeRequest &request);
 
       /**
+       * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+       *
+       * @param request ListAuditRiskRulesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAuditRiskRulesResponse
+       */
+      Models::ListAuditRiskRulesResponse listAuditRiskRulesWithOptions(const Models::ListAuditRiskRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+       *
+       * @param request ListAuditRiskRulesRequest
+       * @return ListAuditRiskRulesResponse
+       */
+      Models::ListAuditRiskRulesResponse listAuditRiskRules(const Models::ListAuditRiskRulesRequest &request);
+
+      /**
        * @summary Queries data table columns and detection results.
        *
        * @description Performs a paging query for the columns in a data table and the detection results. If both DataAssetSourceId and InstanceName are specified, DataAssetSourceId takes precedence. In PostgreSQL and Oracle scenarios, you can use the schema.table format for TableName and pass the corresponding EngineType. To query the execution status of column encryption, call ListDataMaskingColumns.

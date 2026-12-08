@@ -470,6 +470,100 @@ GetInstanceAttributeResponse Client::getInstanceAttribute(const GetInstanceAttri
 }
 
 /**
+ * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+ *
+ * @param request ListAuditRiskRulesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAuditRiskRulesResponse
+ */
+ListAuditRiskRulesResponse Client::listAuditRiskRulesWithOptions(const ListAuditRiskRulesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlarmSource()) {
+    query["AlarmSource"] = request.getAlarmSource();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasHandleEndTime()) {
+    query["HandleEndTime"] = request.getHandleEndTime();
+  }
+
+  if (!!request.hasHandleStartTime()) {
+    query["HandleStartTime"] = request.getHandleStartTime();
+  }
+
+  if (!!request.hasHandleStatus()) {
+    query["HandleStatus"] = request.getHandleStatus();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProductCode()) {
+    query["ProductCode"] = request.getProductCode();
+  }
+
+  if (!!request.hasRuleCategoryId()) {
+    query["RuleCategoryId"] = request.getRuleCategoryId();
+  }
+
+  if (!!request.hasRuleCategoryIds()) {
+    query["RuleCategoryIds"] = request.getRuleCategoryIds();
+  }
+
+  if (!!request.hasRuleId()) {
+    query["RuleId"] = request.getRuleId();
+  }
+
+  if (!!request.hasRuleName()) {
+    query["RuleName"] = request.getRuleName();
+  }
+
+  if (!!request.hasWarnLevel()) {
+    query["WarnLevel"] = request.getWarnLevel();
+  }
+
+  if (!!request.hasWarnLevelName()) {
+    query["WarnLevelName"] = request.getWarnLevelName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAuditRiskRules"},
+    {"version" , "2026-01-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAuditRiskRulesResponse>();
+}
+
+/**
+ * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+ *
+ * @param request ListAuditRiskRulesRequest
+ * @return ListAuditRiskRulesResponse
+ */
+ListAuditRiskRulesResponse Client::listAuditRiskRules(const ListAuditRiskRulesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAuditRiskRulesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries data table columns and detection results.
  *
  * @description Performs a paging query for the columns in a data table and the detection results. If both DataAssetSourceId and InstanceName are specified, DataAssetSourceId takes precedence. In PostgreSQL and Oracle scenarios, you can use the schema.table format for TableName and pass the corresponding EngineType. To query the execution status of column encryption, call ListDataMaskingColumns.
