@@ -71,7 +71,7 @@ namespace Models
 
 
     protected:
-      // The additional information returned by the API operation. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+      // The additional information returned by the API operation. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
       shared_ptr<string> message_ {};
       // The time when the password was last modified.
       shared_ptr<string> passwordLastModified_ {};
@@ -163,15 +163,15 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The display name of the authentication principal.
+      // The name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
       // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The type of the authentication principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic message.
+      // The diagnostic information.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the missing permission.
+      // The no-permission type.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -205,7 +205,7 @@ namespace Models
 
 
   protected:
-    // The detailed reasons for access denial.
+    // The details about the access denial.
     shared_ptr<ResetOpenSearchPasswordResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The monitoring data.
     shared_ptr<ResetOpenSearchPasswordResponseBody::Data> data_ {};

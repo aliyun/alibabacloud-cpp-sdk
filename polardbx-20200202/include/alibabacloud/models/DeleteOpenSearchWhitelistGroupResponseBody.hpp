@@ -61,7 +61,7 @@ namespace Models
 
 
     protected:
-      // The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+      // The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.
       shared_ptr<string> message_ {};
     };
 
@@ -151,7 +151,7 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The display name of the authentication principal.
+      // The name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
       // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
@@ -159,7 +159,7 @@ namespace Models
       shared_ptr<string> authPrincipalType_ {};
       // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the permission denial.
+      // The type of the access denial.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};

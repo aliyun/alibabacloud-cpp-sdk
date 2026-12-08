@@ -82,7 +82,7 @@ namespace Models
     protected:
       // The PolarDB-X instance ID.
       shared_ptr<string> DBInstanceName_ {};
-      // The Agent file service instance ID.
+      // The agent file service instance ID.
       shared_ptr<string> pxfsInstanceId_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};
@@ -174,11 +174,11 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The identity used for authentication in the request.
+      // The display name of the identity used for authentication in the request.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authentication principal.
+      // The owner ID of the authenticated principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authentication principal.
+      // The type of the authenticated principal.
       shared_ptr<string> authPrincipalType_ {};
       // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
@@ -216,7 +216,7 @@ namespace Models
 
 
   protected:
-    // The detailed cause of the access denial.
+    // The details of the access denial.
     shared_ptr<ReleasePxfsPublicConnectionResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The response data.
     shared_ptr<ReleasePxfsPublicConnectionResponseBody::Data> data_ {};

@@ -392,21 +392,21 @@ namespace Models
 
 
     protected:
-      // The connection endpoints.
+      // The endpoints.
       shared_ptr<vector<Data::ConnAddrs>> connAddrs_ {};
       // The creation time.
       shared_ptr<string> createTime_ {};
       // The instance name.
       shared_ptr<string> DBInstanceName_ {};
-      // The DPI engine version.
+      // The database engine version.
       shared_ptr<string> engineVersion_ {};
       // Indicates whether the instance has expired.
       shared_ptr<bool> expired_ {};
-      // The latest minor engine version.
+      // The latest minor version.
       shared_ptr<string> latestMinorVersion_ {};
       // The lock mode.
       shared_ptr<string> lockMode_ {};
-      // The minor engine version.
+      // The minor version.
       shared_ptr<string> minorVersion_ {};
       // The node specifications.
       shared_ptr<string> nodeClass_ {};
@@ -430,9 +430,9 @@ namespace Models
       shared_ptr<string> vSwitchId_ {};
       // VPC ID
       shared_ptr<string> vpcId_ {};
-      // The complete HTTP access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+      // The HTTP access URL of the app.
       shared_ptr<string> webAppsHttpUrl_ {};
-      // The complete HTTPS access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+      // The HTTPS access URL of the app.
       shared_ptr<string> webAppsUrl_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -530,9 +530,9 @@ namespace Models
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The authentication principal type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encoded diagnostic message.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of missing permissions.
+      // The no permission type.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};

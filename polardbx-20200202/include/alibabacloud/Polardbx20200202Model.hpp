@@ -581,6 +581,9 @@
 #include <alibabacloud/models/QueryColumnarLogSSERequest.hpp>
 #include <alibabacloud/models/QueryColumnarLogSSEResponseBody.hpp>
 #include <alibabacloud/models/QueryColumnarLogSSEResponse.hpp>
+#include <alibabacloud/models/QueryShowRequest.hpp>
+#include <alibabacloud/models/QueryShowResponseBody.hpp>
+#include <alibabacloud/models/QueryShowResponse.hpp>
 #include <alibabacloud/models/RefreshImportMetaRequest.hpp>
 #include <alibabacloud/models/RefreshImportMetaResponseBody.hpp>
 #include <alibabacloud/models/RefreshImportMetaResponse.hpp>

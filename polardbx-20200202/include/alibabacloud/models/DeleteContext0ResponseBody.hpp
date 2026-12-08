@@ -102,9 +102,9 @@ namespace Models
       shared_ptr<string> context0InstanceName_ {};
       // The name of the instance.
       shared_ptr<string> DBInstanceName_ {};
-      // The name of the dashboard instance for the context service.
+      // The name of the dashboard replica set for the context service.
       shared_ptr<string> dashboardReplicaSetName_ {};
-      // The name of the service instance for the context service.
+      // The name of the service replica set for the context service.
       shared_ptr<string> serviceReplicaSetName_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};

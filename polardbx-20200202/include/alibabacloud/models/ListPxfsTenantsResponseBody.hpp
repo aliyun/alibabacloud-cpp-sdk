@@ -177,7 +177,7 @@ namespace Models
         shared_ptr<int64_t> dedupBytes_ {};
         // The current logical usage of the tenant, in bytes.
         shared_ptr<int64_t> logicalBytes_ {};
-        // The current number of logical files for the tenant.
+        // The current number of logical files of the tenant.
         shared_ptr<int64_t> logicalFiles_ {};
         // The actual physical storage space occupied by the tenant, in bytes.
         shared_ptr<int64_t> physicalBytes_ {};

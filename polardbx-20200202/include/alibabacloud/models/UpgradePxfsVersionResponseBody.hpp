@@ -95,7 +95,7 @@ namespace Models
       shared_ptr<string> minorVersion_ {};
       // The Agent file service instance ID.
       shared_ptr<string> pxfsInstanceId_ {};
-      // The ID of the task.
+      // The task ID.
       shared_ptr<int32_t> taskId_ {};
     };
 
@@ -183,7 +183,7 @@ namespace Models
 
 
     protected:
-      // The authorization action.
+      // The authentication action.
       shared_ptr<string> authAction_ {};
       // The identity used for authentication in the request.
       shared_ptr<string> authPrincipalDisplayName_ {};
@@ -191,11 +191,11 @@ namespace Models
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The type of the authenticated principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic information.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the access denial.
+      // The type of the permission denial.
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy.
+      // The policy type.
       shared_ptr<string> policyType_ {};
     };
 
@@ -227,11 +227,11 @@ namespace Models
 
 
   protected:
-    // The details of the unauthorized access.
+    // The access denial details.
     shared_ptr<UpgradePxfsVersionResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The response data.
     shared_ptr<UpgradePxfsVersionResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

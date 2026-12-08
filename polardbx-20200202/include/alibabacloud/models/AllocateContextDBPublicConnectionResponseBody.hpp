@@ -141,7 +141,7 @@ namespace Models
       shared_ptr<string> contextDBInstanceName_ {};
       // The instance ID.
       shared_ptr<int32_t> DBInstanceId_ {};
-      // The instance ID.
+      // The ID of the instance.
       shared_ptr<string> DBInstanceName_ {};
       // The network type of the connection string.
       shared_ptr<int32_t> DBInstanceNetType_ {};
@@ -149,7 +149,7 @@ namespace Models
       shared_ptr<string> nodeType_ {};
       // The port number.
       shared_ptr<string> port_ {};
-      // The backend task ID.
+      // The ID of the backend task.
       shared_ptr<int32_t> taskId_ {};
       // The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.
       shared_ptr<string> vip_ {};
@@ -243,11 +243,11 @@ namespace Models
       shared_ptr<string> authAction_ {};
       // The identity used for authentication in the request.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // See the preceding description.
+      // Same as above.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // See the preceding description.
+      // Same as above.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic information.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
       // The type of the missing permission.
       shared_ptr<string> noPermissionType_ {};
@@ -287,7 +287,7 @@ namespace Models
     shared_ptr<AllocateContextDBPublicConnectionResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The task details.
     shared_ptr<AllocateContextDBPublicConnectionResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

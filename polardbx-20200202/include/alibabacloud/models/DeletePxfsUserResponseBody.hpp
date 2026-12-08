@@ -82,9 +82,9 @@ namespace Models
     protected:
       // Indicates whether the identity is deleted.
       shared_ptr<bool> deleted_ {};
-      // The name of the identity.
+      // The identity name.
       shared_ptr<string> identityName_ {};
-      // The ID of the tenant.
+      // The tenant ID.
       shared_ptr<string> tenantId_ {};
     };
 
@@ -180,7 +180,7 @@ namespace Models
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The type of the authentication principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic information.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
       // The no-permission type.
       shared_ptr<string> noPermissionType_ {};
@@ -216,11 +216,11 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The access denial details.
     shared_ptr<DeletePxfsUserResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The response data.
     shared_ptr<DeletePxfsUserResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -130,17 +130,17 @@ namespace Models
       shared_ptr<string> contextDBInstanceName_ {};
       // The instance ID.
       shared_ptr<int32_t> DBInstanceId_ {};
-      // The instance ID.
+      // The instance name.
       shared_ptr<string> DBInstanceName_ {};
       // The network type.
       shared_ptr<int32_t> netType_ {};
-      // The query node type. Valid values:
+      // The queried node type. Valid values:
       // - service
       // - dashboard
       shared_ptr<string> nodeType_ {};
-      // The database endpoint before the switchover.
+      // The database connection address before the switchover.
       shared_ptr<string> oldConnectionString_ {};
-      // The previous port value.
+      // The previous port number.
       shared_ptr<string> oldPort_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};
@@ -240,7 +240,7 @@ namespace Models
       shared_ptr<string> authPrincipalType_ {};
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the permission denial.
+      // The type of missing permissions.
       shared_ptr<string> noPermissionType_ {};
       // PolicyType
       shared_ptr<string> policyType_ {};
@@ -274,7 +274,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The detailed reason for the access denial.
     shared_ptr<ReleaseContextDBPublicConnectionResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The operation result.
     shared_ptr<ReleaseContextDBPublicConnectionResponseBody::Data> data_ {};

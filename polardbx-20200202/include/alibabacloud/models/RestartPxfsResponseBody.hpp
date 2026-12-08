@@ -172,13 +172,13 @@ namespace Models
 
 
     protected:
-      // The authorization action.
+      // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authorization principal.
+      // The type of the authentication principal.
       shared_ptr<string> authPrincipalType_ {};
       // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};

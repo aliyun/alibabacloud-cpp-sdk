@@ -70,7 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceName_ {};
-    // The name of the identity.
+    // The identity name.
     // 
     // This parameter is required.
     shared_ptr<string> identityName_ {};
@@ -78,7 +78,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the tenant.
+    // The tenant ID.
     // 
     // This parameter is required.
     shared_ptr<string> tenantId_ {};

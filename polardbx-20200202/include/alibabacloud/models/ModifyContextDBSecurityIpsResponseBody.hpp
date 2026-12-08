@@ -109,7 +109,7 @@ namespace Models
       shared_ptr<string> DBInstanceName_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};
-      // The list of task IDs in the task group.
+      // The list of task IDs under the task group.
       shared_ptr<vector<int32_t>> taskIds_ {};
     };
 
@@ -210,7 +210,7 @@ namespace Models
       shared_ptr<string> authPrincipalType_ {};
       // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The no permission type.
+      // The no-permission type.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};

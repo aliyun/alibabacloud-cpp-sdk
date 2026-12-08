@@ -230,15 +230,15 @@ namespace Models
 
 
     protected:
-      // The description as mentioned above.
+      // The authentication action.
       shared_ptr<string> authAction_ {};
       // The identity used for authentication in the request.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The description as mentioned above.
+      // The authentication action.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The description as mentioned above.
+      // The authentication action.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic information.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
       // NoPermissionType
       shared_ptr<string> noPermissionType_ {};
@@ -274,7 +274,7 @@ namespace Models
 
 
   protected:
-    // The detailed reasons for the access denial.
+    // The details of the access denial.
     shared_ptr<ReleaseContext0PublicConnectionResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The task details.
     shared_ptr<ReleaseContext0PublicConnectionResponseBody::Data> data_ {};

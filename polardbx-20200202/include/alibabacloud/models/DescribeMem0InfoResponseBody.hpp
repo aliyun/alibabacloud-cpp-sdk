@@ -176,7 +176,7 @@ namespace Models
           shared_ptr<string> VPCId_ {};
           // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
-          // The VPC instance ID.
+          // The VPC-connected instance ID.
           shared_ptr<string> vpcInstanceId_ {};
         };
 
@@ -386,12 +386,19 @@ namespace Models
 
 
     protected:
+      // The authentication action.
       shared_ptr<string> authAction_ {};
+      // The display name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
+      // The ID of the account to which the authentication principal belongs.
       shared_ptr<string> authPrincipalOwnerId_ {};
+      // The authentication principal type.
       shared_ptr<string> authPrincipalType_ {};
+      // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
+      // The no-permission type: ImplicitDeny or ExplicitDeny.
       shared_ptr<string> noPermissionType_ {};
+      // The policy type.
       shared_ptr<string> policyType_ {};
     };
 
@@ -423,8 +430,9 @@ namespace Models
 
 
   protected:
+    // The authentication failure details.
     shared_ptr<DescribeMem0InfoResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<DescribeMem0InfoResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

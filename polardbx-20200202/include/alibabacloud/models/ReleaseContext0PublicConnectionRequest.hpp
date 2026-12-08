@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The public connection string to release. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.
+    // The public connection string to be released. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.
     shared_ptr<string> currentConnectionString_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceName_ {};
-    // The type of the target node. Valid values: service, dashboard.
+    // The type of the target node. Valid values: service and dashboard.
     shared_ptr<string> nodeType_ {};
     // The region ID of the instance.
     // 

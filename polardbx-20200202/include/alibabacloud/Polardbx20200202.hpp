@@ -76,7 +76,7 @@ namespace Polardbx20200202
       Models::AllocateContext0PublicConnectionResponse allocateContext0PublicConnection(const Models::AllocateContext0PublicConnectionRequest &request);
 
       /**
-       * @summary Enables public network connection for a ContextDB-X service ReplicaSet.
+       * @summary Enables a public network connection for a ContextDB-X service ReplicaSet.
        *
        * @description This operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
@@ -87,7 +87,7 @@ namespace Polardbx20200202
       Models::AllocateContextDBPublicConnectionResponse allocateContextDBPublicConnectionWithOptions(const Models::AllocateContextDBPublicConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables public network connection for a ContextDB-X service ReplicaSet.
+       * @summary Enables a public network connection for a ContextDB-X service ReplicaSet.
        *
        * @description This operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
@@ -504,7 +504,7 @@ namespace Polardbx20200202
       Models::CreateGdnInstanceResponse createGdnInstance(const Models::CreateGdnInstanceRequest &request);
 
       /**
-       * @summary Adds a GDN secondary instance.
+       * @summary Adds a secondary instance to a global database network (GDN).
        *
        * @description <props="china">For more information about instance accounts, see [Account management](https://help.aliyun.com/document_detail/172163.html).
        *
@@ -515,7 +515,7 @@ namespace Polardbx20200202
       Models::CreateGdnStandbyMemberResponse createGdnStandbyMemberWithOptions(const Models::CreateGdnStandbyMemberRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a GDN secondary instance.
+       * @summary Adds a secondary instance to a global database network (GDN).
        *
        * @description <props="china">For more information about instance accounts, see [Account management](https://help.aliyun.com/document_detail/172163.html).
        *
@@ -921,9 +921,9 @@ namespace Polardbx20200202
       Models::DeleteAccountResponse deleteAccount(const Models::DeleteAccountRequest &request);
 
       /**
-       * @summary Deletes a context service.
+       * @summary Deletes the context service.
        *
-       * @description Deletes the custom endpoint of a specified database instance and closes the access entry for the domain name.
+       * @description Deletes the custom endpoint of a specified database instance and disables access to the domain name.
        *
        * @param request DeleteContext0Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -932,9 +932,9 @@ namespace Polardbx20200202
       Models::DeleteContext0Response deleteContext0WithOptions(const Models::DeleteContext0Request &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a context service.
+       * @summary Deletes the context service.
        *
-       * @description Deletes the custom endpoint of a specified database instance and closes the access entry for the domain name.
+       * @description Deletes the custom endpoint of a specified database instance and disables access to the domain name.
        *
        * @param request DeleteContext0Request
        * @return DeleteContext0Response
@@ -942,9 +942,9 @@ namespace Polardbx20200202
       Models::DeleteContext0Response deleteContext0(const Models::DeleteContext0Request &request);
 
       /**
-       * @summary Deletes a ContextDB-X.
+       * @summary Deletes ContextDB-X.
        *
-       * @description Deletes the custom endpoint of a specified database instance and disables access through the domain name.
+       * @description Deletes the custom endpoint of a specified database instance and disables access to the domain name.
        *
        * @param request DeleteContextDBRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -953,9 +953,9 @@ namespace Polardbx20200202
       Models::DeleteContextDBResponse deleteContextDBWithOptions(const Models::DeleteContextDBRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a ContextDB-X.
+       * @summary Deletes ContextDB-X.
        *
-       * @description Deletes the custom endpoint of a specified database instance and disables access through the domain name.
+       * @description Deletes the custom endpoint of a specified database instance and disables access to the domain name.
        *
        * @param request DeleteContextDBRequest
        * @return DeleteContextDBResponse
@@ -1122,8 +1122,8 @@ namespace Polardbx20200202
        * @summary Deletes a PolarDB-X Search whitelist group.
        *
        * @description - Binary log files are retained for 15 days by default.
-       * - The returned log list includes all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
-       * - If the DownloadLink parameter is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
+       * - The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.
+       * - If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
        *
        * @param request DeleteOpenSearchWhitelistGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1135,8 +1135,8 @@ namespace Polardbx20200202
        * @summary Deletes a PolarDB-X Search whitelist group.
        *
        * @description - Binary log files are retained for 15 days by default.
-       * - The returned log list includes all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
-       * - If the DownloadLink parameter is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
+       * - The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.
+       * - If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
        *
        * @param request DeleteOpenSearchWhitelistGroupRequest
        * @return DeleteOpenSearchWhitelistGroupResponse
@@ -2119,9 +2119,9 @@ namespace Polardbx20200202
       Models::DescribeGdnInstancesResponse describeGdnInstances(const Models::DescribeGdnInstancesRequest &request);
 
       /**
-       * @summary Retrieves the memory engine information.
+       * @summary Queries the memory engine information.
        *
-       * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+       * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data processing, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
        *
        * @param request DescribeMem0InfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2130,9 +2130,9 @@ namespace Polardbx20200202
       Models::DescribeMem0InfoResponse describeMem0InfoWithOptions(const Models::DescribeMem0InfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the memory engine information.
+       * @summary Queries the memory engine information.
        *
-       * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+       * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data processing, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
        *
        * @param request DescribeMem0InfoRequest
        * @return DescribeMem0InfoResponse
@@ -2719,7 +2719,7 @@ namespace Polardbx20200202
       Models::DescribeShowStorageInfoResponse describeShowStorageInfo(const Models::DescribeShowStorageInfoRequest &request);
 
       /**
-       * @summary Queries the details of slow SQL statements on the compute nodes and storage nodes of a PolarDB-X instance.
+       * @summary Queries the details of slow SQL queries on compute nodes and storage nodes of PolarDB-X.
        *
        * @param request DescribeSlowLogRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2728,7 +2728,7 @@ namespace Polardbx20200202
       Models::DescribeSlowLogRecordsResponse describeSlowLogRecordsWithOptions(const Models::DescribeSlowLogRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of slow SQL statements on the compute nodes and storage nodes of a PolarDB-X instance.
+       * @summary Queries the details of slow SQL queries on compute nodes and storage nodes of PolarDB-X.
        *
        * @param request DescribeSlowLogRecordsRequest
        * @return DescribeSlowLogRecordsResponse
@@ -3111,9 +3111,9 @@ namespace Polardbx20200202
       Models::ExecuteMetaQueryResponse executeMetaQuery(const Models::ExecuteMetaQueryRequest &request);
 
       /**
-       * @summary Queries the PXFS tenants.
+       * @summary Queries the list of PXFS tenants.
        *
-       * @description Queries the PXFS tenants of a specified PolarDB-X instance and returns the quota, throttling, and usage information of the tenants.
+       * @description Queries the list of PXFS tenants under a specified PolarDB-X instance and returns the tenant quota, throttling, and usage information.
        *
        * @param request ListPxfsTenantsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3122,9 +3122,9 @@ namespace Polardbx20200202
       Models::ListPxfsTenantsResponse listPxfsTenantsWithOptions(const Models::ListPxfsTenantsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the PXFS tenants.
+       * @summary Queries the list of PXFS tenants.
        *
-       * @description Queries the PXFS tenants of a specified PolarDB-X instance and returns the quota, throttling, and usage information of the tenants.
+       * @description Queries the list of PXFS tenants under a specified PolarDB-X instance and returns the tenant quota, throttling, and usage information.
        *
        * @param request ListPxfsTenantsRequest
        * @return ListPxfsTenantsResponse
@@ -3297,7 +3297,7 @@ namespace Polardbx20200202
       Models::ModifyContext0SecurityIpsResponse modifyContext0SecurityIps(const Models::ModifyContext0SecurityIpsRequest &request);
 
       /**
-       * @summary Modifies the whitelist of a ContextDB-X service ReplicaSet.
+       * @summary Modifies the whitelist for a ContextDB-X service ReplicaSet.
        *
        * @description ****
        *
@@ -3308,7 +3308,7 @@ namespace Polardbx20200202
       Models::ModifyContextDBSecurityIpsResponse modifyContextDBSecurityIpsWithOptions(const Models::ModifyContextDBSecurityIpsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the whitelist of a ContextDB-X service ReplicaSet.
+       * @summary Modifies the whitelist for a ContextDB-X service ReplicaSet.
        *
        * @description ****
        *
@@ -3769,7 +3769,7 @@ namespace Polardbx20200202
       Models::QueryColumnarLogResponse queryColumnarLog(const Models::QueryColumnarLogRequest &request);
 
       /**
-       * @summary Queries full column store audit logs by using streaming.
+       * @summary Streams the complete column store audit logs.
        *
        * @description ****
        *
@@ -3780,7 +3780,7 @@ namespace Polardbx20200202
       FutureGenerator<Models::QueryColumnarLogSSEResponse> queryColumnarLogSSEWithSSE(const Models::QueryColumnarLogSSERequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries full column store audit logs by using streaming.
+       * @summary Streams the complete column store audit logs.
        *
        * @description ****
        *
@@ -3791,7 +3791,7 @@ namespace Polardbx20200202
       Models::QueryColumnarLogSSEResponse queryColumnarLogSSEWithOptions(const Models::QueryColumnarLogSSERequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries full column store audit logs by using streaming.
+       * @summary Streams the complete column store audit logs.
        *
        * @description ****
        *
@@ -3799,6 +3799,85 @@ namespace Polardbx20200202
        * @return QueryColumnarLogSSEResponse
        */
       Models::QueryColumnarLogSSEResponse queryColumnarLogSSE(const Models::QueryColumnarLogSSERequest &request);
+
+      /**
+       * @summary Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.
+       *
+       * @description Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the `polardbx:QueryShow` permission on the target instance.
+       * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return `UnsupportedCapability`.
+       * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce PageSize.
+       * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses `SHOW FULL`, and support is determined by the target kernel. `?` represents the bound variable name.
+       * | Key | Query content | Name parameters | Corresponding SQL |
+       * | --- | --- | --- | --- |
+       * | DATABASES | Database list | None | `SHOW DATABASES` |
+       * | CREATE_DATABASE | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
+       * | CREATE_TABLE | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
+       * | TABLES | List of tables and views in a database | Database name | `` SHOW TABLES FROM `{db}` `` |
+       * | BROADCASTS | Broadcast table list | Database name | `SHOW BROADCASTS` |
+       * | TABLEGROUP | Table group information | Database name | `SHOW TABLEGROUP` |
+       * | TOPOLOGY | Physical topology of a table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
+       * | TABLE_INFO | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
+       * | STORAGE | Storage node information | None | `SHOW STORAGE` |
+       * | DS | Data source information | None | `SHOW DS` |
+       * | PROCESSLIST | Sessions and executing statements | None | `SHOW PROCESSLIST` |
+       * | PHYSICAL_PROCESSLIST | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
+       * | TRANS | Active transactions | Database name | `SHOW TRANS` |
+       * | COLUMNAR_TRANS | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
+       * | LOCAL_DEADLOCKS | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
+       * | GLOBAL_DEADLOCKS | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
+       * | METADATA_LOCK | Metadata locks of a table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
+       * | VARIABLES | Global variables | Variable name (optional) | `SHOW GLOBAL VARIABLES`. If VariableName is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
+       * | STATS | Instance running statistics | None | `SHOW STATS` |
+       * | DDL | DDL job list | Database name | `SHOW DDL` |
+       * | DDL_RESULT | DDL job execution results | Database name | `SHOW DDL RESULT` |
+       * | DDL_STATUS | DDL job execution status | Database name | `SHOW DDL STATUS` |
+       * | CCL_RULES | Concurrency control rules | None | `SHOW CCL_RULES` |
+       * | SEQUENCES | Sequence list | Database name | `SHOW SEQUENCES` |
+       *
+       * @param request QueryShowRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryShowResponse
+       */
+      Models::QueryShowResponse queryShowWithOptions(const Models::QueryShowRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.
+       *
+       * @description Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the `polardbx:QueryShow` permission on the target instance.
+       * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return `UnsupportedCapability`.
+       * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce PageSize.
+       * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses `SHOW FULL`, and support is determined by the target kernel. `?` represents the bound variable name.
+       * | Key | Query content | Name parameters | Corresponding SQL |
+       * | --- | --- | --- | --- |
+       * | DATABASES | Database list | None | `SHOW DATABASES` |
+       * | CREATE_DATABASE | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
+       * | CREATE_TABLE | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
+       * | TABLES | List of tables and views in a database | Database name | `` SHOW TABLES FROM `{db}` `` |
+       * | BROADCASTS | Broadcast table list | Database name | `SHOW BROADCASTS` |
+       * | TABLEGROUP | Table group information | Database name | `SHOW TABLEGROUP` |
+       * | TOPOLOGY | Physical topology of a table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
+       * | TABLE_INFO | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
+       * | STORAGE | Storage node information | None | `SHOW STORAGE` |
+       * | DS | Data source information | None | `SHOW DS` |
+       * | PROCESSLIST | Sessions and executing statements | None | `SHOW PROCESSLIST` |
+       * | PHYSICAL_PROCESSLIST | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
+       * | TRANS | Active transactions | Database name | `SHOW TRANS` |
+       * | COLUMNAR_TRANS | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
+       * | LOCAL_DEADLOCKS | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
+       * | GLOBAL_DEADLOCKS | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
+       * | METADATA_LOCK | Metadata locks of a table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
+       * | VARIABLES | Global variables | Variable name (optional) | `SHOW GLOBAL VARIABLES`. If VariableName is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
+       * | STATS | Instance running statistics | None | `SHOW STATS` |
+       * | DDL | DDL job list | Database name | `SHOW DDL` |
+       * | DDL_RESULT | DDL job execution results | Database name | `SHOW DDL RESULT` |
+       * | DDL_STATUS | DDL job execution status | Database name | `SHOW DDL STATUS` |
+       * | CCL_RULES | Concurrency control rules | None | `SHOW CCL_RULES` |
+       * | SEQUENCES | Sequence list | Database name | `SHOW SEQUENCES` |
+       *
+       * @param request QueryShowRequest
+       * @return QueryShowResponse
+       */
+      Models::QueryShowResponse queryShow(const Models::QueryShowRequest &request);
 
       /**
        * @summary Refreshes the metadata of an import task.
@@ -3835,9 +3914,9 @@ namespace Polardbx20200202
       Models::ReleaseColdDataVolumeResponse releaseColdDataVolume(const Models::ReleaseColdDataVolumeRequest &request);
 
       /**
-       * @summary Initiates a shutdown of the public network connection for a specified physical ReplicaSet of the context service.
+       * @summary Closes the public network connection of a specified physical ReplicaSet for the context service.
        *
-       * @description This API operation confirms that no active connections exist before a rollback task to ensure operational security.
+       * @description This operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
        * @param request ReleaseContext0PublicConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3846,9 +3925,9 @@ namespace Polardbx20200202
       Models::ReleaseContext0PublicConnectionResponse releaseContext0PublicConnectionWithOptions(const Models::ReleaseContext0PublicConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates a shutdown of the public network connection for a specified physical ReplicaSet of the context service.
+       * @summary Closes the public network connection of a specified physical ReplicaSet for the context service.
        *
-       * @description This API operation confirms that no active connections exist before a rollback task to ensure operational security.
+       * @description This operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
        * @param request ReleaseContext0PublicConnectionRequest
        * @return ReleaseContext0PublicConnectionResponse
@@ -3856,9 +3935,9 @@ namespace Polardbx20200202
       Models::ReleaseContext0PublicConnectionResponse releaseContext0PublicConnection(const Models::ReleaseContext0PublicConnectionRequest &request);
 
       /**
-       * @summary Shuts down the public network connection for a ContextDB-X service ReplicaSet.
+       * @summary Closes the public network connection for the ContextDB-X service ReplicaSet.
        *
-       * @description This operation is used to confirm that no active connections exist before a rollback task, ensuring operation safety.
+       * @description This API operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
        * @param request ReleaseContextDBPublicConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3867,9 +3946,9 @@ namespace Polardbx20200202
       Models::ReleaseContextDBPublicConnectionResponse releaseContextDBPublicConnectionWithOptions(const Models::ReleaseContextDBPublicConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Shuts down the public network connection for a ContextDB-X service ReplicaSet.
+       * @summary Closes the public network connection for the ContextDB-X service ReplicaSet.
        *
-       * @description This operation is used to confirm that no active connections exist before a rollback task, ensuring operation safety.
+       * @description This API operation verifies that no active connections exist before a rollback task to ensure operational security.
        *
        * @param request ReleaseContextDBPublicConnectionRequest
        * @return ReleaseContextDBPublicConnectionResponse

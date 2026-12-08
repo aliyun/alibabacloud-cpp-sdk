@@ -119,20 +119,20 @@ namespace Models
 
 
     protected:
-      // The authentication action.
+      // The authorization action.
       shared_ptr<string> authAction_ {};
       // The display name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
       // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of identity used for authentication in the request. Valid values:
-      // - SubUser: RAM user
-      // - AssumedRoleUser: RAM role
-      // - Federated: SSO federated identity
+      // The type of the identity used for authentication in the request. Valid values:
+      // - SubUser: RAM user.
+      // - AssumedRoleUser: RAM role.
+      // - Federated: SSO federated identity.
       shared_ptr<string> authPrincipalType_ {};
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The permission denial type.
+      // The type of the access denial.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -171,9 +171,9 @@ namespace Models
 
 
   protected:
-    // The details of the access denied error.
+    // The access denial details.
     shared_ptr<ModifyOpenSearchAccessProtocolResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
+    // The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
     shared_ptr<string> message_ {};
     // The backend protocol. Valid values:
     // 

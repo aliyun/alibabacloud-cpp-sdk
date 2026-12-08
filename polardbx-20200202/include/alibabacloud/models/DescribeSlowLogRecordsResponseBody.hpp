@@ -298,60 +298,60 @@ namespace Models
 
 
     protected:
-      // The name of the compute node. This field is available only for compute nodes (CN).
+      // The name of the compute node. This field is available only for CNs.
       shared_ptr<string> CNname_ {};
       // The name of the database.
       shared_ptr<string> DBName_ {};
-      // The extended field. This field is available only for compute nodes (CN).
+      // The extension field. This field is available only for CNs.
       shared_ptr<string> extension_ {};
-      // Indicates whether the execution failed. This field is available only for compute nodes (CN).
+      // Indicates whether the query failed. This field is available only for CNs.
       shared_ptr<string> fail_ {};
-      // The number of fetched rows. This field is available only for compute nodes (CN).
+      // The number of fetched rows. This field is available only for CNs.
       shared_ptr<string> frows_ {};
       // The name and address of the client that connects to the database.
       shared_ptr<string> hostAddress_ {};
-      // The name of the instance. This field is available only for storage nodes (DN).
+      // The name of the instance. This field is available only for DNs.
       shared_ptr<string> insName_ {};
-      // Indicates whether the Prepare mode is used. This field is available only for compute nodes (CN).
+      // Indicates whether the prepare mode is used. This field is available only for CNs.
       shared_ptr<string> isBind_ {};
-      // The lock duration. Unit: milliseconds. This field is available only for storage nodes (DN).
+      // The lock duration. Unit: milliseconds. This field is available only for DNs.
       shared_ptr<string> lockTimeMS_ {};
-      // The parameters in the Prepare mode. This field is available only for compute nodes (CN).
+      // The parameters in prepare mode. This field is available only for CNs.
       shared_ptr<string> params_ {};
-      // The number of scanned rows. This field is available only for storage nodes (DN).
+      // The number of scanned rows. This field is available only for DNs.
       shared_ptr<string> parseRowCounts_ {};
-      // The timestamp. Specify the time in the YYYY-MM-ddTHH:mm.ss.SSSZ format. The time must be in UTC.
+      // The timestamp. Format: YYYY-MM-ddTHH:mm:ss.SSSZ (UTC).
       // 
-      // - In the slow query logs of compute nodes (CN), this field indicates the start time of the execution.
-      // - In the slow query logs of storage nodes (DN), this field indicates the completion time of the execution.
+      // - For CN slow logs, this field indicates the execution start time.
+      // - For DN slow logs, this field indicates the execution completion time.
       shared_ptr<string> queryStartTime_ {};
       // The execution duration of the SQL statement. Unit: seconds.
       shared_ptr<string> queryTime_ {};
       // The execution duration of the SQL statement. Unit: milliseconds.
       shared_ptr<string> queryTimeMS_ {};
-      // The number of returned rows. This field is available only for storage nodes (DN).
+      // The number of returned rows. This field is available only for DNs.
       shared_ptr<string> returnRowCounts_ {};
-      // The number of affected or returned rows. This field is available only for compute nodes (CN).
+      // The number of affected or returned rows. This field is available only for CNs.
       shared_ptr<string> rows_ {};
-      // The number of physical SQL statements. This field is available only for compute nodes (CN).
+      // The number of physical SQL statements. This field is available only for CNs.
       shared_ptr<string> SCNT_ {};
-      // The unique identifier of the SQL statement in the slow query log statistics.
+      // The unique identity of the SQL statement in slow query log statistics.
       shared_ptr<string> SQLHash_ {};
       // The SQL statement.
       shared_ptr<string> SQLText_ {};
-      // The type of the SQL statement. This field is available only for compute nodes (CN).
+      // The SQL type. This field is available only for CNs.
       shared_ptr<string> sqlType_ {};
-      // The kernel template ID. This field is available only for compute nodes (CN).
+      // The kernel template ID. This field is available only for CNs.
       shared_ptr<string> templateId_ {};
-      // Indicates whether the SQL statement is too long. This field is available only for compute nodes (CN).
+      // Indicates whether the SQL statement is too long. This field is available only for CNs.
       shared_ptr<string> tooLong_ {};
-      // The trace ID. This field is available only for compute nodes (CN).
+      // The trace ID. This field is available only for CNs.
       shared_ptr<string> traceId_ {};
-      // The transaction policy. This field is available only for compute nodes (CN).
+      // The transaction policy. This field is available only for CNs.
       shared_ptr<string> transactionPolicy_ {};
-      // The transaction ID. This field is available only for compute nodes (CN).
+      // The transaction ID. This field is available only for CNs.
       shared_ptr<string> trxId_ {};
-      // The workload type. This field is available only for compute nodes (CN).
+      // The workload type. This field is available only for CNs.
       shared_ptr<string> WT_ {};
     };
 
@@ -404,11 +404,11 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The details of the slow query logs.
+    // The list of slow log details.
     shared_ptr<vector<DescribeSlowLogRecordsResponseBody::Items>> items_ {};
-    // The page number of the returned page.
+    // The current page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<string> pageRecordCount_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -320,12 +320,11 @@ namespace Models
     shared_ptr<bool> autoRenew_ {};
     // The number of compute nodes.
     shared_ptr<int32_t> CNNodeCount_ {};
-    // The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.
+    // The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
     shared_ptr<string> clientToken_ {};
-    // The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+    // The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local SSD specifications for Enterprise Edition:
-    // 
+    // Local disk specifications for Enterprise Edition:
     // - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
     // - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
     // - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
@@ -339,7 +338,6 @@ namespace Models
     // - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
     // - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
     // - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
-    // 
     // 
     // Cloud disk specifications for Enterprise Edition:
     // - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
@@ -356,9 +354,9 @@ namespace Models
     // - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
     // - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
     shared_ptr<string> cnClass_ {};
-    // The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.
+    // The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
     // 
-    // Local SSD specifications for Standard Edition:
+    // Local disk specifications for Standard Edition:
     // - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
     // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
     // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
@@ -419,18 +417,17 @@ namespace Models
     // - **polarx.mysql.x4.8xlarge.c25**: 64 cores, 256 GB (dedicated)
     // - **polarx.mysql.x8.8xlarge.c25**: 64 cores, 512 GB (dedicated)
     shared_ptr<string> DBNodeClass_ {};
-    // The number of nodes in the instance.
-    // * Standard Edition: 1
-    // * Enterprise Edition: >=2
+    // The number of nodes in the instance. Valid values:
+    // - Standard Edition: 1
+    // - Enterprise Edition: >=2
     shared_ptr<int32_t> DBNodeCount_ {};
     // The number of storage nodes.
     shared_ptr<int32_t> DNNodeCount_ {};
     // The description of the database.
     shared_ptr<string> description_ {};
-    // The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+    // The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local SSD specifications for Enterprise Edition:
-    // 
+    // Local disk specifications for Enterprise Edition:
     // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
     // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
     // - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
@@ -449,9 +446,7 @@ namespace Models
     // - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
     // - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
     // 
-    // 
     // Cloud disk specifications for Enterprise Edition:
-    // 
     // - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
     // - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
     // - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
@@ -470,13 +465,13 @@ namespace Models
     // - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
     // - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
     shared_ptr<string> dnClass_ {};
-    // The disk space size of the storage node.
+    // The disk space of the storage node.
     shared_ptr<string> dnStorageSpace_ {};
     // The MySQL DPI engine version. Valid values: 5.7 and 8.0.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
-    // The extra parameters.
+    // The additional parameters.
     shared_ptr<string> extraParamsShrink_ {};
     // Specifies whether the instance to be created is a column store read-only instance.
     shared_ptr<bool> isColumnarReadDBInstance_ {};
@@ -484,9 +479,9 @@ namespace Models
     // - **true**: yes
     // - **false**: no
     shared_ptr<bool> isReadDBInstance_ {};
-    // The network type of the instance. Only VPC is supported.
+    // The network type. Only VPC is supported.
     shared_ptr<string> networkType_ {};
-    // The minor engine version. This parameter is generally not required.
+    // The minor version number. This parameter is generally not required.
     shared_ptr<string> originMinorVersion_ {};
     // The billing method of the instance. Valid values:
     // - **PREPAY**: subscription
@@ -494,7 +489,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.
+    // The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
     shared_ptr<string> period_ {};
     // The name of the primary instance. This parameter is required if the instance is a read-only instance.
     shared_ptr<string> primaryDBInstanceName_ {};
@@ -504,27 +499,27 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID. This parameter is not supported and can be left empty.
+    // The resource group ID. This parameter can be left empty. Resource groups are not supported.
     shared_ptr<string> resourceGroupId_ {};
     // The secondary zone.
     shared_ptr<string> secondaryZone_ {};
-    // The edition of the instance. Valid values:
+    // The instance edition. Valid values:
     // - enterprise: Enterprise Edition
     // - standard: Standard Edition
     shared_ptr<string> series_ {};
     // The storage type. Valid values:
-    // * custom_local_ssd: local SSD
-    // * cloud_auto: cloud disk
+    // - custom_local_ssd: local disk
+    // - cloud_auto: cloud disk
     shared_ptr<string> storageType_ {};
-    // The tertiary zone. This is the third active zone in a Three-zone deployment.
+    // The third active zone in a Three-zone deployment.
     shared_ptr<string> tertiaryZone_ {};
     // The topology type. Valid values:
-    // - **3azones**: Three-zone deployment
-    // - **1azone**: single active zone
+    // - **3azones**: Three-zone deployment (three active zones).
+    // - **1azone**: Single-zone deployment (one active zone).
     // 
     // This parameter is required.
     shared_ptr<string> topologyType_ {};
-    // The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.
+    // The subscription duration. This parameter is valid when the billing method is subscription.
     // 
     // > If Period is set to Year, valid values are 1, 2, and 3.
     shared_ptr<int32_t> usedTime_ {};

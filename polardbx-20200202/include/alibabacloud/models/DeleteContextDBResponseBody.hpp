@@ -102,9 +102,9 @@ namespace Models
       shared_ptr<string> contextDBInstanceName_ {};
       // The instance name.
       shared_ptr<string> DBInstanceName_ {};
-      // The context service dashboard instance name.
+      // The dashboard instance name of the context service.
       shared_ptr<string> dashboardReplicaSetName_ {};
-      // The context service service instance name.
+      // The service instance name of the context service.
       shared_ptr<string> serviceReplicaSetName_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};
@@ -200,11 +200,11 @@ namespace Models
       shared_ptr<string> authPrincipalDisplayName_ {};
       // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authentication principal.
+      // The authentication principal type.
       shared_ptr<string> authPrincipalType_ {};
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the permission denial.
+      // The no permission type.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -238,7 +238,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The access denied details.
     shared_ptr<DeleteContextDBResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The parameter details.
     shared_ptr<DeleteContextDBResponseBody::Data> data_ {};

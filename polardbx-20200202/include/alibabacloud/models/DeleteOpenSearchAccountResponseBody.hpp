@@ -163,11 +163,11 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The display name of the authentication principal.
+      // The display name of the security principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authentication principal.
+      // The owner ID of the security principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authentication principal.
+      // The type of the security principal.
       shared_ptr<string> authPrincipalType_ {};
       // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
@@ -205,9 +205,9 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denial.
     shared_ptr<DeleteOpenSearchAccountResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The data structure.
+    // The data struct.
     shared_ptr<DeleteOpenSearchAccountResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
