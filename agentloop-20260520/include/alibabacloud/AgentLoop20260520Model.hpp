@@ -16,6 +16,9 @@
 #include <alibabacloud/models/ContinuousStrategy.hpp>
 #include <alibabacloud/models/DataFilter.hpp>
 #include <alibabacloud/models/ExperimentPlanData.hpp>
+#include <alibabacloud/models/GymAction.hpp>
+#include <alibabacloud/models/Gym.hpp>
+#include <alibabacloud/models/GymAsset.hpp>
 #include <alibabacloud/models/IndexJsonKey.hpp>
 #include <alibabacloud/models/IndexKey.hpp>
 #include <alibabacloud/models/OfflineExperimentConfig.hpp>
@@ -61,6 +64,9 @@
 #include <alibabacloud/models/CreateExperimentRunRequest.hpp>
 #include <alibabacloud/models/CreateExperimentRunResponseBody.hpp>
 #include <alibabacloud/models/CreateExperimentRunResponse.hpp>
+#include <alibabacloud/models/CreateGymRequest.hpp>
+#include <alibabacloud/models/CreateGymResponseBody.hpp>
+#include <alibabacloud/models/CreateGymResponse.hpp>
 #include <alibabacloud/models/CreateMultiModalTaskRequest.hpp>
 #include <alibabacloud/models/CreateMultiModalTaskResponseBody.hpp>
 #include <alibabacloud/models/CreateMultiModalTaskResponse.hpp>
@@ -106,6 +112,9 @@
 #include <alibabacloud/models/DeleteExperimentRunRequest.hpp>
 #include <alibabacloud/models/DeleteExperimentRunResponseBody.hpp>
 #include <alibabacloud/models/DeleteExperimentRunResponse.hpp>
+#include <alibabacloud/models/DeleteGymRequest.hpp>
+#include <alibabacloud/models/DeleteGymResponseBody.hpp>
+#include <alibabacloud/models/DeleteGymResponse.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskRequest.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskResponseBody.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskResponse.hpp>
@@ -151,6 +160,9 @@
 #include <alibabacloud/models/GetExperimentRunRequest.hpp>
 #include <alibabacloud/models/GetExperimentRunResponseBody.hpp>
 #include <alibabacloud/models/GetExperimentRunResponse.hpp>
+#include <alibabacloud/models/GetGymRequest.hpp>
+#include <alibabacloud/models/GetGymResponseBody.hpp>
+#include <alibabacloud/models/GetGymResponse.hpp>
 #include <alibabacloud/models/GetOptimizeRunRequest.hpp>
 #include <alibabacloud/models/GetOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/GetOptimizeRunResponse.hpp>
@@ -166,6 +178,9 @@
 #include <alibabacloud/models/GetPipelineStatsRequest.hpp>
 #include <alibabacloud/models/GetPipelineStatsResponseBody.hpp>
 #include <alibabacloud/models/GetPipelineStatsResponse.hpp>
+#include <alibabacloud/models/InvokeGymActionRequest.hpp>
+#include <alibabacloud/models/InvokeGymActionResponseBody.hpp>
+#include <alibabacloud/models/InvokeGymActionResponse.hpp>
 #include <alibabacloud/models/ListAgentSpacesRequest.hpp>
 #include <alibabacloud/models/ListAgentSpacesShrinkRequest.hpp>
 #include <alibabacloud/models/ListAgentSpacesResponseBody.hpp>
@@ -201,6 +216,9 @@
 #include <alibabacloud/models/ListExperimentRunsRequest.hpp>
 #include <alibabacloud/models/ListExperimentRunsResponseBody.hpp>
 #include <alibabacloud/models/ListExperimentRunsResponse.hpp>
+#include <alibabacloud/models/ListGymsRequest.hpp>
+#include <alibabacloud/models/ListGymsResponseBody.hpp>
+#include <alibabacloud/models/ListGymsResponse.hpp>
 #include <alibabacloud/models/ListOptimizeRunsRequest.hpp>
 #include <alibabacloud/models/ListOptimizeRunsResponseBody.hpp>
 #include <alibabacloud/models/ListOptimizeRunsResponse.hpp>
@@ -274,6 +292,9 @@
 #include <alibabacloud/models/UpdateExperimentRunRequest.hpp>
 #include <alibabacloud/models/UpdateExperimentRunResponseBody.hpp>
 #include <alibabacloud/models/UpdateExperimentRunResponse.hpp>
+#include <alibabacloud/models/UpdateGymRequest.hpp>
+#include <alibabacloud/models/UpdateGymResponseBody.hpp>
+#include <alibabacloud/models/UpdateGymResponse.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunRequest.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunResponse.hpp>

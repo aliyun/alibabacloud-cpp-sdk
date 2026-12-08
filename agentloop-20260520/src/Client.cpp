@@ -931,6 +931,73 @@ CreateExperimentRunResponse Client::createExperimentRun(const string &agentSpace
 }
 
 /**
+ * @summary Creates a gym.
+ *
+ * @param request CreateGymRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateGymResponse
+ */
+CreateGymResponse Client::createGymWithOptions(const string &agentSpace, const CreateGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasConfig()) {
+    body["config"] = request.getConfig();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasGymId()) {
+    body["gymId"] = request.getGymId();
+  }
+
+  if (!!request.hasType()) {
+    body["type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateGym"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateGymResponse>();
+}
+
+/**
+ * @summary Creates a gym.
+ *
+ * @param request CreateGymRequest
+ * @return CreateGymResponse
+ */
+CreateGymResponse Client::createGym(const string &agentSpace, const CreateGymRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createGymWithOptions(agentSpace, request, headers, runtime);
+}
+
+/**
  * @summary Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
  *
  * @param request CreateMultiModalTaskRequest
@@ -1698,6 +1765,51 @@ DeleteExperimentRunResponse Client::deleteExperimentRun(const string &agentSpace
 }
 
 /**
+ * @summary Deletes a gym.
+ *
+ * @param request DeleteGymRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteGymResponse
+ */
+DeleteGymResponse Client::deleteGymWithOptions(const string &agentSpace, const string &gymId, const DeleteGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasForce()) {
+    query["force"] = request.getForce();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteGym"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms/" , Darabonba::Encode::Encoder::percentEncode(gymId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteGymResponse>();
+}
+
+/**
+ * @summary Deletes a gym.
+ *
+ * @param request DeleteGymRequest
+ * @return DeleteGymResponse
+ */
+DeleteGymResponse Client::deleteGym(const string &agentSpace, const string &gymId, const DeleteGymRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteGymWithOptions(agentSpace, gymId, request, headers, runtime);
+}
+
+/**
  * @summary Deletes an optimization task in a specified AgentSpace.
  *
  * @param request DeleteOptimizeTaskRequest
@@ -2399,6 +2511,51 @@ GetExperimentRunResponse Client::getExperimentRun(const string &agentSpace, cons
 }
 
 /**
+ * @summary Queries the details of a gym.
+ *
+ * @param request GetGymRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGymResponse
+ */
+GetGymResponse Client::getGymWithOptions(const string &agentSpace, const string &gymId, const GetGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasIncludeAssets()) {
+    query["includeAssets"] = request.getIncludeAssets();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetGym"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms/" , Darabonba::Encode::Encoder::percentEncode(gymId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGymResponse>();
+}
+
+/**
+ * @summary Queries the details of a gym.
+ *
+ * @param request GetGymRequest
+ * @return GetGymResponse
+ */
+GetGymResponse Client::getGym(const string &agentSpace, const string &gymId, const GetGymRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getGymWithOptions(agentSpace, gymId, request, headers, runtime);
+}
+
+/**
  * @summary Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
  *
  * @param request GetOptimizeRunRequest
@@ -2613,6 +2770,65 @@ GetPipelineStatsResponse Client::getPipelineStats(const string &agentSpace, cons
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getPipelineStatsWithOptions(agentSpace, pipelineName, request, headers, runtime);
+}
+
+/**
+ * @summary Triggers a gym action.
+ *
+ * @param request InvokeGymActionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return InvokeGymActionResponse
+ */
+InvokeGymActionResponse Client::invokeGymActionWithOptions(const string &agentSpace, const string &gymId, const InvokeGymActionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasAction()) {
+    body["action"] = request.getAction();
+  }
+
+  if (!!request.hasParams()) {
+    body["params"] = request.getParams();
+  }
+
+  if (!!request.hasTriggerId()) {
+    body["triggerId"] = request.getTriggerId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "InvokeGymAction"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms/" , Darabonba::Encode::Encoder::percentEncode(gymId) , "/actions")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<InvokeGymActionResponse>();
+}
+
+/**
+ * @summary Triggers a gym action.
+ *
+ * @param request InvokeGymActionRequest
+ * @return InvokeGymActionResponse
+ */
+InvokeGymActionResponse Client::invokeGymAction(const string &agentSpace, const string &gymId, const InvokeGymActionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return invokeGymActionWithOptions(agentSpace, gymId, request, headers, runtime);
 }
 
 /**
@@ -3308,6 +3524,71 @@ ListExperimentRunsResponse Client::listExperimentRuns(const string &agentSpace, 
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listExperimentRunsWithOptions(agentSpace, request, headers, runtime);
+}
+
+/**
+ * @summary Queries a list of training gyms.
+ *
+ * @param request ListGymsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGymsResponse
+ */
+ListGymsResponse Client::listGymsWithOptions(const string &agentSpace, const ListGymsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesiredState()) {
+    query["desiredState"] = request.getDesiredState();
+  }
+
+  if (!!request.hasKeyword()) {
+    query["keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["status"] = request.getStatus();
+  }
+
+  if (!!request.hasType()) {
+    query["type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGyms"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGymsResponse>();
+}
+
+/**
+ * @summary Queries a list of training gyms.
+ *
+ * @param request ListGymsRequest
+ * @return ListGymsResponse
+ */
+ListGymsResponse Client::listGyms(const string &agentSpace, const ListGymsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listGymsWithOptions(agentSpace, request, headers, runtime);
 }
 
 /**
@@ -4844,6 +5125,69 @@ UpdateExperimentRunResponse Client::updateExperimentRun(const string &agentSpace
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateExperimentRunWithOptions(agentSpace, recordId, request, headers, runtime);
+}
+
+/**
+ * @summary Updates a gym.
+ *
+ * @param request UpdateGymRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateGymResponse
+ */
+UpdateGymResponse Client::updateGymWithOptions(const string &agentSpace, const string &gymId, const UpdateGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["clientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasConfig()) {
+    body["config"] = request.getConfig();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDesiredState()) {
+    body["desiredState"] = request.getDesiredState();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateGym"},
+    {"version" , "2026-05-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/agentspace/" , Darabonba::Encode::Encoder::percentEncode(agentSpace) , "/gyms/" , Darabonba::Encode::Encoder::percentEncode(gymId))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateGymResponse>();
+}
+
+/**
+ * @summary Updates a gym.
+ *
+ * @param request UpdateGymRequest
+ * @return UpdateGymResponse
+ */
+UpdateGymResponse Client::updateGym(const string &agentSpace, const string &gymId, const UpdateGymRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateGymWithOptions(agentSpace, gymId, request, headers, runtime);
 }
 
 /**

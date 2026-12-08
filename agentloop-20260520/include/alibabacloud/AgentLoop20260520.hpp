@@ -287,6 +287,24 @@ namespace AgentLoop20260520
       Models::CreateExperimentRunResponse createExperimentRun(const string &agentSpace, const Models::CreateExperimentRunRequest &request);
 
       /**
+       * @summary Creates a gym.
+       *
+       * @param request CreateGymRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateGymResponse
+       */
+      Models::CreateGymResponse createGymWithOptions(const string &agentSpace, const Models::CreateGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a gym.
+       *
+       * @param request CreateGymRequest
+       * @return CreateGymResponse
+       */
+      Models::CreateGymResponse createGym(const string &agentSpace, const Models::CreateGymRequest &request);
+
+      /**
        * @summary Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
        *
        * @param request CreateMultiModalTaskRequest
@@ -597,6 +615,24 @@ namespace AgentLoop20260520
       Models::DeleteExperimentRunResponse deleteExperimentRun(const string &agentSpace, const string &recordId, const Models::DeleteExperimentRunRequest &request);
 
       /**
+       * @summary Deletes a gym.
+       *
+       * @param request DeleteGymRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteGymResponse
+       */
+      Models::DeleteGymResponse deleteGymWithOptions(const string &agentSpace, const string &gymId, const Models::DeleteGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a gym.
+       *
+       * @param request DeleteGymRequest
+       * @return DeleteGymResponse
+       */
+      Models::DeleteGymResponse deleteGym(const string &agentSpace, const string &gymId, const Models::DeleteGymRequest &request);
+
+      /**
        * @summary Deletes an optimization task in a specified AgentSpace.
        *
        * @param request DeleteOptimizeTaskRequest
@@ -899,6 +935,24 @@ namespace AgentLoop20260520
       Models::GetExperimentRunResponse getExperimentRun(const string &agentSpace, const string &recordId, const Models::GetExperimentRunRequest &request);
 
       /**
+       * @summary Queries the details of a gym.
+       *
+       * @param request GetGymRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetGymResponse
+       */
+      Models::GetGymResponse getGymWithOptions(const string &agentSpace, const string &gymId, const Models::GetGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a gym.
+       *
+       * @param request GetGymRequest
+       * @return GetGymResponse
+       */
+      Models::GetGymResponse getGym(const string &agentSpace, const string &gymId, const Models::GetGymRequest &request);
+
+      /**
        * @summary Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
        *
        * @param request GetOptimizeRunRequest
@@ -995,6 +1049,24 @@ namespace AgentLoop20260520
        * @return GetPipelineStatsResponse
        */
       Models::GetPipelineStatsResponse getPipelineStats(const string &agentSpace, const string &pipelineName, const Models::GetPipelineStatsRequest &request);
+
+      /**
+       * @summary Triggers a gym action.
+       *
+       * @param request InvokeGymActionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return InvokeGymActionResponse
+       */
+      Models::InvokeGymActionResponse invokeGymActionWithOptions(const string &agentSpace, const string &gymId, const Models::InvokeGymActionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Triggers a gym action.
+       *
+       * @param request InvokeGymActionRequest
+       * @return InvokeGymActionResponse
+       */
+      Models::InvokeGymActionResponse invokeGymAction(const string &agentSpace, const string &gymId, const Models::InvokeGymActionRequest &request);
 
       /**
        * @summary Queries a list of AgentSpaces.
@@ -1209,6 +1281,24 @@ namespace AgentLoop20260520
        * @return ListExperimentRunsResponse
        */
       Models::ListExperimentRunsResponse listExperimentRuns(const string &agentSpace, const Models::ListExperimentRunsRequest &request);
+
+      /**
+       * @summary Queries a list of training gyms.
+       *
+       * @param request ListGymsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListGymsResponse
+       */
+      Models::ListGymsResponse listGymsWithOptions(const string &agentSpace, const Models::ListGymsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a list of training gyms.
+       *
+       * @param request ListGymsRequest
+       * @return ListGymsResponse
+       */
+      Models::ListGymsResponse listGyms(const string &agentSpace, const Models::ListGymsRequest &request);
 
       /**
        * @summary Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
@@ -1691,6 +1781,24 @@ namespace AgentLoop20260520
        * @return UpdateExperimentRunResponse
        */
       Models::UpdateExperimentRunResponse updateExperimentRun(const string &agentSpace, const string &recordId, const Models::UpdateExperimentRunRequest &request);
+
+      /**
+       * @summary Updates a gym.
+       *
+       * @param request UpdateGymRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateGymResponse
+       */
+      Models::UpdateGymResponse updateGymWithOptions(const string &agentSpace, const string &gymId, const Models::UpdateGymRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a gym.
+       *
+       * @param request UpdateGymRequest
+       * @return UpdateGymResponse
+       */
+      Models::UpdateGymResponse updateGym(const string &agentSpace, const string &gymId, const Models::UpdateGymRequest &request);
 
       /**
        * @summary Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.

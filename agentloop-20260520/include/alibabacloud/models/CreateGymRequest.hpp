@@ -1,0 +1,110 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_CREATEGYMREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_CREATEGYMREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace AgentLoop20260520
+{
+namespace Models
+{
+  class CreateGymRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const CreateGymRequest& obj) { 
+      DARABONBA_ANY_TO_JSON(config, config_);
+      DARABONBA_PTR_TO_JSON(description, description_);
+      DARABONBA_PTR_TO_JSON(displayName, displayName_);
+      DARABONBA_PTR_TO_JSON(gymId, gymId_);
+      DARABONBA_PTR_TO_JSON(type, type_);
+      DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
+    };
+    friend void from_json(const Darabonba::Json& j, CreateGymRequest& obj) { 
+      DARABONBA_ANY_FROM_JSON(config, config_);
+      DARABONBA_PTR_FROM_JSON(description, description_);
+      DARABONBA_PTR_FROM_JSON(displayName, displayName_);
+      DARABONBA_PTR_FROM_JSON(gymId, gymId_);
+      DARABONBA_PTR_FROM_JSON(type, type_);
+      DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
+    };
+    CreateGymRequest() = default ;
+    CreateGymRequest(const CreateGymRequest &) = default ;
+    CreateGymRequest(CreateGymRequest &&) = default ;
+    CreateGymRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~CreateGymRequest() = default ;
+    CreateGymRequest& operator=(const CreateGymRequest &) = default ;
+    CreateGymRequest& operator=(CreateGymRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->gymId_ == nullptr && this->type_ == nullptr && this->clientToken_ == nullptr; };
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline     const Darabonba::Json & getConfig() const { DARABONBA_GET(config_) };
+    Darabonba::Json & getConfig() { DARABONBA_GET(config_) };
+    inline CreateGymRequest& setConfig(const Darabonba::Json & config) { DARABONBA_SET_VALUE(config_, config) };
+    inline CreateGymRequest& setConfig(Darabonba::Json && config) { DARABONBA_SET_RVALUE(config_, config) };
+
+
+    // description Field Functions 
+    bool hasDescription() const { return this->description_ != nullptr;};
+    void deleteDescription() { this->description_ = nullptr;};
+    inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+    inline CreateGymRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // displayName Field Functions 
+    bool hasDisplayName() const { return this->displayName_ != nullptr;};
+    void deleteDisplayName() { this->displayName_ = nullptr;};
+    inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+    inline CreateGymRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+    // gymId Field Functions 
+    bool hasGymId() const { return this->gymId_ != nullptr;};
+    void deleteGymId() { this->gymId_ = nullptr;};
+    inline string getGymId() const { DARABONBA_PTR_GET_DEFAULT(gymId_, "") };
+    inline CreateGymRequest& setGymId(string gymId) { DARABONBA_PTR_SET_VALUE(gymId_, gymId) };
+
+
+    // type Field Functions 
+    bool hasType() const { return this->type_ != nullptr;};
+    void deleteType() { this->type_ = nullptr;};
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline CreateGymRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline CreateGymRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+  protected:
+    // The type-specific extended configuration, which is merged by explicit sub-fields.
+    Darabonba::Json config_ {};
+    // The description of the gym. The description can be up to 512 characters in length.
+    shared_ptr<string> description_ {};
+    // The display name of the gym. The name must be 1 to 128 characters in length.
+    // 
+    // This parameter is required.
+    shared_ptr<string> displayName_ {};
+    // The canonical lowercase UUIDv4 of the gym, which is immutable after creation. If omitted, it is generated by the server.
+    shared_ptr<string> gymId_ {};
+    // The type of the gym. This parameter is required and immutable after creation. Currently, only local_gym is supported.
+    // 
+    // This parameter is required.
+    shared_ptr<string> type_ {};
+    // The optional idempotency token, which can contain up to 64 ASCII characters.
+    shared_ptr<string> clientToken_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace AgentLoop20260520
+#endif
