@@ -59,7 +59,7 @@ namespace Models
   protected:
     // A reserved parameter. You can ignore this parameter.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 

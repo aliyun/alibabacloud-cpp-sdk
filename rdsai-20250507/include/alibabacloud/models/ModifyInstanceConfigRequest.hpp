@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The reserved parameter.
+    // A reserved parameter.
     shared_ptr<string> branchName_ {};
-    // The idempotency parameter.
+    // The client token.
     shared_ptr<string> clientToken_ {};
-    // The name of the configuration item to modify. This parameter must be used together with ConfigValue.
+    // The name of the configuration item to be modified. This parameter must be used together with ConfigValue.
     shared_ptr<string> configName_ {};
-    // The value of the configuration item to modify. This parameter must be used together with ConfigName.
+    // The value of the configuration item to be modified. This parameter must be used together with ConfigName.
     shared_ptr<string> configValue_ {};
     // The ID of the AI application instance.
     // 

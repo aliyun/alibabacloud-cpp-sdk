@@ -140,15 +140,15 @@ namespace Models
       shared_ptr<string> deductedCredits_ {};
       // The list of available pay-as-you-go instance IDs.
       shared_ptr<vector<string>> instanceIds_ {};
-      // The month to which the free quota belongs, in YYYY-MM format.
+      // The month to which the free quota belongs, in the YYYY-MM format.
       shared_ptr<string> period_ {};
-      // The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.
+      // The version of the active subscription plan. For example, PRO indicates the Professional Edition.
       shared_ptr<string> plan_ {};
       // Indicates whether available pay-as-you-go instances exist.
       shared_ptr<bool> postpayAvailable_ {};
       // The remaining available free quota for the current month, in credits.
       shared_ptr<string> remainingCredits_ {};
-      // The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.
+      // The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.
       shared_ptr<string> resetDate_ {};
       // The time zone used to calculate the free quota cycle.
       shared_ptr<string> timezone_ {};
@@ -175,9 +175,9 @@ namespace Models
 
 
   protected:
-    // The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.
+    // The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.
     shared_ptr<GetAgentUsageEntitlementResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

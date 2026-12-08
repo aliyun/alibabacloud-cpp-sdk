@@ -79,9 +79,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> conversationId_ {};
-    // The cursor returned by the previous query.
+    // The NextCursor returned by the previous query.
     shared_ptr<string> cursor_ {};
-    // The number of entries per page. Valid values: 1 to 100. Default value: 50.
+    // The number of items per page. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> limit_ {};
     // The model IDs, separated by commas. If a match is found, the total consumption of the conversation or message is displayed.
     shared_ptr<string> modelIds_ {};

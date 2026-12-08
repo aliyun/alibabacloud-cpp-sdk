@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+    // The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
     shared_ptr<string> channelIds_ {};
-    // The NextCursor value returned from the previous query.
+    // The cursor returned from the previous query.
     shared_ptr<string> cursor_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> limit_ {};
-    // The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+    // The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
     shared_ptr<string> modelIds_ {};
     // The calendar month in the YYYY-MM format. If omitted, the current month is queried.
     shared_ptr<string> month_ {};
-    // The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.
+    // The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
     shared_ptr<string> sources_ {};
   };
 

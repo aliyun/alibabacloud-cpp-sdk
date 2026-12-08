@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The job ID, which is a system-generated UUID.
     shared_ptr<string> jobId_ {};
-    // The page number. Pages start from 1.
+    // The page number, starting from 1.
     shared_ptr<int32_t> page_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};

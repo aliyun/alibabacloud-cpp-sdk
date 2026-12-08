@@ -175,23 +175,23 @@ namespace Models
       shared_ptr<string> connectionId_ {};
       // The number of containers.
       shared_ptr<int64_t> containers_ {};
-      // The time when the task was created.
+      // The creation time.
       shared_ptr<string> createdAt_ {};
       // The error message.
       shared_ptr<string> error_ {};
-      // The plug-in reference.
+      // The plugin reference.
       shared_ptr<string> pluginRef_ {};
       // The number of scanned items.
       shared_ptr<int64_t> scanned_ {};
-      // The datasource config. The structure varies depending on the plug-in.
+      // The datasource config. The structure varies depending on the plugin.
       shared_ptr<string> sourceConfig_ {};
       // The data source ID, which is a system-generated UUID.
       shared_ptr<string> sourceId_ {};
-      // The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.
+      // The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.
       shared_ptr<string> state_ {};
       // The discovery task ID, which is a system-generated UUID.
       shared_ptr<string> taskId_ {};
-      // The time when the task was last updated.
+      // The update time.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -248,11 +248,11 @@ namespace Models
     shared_ptr<GetContextDatabaseSyncDiscoveryTaskResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // The response message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

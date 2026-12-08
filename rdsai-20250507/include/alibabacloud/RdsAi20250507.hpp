@@ -401,12 +401,12 @@ namespace RdsAi20250507
       Models::CreateSandboxTemplateResponse createSandboxTemplate(const Models::CreateSandboxTemplateRequest &request);
 
       /**
-       * @summary Creates a scheduled inspection configuration for batch instances.
+       * @summary Creates a scheduled inspection configuration for multiple instances.
        *
-       * @description ### Applicable engine
+       * @description ### Applicable engines
        * RDS PostgreSQL
        * ### Related feature documentation
-       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request CreateScheduledTaskRequest
@@ -416,12 +416,12 @@ namespace RdsAi20250507
       Models::CreateScheduledTaskResponse createScheduledTaskWithOptions(const Models::CreateScheduledTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a scheduled inspection configuration for batch instances.
+       * @summary Creates a scheduled inspection configuration for multiple instances.
        *
-       * @description ### Applicable engine
+       * @description ### Applicable engines
        * RDS PostgreSQL
        * ### Related feature documentation
-       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+       * >Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request CreateScheduledTaskRequest
@@ -740,7 +740,7 @@ namespace RdsAi20250507
       /**
        * @summary Queries the list of supported sandbox templates.
        *
-       * @description ### Supported engines
+       * @description ### Applicable engines
        * RDS Supabase
        * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -754,7 +754,7 @@ namespace RdsAi20250507
       /**
        * @summary Queries the list of supported sandbox templates.
        *
-       * @description ### Supported engines
+       * @description ### Applicable engines
        * RDS Supabase
        * ### Related feature documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -882,10 +882,10 @@ namespace RdsAi20250507
       /**
        * @summary Retrieves the SSL configuration of an ApsaraDB RDS AI application instance.
        *
-       * @description ### Supported engines
+       * @description ### Supported engine
        * ApsaraDB RDS for PostgreSQL
-       * ### Related feature documentation
-       * [ApsaraDB RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
+       * ### Related documentation
+       * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeInstanceSSLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -896,10 +896,10 @@ namespace RdsAi20250507
       /**
        * @summary Retrieves the SSL configuration of an ApsaraDB RDS AI application instance.
        *
-       * @description ### Supported engines
+       * @description ### Supported engine
        * ApsaraDB RDS for PostgreSQL
-       * ### Related feature documentation
-       * [ApsaraDB RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
+       * ### Related documentation
+       * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
        * @param request DescribeInstanceSSLRequest
        * @return DescribeInstanceSSLResponse
@@ -1149,7 +1149,7 @@ namespace RdsAi20250507
       Models::EnableAgentRuntimeResponse enableAgentRuntime(const Models::EnableAgentRuntimeRequest &request);
 
       /**
-       * @summary Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+       * @summary Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.
        *
        * @param request GetAgentUsageEntitlementRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1158,7 +1158,7 @@ namespace RdsAi20250507
       Models::GetAgentUsageEntitlementResponse getAgentUsageEntitlementWithOptions(const Models::GetAgentUsageEntitlementRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+       * @summary Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.
        *
        * @param request GetAgentUsageEntitlementRequest
        * @return GetAgentUsageEntitlementResponse
@@ -1634,7 +1634,7 @@ namespace RdsAi20250507
       Models::GetStandAloneReportsResponse getStandAloneReports(const Models::GetStandAloneReportsRequest &request);
 
       /**
-       * @summary Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+       * @summary Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.
        *
        * @param request ListAgentUsageConversationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1643,7 +1643,7 @@ namespace RdsAi20250507
       Models::ListAgentUsageConversationsResponse listAgentUsageConversationsWithOptions(const Models::ListAgentUsageConversationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+       * @summary Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.
        *
        * @param request ListAgentUsageConversationsRequest
        * @return ListAgentUsageConversationsResponse
@@ -1651,7 +1651,7 @@ namespace RdsAi20250507
       Models::ListAgentUsageConversationsResponse listAgentUsageConversations(const Models::ListAgentUsageConversationsRequest &request);
 
       /**
-       * @summary Queries the settled credit usage aggregated by message for a specified session by using paging.
+       * @summary Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.
        *
        * @param request ListAgentUsageMessagesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1660,7 +1660,7 @@ namespace RdsAi20250507
       Models::ListAgentUsageMessagesResponse listAgentUsageMessagesWithOptions(const Models::ListAgentUsageMessagesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the settled credit usage aggregated by message for a specified session by using paging.
+       * @summary Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.
        *
        * @param request ListAgentUsageMessagesRequest
        * @return ListAgentUsageMessagesResponse
@@ -1911,10 +1911,10 @@ namespace RdsAi20250507
       Models::ListContextDatabaseSyncRunLogsResponse listContextDatabaseSyncRunLogs(const Models::ListContextDatabaseSyncRunLogsRequest &request);
 
       /**
-       * @summary Lists the runs.
+       * @summary Lists runs.
        *
-       * @description By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-       * The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.
+       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+       * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
        *
        * @param request ListContextDatabaseSyncRunsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1923,10 +1923,10 @@ namespace RdsAi20250507
       Models::ListContextDatabaseSyncRunsResponse listContextDatabaseSyncRunsWithOptions(const Models::ListContextDatabaseSyncRunsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the runs.
+       * @summary Lists runs.
        *
-       * @description By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-       * The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.
+       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+       * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
        *
        * @param request ListContextDatabaseSyncRunsRequest
        * @return ListContextDatabaseSyncRunsResponse
@@ -1936,7 +1936,10 @@ namespace RdsAi20250507
       /**
        * @summary Lists the discovered tree nodes for the data selection scope.
        *
-       * @description List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+       * @description Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+       * If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+       * If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+       * The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.
        *
        * @param request ListContextDatabaseSyncSourceTreeNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1947,7 +1950,10 @@ namespace RdsAi20250507
       /**
        * @summary Lists the discovered tree nodes for the data selection scope.
        *
-       * @description List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+       * @description Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+       * If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+       * If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+       * The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.
        *
        * @param request ListContextDatabaseSyncSourceTreeNodesRequest
        * @return ListContextDatabaseSyncSourceTreeNodesResponse
@@ -2579,7 +2585,7 @@ namespace RdsAi20250507
       /**
        * @summary Manually triggers a run.
        *
-       * @description Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.
+       * @description You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.
        *
        * @param request StartContextDatabaseSyncRunRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2590,7 +2596,7 @@ namespace RdsAi20250507
       /**
        * @summary Manually triggers a run.
        *
-       * @description Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.
+       * @description You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.
        *
        * @param request StartContextDatabaseSyncRunRequest
        * @return StartContextDatabaseSyncRunResponse
@@ -2598,9 +2604,13 @@ namespace RdsAi20250507
       Models::StartContextDatabaseSyncRunResponse startContextDatabaseSyncRun(const Models::StartContextDatabaseSyncRunRequest &request);
 
       /**
-       * @summary Initiates a snapshot discovery task for data selection scope configuration.
+       * @summary Initiates a snapshot discovery task for the data selection scope configuration.
        *
-       * @description Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.
+       * @description For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+       * Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+       * If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+       * Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+       * After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.
        *
        * @param request StartContextDatabaseSyncSourceDiscoveryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2609,9 +2619,13 @@ namespace RdsAi20250507
       Models::StartContextDatabaseSyncSourceDiscoveryResponse startContextDatabaseSyncSourceDiscoveryWithOptions(const Models::StartContextDatabaseSyncSourceDiscoveryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates a snapshot discovery task for data selection scope configuration.
+       * @summary Initiates a snapshot discovery task for the data selection scope configuration.
        *
-       * @description Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.
+       * @description For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+       * Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+       * If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+       * Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+       * After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.
        *
        * @param request StartContextDatabaseSyncSourceDiscoveryRequest
        * @return StartContextDatabaseSyncSourceDiscoveryResponse

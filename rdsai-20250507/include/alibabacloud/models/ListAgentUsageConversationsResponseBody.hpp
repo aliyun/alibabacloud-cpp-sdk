@@ -244,15 +244,15 @@ namespace Models
         shared_ptr<string> alertTime_ {};
         // The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.
         shared_ptr<string> channelId_ {};
-        // The type of the visible IM channel. Valid values: dingtalk for DingTalk, feishu for Lark, and wechat for WeCom. This field is empty when the type is unknown.
+        // The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
         shared_ptr<string> channelType_ {};
         // The UUID of the session. Inspection or alert analysis records are identified by TaskId.
         shared_ptr<string> conversationId_ {};
-        // The ID of the associated connection flow. This field can be empty when there is no visible association.
+        // The ID of the associated flow. This field can be empty if there is no visible association.
         shared_ptr<string> flowId_ {};
         // Indicates whether the associated scheduled task or IM channel is deleted. If deleted, you can still view the usage details, but the related redirect fields are empty. This field is not returned for other sources or when the association is missing.
         shared_ptr<bool> isDeleted_ {};
-        // The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+        // The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
         shared_ptr<string> lastUsedAt_ {};
         // The list of model IDs that generated the usage.
         shared_ptr<vector<string>> models_ {};
@@ -262,19 +262,19 @@ namespace Models
         shared_ptr<string> recordType_ {};
         // The ID of the scheduled task associated with the current session. You can use this ID together with ConversationId to open the task run records.
         shared_ptr<string> scheduleId_ {};
-        // The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same primary account and application.
+        // The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.
         shared_ptr<string> scheduleName_ {};
-        // The ID of the scheduled inspection plan. You can use this ID to navigate to the inspection report list of the plan. This field is empty for manual inspections.
+        // The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
         shared_ptr<string> scheduledId_ {};
-        // The usage source. Valid values: chat for regular conversations, im for IM, scheduled_task for scheduled tasks, and ai_post for inspection or alert analysis.
+        // The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
         shared_ptr<string> source_ {};
         // The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.
         shared_ptr<string> startedAt_ {};
         // The ID of the task executed by intelligent O&M.
         shared_ptr<string> taskId_ {};
-        // The settled usage for the record, in credits, rounded to one decimal place.
+        // The settled usage of the record, in Credits. The value is rounded to one decimal place.
         shared_ptr<string> totalCredits_ {};
-        // The usage type. Valid values: free for free quota, postpay for pay-as-you-go, included for usage within a plan, and mixed for a combination of multiple usage types.
+        // The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
         shared_ptr<string> usageType_ {};
       };
 
@@ -322,7 +322,7 @@ namespace Models
 
 
   protected:
-    // The settled usage. Intelligent O&M usage is aggregated by TaskId, while usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
+    // The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
     shared_ptr<ListAgentUsageConversationsResponseBody::Data> data_ {};
     // The unique identifier of the API request.
     shared_ptr<string> requestId_ {};

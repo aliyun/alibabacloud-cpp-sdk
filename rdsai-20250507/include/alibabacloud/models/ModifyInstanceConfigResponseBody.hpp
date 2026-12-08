@@ -57,8 +57,9 @@ namespace Models
 
 
   protected:
-    // The reserved parameter.
+    // A reserved parameter.
     shared_ptr<string> branchName_ {};
+    // The ID of the AI application instance.
     shared_ptr<string> instanceName_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

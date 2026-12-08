@@ -114,7 +114,7 @@ namespace Models
       shared_ptr<string> defaultCpu_ {};
       // The default disk space for sandboxes created by using this template.
       shared_ptr<string> defaultDisk_ {};
-      // The default memory size for sandboxes created by using this template, in Gi.
+      // The default memory size for sandboxes created by using this template. The unit is Gi.
       shared_ptr<string> defaultMemory_ {};
       // The default number of pre-warmed sandboxes.
       shared_ptr<int64_t> defaultReplicas_ {};
@@ -159,7 +159,7 @@ namespace Models
   protected:
     // A reserved parameter. You can ignore this parameter.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

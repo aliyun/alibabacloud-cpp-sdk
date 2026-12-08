@@ -106,11 +106,11 @@ namespace Models
 
 
       protected:
-        // The free quota deducted for the specified month, measured in Credits.
+        // The free quota deducted in the specified month, in Credits.
         shared_ptr<string> free_ {};
-        // The settled plan-included usage for the specified month, measured in Credits.
+        // The settled plan-included usage for the specified month, in Credits.
         shared_ptr<string> included_ {};
-        // The settled pay-as-you-go usage for the specified month, measured in Credits.
+        // The settled pay-as-you-go usage for the specified month, in Credits.
         shared_ptr<string> postpay_ {};
       };
 
@@ -161,11 +161,11 @@ namespace Models
 
 
       protected:
-        // The settled usage for the grouping item on the specified day, measured in Credits.
+        // The settled daily usage for the grouping item, in Credits.
         shared_ptr<string> credits_ {};
-        // The date to which the usage belongs in YYYY-MM-DD format.
+        // The date to which the usage belongs, in YYYY-MM-DD format.
         shared_ptr<string> day_ {};
-        // The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.
+        // The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.
         shared_ptr<string> key_ {};
       };
 
@@ -211,15 +211,15 @@ namespace Models
 
 
     protected:
-      // The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).
+      // The grouping dimension for usage trends. Valid values: source, model, and usage_type.
       shared_ptr<string> groupBy_ {};
-      // The month to which the usage belongs in YYYY-MM format.
+      // The month to which the usage belongs, in YYYY-MM format.
       shared_ptr<string> month_ {};
       // The usage records grouped by day and the specified dimension.
       shared_ptr<vector<Data::Series>> series_ {};
-      // The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.
+      // The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.
       shared_ptr<string> totalCredits_ {};
-      // The Credits aggregated by usage type for the specified month.
+      // The Credit usage aggregated by usage type for the specified month.
       shared_ptr<Data::Totals> totals_ {};
     };
 

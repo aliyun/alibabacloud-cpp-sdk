@@ -72,6 +72,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CancelRequestedAt, cancelRequestedAt_);
           DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
           DARABONBA_PTR_TO_JSON(FinishedAt, finishedAt_);
+          DARABONBA_PTR_TO_JSON(Force, force_);
           DARABONBA_PTR_TO_JSON(JobConfigVersion, jobConfigVersion_);
           DARABONBA_PTR_TO_JSON(JobId, jobId_);
           DARABONBA_PTR_TO_JSON(JobName, jobName_);
@@ -91,6 +92,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CancelRequestedAt, cancelRequestedAt_);
           DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
           DARABONBA_PTR_FROM_JSON(FinishedAt, finishedAt_);
+          DARABONBA_PTR_FROM_JSON(Force, force_);
           DARABONBA_PTR_FROM_JSON(JobConfigVersion, jobConfigVersion_);
           DARABONBA_PTR_FROM_JSON(JobId, jobId_);
           DARABONBA_PTR_FROM_JSON(JobName, jobName_);
@@ -232,17 +234,17 @@ namespace Models
           shared_ptr<int32_t> skipped_ {};
           // The number of unchanged items.
           shared_ptr<int32_t> unchanged_ {};
-          // The number of accepted uploads.
+          // The number of accepted items.
           shared_ptr<int32_t> uploadAccepted_ {};
           // The number of uploaded items.
           shared_ptr<int32_t> uploaded_ {};
         };
 
         virtual bool empty() const override { return this->attempt_ == nullptr
-        && this->cancelRequestedAt_ == nullptr && this->dryRun_ == nullptr && this->finishedAt_ == nullptr && this->jobConfigVersion_ == nullptr && this->jobId_ == nullptr
-        && this->jobName_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->pluginRef_ == nullptr && this->requestId_ == nullptr
-        && this->runId_ == nullptr && this->scheduledAt_ == nullptr && this->startedAt_ == nullptr && this->status_ == nullptr && this->summary_ == nullptr
-        && this->trigger_ == nullptr; };
+        && this->cancelRequestedAt_ == nullptr && this->dryRun_ == nullptr && this->finishedAt_ == nullptr && this->force_ == nullptr && this->jobConfigVersion_ == nullptr
+        && this->jobId_ == nullptr && this->jobName_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->pluginRef_ == nullptr
+        && this->requestId_ == nullptr && this->runId_ == nullptr && this->scheduledAt_ == nullptr && this->startedAt_ == nullptr && this->status_ == nullptr
+        && this->summary_ == nullptr && this->trigger_ == nullptr; };
         // attempt Field Functions 
         bool hasAttempt() const { return this->attempt_ != nullptr;};
         void deleteAttempt() { this->attempt_ = nullptr;};
@@ -269,6 +271,13 @@ namespace Models
         void deleteFinishedAt() { this->finishedAt_ = nullptr;};
         inline string getFinishedAt() const { DARABONBA_PTR_GET_DEFAULT(finishedAt_, "") };
         inline Runs& setFinishedAt(string finishedAt) { DARABONBA_PTR_SET_VALUE(finishedAt_, finishedAt) };
+
+
+        // force Field Functions 
+        bool hasForce() const { return this->force_ != nullptr;};
+        void deleteForce() { this->force_ = nullptr;};
+        inline bool getForce() const { DARABONBA_PTR_GET_DEFAULT(force_, false) };
+        inline Runs& setForce(bool force) { DARABONBA_PTR_SET_VALUE(force_, force) };
 
 
         // jobConfigVersion Field Functions 
@@ -373,6 +382,8 @@ namespace Models
         shared_ptr<bool> dryRun_ {};
         // The end time.
         shared_ptr<string> finishedAt_ {};
+        // Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+        shared_ptr<bool> force_ {};
         // The configuration version number of the import job.
         shared_ptr<int32_t> jobConfigVersion_ {};
         // The job ID, which is a system-generated UUID.
@@ -434,7 +445,7 @@ namespace Models
 
 
     protected:
-      // The page number. Pages start from 1.
+      // The page number, starting from 1.
       shared_ptr<int32_t> page_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -501,7 +512,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

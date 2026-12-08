@@ -43,7 +43,9 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(ChildrenDiscoveredAt, childrenDiscoveredAt_);
         DARABONBA_PTR_TO_JSON(DiscoveredAt, discoveredAt_);
+        DARABONBA_PTR_TO_JSON(Expanded, expanded_);
         DARABONBA_PTR_TO_JSON(Extension, extension_);
         DARABONBA_PTR_TO_JSON(HasChildren, hasChildren_);
         DARABONBA_PTR_TO_JSON(Kind, kind_);
@@ -54,7 +56,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(UnsupportedReason, unsupportedReason_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(ChildrenDiscoveredAt, childrenDiscoveredAt_);
         DARABONBA_PTR_FROM_JSON(DiscoveredAt, discoveredAt_);
+        DARABONBA_PTR_FROM_JSON(Expanded, expanded_);
         DARABONBA_PTR_FROM_JSON(Extension, extension_);
         DARABONBA_PTR_FROM_JSON(HasChildren, hasChildren_);
         DARABONBA_PTR_FROM_JSON(Kind, kind_);
@@ -75,14 +79,28 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->discoveredAt_ == nullptr
-        && this->extension_ == nullptr && this->hasChildren_ == nullptr && this->kind_ == nullptr && this->nodeKey_ == nullptr && this->parentKey_ == nullptr
-        && this->staleAt_ == nullptr && this->title_ == nullptr && this->unsupportedReason_ == nullptr; };
+      virtual bool empty() const override { return this->childrenDiscoveredAt_ == nullptr
+        && this->discoveredAt_ == nullptr && this->expanded_ == nullptr && this->extension_ == nullptr && this->hasChildren_ == nullptr && this->kind_ == nullptr
+        && this->nodeKey_ == nullptr && this->parentKey_ == nullptr && this->staleAt_ == nullptr && this->title_ == nullptr && this->unsupportedReason_ == nullptr; };
+      // childrenDiscoveredAt Field Functions 
+      bool hasChildrenDiscoveredAt() const { return this->childrenDiscoveredAt_ != nullptr;};
+      void deleteChildrenDiscoveredAt() { this->childrenDiscoveredAt_ = nullptr;};
+      inline string getChildrenDiscoveredAt() const { DARABONBA_PTR_GET_DEFAULT(childrenDiscoveredAt_, "") };
+      inline Data& setChildrenDiscoveredAt(string childrenDiscoveredAt) { DARABONBA_PTR_SET_VALUE(childrenDiscoveredAt_, childrenDiscoveredAt) };
+
+
       // discoveredAt Field Functions 
       bool hasDiscoveredAt() const { return this->discoveredAt_ != nullptr;};
       void deleteDiscoveredAt() { this->discoveredAt_ = nullptr;};
       inline string getDiscoveredAt() const { DARABONBA_PTR_GET_DEFAULT(discoveredAt_, "") };
       inline Data& setDiscoveredAt(string discoveredAt) { DARABONBA_PTR_SET_VALUE(discoveredAt_, discoveredAt) };
+
+
+      // expanded Field Functions 
+      bool hasExpanded() const { return this->expanded_ != nullptr;};
+      void deleteExpanded() { this->expanded_ = nullptr;};
+      inline bool getExpanded() const { DARABONBA_PTR_GET_DEFAULT(expanded_, false) };
+      inline Data& setExpanded(bool expanded) { DARABONBA_PTR_SET_VALUE(expanded_, expanded) };
 
 
       // extension Field Functions 
@@ -142,8 +160,12 @@ namespace Models
 
 
     protected:
+      // The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.
+      shared_ptr<string> childrenDiscoveredAt_ {};
       // The discovery time.
       shared_ptr<string> discoveredAt_ {};
+      // Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.
+      shared_ptr<bool> expanded_ {};
       // The file name extension.
       shared_ptr<string> extension_ {};
       // Indicates whether the node has child nodes.
