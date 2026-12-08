@@ -756,7 +756,7 @@ namespace Dms20250414
       Models::DescribeDataAgentSkillDownloadResponse describeDataAgentSkillDownload(const Models::DescribeDataAgentSkillDownloadRequest &request);
 
       /**
-       * @summary Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.
+       * @summary Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.
        *
        * @param request DescribeDataAgentThemeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -765,7 +765,7 @@ namespace Dms20250414
       Models::DescribeDataAgentThemeResponse describeDataAgentThemeWithOptions(const Models::DescribeDataAgentThemeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.
+       * @summary Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.
        *
        * @param request DescribeDataAgentThemeRequest
        * @return DescribeDataAgentThemeResponse
@@ -1431,7 +1431,7 @@ namespace Dms20250414
       Models::ListAgenticDatabaseResponse listAgenticDatabase(const Models::ListAgenticDatabaseRequest &request);
 
       /**
-       * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+       * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
        *
        * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1440,7 +1440,7 @@ namespace Dms20250414
       Models::ListAgenticGlobalSqlExecutionHistoriesResponse listAgenticGlobalSqlExecutionHistoriesWithOptions(const Models::ListAgenticGlobalSqlExecutionHistoriesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+       * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
        *
        * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
        * @return ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -1477,7 +1477,7 @@ namespace Dms20250414
       Models::ListAgenticSecurityPoliciesResponse listAgenticSecurityPolicies(const Models::ListAgenticSecurityPoliciesRequest &request);
 
       /**
-       * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+       * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
        *
        * @param request ListAgenticSqlExecutionHistoriesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1486,7 +1486,7 @@ namespace Dms20250414
       Models::ListAgenticSqlExecutionHistoriesResponse listAgenticSqlExecutionHistoriesWithOptions(const Models::ListAgenticSqlExecutionHistoriesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+       * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
        *
        * @param request ListAgenticSqlExecutionHistoriesRequest
        * @return ListAgenticSqlExecutionHistoriesResponse
@@ -1714,7 +1714,7 @@ namespace Dms20250414
       Models::ListDataAgentSkillMetaResponse listDataAgentSkillMeta(const Models::ListDataAgentSkillMetaRequest &request);
 
       /**
-       * @summary Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.
+       * @summary Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.
        *
        * @param request ListDataAgentThemeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1723,7 +1723,7 @@ namespace Dms20250414
       Models::ListDataAgentThemeResponse listDataAgentThemeWithOptions(const Models::ListDataAgentThemeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.
+       * @summary Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.
        *
        * @param request ListDataAgentThemeRequest
        * @return ListDataAgentThemeResponse

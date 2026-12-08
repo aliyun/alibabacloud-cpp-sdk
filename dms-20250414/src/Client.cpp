@@ -2514,7 +2514,7 @@ DescribeDataAgentSkillDownloadResponse Client::describeDataAgentSkillDownload(co
 }
 
 /**
- * @summary Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.
+ * @summary Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.
  *
  * @param request DescribeDataAgentThemeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2545,7 +2545,7 @@ DescribeDataAgentThemeResponse Client::describeDataAgentThemeWithOptions(const D
 }
 
 /**
- * @summary Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.
+ * @summary Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.
  *
  * @param request DescribeDataAgentThemeRequest
  * @return DescribeDataAgentThemeResponse
@@ -4467,7 +4467,7 @@ ListAgenticDatabaseResponse Client::listAgenticDatabase(const ListAgenticDatabas
 }
 
 /**
- * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+ * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
  *
  * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4542,7 +4542,7 @@ ListAgenticGlobalSqlExecutionHistoriesResponse Client::listAgenticGlobalSqlExecu
 }
 
 /**
- * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+ * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
  *
  * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
  * @return ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -4619,7 +4619,7 @@ ListAgenticSecurityPoliciesResponse Client::listAgenticSecurityPolicies(const Li
 }
 
 /**
- * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+ * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
  *
  * @param request ListAgenticSqlExecutionHistoriesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4694,7 +4694,7 @@ ListAgenticSqlExecutionHistoriesResponse Client::listAgenticSqlExecutionHistorie
 }
 
 /**
- * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+ * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
  *
  * @param request ListAgenticSqlExecutionHistoriesRequest
  * @return ListAgenticSqlExecutionHistoriesResponse
@@ -5521,7 +5521,7 @@ ListDataAgentSkillMetaResponse Client::listDataAgentSkillMeta(const ListDataAgen
 }
 
 /**
- * @summary Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.
+ * @summary Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.
  *
  * @param request ListDataAgentThemeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5580,7 +5580,7 @@ ListDataAgentThemeResponse Client::listDataAgentThemeWithOptions(const ListDataA
 }
 
 /**
- * @summary Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.
+ * @summary Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.
  *
  * @param request ListDataAgentThemeRequest
  * @return ListDataAgentThemeResponse

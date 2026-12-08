@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_DESCRIBEDATAAGENTTHEMERESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_DESCRIBEDATAAGENTTHEMERESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -45,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(ModifiedAt, modifiedAt_);
         DARABONBA_PTR_TO_JSON(ReferTo, referTo_);
+        DARABONBA_PTR_TO_JSON(RelatedCustomAgentIds, relatedCustomAgentIds_);
         DARABONBA_PTR_TO_JSON(ThemeFrom, themeFrom_);
         DARABONBA_PTR_TO_JSON(ThemeId, themeId_);
         DARABONBA_PTR_TO_JSON(ThemeName, themeName_);
@@ -56,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(ModifiedAt, modifiedAt_);
         DARABONBA_PTR_FROM_JSON(ReferTo, referTo_);
+        DARABONBA_PTR_FROM_JSON(RelatedCustomAgentIds, relatedCustomAgentIds_);
         DARABONBA_PTR_FROM_JSON(ThemeFrom, themeFrom_);
         DARABONBA_PTR_FROM_JSON(ThemeId, themeId_);
         DARABONBA_PTR_FROM_JSON(ThemeName, themeName_);
@@ -73,8 +76,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->category_ == nullptr
-        && this->createdAt_ == nullptr && this->description_ == nullptr && this->modifiedAt_ == nullptr && this->referTo_ == nullptr && this->themeFrom_ == nullptr
-        && this->themeId_ == nullptr && this->themeName_ == nullptr && this->themeType_ == nullptr; };
+        && this->createdAt_ == nullptr && this->description_ == nullptr && this->modifiedAt_ == nullptr && this->referTo_ == nullptr && this->relatedCustomAgentIds_ == nullptr
+        && this->themeFrom_ == nullptr && this->themeId_ == nullptr && this->themeName_ == nullptr && this->themeType_ == nullptr; };
       // category Field Functions 
       bool hasCategory() const { return this->category_ != nullptr;};
       void deleteCategory() { this->category_ = nullptr;};
@@ -110,6 +113,15 @@ namespace Models
       inline Data& setReferTo(string referTo) { DARABONBA_PTR_SET_VALUE(referTo_, referTo) };
 
 
+      // relatedCustomAgentIds Field Functions 
+      bool hasRelatedCustomAgentIds() const { return this->relatedCustomAgentIds_ != nullptr;};
+      void deleteRelatedCustomAgentIds() { this->relatedCustomAgentIds_ = nullptr;};
+      inline const vector<string> & getRelatedCustomAgentIds() const { DARABONBA_PTR_GET_CONST(relatedCustomAgentIds_, vector<string>) };
+      inline vector<string> getRelatedCustomAgentIds() { DARABONBA_PTR_GET(relatedCustomAgentIds_, vector<string>) };
+      inline Data& setRelatedCustomAgentIds(const vector<string> & relatedCustomAgentIds) { DARABONBA_PTR_SET_VALUE(relatedCustomAgentIds_, relatedCustomAgentIds) };
+      inline Data& setRelatedCustomAgentIds(vector<string> && relatedCustomAgentIds) { DARABONBA_PTR_SET_RVALUE(relatedCustomAgentIds_, relatedCustomAgentIds) };
+
+
       // themeFrom Field Functions 
       bool hasThemeFrom() const { return this->themeFrom_ != nullptr;};
       void deleteThemeFrom() { this->themeFrom_ = nullptr;};
@@ -139,7 +151,7 @@ namespace Models
 
 
     protected:
-      // The common scenarios. Valid values: report, infographic, and others.
+      // The common scenarios of the theme, such as report or infographic.
       shared_ptr<string> category_ {};
       // The creation time in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
@@ -147,17 +159,17 @@ namespace Models
       shared_ptr<string> description_ {};
       // The modification time in ISO 8601 format.
       shared_ptr<string> modifiedAt_ {};
-      // The tracing information of the theme. This field is currently not enabled.
+      // The tracing information of the theme. This feature is currently disabled.
       shared_ptr<string> referTo_ {};
-      // The source of the theme. Valid values: system, custom.
+      // The list of custom agents associated with the theme.
+      shared_ptr<vector<string>> relatedCustomAgentIds_ {};
+      // The source of the theme: system or custom.
       shared_ptr<string> themeFrom_ {};
-      // The business ID of the theme.
+      // The business identifier of the theme.
       shared_ptr<string> themeId_ {};
       // The display name of the theme.
       shared_ptr<string> themeName_ {};
-      // The stage of the theme. Valid values:
-      // - design: The theme contains only design.md.
-      // - template: The theme is complete and renderable.
+      // The stage of the theme: design (design.md only) or template (complete and renderable).
       shared_ptr<string> themeType_ {};
     };
 
@@ -203,13 +215,13 @@ namespace Models
   protected:
     // The response struct.
     shared_ptr<DescribeDataAgentThemeResponseBody::Data> data_ {};
-    // The error code returned when the request fails.
+    // The error code returned when an exception occurs.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
     // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
+    // Specifies whether the request is successful. Valid values:
     // 
     // - **true**: The request is successful.
     // - **false**: The request fails.

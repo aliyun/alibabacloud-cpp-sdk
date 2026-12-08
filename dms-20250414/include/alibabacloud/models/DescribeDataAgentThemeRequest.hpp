@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The business ID of the theme.
+    // The business identifier of the theme.
     shared_ptr<string> themeId_ {};
   };
 

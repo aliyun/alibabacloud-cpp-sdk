@@ -48,6 +48,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ActorType, actorType_);
         DARABONBA_PTR_TO_JSON(AffectedRows, affectedRows_);
         DARABONBA_PTR_TO_JSON(AgentOwnerId, agentOwnerId_);
+        DARABONBA_PTR_TO_JSON(ApiId, apiId_);
+        DARABONBA_PTR_TO_JSON(ApiName, apiName_);
         DARABONBA_PTR_TO_JSON(CatalogUuid, catalogUuid_);
         DARABONBA_PTR_TO_JSON(ClientIp, clientIp_);
         DARABONBA_PTR_TO_JSON(Cost, cost_);
@@ -70,6 +72,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ActorType, actorType_);
         DARABONBA_PTR_FROM_JSON(AffectedRows, affectedRows_);
         DARABONBA_PTR_FROM_JSON(AgentOwnerId, agentOwnerId_);
+        DARABONBA_PTR_FROM_JSON(ApiId, apiId_);
+        DARABONBA_PTR_FROM_JSON(ApiName, apiName_);
         DARABONBA_PTR_FROM_JSON(CatalogUuid, catalogUuid_);
         DARABONBA_PTR_FROM_JSON(ClientIp, clientIp_);
         DARABONBA_PTR_FROM_JSON(Cost, cost_);
@@ -98,10 +102,11 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->actorId_ == nullptr
-        && this->actorName_ == nullptr && this->actorType_ == nullptr && this->affectedRows_ == nullptr && this->agentOwnerId_ == nullptr && this->catalogUuid_ == nullptr
-        && this->clientIp_ == nullptr && this->cost_ == nullptr && this->databaseSearchName_ == nullptr && this->databaseUuid_ == nullptr && this->error_ == nullptr
-        && this->executedSql_ == nullptr && this->executionStatus_ == nullptr && this->originalSql_ == nullptr && this->queryId_ == nullptr && this->returnedRows_ == nullptr
-        && this->scenario_ == nullptr && this->sqlType_ == nullptr && this->startTime_ == nullptr && this->workflowId_ == nullptr; };
+        && this->actorName_ == nullptr && this->actorType_ == nullptr && this->affectedRows_ == nullptr && this->agentOwnerId_ == nullptr && this->apiId_ == nullptr
+        && this->apiName_ == nullptr && this->catalogUuid_ == nullptr && this->clientIp_ == nullptr && this->cost_ == nullptr && this->databaseSearchName_ == nullptr
+        && this->databaseUuid_ == nullptr && this->error_ == nullptr && this->executedSql_ == nullptr && this->executionStatus_ == nullptr && this->originalSql_ == nullptr
+        && this->queryId_ == nullptr && this->returnedRows_ == nullptr && this->scenario_ == nullptr && this->sqlType_ == nullptr && this->startTime_ == nullptr
+        && this->workflowId_ == nullptr; };
       // actorId Field Functions 
       bool hasActorId() const { return this->actorId_ != nullptr;};
       void deleteActorId() { this->actorId_ = nullptr;};
@@ -135,6 +140,20 @@ namespace Models
       void deleteAgentOwnerId() { this->agentOwnerId_ = nullptr;};
       inline string getAgentOwnerId() const { DARABONBA_PTR_GET_DEFAULT(agentOwnerId_, "") };
       inline Data& setAgentOwnerId(string agentOwnerId) { DARABONBA_PTR_SET_VALUE(agentOwnerId_, agentOwnerId) };
+
+
+      // apiId Field Functions 
+      bool hasApiId() const { return this->apiId_ != nullptr;};
+      void deleteApiId() { this->apiId_ = nullptr;};
+      inline string getApiId() const { DARABONBA_PTR_GET_DEFAULT(apiId_, "") };
+      inline Data& setApiId(string apiId) { DARABONBA_PTR_SET_VALUE(apiId_, apiId) };
+
+
+      // apiName Field Functions 
+      bool hasApiName() const { return this->apiName_ != nullptr;};
+      void deleteApiName() { this->apiName_ = nullptr;};
+      inline string getApiName() const { DARABONBA_PTR_GET_DEFAULT(apiName_, "") };
+      inline Data& setApiName(string apiName) { DARABONBA_PTR_SET_VALUE(apiName_, apiName) };
 
 
       // catalogUuid Field Functions 
@@ -253,11 +272,15 @@ namespace Models
       shared_ptr<string> actorType_ {};
       // The number of affected rows.
       shared_ptr<int64_t> affectedRows_ {};
-      // The ID of the user to whom the agent belongs, starting with usr_.
+      // The ID of the user to which the agent belongs. The ID starts with usr_.
       shared_ptr<string> agentOwnerId_ {};
+      // The API ID of the data service.
+      shared_ptr<string> apiId_ {};
+      // The name of the data service API.
+      shared_ptr<string> apiName_ {};
       // The catalog UUID to which this execution belongs.
       shared_ptr<string> catalogUuid_ {};
-      // The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
+      // The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
       shared_ptr<string> clientIp_ {};
       // The execution duration of the SQL statement.
       shared_ptr<int64_t> cost_ {};
@@ -282,13 +305,13 @@ namespace Models
       shared_ptr<int64_t> returnedRows_ {};
       // The execution scenario. Valid values:
       // - AGENT_QUERY: The agent directly executes the SQL statement.
-      // - WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.
+      // - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
       shared_ptr<string> scenario_ {};
       // The SQL type.
       shared_ptr<string> sqlType_ {};
-      // The execution start time, in the yyyy-MM-dd HH:mm:ss format.
+      // The execution start time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> startTime_ {};
-      // The workflow ID. This field may be empty in non-workflow scenarios.
+      // The workflow ID. This parameter may be empty in non-workflow scenarios.
       shared_ptr<string> workflowId_ {};
     };
 
@@ -341,7 +364,7 @@ namespace Models
   protected:
     // The list of SQL execution history.
     shared_ptr<vector<ListAgenticSqlExecutionHistoriesResponseBody::Data>> data_ {};
-    // The error code. This field is empty when the request is successful.
+    // The error code. This parameter is empty when the request is successful.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
