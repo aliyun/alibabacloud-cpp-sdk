@@ -268,7 +268,7 @@ AddFaceRecordResponse Client::addFaceRecordAdvance(const AddFaceRecordAdvanceReq
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -276,7 +276,7 @@ AddFaceRecordResponse Client::addFaceRecordAdvance(const AddFaceRecordAdvanceReq
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     addFaceRecordReq.setFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1052,7 +1052,7 @@ CredentialRecognitionIntlV2Response Client::credentialRecognitionIntlV2Advance(c
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1060,7 +1060,7 @@ CredentialRecognitionIntlV2Response Client::credentialRecognitionIntlV2Advance(c
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     credentialRecognitionIntlV2Req.setCredentialOcrPictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1334,7 +1334,7 @@ CredentialSubmitIntlV2Response Client::credentialSubmitIntlV2Advance(const Crede
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1342,7 +1342,7 @@ CredentialSubmitIntlV2Response Client::credentialSubmitIntlV2Advance(const Crede
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     credentialSubmitIntlV2Req.setCredentialOcrPictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1484,7 +1484,7 @@ CredentialVerifyIntlResponse Client::credentialVerifyIntlAdvance(const Credentia
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1492,7 +1492,7 @@ CredentialVerifyIntlResponse Client::credentialVerifyIntlAdvance(const Credentia
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     credentialVerifyIntlReq.setImageFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1708,7 +1708,7 @@ DeepfakeDetectIntlStreamResponse Client::deepfakeDetectIntlStreamAdvance(const D
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1716,7 +1716,7 @@ DeepfakeDetectIntlStreamResponse Client::deepfakeDetectIntlStreamAdvance(const D
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     deepfakeDetectIntlStreamReq.setFaceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -2254,7 +2254,7 @@ DocOcrMaxV2Response Client::docOcrMaxV2Advance(const DocOcrMaxV2AdvanceRequest &
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -2262,7 +2262,7 @@ DocOcrMaxV2Response Client::docOcrMaxV2Advance(const DocOcrMaxV2AdvanceRequest &
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     docOcrMaxV2Req.setIdOcrPictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -2428,7 +2428,7 @@ DocOcrV2Response Client::docOcrV2Advance(const DocOcrV2AdvanceRequest &request, 
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -2436,7 +2436,7 @@ DocOcrV2Response Client::docOcrV2Advance(const DocOcrV2AdvanceRequest &request, 
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     docOcrV2Req.setIdOcrPictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -2780,7 +2780,7 @@ EkycVerifyV2Response Client::ekycVerifyV2Advance(const EkycVerifyV2AdvanceReques
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -2788,7 +2788,7 @@ EkycVerifyV2Response Client::ekycVerifyV2Advance(const EkycVerifyV2AdvanceReques
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     ekycVerifyV2Req.setFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -2803,7 +2803,7 @@ EkycVerifyV2Response Client::ekycVerifyV2Advance(const EkycVerifyV2AdvanceReques
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -2811,12 +2811,152 @@ EkycVerifyV2Response Client::ekycVerifyV2Advance(const EkycVerifyV2AdvanceReques
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     ekycVerifyV2Req.setIdOcrPictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
   EkycVerifyV2Response ekycVerifyV2Resp = ekycVerifyV2WithOptions(ekycVerifyV2Req, runtime);
   return ekycVerifyV2Resp;
+}
+
+/**
+ * @summary 人脸属性检查
+ *
+ * @param request FaceAttributeCheckRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return FaceAttributeCheckResponse
+ */
+FaceAttributeCheckResponse Client::faceAttributeCheckWithOptions(const FaceAttributeCheckRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMerchantUserId()) {
+    body["MerchantUserId"] = request.getMerchantUserId();
+  }
+
+  if (!!request.hasSourceFacePicture()) {
+    body["SourceFacePicture"] = request.getSourceFacePicture();
+  }
+
+  if (!!request.hasSourceFacePictureFile()) {
+    body["SourceFacePictureFile"] = request.getSourceFacePictureFile();
+  }
+
+  if (!!request.hasSourceFacePictureUrl()) {
+    body["SourceFacePictureUrl"] = request.getSourceFacePictureUrl();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "FaceAttributeCheck"},
+    {"version" , "2022-08-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<FaceAttributeCheckResponse>();
+}
+
+/**
+ * @summary 人脸属性检查
+ *
+ * @param request FaceAttributeCheckRequest
+ * @return FaceAttributeCheckResponse
+ */
+FaceAttributeCheckResponse Client::faceAttributeCheck(const FaceAttributeCheckRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return faceAttributeCheckWithOptions(request, runtime);
+}
+
+FaceAttributeCheckResponse Client::faceAttributeCheckAdvance(const FaceAttributeCheckAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "Cloudauth-intl"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  FaceAttributeCheckRequest faceAttributeCheckReq = FaceAttributeCheckRequest();
+  Utils::Utils::convert(request, faceAttributeCheckReq);
+  if (!!request.hasSourceFacePictureFileObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getSourceFacePictureFileObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    faceAttributeCheckReq.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  FaceAttributeCheckResponse faceAttributeCheckResp = faceAttributeCheckWithOptions(faceAttributeCheckReq, runtime);
+  return faceAttributeCheckResp;
 }
 
 /**
@@ -3033,7 +3173,7 @@ FaceCompareV2Response Client::faceCompareV2Advance(const FaceCompareV2AdvanceReq
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -3041,7 +3181,7 @@ FaceCompareV2Response Client::faceCompareV2Advance(const FaceCompareV2AdvanceReq
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     faceCompareV2Req.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -3056,7 +3196,7 @@ FaceCompareV2Response Client::faceCompareV2Advance(const FaceCompareV2AdvanceReq
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -3064,7 +3204,7 @@ FaceCompareV2Response Client::faceCompareV2Advance(const FaceCompareV2AdvanceReq
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     faceCompareV2Req.setTargetFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -3556,7 +3696,7 @@ FaceLivenessV2Response Client::faceLivenessV2Advance(const FaceLivenessV2Advance
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -3564,12 +3704,304 @@ FaceLivenessV2Response Client::faceLivenessV2Advance(const FaceLivenessV2Advance
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     faceLivenessV2Req.setFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
   FaceLivenessV2Response faceLivenessV2Resp = faceLivenessV2WithOptions(faceLivenessV2Req, runtime);
   return faceLivenessV2Resp;
+}
+
+/**
+ * @summary 人脸质量检查
+ *
+ * @param request FaceQualityCheckRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return FaceQualityCheckResponse
+ */
+FaceQualityCheckResponse Client::faceQualityCheckWithOptions(const FaceQualityCheckRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMerchantUserId()) {
+    body["MerchantUserId"] = request.getMerchantUserId();
+  }
+
+  if (!!request.hasSourceFacePicture()) {
+    body["SourceFacePicture"] = request.getSourceFacePicture();
+  }
+
+  if (!!request.hasSourceFacePictureFile()) {
+    body["SourceFacePictureFile"] = request.getSourceFacePictureFile();
+  }
+
+  if (!!request.hasSourceFacePictureUrl()) {
+    body["SourceFacePictureUrl"] = request.getSourceFacePictureUrl();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "FaceQualityCheck"},
+    {"version" , "2022-08-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<FaceQualityCheckResponse>();
+}
+
+/**
+ * @summary 人脸质量检查
+ *
+ * @param request FaceQualityCheckRequest
+ * @return FaceQualityCheckResponse
+ */
+FaceQualityCheckResponse Client::faceQualityCheck(const FaceQualityCheckRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return faceQualityCheckWithOptions(request, runtime);
+}
+
+FaceQualityCheckResponse Client::faceQualityCheckAdvance(const FaceQualityCheckAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "Cloudauth-intl"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  FaceQualityCheckRequest faceQualityCheckReq = FaceQualityCheckRequest();
+  Utils::Utils::convert(request, faceQualityCheckReq);
+  if (!!request.hasSourceFacePictureFileObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getSourceFacePictureFileObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    faceQualityCheckReq.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  FaceQualityCheckResponse faceQualityCheckResp = faceQualityCheckWithOptions(faceQualityCheckReq, runtime);
+  return faceQualityCheckResp;
+}
+
+/**
+ * @summary 人脸检索
+ *
+ * @param request FaceSearchRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return FaceSearchResponse
+ */
+FaceSearchResponse Client::faceSearchWithOptions(const FaceSearchRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFaceGroupCodes()) {
+    body["FaceGroupCodes"] = request.getFaceGroupCodes();
+  }
+
+  if (!!request.hasFaceQualityCheck()) {
+    body["FaceQualityCheck"] = request.getFaceQualityCheck();
+  }
+
+  if (!!request.hasMerchantUserId()) {
+    body["MerchantUserId"] = request.getMerchantUserId();
+  }
+
+  if (!!request.hasReturnFaces()) {
+    body["ReturnFaces"] = request.getReturnFaces();
+  }
+
+  if (!!request.hasSourceFacePicture()) {
+    body["SourceFacePicture"] = request.getSourceFacePicture();
+  }
+
+  if (!!request.hasSourceFacePictureFile()) {
+    body["SourceFacePictureFile"] = request.getSourceFacePictureFile();
+  }
+
+  if (!!request.hasSourceFacePictureUrl()) {
+    body["SourceFacePictureUrl"] = request.getSourceFacePictureUrl();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "FaceSearch"},
+    {"version" , "2022-08-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<FaceSearchResponse>();
+}
+
+/**
+ * @summary 人脸检索
+ *
+ * @param request FaceSearchRequest
+ * @return FaceSearchResponse
+ */
+FaceSearchResponse Client::faceSearch(const FaceSearchRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return faceSearchWithOptions(request, runtime);
+}
+
+FaceSearchResponse Client::faceSearchAdvance(const FaceSearchAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "Cloudauth-intl"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  FaceSearchRequest faceSearchReq = FaceSearchRequest();
+  Utils::Utils::convert(request, faceSearchReq);
+  if (!!request.hasSourceFacePictureFileObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getSourceFacePictureFileObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    faceSearchReq.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  FaceSearchResponse faceSearchResp = faceSearchWithOptions(faceSearchReq, runtime);
+  return faceSearchResp;
 }
 
 /**
@@ -3754,7 +4186,7 @@ FaceVerifyIntlResponse Client::faceVerifyIntlAdvance(const FaceVerifyIntlAdvance
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -3762,7 +4194,7 @@ FaceVerifyIntlResponse Client::faceVerifyIntlAdvance(const FaceVerifyIntlAdvance
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     faceVerifyIntlReq.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -3777,7 +4209,7 @@ FaceVerifyIntlResponse Client::faceVerifyIntlAdvance(const FaceVerifyIntlAdvance
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -3785,7 +4217,7 @@ FaceVerifyIntlResponse Client::faceVerifyIntlAdvance(const FaceVerifyIntlAdvance
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     faceVerifyIntlReq.setTargetFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -4141,7 +4573,7 @@ IdnAuthorityVerifyIntlResponse Client::idnAuthorityVerifyIntlAdvance(const IdnAu
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -4149,7 +4581,7 @@ IdnAuthorityVerifyIntlResponse Client::idnAuthorityVerifyIntlAdvance(const IdnAu
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     idnAuthorityVerifyIntlReq.setSourceFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -4815,7 +5247,7 @@ InitializeV2Response Client::initializeV2Advance(const InitializeV2AdvanceReques
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -4823,7 +5255,7 @@ InitializeV2Response Client::initializeV2Advance(const InitializeV2AdvanceReques
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     initializeV2Req.setFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -4838,7 +5270,7 @@ InitializeV2Response Client::initializeV2Advance(const InitializeV2AdvanceReques
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -4846,7 +5278,7 @@ InitializeV2Response Client::initializeV2Advance(const InitializeV2AdvanceReques
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     initializeV2Req.setTargetFacePictureFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -5316,6 +5748,16 @@ TempOssUrlIntlResponse Client::tempOssUrlIntlWithOptions(const TempOssUrlIntlReq
 TempOssUrlIntlResponse Client::tempOssUrlIntl(const TempOssUrlIntlRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return tempOssUrlIntlWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace CloudauthIntl20220809

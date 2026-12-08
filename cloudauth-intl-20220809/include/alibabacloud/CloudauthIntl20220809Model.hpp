@@ -91,6 +91,10 @@
 #include <alibabacloud/models/EkycVerifyV2AdvanceRequest.hpp>
 #include <alibabacloud/models/EkycVerifyV2ResponseBody.hpp>
 #include <alibabacloud/models/EkycVerifyV2Response.hpp>
+#include <alibabacloud/models/FaceAttributeCheckRequest.hpp>
+#include <alibabacloud/models/FaceAttributeCheckAdvanceRequest.hpp>
+#include <alibabacloud/models/FaceAttributeCheckResponseBody.hpp>
+#include <alibabacloud/models/FaceAttributeCheckResponse.hpp>
 #include <alibabacloud/models/FaceCompareRequest.hpp>
 #include <alibabacloud/models/FaceCompareResponseBody.hpp>
 #include <alibabacloud/models/FaceCompareResponse.hpp>
@@ -114,6 +118,14 @@
 #include <alibabacloud/models/FaceLivenessV2AdvanceRequest.hpp>
 #include <alibabacloud/models/FaceLivenessV2ResponseBody.hpp>
 #include <alibabacloud/models/FaceLivenessV2Response.hpp>
+#include <alibabacloud/models/FaceQualityCheckRequest.hpp>
+#include <alibabacloud/models/FaceQualityCheckAdvanceRequest.hpp>
+#include <alibabacloud/models/FaceQualityCheckResponseBody.hpp>
+#include <alibabacloud/models/FaceQualityCheckResponse.hpp>
+#include <alibabacloud/models/FaceSearchRequest.hpp>
+#include <alibabacloud/models/FaceSearchAdvanceRequest.hpp>
+#include <alibabacloud/models/FaceSearchResponseBody.hpp>
+#include <alibabacloud/models/FaceSearchResponse.hpp>
 #include <alibabacloud/models/FaceVerifyIntlRequest.hpp>
 #include <alibabacloud/models/FaceVerifyIntlAdvanceRequest.hpp>
 #include <alibabacloud/models/FaceVerifyIntlResponseBody.hpp>

@@ -1,3 +1,9 @@
+2026-12-08 Version: 2.22.0
+- Support API FaceAttributeCheck.
+- Support API FaceQualityCheck.
+- Support API FaceSearch.
+
+
 2026-11-17 Version: 2.21.2
 - Update API Initialize: add request parameters IsForceFaceCentered.
 - Update API InitializeV2: add request parameters IsForceFaceCentered.

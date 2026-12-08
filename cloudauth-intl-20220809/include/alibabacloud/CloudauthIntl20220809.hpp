@@ -550,6 +550,25 @@ namespace CloudauthIntl20220809
       Models::EkycVerifyV2Response ekycVerifyV2Advance(const Models::EkycVerifyV2AdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary 人脸属性检查
+       *
+       * @param request FaceAttributeCheckRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FaceAttributeCheckResponse
+       */
+      Models::FaceAttributeCheckResponse faceAttributeCheckWithOptions(const Models::FaceAttributeCheckRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 人脸属性检查
+       *
+       * @param request FaceAttributeCheckRequest
+       * @return FaceAttributeCheckResponse
+       */
+      Models::FaceAttributeCheckResponse faceAttributeCheck(const Models::FaceAttributeCheckRequest &request);
+
+      Models::FaceAttributeCheckResponse faceAttributeCheckAdvance(const Models::FaceAttributeCheckAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
        * @summary Compares and verifies two input face images by using face recognition technology, and returns the face comparison result and similarity score.
        *
        * @param request FaceCompareRequest
@@ -675,6 +694,44 @@ namespace CloudauthIntl20220809
       Models::FaceLivenessV2Response faceLivenessV2(const Models::FaceLivenessV2Request &request);
 
       Models::FaceLivenessV2Response faceLivenessV2Advance(const Models::FaceLivenessV2AdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 人脸质量检查
+       *
+       * @param request FaceQualityCheckRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FaceQualityCheckResponse
+       */
+      Models::FaceQualityCheckResponse faceQualityCheckWithOptions(const Models::FaceQualityCheckRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 人脸质量检查
+       *
+       * @param request FaceQualityCheckRequest
+       * @return FaceQualityCheckResponse
+       */
+      Models::FaceQualityCheckResponse faceQualityCheck(const Models::FaceQualityCheckRequest &request);
+
+      Models::FaceQualityCheckResponse faceQualityCheckAdvance(const Models::FaceQualityCheckAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 人脸检索
+       *
+       * @param request FaceSearchRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return FaceSearchResponse
+       */
+      Models::FaceSearchResponse faceSearchWithOptions(const Models::FaceSearchRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 人脸检索
+       *
+       * @param request FaceSearchRequest
+       * @return FaceSearchResponse
+       */
+      Models::FaceSearchResponse faceSearch(const Models::FaceSearchRequest &request);
+
+      Models::FaceSearchResponse faceSearchAdvance(const Models::FaceSearchAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Detects real faces by using pre-obtained face images passed through the API operation. The algorithm primarily identifies basic render liveness attacks such as screen recaptures and printed photos, and supports face comparison to authenticate whether two images belong to the same person.
@@ -967,6 +1024,8 @@ namespace CloudauthIntl20220809
        * @return TempOssUrlIntlResponse
        */
       Models::TempOssUrlIntlResponse tempOssUrlIntl(const Models::TempOssUrlIntlRequest &request);
+
+      Darabonba::Json _uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime);
   };
 } // namespace AlibabaCloud
 } // namespace CloudauthIntl20220809
