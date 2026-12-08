@@ -48,13 +48,13 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // Instance ID of the instance.
     // 
-    // >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query instance IDs of all AnalyticDB for PostgreSQL instances in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The name of the queried database.
+    // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> databaseName_ {};

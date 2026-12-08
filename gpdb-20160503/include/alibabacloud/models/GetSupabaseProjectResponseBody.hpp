@@ -20,6 +20,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DashboardPassword, dashboardPassword_);
       DARABONBA_PTR_TO_JSON(DashboardUserName, dashboardUserName_);
       DARABONBA_PTR_TO_JSON(DiskPerformanceLevel, diskPerformanceLevel_);
+      DARABONBA_PTR_TO_JSON(ElasticMaxCu, elasticMaxCu_);
+      DARABONBA_PTR_TO_JSON(ElasticMinCu, elasticMinCu_);
+      DARABONBA_PTR_TO_JSON(EnableDynamicElastic, enableDynamicElastic_);
+      DARABONBA_PTR_TO_JSON(EnableHA, enableHA_);
+      DARABONBA_PTR_TO_JSON(EnableMultiTenant, enableMultiTenant_);
       DARABONBA_PTR_TO_JSON(Engine, engine_);
       DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_TO_JSON(Eni, eni_);
@@ -50,6 +55,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DashboardPassword, dashboardPassword_);
       DARABONBA_PTR_FROM_JSON(DashboardUserName, dashboardUserName_);
       DARABONBA_PTR_FROM_JSON(DiskPerformanceLevel, diskPerformanceLevel_);
+      DARABONBA_PTR_FROM_JSON(ElasticMaxCu, elasticMaxCu_);
+      DARABONBA_PTR_FROM_JSON(ElasticMinCu, elasticMinCu_);
+      DARABONBA_PTR_FROM_JSON(EnableDynamicElastic, enableDynamicElastic_);
+      DARABONBA_PTR_FROM_JSON(EnableHA, enableHA_);
+      DARABONBA_PTR_FROM_JSON(EnableMultiTenant, enableMultiTenant_);
       DARABONBA_PTR_FROM_JSON(Engine, engine_);
       DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_FROM_JSON(Eni, eni_);
@@ -85,7 +95,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appliedIdleTimeHours_ == nullptr
         && this->autoScale_ == nullptr && this->createTime_ == nullptr && this->DBSecurityIpList_ == nullptr && this->dashboardPassword_ == nullptr && this->dashboardUserName_ == nullptr
-        && this->diskPerformanceLevel_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->eni_ == nullptr && this->instanceVersion_ == nullptr
+        && this->diskPerformanceLevel_ == nullptr && this->elasticMaxCu_ == nullptr && this->elasticMinCu_ == nullptr && this->enableDynamicElastic_ == nullptr && this->enableHA_ == nullptr
+        && this->enableMultiTenant_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->eni_ == nullptr && this->instanceVersion_ == nullptr
         && this->lightweight_ == nullptr && this->payType_ == nullptr && this->privateConnectUrl_ == nullptr && this->projectDescription_ == nullptr && this->projectId_ == nullptr
         && this->projectName_ == nullptr && this->projectSpec_ == nullptr && this->publicConnectUrl_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr
         && this->securityIpList_ == nullptr && this->status_ == nullptr && this->storageSize_ == nullptr && this->storageType_ == nullptr && this->vSwitchId_ == nullptr
@@ -137,6 +148,41 @@ namespace Models
     void deleteDiskPerformanceLevel() { this->diskPerformanceLevel_ = nullptr;};
     inline string getDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(diskPerformanceLevel_, "") };
     inline GetSupabaseProjectResponseBody& setDiskPerformanceLevel(string diskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(diskPerformanceLevel_, diskPerformanceLevel) };
+
+
+    // elasticMaxCu Field Functions 
+    bool hasElasticMaxCu() const { return this->elasticMaxCu_ != nullptr;};
+    void deleteElasticMaxCu() { this->elasticMaxCu_ = nullptr;};
+    inline double getElasticMaxCu() const { DARABONBA_PTR_GET_DEFAULT(elasticMaxCu_, 0.0) };
+    inline GetSupabaseProjectResponseBody& setElasticMaxCu(double elasticMaxCu) { DARABONBA_PTR_SET_VALUE(elasticMaxCu_, elasticMaxCu) };
+
+
+    // elasticMinCu Field Functions 
+    bool hasElasticMinCu() const { return this->elasticMinCu_ != nullptr;};
+    void deleteElasticMinCu() { this->elasticMinCu_ = nullptr;};
+    inline double getElasticMinCu() const { DARABONBA_PTR_GET_DEFAULT(elasticMinCu_, 0.0) };
+    inline GetSupabaseProjectResponseBody& setElasticMinCu(double elasticMinCu) { DARABONBA_PTR_SET_VALUE(elasticMinCu_, elasticMinCu) };
+
+
+    // enableDynamicElastic Field Functions 
+    bool hasEnableDynamicElastic() const { return this->enableDynamicElastic_ != nullptr;};
+    void deleteEnableDynamicElastic() { this->enableDynamicElastic_ = nullptr;};
+    inline bool getEnableDynamicElastic() const { DARABONBA_PTR_GET_DEFAULT(enableDynamicElastic_, false) };
+    inline GetSupabaseProjectResponseBody& setEnableDynamicElastic(bool enableDynamicElastic) { DARABONBA_PTR_SET_VALUE(enableDynamicElastic_, enableDynamicElastic) };
+
+
+    // enableHA Field Functions 
+    bool hasEnableHA() const { return this->enableHA_ != nullptr;};
+    void deleteEnableHA() { this->enableHA_ = nullptr;};
+    inline bool getEnableHA() const { DARABONBA_PTR_GET_DEFAULT(enableHA_, false) };
+    inline GetSupabaseProjectResponseBody& setEnableHA(bool enableHA) { DARABONBA_PTR_SET_VALUE(enableHA_, enableHA) };
+
+
+    // enableMultiTenant Field Functions 
+    bool hasEnableMultiTenant() const { return this->enableMultiTenant_ != nullptr;};
+    void deleteEnableMultiTenant() { this->enableMultiTenant_ = nullptr;};
+    inline bool getEnableMultiTenant() const { DARABONBA_PTR_GET_DEFAULT(enableMultiTenant_, false) };
+    inline GetSupabaseProjectResponseBody& setEnableMultiTenant(bool enableMultiTenant) { DARABONBA_PTR_SET_VALUE(enableMultiTenant_, enableMultiTenant) };
 
 
     // engine Field Functions 
@@ -287,65 +333,70 @@ namespace Models
 
 
   protected:
-    // The auto-pause duration in hours.
+    // The automatic pause time.
     shared_ptr<string> appliedIdleTimeHours_ {};
-    // Specifies whether **auto start/stop** is enabled.
-    // 
-    // Valid values:
-    // - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.
-    // - false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.
+    // Indicates whether the **auto-pause and resume** feature is enabled. Valid values:
+    // - true: enabled. After this feature is enabled, Supabase automatically pauses and resumes the instance based on traffic.
+    // - false: disabled. After this feature is disabled, the auto-pause and resume feature of Supabase is turned off.
     shared_ptr<string> autoScale_ {};
-    // The creation time.
+    // The time when the instance was created.
     shared_ptr<string> createTime_ {};
     // The database whitelist.
     shared_ptr<string> DBSecurityIpList_ {};
-    // The Supabase Dashboard password (not currently used).
+    // The password for the Supabase Dashboard. This parameter is not used.
     shared_ptr<string> dashboardPassword_ {};
-    // The Supabase Dashboard username (not currently used).
+    // The username for the Supabase Dashboard. This parameter is not used.
     shared_ptr<string> dashboardUserName_ {};
-    // The cloud disk performance level. Valid values:
+    // The performance level (PL) of the cloud disk. Valid values:
     // - PL0
     // - PL1
     shared_ptr<string> diskPerformanceLevel_ {};
-    // The database engine type.
+    // The upper limit of the dynamic elastic capacity. Unit: CU.
+    shared_ptr<double> elasticMaxCu_ {};
+    // The lower limit of the dynamic elastic capacity. Unit: CU.
+    shared_ptr<double> elasticMinCu_ {};
+    // Indicates whether dynamic elastic scaling is enabled for the instance. A value of true indicates that dynamic elastic scaling is enabled, and a value of false indicates that dynamic elastic scaling is disabled.
+    shared_ptr<bool> enableDynamicElastic_ {};
+    // Indicates whether high availability is enabled for the instance. A value of true indicates that high availability is enabled, and a value of false indicates that high availability is disabled. This field is omitted when the status cannot be obtained.
+    shared_ptr<bool> enableHA_ {};
+    // Indicates whether the multi-tenant mode is enabled for the instance. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled.
+    shared_ptr<bool> enableMultiTenant_ {};
+    // The type of the database engine.
     shared_ptr<string> engine_ {};
-    // The database DPI engine version.
+    // The DPI engine version.
     shared_ptr<string> engineVersion_ {};
-    // The elastic network interface controller (NIC) ID.
+    // The ID of the elastic network interface controller (NIC).
     shared_ptr<string> eni_ {};
-    // The current instance version.
+    // The current version of the instance.
     shared_ptr<string> instanceVersion_ {};
-    // Indicates whether the project is a lightweight edition.
+    // Indicates whether the project is a lightweight project.
     shared_ptr<string> lightweight_ {};
     // The billing method. Valid values:
-    // 
     // - POSTPAY: pay-as-you-go.
-    // 
     // - PREPAY: subscription.
     shared_ptr<string> payType_ {};
-    // The Supabase Dashboard internal network connection string.
+    // The internal network connection string for the Supabase Dashboard.
     shared_ptr<string> privateConnectUrl_ {};
     // The detailed description of the Supabase project.
     shared_ptr<string> projectDescription_ {};
-    // The Supabase instance ID.
+    // The instance ID of the Supabase instance.
     shared_ptr<string> projectId_ {};
-    // The Supabase project name.
+    // The name of the Supabase project.
     shared_ptr<string> projectName_ {};
-    // The Supabase instance specifications.
+    // The specifications of the Supabase instance.
     shared_ptr<string> projectSpec_ {};
-    // The Supabase Dashboard public network connection string.
+    // The public network connection string for the Supabase Dashboard.
     shared_ptr<string> publicConnectUrl_ {};
     // The region ID.
-    // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of IP addresses in the IP whitelist group, separated by commas.
+    // The IP addresses in the IP whitelist, separated by commas.
     shared_ptr<string> securityIpList_ {};
-    // The Supabase instance status.
+    // The status of the Supabase instance.
     shared_ptr<string> status_ {};
-    // The storage size, in GB.
+    // The size of the storage space. Unit: GB.
     shared_ptr<int64_t> storageSize_ {};
     // The storage type. Valid values:
     // - **cloud_essd_pl0**
@@ -353,14 +404,13 @@ namespace Models
     // - **cloud_essd_pl2**
     // - **cloud_essd_pl3**
     shared_ptr<string> storageType_ {};
-    // The vSwitch ID. This parameter is required if a VPC ID is specified.
+    // The vSwitch ID. This parameter is required if the VPC ID is specified.
     shared_ptr<string> vSwitchId_ {};
     // The VPC ID.
-    // >  - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
+    // > - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
     // > - This parameter is required.
     shared_ptr<string> vpcId_ {};
     // The zone ID.
-    // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available zone IDs.
     shared_ptr<string> zoneId_ {};
   };

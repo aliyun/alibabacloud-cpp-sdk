@@ -185,18 +185,18 @@ namespace Models
         protected:
           // The CIDR block of the vSwitch.
           shared_ptr<string> cidrBlock_ {};
-          // An invalid parameter. It is no longer returned when you call this operation.
+          // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
           shared_ptr<string> gmtCreate_ {};
-          // An invalid parameter. It is no longer returned when you call this operation.
+          // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
           shared_ptr<string> gmtModified_ {};
           // Indicates whether the vSwitch is the default vSwitch. Valid values:
           // 
-          // *   **true**
-          // *   **false**
+          // - **true**: yes
+          // - **false**: no
           shared_ptr<bool> isDefault_ {};
-          // The ID of the zone to which the vSwitch belongs.
+          // The zone to which the vSwitch belongs.
           shared_ptr<string> izNo_ {};
-          // The state of the vSwitch. If **Available** is returned, the vSwitch is available.
+          // The status of the vSwitch. A value of **Available** indicates that the vSwitch is available.
           shared_ptr<string> status_ {};
           // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
@@ -287,26 +287,26 @@ namespace Models
 
 
       protected:
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
         shared_ptr<string> aliUid_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
         shared_ptr<string> bid_ {};
         // The CIDR block of the VPC.
         shared_ptr<string> cidrBlock_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
         shared_ptr<string> gmtCreate_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated. No value is returned for this parameter.
         shared_ptr<string> gmtModified_ {};
         // Indicates whether the VPC is the default VPC. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: yes
+        // - **false**: no
         shared_ptr<bool> isDefault_ {};
-        // The region ID of the instance.
+        // The region ID.
         shared_ptr<string> regionNo_ {};
-        // The state of the VPC. If **Available** is returned, the VPC is available.
+        // The status of the VPC. A value of **Available** indicates that the VPC is available.
         shared_ptr<string> status_ {};
-        // The queried vSwitches.
+        // The list of vSwitches.
         shared_ptr<vector<Vpc::VSwitchs>> vSwitchs_ {};
         // The VPC ID.
         shared_ptr<string> vpcId_ {};
@@ -325,7 +325,7 @@ namespace Models
 
 
     protected:
-      // The queried VPC.
+      // The VPC information.
       shared_ptr<vector<Vpcs::Vpc>> vpc_ {};
     };
 
@@ -348,9 +348,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried VPCs.
+    // The list of VPCs.
     shared_ptr<DescribeRdsVpcsResponseBody::Vpcs> vpcs_ {};
   };
 

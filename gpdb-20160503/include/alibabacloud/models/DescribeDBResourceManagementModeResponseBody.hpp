@@ -48,12 +48,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The resource management mode. Valid values:
-    // 
-    // *   resourceGroup: resource group management.
-    // *   resourceQueue: resource queue management.
+    // - resourceGroup: resource group
+    // - resourceQueue: resource queue
     shared_ptr<string> resourceManagementMode_ {};
   };
 

@@ -116,17 +116,17 @@ namespace Models
     shared_ptr<string> currentVersion_ {};
     // The description of the extension.
     shared_ptr<string> description_ {};
-    // The extension ID.
+    // The ID of the extension.
     shared_ptr<string> extensionId_ {};
-    // The extension name.
+    // The name of the extension.
     shared_ptr<string> extensionName_ {};
-    // Indicates whether an instance restart is required after you install the extension.
+    // Indicates whether the instance must be restarted to install the extension.
     shared_ptr<bool> isInstallNeedRestart_ {};
-    // Whether it is the latest version extension.
+    // Indicates whether the extension is the latest version.
     shared_ptr<bool> isLatestVersion_ {};
     // The latest version.
     shared_ptr<string> latestVersion_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The status of the extension.
     shared_ptr<string> status_ {};

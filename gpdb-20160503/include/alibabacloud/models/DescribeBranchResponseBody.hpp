@@ -265,51 +265,47 @@ namespace Models
     protected:
       // The branch ID, which uniquely identifies a Supabase branch.
       shared_ptr<string> branchId_ {};
-      // The branch name.
+      // The name of the branch.
       shared_ptr<string> branchName_ {};
       // The connection information of the compute node associated with the branch.
       shared_ptr<string> computeEndpoint_ {};
       // The time when the branch was created, in ISO 8601 UTC format.
       shared_ptr<string> createTime_ {};
-      // The branch description.
+      // The description of the branch.
       shared_ptr<string> description_ {};
-      // The time when the branch expires and is automatically deleted, in ISO 8601 UTC format.
+      // The time when the branch is automatically deleted upon expiration, in ISO 8601 UTC format.
       shared_ptr<string> expiresAt_ {};
-      // The initialization source of the branch.
-      // 
-      // Valid values:
+      // The initialization source of the branch. Valid values:
       // - ParentData: Copies the schema and data from the parent branch. This is the default value.
       // - SchemaOnly: Copies only the schema structure.
       shared_ptr<string> initSource_ {};
-      // Indicates whether this is the default branch.
+      // Indicates whether the branch is the default branch.
       shared_ptr<bool> isDefault_ {};
-      // The parent branch ID, which specifies the parent branch of a new branch or a query condition.
+      // The ID of the parent branch, which is used to specify the parent branch for a new branch or a query condition.
       shared_ptr<string> parentBranchId_ {};
-      // The parent branch name. This value is empty or displayed as - for the primary branch.
+      // The name of the parent branch. For a primary branch, this value is empty or displayed as a hyphen (-).
       shared_ptr<string> parentBranchName_ {};
-      // The LSN of the parent branch at the time this branch was created.
+      // The LSN of the parent branch when the branch was created.
       shared_ptr<string> parentLSN_ {};
-      // The data synchronization point in time selected from the parent branch when this branch was created, in ISO 8601 UTC format.
+      // The data synchronization point in time selected when the branch was created from the parent branch, in ISO 8601 UTC format.
       // 
-      // Description:
-      // - For child branches, this value indicates the point in time of the parent branch selected during creation.
-      // - If no parent branch exists, the value 1970-01-01T00:00:00.000Z is returned.
+      // Note:
+      // - For a child branch, the point in time of the parent branch selected during creation is returned.
+      // - If the branch has no parent branch, 1970-01-01T00:00:00.000Z is returned.
       shared_ptr<string> parentTimestamp_ {};
-      // The Supabase project ID that corresponds to the primary branch.
+      // The ID of the Supabase project that corresponds to the primary branch.
       shared_ptr<string> projectId_ {};
-      // Indicates whether branch protection is enabled. A value of true indicates that branch protection is enabled. A value of false indicates that branch protection is disabled.
+      // Indicates whether branch protection is enabled. A value of true indicates that branch protection is enabled, and a value of false indicates that branch protection is disabled.
       shared_ptr<bool> protected_ {};
-      // The service type.
-      // 
-      // Valid values:
-      // - Supabase: Supabase service.
-      // - Memory: Memory service.
+      // The service type. Valid values:
+      // - Supabase: Supabase service
+      // - Memory: Memory service
       shared_ptr<string> serviceType_ {};
-      // The Supabase project ID that corresponds to the current branch.
+      // The ID of the Supabase project that corresponds to the current branch.
       shared_ptr<string> spbProjectId_ {};
-      // The branch status.
+      // The status of the branch.
       shared_ptr<string> status_ {};
-      // The list of branch tags.
+      // The list of tags for the branch.
       shared_ptr<vector<Branch::Tags>> tags_ {};
     };
 
@@ -332,7 +328,7 @@ namespace Models
 
 
   protected:
-    // The branch information. Each element represents a Supabase branch.
+    // The list of branches. Each element represents a Supabase branch.
     shared_ptr<DescribeBranchResponseBody::Branch> branch_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<bool> booleanValue_ {};
     // The Double value.
     shared_ptr<double> doubleValue_ {};
-    // Indicates whether the value is null.
+    // The null status.
     shared_ptr<bool> isNull_ {};
     // The Long value.
     shared_ptr<int64_t> longValue_ {};

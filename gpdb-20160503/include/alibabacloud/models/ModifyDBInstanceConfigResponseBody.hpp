@@ -66,16 +66,16 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> dbInstanceId_ {};
-    // The error message returned if the operation fails.
+    // The error message. This parameter is returned only when the call fails.
     shared_ptr<string> errorMessage_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The state of the operation. Valid values:
+    // The modification status. Valid values:
     // 
-    // *   **0**: The operation failed.
-    // *   **1**: The operation is successful.
+    // - **0**: The modification failed.
+    // - **1**: The modification succeeded.
     shared_ptr<bool> status_ {};
   };
 

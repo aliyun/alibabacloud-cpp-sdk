@@ -91,11 +91,11 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The end time of the query.
     shared_ptr<string> endTime_ {};
-    // The database engine of the instance.
+    // The database engine.
     shared_ptr<string> engine_ {};
-    // The queried performance metrics.
+    // The list of performance metric values for the instance.
     shared_ptr<vector<string>> performanceKeys_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The start time of the query.
     shared_ptr<string> startTime_ {};

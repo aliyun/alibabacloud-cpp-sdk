@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+    // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     shared_ptr<string> endTime_ {};
     // The name of the performance metric. Separate multiple metrics with commas (,). Valid values:
     // 
@@ -92,7 +92,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
     shared_ptr<string> resourceGroupId_ {};
-    // The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+    // The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
   };
 

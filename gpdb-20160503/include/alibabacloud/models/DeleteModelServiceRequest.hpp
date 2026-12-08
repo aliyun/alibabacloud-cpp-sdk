@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The ID of the model service to be deleted.
+    // The ID of the model service to delete.
     // 
     // This parameter is required.
     shared_ptr<string> modelServiceId_ {};

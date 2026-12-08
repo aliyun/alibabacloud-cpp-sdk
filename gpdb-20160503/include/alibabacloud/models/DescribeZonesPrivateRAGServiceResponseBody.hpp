@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of zones.
     shared_ptr<vector<string>> zoneIds_ {};

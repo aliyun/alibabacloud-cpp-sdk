@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // API KEY ID。
+    // The API key ID.
     // 
     // This parameter is required.
     shared_ptr<string> keyId_ {};

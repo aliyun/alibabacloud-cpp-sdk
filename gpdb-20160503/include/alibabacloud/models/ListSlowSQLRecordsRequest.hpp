@@ -140,63 +140,76 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The name of the database.
+    // The database name.
     shared_ptr<string> DBName_ {};
-    // The end of the time range to query. The time must be in UTC and formatted as *yyyy-MM-dd*T*HH:mm*Z. The time must be in UTC. The end time must be later than the start time.
+    // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     // 
-    // Defaults to the current time.
+    // Default value: The current time.
     shared_ptr<string> endTime_ {};
-    // The search keyword.
+    // The query keyword.
     shared_ptr<string> keyword_ {};
-    // The longest execution duration. Unit: seconds.
+    // The maximum execution duration. Unit: seconds.
     shared_ptr<string> maxDuration_ {};
     // The minimum execution duration. Unit: seconds.
     shared_ptr<string> minDuration_ {};
-    // Sort criteria (JSON string). {"Field":"QueryStartTime","Type":"Desc"}
+    // The sorting conditions in JSON format. Example: {"Field":"QueryStartTime","Type":"Desc"}.
     // 
-    // Field: Specifies the field to sort by.
+    // Field: the field to sort by. Valid values:
     // 
-    // *   QueryID: Query ID.
-    // *   UserName: The username.
-    // *   DBName: The name of the database.
-    // *   QueryStartTime: The start time.
-    // *   QueryEndTime: The end time.
-    // *   DurationTime: The execution duration of the query.
-    // *   Optimizer.
-    // *   LockWaitTime: The lock waiting time.
-    // *   QueueWaitTime: Time in Queue.
-    // *   CpuTimeMs: CPU time.
-    // *   MemBytes: The memory usage.
-    // *   SpillBytes: Spill File Size.
+    // - QueryID: the query ID.
     // 
-    // Type: Sort order.
+    // - UserName: the username.
     // 
-    // *   Desc: descending.
-    // *   Asc: ascending.
+    // - DBName: the database name.
+    // 
+    // - QueryStartTime: the start time.
+    // 
+    // - QueryEndTime: the end time.
+    // 
+    // - DurationTime: the execution duration.
+    // 
+    // - Optimizer: the optimizer.
+    // 
+    // - LockWaitTime: the lock wait time.
+    // 
+    // - QueueWaitTime: the queue wait time.
+    // 
+    // - CpuTimeMs: the CPU time.
+    // 
+    // - MemBytes: the memory usage.
+    // 
+    // - SpillBytes: the size of spilled files.
+    // 
+    // Type: the sorting order. Valid values:
+    // 
+    // - Desc: descending order.
+    // 
+    // - Asc: ascending order.
     shared_ptr<string> orderBy_ {};
-    // The number of the page to return. The value must be a positive integer in the range [1, 100]. Default value: 1.
+    // The page number. The value must be greater than 0 and less than or equal to 100.
+    // 
+    // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30**
-    // *   **50**
-    // *   **100**
+    // - **30**
+    // - **50**
+    // - **100**
     // 
     // Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the instance.
     shared_ptr<string> regionId_ {};
-    // The beginning of the time range to query. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ.
+    // The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
     // 
-    // Defaults to the current time minus 5 minutes.
+    // Default value: 5 minutes before the current time.
     shared_ptr<string> startTime_ {};
-    // The account name.
+    // The database username.
     shared_ptr<string> userName_ {};
   };
 

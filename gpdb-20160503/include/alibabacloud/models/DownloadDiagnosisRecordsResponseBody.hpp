@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The ID of the download task.
+    // The download task ID.
     shared_ptr<string> downloadId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

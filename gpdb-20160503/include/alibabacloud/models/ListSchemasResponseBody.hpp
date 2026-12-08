@@ -113,15 +113,14 @@ namespace Models
   protected:
     // The returned message.
     shared_ptr<string> message_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+    // The paging token used to start the next paged query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<ListSchemasResponseBody::Schemas> schemas_ {};
-    // The status of the operation. Valid values:
-    // 
-    // *   **success**
-    // *   **fail**
+    // The execution status of the API operation. Valid values:
+    // - **success**: The execution succeeded.
+    // - **fail**: The execution failed.
     shared_ptr<string> status_ {};
   };
 

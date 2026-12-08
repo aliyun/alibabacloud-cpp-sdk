@@ -108,7 +108,7 @@ namespace Models
 
 
         protected:
-          // None.
+          // The list of audit log statistical points. Each element contains the generation time and count of audit logs.
           shared_ptr<vector<string>> point_ {};
         };
 
@@ -123,7 +123,7 @@ namespace Models
 
 
       protected:
-        // The returned values.
+        // The return values.
         shared_ptr<vector<Series::Values>> values_ {};
       };
 
@@ -148,7 +148,7 @@ namespace Models
     protected:
       // The instance name.
       shared_ptr<string> name_ {};
-      // The set of returned values.
+      // The collection of return values.
       shared_ptr<vector<Items::Series>> series_ {};
     };
 

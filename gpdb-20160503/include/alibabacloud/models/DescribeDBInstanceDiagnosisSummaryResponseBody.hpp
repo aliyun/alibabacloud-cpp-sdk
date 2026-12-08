@@ -114,15 +114,15 @@ namespace Models
 
 
     protected:
-      // The number of abnormal nodes.
+      // The number of nodes in the abnormal state.
       shared_ptr<int32_t> exceptionNodeNum_ {};
-      // The number of normal nodes.
+      // The number of nodes in the normal state.
       shared_ptr<int32_t> normalNodeNum_ {};
-      // The number of nodes whose roles are reversed.
+      // The number of nodes whose roles have been switched due to a primary/secondary switchover.
       shared_ptr<int32_t> notPreferredNodeNum_ {};
       // The number of unsynchronized nodes.
       shared_ptr<int32_t> notSyncingNodeNum_ {};
-      // The number of nodes whose roles are normal.
+      // The number of nodes with normal roles.
       shared_ptr<int32_t> preferredNodeNum_ {};
       // The number of synchronized nodes.
       shared_ptr<int32_t> syncedNodeNum_ {};
@@ -202,15 +202,15 @@ namespace Models
 
 
     protected:
-      // The number of abnormal nodes.
+      // The number of nodes in the abnormal state.
       shared_ptr<int32_t> exceptionNodeNum_ {};
-      // The number of normal nodes.
+      // The number of nodes in the normal state.
       shared_ptr<int32_t> normalNodeNum_ {};
-      // The number of nodes whose roles are reversed.
+      // The number of nodes whose roles have been switched due to a primary/secondary switchover.
       shared_ptr<int32_t> notPreferredNodeNum_ {};
       // The number of unsynchronized nodes.
       shared_ptr<int32_t> notSyncingNodeNum_ {};
-      // The number of nodes whose roles are normal.
+      // The number of nodes with normal roles.
       shared_ptr<int32_t> preferredNodeNum_ {};
       // The number of synchronized nodes.
       shared_ptr<int32_t> syncedNodeNum_ {};
@@ -340,7 +340,7 @@ namespace Models
       shared_ptr<string> hostname_ {};
       // The IP address of the node.
       shared_ptr<string> nodeAddress_ {};
-      // The node group ID.
+      // The group ID.
       shared_ptr<string> nodeCID_ {};
       // The node ID.
       shared_ptr<string> nodeID_ {};
@@ -348,34 +348,34 @@ namespace Models
       shared_ptr<string> nodeName_ {};
       // The port number of the node.
       shared_ptr<string> nodePort_ {};
-      // The initial role of the node. Valid values:
+      // The original role of the node. Valid values:
       // 
-      // *   **primary**: primary node.
-      // *   **mirror**: secondary node.
+      // - **primary**: The primary node.
+      // - **mirror**: The mirror node.
       // 
-      // If the value of this parameter is the same as that of **NodeRole**, no primary/secondary switchover occurs. If the value of this parameter is different from that of **NodeRole**, a primary/secondary switchover occurs.
+      // If the value of this parameter is the same as the value of the **NodeRole** parameter, no role reversal (primary/secondary switchover) has occurred. If the values are different, a role reversal has occurred.
       shared_ptr<string> nodePreferredRole_ {};
-      // The data synchronization state of the node. Valid values:
+      // The data synchronization status of the node. Valid values:
       // 
-      // *   **Synced**: The node data is synchronized.
-      // *   **Not Syncing**: The node data is not synchronized.
-      // *   **No sync required**: Data synchronization is not required. This value may be returned only for the coordinator node.
+      // - **Synced**: The data is synchronized.
+      // - **Not Syncing**: The data is not synchronized.
+      // - **No sync required**: No synchronization is required. This mode applies only to coordinator nodes.
       shared_ptr<string> nodeReplicationMode_ {};
       // The current role of the node. Valid values:
       // 
-      // *   **primary**: primary node.
-      // *   **mirror**: secondary node.
+      // - **primary**: The primary node.
+      // - **mirror**: The mirror node.
       shared_ptr<string> nodeRole_ {};
-      // The running state of the node. Valid values:
+      // The running status of the node. Valid values:
       // 
-      // *   **UP**: The node is running.
-      // *   **DOWN**: The node is faulty.
+      // - **UP**: The node is running.
+      // - **DOWN**: The node has failed.
       shared_ptr<string> nodeStatus_ {};
-      // The type of the node. Valid values:
+      // The node type. Valid values:
       // 
-      // *   **master**: primary coordinator node.
-      // *   **slave**: standby coordinator node.
-      // *   **segment**: compute node.
+      // - **master**: The coordinator node.
+      // - **slave**: The secondary coordinator node.
+      // - **segment**: The compute node.
       shared_ptr<string> nodeType_ {};
     };
 
@@ -430,17 +430,17 @@ namespace Models
 
 
   protected:
-    // The group ID.
+    // The list of node details for the instance.
     shared_ptr<vector<DescribeDBInstanceDiagnosisSummaryResponseBody::Items>> items_ {};
-    // The state information about the coordinator node.
+    // The statistics information about the status of coordinator nodes.
     shared_ptr<DescribeDBInstanceDiagnosisSummaryResponseBody::MasterStatusInfo> masterStatusInfo_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<string> pageNumber_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The state information about compute nodes.
+    // The statistics information about the status of compute nodes.
     shared_ptr<DescribeDBInstanceDiagnosisSummaryResponseBody::SegmentStatusInfo> segmentStatusInfo_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

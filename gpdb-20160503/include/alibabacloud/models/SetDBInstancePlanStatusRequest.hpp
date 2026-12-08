@@ -66,23 +66,23 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     // 
-    // >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the plan.
+    // The plan ID.
     // 
-    // >  You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of plans, including plan IDs.
+    // > You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of plans, including the plan ID.
     // 
     // This parameter is required.
     shared_ptr<string> planId_ {};
-    // Specifies whether to enable or disable the plan. Valid values:
+    // The status of the plan. Valid values:
     // 
-    // *   **disable**: disables the plan.
-    // *   **enable**: enables the plan.
+    // - **disable**: Disables the plan.
+    // - **enable**: Enables the plan.
     // 
     // This parameter is required.
     shared_ptr<string> planStatus_ {};

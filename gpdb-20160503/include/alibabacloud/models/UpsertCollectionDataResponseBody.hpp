@@ -57,14 +57,13 @@ namespace Models
 
 
   protected:
-    // The returned message.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **success**
-    // *   **fail**
+    // The upload status. Valid values:
+    // - **success**: The upload succeeded.
+    // - **fail**: The upload failed.
     shared_ptr<string> status_ {};
   };
 

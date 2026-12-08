@@ -166,17 +166,17 @@ namespace Models
 
 
     protected:
-      // The data bloat coefficient. The bloat coefficient is calculated by using the following formula:
+      // The data bloat coefficient. The formula for calculating the bloat coefficient is as follows:
       // 
-      // Number of dead rows counted by the system / Number of live rows counted by the system.
+      // Number of dead rows counted by the system / Number of active rows counted by the system.
       shared_ptr<string> bloatCeoff_ {};
-      // The size of the bloated data, which indicates the amount of space that can be reclaimed.
+      // The size of the bloated table, which indicates the amount of space that can be released.
       shared_ptr<string> bloatSize_ {};
       // The name of the database.
       shared_ptr<string> databaseName_ {};
       // The expected table size.
       // 
-      // The expected table size is the estimated size of the table when no data bloat occurs.
+      // The expected table size is the estimated table size when no data bloat occurs.
       shared_ptr<string> expectTableSize_ {};
       // The actual table size.
       shared_ptr<string> realTableSize_ {};
@@ -186,9 +186,9 @@ namespace Models
       shared_ptr<int32_t> sequence_ {};
       // The storage type of the table. Valid values:
       // 
-      // - **Heap Table**: heap table
-      // - **Append-Only Heap Table**: append-only heap table
-      // - **Append-Only Columnar Table**: column-oriented table
+      // - **Heap Table**: Heap table.
+      // - **Append-Only Heap Table**: Append-Only heap table.
+      // - **Append-Only Columnar Table**: Column-oriented table.
       shared_ptr<string> storageType_ {};
       // This parameter is not returned.
       shared_ptr<string> suggestedAction_ {};
@@ -196,7 +196,7 @@ namespace Models
       shared_ptr<string> tableName_ {};
       // The time when the table was last updated by a DELETE, INSERT, or UPDATE operation.
       shared_ptr<string> timeLastUpdated_ {};
-      // The time when the table was last vacuumed. The time is displayed in UTC.
+      // The time when the table was last vacuumed (UTC).
       shared_ptr<string> timeLastVacuumed_ {};
     };
 
@@ -237,7 +237,7 @@ namespace Models
     shared_ptr<vector<DescribeDBInstanceDataBloatResponseBody::Items>> items_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of tables. The total number of pages is calculated by dividing this value by the page size.
     shared_ptr<int32_t> totalCount_ {};

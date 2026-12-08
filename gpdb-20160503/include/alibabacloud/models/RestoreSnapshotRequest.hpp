@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The idempotency token. Ensures that repeated requests do not execute the same operation more than once.
+    // The idempotency token used to ensure that repeated requests do not execute the same operation.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to complete the restoration immediately. Default value: false.
     shared_ptr<bool> finalizeRestore_ {};
@@ -102,15 +102,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The region ID. Specifies the region in which to query or perform the operation.
+    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The name of the restored branch. If not specified, the backend generates a name automatically.
+    // The name of the restored branch. If you do not specify this parameter, the backend generates a name.
     shared_ptr<string> restoredBranchName_ {};
-    // The snapshot LSN used for restoration.
+    // The snapshot LSN used for the restoration.
     // 
     // This parameter is required.
     shared_ptr<string> restoredLsn_ {};
-    // The target branch ID. If not specified, the backend selects the target branch based on the restoration process.
+    // The target branch ID. If you do not specify this parameter, the backend selects the target branch based on the restoration process.
     shared_ptr<string> targetBranchId_ {};
   };
 

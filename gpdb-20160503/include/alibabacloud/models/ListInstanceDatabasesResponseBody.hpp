@@ -76,9 +76,11 @@ namespace Models
     protected:
       // The database name.
       // 
-      // *   Only contain letters, digits, and underscores (_).
-      // *   Must start with a letter.
-      // *   Up to 63 characters in length.
+      // - The name can contain only letters, digits, and underscores (_).
+      // 
+      // - The name must start with a letter.
+      // 
+      // - The name cannot exceed 63 characters in length.
       shared_ptr<string> databaseName_ {};
       // The description.
       shared_ptr<string> description_ {};
@@ -117,13 +119,13 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance IDs.
     shared_ptr<string> DBInstanceId_ {};
-    // The queried databases.
+    // The list of queried databases.
     shared_ptr<vector<ListInstanceDatabasesResponseBody::Databases>> databases_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<string> totalCount_ {};

@@ -84,33 +84,33 @@ namespace Models
 
 
   protected:
-    // The number of days for which data backup files are retained.
+    // The retention period of data backups in days.
     shared_ptr<int32_t> backupRetentionPeriod_ {};
-    // Indicates whether automatic point-in-time backup is enabled. Valid values:
+    // Indicates whether automatic recovery points are enabled. Valid values:
     // 
-    // *   **true**: Automatic point-in-time backup is enabled.
-    // *   **false**: Automatic point-in-time backup is disabled.
+    // - **true**: Enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> enableRecoveryPoint_ {};
-    // The cycle based on which backups are performed. If more than one day of the week is specified, the days of the week are separated by commas (,). Valid values:
+    // The backup cycle. Separate multiple values with commas (,). Valid values:
     // 
-    // *   **Monday**
-    // *   **Tuesday**
-    // *   **Wednesday**
-    // *   **Thursday**
-    // *   **Friday**
-    // *   **Saturday**
-    // *   **Sunday**
+    // - **Monday**: Monday.
+    // - **Tuesday**: Tuesday.
+    // - **Wednesday**: Wednesday.
+    // - **Thursday**: Thursday.
+    // - **Friday**: Friday.
+    // - **Saturday**: Saturday.
+    // - **Sunday**: Sunday.
     shared_ptr<string> preferredBackupPeriod_ {};
-    // The backup time. The time is in the HH:mmZ-HH:mmZ format. The time is displayed in UTC.
+    // The backup time. Format: HH:mmZ-HH:mmZ (UTC).
     shared_ptr<string> preferredBackupTime_ {};
-    // The frequency of the point-in-time backup. Valid values:
+    // The recovery point frequency. Valid values:
     // 
-    // *   **1**: per hour
-    // *   **2**: per 2 hours
-    // *   **4**: per 4 hours
-    // *   **8**: per 8 hours
+    // - **1**: Every hour.
+    // - **2**: Every two hours.
+    // - **4**: Every four hours.
+    // - **8**: Every eight hours.
     shared_ptr<string> recoveryPointPeriod_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

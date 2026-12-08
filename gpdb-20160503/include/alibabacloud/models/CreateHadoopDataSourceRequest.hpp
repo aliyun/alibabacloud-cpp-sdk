@@ -153,7 +153,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The service description.
+    // The description of the data source.
     shared_ptr<string> dataSourceDescription_ {};
     // The service name.
     shared_ptr<string> dataSourceName_ {};
@@ -167,19 +167,17 @@ namespace Models
     shared_ptr<string> HDFSConf_ {};
     // The content string of the Hadoop core-site.xml file.
     shared_ptr<string> hadoopCoreConf_ {};
-    // The external service type. Valid values:
+    // The type of the external service. Valid values:
     // - emr
     // - hadoop: self-managed Hadoop.
     shared_ptr<string> hadoopCreateType_ {};
-    // The addresses and hostnames of the source nodes in the Hadoop cluster in the /etc/hosts file.
+    // The IP addresses and hostnames of the source nodes in the Hadoop cluster in the /etc/hosts file.
     shared_ptr<string> hadoopHostsAddress_ {};
     // The content string of the Hadoop hive-site.xml file. This parameter is required when you enable Hive external tables.
     shared_ptr<string> hiveConf_ {};
     // The content string of the Hadoop mapred-site.xml file. This parameter is required when you enable HDFS external tables.
     shared_ptr<string> mapReduceConf_ {};
-    // The region ID.
-    // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     shared_ptr<string> regionId_ {};
     // The content string of the Hadoop yarn-site.xml file. This parameter is required when you enable HDFS external tables.
     shared_ptr<string> yarnConf_ {};

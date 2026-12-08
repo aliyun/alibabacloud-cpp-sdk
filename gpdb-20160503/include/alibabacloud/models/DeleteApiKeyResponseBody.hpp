@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // API KEY ID。
+    // The API key ID.
     shared_ptr<string> keyId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -103,40 +103,34 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     // 
-    // >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The execution information of the plan. Specify the parameter in the JSON format. The parameter value varies based on the values of **PlanType** and **PlanScheduleType**. The following section describes the PlanConfig parameter.
+    // The detailed configuration of the execution plan. The value must be in JSON format. Adjust the content based on the values of the **PlanType** and **PlanScheduleType** parameters. For more information, see the supplementary instructions below.
     shared_ptr<string> planConfig_ {};
     // The description of the plan.
     shared_ptr<string> planDesc_ {};
-    // The end time of the plan. Specify the time in the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time must be in UTC. The end time must be later than the start time.
+    // The end time of the plan. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
     // 
-    // > 
-    // 
-    // *   This parameter must be specified only for **periodically executed** plans.
-    // 
-    // *   If you do not specify this parameter, the plan stops until the plan is deleted.
+    // > - This parameter is required only for plans that are executed **periodically**.
+    // >- This parameter is optional. If you do not specify an end time, the periodic execution continues until the plan is deleted.
     shared_ptr<string> planEndDate_ {};
-    // The ID of the plan.
+    // The plan ID.
     // 
-    // >  You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of plans, including plan IDs.
+    // > You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of a plan, including the plan ID.
     // 
     // This parameter is required.
     shared_ptr<string> planId_ {};
     // The name of the plan.
     shared_ptr<string> planName_ {};
-    // The start time of the plan. Specify the time in the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time must be in UTC.
+    // The start time of the plan. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
     // 
-    // > 
-    // 
-    // *   This parameter must be specified only for **periodically executed** plans.
-    // 
-    // *   If you do not specify this parameter, the current time is used.
+    // > - This parameter is required only for plans that are executed **periodically**.
+    // >- If you do not specify this parameter, the current time is used by default.
     shared_ptr<string> planStartDate_ {};
   };
 

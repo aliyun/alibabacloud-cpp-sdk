@@ -48,12 +48,11 @@ namespace Models
 
 
   protected:
-    // The Supabase instance ID. You can obtain this value from the Supabase page in the console.
+    // Instance ID of the Supabase instance. You can obtain instance ID on the Supabase page in the console.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
     // The region ID.
-    // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     shared_ptr<string> regionId_ {};
   };

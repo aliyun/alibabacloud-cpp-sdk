@@ -68,16 +68,16 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The error message that is returned.
+    // The error message.
     // 
-    // This parameter is returned only if the request fails.
+    // This parameter is returned only when the API call fails.
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // The API execution status. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The execution succeeded.
+    // - **false**: The execution failed.
     shared_ptr<bool> status_ {};
   };
 

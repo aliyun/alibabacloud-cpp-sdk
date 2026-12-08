@@ -59,11 +59,15 @@ namespace Models
   protected:
     // The name of the configuration file. Valid values:
     // 
-    // *   hdfs-site
-    // *   core-site
-    // *   yarn-site
-    // *   mapred-site
-    // *   hive-site
+    // - hdfs-site
+    // 
+    // - core-site
+    // 
+    // - yarn-site
+    // 
+    // - mapred-site
+    // 
+    // - hive-site
     shared_ptr<string> configName_ {};
     // The configuration value.
     shared_ptr<string> configValue_ {};

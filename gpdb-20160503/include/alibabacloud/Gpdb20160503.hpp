@@ -156,12 +156,12 @@ namespace Gpdb20160503
       Models::CancelUpsertCollectionDataJobResponse cancelUpsertCollectionDataJob(const Models::CancelUpsertCollectionDataJobRequest &request);
 
       /**
-       * @summary Provides an AI chat service by combining knowledge bases and large language models.
+       * @summary Provides intelligent Q&A services by combining knowledge bases and large language models.
        *
-       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize the request, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize the system prompt.
+       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.
        * - **DBInstanceId**: Required. The ID of the database instance.
-       * - **KnowledgeParams**: Optional. The knowledge retrieval parameters, such as the retrieval content and merge strategy.
-       * - **ModelParams**: Required. The model inference parameters, such as the message list and the model name.
+       * - **KnowledgeParams**: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.
+       * - **ModelParams**: Required. The parameters related to model inference, such as the message list and the model name.
        * - **PromptTemplate**: Optional. The custom system prompt template.
        *
        * @param tmpReq ChatWithKnowledgeBaseRequest
@@ -171,12 +171,12 @@ namespace Gpdb20160503
       Models::ChatWithKnowledgeBaseResponse chatWithKnowledgeBaseWithOptions(const Models::ChatWithKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides an AI chat service by combining knowledge bases and large language models.
+       * @summary Provides intelligent Q&A services by combining knowledge bases and large language models.
        *
-       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize the request, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize the system prompt.
+       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.
        * - **DBInstanceId**: Required. The ID of the database instance.
-       * - **KnowledgeParams**: Optional. The knowledge retrieval parameters, such as the retrieval content and merge strategy.
-       * - **ModelParams**: Required. The model inference parameters, such as the message list and the model name.
+       * - **KnowledgeParams**: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.
+       * - **ModelParams**: Required. The parameters related to model inference, such as the message list and the model name.
        * - **PromptTemplate**: Optional. The custom system prompt template.
        *
        * @param request ChatWithKnowledgeBaseRequest
@@ -187,11 +187,11 @@ namespace Gpdb20160503
       /**
        * @summary Provides AI chat services by combining knowledge bases and large language models. This streaming API can be invoked by using Server-Sent Events (SSE) or the Java asynchronous SDK.
        *
-       * @description This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
-       * - DBInstanceId: Required. Specifies the database instance ID.
-       * - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
-       * - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
-       * - PromptTemplate: Optional. Used to customize the system prompt template.
+       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
+       * - DBInstanceId: required. Specifies the ID of the database instance.
+       * - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
+       * - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
+       * - PromptTemplate: optional. Used to customize the system prompt template.
        *
        * @param tmpReq ChatWithKnowledgeBaseStreamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -202,11 +202,11 @@ namespace Gpdb20160503
       /**
        * @summary Provides AI chat services by combining knowledge bases and large language models. This streaming API can be invoked by using Server-Sent Events (SSE) or the Java asynchronous SDK.
        *
-       * @description This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
-       * - DBInstanceId: Required. Specifies the database instance ID.
-       * - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
-       * - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
-       * - PromptTemplate: Optional. Used to customize the system prompt template.
+       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
+       * - DBInstanceId: required. Specifies the ID of the database instance.
+       * - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
+       * - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
+       * - PromptTemplate: optional. Used to customize the system prompt template.
        *
        * @param tmpReq ChatWithKnowledgeBaseStreamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -217,11 +217,11 @@ namespace Gpdb20160503
       /**
        * @summary Provides AI chat services by combining knowledge bases and large language models. This streaming API can be invoked by using Server-Sent Events (SSE) or the Java asynchronous SDK.
        *
-       * @description This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
-       * - DBInstanceId: Required. Specifies the database instance ID.
-       * - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
-       * - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
-       * - PromptTemplate: Optional. Used to customize the system prompt template.
+       * @description This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
+       * - DBInstanceId: required. Specifies the ID of the database instance.
+       * - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
+       * - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
+       * - PromptTemplate: optional. Used to customize the system prompt template.
        *
        * @param request ChatWithKnowledgeBaseStreamRequest
        * @return ChatWithKnowledgeBaseStreamResponse
@@ -280,9 +280,9 @@ namespace Gpdb20160503
       Models::CheckJDBCSourceNetConnectionResponse checkJDBCSourceNetConnection(const Models::CheckJDBCSourceNetConnectionRequest &request);
 
       /**
-       * @summary Checks for updatable versions of a SaaS service.
+       * @summary Checks for available updates for a SaaS service.
        *
-       * @description Checks for updatable versions of a SaaS service.
+       * @description Checks for available updates for a SaaS service.
        *
        * @param request CheckSaasServiceVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -291,9 +291,9 @@ namespace Gpdb20160503
       Models::CheckSaasServiceVersionResponse checkSaasServiceVersionWithOptions(const Models::CheckSaasServiceVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks for updatable versions of a SaaS service.
+       * @summary Checks for available updates for a SaaS service.
        *
-       * @description Checks for updatable versions of a SaaS service.
+       * @description Checks for available updates for a SaaS service.
        *
        * @param request CheckSaasServiceVersionRequest
        * @return CheckSaasServiceVersionResponse
@@ -301,7 +301,7 @@ namespace Gpdb20160503
       Models::CheckSaasServiceVersionResponse checkSaasServiceVersion(const Models::CheckSaasServiceVersionRequest &request);
 
       /**
-       * @summary Checks whether a service-linked role is created.
+       * @summary Checks whether the service-linked role is created.
        *
        * @param request CheckServiceLinkedRoleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -310,7 +310,7 @@ namespace Gpdb20160503
       Models::CheckServiceLinkedRoleResponse checkServiceLinkedRoleWithOptions(const Models::CheckServiceLinkedRoleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether a service-linked role is created.
+       * @summary Checks whether the service-linked role is created.
        *
        * @param request CheckServiceLinkedRoleRequest
        * @return CheckServiceLinkedRoleResponse
@@ -318,7 +318,7 @@ namespace Gpdb20160503
       Models::CheckServiceLinkedRoleResponse checkServiceLinkedRole(const Models::CheckServiceLinkedRoleRequest &request);
 
       /**
-       * @summary Restores data to a new AnalyticDB for PostgreSQL instance.
+       * @summary Restores data to a specified instance.
        *
        * @param request CloneDBInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -327,7 +327,7 @@ namespace Gpdb20160503
       Models::CloneDBInstanceResponse cloneDBInstanceWithOptions(const Models::CloneDBInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Restores data to a new AnalyticDB for PostgreSQL instance.
+       * @summary Restores data to a specified instance.
        *
        * @param request CloneDBInstanceRequest
        * @return CloneDBInstanceResponse
@@ -352,12 +352,10 @@ namespace Gpdb20160503
       Models::CreateAIServiceResponse createAIService(const Models::CreateAIServiceRequest &request);
 
       /**
-       * @summary Creates an initial account for an AnalyticDB for PostgreSQL instance.
+       * @summary Creates the initial account for an AnalyticDB for PostgreSQL instance.
        *
-       * @description *   Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.
-       * *   You can call this operation to create only initial accounts. For information about how to create other types of accounts, see [Create a database account](https://help.aliyun.com/document_detail/50206.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.
+       * - This operation only supports creating an initial account. To create other accounts, refer to [Create a database account](https://help.aliyun.com/document_detail/50206.html).
        *
        * @param request CreateAccountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -366,12 +364,10 @@ namespace Gpdb20160503
       Models::CreateAccountResponse createAccountWithOptions(const Models::CreateAccountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an initial account for an AnalyticDB for PostgreSQL instance.
+       * @summary Creates the initial account for an AnalyticDB for PostgreSQL instance.
        *
-       * @description *   Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.
-       * *   You can call this operation to create only initial accounts. For information about how to create other types of accounts, see [Create a database account](https://help.aliyun.com/document_detail/50206.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.
+       * - This operation only supports creating an initial account. To create other accounts, refer to [Create a database account](https://help.aliyun.com/document_detail/50206.html).
        *
        * @param request CreateAccountRequest
        * @return CreateAccountResponse
@@ -400,7 +396,7 @@ namespace Gpdb20160503
       Models::CreateApiKeyResponse createApiKey(const Models::CreateApiKeyRequest &request);
 
       /**
-       * @summary Creates a backup set.
+       * @summary Creates a backup.
        *
        * @param request CreateBackupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -409,7 +405,7 @@ namespace Gpdb20160503
       Models::CreateBackupResponse createBackupWithOptions(const Models::CreateBackupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a backup set.
+       * @summary Creates a backup.
        *
        * @param request CreateBackupRequest
        * @return CreateBackupResponse
@@ -419,7 +415,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a Supabase project branch.
        *
-       * @description Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.
+       * @description Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.
        *
        * @param request CreateBranchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -430,7 +426,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a Supabase project branch.
        *
-       * @description Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.
+       * @description Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.
        *
        * @param request CreateBranchRequest
        * @return CreateBranchResponse
@@ -476,7 +472,7 @@ namespace Gpdb20160503
       Models::CreateDBInstanceResponse createDBInstance(const Models::CreateDBInstanceRequest &request);
 
       /**
-       * @summary Creates an IP address whitelist group for an instance.
+       * @summary Creates an IP whitelist group for an instance.
        *
        * @param tmpReq CreateDBInstanceIPArrayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -485,7 +481,7 @@ namespace Gpdb20160503
       Models::CreateDBInstanceIPArrayResponse createDBInstanceIPArrayWithOptions(const Models::CreateDBInstanceIPArrayRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an IP address whitelist group for an instance.
+       * @summary Creates an IP whitelist group for an instance.
        *
        * @param request CreateDBInstanceIPArrayRequest
        * @return CreateDBInstanceIPArrayResponse
@@ -493,11 +489,11 @@ namespace Gpdb20160503
       Models::CreateDBInstanceIPArrayResponse createDBInstanceIPArray(const Models::CreateDBInstanceIPArrayRequest &request);
 
       /**
-       * @summary Creates a plan for an AnalyticDB for PostgreSQL instance.
+       * @summary Creates a scheduled plan.
        *
-       * @description *   The plan management feature is supported only for pay-as-you-go instances.
-       * *   When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
-       * Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see [Billing methods](https://help.aliyun.com/document_detail/35406.html) and [AnalyticDB for PostgreSQL pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing).
+       * @description - The billing method of the instance must be pay-as-you-go.
+       * - When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
+       * Make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL before you call this operation.
        *
        * @param request CreateDBInstancePlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -506,11 +502,11 @@ namespace Gpdb20160503
       Models::CreateDBInstancePlanResponse createDBInstancePlanWithOptions(const Models::CreateDBInstancePlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a plan for an AnalyticDB for PostgreSQL instance.
+       * @summary Creates a scheduled plan.
        *
-       * @description *   The plan management feature is supported only for pay-as-you-go instances.
-       * *   When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
-       * Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see [Billing methods](https://help.aliyun.com/document_detail/35406.html) and [AnalyticDB for PostgreSQL pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing).
+       * @description - The billing method of the instance must be pay-as-you-go.
+       * - When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
+       * Make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL before you call this operation.
        *
        * @param request CreateDBInstancePlanRequest
        * @return CreateDBInstancePlanResponse
@@ -586,7 +582,7 @@ namespace Gpdb20160503
       Models::CreateExtensionsResponse createExtensions(const Models::CreateExtensionsRequest &request);
 
       /**
-       * @summary Create External Data Service
+       * @summary Creates an external data service.
        *
        * @param request CreateExternalDataServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -595,7 +591,7 @@ namespace Gpdb20160503
       Models::CreateExternalDataServiceResponse createExternalDataServiceWithOptions(const Models::CreateExternalDataServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create External Data Service
+       * @summary Creates an external data service.
        *
        * @param request CreateExternalDataServiceRequest
        * @return CreateExternalDataServiceResponse
@@ -679,9 +675,34 @@ namespace Gpdb20160503
       Models::CreateModelOperatorApiKeyResponse createModelOperatorApiKey(const Models::CreateModelOperatorApiKeyRequest &request);
 
       /**
-       * @summary Creates a model service.
+       * @summary Creates a model creation operator sub-service.
        *
-       * @description Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+       * @description **Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.**
+       * This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+       * Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.
+       *
+       * @param request CreateModelOperatorServiceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateModelOperatorServiceResponse
+       */
+      Models::CreateModelOperatorServiceResponse createModelOperatorServiceWithOptions(const Models::CreateModelOperatorServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a model creation operator sub-service.
+       *
+       * @description **Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.**
+       * This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+       * Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.
+       *
+       * @param request CreateModelOperatorServiceRequest
+       * @return CreateModelOperatorServiceResponse
+       */
+      Models::CreateModelOperatorServiceResponse createModelOperatorService(const Models::CreateModelOperatorServiceRequest &request);
+
+      /**
+       * @summary Creates a model creation service.
+       *
+       * @description Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param tmpReq CreateModelServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -690,9 +711,9 @@ namespace Gpdb20160503
       Models::CreateModelServiceResponse createModelServiceWithOptions(const Models::CreateModelServiceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a model service.
+       * @summary Creates a model creation service.
        *
-       * @description Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+       * @description Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request CreateModelServiceRequest
        * @return CreateModelServiceResponse
@@ -736,7 +757,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a SaaS service.
        *
-       * @description Before you use this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+       * @description Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request CreateSaasServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -747,7 +768,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a SaaS service.
        *
-       * @description Before you use this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+       * @description Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request CreateSaasServiceRequest
        * @return CreateSaasServiceResponse
@@ -797,7 +818,7 @@ namespace Gpdb20160503
       Models::CreateSecretResponse createSecret(const Models::CreateSecretRequest &request);
 
       /**
-       * @summary Creates a service-linked role.
+       * @summary Creates a service-linked role (SLR).
        *
        * @param request CreateServiceLinkedRoleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -806,7 +827,7 @@ namespace Gpdb20160503
       Models::CreateServiceLinkedRoleResponse createServiceLinkedRoleWithOptions(const Models::CreateServiceLinkedRoleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a service-linked role.
+       * @summary Creates a service-linked role (SLR).
        *
        * @param request CreateServiceLinkedRoleRequest
        * @return CreateServiceLinkedRoleResponse
@@ -816,7 +837,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a snapshot for a Supabase project.
        *
-       * @description Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.
+       * @description This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.
        *
        * @param request CreateSnapshotRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -827,7 +848,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a snapshot for a Supabase project.
        *
-       * @description Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.
+       * @description This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.
        *
        * @param request CreateSnapshotRequest
        * @return CreateSnapshotResponse
@@ -888,7 +909,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a backup job for a specified Supabase instance and returns the backup job ID.
        *
-       * @description The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.
+       * @description The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.
        *
        * @param request CreateSupabaseBackupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -899,7 +920,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a backup job for a specified Supabase instance and returns the backup job ID.
        *
-       * @description The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.
+       * @description The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.
        *
        * @param request CreateSupabaseBackupRequest
        * @return CreateSupabaseBackupResponse
@@ -909,7 +930,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a Supabase project.
        *
-       * @description Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+       * @description This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
        *
        * @param request CreateSupabaseProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -920,7 +941,7 @@ namespace Gpdb20160503
       /**
        * @summary Creates a Supabase project.
        *
-       * @description Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+       * @description This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
        *
        * @param request CreateSupabaseProjectRequest
        * @return CreateSupabaseProjectResponse
@@ -966,10 +987,10 @@ namespace Gpdb20160503
       Models::CreateWorkspaceResponse createWorkspace(const Models::CreateWorkspaceRequest &request);
 
       /**
-       * @summary Delete AI Node
+       * @summary Deletes AI nodes.
        *
-       * @description *   Subscription instances cannot be manually released. They are automatically released when they expire.
-       * *   You can call this operation to release pay-as-you-go instances only when they are in the **Running** state.
+       * @description - Subscription instances do not support manual release, and automatic release is triggered when the instance expires.
+       * - Only pay-as-you-go instances in the **Running** state can be released by calling this operation.
        *
        * @param request DeleteAINodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -978,10 +999,10 @@ namespace Gpdb20160503
       Models::DeleteAINodeResponse deleteAINodeWithOptions(const Models::DeleteAINodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Delete AI Node
+       * @summary Deletes AI nodes.
        *
-       * @description *   Subscription instances cannot be manually released. They are automatically released when they expire.
-       * *   You can call this operation to release pay-as-you-go instances only when they are in the **Running** state.
+       * @description - Subscription instances do not support manual release, and automatic release is triggered when the instance expires.
+       * - Only pay-as-you-go instances in the **Running** state can be released by calling this operation.
        *
        * @param request DeleteAINodeRequest
        * @return DeleteAINodeResponse
@@ -1044,7 +1065,7 @@ namespace Gpdb20160503
       Models::DeleteApiKeyResponse deleteApiKey(const Models::DeleteApiKeyRequest &request);
 
       /**
-       * @summary Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.
+       * @summary Deletes a backup. Note: Only physical manual backups can be deleted.
        *
        * @param request DeleteBackupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1053,7 +1074,7 @@ namespace Gpdb20160503
       Models::DeleteBackupResponse deleteBackupWithOptions(const Models::DeleteBackupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.
+       * @summary Deletes a backup. Note: Only physical manual backups can be deleted.
        *
        * @param request DeleteBackupRequest
        * @return DeleteBackupResponse
@@ -1063,7 +1084,7 @@ namespace Gpdb20160503
       /**
        * @summary Deletes a Supabase branch.
        *
-       * @description Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.
+       * @description Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.
        *
        * @param request DeleteBranchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1074,7 +1095,7 @@ namespace Gpdb20160503
       /**
        * @summary Deletes a Supabase branch.
        *
-       * @description Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.
+       * @description Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.
        *
        * @param request DeleteBranchRequest
        * @return DeleteBranchResponse
@@ -1082,7 +1103,7 @@ namespace Gpdb20160503
       Models::DeleteBranchResponse deleteBranch(const Models::DeleteBranchRequest &request);
 
       /**
-       * @summary Deletes chunks from a document collection.
+       * @summary Deletes document chunks.
        *
        * @param tmpReq DeleteChunksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1091,7 +1112,7 @@ namespace Gpdb20160503
       Models::DeleteChunksResponse deleteChunksWithOptions(const Models::DeleteChunksRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes chunks from a document collection.
+       * @summary Deletes document chunks.
        *
        * @param request DeleteChunksRequest
        * @return DeleteChunksResponse
@@ -1135,10 +1156,8 @@ namespace Gpdb20160503
       /**
        * @summary Releases a pay-as-you-go AnalyticDB for PostgreSQL instance.
        *
-       * @description *   Subscription instances cannot be manually released. They are automatically released when they expire.
-       * *   You can call this operation to release pay-as-you-go instances only when they are in the **Running** state.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - Subscription instances do not support manual release. Automatic release is triggered when the instance expires.
+       * - Only pay-as-you-go instances in the **Running** state can be released by calling this operation.
        *
        * @param request DeleteDBInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1149,10 +1168,8 @@ namespace Gpdb20160503
       /**
        * @summary Releases a pay-as-you-go AnalyticDB for PostgreSQL instance.
        *
-       * @description *   Subscription instances cannot be manually released. They are automatically released when they expire.
-       * *   You can call this operation to release pay-as-you-go instances only when they are in the **Running** state.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - Subscription instances do not support manual release. Automatic release is triggered when the instance expires.
+       * - Only pay-as-you-go instances in the **Running** state can be released by calling this operation.
        *
        * @param request DeleteDBInstanceRequest
        * @return DeleteDBInstanceResponse
@@ -1160,7 +1177,7 @@ namespace Gpdb20160503
       Models::DeleteDBInstanceResponse deleteDBInstance(const Models::DeleteDBInstanceRequest &request);
 
       /**
-       * @summary Deletes an IP whitelist group from an instance.
+       * @summary Deletes an IP address whitelist group for an instance.
        *
        * @param request DeleteDBInstanceIPArrayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1169,7 +1186,7 @@ namespace Gpdb20160503
       Models::DeleteDBInstanceIPArrayResponse deleteDBInstanceIPArrayWithOptions(const Models::DeleteDBInstanceIPArrayRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an IP whitelist group from an instance.
+       * @summary Deletes an IP address whitelist group for an instance.
        *
        * @param request DeleteDBInstanceIPArrayRequest
        * @return DeleteDBInstanceIPArrayResponse
@@ -1177,11 +1194,7 @@ namespace Gpdb20160503
       Models::DeleteDBInstanceIPArrayResponse deleteDBInstanceIPArray(const Models::DeleteDBInstanceIPArrayRequest &request);
 
       /**
-       * @summary Deletes a plan from an AnalyticDB for PostgreSQL instance.
-       *
-       * @description If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Deletes a plan for an AnalyticDB for PostgreSQL instance.
        *
        * @param request DeleteDBInstancePlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1190,11 +1203,7 @@ namespace Gpdb20160503
       Models::DeleteDBInstancePlanResponse deleteDBInstancePlanWithOptions(const Models::DeleteDBInstancePlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a plan from an AnalyticDB for PostgreSQL instance.
-       *
-       * @description If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Deletes a plan for an AnalyticDB for PostgreSQL instance.
        *
        * @param request DeleteDBInstancePlanRequest
        * @return DeleteDBInstancePlanResponse
@@ -1270,7 +1279,7 @@ namespace Gpdb20160503
       Models::DeleteDocumentCollectionResponse deleteDocumentCollection(const Models::DeleteDocumentCollectionRequest &request);
 
       /**
-       * @summary Uninstalls extensions.
+       * @summary Uninstalls a plug-in.
        *
        * @param request DeleteExtensionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1279,7 +1288,7 @@ namespace Gpdb20160503
       Models::DeleteExtensionResponse deleteExtensionWithOptions(const Models::DeleteExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls extensions.
+       * @summary Uninstalls a plug-in.
        *
        * @param request DeleteExtensionRequest
        * @return DeleteExtensionResponse
@@ -1287,7 +1296,7 @@ namespace Gpdb20160503
       Models::DeleteExtensionResponse deleteExtension(const Models::DeleteExtensionRequest &request);
 
       /**
-       * @summary Delete External Data Service
+       * @summary Deletes an external data service.
        *
        * @param request DeleteExternalDataServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1296,7 +1305,7 @@ namespace Gpdb20160503
       Models::DeleteExternalDataServiceResponse deleteExternalDataServiceWithOptions(const Models::DeleteExternalDataServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Delete External Data Service
+       * @summary Deletes an external data service.
        *
        * @param request DeleteExternalDataServiceRequest
        * @return DeleteExternalDataServiceResponse
@@ -1355,7 +1364,59 @@ namespace Gpdb20160503
       Models::DeleteJDBCDataSourceResponse deleteJDBCDataSource(const Models::DeleteJDBCDataSourceRequest &request);
 
       /**
-       * @summary Delete Model Service
+       * @summary Deletes a model operator API key.
+       *
+       * @description Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+       * After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+       * Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.
+       *
+       * @param request DeleteModelOperatorApiKeyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteModelOperatorApiKeyResponse
+       */
+      Models::DeleteModelOperatorApiKeyResponse deleteModelOperatorApiKeyWithOptions(const Models::DeleteModelOperatorApiKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a model operator API key.
+       *
+       * @description Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+       * After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+       * Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.
+       *
+       * @param request DeleteModelOperatorApiKeyRequest
+       * @return DeleteModelOperatorApiKeyResponse
+       */
+      Models::DeleteModelOperatorApiKeyResponse deleteModelOperatorApiKey(const Models::DeleteModelOperatorApiKeyRequest &request);
+
+      /**
+       * @summary Releases a model operator service.
+       *
+       * @description Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+       * Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+       * A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+       * Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.
+       *
+       * @param request DeleteModelOperatorServiceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteModelOperatorServiceResponse
+       */
+      Models::DeleteModelOperatorServiceResponse deleteModelOperatorServiceWithOptions(const Models::DeleteModelOperatorServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Releases a model operator service.
+       *
+       * @description Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+       * Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+       * A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+       * Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.
+       *
+       * @param request DeleteModelOperatorServiceRequest
+       * @return DeleteModelOperatorServiceResponse
+       */
+      Models::DeleteModelOperatorServiceResponse deleteModelOperatorService(const Models::DeleteModelOperatorServiceRequest &request);
+
+      /**
+       * @summary Deletes a model service.
        *
        * @description Deletes a model service.
        *
@@ -1366,7 +1427,7 @@ namespace Gpdb20160503
       Models::DeleteModelServiceResponse deleteModelServiceWithOptions(const Models::DeleteModelServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Delete Model Service
+       * @summary Deletes a model service.
        *
        * @description Deletes a model service.
        *
@@ -1465,9 +1526,9 @@ namespace Gpdb20160503
       Models::DeleteSecretResponse deleteSecret(const Models::DeleteSecretRequest &request);
 
       /**
-       * @summary Deletes a snapshot of a Supabase project.
+       * @summary Deletes a Supabase project snapshot.
        *
-       * @description Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.
+       * @description Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.
        *
        * @param request DeleteSnapshotRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1476,9 +1537,9 @@ namespace Gpdb20160503
       Models::DeleteSnapshotResponse deleteSnapshotWithOptions(const Models::DeleteSnapshotRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a snapshot of a Supabase project.
+       * @summary Deletes a Supabase project snapshot.
        *
-       * @description Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.
+       * @description Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.
        *
        * @param request DeleteSnapshotRequest
        * @return DeleteSnapshotResponse
@@ -1598,6 +1659,9 @@ namespace Gpdb20160503
       /**
        * @summary Deploy a private RAG service.
        *
+       * @description 1. 部署私有RAG服务前，请先创建初始账号。
+       * 2. 私有RAG服务支持向量接口，调用时请配置CA证书。
+       *
        * @param request DeployPrivateRAGServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeployPrivateRAGServiceResponse
@@ -1606,6 +1670,9 @@ namespace Gpdb20160503
 
       /**
        * @summary Deploy a private RAG service.
+       *
+       * @description 1. 部署私有RAG服务前，请先创建初始账号。
+       * 2. 私有RAG服务支持向量接口，调用时请配置CA证书。
        *
        * @param request DeployPrivateRAGServiceRequest
        * @return DeployPrivateRAGServiceResponse
@@ -1630,11 +1697,7 @@ namespace Gpdb20160503
       Models::DescribeAIServiceResponse describeAIService(const Models::DescribeAIServiceRequest &request);
 
       /**
-       * @summary Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.
-       *
-       * @description This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.
-       * ## Limit
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @summary Queries the account information of an AnalyticDB for PostgreSQL database.
        *
        * @param request DescribeAccountsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1643,11 +1706,7 @@ namespace Gpdb20160503
       Models::DescribeAccountsResponse describeAccountsWithOptions(const Models::DescribeAccountsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.
-       *
-       * @description This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.
-       * ## Limit
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @summary Queries the account information of an AnalyticDB for PostgreSQL database.
        *
        * @param request DescribeAccountsRequest
        * @return DescribeAccountsResponse
@@ -1693,7 +1752,7 @@ namespace Gpdb20160503
       Models::DescribeAvailableResourcesResponse describeAvailableResources(const Models::DescribeAvailableResourcesRequest &request);
 
       /**
-       * @summary Queries the information about a backup job.
+       * @summary Retrieves the details of a backup task.
        *
        * @param request DescribeBackupJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1702,7 +1761,7 @@ namespace Gpdb20160503
       Models::DescribeBackupJobResponse describeBackupJobWithOptions(const Models::DescribeBackupJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a backup job.
+       * @summary Retrieves the details of a backup task.
        *
        * @param request DescribeBackupJobRequest
        * @return DescribeBackupJobResponse
@@ -1712,9 +1771,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the backup policy of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
        *
        * @param request DescribeBackupPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1725,9 +1782,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the backup policy of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
        *
        * @param request DescribeBackupPolicyRequest
        * @return DescribeBackupPolicyResponse
@@ -1756,7 +1811,7 @@ namespace Gpdb20160503
       Models::DescribeBranchResponse describeBranch(const Models::DescribeBranchRequest &request);
 
       /**
-       * @summary Queries vector dataset information.
+       * @summary Queries the details of a vector dataset.
        *
        * @param request DescribeCollectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1765,7 +1820,7 @@ namespace Gpdb20160503
       Models::DescribeCollectionResponse describeCollectionWithOptions(const Models::DescribeCollectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries vector dataset information.
+       * @summary Queries the details of a vector dataset.
        *
        * @param request DescribeCollectionRequest
        * @return DescribeCollectionResponse
@@ -1842,9 +1897,9 @@ namespace Gpdb20160503
        *
        * @description ## Usage notes
        * This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
-       * ## QPS limits
-       * The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-       * <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+       * ## QPS limit
+       * The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+       * <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1857,9 +1912,9 @@ namespace Gpdb20160503
        *
        * @description ## Usage notes
        * This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
-       * ## QPS limits
-       * The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-       * <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+       * ## QPS limit
+       * The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+       * <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @return DescribeDBInstanceAttributeResponse
@@ -1867,9 +1922,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceAttributeResponse describeDBInstanceAttribute(const Models::DescribeDBInstanceAttributeRequest &request);
 
       /**
-       * @summary Retrieves the data bloat status of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data bloat status of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the engine version](https://help.aliyun.com/document_detail/139271.html).
+       * @description This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [Minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Version upgrade](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DescribeDBInstanceDataBloatRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1878,9 +1933,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceDataBloatResponse describeDBInstanceDataBloatWithOptions(const Models::DescribeDBInstanceDataBloatRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the data bloat status of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data bloat status of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the engine version](https://help.aliyun.com/document_detail/139271.html).
+       * @description This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [Minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Version upgrade](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DescribeDBInstanceDataBloatRequest
        * @return DescribeDBInstanceDataBloatResponse
@@ -1888,11 +1943,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceDataBloatResponse describeDBInstanceDataBloat(const Models::DescribeDBInstanceDataBloatRequest &request);
 
       /**
-       * @summary Queries the information about data skew for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data skew of an AnalyticDB for PostgreSQL instance.
        *
-       * @description To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.
        *
        * @param request DescribeDBInstanceDataSkewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1901,11 +1954,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceDataSkewResponse describeDBInstanceDataSkewWithOptions(const Models::DescribeDBInstanceDataSkewRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about data skew for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data skew of an AnalyticDB for PostgreSQL instance.
        *
-       * @description To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.
        *
        * @param request DescribeDBInstanceDataSkewRequest
        * @return DescribeDBInstanceDataSkewResponse
@@ -1913,9 +1964,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceDataSkewResponse describeDBInstanceDataSkew(const Models::DescribeDBInstanceDataSkewRequest &request);
 
       /**
-       * @summary Queries the information about nodes in an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the node details of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
+       * @description Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDBInstanceDiagnosisSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1924,9 +1975,9 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceDiagnosisSummaryResponse describeDBInstanceDiagnosisSummaryWithOptions(const Models::DescribeDBInstanceDiagnosisSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about nodes in an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the node details of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
+       * @description Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDBInstanceDiagnosisSummaryRequest
        * @return DescribeDBInstanceDiagnosisSummaryResponse
@@ -2016,7 +2067,7 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceNetInfoResponse describeDBInstanceNetInfo(const Models::DescribeDBInstanceNetInfoRequest &request);
 
       /**
-       * @summary Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.
+       * @summary Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.
        *
        * @param request DescribeDBInstancePerformanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2025,7 +2076,7 @@ namespace Gpdb20160503
       Models::DescribeDBInstancePerformanceResponse describeDBInstancePerformanceWithOptions(const Models::DescribeDBInstancePerformanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.
+       * @summary Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.
        *
        * @param request DescribeDBInstancePerformanceRequest
        * @return DescribeDBInstancePerformanceResponse
@@ -2058,7 +2109,7 @@ namespace Gpdb20160503
       Models::DescribeDBInstancePlansResponse describeDBInstancePlans(const Models::DescribeDBInstancePlansRequest &request);
 
       /**
-       * @summary Queries the SSL information about an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDBInstanceSSLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2067,7 +2118,7 @@ namespace Gpdb20160503
       Models::DescribeDBInstanceSSLResponse describeDBInstanceSSLWithOptions(const Models::DescribeDBInstanceSSLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the SSL information about an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDBInstanceSSLRequest
        * @return DescribeDBInstanceSSLResponse
@@ -2140,7 +2191,7 @@ namespace Gpdb20160503
       Models::DescribeDBResourceGroupResponse describeDBResourceGroup(const Models::DescribeDBResourceGroupRequest &request);
 
       /**
-       * @summary Queries the resource management mode of an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the resource management mode of an instance.
        *
        * @param request DescribeDBResourceManagementModeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2149,7 +2200,7 @@ namespace Gpdb20160503
       Models::DescribeDBResourceManagementModeResponse describeDBResourceManagementModeWithOptions(const Models::DescribeDBResourceManagementModeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the resource management mode of an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the resource management mode of an instance.
        *
        * @param request DescribeDBResourceManagementModeRequest
        * @return DescribeDBResourceManagementModeResponse
@@ -2157,7 +2208,7 @@ namespace Gpdb20160503
       Models::DescribeDBResourceManagementModeResponse describeDBResourceManagementMode(const Models::DescribeDBResourceManagementModeRequest &request);
 
       /**
-       * @summary Queries the kernel update version information.
+       * @summary Queries kernel update version information.
        *
        * @param request DescribeDBVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2166,7 +2217,7 @@ namespace Gpdb20160503
       Models::DescribeDBVersionResponse describeDBVersionWithOptions(const Models::DescribeDBVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the kernel update version information.
+       * @summary Queries kernel update version information.
        *
        * @param request DescribeDBVersionRequest
        * @return DescribeDBVersionResponse
@@ -2191,9 +2242,9 @@ namespace Gpdb20160503
       Models::DescribeDBVersionInfosResponse describeDBVersionInfos(const Models::DescribeDBVersionInfosRequest &request);
 
       /**
-       * @summary Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.
+       * @description Currently, only instances in elastic storage mode support viewing the backup list and backup details.
        *
        * @param request DescribeDataBackupsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2202,9 +2253,9 @@ namespace Gpdb20160503
       Models::DescribeDataBackupsResponse describeDataBackupsWithOptions(const Models::DescribeDataBackupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.
+       * @description Currently, only instances in elastic storage mode support viewing the backup list and backup details.
        *
        * @param request DescribeDataBackupsRequest
        * @return DescribeDataBackupsResponse
@@ -2212,7 +2263,7 @@ namespace Gpdb20160503
       Models::DescribeDataBackupsResponse describeDataBackups(const Models::DescribeDataBackupsRequest &request);
 
       /**
-       * @summary Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
+       * @summary Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
        *
        * @param request DescribeDataReDistributeInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2221,7 +2272,7 @@ namespace Gpdb20160503
       Models::DescribeDataReDistributeInfoResponse describeDataReDistributeInfoWithOptions(const Models::DescribeDataReDistributeInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
+       * @summary Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
        *
        * @param request DescribeDataReDistributeInfoRequest
        * @return DescribeDataReDistributeInfoResponse
@@ -2250,7 +2301,7 @@ namespace Gpdb20160503
       Models::DescribeDataShareInstancesResponse describeDataShareInstances(const Models::DescribeDataShareInstancesRequest &request);
 
       /**
-       * @summary Retrieves the performance metrics for data sharing.
+       * @summary Queries the performance metrics for data sharing.
        *
        * @description Currently, only serverless instances support the data sharing feature.
        *
@@ -2261,7 +2312,7 @@ namespace Gpdb20160503
       Models::DescribeDataSharePerformanceResponse describeDataSharePerformanceWithOptions(const Models::DescribeDataSharePerformanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the performance metrics for data sharing.
+       * @summary Queries the performance metrics for data sharing.
        *
        * @description Currently, only serverless instances support the data sharing feature.
        *
@@ -2271,7 +2322,7 @@ namespace Gpdb20160503
       Models::DescribeDataSharePerformanceResponse describeDataSharePerformance(const Models::DescribeDataSharePerformanceRequest &request);
 
       /**
-       * @summary Describes the basic information about an AnalyticDB for PostgreSQL database.
+       * @summary Queries the basic information of an AnalyticDB for PostgreSQL database.
        *
        * @param request DescribeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2280,7 +2331,7 @@ namespace Gpdb20160503
       Models::DescribeDatabaseResponse describeDatabaseWithOptions(const Models::DescribeDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the basic information about an AnalyticDB for PostgreSQL database.
+       * @summary Queries the basic information of an AnalyticDB for PostgreSQL database.
        *
        * @param request DescribeDatabaseRequest
        * @return DescribeDatabaseResponse
@@ -2288,11 +2339,7 @@ namespace Gpdb20160503
       Models::DescribeDatabaseResponse describeDatabase(const Models::DescribeDatabaseRequest &request);
 
       /**
-       * @summary Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.
-       *
-       * @description To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDiagnosisDimensionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2301,11 +2348,7 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisDimensionsResponse describeDiagnosisDimensionsWithOptions(const Models::DescribeDiagnosisDimensionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.
-       *
-       * @description To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDiagnosisDimensionsRequest
        * @return DescribeDiagnosisDimensionsResponse
@@ -2313,11 +2356,7 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisDimensionsResponse describeDiagnosisDimensions(const Models::DescribeDiagnosisDimensionsRequest &request);
 
       /**
-       * @summary Queries the details of query execution on an AnalyticDB for PostgreSQL instance.
-       *
-       * @description You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.
        *
        * @param request DescribeDiagnosisMonitorPerformanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2326,11 +2365,7 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisMonitorPerformanceResponse describeDiagnosisMonitorPerformanceWithOptions(const Models::DescribeDiagnosisMonitorPerformanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of query execution on an AnalyticDB for PostgreSQL instance.
-       *
-       * @description You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.
        *
        * @param request DescribeDiagnosisMonitorPerformanceRequest
        * @return DescribeDiagnosisMonitorPerformanceResponse
@@ -2338,11 +2373,7 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisMonitorPerformanceResponse describeDiagnosisMonitorPerformance(const Models::DescribeDiagnosisMonitorPerformanceRequest &request);
 
       /**
-       * @summary Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.
-       *
-       * @description You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDiagnosisRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2351,11 +2382,7 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisRecordsResponse describeDiagnosisRecordsWithOptions(const Models::DescribeDiagnosisRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.
-       *
-       * @description You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeDiagnosisRecordsRequest
        * @return DescribeDiagnosisRecordsResponse
@@ -2363,10 +2390,9 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisRecordsResponse describeDiagnosisRecords(const Models::DescribeDiagnosisRecordsRequest &request);
 
       /**
-       * @summary Queries the information about a query for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-       * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
+       * @description This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DescribeDiagnosisSQLInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2375,10 +2401,9 @@ namespace Gpdb20160503
       Models::DescribeDiagnosisSQLInfoResponse describeDiagnosisSQLInfoWithOptions(const Models::DescribeDiagnosisSQLInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a query for an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-       * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
+       * @description This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DescribeDiagnosisSQLInfoRequest
        * @return DescribeDiagnosisSQLInfoResponse
@@ -2426,7 +2451,7 @@ namespace Gpdb20160503
       Models::DescribeDownloadRecordsResponse describeDownloadRecords(const Models::DescribeDownloadRecordsRequest &request);
 
       /**
-       * @summary Retrieves the latest five download records of slow query information for AnalyticDB for PostgreSQL.
+       * @summary Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.
        *
        * @param request DescribeDownloadSQLLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2435,7 +2460,7 @@ namespace Gpdb20160503
       Models::DescribeDownloadSQLLogsResponse describeDownloadSQLLogsWithOptions(const Models::DescribeDownloadSQLLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the latest five download records of slow query information for AnalyticDB for PostgreSQL.
+       * @summary Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.
        *
        * @param request DescribeDownloadSQLLogsRequest
        * @return DescribeDownloadSQLLogsResponse
@@ -2443,7 +2468,7 @@ namespace Gpdb20160503
       Models::DescribeDownloadSQLLogsResponse describeDownloadSQLLogs(const Models::DescribeDownloadSQLLogsRequest &request);
 
       /**
-       * @summary Describes the extension information.
+       * @summary Queries the details of an extension.
        *
        * @param request DescribeExtensionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2452,7 +2477,7 @@ namespace Gpdb20160503
       Models::DescribeExtensionResponse describeExtensionWithOptions(const Models::DescribeExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the extension information.
+       * @summary Queries the details of an extension.
        *
        * @param request DescribeExtensionRequest
        * @return DescribeExtensionResponse
@@ -2477,7 +2502,7 @@ namespace Gpdb20160503
       Models::DescribeExternalDataServiceResponse describeExternalDataService(const Models::DescribeExternalDataServiceRequest &request);
 
       /**
-       * @summary Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).
+       * @summary Retrieves EMR cluster instances in the same VPC.
        *
        * @param request DescribeHadoopClustersInSameNetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2486,7 +2511,7 @@ namespace Gpdb20160503
       Models::DescribeHadoopClustersInSameNetResponse describeHadoopClustersInSameNetWithOptions(const Models::DescribeHadoopClustersInSameNetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).
+       * @summary Retrieves EMR cluster instances in the same VPC.
        *
        * @param request DescribeHadoopClustersInSameNetRequest
        * @return DescribeHadoopClustersInSameNetResponse
@@ -2494,7 +2519,7 @@ namespace Gpdb20160503
       Models::DescribeHadoopClustersInSameNetResponse describeHadoopClustersInSameNet(const Models::DescribeHadoopClustersInSameNetRequest &request);
 
       /**
-       * @summary Queries the configuration information about a Hadoop cluster.
+       * @summary Retrieves the configuration information of a Hadoop cluster.
        *
        * @param request DescribeHadoopConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2503,7 +2528,7 @@ namespace Gpdb20160503
       Models::DescribeHadoopConfigsResponse describeHadoopConfigsWithOptions(const Models::DescribeHadoopConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configuration information about a Hadoop cluster.
+       * @summary Retrieves the configuration information of a Hadoop cluster.
        *
        * @param request DescribeHadoopConfigsRequest
        * @return DescribeHadoopConfigsResponse
@@ -2528,11 +2553,9 @@ namespace Gpdb20160503
       Models::DescribeHadoopDataSourceResponse describeHadoopDataSource(const Models::DescribeHadoopDataSourceRequest &request);
 
       /**
-       * @summary Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.
+       * @summary Queries the health status of instances and nodes.
        *
-       * @description This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.
        *
        * @param request DescribeHealthStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2541,11 +2564,9 @@ namespace Gpdb20160503
       Models::DescribeHealthStatusResponse describeHealthStatusWithOptions(const Models::DescribeHealthStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.
+       * @summary Queries the health status of instances and nodes.
        *
-       * @description This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.
        *
        * @param request DescribeHealthStatusRequest
        * @return DescribeHealthStatusResponse
@@ -2638,7 +2659,7 @@ namespace Gpdb20160503
       Models::DescribeModelOperatorApiKeyResponse describeModelOperatorApiKey(const Models::DescribeModelOperatorApiKeyRequest &request);
 
       /**
-       * @summary Retrieves the usage metrics of model operators.
+       * @summary Retrieves the usage of model operators.
        *
        * @param tmpReq DescribeModelOperatorUsageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2647,7 +2668,7 @@ namespace Gpdb20160503
       Models::DescribeModelOperatorUsageResponse describeModelOperatorUsageWithOptions(const Models::DescribeModelOperatorUsageRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the usage metrics of model operators.
+       * @summary Retrieves the usage of model operators.
        *
        * @param request DescribeModelOperatorUsageRequest
        * @return DescribeModelOperatorUsageResponse
@@ -2655,12 +2676,12 @@ namespace Gpdb20160503
       Models::DescribeModelOperatorUsageResponse describeModelOperatorUsage(const Models::DescribeModelOperatorUsageRequest &request);
 
       /**
-       * @summary Queries a model service.
+       * @summary Queries the model service.
        *
-       * @description ## Operation description
-       * You can call this operation to query the details of a model service.
-       * ## Rate limit
-       * The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+       * @description ## Usage notes
+       * This operation queries the details of a model service.
+       * ## QPS limit
+       * The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request DescribeModelServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2669,12 +2690,12 @@ namespace Gpdb20160503
       Models::DescribeModelServiceResponse describeModelServiceWithOptions(const Models::DescribeModelServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a model service.
+       * @summary Queries the model service.
        *
-       * @description ## Operation description
-       * You can call this operation to query the details of a model service.
-       * ## Rate limit
-       * The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+       * @description ## Usage notes
+       * This operation queries the details of a model service.
+       * ## QPS limit
+       * The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request DescribeModelServiceRequest
        * @return DescribeModelServiceResponse
@@ -2682,7 +2703,7 @@ namespace Gpdb20160503
       Models::DescribeModelServiceResponse describeModelService(const Models::DescribeModelServiceRequest &request);
 
       /**
-       * @summary Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeModifyParameterLogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2691,7 +2712,7 @@ namespace Gpdb20160503
       Models::DescribeModifyParameterLogResponse describeModifyParameterLogWithOptions(const Models::DescribeModifyParameterLogRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeModifyParameterLogRequest
        * @return DescribeModifyParameterLogResponse
@@ -2716,9 +2737,9 @@ namespace Gpdb20160503
       Models::DescribeNamespaceResponse describeNamespace(const Models::DescribeNamespaceRequest &request);
 
       /**
-       * @summary Retrieves the configuration parameter information of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation retrieves the configuration parameters and related information only for AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
+       * @description This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
        *
        * @param request DescribeParametersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2727,9 +2748,9 @@ namespace Gpdb20160503
       Models::DescribeParametersResponse describeParametersWithOptions(const Models::DescribeParametersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the configuration parameter information of an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation retrieves the configuration parameters and related information only for AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
+       * @description This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
        *
        * @param request DescribeParametersRequest
        * @return DescribeParametersResponse
@@ -2737,7 +2758,7 @@ namespace Gpdb20160503
       Models::DescribeParametersResponse describeParameters(const Models::DescribeParametersRequest &request);
 
       /**
-       * @summary Obtains the details of a private RAG service.
+       * @summary Retrieves the details of a private RAG service.
        *
        * @param request DescribePrivateRAGServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2746,7 +2767,7 @@ namespace Gpdb20160503
       Models::DescribePrivateRAGServiceResponse describePrivateRAGServiceWithOptions(const Models::DescribePrivateRAGServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the details of a private RAG service.
+       * @summary Retrieves the details of a private RAG service.
        *
        * @param request DescribePrivateRAGServiceRequest
        * @return DescribePrivateRAGServiceResponse
@@ -2754,11 +2775,9 @@ namespace Gpdb20160503
       Models::DescribePrivateRAGServiceResponse describePrivateRAGService(const Models::DescribePrivateRAGServiceRequest &request);
 
       /**
-       * @summary Queries a list of vSwitches.
+       * @summary Queries vSwitches.
        *
-       * @description When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.
        *
        * @param request DescribeRdsVSwitchsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2767,11 +2786,9 @@ namespace Gpdb20160503
       Models::DescribeRdsVSwitchsResponse describeRdsVSwitchsWithOptions(const Models::DescribeRdsVSwitchsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of vSwitches.
+       * @summary Queries vSwitches.
        *
-       * @description When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.
        *
        * @param request DescribeRdsVSwitchsRequest
        * @return DescribeRdsVSwitchsResponse
@@ -2779,11 +2796,9 @@ namespace Gpdb20160503
       Models::DescribeRdsVSwitchsResponse describeRdsVSwitchs(const Models::DescribeRdsVSwitchsRequest &request);
 
       /**
-       * @summary Queries a list of VPCs.
+       * @summary Retrieves a list of VPCs.
        *
-       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.
        *
        * @param request DescribeRdsVpcsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2792,11 +2807,9 @@ namespace Gpdb20160503
       Models::DescribeRdsVpcsResponse describeRdsVpcsWithOptions(const Models::DescribeRdsVpcsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of VPCs.
+       * @summary Retrieves a list of VPCs.
        *
-       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.
        *
        * @param request DescribeRdsVpcsRequest
        * @return DescribeRdsVpcsResponse
@@ -2842,7 +2855,7 @@ namespace Gpdb20160503
       Models::DescribeRegionsResponse describeRegions(const Models::DescribeRegionsRequest &request);
 
       /**
-       * @summary Queries a list of roles.
+       * @summary Retrieves a list of roles.
        *
        * @param request DescribeRolesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2851,7 +2864,7 @@ namespace Gpdb20160503
       Models::DescribeRolesResponse describeRolesWithOptions(const Models::DescribeRolesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of roles.
+       * @summary Retrieves a list of roles.
        *
        * @param request DescribeRolesRequest
        * @return DescribeRolesResponse
@@ -3019,7 +3032,7 @@ namespace Gpdb20160503
       Models::DescribeSupabaseBackupPolicyResponse describeSupabaseBackupPolicy(const Models::DescribeSupabaseBackupPolicyRequest &request);
 
       /**
-       * @summary Queries the features that are supported by an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the features supported by the current AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeSupportFeaturesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3028,7 +3041,7 @@ namespace Gpdb20160503
       Models::DescribeSupportFeaturesResponse describeSupportFeaturesWithOptions(const Models::DescribeSupportFeaturesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the features that are supported by an AnalyticDB for PostgreSQL instance.
+       * @summary Queries the features supported by the current AnalyticDB for PostgreSQL instance.
        *
        * @param request DescribeSupportFeaturesRequest
        * @return DescribeSupportFeaturesResponse
@@ -3112,11 +3125,9 @@ namespace Gpdb20160503
       Models::DescribeWaitingSQLInfoResponse describeWaitingSQLInfo(const Models::DescribeWaitingSQLInfoRequest &request);
 
       /**
-       * @summary Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.
        *
        * @param request DescribeWaitingSQLRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3125,11 +3136,9 @@ namespace Gpdb20160503
       Models::DescribeWaitingSQLRecordsResponse describeWaitingSQLRecordsWithOptions(const Models::DescribeWaitingSQLRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.
+       * @summary Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.
        *
        * @param request DescribeWaitingSQLRecordsRequest
        * @return DescribeWaitingSQLRecordsResponse
@@ -3137,7 +3146,7 @@ namespace Gpdb20160503
       Models::DescribeWaitingSQLRecordsResponse describeWaitingSQLRecords(const Models::DescribeWaitingSQLRecordsRequest &request);
 
       /**
-       * @summary Obtains the deployable zone of the private RAG service.
+       * @summary Retrieves the zones available for deploying the private RAG service.
        *
        * @param request DescribeZonesPrivateRAGServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3146,7 +3155,7 @@ namespace Gpdb20160503
       Models::DescribeZonesPrivateRAGServiceResponse describeZonesPrivateRAGServiceWithOptions(const Models::DescribeZonesPrivateRAGServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the deployable zone of the private RAG service.
+       * @summary Retrieves the zones available for deploying the private RAG service.
        *
        * @param request DescribeZonesPrivateRAGServiceRequest
        * @return DescribeZonesPrivateRAGServiceResponse
@@ -3179,12 +3188,10 @@ namespace Gpdb20160503
       Models::DisableDBResourceGroupResponse disableDBResourceGroup(const Models::DisableDBResourceGroupRequest &request);
 
       /**
-       * @summary Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.
+       * @summary Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to query download records and download URLs.
-       * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to view download records and obtain the download URL.
+       * This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DownloadDiagnosisRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3193,12 +3200,10 @@ namespace Gpdb20160503
       Models::DownloadDiagnosisRecordsResponse downloadDiagnosisRecordsWithOptions(const Models::DownloadDiagnosisRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.
+       * @summary Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to query download records and download URLs.
-       * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to view download records and obtain the download URL.
+       * This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
        *
        * @param request DownloadDiagnosisRecordsRequest
        * @return DownloadDiagnosisRecordsResponse
@@ -3257,11 +3262,11 @@ namespace Gpdb20160503
       Models::EnableCollectionGraphRAGResponse enableCollectionGraphRAG(const Models::EnableCollectionGraphRAGRequest &request);
 
       /**
-       * @summary Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.
+       * @summary Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.
        *
-       * @description *   You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.
-       * *   You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the **Running** state.
-       * *   **Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.
+       * @description - This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.
+       * - You can call this operation to enable resource group management only for instances in the **Running** state.
+       * - **Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.**
        *
        * @param request EnableDBResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3270,11 +3275,11 @@ namespace Gpdb20160503
       Models::EnableDBResourceGroupResponse enableDBResourceGroupWithOptions(const Models::EnableDBResourceGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.
+       * @summary Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.
        *
-       * @description *   You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.
-       * *   You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the **Running** state.
-       * *   **Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.
+       * @description - This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.
+       * - You can call this operation to enable resource group management only for instances in the **Running** state.
+       * - **Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.**
        *
        * @param request EnableDBResourceGroupRequest
        * @return EnableDBResourceGroupResponse
@@ -3299,7 +3304,7 @@ namespace Gpdb20160503
       Models::ExecuteStatementResponse executeStatement(const Models::ExecuteStatementRequest &request);
 
       /**
-       * @summary Retrieves information about a specific account.
+       * @summary Queries the details of a specific account.
        *
        * @param request GetAccountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3308,7 +3313,7 @@ namespace Gpdb20160503
       Models::GetAccountResponse getAccountWithOptions(const Models::GetAccountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about a specific account.
+       * @summary Queries the details of a specific account.
        *
        * @param request GetAccountRequest
        * @return GetAccountResponse
@@ -3360,7 +3365,7 @@ namespace Gpdb20160503
       /**
        * @summary Retrieves the database schema of a Supabase branch.
        *
-       * @description Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.
+       * @description This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.
        *
        * @param request GetBranchSchemaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3371,7 +3376,7 @@ namespace Gpdb20160503
       /**
        * @summary Retrieves the database schema of a Supabase branch.
        *
-       * @description Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.
+       * @description This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.
        *
        * @param request GetBranchSchemaRequest
        * @return GetBranchSchemaResponse
@@ -3398,7 +3403,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the SaaS DataUnit usage.
        *
-       * @description Aggregates SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
+       * @description Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
        *
        * @param request GetSaasDataUnitUsageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3409,7 +3414,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the SaaS DataUnit usage.
        *
-       * @description Aggregates SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
+       * @description Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
        *
        * @param request GetSaasDataUnitUsageRequest
        * @return GetSaasDataUnitUsageResponse
@@ -3501,7 +3506,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the details of a Supabase instance.
        *
-       * @description Queries the details of a Supabase instance.
+       * @description This operation queries the details of a Supabase instance.
        *
        * @param request GetSupabaseProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3512,7 +3517,7 @@ namespace Gpdb20160503
       /**
        * @summary Queries the details of a Supabase instance.
        *
-       * @description Queries the details of a Supabase instance.
+       * @description This operation queries the details of a Supabase instance.
        *
        * @param request GetSupabaseProjectRequest
        * @return GetSupabaseProjectResponse
@@ -3583,9 +3588,9 @@ namespace Gpdb20160503
       Models::GetSupabaseProjectSpecResponse getSupabaseProjectSpec(const Models::GetSupabaseProjectSpecRequest &request);
 
       /**
-       * @summary Queries the available upgrade versions for a Supabase project.
+       * @summary Queries the upgradable version information for a Supabase project.
        *
-       * @description This operation queries the currently recommended stable version and the latest available upgrade version for a specified Supabase project.
+       * @description This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.
        *
        * @param request GetSupabaseUpdateVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3594,9 +3599,9 @@ namespace Gpdb20160503
       Models::GetSupabaseUpdateVersionResponse getSupabaseUpdateVersionWithOptions(const Models::GetSupabaseUpdateVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the available upgrade versions for a Supabase project.
+       * @summary Queries the upgradable version information for a Supabase project.
        *
-       * @description This operation queries the currently recommended stable version and the latest available upgrade version for a specified Supabase project.
+       * @description This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.
        *
        * @param request GetSupabaseUpdateVersionRequest
        * @return GetSupabaseUpdateVersionResponse
@@ -3675,7 +3680,7 @@ namespace Gpdb20160503
       Models::GetWorkspaceResponse getWorkspace(const Models::GetWorkspaceRequest &request);
 
       /**
-       * @summary Authorizes an API key to access SaaS services.
+       * @summary Grants an API key access to SaaS services.
        *
        * @description Retrieves the details of an API key.
        *
@@ -3686,7 +3691,7 @@ namespace Gpdb20160503
       Models::GrantApiKeyResponse grantApiKeyWithOptions(const Models::GrantApiKeyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Authorizes an API key to access SaaS services.
+       * @summary Grants an API key access to SaaS services.
        *
        * @description Retrieves the details of an API key.
        *
@@ -3713,7 +3718,7 @@ namespace Gpdb20160503
       Models::GrantCollectionResponse grantCollection(const Models::GrantCollectionRequest &request);
 
       /**
-       * @summary Processes active queries.
+       * @summary Processes one or more active queries.
        *
        * @param request HandleActiveSQLRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3722,7 +3727,7 @@ namespace Gpdb20160503
       Models::HandleActiveSQLRecordResponse handleActiveSQLRecordWithOptions(const Models::HandleActiveSQLRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Processes active queries.
+       * @summary Processes one or more active queries.
        *
        * @param request HandleActiveSQLRecordRequest
        * @return HandleActiveSQLRecordResponse
@@ -3768,7 +3773,7 @@ namespace Gpdb20160503
       Models::ListAINodePoolsResponse listAINodePools(const Models::ListAINodePoolsRequest &request);
 
       /**
-       * @summary Retrieves the list of AI services.
+       * @summary Retrieves a list of AI services.
        *
        * @param request ListAIServicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3777,7 +3782,7 @@ namespace Gpdb20160503
       Models::ListAIServicesResponse listAIServicesWithOptions(const Models::ListAIServicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of AI services.
+       * @summary Retrieves a list of AI services.
        *
        * @param request ListAIServicesRequest
        * @return ListAIServicesResponse
@@ -3785,9 +3790,9 @@ namespace Gpdb20160503
       Models::ListAIServicesResponse listAIServices(const Models::ListAIServicesRequest &request);
 
       /**
-       * @summary Queries a list of API keys.
+       * @summary Queries the list of API keys.
        *
-       * @description Queries a list of API keys.
+       * @description Queries the list of API keys.
        *
        * @param request ListApiKeysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3796,9 +3801,9 @@ namespace Gpdb20160503
       Models::ListApiKeysResponse listApiKeysWithOptions(const Models::ListApiKeysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of API keys.
+       * @summary Queries the list of API keys.
        *
-       * @description Queries a list of API keys.
+       * @description Queries the list of API keys.
        *
        * @param request ListApiKeysRequest
        * @return ListApiKeysResponse
@@ -3806,7 +3811,7 @@ namespace Gpdb20160503
       Models::ListApiKeysResponse listApiKeys(const Models::ListApiKeysRequest &request);
 
       /**
-       * @summary Queries a list of backup jobs.
+       * @summary Queries backup tasks.
        *
        * @param request ListBackupJobsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3815,7 +3820,7 @@ namespace Gpdb20160503
       Models::ListBackupJobsResponse listBackupJobsWithOptions(const Models::ListBackupJobsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of backup jobs.
+       * @summary Queries backup tasks.
        *
        * @param request ListBackupJobsRequest
        * @return ListBackupJobsResponse
@@ -3823,9 +3828,9 @@ namespace Gpdb20160503
       Models::ListBackupJobsResponse listBackupJobs(const Models::ListBackupJobsRequest &request);
 
       /**
-       * @summary Queries the branch list of a Supabase project.
+       * @summary Queries the list of branches for a Supabase project.
        *
-       * @description This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.
+       * @description This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.
        *
        * @param request ListBranchesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3834,9 +3839,9 @@ namespace Gpdb20160503
       Models::ListBranchesResponse listBranchesWithOptions(const Models::ListBranchesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the branch list of a Supabase project.
+       * @summary Queries the list of branches for a Supabase project.
        *
-       * @description This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.
+       * @description This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.
        *
        * @param request ListBranchesRequest
        * @return ListBranchesResponse
@@ -3878,7 +3883,7 @@ namespace Gpdb20160503
       Models::ListCollectionsResponse listCollections(const Models::ListCollectionsRequest &request);
 
       /**
-       * @summary Lists all plug-ins installed on an instance.
+       * @summary Lists all extensions installed on the instance.
        *
        * @param request ListDatabaseExtensionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3887,7 +3892,7 @@ namespace Gpdb20160503
       Models::ListDatabaseExtensionsResponse listDatabaseExtensionsWithOptions(const Models::ListDatabaseExtensionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists all plug-ins installed on an instance.
+       * @summary Lists all extensions installed on the instance.
        *
        * @param request ListDatabaseExtensionsRequest
        * @return ListDatabaseExtensionsResponse
@@ -3997,7 +4002,7 @@ namespace Gpdb20160503
       Models::ListIndicesResponse listIndices(const Models::ListIndicesRequest &request);
 
       /**
-       * @summary List all databases in an AnalyticDB for PostgreSQL instance.
+       * @summary Lists all databases in an AnalyticDB for PostgreSQL instance.
        *
        * @param request ListInstanceDatabasesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4006,7 +4011,7 @@ namespace Gpdb20160503
       Models::ListInstanceDatabasesResponse listInstanceDatabasesWithOptions(const Models::ListInstanceDatabasesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary List all databases in an AnalyticDB for PostgreSQL instance.
+       * @summary Lists all databases in an AnalyticDB for PostgreSQL instance.
        *
        * @param request ListInstanceDatabasesRequest
        * @return ListInstanceDatabasesResponse
@@ -4048,7 +4053,7 @@ namespace Gpdb20160503
       Models::ListModelOperatorApiKeysResponse listModelOperatorApiKeys(const Models::ListModelOperatorApiKeysRequest &request);
 
       /**
-       * @summary Retrieves a list of model services.
+       * @summary Queries the list of model services.
        *
        * @param request ListModelOperatorServicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4057,7 +4062,7 @@ namespace Gpdb20160503
       Models::ListModelOperatorServicesResponse listModelOperatorServicesWithOptions(const Models::ListModelOperatorServicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of model services.
+       * @summary Queries the list of model services.
        *
        * @param request ListModelOperatorServicesRequest
        * @return ListModelOperatorServicesResponse
@@ -4149,7 +4154,7 @@ namespace Gpdb20160503
       Models::ListSaasServiceResponse listSaasService(const Models::ListSaasServiceRequest &request);
 
       /**
-       * @summary Queries a list of schemas.
+       * @summary Lists schemas.
        *
        * @param request ListSchemasRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4158,7 +4163,7 @@ namespace Gpdb20160503
       Models::ListSchemasResponse listSchemasWithOptions(const Models::ListSchemasRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of schemas.
+       * @summary Lists schemas.
        *
        * @param request ListSchemasRequest
        * @return ListSchemasResponse
@@ -4183,7 +4188,7 @@ namespace Gpdb20160503
       Models::ListSecretsResponse listSecrets(const Models::ListSecretsRequest &request);
 
       /**
-       * @summary Queries slow SQL queries.
+       * @summary Queries slow SQL records.
        *
        * @param request ListSlowSQLRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4192,7 +4197,7 @@ namespace Gpdb20160503
       Models::ListSlowSQLRecordsResponse listSlowSQLRecordsWithOptions(const Models::ListSlowSQLRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries slow SQL queries.
+       * @summary Queries slow SQL records.
        *
        * @param request ListSlowSQLRecordsRequest
        * @return ListSlowSQLRecordsResponse
@@ -4251,7 +4256,7 @@ namespace Gpdb20160503
       Models::ListStreamingJobsResponse listStreamingJobs(const Models::ListStreamingJobsRequest &request);
 
       /**
-       * @summary Queries the backup tasks and progress of a specified Supabase instance.
+       * @summary Queries the backup tasks and task progress of a specified Supabase instance.
        *
        * @param request ListSupabaseBackupJobsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4260,7 +4265,7 @@ namespace Gpdb20160503
       Models::ListSupabaseBackupJobsResponse listSupabaseBackupJobsWithOptions(const Models::ListSupabaseBackupJobsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the backup tasks and progress of a specified Supabase instance.
+       * @summary Queries the backup tasks and task progress of a specified Supabase instance.
        *
        * @param request ListSupabaseBackupJobsRequest
        * @return ListSupabaseBackupJobsResponse
@@ -4268,7 +4273,7 @@ namespace Gpdb20160503
       Models::ListSupabaseBackupJobsResponse listSupabaseBackupJobs(const Models::ListSupabaseBackupJobsRequest &request);
 
       /**
-       * @summary Queries the list of Supabase data backups.
+       * @summary Queries a list of Supabase data backups.
        *
        * @param request ListSupabaseDataBackupsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4277,7 +4282,7 @@ namespace Gpdb20160503
       Models::ListSupabaseDataBackupsResponse listSupabaseDataBackupsWithOptions(const Models::ListSupabaseDataBackupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of Supabase data backups.
+       * @summary Queries a list of Supabase data backups.
        *
        * @param request ListSupabaseDataBackupsRequest
        * @return ListSupabaseDataBackupsResponse
@@ -4285,9 +4290,9 @@ namespace Gpdb20160503
       Models::ListSupabaseDataBackupsResponse listSupabaseDataBackups(const Models::ListSupabaseDataBackupsRequest &request);
 
       /**
-       * @summary Queries the tags of a Supabase instance.
+       * @summary Queries the list of tags for a Supabase instance.
        *
-       * @description - This operation queries the tag list of Supabase instances.
+       * @description - This operation queries the list of Supabase instances.
        *
        * @param request ListSupabaseProjectTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4296,9 +4301,9 @@ namespace Gpdb20160503
       Models::ListSupabaseProjectTagsResponse listSupabaseProjectTagsWithOptions(const Models::ListSupabaseProjectTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tags of a Supabase instance.
+       * @summary Queries the list of tags for a Supabase instance.
        *
-       * @description - This operation queries the tag list of Supabase instances.
+       * @description - This operation queries the list of Supabase instances.
        *
        * @param request ListSupabaseProjectTagsRequest
        * @return ListSupabaseProjectTagsResponse
@@ -4422,7 +4427,7 @@ namespace Gpdb20160503
       Models::ModifyAIServiceSecurityIpsResponse modifyAIServiceSecurityIps(const Models::ModifyAIServiceSecurityIpsRequest &request);
 
       /**
-       * @summary Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the description of a database account.
        *
        * @param request ModifyAccountDescriptionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4431,7 +4436,7 @@ namespace Gpdb20160503
       Models::ModifyAccountDescriptionResponse modifyAccountDescriptionWithOptions(const Models::ModifyAccountDescriptionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the description of a database account.
        *
        * @param request ModifyAccountDescriptionRequest
        * @return ModifyAccountDescriptionResponse
@@ -4473,7 +4478,7 @@ namespace Gpdb20160503
       Models::ModifyCollectionResponse modifyCollection(const Models::ModifyCollectionRequest &request);
 
       /**
-       * @summary Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.
+       * @summary Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.
        *
        * @param request ModifyDBInstanceConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4482,7 +4487,7 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceConfigResponse modifyDBInstanceConfigWithOptions(const Models::ModifyDBInstanceConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.
+       * @summary Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.
        *
        * @param request ModifyDBInstanceConfigRequest
        * @return ModifyDBInstanceConfigResponse
@@ -4524,11 +4529,7 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceDeploymentModeResponse modifyDBInstanceDeploymentMode(const Models::ModifyDBInstanceDeploymentModeRequest &request);
 
       /**
-       * @summary Changes the description of an AnalyticDB for PostgreSQL instance.
-       *
-       * @description To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Modifies the description of an AnalyticDB for PostgreSQL instance.
        *
        * @param request ModifyDBInstanceDescriptionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4537,11 +4538,7 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceDescriptionResponse modifyDBInstanceDescriptionWithOptions(const Models::ModifyDBInstanceDescriptionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the description of an AnalyticDB for PostgreSQL instance.
-       *
-       * @description To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @summary Modifies the description of an AnalyticDB for PostgreSQL instance.
        *
        * @param request ModifyDBInstanceDescriptionRequest
        * @return ModifyDBInstanceDescriptionResponse
@@ -4550,10 +4547,6 @@ namespace Gpdb20160503
 
       /**
        * @summary Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.
-       *
-       * @description The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
        *
        * @param request ModifyDBInstanceMaintainTimeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4564,22 +4557,19 @@ namespace Gpdb20160503
       /**
        * @summary Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.
        *
-       * @description The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
-       *
        * @param request ModifyDBInstanceMaintainTimeRequest
        * @return ModifyDBInstanceMaintainTimeResponse
        */
       Models::ModifyDBInstanceMaintainTimeResponse modifyDBInstanceMaintainTime(const Models::ModifyDBInstanceMaintainTimeRequest &request);
 
       /**
-       * @summary Changes the network type of an AnalyticDB for PostgreSQL instance.
+       * @summary Switches the network type of an instance.
        *
-       * @description ##
-       * This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+       * @description ## Usage notes
+       * This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.
        * ## QPS limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+       * <props="china">The QPS values in this document are default reference values only. For accurate information, see [API rate limit quotas](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
        *
        * @param request ModifyDBInstanceNetworkTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4588,12 +4578,13 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceNetworkTypeResponse modifyDBInstanceNetworkTypeWithOptions(const Models::ModifyDBInstanceNetworkTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the network type of an AnalyticDB for PostgreSQL instance.
+       * @summary Switches the network type of an instance.
        *
-       * @description ##
-       * This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+       * @description ## Usage notes
+       * This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.
        * ## QPS limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+       * <props="china">The QPS values in this document are default reference values only. For accurate information, see [API rate limit quotas](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
        *
        * @param request ModifyDBInstanceNetworkTypeRequest
        * @return ModifyDBInstanceNetworkTypeResponse
@@ -4618,9 +4609,9 @@ namespace Gpdb20160503
       Models::ModifyDBInstancePayTypeResponse modifyDBInstancePayType(const Models::ModifyDBInstancePayTypeRequest &request);
 
       /**
-       * @summary Moves an AnalyticDB for PostgreSQL instance to a resource group.
+       * @summary Moves an AnalyticDB for PostgreSQL instance to a specified resource group.
        *
-       * @description Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html)
+       * @description Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html).
        *
        * @param request ModifyDBInstanceResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4629,9 +4620,9 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceResourceGroupResponse modifyDBInstanceResourceGroupWithOptions(const Models::ModifyDBInstanceResourceGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Moves an AnalyticDB for PostgreSQL instance to a resource group.
+       * @summary Moves an AnalyticDB for PostgreSQL instance to a specified resource group.
        *
-       * @description Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html)
+       * @description Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html).
        *
        * @param request ModifyDBInstanceResourceGroupRequest
        * @return ModifyDBInstanceResourceGroupResponse
@@ -4656,7 +4647,7 @@ namespace Gpdb20160503
       Models::ModifyDBInstanceSSLResponse modifyDBInstanceSSL(const Models::ModifyDBInstanceSSLRequest &request);
 
       /**
-       * @summary Modifies the configurations of a resource group.
+       * @summary Modifies a resource group.
        *
        * @param tmpReq ModifyDBResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4665,7 +4656,7 @@ namespace Gpdb20160503
       Models::ModifyDBResourceGroupResponse modifyDBResourceGroupWithOptions(const Models::ModifyDBResourceGroupRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the configurations of a resource group.
+       * @summary Modifies a resource group.
        *
        * @param request ModifyDBResourceGroupRequest
        * @return ModifyDBResourceGroupResponse
@@ -4673,7 +4664,7 @@ namespace Gpdb20160503
       Models::ModifyDBResourceGroupResponse modifyDBResourceGroup(const Models::ModifyDBResourceGroupRequest &request);
 
       /**
-       * @summary Modify External Data Service
+       * @summary Modifies an external data service.
        *
        * @param request ModifyExternalDataServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4682,7 +4673,7 @@ namespace Gpdb20160503
       Models::ModifyExternalDataServiceResponse modifyExternalDataServiceWithOptions(const Models::ModifyExternalDataServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modify External Data Service
+       * @summary Modifies an external data service.
        *
        * @param request ModifyExternalDataServiceRequest
        * @return ModifyExternalDataServiceResponse
@@ -4749,9 +4740,7 @@ namespace Gpdb20160503
       /**
        * @summary Modifies the configuration parameters of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @description This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.
        *
        * @param request ModifyParametersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4762,9 +4751,7 @@ namespace Gpdb20160503
       /**
        * @summary Modifies the configuration parameters of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @description This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.
        *
        * @param request ModifyParametersRequest
        * @return ModifyParametersResponse
@@ -4789,10 +4776,10 @@ namespace Gpdb20160503
       Models::ModifyRemoteADBDataSourceResponse modifyRemoteADBDataSource(const Models::ModifyRemoteADBDataSourceRequest &request);
 
       /**
-       * @summary Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.
+       * @summary Enables or disables the SQL Explorer feature for a specified instance.
        *
-       * @description *   You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.
-       * *   You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.
+       * @description - Only storage-reserved instances are supported.
+       * - Only the Serverless auto-scheduling edition is supported.
        *
        * @param request ModifySQLCollectorPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4801,10 +4788,10 @@ namespace Gpdb20160503
       Models::ModifySQLCollectorPolicyResponse modifySQLCollectorPolicyWithOptions(const Models::ModifySQLCollectorPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.
+       * @summary Enables or disables the SQL Explorer feature for a specified instance.
        *
-       * @description *   You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.
-       * *   You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.
+       * @description - Only storage-reserved instances are supported.
+       * - Only the Serverless auto-scheduling edition is supported.
        *
        * @param request ModifySQLCollectorPolicyRequest
        * @return ModifySQLCollectorPolicyResponse
@@ -4909,7 +4896,7 @@ namespace Gpdb20160503
       Models::ModifyStreamingJobResponse modifyStreamingJob(const Models::ModifyStreamingJobRequest &request);
 
       /**
-       * @summary Modifies the auto start/stop policy for a Supabase instance.
+       * @summary Modifies the automatic start and stop policy for Supabase.
        *
        * @description - Only AnalyticDB for PostgreSQL Supabase instances are supported.
        *
@@ -4920,7 +4907,7 @@ namespace Gpdb20160503
       Models::ModifySupabaseAutoScalePolicyResponse modifySupabaseAutoScalePolicyWithOptions(const Models::ModifySupabaseAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the auto start/stop policy for a Supabase instance.
+       * @summary Modifies the automatic start and stop policy for Supabase.
        *
        * @description - Only AnalyticDB for PostgreSQL Supabase instances are supported.
        *
@@ -4930,9 +4917,9 @@ namespace Gpdb20160503
       Models::ModifySupabaseAutoScalePolicyResponse modifySupabaseAutoScalePolicy(const Models::ModifySupabaseAutoScalePolicyRequest &request);
 
       /**
-       * @summary Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.
+       * @summary Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.
        *
-       * @description You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after modification.
+       * @description You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.
        *
        * @param request ModifySupabaseBackupPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4941,9 +4928,9 @@ namespace Gpdb20160503
       Models::ModifySupabaseBackupPolicyResponse modifySupabaseBackupPolicyWithOptions(const Models::ModifySupabaseBackupPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.
+       * @summary Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.
        *
-       * @description You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after modification.
+       * @description You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.
        *
        * @param request ModifySupabaseBackupPolicyRequest
        * @return ModifySupabaseBackupPolicyResponse
@@ -4953,7 +4940,7 @@ namespace Gpdb20160503
       /**
        * @summary Modifies the description of a Supabase project.
        *
-       * @description **Before you use this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.。
+       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
        *
        * @param request ModifySupabaseProjectDescriptionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4964,7 +4951,7 @@ namespace Gpdb20160503
       /**
        * @summary Modifies the description of a Supabase project.
        *
-       * @description **Before you use this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.。
+       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
        *
        * @param request ModifySupabaseProjectDescriptionRequest
        * @return ModifySupabaseProjectDescriptionResponse
@@ -4972,9 +4959,9 @@ namespace Gpdb20160503
       Models::ModifySupabaseProjectDescriptionResponse modifySupabaseProjectDescription(const Models::ModifySupabaseProjectDescriptionRequest &request);
 
       /**
-       * @summary Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).
+       * @summary Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).
        *
-       * @description **Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.
+       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
        *
        * @param request ModifySupabaseProjectResourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4983,9 +4970,9 @@ namespace Gpdb20160503
       Models::ModifySupabaseProjectResourceResponse modifySupabaseProjectResourceWithOptions(const Models::ModifySupabaseProjectResourceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).
+       * @summary Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).
        *
-       * @description **Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.
+       * @description **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
        *
        * @param request ModifySupabaseProjectResourceRequest
        * @return ModifySupabaseProjectResourceResponse
@@ -5014,7 +5001,7 @@ namespace Gpdb20160503
       Models::ModifySupabaseProjectSecurityIpsResponse modifySupabaseProjectSecurityIps(const Models::ModifySupabaseProjectSecurityIpsRequest &request);
 
       /**
-       * @summary Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the vector engine optimization configuration of an instance.
        *
        * @param request ModifyVectorConfigurationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5023,7 +5010,7 @@ namespace Gpdb20160503
       Models::ModifyVectorConfigurationResponse modifyVectorConfigurationWithOptions(const Models::ModifyVectorConfigurationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the vector engine optimization configuration of an instance.
        *
        * @param request ModifyVectorConfigurationRequest
        * @return ModifyVectorConfigurationResponse
@@ -5077,9 +5064,9 @@ namespace Gpdb20160503
       Models::PauseInstanceResponse pauseInstance(const Models::PauseInstanceRequest &request);
 
       /**
-       * @summary Pauses a SaaS service.
+       * @summary Pauses the SaaS service.
        *
-       * @description Deletes a model service.
+       * @description Deletes the model service.
        *
        * @param request PauseSaasServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5088,9 +5075,9 @@ namespace Gpdb20160503
       Models::PauseSaasServiceResponse pauseSaasServiceWithOptions(const Models::PauseSaasServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Pauses a SaaS service.
+       * @summary Pauses the SaaS service.
        *
-       * @description Deletes a model service.
+       * @description Deletes the model service.
        *
        * @param request PauseSaasServiceRequest
        * @return PauseSaasServiceResponse
@@ -5100,7 +5087,7 @@ namespace Gpdb20160503
       /**
        * @summary Pauses a Supabase instance.
        *
-       * @description Pauses a Supabase instance.
+       * @description This operation pauses a Supabase instance.
        *
        * @param request PauseSupabaseProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5111,7 +5098,7 @@ namespace Gpdb20160503
       /**
        * @summary Pauses a Supabase instance.
        *
-       * @description Pauses a Supabase instance.
+       * @description This operation pauses a Supabase instance.
        *
        * @param request PauseSupabaseProjectRequest
        * @return PauseSupabaseProjectResponse
@@ -5136,7 +5123,7 @@ namespace Gpdb20160503
       Models::QueryCollectionDataResponse queryCollectionData(const Models::QueryCollectionDataRequest &request);
 
       /**
-       * @summary Retrieves vectors and metadata from a specified document collection by using natural language.
+       * @summary Retrieves vectors and metadata from a specified document collection by using natural language queries.
        *
        * @param tmpReq QueryContentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5145,7 +5132,7 @@ namespace Gpdb20160503
       Models::QueryContentResponse queryContentWithOptions(const Models::QueryContentRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves vectors and metadata from a specified document collection by using natural language.
+       * @summary Retrieves vectors and metadata from a specified document collection by using natural language queries.
        *
        * @param request QueryContentRequest
        * @return QueryContentResponse
@@ -5172,7 +5159,7 @@ namespace Gpdb20160503
       Models::QueryKnowledgeBasesContentResponse queryKnowledgeBasesContent(const Models::QueryKnowledgeBasesContentRequest &request);
 
       /**
-       * @summary Rebalances an AnalyticDB for PostgreSQL instance.
+       * @summary Balances the deployment of an AnalyticDB for PostgreSQL instance.
        *
        * @param request RebalanceDBInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5181,7 +5168,7 @@ namespace Gpdb20160503
       Models::RebalanceDBInstanceResponse rebalanceDBInstanceWithOptions(const Models::RebalanceDBInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Rebalances an AnalyticDB for PostgreSQL instance.
+       * @summary Balances the deployment of an AnalyticDB for PostgreSQL instance.
        *
        * @param request RebalanceDBInstanceRequest
        * @return RebalanceDBInstanceResponse
@@ -5223,7 +5210,7 @@ namespace Gpdb20160503
       Models::RerankResponse rerank(const Models::RerankRequest &request);
 
       /**
-       * @summary Resets the password of a database account for an AnalyticDB for PostgreSQL instance.
+       * @summary Resets the password of an account.
        *
        * @param request ResetAccountPasswordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5232,7 +5219,7 @@ namespace Gpdb20160503
       Models::ResetAccountPasswordResponse resetAccountPasswordWithOptions(const Models::ResetAccountPasswordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resets the password of a database account for an AnalyticDB for PostgreSQL instance.
+       * @summary Resets the password of an account.
        *
        * @param request ResetAccountPasswordRequest
        * @return ResetAccountPasswordResponse
@@ -5242,7 +5229,7 @@ namespace Gpdb20160503
       /**
        * @summary Resets a Supabase branch.
        *
-       * @description This operation resets a child branch to the latest data of its parent branch. You cannot reset main branches, branches without a parent branch, branches with child branches, or protected branches.
+       * @description This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.
        *
        * @param request ResetBranchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5253,7 +5240,7 @@ namespace Gpdb20160503
       /**
        * @summary Resets a Supabase branch.
        *
-       * @description This operation resets a child branch to the latest data of its parent branch. You cannot reset main branches, branches without a parent branch, branches with child branches, or protected branches.
+       * @description This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.
        *
        * @param request ResetBranchRequest
        * @return ResetBranchResponse
@@ -5301,9 +5288,7 @@ namespace Gpdb20160503
       /**
        * @summary Restarts an AnalyticDB for PostgreSQL instance.
        *
-       * @description A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.
-       * ## Limit
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @description The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.
        *
        * @param request RestartDBInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5314,9 +5299,7 @@ namespace Gpdb20160503
       /**
        * @summary Restarts an AnalyticDB for PostgreSQL instance.
        *
-       * @description A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.
-       * ## Limit
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+       * @description The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.
        *
        * @param request RestartDBInstanceRequest
        * @return RestartDBInstanceResponse
@@ -5326,7 +5309,7 @@ namespace Gpdb20160503
       /**
        * @summary Restarts a Supabase project.
        *
-       * @description Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.
+       * @description Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.
        *
        * @param request RestartSupabaseProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5337,7 +5320,7 @@ namespace Gpdb20160503
       /**
        * @summary Restarts a Supabase project.
        *
-       * @description Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.
+       * @description Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.
        *
        * @param request RestartSupabaseProjectRequest
        * @return RestartSupabaseProjectResponse
@@ -5345,9 +5328,9 @@ namespace Gpdb20160503
       Models::RestartSupabaseProjectResponse restartSupabaseProject(const Models::RestartSupabaseProjectRequest &request);
 
       /**
-       * @summary Recovers a Supabase branch.
+       * @summary Restores a Supabase branch.
        *
-       * @description Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.
+       * @description This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.
        *
        * @param request RestoreBranchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5356,9 +5339,9 @@ namespace Gpdb20160503
       Models::RestoreBranchResponse restoreBranchWithOptions(const Models::RestoreBranchRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Recovers a Supabase branch.
+       * @summary Restores a Supabase branch.
        *
-       * @description Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.
+       * @description This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.
        *
        * @param request RestoreBranchRequest
        * @return RestoreBranchResponse
@@ -5368,7 +5351,7 @@ namespace Gpdb20160503
       /**
        * @summary Restores a Supabase project from a snapshot.
        *
-       * @description Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.
+       * @description This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.
        *
        * @param request RestoreSnapshotRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5379,7 +5362,7 @@ namespace Gpdb20160503
       /**
        * @summary Restores a Supabase project from a snapshot.
        *
-       * @description Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.
+       * @description This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.
        *
        * @param request RestoreSnapshotRequest
        * @return RestoreSnapshotResponse
@@ -5433,7 +5416,7 @@ namespace Gpdb20160503
       Models::ResumeInstanceResponse resumeInstance(const Models::ResumeInstanceRequest &request);
 
       /**
-       * @summary Resumes a SaaS service.
+       * @summary Restores a SaaS service.
        *
        * @description Deletes a model service.
        *
@@ -5444,7 +5427,7 @@ namespace Gpdb20160503
       Models::ResumeSaasServiceResponse resumeSaasServiceWithOptions(const Models::ResumeSaasServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resumes a SaaS service.
+       * @summary Restores a SaaS service.
        *
        * @description Deletes a model service.
        *
@@ -5456,7 +5439,7 @@ namespace Gpdb20160503
       /**
        * @summary Resumes a Supabase instance.
        *
-       * @description Queries the details of a Supabase instance.
+       * @description This operation queries the details of a Supabase instance.
        *
        * @param request ResumeSupabaseProjectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5467,7 +5450,7 @@ namespace Gpdb20160503
       /**
        * @summary Resumes a Supabase instance.
        *
-       * @description Queries the details of a Supabase instance.
+       * @description This operation queries the details of a Supabase instance.
        *
        * @param request ResumeSupabaseProjectRequest
        * @return ResumeSupabaseProjectResponse
@@ -5498,7 +5481,7 @@ namespace Gpdb20160503
       /**
        * @summary Sets the default branch for a Supabase project.
        *
-       * @description Sets a specified branch as the default branch for a Supabase project.
+       * @description Sets the specified branch as the default branch for a Supabase project.
        *
        * @param request SetAsDefaultBranchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5509,7 +5492,7 @@ namespace Gpdb20160503
       /**
        * @summary Sets the default branch for a Supabase project.
        *
-       * @description Sets a specified branch as the default branch for a Supabase project.
+       * @description Sets the specified branch as the default branch for a Supabase project.
        *
        * @param request SetAsDefaultBranchRequest
        * @return SetAsDefaultBranchResponse
@@ -5519,10 +5502,6 @@ namespace Gpdb20160503
       /**
        * @summary Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
        *
-       * @description You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
-       *
        * @param request SetDBInstancePlanStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SetDBInstancePlanStatusResponse
@@ -5531,10 +5510,6 @@ namespace Gpdb20160503
 
       /**
        * @summary Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
-       *
-       * @description You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
        *
        * @param request SetDBInstancePlanStatusRequest
        * @return SetDBInstancePlanStatusResponse
@@ -5563,9 +5538,9 @@ namespace Gpdb20160503
       Models::SetDataShareInstanceResponse setDataShareInstance(const Models::SetDataShareInstanceRequest &request);
 
       /**
-       * @summary Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
+       * @summary Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.
+       * @description This operation is not supported for instances in elastic storage mode or serverless instances.
        *
        * @param request SwitchDBInstanceNetTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5574,9 +5549,9 @@ namespace Gpdb20160503
       Models::SwitchDBInstanceNetTypeResponse switchDBInstanceNetTypeWithOptions(const Models::SwitchDBInstanceNetTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
+       * @summary Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.
+       * @description This operation is not supported for instances in elastic storage mode or serverless instances.
        *
        * @param request SwitchDBInstanceNetTypeRequest
        * @return SwitchDBInstanceNetTypeResponse
@@ -5639,7 +5614,7 @@ namespace Gpdb20160503
       Models::TextEmbeddingResponse textEmbedding(const Models::TextEmbeddingRequest &request);
 
       /**
-       * @summary Unbinds database roles from a resource group.
+       * @summary Disassociates a resource group from database roles.
        *
        * @param tmpReq UnbindDBResourceGroupWithRoleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5648,7 +5623,7 @@ namespace Gpdb20160503
       Models::UnbindDBResourceGroupWithRoleResponse unbindDBResourceGroupWithRoleWithOptions(const Models::UnbindDBResourceGroupWithRoleRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unbinds database roles from a resource group.
+       * @summary Disassociates a resource group from database roles.
        *
        * @param request UnbindDBResourceGroupWithRoleRequest
        * @return UnbindDBResourceGroupWithRoleResponse
@@ -5681,7 +5656,7 @@ namespace Gpdb20160503
       Models::UnloadSampleDataResponse unloadSampleData(const Models::UnloadSampleDataRequest &request);
 
       /**
-       * @summary Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.
+       * @summary Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.
        *
        * @param request UntagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5690,7 +5665,7 @@ namespace Gpdb20160503
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.
+       * @summary Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse
@@ -5757,11 +5732,11 @@ namespace Gpdb20160503
       Models::UpdateCollectionDataMetadataResponse updateCollectionDataMetadata(const Models::UpdateCollectionDataMetadataRequest &request);
 
       /**
-       * @summary Modifies a plan for an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies a scheduled plan for AnalyticDB for PostgreSQL.
        *
-       * @description You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - The instance must use the pay-as-you-go billing method.
+       * - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+       * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request UpdateDBInstancePlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5770,11 +5745,11 @@ namespace Gpdb20160503
       Models::UpdateDBInstancePlanResponse updateDBInstancePlanWithOptions(const Models::UpdateDBInstancePlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a plan for an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies a scheduled plan for AnalyticDB for PostgreSQL.
        *
-       * @description You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
-       * ## Limits
-       * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+       * @description - The instance must use the pay-as-you-go billing method.
+       * - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+       * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request UpdateDBInstancePlanRequest
        * @return UpdateDBInstancePlanResponse
@@ -5805,7 +5780,7 @@ namespace Gpdb20160503
       /**
        * @summary Upgrades the version of a Supabase project.
        *
-       * @description This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+       * @description Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
        *
        * @param request UpdateSupabaseVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5816,7 +5791,7 @@ namespace Gpdb20160503
       /**
        * @summary Upgrades the version of a Supabase project.
        *
-       * @description This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+       * @description Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
        *
        * @param request UpdateSupabaseVersionRequest
        * @return UpdateSupabaseVersionResponse
@@ -5824,9 +5799,9 @@ namespace Gpdb20160503
       Models::UpdateSupabaseVersionResponse updateSupabaseVersion(const Models::UpdateSupabaseVersionRequest &request);
 
       /**
-       * @summary Changes the specifications of an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the specifications of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation does not support instances in storage reservation mode.
+       * @description This operation does not support modifying instances in reserved storage mode.
        * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request UpgradeDBInstanceRequest
@@ -5836,9 +5811,9 @@ namespace Gpdb20160503
       Models::UpgradeDBInstanceResponse upgradeDBInstanceWithOptions(const Models::UpgradeDBInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the specifications of an AnalyticDB for PostgreSQL instance.
+       * @summary Modifies the specifications of an AnalyticDB for PostgreSQL instance.
        *
-       * @description This operation does not support instances in storage reservation mode.
+       * @description This operation does not support modifying instances in reserved storage mode.
        * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
        *
        * @param request UpgradeDBInstanceRequest
@@ -5883,13 +5858,13 @@ namespace Gpdb20160503
       /**
        * @summary Asynchronously uploads a document.
        *
-       * @description The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+       * @description The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
        * Related operations:
-       * - You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.
-       * - You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.
-       * > - After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.
-       * >- A text document can be split into a maximum of 100,000 chunks.
-       * >- If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.
+       * - You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.
+       * - You can call the CancelUploadDocumentJob operation to cancel a document upload job.
+       * > - After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.
+       * > - A text document can be split into a maximum of 100,000 chunks.
+       * > - If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.
        *
        * @param tmpReq UploadDocumentAsyncRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5900,13 +5875,13 @@ namespace Gpdb20160503
       /**
        * @summary Asynchronously uploads a document.
        *
-       * @description The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+       * @description The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
        * Related operations:
-       * - You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.
-       * - You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.
-       * > - After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.
-       * >- A text document can be split into a maximum of 100,000 chunks.
-       * >- If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.
+       * - You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.
+       * - You can call the CancelUploadDocumentJob operation to cancel a document upload job.
+       * > - After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.
+       * > - A text document can be split into a maximum of 100,000 chunks.
+       * > - If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.
        *
        * @param request UploadDocumentAsyncRequest
        * @return UploadDocumentAsyncResponse
@@ -5937,14 +5912,14 @@ namespace Gpdb20160503
       Models::UpsertChunksResponse upsertChunks(const Models::UpsertChunksRequest &request);
 
       /**
-       * @summary Uploads vector data to a vector collection.
+       * @summary Uploads vector data to a specified collection.
        *
        * @description >Notice: 
-       * **SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。**
-       * 请使用最新版SDK或不低于此版本：
-       * - Java：1.2.1 
-       * - Go：v3.3.1 
-       * - Python：3.3.1
+       * **The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.**
+       * Use the latest SDK or a version no earlier than the following:
+       * - Java: 1.2.1 
+       * - Go: v3.3.1 
+       * - Python: 3.3.1
        *
        * @param tmpReq UpsertCollectionDataRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5953,14 +5928,14 @@ namespace Gpdb20160503
       Models::UpsertCollectionDataResponse upsertCollectionDataWithOptions(const Models::UpsertCollectionDataRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uploads vector data to a vector collection.
+       * @summary Uploads vector data to a specified collection.
        *
        * @description >Notice: 
-       * **SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。**
-       * 请使用最新版SDK或不低于此版本：
-       * - Java：1.2.1 
-       * - Go：v3.3.1 
-       * - Python：3.3.1
+       * **The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.**
+       * Use the latest SDK or a version no earlier than the following:
+       * - Java: 1.2.1 
+       * - Go: v3.3.1 
+       * - Python: 3.3.1
        *
        * @param request UpsertCollectionDataRequest
        * @return UpsertCollectionDataResponse
@@ -5997,6 +5972,8 @@ namespace Gpdb20160503
       Models::UpsertCollectionDataAsyncResponse upsertCollectionDataAsync(const Models::UpsertCollectionDataAsyncRequest &request);
 
       Models::UpsertCollectionDataAsyncResponse upsertCollectionDataAsyncAdvance(const Models::UpsertCollectionDataAsyncAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      Darabonba::Json _uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime);
   };
 } // namespace AlibabaCloud
 } // namespace Gpdb20160503

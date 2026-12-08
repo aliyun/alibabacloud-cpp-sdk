@@ -72,7 +72,7 @@ namespace Models
     // 
     // > - See [Data types](https://help.aliyun.com/document_detail/424383.html) for the list of supported data types.
     // >
-    // > - The \\"money\\" data type is not supported.
+    // > - The \"money\" data type is not supported.
     shared_ptr<string> metadata_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

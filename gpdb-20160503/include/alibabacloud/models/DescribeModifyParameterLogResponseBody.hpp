@@ -97,15 +97,15 @@ namespace Models
 
 
     protected:
-      // The effective time.
+      // The effective period.
       shared_ptr<string> effectTime_ {};
-      // The name of the parameter.
+      // The parameter name.
       shared_ptr<string> parameterName_ {};
       // Indicates whether the modification takes effect.
       shared_ptr<string> parameterValid_ {};
-      // The original value of the parameter.
+      // The parameter value before the modification.
       shared_ptr<string> parameterValueAfter_ {};
-      // The new value of the parameter.
+      // The parameter value after the modification.
       shared_ptr<string> parameterValueBefore_ {};
     };
 
@@ -128,7 +128,7 @@ namespace Models
 
 
   protected:
-    // The queried parameter modification logs.
+    // The change history.
     shared_ptr<vector<DescribeModifyParameterLogResponseBody::Changelogs>> changelogs_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

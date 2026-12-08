@@ -146,13 +146,13 @@ namespace Models
     // > - Reranking is slow when document chunks are sparse.
     // > - We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.
     shared_ptr<double> rerankFactor_ {};
-    // The parameters of the reranking model used to rerank the merged multi-channel results.
+    // The reranking model parameters used to rerank the merged multi-channel results.
     shared_ptr<string> rerankModelShrink_ {};
     // The information about multiple collections to be retrieved.
     // 
     // This parameter is required.
     shared_ptr<string> sourceCollectionShrink_ {};
-    // The number of top results to return after multi-channel recall results are merged.
+    // The number of top results to return after the multi-channel recall results are merged.
     shared_ptr<int64_t> topK_ {};
   };
 

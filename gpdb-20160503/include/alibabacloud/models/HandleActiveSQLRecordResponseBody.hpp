@@ -74,12 +74,11 @@ namespace Models
 
 
     protected:
-      // The process ID, which is a unique identifier of the query.
+      // The process ID, which is the unique identifier of the active query SQL statement.
       shared_ptr<string> pid_ {};
-      // Indicates whether the processing was successful. Valid values:
-      // 
-      // *   **false**
-      // *   **true**
+      // The status of the processing result. Valid values:
+      // - **false**: The processing failed.
+      // - **true**: The processing succeeded.
       shared_ptr<string> status_ {};
     };
 
@@ -120,12 +119,12 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The processing result of the active query.
+    // The processing results of the active queries.
     shared_ptr<vector<HandleActiveSQLRecordResponseBody::Results>> results_ {};
-    // Indicates whether the request was successful. Valid values:
+    // The execution status of the API operation. Valid values:
     // 
-    // *   **false**
-    // *   **true**
+    // - **false**: The execution failed.
+    // - **true**: The execution succeeded.
     shared_ptr<string> status_ {};
   };
 

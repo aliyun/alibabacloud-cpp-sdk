@@ -62,11 +62,11 @@ namespace Models
 
 
   protected:
-    // The names of the databases.
+    // The database names.
     shared_ptr<vector<string>> databases_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The names of the database accounts.
+    // The usernames.
     shared_ptr<vector<string>> userNames_ {};
   };
 

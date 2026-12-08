@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The branch ID, which uniquely identifies a Supabase branch.
     shared_ptr<string> branchId_ {};
-    // The ID of the Supabase project that corresponds to the primary branch.
+    // The ID of the Supabase project to which the main branch belongs.
     shared_ptr<string> projectId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

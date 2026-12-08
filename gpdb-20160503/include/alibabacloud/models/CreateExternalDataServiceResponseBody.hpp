@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Service ID.
+    // The service ID.
     shared_ptr<int32_t> serviceId_ {};
   };
 

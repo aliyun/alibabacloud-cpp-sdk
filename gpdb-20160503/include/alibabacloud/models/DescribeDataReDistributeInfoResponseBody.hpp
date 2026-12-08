@@ -105,9 +105,9 @@ namespace Models
 
 
     protected:
-      // The execution information. If an error occurs, the error message is returned.
+      // The runtime information. If an error occurs, detailed error information is displayed.
       shared_ptr<string> message_ {};
-      // The progress of data redistribution. Unit: %.
+      // The data redistribution progress, in percentage.
       shared_ptr<int64_t> progress_ {};
       // The estimated remaining time for data redistribution.
       shared_ptr<string> remainTime_ {};
@@ -115,7 +115,7 @@ namespace Models
       shared_ptr<string> startTime_ {};
       // The status of data redistribution.
       shared_ptr<string> status_ {};
-      // The execution type. The value **immediate** is returned, indicating immediate execution.
+      // The execution type. The value is fixed as **immediate**, which indicates immediate execution.
       shared_ptr<string> type_ {};
     };
 
@@ -138,7 +138,7 @@ namespace Models
 
 
   protected:
-    // The data redistribution information.
+    // The data redistribution task information.
     shared_ptr<DescribeDataReDistributeInfoResponseBody::DataReDistributeInfo> dataReDistributeInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

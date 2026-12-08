@@ -110,20 +110,20 @@ namespace Models
 
 
     protected:
-      // The execution duration of the query. Unit: milliseconds.
+      // The total execution time of the query. Unit: milliseconds.
       shared_ptr<int32_t> cost_ {};
       // The name of the database.
       shared_ptr<string> database_ {};
-      // The ID of the query. It is a unique identifier of the query.
+      // The ID of the query, which is the unique identifier of the query.
       shared_ptr<string> queryID_ {};
-      // The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+      // The start time of the query. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The execution state of the query. Valid values:
+      // The execution status of the query. Valid values:
       // 
-      // *   **running**: The query is being executed.
-      // *   **finished**: The query is complete.
+      // - **running**: Running.
+      // - **finished**: Completed.
       shared_ptr<string> status_ {};
-      // The name of the database account.
+      // The username.
       shared_ptr<string> user_ {};
     };
 
@@ -160,14 +160,14 @@ namespace Models
 
 
   protected:
-    // Details of query execution.
+    // The list of SQL queries.
     shared_ptr<vector<DescribeDiagnosisMonitorPerformanceResponseBody::Performances>> performances_ {};
     // The threshold for the number of queries.
     shared_ptr<int32_t> performancesThreshold_ {};
-    // Indicates whether the queries are truncated when the number of queries exceeds the threshold. Valid values:
+    // Indicates whether the number of queries is truncated. Valid values:
     // 
-    // *   **true**: The queries are truncated.
-    // *   **false**: The queries are not truncated.
+    // - **true**: Truncated.
+    // - **false**: Not truncated.
     shared_ptr<bool> performancesTruncated_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

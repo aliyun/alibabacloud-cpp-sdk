@@ -49,7 +49,7 @@ namespace Models
 
   protected:
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

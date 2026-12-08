@@ -84,19 +84,18 @@ namespace Models
 
 
   protected:
-    // The number of days for which data backups are retained. Default value: 7. Maximum value: 7. Valid values: 1 to 7.
+    // The data backup retention period. Default value: 7. Maximum value: 7. Valid values: 1 to 7.
     shared_ptr<int32_t> backupRetentionPeriod_ {};
-    // The ID of the instance.
+    // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     // Specifies whether to enable automatic recovery point creation. Valid values:
     // 
-    // - true: Enabled.
-    // - false: Disabled.
-    // Default value: true.
+    // - true (default): enabled.
+    // - false: disabled.
     shared_ptr<bool> enableRecoveryPoint_ {};
     // The data backup cycle. Separate multiple values with commas (,). Valid values:
     // 
@@ -114,13 +113,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> preferredBackupTime_ {};
-    // The frequency of recovery points. Valid values:
+    // The recovery point frequency. Valid values:
     // 
-    // - **1**: Every hour.
-    // - **2**: Every two hours.
-    // - **4**: Every four hours.
-    // - **8**: Every eight hours.
-    // Default value: **1**.
+    // - **1** (default): every hour.
+    // - **2**: every two hours.
+    // - **4**: every four hours.
+    // - **8**: every eight hours.
     shared_ptr<string> recoveryPointPeriod_ {};
   };
 

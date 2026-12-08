@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return for the current query.
+    // The maximum number of records to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

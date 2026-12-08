@@ -116,7 +116,7 @@ namespace Models
 
 
         protected:
-          // The specific metric information, consisting of a timestamp and a metric value.
+          // The specific metric information, which consists of the time and the metric value.
           shared_ptr<vector<string>> point_ {};
         };
 
@@ -153,9 +153,9 @@ namespace Models
 
 
       protected:
-        // The API key ID. This value is returned only when GroupBy contains api_key.
+        // This value is returned only when GroupBy includes api_key.
         shared_ptr<int32_t> apiKeyId_ {};
-        // The model name when GroupBy contains model. The api_key_id string when GroupBy contains only api_key.
+        // The model name if GroupBy includes model, or the api_key_id string if GroupBy includes only api_key.
         shared_ptr<string> name_ {};
         // The normalized GroupBy value: model, api_key, or model,api_key.
         shared_ptr<string> role_ {};
@@ -191,7 +191,7 @@ namespace Models
     protected:
       // The metric name.
       shared_ptr<string> name_ {};
-      // The collection of metric values.
+      // The metric value set.
       shared_ptr<vector<Keys::Series>> series_ {};
       // The unit. Valid values:
       // 
@@ -241,15 +241,15 @@ namespace Models
 
 
   protected:
-    // The end time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).
+    // The end time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).
     shared_ptr<string> endTime_ {};
     // The list of metric values.
     shared_ptr<vector<DescribeModelOperatorUsageResponseBody::Keys>> keys_ {};
-    // The actual bucket size used, in seconds.
+    // The final bucket size used in seconds.
     shared_ptr<int32_t> period_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The start time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).
+    // The start time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).
     shared_ptr<string> startTime_ {};
   };
 

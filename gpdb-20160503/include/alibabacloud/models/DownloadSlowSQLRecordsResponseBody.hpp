@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

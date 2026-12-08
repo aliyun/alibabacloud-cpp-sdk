@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The error message returned.
+    // The error message.
     // 
-    // This parameter is returned only when the operation fails.
+    // This parameter is returned only when the API operation fails.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the plan.
+    // The plan ID.
     shared_ptr<string> planId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The state of the operation.
+    // The execution status of the API operation.
     // 
-    // If the operation is successful, **success** is returned. If the operation fails, this parameter is not returned.
+    // If the execution is successful, **success** is returned. If the execution fails, this parameter is not returned.
     shared_ptr<string> status_ {};
   };
 

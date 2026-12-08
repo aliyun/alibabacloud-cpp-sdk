@@ -138,9 +138,9 @@ namespace Models
   protected:
     // The list of items.
     shared_ptr<vector<GetApiEndpointsResponseBody::Items>> items_ {};
-    // The maximum number of records to return for the current query.
+    // The maximum number of records to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The paging token for the next paged query.
+    // The token used to start the next paging query.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

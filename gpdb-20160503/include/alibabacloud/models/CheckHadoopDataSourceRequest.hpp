@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The Hadoop path to be checked.
+    // The Hadoop path to check.
     // 
     // This parameter is required.
     shared_ptr<string> checkDir_ {};

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The branch ID, which uniquely identifies a Supabase branch.
+    // The ID of the branch. This ID uniquely identifies a Supabase branch.
     // 
     // This parameter is required.
     shared_ptr<string> branchId_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The region ID. This parameter is required when you create a main branch. When you create a child branch, it inherits the region of the main branch by default.
+    // The region ID. This parameter is required when you create a main branch. When you create a child branch, the region ID of the main branch is inherited by default.
     shared_ptr<string> regionId_ {};
   };
 

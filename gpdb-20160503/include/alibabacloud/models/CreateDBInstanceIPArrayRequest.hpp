@@ -69,19 +69,19 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in the target region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including instance IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The attribute value of the IP address whitelist group.
+    // The property value of the IP address whitelist group.
     shared_ptr<string> IPArrayAttribute_ {};
     // The name of the IP address whitelist group.
     // 
     // This parameter is required.
     shared_ptr<string> IPArrayName_ {};
-    // The IP addresses in the IP address whitelist group. A maximum of 1,000 IP addresses are supported.
+    // The list of IP addresses in the IP address whitelist group. You can specify up to 1,000 IP addresses.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> securityIPList_ {};

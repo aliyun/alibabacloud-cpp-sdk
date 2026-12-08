@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The API execution status. Valid values:
-    // - **success**: The operation was successful.
-    // - **fail**: The operation failed.
+    // - **success**: The execution is successful.
+    // - **fail**: The execution fails.
     shared_ptr<string> status_ {};
   };
 

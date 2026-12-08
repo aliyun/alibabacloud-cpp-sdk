@@ -101,9 +101,9 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // Specifies whether to return the recall results. Default value: false.
     shared_ptr<bool> includeKnowledgeBaseResults_ {};
-    // The knowledge retrieval parameter object. If this parameter is not specified, only chat is performed.
+    // The knowledge retrieval parameters. If this parameter is not specified, only chat is performed.
     shared_ptr<string> knowledgeParamsShrink_ {};
-    // The large language model (LLM) call parameter object.
+    // The call parameter object for the large language model (LLM).
     // 
     // This parameter is required.
     shared_ptr<string> modelParamsShrink_ {};

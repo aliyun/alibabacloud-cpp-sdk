@@ -173,23 +173,23 @@ namespace Models
     shared_ptr<string> comment_ {};
     // The data type.
     shared_ptr<string> dataType_ {};
-    // The case sensitivity.
+    // Indicates whether the column is case-sensitive.
     shared_ptr<bool> isCaseSensitive_ {};
-    // The currency value indicator.
+    // Indicates whether the column stores currency values.
     shared_ptr<bool> isCurrency_ {};
-    // The primary key indicator.
+    // Indicates whether the column is a primary key.
     shared_ptr<bool> isPrimaryKey_ {};
-    // The signed indicator.
+    // Indicates whether the column is signed.
     shared_ptr<bool> isSigned_ {};
     // The maximum character length.
     shared_ptr<int32_t> maxLength_ {};
     // The column name.
     shared_ptr<string> name_ {};
-    // The nullability.
+    // Indicates whether NULL values are allowed.
     shared_ptr<bool> nullable_ {};
-    // The precision of the column, which indicates the total number of digits in the integer and fractional parts of a decimal number.
+    // The column precision, which indicates the total number of digits in the integer and fractional parts of a decimal number.
     shared_ptr<int32_t> precision_ {};
-    // The scale of the column, which indicates the number of digits in the fractional part of a decimal number.
+    // The column scale, which indicates the number of digits in the fractional part of a decimal number.
     shared_ptr<int32_t> scale_ {};
     // The schema name.
     shared_ptr<string> schemaName_ {};

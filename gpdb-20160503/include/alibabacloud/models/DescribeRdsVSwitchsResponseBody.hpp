@@ -171,28 +171,28 @@ namespace Models
 
 
       protected:
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated and no value is returned.
         shared_ptr<string> aliUid_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated and no value is returned.
         shared_ptr<string> bid_ {};
         // The CIDR block of the vSwitch.
         shared_ptr<string> cidrBlock_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated and no value is returned.
         shared_ptr<string> gmtCreate_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated and no value is returned.
         shared_ptr<string> gmtModified_ {};
         // Indicates whether the vSwitch is the default vSwitch. Valid values:
         // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> isDefault_ {};
-        // The ID of the zone.
+        // The zone ID.
         shared_ptr<string> izNo_ {};
-        // An invalid parameter. It is no longer returned when you call this operation.
+        // **[Deprecated]** This parameter is deprecated and no value is returned.
         shared_ptr<string> regionNo_ {};
-        // The state of the vSwitch. If **Available** is returned, the vSwitch is available.
+        // The status of the vSwitch. A value of **Available** indicates that the vSwitch is available.
         shared_ptr<string> status_ {};
-        // The ID of the vSwitch.
+        // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
         // The name of the vSwitch.
         shared_ptr<string> vSwitchName_ {};
@@ -209,7 +209,7 @@ namespace Models
 
 
     protected:
-      // Details of the vSwitch.
+      // The vSwitch information.
       shared_ptr<vector<VSwitches::VSwitch>> vSwitch_ {};
     };
 
@@ -232,9 +232,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Details of the vSwitches.
+    // The list of vSwitches.
     shared_ptr<DescribeRdsVSwitchsResponseBody::VSwitches> vSwitches_ {};
   };
 

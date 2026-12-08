@@ -244,11 +244,11 @@ namespace Models
     shared_ptr<ListChunksResponseBody::Chunks> chunks_ {};
     // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of records on the current page.
+    // The number of entries on the current page.
     shared_ptr<int64_t> pageRecordCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> totalRecordCount_ {};
   };
 

@@ -154,33 +154,31 @@ namespace Models
 
 
     protected:
-      // The IP address of the client.
+      // The client address.
       shared_ptr<string> clientAddr_ {};
-      // The name of the database.
+      // The database name.
       shared_ptr<string> database_ {};
-      // The progress ID.
+      // The process ID.
       shared_ptr<string> PID_ {};
-      // The SQL statement of the query.
+      // The SQL text of the query.
       shared_ptr<string> query_ {};
-      // The execution duration of the query. Unit: seconds.
+      // The execution duration of the query, in seconds.
       shared_ptr<string> queryDuration_ {};
       // The start time of the query.
       shared_ptr<string> queryStart_ {};
-      // The session ID.
+      // The ID of the session to which the query belongs.
       shared_ptr<string> sessionID_ {};
-      // Indicates whether the SQL statement is truncated. Valid values:
-      // 
-      // *   true
-      // *   false
+      // Specifies whether the SQL statement is truncated. Valid values:
+      // - true: Yes.
+      // - false: No.
       shared_ptr<string> sqlTruncated_ {};
-      // The threshold that is used to truncate the SQL statement.
+      // The truncation threshold for the SQL statement.
       shared_ptr<string> sqlTruncatedThreshold_ {};
-      // The status of the asynchronous request. Valid values:
-      // 
-      // *   **running**
-      // *   **block**
+      // The execution status of the asynchronous request. Valid values:
+      // - **running**: Running.
+      // - **block**: Blocked.
       shared_ptr<string> state_ {};
-      // The name of the database account.
+      // The username.
       shared_ptr<string> user_ {};
     };
 
@@ -212,7 +210,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The queried SQL records.
+    // The query details.
     shared_ptr<vector<DescribeActiveSQLRecordsResponseBody::Queries>> queries_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

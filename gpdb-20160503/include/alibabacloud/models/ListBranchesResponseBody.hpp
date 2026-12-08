@@ -403,13 +403,13 @@ namespace Models
 
   protected:
     shared_ptr<ListBranchesResponseBody::Branches> branches_ {};
-    // The maximum number of records to return in this query.
+    // The maximum number of entries to return for the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor for paging query. You do not need to specify this parameter for the first query. For subsequent queries, use the NextToken value returned in the previous response.
+    // The cursor for the paging query. You do not need to specify this parameter for the first query. For subsequent queries, use the NextToken value returned from the previous query.
     shared_ptr<string> nextToken_ {};
     // The page number. The value must be greater than 0. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records per page.
+    // The number of entries per page.
     // 
     // Valid values:
     // - 10
@@ -421,7 +421,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of branches that match the query conditions.
+    // The total number of branches that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

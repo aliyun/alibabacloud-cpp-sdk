@@ -179,53 +179,52 @@ namespace Models
 
 
     protected:
-      // The UTC time when the backup ended. The time is in the yyyy-MM-ddTHH:mmZ format. The time is displayed in UTC.
+      // The end time of the backup. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
       shared_ptr<string> backupEndTime_ {};
-      // The local time when the backup ended. The time is in the yyyy-MM-dd HH:mm:ss format. The time is your local time.
+      // The end time of the backup in local time.
       shared_ptr<string> backupEndTimeLocal_ {};
-      // The method that is used to generate the backup set. Valid values:
+      // The backup method. Valid values:
       // 
-      // *   **Logical**: logical backup
-      // *   **Physical**: physical backup
-      // *   **Snapshot**: snapshot backup
+      // * **Physical**: physical backup.
+      // * **Snapshot**: snapshot backup.
       shared_ptr<string> backupMethod_ {};
       // The backup mode.
       // 
-      // Valid values for full backup:
+      // Valid values for full backups:
       // 
-      // *   Automated: automatic backup
-      // *   Manual: manual backup
+      // - **Automated**: automatic backup performed by the system.
+      // - **Manual**: manual backup.
       // 
-      // Valid values for point-in-time backup:
+      // Valid values for restorable points:
       // 
-      // *   Automated: point-in-time backup after full backup
-      // *   Manual: manual point-in-time backup
-      // *   Period: point-in-time backup that is triggered by a backup policy
+      // - **Automated**: restorable point generated after a full backup.
+      // - **Manual**: restorable point manually triggered by the user.
+      // - **Period**: restorable point periodically triggered by the backup policy.
       shared_ptr<string> backupMode_ {};
       // The ID of the backup set.
       shared_ptr<string> backupSetId_ {};
       // The size of the backup file. Unit: bytes.
       shared_ptr<int64_t> backupSize_ {};
-      // The UTC time when the backup started. The time is in the yyyy-MM-ddTHH:mmZ format. The time is displayed in UTC.
+      // The start time of the backup. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
       shared_ptr<string> backupStartTime_ {};
-      // The local time when the backup started. The time is in the yyyy-MM-dd HH:mm:ss format. The time is your local time.
+      // The start time of the backup in local time.
       shared_ptr<string> backupStartTimeLocal_ {};
       // The status of the backup set. Valid values:
       // 
-      // *   Success
-      // *   Failure
+      // - **Success**: successful.
+      // - **Failure**: failed.
       shared_ptr<string> backupStatus_ {};
-      // The name of a point-in-time backup set or the full backup set.
+      // The name of the restorable point or the full backup set.
       shared_ptr<string> baksetName_ {};
-      // *   For full backup, this parameter indicates the point in time at which the data in the data backup file is consistent.
-      // *   For point-in-time backup, this parameter indicates that the returned point in time is a timestamp.
+      // - Full backup: the timestamp of the consistency point in time.
+      // - Restorable point: the timestamp of the restorable point in time.
       shared_ptr<int64_t> consistentTime_ {};
-      // The ID of the instance.
+      // The instance ID.
       shared_ptr<string> DBInstanceId_ {};
-      // The type of the backup. Valid values:
+      // The backup type. Valid values:
       // 
-      // *   DATA: full backup
-      // *   RESTOREPOI: point-in-time backup
+      // - **DATA**: full backup.
+      // - **RESTOREPOI**: restorable point.
       shared_ptr<string> dataType_ {};
     };
 
@@ -276,17 +275,17 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The list of backup sets.
     shared_ptr<vector<DescribeDataBackupsResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of backup sets on the current page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total backup set size. Unit: Byte.
+    // The total size of the backup sets. Unit: bytes.
     shared_ptr<int64_t> totalBackupSize_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

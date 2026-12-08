@@ -96,11 +96,11 @@ namespace Models
   protected:
     // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) API operation to view the instance IDs of all AnalyticDB for PostgreSQL instances in the specified region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // Specifies whether to return the recall results. Default value: false.
+    // Specifies whether to return the retrieval results. Default value: false.
     shared_ptr<bool> includeKnowledgeBaseResults_ {};
     // The knowledge retrieval parameters. If this parameter is not specified, only the chat feature is used.
     shared_ptr<string> knowledgeParamsShrink_ {};
@@ -111,7 +111,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The system prompt template. It must include {{ text_chunks }}, {{ user_system_prompt }}, {{ graph_entities }}, and {{ graph_relations }}. If this parameter is not specified, this part does not take effect.
     shared_ptr<string> promptParams_ {};
-    // The region ID of the instance.
+    // The ID of the region where the instance resides.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

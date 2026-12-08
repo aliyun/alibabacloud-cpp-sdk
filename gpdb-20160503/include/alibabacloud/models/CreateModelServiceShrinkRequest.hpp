@@ -134,11 +134,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> aiNodesShrink_ {};
-    // The idempotency check. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
+    // The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
     shared_ptr<string> clientToken_ {};
     // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
@@ -152,15 +152,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> modelName_ {};
-    // The model parameters. This parameter is not supported.
+    // The model parameters. This parameter is not yet supported.
     shared_ptr<string> modelParamsShrink_ {};
-    // The number of model service replicas.
+    // The number of replicas for the model service.
     shared_ptr<int32_t> replicas_ {};
-    // The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see [View basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
+    // The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see [View the basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
     shared_ptr<string> resourceGroupId_ {};
-    // The IP whitelist.
+    // The IP address whitelist.
     // 
-    // The value 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the [ModifySecurityIps](https://help.aliyun.com/document_detail/86928.html) operation to modify the IP whitelist.
+    // A value of 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the [ModifySecurityIps](https://help.aliyun.com/document_detail/86928.html) operation to modify the IP address whitelist.
     shared_ptr<string> securityIPList_ {};
   };
 

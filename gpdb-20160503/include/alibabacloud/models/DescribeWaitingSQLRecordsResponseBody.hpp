@@ -131,22 +131,22 @@ namespace Models
     protected:
       // The name of the database.
       shared_ptr<string> database_ {};
-      // The ID of the process that uniquely identifies the query.
+      // The process ID, which is the unique identifier of the SQL statement for the waiting query.
       shared_ptr<string> PID_ {};
-      // The SQL statement of the query.
+      // The SQL text of the query.
       shared_ptr<string> SQLStmt_ {};
-      // The ID of the session that contains the query.
+      // The ID of the session to which the query belongs.
       shared_ptr<string> sessionID_ {};
-      // The start time of the query. This value is in the timestamp format. Unit: milliseconds.
+      // The start time of the query. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The waiting state of the query. Valid values:
+      // The wait status of the query. Valid values:
       // 
-      // *   **LockWaiting**
-      // *   **ResourceWaiting**
+      // - **LockWaiting**: The query is waiting for a lock.
+      // - **ResourceWaiting**: The query is waiting for resources.
       shared_ptr<string> status_ {};
-      // The database account that is used to perform the query.
+      // The user who executed the query.
       shared_ptr<string> user_ {};
-      // The waiting period of the query. Unit: milliseconds.
+      // The wait time of the SQL statement, in milliseconds.
       shared_ptr<int64_t> waitingTime_ {};
     };
 
@@ -183,13 +183,13 @@ namespace Models
 
 
   protected:
-    // The list of lock diagnostics records.
+    // The list of queries.
     shared_ptr<vector<DescribeWaitingSQLRecordsResponseBody::Items>> items_ {};
-    // The page number of the returned page.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

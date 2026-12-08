@@ -109,9 +109,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The execution status of the API operation. Valid values:
-    // - **success**: The execution is successful.
-    // - **fail**: The execution fails.
+    // The API execution status. Valid values:
+    // - **success**: The execution succeeded.
+    // - **fail**: The execution failed.
     shared_ptr<string> status_ {};
   };
 

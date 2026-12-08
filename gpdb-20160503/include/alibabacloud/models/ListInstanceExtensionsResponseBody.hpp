@@ -135,11 +135,11 @@ namespace Models
       shared_ptr<string> currentVersion_ {};
       // The description of the extension.
       shared_ptr<string> description_ {};
-      // The extension ID.
+      // The ID of the extension.
       shared_ptr<string> extensionId_ {};
-      // The names of the databases in which the extension is installed.
+      // The databases where the extension is installed.
       shared_ptr<string> installedDatabases_ {};
-      // Indicates whether an instance restart is required after you install the extension for the extension to take effect.
+      // Specifies whether the instance must be restarted to install the extension.
       shared_ptr<bool> isInstallNeedRestart_ {};
       // The latest version.
       shared_ptr<string> latestVersion_ {};
@@ -189,15 +189,15 @@ namespace Models
 
 
   protected:
-    // The queried extensions.
+    // The extensions.
     shared_ptr<vector<ListInstanceExtensionsResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries on the current page.
     shared_ptr<int32_t> pageRecordCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalRecordCount_ {};
   };
 

@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The region ID.
+    // The region ID. Specifies the region for the query or operation.
     shared_ptr<string> regionId_ {};
   };
 

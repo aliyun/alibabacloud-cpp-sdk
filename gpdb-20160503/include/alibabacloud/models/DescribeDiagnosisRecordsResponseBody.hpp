@@ -149,29 +149,29 @@ namespace Models
     protected:
       // The name of the database.
       shared_ptr<string> database_ {};
-      // The execution duration of the query. Unit: seconds.
+      // The total execution duration of the query. Unit: seconds.
       shared_ptr<int32_t> duration_ {};
-      // The ID of the query. It is a unique identifier of the query.
+      // The ID of the query, which is the unique identifier of the query.
       shared_ptr<string> queryID_ {};
       // The SQL statement.
       shared_ptr<string> SQLStmt_ {};
-      // Indicates whether the SQL statement needs to be truncated. Valid values:
+      // Specifies whether the SQL statement is truncated. Valid values:
       // 
-      // *   **true**: The SQL statement needs to be truncated.
-      // *   **false**: The SQL statement does not need to be truncated.
+      // - **true**: The SQL statement is truncated.
+      // - **false**: The SQL statement is not truncated.
       shared_ptr<bool> SQLTruncated_ {};
-      // The threshold used to determine whether an SQL statement must be truncated. The value is the number of characters.
+      // The truncation threshold of the SQL statement. The value is the number of characters in the string.
       shared_ptr<int32_t> SQLTruncatedThreshold_ {};
-      // The ID of the session that contains the query.
+      // The ID of the session to which the query belongs.
       shared_ptr<string> sessionID_ {};
-      // The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+      // The start time of the query. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The execution state of the query. Valid values:
+      // The execution status of the query. Valid values:
       // 
-      // *   **running**: The query is being executed.
-      // *   **finished**: The query is complete.
+      // - **running**: The query is running.
+      // - **finished**: The query is completed.
       shared_ptr<string> status_ {};
-      // The name of the database account.
+      // The username.
       shared_ptr<string> user_ {};
     };
 
@@ -208,13 +208,13 @@ namespace Models
 
 
   protected:
-    // The threshold that determines whether the SQL statement must be truncated. The value is the number of characters.
+    // The list of SQL queries.
     shared_ptr<vector<DescribeDiagnosisRecordsResponseBody::Items>> items_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

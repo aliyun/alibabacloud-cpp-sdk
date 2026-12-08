@@ -176,21 +176,23 @@ namespace Models
     protected:
       // The end time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> backupEndTime_ {};
-      // The local time representation of the backup end time. Format: yyyy-MM-ddTHH:mm:ssZ. The current return value is in Beijing time (UTC+8). The trailing Z is a fixed character in the compatibility format and does not indicate the zero time zone. To parse the time in a standard format, use BackupEndTime.
+      // The local time representation of the backup end time. Format: yyyy-MM-ddTHH:mm:ssZ. The returned value is in Beijing time (UTC+8). The trailing Z is a fixed character for format compatibility and does not indicate the UTC+0 time zone. To parse the time in a standard format, use BackupEndTime.
       shared_ptr<string> backupEndTimeLocal_ {};
-      // The backup method. Valid values: Physical: physical backup; Snapshot: snapshot backup.
+      // The backup method. Valid values:
+      // - Physical: physical backup.
+      // - Snapshot: snapshot backup.
       shared_ptr<string> backupMethod_ {};
       // The backup mode.
       // 
-      // Valid values for full backups:
+      // Valid values for automatic backups:
       // 
-      // - **Automated**: automatic backup performed by the system.
+      // - **Automated**: automatic system backup.
       // - **Manual**: manual backup.
       // 
       // Valid values for restorable points:
       // 
-      // - **Automated**: restorable point after a full backup.
-      // - **Manual**: restorable point manually triggered by the user.
+      // - **Automated**: restorable point after a automatic backup.
+      // - **Manual**: restorable point manually triggered by a user.
       // - **Period**: restorable point triggered periodically based on the backup policy.
       shared_ptr<string> backupMode_ {};
       // The ID of the backup set.
@@ -199,7 +201,7 @@ namespace Models
       shared_ptr<int64_t> backupSize_ {};
       // The start time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
       shared_ptr<string> backupStartTime_ {};
-      // The local time representation of the backup start time. Format: yyyy-MM-ddTHH:mm:ssZ. The current return value is in Beijing time (UTC+8). The trailing Z is a fixed character in the compatibility format and does not indicate the zero time zone. To parse the time in a standard format, use BackupStartTime.
+      // The local time representation of the backup start time. Format: yyyy-MM-ddTHH:mm:ssZ. The returned value is in Beijing time (UTC+8). The trailing Z is a fixed character for format compatibility and does not indicate the UTC+0 time zone. To parse the time in a standard format, use BackupStartTime.
       shared_ptr<string> backupStartTimeLocal_ {};
       // The status of the backup set. Valid values:
       // 
@@ -208,7 +210,7 @@ namespace Models
       shared_ptr<string> backupStatus_ {};
       // The name of the restorable point or the full backup set.
       shared_ptr<string> baksetName_ {};
-      // The consistency point in time. The value is a UNIX timestamp in seconds. For a full backup, this indicates the consistency point in time of the backup. For a restorable point, this indicates the point in time to which data can be restored.
+      // The consistency point in time. The value is a UNIX timestamp in seconds. For a full backup, this parameter indicates the consistency point in time of the backup. For a restorable point, this parameter indicates the restorable point in time.
       shared_ptr<int64_t> consistentTime_ {};
       // The backup type. Valid values:
       // 

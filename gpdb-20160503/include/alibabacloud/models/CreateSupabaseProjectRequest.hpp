@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CreateOptions, createOptions_);
       DARABONBA_PTR_TO_JSON(DiskPerformanceLevel, diskPerformanceLevel_);
+      DARABONBA_PTR_TO_JSON(EnableMultiTenant, enableMultiTenant_);
       DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_TO_JSON(Lightweight, lightweight_);
       DARABONBA_PTR_TO_JSON(PayType, payType_);
@@ -43,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CreateOptions, createOptions_);
       DARABONBA_PTR_FROM_JSON(DiskPerformanceLevel, diskPerformanceLevel_);
+      DARABONBA_PTR_FROM_JSON(EnableMultiTenant, enableMultiTenant_);
       DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_FROM_JSON(Lightweight, lightweight_);
       DARABONBA_PTR_FROM_JSON(PayType, payType_);
@@ -110,19 +112,20 @@ namespace Models
     protected:
       // The tag key. Limits:
       // 
-      // - It cannot be an empty string.
-      // - It can be up to 128 characters in length.
-      // - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // - The tag key cannot be an empty string.
+      // - The tag key can be up to 128 characters in length.
+      // - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+      // The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->accountPassword_ == nullptr
         && this->autoScale_ == nullptr && this->backupId_ == nullptr && this->clientToken_ == nullptr && this->createOptions_ == nullptr && this->diskPerformanceLevel_ == nullptr
-        && this->engineVersion_ == nullptr && this->lightweight_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->projectName_ == nullptr
-        && this->projectSpec_ == nullptr && this->regionId_ == nullptr && this->securityIPList_ == nullptr && this->srcProjectId_ == nullptr && this->storageSize_ == nullptr
-        && this->tags_ == nullptr && this->usedTime_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->enableMultiTenant_ == nullptr && this->engineVersion_ == nullptr && this->lightweight_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr
+        && this->projectName_ == nullptr && this->projectSpec_ == nullptr && this->regionId_ == nullptr && this->securityIPList_ == nullptr && this->srcProjectId_ == nullptr
+        && this->storageSize_ == nullptr && this->tags_ == nullptr && this->usedTime_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr
+        && this->zoneId_ == nullptr; };
     // accountPassword Field Functions 
     bool hasAccountPassword() const { return this->accountPassword_ != nullptr;};
     void deleteAccountPassword() { this->accountPassword_ = nullptr;};
@@ -163,6 +166,13 @@ namespace Models
     void deleteDiskPerformanceLevel() { this->diskPerformanceLevel_ = nullptr;};
     inline string getDiskPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(diskPerformanceLevel_, "") };
     inline CreateSupabaseProjectRequest& setDiskPerformanceLevel(string diskPerformanceLevel) { DARABONBA_PTR_SET_VALUE(diskPerformanceLevel_, diskPerformanceLevel) };
+
+
+    // enableMultiTenant Field Functions 
+    bool hasEnableMultiTenant() const { return this->enableMultiTenant_ != nullptr;};
+    void deleteEnableMultiTenant() { this->enableMultiTenant_ = nullptr;};
+    inline bool getEnableMultiTenant() const { DARABONBA_PTR_GET_DEFAULT(enableMultiTenant_, false) };
+    inline CreateSupabaseProjectRequest& setEnableMultiTenant(bool enableMultiTenant) { DARABONBA_PTR_SET_VALUE(enableMultiTenant_, enableMultiTenant) };
 
 
     // engineVersion Field Functions 
@@ -273,7 +283,7 @@ namespace Models
 
 
   protected:
-    // The initial account password.
+    // The initial password of the account.
     // 
     // Password rules:
     // 
@@ -285,11 +295,11 @@ namespace Models
     shared_ptr<string> accountPassword_ {};
     // Specifies whether to enable auto-start and auto-stop. If you do not specify this parameter, the default value is false.
     shared_ptr<bool> autoScale_ {};
-    // The backup set ID.
+    // The ID of the backup set.
     // 
-    // > You can call [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) to view the IDs of all backup sets under the target Supabase project.
+    // > You can call the [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) operation to query the IDs of all backup sets under the target Supabase project.
     shared_ptr<string> backupId_ {};
-    // The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.
+    // The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.
     shared_ptr<string> clientToken_ {};
     // The optional creation parameters. The default value is empty.
     shared_ptr<string> createOptions_ {};
@@ -302,6 +312,8 @@ namespace Models
     // - PL2
     // - PL3
     shared_ptr<string> diskPerformanceLevel_ {};
+    // Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.
+    shared_ptr<bool> enableMultiTenant_ {};
     // The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.
     // 
     // Valid values:
@@ -319,12 +331,12 @@ namespace Models
     // - Postpaid: pay-as-you-go.
     // - Prepaid: subscription.
     shared_ptr<string> payType_ {};
-    // The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.
+    // The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.
     // 
     // Valid values:
     // 
-    // - Month: month.
-    // - Year: year.
+    // - Month: months.
+    // - Year: years.
     shared_ptr<string> period_ {};
     // The name of the Supabase project.
     // 
@@ -336,11 +348,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.
+    // The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.
     // 
     // This parameter is required.
     shared_ptr<string> projectSpec_ {};
-    // The region ID.
+    // The region ID. Specifies the region where the query or operation is performed.
     shared_ptr<string> regionId_ {};
     // The IP address whitelist. Separate multiple IP addresses or CIDR blocks with commas (,). If you do not specify this parameter, the default value 0.0.0.0/0 is used.
     // 
@@ -348,13 +360,13 @@ namespace Models
     shared_ptr<string> securityIPList_ {};
     // The ID of the Supabase project to which the backup set belongs.
     shared_ptr<string> srcProjectId_ {};
-    // The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.
+    // The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.
     shared_ptr<int64_t> storageSize_ {};
     // The list of tags.
     shared_ptr<vector<CreateSupabaseProjectRequest::Tags>> tags_ {};
-    // The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.
+    // The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.
     shared_ptr<string> usedTime_ {};
-    // The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.
+    // The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.
     // 
     // This parameter is required.
     shared_ptr<string> vSwitchId_ {};

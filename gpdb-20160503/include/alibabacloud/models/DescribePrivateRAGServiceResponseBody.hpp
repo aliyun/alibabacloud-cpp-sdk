@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // CA certificate Info. The returned OSS link, valid for 2 hours.
+    // The CA certificate information. An OSS URL is returned, which is valid for 2 hours. The CA certificate.
     shared_ptr<string> caCert_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

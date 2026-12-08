@@ -70,7 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // 1. You must specify either DataSourceId or EmrInstanceId. Otherwise, an error is returned.
+    // 1. You must specify either DataSourceId or EmrInstanceId as input. Otherwise, an error is returned.
     // 2. If both parameters are specified, EmrInstanceId takes precedence.
     // 3. If the data source specified by DataSourceId is a self-managed Hadoop cluster, an error is returned.
     shared_ptr<string> dataSourceId_ {};

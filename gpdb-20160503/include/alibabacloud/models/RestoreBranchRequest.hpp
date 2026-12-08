@@ -103,27 +103,27 @@ namespace Models
 
 
   protected:
-    // The branch ID that uniquely identifies a Supabase branch.
+    // The branch ID, which uniquely identifies a Supabase branch.
     // 
     // This parameter is required.
     shared_ptr<string> branchId_ {};
-    // The client idempotency token that ensures the idempotence of retry requests.
+    // The client token that is used to ensure the idempotence of retry requests.
     shared_ptr<string> clientToken_ {};
-    // The backup branch name. If specified, automatic creation of a backup branch is performed before recovery.
+    // The name of the backup branch. If you specify this parameter, automatic creation of a backup branch is performed before you recover the branch.
     shared_ptr<string> preserveUnderName_ {};
-    // The Supabase project ID associated with the primary branch.
+    // The ID of the Supabase project to which the primary branch belongs.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The region ID. This parameter is required when you create a primary branch. When you create a sub-branch, the region is inherited from the primary branch by default.
+    // The region ID. This parameter is required when you create a primary branch. When you create a child branch, the region ID of the primary branch is inherited by default.
     shared_ptr<string> regionId_ {};
-    // The ID of the source branch from which to recover.
+    // The ID of the source branch for the restoration.
     // 
     // This parameter is required.
     shared_ptr<string> sourceBranchId_ {};
-    // The LSN of the source branch to recover to.
+    // The LSN of the source branch for the restoration.
     shared_ptr<string> sourceBranchLsn_ {};
-    // The point in time of the source branch to recover to. The value must be within the recoverable time window.
+    // The point in time of the source branch for the restoration. The specified point in time must be within the restorable window.
     shared_ptr<string> sourceBranchTimestamp_ {};
   };
 

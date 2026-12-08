@@ -84,35 +84,35 @@ namespace Models
 
 
   protected:
-    // The modified account description. The description must meet the following requirements:
+    // The modified description of the account. The description must meet the following requirements:
     // 
-    // - The description must start with a Chinese character or an English letter.
-    // - The description cannot start with `http://` or `https://`.
-    // - The description can contain Chinese characters, English characters, underscores (_), hyphens (-), and digits.
-    // - The description must be 2 to 256 characters in length.
+    // - It must start with a Chinese or English letter.
+    // - It cannot start with `http://` or `https://`.
+    // - It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits.
+    // - It must be 2 to 256 characters in length.
     shared_ptr<string> accountDescription_ {};
-    // The name of the initial account. The name must meet the following requirements:
+    // The initial account name. The name must meet the following requirements:
     // 
-    // - The name can contain lowercase letters, digits, and underscores (_).
-    // - The name must start with a lowercase letter and end with a lowercase letter or digit.
-    // - The name cannot start with gp.
-    // - The name must be 2 to 16 characters in length.
+    // - It can contain lowercase letters, digits, and underscores (_).
+    // - It must start with a lowercase letter and end with a lowercase letter or a digit.
+    // - It cannot start with gp.
+    // - It must be 2 to 16 characters in length.
     shared_ptr<string> accountName_ {};
     // The status of the database account. Valid values:
     // 
-    // - **0**: Being created.
-    // - **1**: In use.
-    // - **3**: Being deleted.
+    // - **0**: Creating.
+    // - **1**: Active.
+    // - **3**: Deleting.
     shared_ptr<string> accountStatus_ {};
     // The type of the host account. Valid values:
     // - **Normal**: standard account.
     // - **Admin**: administrator account.
     // 
-    // For more information about the permissions of host accounts, see [Host account permissions](https://help.aliyun.com/document_detail/176240.html).
+    // For more information about the permissions of host accounts, see [Host permissions](https://help.aliyun.com/document_detail/176240.html).
     shared_ptr<string> accountType_ {};
     // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
     shared_ptr<string> DBInstanceId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

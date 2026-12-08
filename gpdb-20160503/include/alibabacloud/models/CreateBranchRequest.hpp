@@ -187,45 +187,40 @@ namespace Models
 
 
   protected:
-    // The branch name.
+    // The name of the branch.
     // 
     // This parameter is required.
     shared_ptr<string> branchName_ {};
-    // The client idempotency token. This token ensures the idempotence of retry requests.
+    // The client token used to ensure the idempotence of retry requests.
     shared_ptr<string> clientToken_ {};
     // The description of the branch.
     shared_ptr<string> description_ {};
-    // The time when the branch automatically expires and is deleted. The value is in the ISO 8601 UTC format.
+    // The time when the branch is automatically deleted after expiration. The time is in the ISO 8601 UTC format.
     shared_ptr<string> expiresAt_ {};
-    // The initialization source of the branch.
-    // 
-    // Valid values:
+    // The initialization source for the branch. Valid values:
     // - ParentData: copies the schema and data from the parent branch. This is the default value.
     // - SchemaOnly: copies only the schema structure.
     shared_ptr<string> initSource_ {};
-    // The ID of the parent branch. This parameter specifies the parent branch for the new branch or query condition.
+    // The ID of the parent branch. This parameter specifies the parent branch for the new branch or query conditions.
     // 
     // This parameter is required.
     shared_ptr<string> parentBranchId_ {};
-    // The log sequence number (LSN) selected when creating a branch from the parent branch.
+    // The log sequence number (LSN) selected when you create a branch from the parent branch.
     shared_ptr<string> parentLsn_ {};
-    // The point in time for data synchronization when creating a branch from the parent branch. The value is in the ISO 8601 UTC format.
-    // 
+    // The point in time for data synchronization when you create a branch from the parent branch. The time is in the ISO 8601 UTC format.
     // Default value: the current time.
     shared_ptr<string> parentTimestamp_ {};
-    // The ID of the Supabase project that corresponds to the primary branch.
+    // The ID of the Supabase project to which the main branch belongs.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // Specifies whether to enable branch protection.
-    // 
-    // Valid values:
-    // - true: Enables branch protection.
-    // - false: Disables branch protection. This is the default value.
+    // Specifies whether to enable branch protection. Valid values:
+    // - true: enables branch protection.
+    // - false: disables branch protection. This is the default value.
     shared_ptr<bool> protected_ {};
-    // The region ID. This parameter is required when you create a primary branch. When you create a child branch, the region is inherited from the primary branch by default.
+    // The region ID. This parameter is required when you create a main branch. When you create a child branch, it inherits the region of the main branch by default.
     shared_ptr<string> regionId_ {};
-    // The list of branch tags.
+    // The list of tags for the branch.
     shared_ptr<vector<CreateBranchRequest::Tag>> tag_ {};
   };
 

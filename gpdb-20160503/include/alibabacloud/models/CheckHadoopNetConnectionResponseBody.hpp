@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The response message. If the connection fails, an error message is returned. Otherwise, an empty string is returned.
+    // The returned message. If the connection fails, an error message is returned. Otherwise, an empty string is returned.
     shared_ptr<string> connectionMessage_ {};
     // The connection status. Valid values:
     // 

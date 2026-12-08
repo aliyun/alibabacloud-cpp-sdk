@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The description. Spaces are not allowed, and the length cannot exceed 256 characters.
+    // The description. It cannot contain spaces and must not exceed 256 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};

@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // The idempotence token. Ensures that repeated requests do not result in duplicate operations.
+    // The idempotency token. It ensures that duplicate requests do not execute the same operation.
     shared_ptr<string> clientToken_ {};
-    // The LSN for the snapshot. You must specify either this parameter or SnapshotTimestamp. If this parameter is specified, the snapshot is created based on the specified LSN.
+    // The log sequence number (LSN) for the snapshot. You must specify either this parameter or SnapshotTimestamp. If specified, the snapshot is created based on this LSN.
     shared_ptr<string> lsn_ {};
-    // The Supabase project ID.
+    // The ID of the Supabase project.
     // 
     // This parameter is required.
     shared_ptr<string> projectId_ {};
-    // The region ID. Specifies the region in which to perform the operation.
+    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The point in time for the snapshot. You must specify either this parameter or Lsn. If this parameter is specified, the snapshot is created based on the specified point in time.
+    // The point in time for the snapshot. You must specify either this parameter or Lsn. If specified, the snapshot is created based on this point in time.
     shared_ptr<string> snapshotTimestamp_ {};
   };
 

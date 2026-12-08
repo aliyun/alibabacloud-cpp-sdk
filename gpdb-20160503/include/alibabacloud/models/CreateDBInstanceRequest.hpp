@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateDBInstanceRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AINodeSpecInfos, AINodeSpecInfos_);
+      DARABONBA_PTR_TO_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_TO_JSON(BackupId, backupId_);
       DARABONBA_PTR_TO_JSON(CacheStorageSize, cacheStorageSize_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
@@ -63,6 +64,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, CreateDBInstanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AINodeSpecInfos, AINodeSpecInfos_);
+      DARABONBA_PTR_FROM_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_FROM_JSON(BackupId, backupId_);
       DARABONBA_PTR_FROM_JSON(CacheStorageSize, cacheStorageSize_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
@@ -158,17 +160,17 @@ namespace Models
 
 
     protected:
-      // The tag key. The following limits apply:
+      // The tag key. Limits:
       // 
-      // - The tag key cannot be an empty string.
-      // - The tag key can be up to 128 characters in length.
-      // - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // - It cannot be an empty string.
+      // - It can be up to 128 characters in length.
+      // - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value. The following limits apply:
+      // The tag value. Limits:
       // 
-      // - The tag value can be an empty string.
-      // - The tag value can be up to 128 characters in length.
-      // - The tag value cannot start with `acs:`, and cannot contain `http://` or `https://`.
+      // - It can be an empty string.
+      // - It can be up to 128 characters in length.
+      // - It cannot start with `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -217,15 +219,16 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->AINodeSpecInfos_ == nullptr
-        && this->backupId_ == nullptr && this->cacheStorageSize_ == nullptr && this->clientToken_ == nullptr && this->createSampleData_ == nullptr && this->DBInstanceCategory_ == nullptr
-        && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceGroupCount_ == nullptr && this->DBInstanceMode_ == nullptr && this->deployMode_ == nullptr
-        && this->enableSSL_ == nullptr && this->encryptionKey_ == nullptr && this->encryptionType_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr
-        && this->idleTime_ == nullptr && this->instanceNetworkType_ == nullptr && this->instanceSpec_ == nullptr && this->masterAISpec_ == nullptr && this->masterCU_ == nullptr
-        && this->masterNodeNum_ == nullptr && this->ownerId_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->privateIpAddress_ == nullptr
-        && this->prodType_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityIPList_ == nullptr && this->segDiskPerformanceLevel_ == nullptr
-        && this->segNodeNum_ == nullptr && this->segStorageType_ == nullptr && this->serverlessMode_ == nullptr && this->serverlessResource_ == nullptr && this->srcDbInstanceName_ == nullptr
-        && this->standbyVSwitchId_ == nullptr && this->standbyZoneId_ == nullptr && this->storageSize_ == nullptr && this->storageType_ == nullptr && this->tag_ == nullptr
-        && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->vectorConfigurationStatus_ == nullptr && this->zoneId_ == nullptr; };
+        && this->autoRenew_ == nullptr && this->backupId_ == nullptr && this->cacheStorageSize_ == nullptr && this->clientToken_ == nullptr && this->createSampleData_ == nullptr
+        && this->DBInstanceCategory_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceGroupCount_ == nullptr && this->DBInstanceMode_ == nullptr
+        && this->deployMode_ == nullptr && this->enableSSL_ == nullptr && this->encryptionKey_ == nullptr && this->encryptionType_ == nullptr && this->engine_ == nullptr
+        && this->engineVersion_ == nullptr && this->idleTime_ == nullptr && this->instanceNetworkType_ == nullptr && this->instanceSpec_ == nullptr && this->masterAISpec_ == nullptr
+        && this->masterCU_ == nullptr && this->masterNodeNum_ == nullptr && this->ownerId_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr
+        && this->privateIpAddress_ == nullptr && this->prodType_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityIPList_ == nullptr
+        && this->segDiskPerformanceLevel_ == nullptr && this->segNodeNum_ == nullptr && this->segStorageType_ == nullptr && this->serverlessMode_ == nullptr && this->serverlessResource_ == nullptr
+        && this->srcDbInstanceName_ == nullptr && this->standbyVSwitchId_ == nullptr && this->standbyZoneId_ == nullptr && this->storageSize_ == nullptr && this->storageType_ == nullptr
+        && this->tag_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->vectorConfigurationStatus_ == nullptr
+        && this->zoneId_ == nullptr; };
     // AINodeSpecInfos Field Functions 
     bool hasAINodeSpecInfos() const { return this->AINodeSpecInfos_ != nullptr;};
     void deleteAINodeSpecInfos() { this->AINodeSpecInfos_ = nullptr;};
@@ -233,6 +236,13 @@ namespace Models
     inline vector<CreateDBInstanceRequest::AINodeSpecInfos> getAINodeSpecInfos() { DARABONBA_PTR_GET(AINodeSpecInfos_, vector<CreateDBInstanceRequest::AINodeSpecInfos>) };
     inline CreateDBInstanceRequest& setAINodeSpecInfos(const vector<CreateDBInstanceRequest::AINodeSpecInfos> & aINodeSpecInfos) { DARABONBA_PTR_SET_VALUE(AINodeSpecInfos_, aINodeSpecInfos) };
     inline CreateDBInstanceRequest& setAINodeSpecInfos(vector<CreateDBInstanceRequest::AINodeSpecInfos> && aINodeSpecInfos) { DARABONBA_PTR_SET_RVALUE(AINodeSpecInfos_, aINodeSpecInfos) };
+
+
+    // autoRenew Field Functions 
+    bool hasAutoRenew() const { return this->autoRenew_ != nullptr;};
+    void deleteAutoRenew() { this->autoRenew_ = nullptr;};
+    inline string getAutoRenew() const { DARABONBA_PTR_GET_DEFAULT(autoRenew_, "") };
+    inline CreateDBInstanceRequest& setAutoRenew(string autoRenew) { DARABONBA_PTR_SET_VALUE(autoRenew_, autoRenew) };
 
 
     // backupId Field Functions 
@@ -555,44 +565,51 @@ namespace Models
   protected:
     // The AI node specifications information.
     shared_ptr<vector<CreateDBInstanceRequest::AINodeSpecInfos>> AINodeSpecInfos_ {};
-    // The backup set ID.
+    // Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:
+    // - **true**
+    // - **false**
     // 
-    // > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the backup set IDs of all backup sets for the target instance.
+    // > - If you purchase the instance on a monthly basis, the auto-renewal epoch is one month.
+    // > - If you purchase the instance on a yearly basis, the auto-renewal epoch is one year.
+    shared_ptr<string> autoRenew_ {};
+    // The ID of the backup set.
+    // 
+    // > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets for the target instance.
     shared_ptr<string> backupId_ {};
-    // The Serverless cache storage size. Valid values: 800 to 102400. The step size is 32 GB. Unit: GB.
+    // The cache space for Serverless mode. Valid values: 800 to 102400. Step size: 32. Unit: GB.
     shared_ptr<string> cacheStorageSize_ {};
-    // The client token used for idempotence checks. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
+    // The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to load a sample dataset after the instance is created. Valid values:
+    // Specifies whether to load the sample dataset after the instance is created. Valid values:
     // 
-    // - **true**: Load a sample dataset.
-    // - **false**: Do not load a sample dataset.
+    // - **true**: Load the sample dataset.
+    // - **false**: Do not load the sample dataset.
     // 
-    // > If you do not specify this parameter, the default value is false.
+    // > If you do not specify this parameter, the default value false is used.
     shared_ptr<bool> createSampleData_ {};
     // The instance edition. Valid values:
     // 
-    // - **HighAvailability**: high-availability edition.
-    // - **Basic**: basic edition.
+    // - **HighAvailability**: High-availability Edition.
+    // - **Basic**: Basic Edition.
     // 
-    // > This parameter is required when you create a storage elastic mode instance.
+    // > This parameter is required when you create an instance in the elastic storage pattern.
     shared_ptr<string> DBInstanceCategory_ {};
-    // The instance specifications. For more information, see the supplementary description of the DBInstanceClass parameter.
+    // The instance type. For more information, see the supplementary description of the DBInstanceClass parameter.
     // 
-    // > This parameter is required when you create a storage reservation mode instance.
+    // > This parameter is required when you create an instance in reserved storage mode.
     shared_ptr<string> DBInstanceClass_ {};
     // The description of the instance.
     shared_ptr<string> DBInstanceDescription_ {};
     // The number of compute groups. Valid values: 2, 4, 8, 12, 16, 24, 32, 64, 96, and 128.
     // 
-    // > This parameter is required when you create a storage reservation mode instance.
+    // > This parameter is required when you create an instance in reserved storage mode.
     shared_ptr<string> DBInstanceGroupCount_ {};
     // The resource type of the instance. Valid values:
     // 
-    // - **StorageElastic**: storage elastic mode.
+    // - **StorageElastic**: elastic storage mode.
     // - **Serverless**: Serverless mode.
     // - **ServerlessPro**: Serverless Pro mode.
-    // - **Classic**: storage reservation mode.
+    // - **Classic**: reserved storage mode.
     // 
     // > This parameter is required.
     // 
@@ -603,21 +620,21 @@ namespace Models
     // - single: single-zone deployment.
     // 
     // > 
-    // > - If you do not specify this parameter, the default value is single-zone deployment.
-    // > - Currently, only single-zone deployment is supported.
+    // > - If you do not specify this parameter, the default value single is used.
+    // > - Only single-zone deployment is supported.
     shared_ptr<string> deployMode_ {};
-    // Indicates whether to enable Secure Sockets Layer (SSL) encryption. Valid values:
-    // - **true**: Enable SSL encryption.
-    // - **false** (default): Do not enable SSL encryption.
+    // Specifies whether to enable Secure Sockets Layer (SSL) encryption. Valid values:
+    // - **true**: enables Secure Sockets Layer (SSL) encryption.
+    // - **false**: disables Secure Sockets Layer (SSL) encryption. This is the default value.
     shared_ptr<bool> enableSSL_ {};
-    // The encryption key ID.
+    // The ID of the encryption key.
     // 
-    // > If the **EncryptionType** parameter is set to **CloudDisk**, specify the encryption key ID in the same region. Otherwise, leave this parameter empty.
+    // > If **EncryptionType** is set to **CloudDisk**, you must use this parameter to specify the ID of the encryption key in the same region. Otherwise, leave this parameter empty.
     shared_ptr<string> encryptionKey_ {};
     // The encryption type. Valid values:
     // 
-    // - **NULL**: Encryption is not enabled. This is the default value.
-    // - **CloudDisk**: Cloud disk encryption is enabled. Use the **EncryptionKey** parameter to specify the encryption key.
+    // - **NULL**: disables encryption. This is the default value.
+    // - **CloudDisk**: enables cloud disk encryption and specifies the key by using the **EncryptionKey** parameter.
     // 
     // > Cloud disk encryption cannot be disabled after it is enabled.
     shared_ptr<string> encryptionType_ {};
@@ -625,53 +642,53 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> engine_ {};
-    // The database engine version. Valid values:
-    // - **6.0**: version 6.0.
-    // - **7.0**: version 7.0.
+    // The DPI engine version. Valid values:
+    // - **6.0**: Version 6.0.
+    // - **7.0**: Version 7.0.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
-    // The idle release wait time. The instance transitions to an idle state after no service traffic is detected for the specified duration. Unit: seconds. Minimum value: 60. Default value: 600.
+    // The waiting duration before the instance is released due to idleness. After the instance has no service traffic for the specified duration, it enters the idle state. Unit: seconds. Minimum value: 60. Default value: 600.
     // 
-    // > This parameter is required only for Serverless instances in automatic scheduling mode.
+    // > This parameter is required only for instances in the Serverless auto-scheduling pattern.
     shared_ptr<int32_t> idleTime_ {};
     // The network type of the instance. Set the value to **VPC**.
     // 
-    // > - Only VPC is supported on the public cloud.
-    // > - If you do not specify this parameter, the default value is VPC.
+    // > - Only VPCs are supported in Alibaba Cloud public cloud.
+    // > - If you do not specify this parameter, the default value VPC is used.
     shared_ptr<string> instanceNetworkType_ {};
-    // The node specifications of compute nodes.
+    // The compute node specifications.
     // 
-    // Valid values for storage elastic mode (high-availability edition):
+    // Valid values for the High-availability Edition in the elastic storage pattern:
     // - **2C16G**
     // - **4C32G**
     // - **16C128G**
     // 
-    // Valid values for storage elastic mode (basic edition):
+    // Valid values for the Basic Edition in the elastic storage pattern:
     // - **2C8G**
     // - **4C16G**
     // - **8C32G**
     // - **16C64G**
     // 
-    // Valid values for Serverless mode:
+    // Valid values for the Serverless pattern:
     // - **4C16G**
     // - **8C32G**
     // 
-    // > This parameter is required when you create a storage elastic mode instance or a Serverless mode instance.
+    // > This parameter is required when you create an instance in the elastic storage pattern or Serverless pattern.
     shared_ptr<string> instanceSpec_ {};
-    // Specify this parameter if you want to change the master node to a MasterAI node.
+    // If you want to change the master node to a MasterAI node, specify this parameter.
     // > - This parameter and MasterCU cannot be specified at the same time.
-    // > - Only specific regions and zones support changing the master node to a MasterAI node.
-    // > - Only basic edition instances of AnalyticDB for PostgreSQL 7.0 support MasterAI nodes.
-    // > - You can view all valid values of this parameter on the specification change page for the master node.
+    // > - Changing the master node to a MasterAI node is supported only in specific regions and zones.
+    // > - MasterAI nodes are supported only for Basic Edition instances of AnalyticDB for PostgreSQL V7.0.
+    // > - You can query all possible values of this parameter on the buy page for changing the specifications of the master node.
     shared_ptr<string> masterAISpec_ {};
-    // The master resources. Valid values: 
-    // - 2 CU 
-    // - 4 CU 
-    // - 8 CU 
-    // - 16 CU 
-    // - 32 CU 
-    // > Master resources above 8 CU incur additional fees.
+    // The resources for the master node. Valid values: 
+    // - 2 CUs 
+    // - 4 CUs 
+    // - 8 CUs 
+    // - 16 CUs 
+    // - 32 CUs 
+    // > Master resources of more than 8 CUs incur fees.
     shared_ptr<int32_t> masterCU_ {};
     // **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
     shared_ptr<string> masterNodeNum_ {};
@@ -681,10 +698,10 @@ namespace Models
     // - **Postpaid**: pay-as-you-go.
     // - **Prepaid**: subscription.
     // 
-    // > - If you do not specify this parameter, the default value is pay-as-you-go.
-    // > - Discounts are available for subscription instances when you purchase them for one year or longer. Select a billing method based on your business requirements.
+    // > - If you do not specify this parameter, the default value Postpaid is used.
+    // > - In subscription mode, a discount is offered if you purchase resources for one year or longer. We recommend that you select a billing method based on your business requirements.
     shared_ptr<string> payType_ {};
-    // The unit of the subscription duration. Valid values:
+    // The unit of the subscription period. Valid values:
     // - **Month**: month.
     // - **Year**: year.
     // 
@@ -696,7 +713,7 @@ namespace Models
     // - **standard**: Standard Edition.
     // - **cost-effective**: Economy Edition.
     // 
-    // > If you do not specify this parameter, the default value is Standard Edition.
+    // > If you do not specify this parameter, the default value standard is used.
     shared_ptr<string> prodType_ {};
     // The region ID.
     // 
@@ -704,56 +721,56 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the enterprise resource group to which the instance belongs.
+    // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
     // The IP address whitelist.
     // 
     // A value of 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the [ModifySecurityIps](https://help.aliyun.com/document_detail/86928.html) operation to modify the IP address whitelist.
     shared_ptr<string> securityIPList_ {};
-    // The performance level (PL) of the ESSD cloud disk. Valid values:
+    // The performance level (PL) of the ESSD standard SSD. Valid values:
     // 
     // - **pl0**: PL0.
     // - **pl1**: PL1.
     // - **pl2**: PL2.
     // 
-    // > - This parameter takes effect only when the cloud disk storage type is ESSD cloud disk.
-    // > - If you do not specify this parameter, the default value is PL1.
+    // > - This parameter takes effect only when the disk storage type is set to ESSD standard SSD.
+    // > - If you do not specify this parameter, the default value PL1 is used.
     shared_ptr<string> segDiskPerformanceLevel_ {};
     // The number of compute nodes. Valid values:
     // 
-    // - Storage elastic mode (high-availability edition): 4 to 512. The value must be a multiple of 4.
-    // - Storage elastic mode (basic edition): 2 to 512. The value must be a multiple of 2.
-    // - Serverless mode: 2 to 512. The value must be a multiple of 2.
+    // - For High-availability Edition in elastic storage mode: 4 to 512. The value must be a multiple of 4.
+    // - For Basic Edition in elastic storage mode: 2 to 512. The value must be a multiple of 2.
+    // - For Serverless mode: 2 to 512. The value must be a multiple of 2.
     // 
-    // > This parameter is required when you create a storage elastic mode instance or a Serverless mode instance.
+    // > This parameter is required when you create an instance in elastic storage mode or Serverless mode.
     shared_ptr<string> segNodeNum_ {};
-    // The cloud disk storage type. Currently, only ESSD cloud disks are supported. Set the value to **cloud_essd**.
+    // The disk storage type. Only ESSD standard SSDs are supported. Set the value to **cloud_essd**.
     // 
-    // > This parameter is required when you create a storage elastic mode instance.
+    // > This parameter is required when you create an instance in the elastic storage pattern.
     shared_ptr<string> segStorageType_ {};
     // The mode of the Serverless instance. Valid values:
     // 
     // - **Manual**: manual scheduling. This is the default value.
-    // - **Auto**: automatic scheduling.
+    // - **Auto**: auto-scheduling.
     // 
-    // > - This parameter is required only for Serverless mode instances.
-    // > - The automatic scheduling mode for AnalyticDB for PostgreSQL Serverless is in invitational preview. To use this feature, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?product=rds) to apply for access.
+    // > - This parameter is required only for instances in Serverless mode.
+    // > - The Serverless auto-scheduling mode of AnalyticDB for PostgreSQL is in invitational preview. To use this mode, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?product=rds) to apply for the preview qualification.
     shared_ptr<string> serverlessMode_ {};
-    // The compute resource threshold. Valid values: 16 to 1024. The step size is 8. Unit: ACU.
+    // The threshold for compute resources. Valid values: 16 to 1024. Step size: 8. Unit: ACU.
     // 
-    // > This parameter is required only for Serverless instances in automatic scheduling mode.
+    // > This parameter is required only for instances in Serverless auto-scheduling mode.
     shared_ptr<int32_t> serverlessResource_ {};
-    // The ID of the source instance to clone.
+    // The ID of the source instance to be cloned.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in the target region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in the target region, including the instance IDs.
     shared_ptr<string> srcDbInstanceName_ {};
     // The vSwitch ID in the secondary zone.
     // 
     // > 
     // > - This parameter is required only for multi-zone deployment.
-    // > - The vSwitch must be in the same zone as the value specified by StandbyZoneId.
+    // > - The zone of the vSwitch in the secondary zone must be the same as the value of StandbyZoneId.
     shared_ptr<string> standbyVSwitchId_ {};
-    // The secondary zone ID.
+    // The ID of the secondary zone.
     // 
     // > 
     // > - This parameter is required only for multi-zone deployment.
@@ -762,34 +779,34 @@ namespace Models
     shared_ptr<string> standbyZoneId_ {};
     // The storage capacity. Unit: GB. Valid values: <props="china">50 to 8000<props="intl">50 to 6000.
     // 
-    // > This parameter is required when you create a storage elastic mode instance.
+    // > This parameter is required when you create an instance in elastic storage mode.
     shared_ptr<int64_t> storageSize_ {};
     // **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
     shared_ptr<string> storageType_ {};
     // The Nth tag. Valid values of N: 1 to 20.
     shared_ptr<vector<CreateDBInstanceRequest::Tag>> tag_ {};
-    // The subscription duration. Valid values:
-    // - If **Period** is set to **Month**, valid values are 1 to 9.
-    // - If **Period** is set to **Year**, valid values are 1 to 3.
+    // The subscription period. Valid values:
+    // - Valid values when **Period** is set to **Month**: 1 to 9.
+    // - Valid values when **Period** is set to **Year**: 1 to 3.
     // 
     // > This parameter is required when you create a subscription instance.
     shared_ptr<string> usedTime_ {};
     // The VPC ID.
     // 
     // > - **VPCId** is required.
-    // > - The VPC must be in the same region as the value specified by **RegionId**.
+    // > - The region of the **VPC** must be the same as the value of **RegionId**.
     shared_ptr<string> VPCId_ {};
     // The vSwitch ID.
     // 
-    // > - **vSwitchId** is required.
-    // > - The vSwitch must be in the same zone as the value specified by **ZoneId**.
+    // > - **VSwitchId** is required.
+    // > - The zone of the **vSwitch** must be the same as the value of **ZoneId**.
     shared_ptr<string> vSwitchId_ {};
-    // Specifies whether to enable vector engine optimization. Valid values:
-    // - **enabled**: Enable vector engine optimization.
-    // - **disabled** (default): Do not enable vector engine optimization.
+    // Specifies whether to enable vector DPI engine optimization. Valid values:
+    // - **enabled**: enables vector DPI engine optimization.
+    // - **disabled**: disables vector DPI engine optimization. This is the default value.
     // 
-    // > - For mainstream analytics, data warehousing, and real-time data warehouse scenarios, **do not enable** vector engine optimization.
-    // > - For scenarios that use the vector analysis engine for AIGC and AISearch, **enable** vector engine optimization.
+    // > - Disable vector DPI engine optimization for mainstream analytics, data warehousing, and real-time data warehousing scenarios.
+    // > - Enable vector DPI engine optimization if you use the vector analytics DPI engine for AIGC and vector retrieve scenarios.
     shared_ptr<string> vectorConfigurationStatus_ {};
     // The zone ID.
     // 

@@ -79,15 +79,15 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The error message.
     // 
-    // This parameter is returned only if the request fails.
+    // This parameter is returned only when the API operation fails.
     shared_ptr<string> errorMessage_ {};
     // The plan ID.
     shared_ptr<string> planId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // The execution status of the API operation.
     // 
-    // If the request was successful, **success** is returned. If the request failed, this parameter is not returned.
+    // If the execution is successful, **success** is returned. If the execution fails, this parameter is not returned.
     shared_ptr<string> status_ {};
   };
 

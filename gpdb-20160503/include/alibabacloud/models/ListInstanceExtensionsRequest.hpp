@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The instance ID.
     // 
-    // >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
@@ -94,17 +94,17 @@ namespace Models
     shared_ptr<string> extension_ {};
     // The installation status of the extension. Valid values:
     // 
-    // *   installed
-    // *   installing
-    // *   uninstalled
+    // - installed: Installed.
+    // - installing: Installing.
+    // - uninstalled: Uninstalled.
     shared_ptr<string> installStatus_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
     // 
-    // *   **30**
-    // *   **50**
-    // *   **100**
+    // - **30**
+    // - **50**
+    // - **100**
     // 
     // Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};

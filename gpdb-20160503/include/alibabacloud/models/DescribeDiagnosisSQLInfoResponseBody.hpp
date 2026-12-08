@@ -151,30 +151,30 @@ namespace Models
   protected:
     // The name of the database.
     shared_ptr<string> database_ {};
-    // The execution duration of the query. Unit: seconds.
+    // The total execution duration of the query, in seconds.
     shared_ptr<int32_t> duration_ {};
     // The maximum number of output rows.
     shared_ptr<string> maxOutputRows_ {};
     // The query ID.
     shared_ptr<string> queryID_ {};
-    // The information about the operator.
+    // The operator information.
     shared_ptr<string> queryPlan_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The SQL statement.
     shared_ptr<string> SQLStmt_ {};
-    // The ID of the session that contains the query.
+    // The ID of the session to which the query belongs.
     shared_ptr<string> sessionID_ {};
-    // The sequence of metrics.
+    // The sorting structure based on metrics.
     shared_ptr<string> sortedMetrics_ {};
-    // The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The start time of the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The execution state of the query. Valid values:
+    // The execution status of the SQL statement. Valid values:
     // 
-    // *   **running**
-    // *   **finished**
+    // - **running**: The SQL statement is being executed.
+    // - **finished**: The execution of the SQL statement is complete.
     shared_ptr<string> status_ {};
-    // The information about the execution plan.
+    // The query plan information.
     shared_ptr<string> textPlan_ {};
     // The username.
     shared_ptr<string> user_ {};

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The associated order ID.
+    // The ID of the associated order.
     shared_ptr<string> orderId_ {};
     // The Supabase instance ID.
     shared_ptr<string> projectId_ {};

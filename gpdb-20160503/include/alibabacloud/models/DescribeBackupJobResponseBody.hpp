@@ -96,27 +96,25 @@ namespace Models
   protected:
     // The backup set ID.
     // 
-    // >  You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets in the instance.
+    // > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets for the target instance.
     shared_ptr<string> backupId_ {};
-    // The backup job ID.
+    // The backup task ID.
     shared_ptr<string> backupJobId_ {};
     // The backup mode. Valid values:
-    // 
-    // *   **Automated**
-    // *   **Manual**
+    // * **Automated**: automatic backup
+    // * **Manual**: manual backup
     shared_ptr<string> backupMode_ {};
     // The backup status. Valid values:
-    // 
-    // *   **schedule**
-    // *   **check**
-    // *   **backup**
-    // *   **finish**
+    // * **schedule**: initializing
+    // * **check**: checking
+    // * **backup**: backing up
+    // * **finish**: completed
     shared_ptr<string> backupStatus_ {};
-    // The progress of the backup job.
+    // The progress percentage of the backup task.
     shared_ptr<string> process_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The time when the backup job started. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+    // The start time of the backup task in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> startTime_ {};
   };
 

@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The plug-in description.
+      // The description of the extension.
       shared_ptr<string> description_ {};
-      // The plug-in name.
+      // The name of the extension.
       shared_ptr<string> extensionName_ {};
-      // The plug-in status.
+      // The status of the extension.
       shared_ptr<string> status_ {};
     };
 
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The list of plug-ins.
+    // The list of extensions.
     shared_ptr<vector<ListDatabaseExtensionsResponseBody::Extensions>> extensions_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

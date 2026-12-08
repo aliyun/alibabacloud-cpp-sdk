@@ -353,8 +353,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The status. Valid values:
-    // - **success**: The request is successful.
-    // - **fail**: The request fails.
+    // - **success**: Successful.
+    // - **fail**: Failed.
     shared_ptr<string> status_ {};
     // The total number of hits for the search condition. This parameter is returned only when the Offset parameter in the request is not 0.
     shared_ptr<int32_t> total_ {};

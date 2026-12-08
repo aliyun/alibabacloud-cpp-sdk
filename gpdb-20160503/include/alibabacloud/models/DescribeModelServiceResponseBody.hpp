@@ -165,7 +165,7 @@ namespace Models
     shared_ptr<string> publicConnectUrl_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of IP addresses in the IP whitelist, separated by commas.
+    // The list of IP addresses in the IP whitelist group, separated by commas.
     shared_ptr<string> securityIpList_ {};
     // The model service status.
     shared_ptr<string> status_ {};

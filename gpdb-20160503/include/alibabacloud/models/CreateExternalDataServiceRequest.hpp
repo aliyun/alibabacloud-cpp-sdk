@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // Instance ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // Region ID, you can view available region IDs through the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) interface.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     shared_ptr<string> regionId_ {};
-    // Service description.
+    // The service description.
     shared_ptr<string> serviceDescription_ {};
-    // Service name.
+    // The service name.
     // 
     // This parameter is required.
     shared_ptr<string> serviceName_ {};
-    // Service specification (in CU), value:
+    // The service specifications in compute units (CUs). Valid values:
     // 
     // - 8
     // 

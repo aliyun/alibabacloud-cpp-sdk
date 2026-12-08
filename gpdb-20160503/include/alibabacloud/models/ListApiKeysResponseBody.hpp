@@ -105,7 +105,7 @@ namespace Models
 
 
       protected:
-        // The service IDs.
+        // The service ID.
         shared_ptr<string> serviceId_ {};
         // The service type.
         // 
@@ -162,7 +162,7 @@ namespace Models
 
 
     protected:
-      // The service IDs.
+      // The service ID.
       shared_ptr<vector<Items::AuthServices>> authServices_ {};
       // The creation time.
       shared_ptr<string> createTime_ {};
@@ -216,11 +216,11 @@ namespace Models
 
 
   protected:
-    // The list of items.
+    // The list of plans.
     shared_ptr<vector<ListApiKeysResponseBody::Items>> items_ {};
-    // The maximum number of records to return in this request.
+    // The maximum number of records to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next paging query.
+    // The start token for the next paging query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

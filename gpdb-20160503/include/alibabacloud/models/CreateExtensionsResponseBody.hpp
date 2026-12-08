@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The name of the extension that you want to install. Multiple extension names are separated with commas (,).
+    // The extensions to install. Separate multiple extensions with commas (,).
     shared_ptr<string> extensions_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

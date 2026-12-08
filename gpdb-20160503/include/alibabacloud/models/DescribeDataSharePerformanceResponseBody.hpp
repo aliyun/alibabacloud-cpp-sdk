@@ -112,7 +112,7 @@ namespace Models
 
 
         protected:
-          // The performance metric value.
+          // The value of the performance metric.
           shared_ptr<vector<string>> point_ {};
         };
 
@@ -137,7 +137,7 @@ namespace Models
       protected:
         // The name of the performance metric.
         shared_ptr<string> name_ {};
-        // The list of performance metric values, which consists of one or more values.
+        // The list of performance metric values. The list contains one or more values.
         shared_ptr<vector<Series::Values>> values_ {};
       };
 
@@ -169,7 +169,7 @@ namespace Models
     protected:
       // The name of the performance metric.
       shared_ptr<string> name_ {};
-      // The performance metric series.
+      // The series of the performance metric.
       shared_ptr<vector<PerformanceKeys::Series>> series_ {};
       // The unit of the performance metric.
       shared_ptr<string> unit_ {};

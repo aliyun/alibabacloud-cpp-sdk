@@ -66,15 +66,13 @@ namespace Models
 
 
   protected:
-    // The job ID, which is used to check the job status or cancel the job.
+    // The job ID, which is used to check the job status or cancel the job later.
     shared_ptr<string> jobId_ {};
     // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The creation status. Valid values:
-    // - success: The document was uploaded.
-    // - fail: The document failed to be uploaded.
+    // The creation status. Valid values: success: Successful. fail: Failed.
     shared_ptr<string> status_ {};
   };
 

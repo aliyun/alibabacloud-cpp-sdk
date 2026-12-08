@@ -128,11 +128,11 @@ namespace Models
 
 
     protected:
-      // This parameter can be set when RerankModel.Name is set to qwen3-rerank. You can add a custom sorting task description to guide the model to adopt different sorting strategies.
+      // You can set this parameter when RerankModel.Name is qwen3-rerank. It adds a description of the custom sorting task type to guide the model to adopt different sorting strategies.
       shared_ptr<string> instruct_ {};
       // The name of the reranking model. Valid values: qwen3-rerank and gte-rerank-v2.
       shared_ptr<string> name_ {};
-      // The metadata fields that participate in reranking. Separate multiple fields with commas (,). By default, only the document content (content) is used for reranking. The field names must be metadata defined in the collection.
+      // The metadata fields that participate in reranking. Separate multiple fields with commas (,). By default, only the document content (content) is used for reranking. The field names must be defined in the metadata of the collection.
       shared_ptr<string> rerankMetadataFields_ {};
     };
 
@@ -387,22 +387,22 @@ namespace Models
     // 
     // > The image file must have a file name extension. Supported image file name extensions: bmp, jpg, jpeg, png, and tiff.
     shared_ptr<Darabonba::IStream> fileUrlObject_ {};
-    // The filter conditions for the data to query, formatted as an SQL WHERE clause. This is an expression that returns a Boolean value (true or false). The conditions can be simple comparison operators such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), and less than or equal to (<=). They can also be more complex expressions combined with logical operators (AND, OR, NOT), or conditions using keywords such as IN, BETWEEN, and LIKE.
+    // The filter condition for the data to query, in the SQL WHERE clause format. It is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), or less than or equal to (<=). It can also be a more complex expression combined with logical operators (AND, OR, NOT), or a condition that uses keywords such as IN, BETWEEN, and LIKE.
     // 
     // > 
-    // > - For detailed syntax, refer to https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/
+    // > - For detailed syntax, refer to https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/.
     shared_ptr<string> filter_ {};
     // Specifies whether to enable knowledge graph enhancement. Default value: false.
     shared_ptr<bool> graphEnhance_ {};
     // The knowledge graph retrieval parameters.
     shared_ptr<QueryContentAdvanceRequest::GraphSearchArgs> graphSearchArgs_ {};
-    // The multi-channel recall algorithm. Default value: empty. If this parameter is empty, the scores of dense vectors and full text are directly compared, and sorting is performed.
+    // The multi-channel recall algorithm. Default value: empty. If empty, the scores of dense vectors and full text are directly compared and sorted.
     // 
     // Valid values:
     // 
-    // - RRF: Reciprocal Rank Fusion. A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.
-    // - Weight: Weighted sorting. Parameters are used to control the score weights of vectors and full text before sorting. For more information, see the HybridSearchArgs configuration.
-    // - Cascaded: Full-text retrieval is performed first, and then vector retrieval is performed based on the full-text retrieval results.
+    // - RRF: Reciprocal Rank Fusion. A parameter k is used to control the fusion effect. For details, see the HybridSearchArgs configuration.
+    // - Weight: Weighted sorting. Parameters are used to control the score weights of vectors and full text before sorting. For details, see the HybridSearchArgs configuration.
+    // - Cascaded: Full-text retrieval is performed first, followed by vector retrieval based on the full-text retrieval results.
     shared_ptr<string> hybridSearch_ {};
     // The algorithm parameters for multi-channel recall. RRF and Weight are supported. You can use HybridPathsSetting to specify the recall of dense vectors (dense), sparse vectors (sparse), and full-text retrieval (fulltext). If this value is empty, dense vectors (dense) and full-text retrieval (fulltext) are recalled by default.
     // 
@@ -419,8 +419,8 @@ namespace Models
     // ```
     // 
     // - Weight: 
-    //    - Dual-channel recall (HybridPathsSetting is not specified, and only alpha is specified):
-    //       - Formula: alpha * dense_score + (1-alpha) * fulltext_score. The alpha parameter indicates the score weights of dense vectors and full-text retrieval. Valid values: 0 to 1. A value of 0 indicates full-text retrieval only, and a value of 1 indicates dense vectors only:
+    //    - Dual-channel recall (HybridPathsSetting is not specified, only alpha is specified):
+    //       - Calculation formula: alpha * dense_score + (1-alpha) * fulltext_score. The alpha parameter indicates the score weight of dense vectors and full text. Valid values: 0 to 1. A value of 0 indicates full text only, and a value of 1 indicates dense vectors only. Format:
     // ```
     // { 
     //    "Weight": {
@@ -429,7 +429,7 @@ namespace Models
     // }
     // ```
     //   - Three-channel recall pattern:
-    //      - Formula: normalized_dense * dense_score + normalized_sparse * sparse_score + normalized_fulltext * fulltext_score. The dense, sparse, and fulltext parameters represent the weights of dense vectors, sparse vectors, and full-text retrieval, respectively. Valid values: greater than or equal to 0. The system automatically performs normalization on the weights to 0 to 1 (that is, normalized_x = x / (dense + sparse + fulltext)).
+    //      - Calculation formula: normalized_dense * dense_score + normalized_sparse * sparse_score + normalized_fulltext * fulltext_score. The dense, sparse, and fulltext parameters represent the weights of dense vectors, sparse vectors, and full-text retrieval, respectively. Valid values: greater than or equal to 0. The system automatically performs normalization to scale the weights to 0 to 1 (that is, normalized_x = x / (dense + sparse + fulltext)). Format:
     // ```
     // {
     //   "HybridPathsSetting": {
@@ -451,7 +451,7 @@ namespace Models
     // > - **false**: Vectors are not returned.
     // > - **true**: Vectors are returned.
     shared_ptr<bool> includeVector_ {};
-    // The similarity algorithm used during retrieval. If this value is empty, the algorithm specified when the knowledge base is created is used. You do not need to set this parameter unless you have special requirements.
+    // The similarity algorithm used during retrieval. If this value is empty, the algorithm specified when the knowledge base is created is used. Do not set this parameter unless necessary.
     // 
     // > Valid values:
     // > - **l2**: Euclidean distance.
@@ -462,18 +462,18 @@ namespace Models
     // 
     // > You can call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation to create a namespace and call the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation to view the namespace list.
     shared_ptr<string> namespace_ {};
-    // The password of the namespace.
+    // The password for the namespace.
     // 
     // > This value is specified when you call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation.
     // 
     // This parameter is required.
     shared_ptr<string> namespacePassword_ {};
-    // The offset used for a paged query.
+    // The offset used for paging in a paged query.
     shared_ptr<int32_t> offset_ {};
-    // The field based on which sorting is performed. Default value: empty. The field must belong to the metadata or be a default field in the table, such as id. Supported formats: a single field, such as chunk_id; multiple fields separated by commas (,), such as block_id, chunk_id; and reverse order, such as block_id DESC, chunk_id DESC.
+    // The field used for sorting. Default value: empty. The field must belong to the metadata or be a default field in the table, such as id. Supported formats include a single field such as chunk_id, multiple fields separated by commas (,) such as block_id, chunk_id, and reverse order such as block_id DESC, chunk_id DESC.
     shared_ptr<string> orderBy_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The recall window. When this value is not empty, the context of the retrieval results is additionally returned. The format is an array of two elements: List<A, B>, where -10 <= A <= 0 and 0 <= B <= 10.
+    // The recall window. When this value is not empty, the context of the retrieval results is additionally returned. The format is an array of two elements: List<A, B>, where -10<=A<=0 and 0<=B<=10.
     // > - Use this parameter when documents are split into excessively small chunks and retrieval may lose context information.
     // > - Reranking takes precedence over windowing. That is, reranking is performed before windowing.
     shared_ptr<vector<int32_t>> recallWindow_ {};
@@ -482,8 +482,8 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The reranking factor. When this value is not empty, the vector retrieval results are reranked. Valid values: 1 < RerankFactor <= 5.
-    // > - When document chunks are sparse, reranking is slow.
-    // > - The number of reranked results (TopK × Factor, rounded up) should not exceed 50.
+    // > - When document chunks are sparse, the reranking efficiency is low.
+    // > - The number of reranked results (TopK × Factor, rounded up) must not exceed 50.
     shared_ptr<double> rerankFactor_ {};
     // The reranking model parameters.
     shared_ptr<QueryContentAdvanceRequest::RerankModel> rerankModel_ {};
@@ -492,11 +492,11 @@ namespace Models
     // The validity period of the returned image URL.
     // 
     // > Valid values:
-    // > - The unit can be seconds (s) or days (d). For example, 300s indicates a validity period of 300 seconds, and 60d indicates a validity period of 60 days.
+    // > - Seconds (s) and days (d) are supported. For example, 300s indicates a validity period of 300 seconds, and 60d indicates a validity period of 60 days.
     // > - Valid values: 60s to 365d.
     // > - Default value: 7200s, which is 2 hours.
     shared_ptr<string> urlExpiration_ {};
-    // **[Deprecated]** Specifies whether to use full-text retrieval (dual-channel recall). Default value: false, which indicates that only vector retrieval is used.
+    // **[Deprecated]** Specifies whether to use full-text retrieval (dual-channel recall). Default value: false. Only vector retrieval is used.
     shared_ptr<bool> useFullTextRetrieval_ {};
   };
 

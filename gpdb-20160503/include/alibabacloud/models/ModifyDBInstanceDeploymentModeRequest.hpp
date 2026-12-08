@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The instance ID.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
@@ -78,13 +78,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> deployMode_ {};
-    // The vSwitch ID in the secondary zone.
+    // The vSwitch ID of the secondary zone.
     // 
     // > 
     // > - This parameter is required only for multi-zone deployment.
-    // > - The zone of the vSwitch specified by this parameter must be the same as the zone specified by StandbyZoneId.
+    // > - The zone of the vSwitch in the secondary zone must match the StandbyZoneId.
     shared_ptr<string> standbyVSwitchId_ {};
-    // The secondary zone ID.
+    // The ID of the secondary zone.
     // 
     // > 
     // > - This parameter is required only for multi-zone deployment.

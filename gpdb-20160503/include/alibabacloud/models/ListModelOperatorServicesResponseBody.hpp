@@ -78,14 +78,15 @@ namespace Models
     protected:
       // The service ID.
       shared_ptr<string> serviceId_ {};
-      // The status of the model operator service. Valid values:
-      // - active: Normal.
+      // The lifecycle status of the model operator service. The return value from the server is retained. Valid values:
+      // 
+      // - active: Running.
       // - locking: Locking.
       // - locked: Locked.
       // - unlocking: Unlocking.
-      // - deleting: Releasing.
+      // - deleting: Deleting. The underlying resources are still being asynchronously cleaned up.
       // 
-      // This status indicates the processing status of the control plane and does not mean that data plane propagation of the MO gateway is complete.
+      // This field indicates the service status, which differs from the Creating, Running, Locked, and Deleting statuses of an API key. A transitional status does not indicate that the operation is complete. After a service is deleted, it no longer appears in the list.
       shared_ptr<string> status_ {};
     };
 
@@ -129,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries on the current page.
     shared_ptr<int32_t> pageRecordCount_ {};

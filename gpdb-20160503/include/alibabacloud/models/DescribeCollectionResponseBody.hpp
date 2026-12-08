@@ -156,18 +156,18 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The vector dimensions.
     shared_ptr<int32_t> dimension_ {};
-    // The full-text index fields. Separate multiple fields with commas (,).
+    // The fields used for full-text retrieval. Multiple fields are separated by commas (,).
     shared_ptr<string> fullTextRetrievalFields_ {};
     // The detailed information returned by the API operation.
     shared_ptr<string> message_ {};
     // The metadata of the vector data, which is a JSON string in MAP format. The key represents the field name, and the value represents the data type.
-    // >Warning: The id, vector, and to_tsvector fields are reserved and cannot be used.</warning>
+    // >Warning: The id, vector, and to_tsvector fields are reserved and cannot be used.
     shared_ptr<map<string, string>> metadata_ {};
     // The distance metrics.
     shared_ptr<string> metrics_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The tokenizer used for full-text index.
+    // The tokenizer used for full-text retrieval.
     shared_ptr<string> parser_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
@@ -176,10 +176,10 @@ namespace Models
     // The method used to build indexes for sparse vectors.
     shared_ptr<string> sparseVectorMetrics_ {};
     // The execution status of the API operation. Valid values:
-    // - **success**: The execution is successful.
-    // - **fail**: The execution fails.
+    // - **success**: The execution succeeded.
+    // - **fail**: The execution failed.
     shared_ptr<string> status_ {};
-    // Specifies whether sparse vectors are supported.
+    // Indicates whether sparse vectors are supported.
     shared_ptr<bool> supportSparse_ {};
   };
 

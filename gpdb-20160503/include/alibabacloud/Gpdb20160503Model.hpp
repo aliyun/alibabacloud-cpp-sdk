@@ -108,6 +108,9 @@
 #include <alibabacloud/models/CreateModelOperatorApiKeyRequest.hpp>
 #include <alibabacloud/models/CreateModelOperatorApiKeyResponseBody.hpp>
 #include <alibabacloud/models/CreateModelOperatorApiKeyResponse.hpp>
+#include <alibabacloud/models/CreateModelOperatorServiceRequest.hpp>
+#include <alibabacloud/models/CreateModelOperatorServiceResponseBody.hpp>
+#include <alibabacloud/models/CreateModelOperatorServiceResponse.hpp>
 #include <alibabacloud/models/CreateModelServiceRequest.hpp>
 #include <alibabacloud/models/CreateModelServiceShrinkRequest.hpp>
 #include <alibabacloud/models/CreateModelServiceResponseBody.hpp>
@@ -219,6 +222,12 @@
 #include <alibabacloud/models/DeleteJDBCDataSourceRequest.hpp>
 #include <alibabacloud/models/DeleteJDBCDataSourceResponseBody.hpp>
 #include <alibabacloud/models/DeleteJDBCDataSourceResponse.hpp>
+#include <alibabacloud/models/DeleteModelOperatorApiKeyRequest.hpp>
+#include <alibabacloud/models/DeleteModelOperatorApiKeyResponseBody.hpp>
+#include <alibabacloud/models/DeleteModelOperatorApiKeyResponse.hpp>
+#include <alibabacloud/models/DeleteModelOperatorServiceRequest.hpp>
+#include <alibabacloud/models/DeleteModelOperatorServiceResponseBody.hpp>
+#include <alibabacloud/models/DeleteModelOperatorServiceResponse.hpp>
 #include <alibabacloud/models/DeleteModelServiceRequest.hpp>
 #include <alibabacloud/models/DeleteModelServiceResponseBody.hpp>
 #include <alibabacloud/models/DeleteModelServiceResponse.hpp>

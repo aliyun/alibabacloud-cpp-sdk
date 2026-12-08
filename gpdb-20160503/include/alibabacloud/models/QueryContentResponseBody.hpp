@@ -761,10 +761,10 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status. Valid values:
     // 
-    // - **success**: Successful.
-    // - **fail**: Failed.
+    // - **success**: Success.
+    // - **fail**: Failure.
     shared_ptr<string> status_ {};
-    // The resource usage of the current query.
+    // The resource usage of this query.
     shared_ptr<QueryContentResponseBody::Usage> usage_ {};
     shared_ptr<QueryContentResponseBody::WindowMatches> windowMatches_ {};
   };

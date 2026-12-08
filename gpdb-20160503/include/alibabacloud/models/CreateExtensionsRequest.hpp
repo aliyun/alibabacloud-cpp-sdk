@@ -68,21 +68,21 @@ namespace Models
   protected:
     // The instance ID.
     // 
-    // >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The name of the database.
+    // The name of the database in the instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBNames_ {};
-    // The name of the extension that you want to install. Separate multiple extension names with commas (,).
+    // The extensions to install. Separate multiple extensions with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> extensions_ {};
     // The region ID.
     // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
     shared_ptr<string> regionId_ {};
   };
 

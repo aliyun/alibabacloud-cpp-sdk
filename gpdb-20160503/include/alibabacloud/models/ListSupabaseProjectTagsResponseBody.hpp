@@ -130,7 +130,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The details.
+    // The tag resource details.
     shared_ptr<vector<ListSupabaseProjectTagsResponseBody::TagResources>> tagResources_ {};
   };
 

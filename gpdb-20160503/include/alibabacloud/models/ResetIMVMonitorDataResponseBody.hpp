@@ -48,12 +48,12 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The execution status of the API operation. Valid values:
     // 
-    // - **false**: Execution failed.
-    // - **true**: Execution succeeded.
+    // - **false**: The execution failed.
+    // - **true**: The execution succeeded.
     shared_ptr<bool> status_ {};
   };
 

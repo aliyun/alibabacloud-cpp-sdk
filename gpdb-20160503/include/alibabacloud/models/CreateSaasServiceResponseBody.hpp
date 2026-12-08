@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The order ID.
+    // The ID of the order.
     shared_ptr<string> orderId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The service ID.
+    // The ID of the service.
     shared_ptr<string> serviceId_ {};
   };
 

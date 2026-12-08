@@ -73,8 +73,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The status. Valid values:
-    // - **success**: Success.
-    // - **fail**: Failure.
+    // - **success**: The operation is successful.
+    // - **fail**: The operation failed.
     shared_ptr<string> status_ {};
   };
 

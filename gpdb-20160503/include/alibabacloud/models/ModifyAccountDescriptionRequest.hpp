@@ -66,22 +66,22 @@ namespace Models
 
 
   protected:
-    // The new description of the database account.
+    // The modified account description. The description must meet the following requirements:
     // 
-    // *   The description must start with a letter.
-    // *   The description cannot start with `http://` or `https://`.
-    // *   The description can contain letters, underscores (_), hyphens (-), and digits.
-    // *   The description must be 2 to 256 characters in length.
+    // - It must start with a letter or a Chinese character.
+    // - It cannot start with `http://` or `https://`.
+    // - It can contain letters, Chinese characters, underscores (_), hyphens (-), and digits.
+    // - It must be 2 to 256 characters in length.
     shared_ptr<string> accountDescription_ {};
     // The name of the database account.
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // Idempotence check. For more information, see [How to Ensure Idempotence](https://help.aliyun.com/document_detail/327176.html).
+    // The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
     shared_ptr<string> clientToken_ {};
-    // The instance ID.
+    // Instance ID of the instance.
     // 
-    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances within a region.
+    // > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query instance IDs of all AnalyticDB for PostgreSQL instances in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether a service-linked role (SLR) is created.
+    // Indicates whether the service-linked role (SLR) is created.
     shared_ptr<string> hasServiceLinkedRole_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

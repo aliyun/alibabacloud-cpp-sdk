@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The branch ID to which the snapshot belongs.
+    // The ID of the branch to which the snapshot belongs.
     shared_ptr<string> branchId_ {};
-    // The LSN for the snapshot. You must specify either this parameter or SnapshotTimestamp. If this parameter is specified, the snapshot is created based on the specified LSN.
+    // The log sequence number (LSN) for the snapshot. You must specify either this parameter or SnapshotTimestamp. If specified, the snapshot is created based on this LSN.
     shared_ptr<string> lsn_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The actual point in time corresponding to the created snapshot.
+    // The actual point in time when the snapshot was created.
     shared_ptr<string> timestamp_ {};
   };
 

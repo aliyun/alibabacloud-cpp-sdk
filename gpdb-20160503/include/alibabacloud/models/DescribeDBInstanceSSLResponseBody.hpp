@@ -84,15 +84,18 @@ namespace Models
 
 
   protected:
-    // The name of the SSL certificate.
+    // The SSL certificate information.
     shared_ptr<string> certCommonName_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The name of the instance.
+    // The instance name.
     shared_ptr<string> DBInstanceName_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether SSL encryption is enabled.
+    // Indicates whether Secure Sockets Layer (SSL) encryption is enabled. Valid values:
+    // 
+    // - **true**: SSL encryption is enabled.
+    // - **false**: SSL encryption is disabled.
     shared_ptr<bool> SSLEnabled_ {};
     // The expiration time of the SSL certificate.
     shared_ptr<string> SSLExpiredTime_ {};

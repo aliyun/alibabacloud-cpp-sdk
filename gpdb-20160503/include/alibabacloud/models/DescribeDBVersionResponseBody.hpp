@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The recommended upgrade version in the format of "major version,minor version" (separated by a comma). The first value is the target version for major engine version upgrade, and the second value is the target version for minor engine version update.
+    // The recommended upgrade version in the format of "major version,minor version" (separated by a comma). The former is the target major major engine version upgrade, and the latter is the target minor major engine version upgrade.
     shared_ptr<string> versionSuggestion_ {};
   };
 

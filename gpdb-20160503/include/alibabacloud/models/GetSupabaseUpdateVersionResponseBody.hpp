@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The latest available upgrade version.
+    // The latest version available for upgrade.
     shared_ptr<string> latestVersion_ {};
     // The Supabase project ID.
     shared_ptr<string> projectId_ {};
