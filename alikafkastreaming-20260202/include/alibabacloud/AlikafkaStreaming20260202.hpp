@@ -355,9 +355,9 @@ namespace AlikafkaStreaming20260202
       Models::RestartComputeJobResponse restartComputeJob(const Models::RestartComputeJobRequest &request);
 
       /**
-       * @summary Configures the network and deploys a compute instance in the pending deployment state.
+       * @summary Configures the network and initiates deployment for a compute instance in the pending deployment state.
        *
-       * @description Configures the network and deploys a compute instance in the pending deployment state.
+       * @description Configures the network and initiates deployment for a compute instance in the pending deployment state.
        * - API version: 2026-02-02
        * - Action: StartComputeInstance
        *
@@ -368,9 +368,9 @@ namespace AlikafkaStreaming20260202
       Models::StartComputeInstanceResponse startComputeInstanceWithOptions(const Models::StartComputeInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures the network and deploys a compute instance in the pending deployment state.
+       * @summary Configures the network and initiates deployment for a compute instance in the pending deployment state.
        *
-       * @description Configures the network and deploys a compute instance in the pending deployment state.
+       * @description Configures the network and initiates deployment for a compute instance in the pending deployment state.
        * - API version: 2026-02-02
        * - Action: StartComputeInstance
        *
@@ -432,10 +432,10 @@ namespace AlikafkaStreaming20260202
       Models::StopComputeInstanceResponse stopComputeInstance(const Models::StopComputeInstanceRequest &request);
 
       /**
-       * @summary Stops a compute job in a specified region and instance.
+       * @summary Stops a computing job in a specified region and instance.
        *
        * @description ## Request description
-       * - This operation stops the production or debug runtime instance of a specified compute job.
+       * - This operation stops the production or debug running instance of a specified computing job.
        * - A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.
        *
        * @param request StopComputeJobRequest
@@ -445,10 +445,10 @@ namespace AlikafkaStreaming20260202
       Models::StopComputeJobResponse stopComputeJobWithOptions(const Models::StopComputeJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops a compute job in a specified region and instance.
+       * @summary Stops a computing job in a specified region and instance.
        *
        * @description ## Request description
-       * - This operation stops the production or debug runtime instance of a specified compute job.
+       * - This operation stops the production or debug running instance of a specified computing job.
        * - A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.
        *
        * @param request StopComputeJobRequest
@@ -509,10 +509,10 @@ namespace AlikafkaStreaming20260202
       Models::UpdateComputeJobResponse updateComputeJob(const Models::UpdateComputeJobRequest &request);
 
       /**
-       * @summary Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+       * @summary Modifies the CU limit and reserved CUs of a specified computing job.
        *
        * @description ## Request description
-       * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+       * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
        *
        * @param request UpdateComputeJobCuRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -521,10 +521,10 @@ namespace AlikafkaStreaming20260202
       Models::UpdateComputeJobCuResponse updateComputeJobCuWithOptions(const Models::UpdateComputeJobCuRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+       * @summary Modifies the CU limit and reserved CUs of a specified computing job.
        *
        * @description ## Request description
-       * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+       * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
        *
        * @param request UpdateComputeJobCuRequest
        * @return UpdateComputeJobCuResponse

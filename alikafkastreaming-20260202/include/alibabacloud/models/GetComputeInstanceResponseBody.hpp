@@ -49,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+        DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
         DARABONBA_PTR_TO_JSON(ServiceStatus, serviceStatus_);
         DARABONBA_PTR_TO_JSON(TotalJobs, totalJobs_);
         DARABONBA_PTR_TO_JSON(TotalRunningJobs, totalRunningJobs_);
@@ -66,6 +67,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+        DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
         DARABONBA_PTR_FROM_JSON(ServiceStatus, serviceStatus_);
         DARABONBA_PTR_FROM_JSON(TotalJobs, totalJobs_);
         DARABONBA_PTR_FROM_JSON(TotalRunningJobs, totalRunningJobs_);
@@ -85,8 +87,8 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->createTime_ == nullptr && this->cuLimitSum_ == nullptr && this->cuReservedSum_ == nullptr && this->cuUsedSum_ == nullptr && this->expireTime_ == nullptr
-        && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->serviceStatus_ == nullptr
-        && this->totalJobs_ == nullptr && this->totalRunningJobs_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+        && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroupId_ == nullptr
+        && this->serviceStatus_ == nullptr && this->totalJobs_ == nullptr && this->totalRunningJobs_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
       // chargeType Field Functions 
       bool hasChargeType() const { return this->chargeType_ != nullptr;};
       void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -157,6 +159,13 @@ namespace Models
       inline Data& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
 
 
+      // securityGroupId Field Functions 
+      bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+      void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+      inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+      inline Data& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
+
+
       // serviceStatus Field Functions 
       bool hasServiceStatus() const { return this->serviceStatus_ != nullptr;};
       void deleteServiceStatus() { this->serviceStatus_ = nullptr;};
@@ -219,6 +228,8 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
+      // The ID of the security group configured during the deployment of the stream compute instance.
+      shared_ptr<string> securityGroupId_ {};
       // The service status of the instance.
       shared_ptr<string> serviceStatus_ {};
       // The total number of jobs.
@@ -266,7 +277,7 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<int64_t> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<GetComputeInstanceResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

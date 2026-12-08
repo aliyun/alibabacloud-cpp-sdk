@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(JobName, jobName_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(StopStrategy, stopStrategy_);
     };
     friend void from_json(const Darabonba::Json& j, StopComputeJobRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(JobName, jobName_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(StopStrategy, stopStrategy_);
     };
     StopComputeJobRequest() = default ;
     StopComputeJobRequest(const StopComputeJobRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->jobName_ == nullptr && this->regionId_ == nullptr; };
+        && this->jobName_ == nullptr && this->regionId_ == nullptr && this->stopStrategy_ == nullptr; };
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -56,12 +58,19 @@ namespace Models
     inline StopComputeJobRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // stopStrategy Field Functions 
+    bool hasStopStrategy() const { return this->stopStrategy_ != nullptr;};
+    void deleteStopStrategy() { this->stopStrategy_ = nullptr;};
+    inline string getStopStrategy() const { DARABONBA_PTR_GET_DEFAULT(stopStrategy_, "") };
+    inline StopComputeJobRequest& setStopStrategy(string stopStrategy) { DARABONBA_PTR_SET_VALUE(stopStrategy_, stopStrategy) };
+
+
   protected:
-    // The ID of the compute instance, excluding the region name.
+    // The ID of the computing instance, excluding the region name.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The name of the compute job.
+    // The name of the computing job.
     // 
     // This parameter is required.
     shared_ptr<string> jobName_ {};
@@ -69,6 +78,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The job stop strategy. Default value: `CANCEL` if omitted.
+    // 
+    // - `CANCEL`: Stops the job directly and skips the current savepoint.
+    // - `STOP_WITH_SAVEPOINT`: Creates a savepoint and then stops the job.
+    // - `STOP_WITH_DRAIN`: Stops the job in drain mode and creates a savepoint, triggering the output of event time windows.
+    // 
+    // Strategies with savepoints apply only to running production jobs.
+    shared_ptr<string> stopStrategy_ {};
   };
 
   } // namespace Models

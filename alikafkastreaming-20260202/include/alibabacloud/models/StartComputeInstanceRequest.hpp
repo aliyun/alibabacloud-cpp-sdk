@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(SecurityGroup, securityGroup_);
       DARABONBA_PTR_TO_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
     };
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(SecurityGroup, securityGroup_);
       DARABONBA_PTR_FROM_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
     };
@@ -39,7 +41,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->instanceName_ == nullptr && this->regionId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+        && this->instanceName_ == nullptr && this->regionId_ == nullptr && this->securityGroup_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -61,6 +63,13 @@ namespace Models
     inline StartComputeInstanceRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // securityGroup Field Functions 
+    bool hasSecurityGroup() const { return this->securityGroup_ != nullptr;};
+    void deleteSecurityGroup() { this->securityGroup_ = nullptr;};
+    inline string getSecurityGroup() const { DARABONBA_PTR_GET_DEFAULT(securityGroup_, "") };
+    inline StartComputeInstanceRequest& setSecurityGroup(string securityGroup) { DARABONBA_PTR_SET_VALUE(securityGroup_, securityGroup) };
+
+
     // vSwitchIds Field Functions 
     bool hasVSwitchIds() const { return this->vSwitchIds_ != nullptr;};
     void deleteVSwitchIds() { this->vSwitchIds_ = nullptr;};
@@ -78,7 +87,7 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -88,6 +97,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.
+    shared_ptr<string> securityGroup_ {};
     // The list of vSwitch IDs.
     // 
     // This parameter is required.

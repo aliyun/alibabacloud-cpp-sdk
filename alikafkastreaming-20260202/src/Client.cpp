@@ -907,9 +907,9 @@ RestartComputeJobResponse Client::restartComputeJob(const RestartComputeJobReque
 }
 
 /**
- * @summary Configures the network and deploys a compute instance in the pending deployment state.
+ * @summary Configures the network and initiates deployment for a compute instance in the pending deployment state.
  *
- * @description Configures the network and deploys a compute instance in the pending deployment state.
+ * @description Configures the network and initiates deployment for a compute instance in the pending deployment state.
  * - API version: 2026-02-02
  * - Action: StartComputeInstance
  *
@@ -938,6 +938,10 @@ StartComputeInstanceResponse Client::startComputeInstanceWithOptions(const Start
     query["RegionId"] = request.getRegionId();
   }
 
+  if (!!request.hasSecurityGroup()) {
+    query["SecurityGroup"] = request.getSecurityGroup();
+  }
+
   if (!!request.hasVSwitchIdsShrink()) {
     query["VSwitchIds"] = request.getVSwitchIdsShrink();
   }
@@ -964,9 +968,9 @@ StartComputeInstanceResponse Client::startComputeInstanceWithOptions(const Start
 }
 
 /**
- * @summary Configures the network and deploys a compute instance in the pending deployment state.
+ * @summary Configures the network and initiates deployment for a compute instance in the pending deployment state.
  *
- * @description Configures the network and deploys a compute instance in the pending deployment state.
+ * @description Configures the network and initiates deployment for a compute instance in the pending deployment state.
  * - API version: 2026-02-02
  * - Action: StartComputeInstance
  *
@@ -1109,10 +1113,10 @@ StopComputeInstanceResponse Client::stopComputeInstance(const StopComputeInstanc
 }
 
 /**
- * @summary Stops a compute job in a specified region and instance.
+ * @summary Stops a computing job in a specified region and instance.
  *
  * @description ## Request description
- * - This operation stops the production or debug runtime instance of a specified compute job.
+ * - This operation stops the production or debug running instance of a specified computing job.
  * - A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.
  *
  * @param request StopComputeJobRequest
@@ -1134,6 +1138,10 @@ StopComputeJobResponse Client::stopComputeJobWithOptions(const StopComputeJobReq
     query["RegionId"] = request.getRegionId();
   }
 
+  if (!!request.hasStopStrategy()) {
+    query["StopStrategy"] = request.getStopStrategy();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -1152,10 +1160,10 @@ StopComputeJobResponse Client::stopComputeJobWithOptions(const StopComputeJobReq
 }
 
 /**
- * @summary Stops a compute job in a specified region and instance.
+ * @summary Stops a computing job in a specified region and instance.
  *
  * @description ## Request description
- * - This operation stops the production or debug runtime instance of a specified compute job.
+ * - This operation stops the production or debug running instance of a specified computing job.
  * - A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.
  *
  * @param request StopComputeJobRequest
@@ -1289,10 +1297,10 @@ UpdateComputeJobResponse Client::updateComputeJob(const UpdateComputeJobRequest 
 }
 
 /**
- * @summary Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+ * @summary Modifies the CU limit and reserved CUs of a specified computing job.
  *
  * @description ## Request description
- * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+ * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
  *
  * @param request UpdateComputeJobCuRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1339,10 +1347,10 @@ UpdateComputeJobCuResponse Client::updateComputeJobCuWithOptions(const UpdateCom
 }
 
 /**
- * @summary Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+ * @summary Modifies the CU limit and reserved CUs of a specified computing job.
  *
  * @description ## Request description
- * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+ * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
  *
  * @param request UpdateComputeJobCuRequest
  * @return UpdateComputeJobCuResponse

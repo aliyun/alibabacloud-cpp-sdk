@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // **The CU limit for the job.**
+    // **The CU limit of the job.**
     // 
     // This parameter is required.
     shared_ptr<double> cuLimit_ {};
-    // **The reserved CUs for the job.**
+    // **The reserved CUs of the job.**
     // 
-    // > The number of reserved CUs must not exceed the CU limit.
+    // > The reserved CUs must not exceed the CU limit.
     // 
     // This parameter is required.
     shared_ptr<double> cuReserved_ {};
-    // **The compute instance ID.**
+    // **The computing instance ID.**
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // **The name of the compute job.**
+    // **The name of the computing job.**
     // 
     // This parameter is required.
     shared_ptr<string> jobName_ {};
