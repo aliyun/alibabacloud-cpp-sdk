@@ -13,9 +13,11 @@ namespace Models
   class GetSessionContentRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetSessionContentRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(env, env_);
       DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
     };
     friend void from_json(const Darabonba::Json& j, GetSessionContentRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(env, env_);
       DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
     };
     GetSessionContentRequest() = default ;
@@ -29,7 +31,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->sessionId_ == nullptr; };
+    virtual bool empty() const override { return this->env_ == nullptr
+        && this->sessionId_ == nullptr; };
+    // env Field Functions 
+    bool hasEnv() const { return this->env_ != nullptr;};
+    void deleteEnv() { this->env_ = nullptr;};
+    inline string getEnv() const { DARABONBA_PTR_GET_DEFAULT(env_, "") };
+    inline GetSessionContentRequest& setEnv(string env) { DARABONBA_PTR_SET_VALUE(env_, env) };
+
+
     // sessionId Field Functions 
     bool hasSessionId() const { return this->sessionId_ != nullptr;};
     void deleteSessionId() { this->sessionId_ = nullptr;};
@@ -38,6 +48,8 @@ namespace Models
 
 
   protected:
+    // The name of the dedicated environment for the agent.
+    shared_ptr<string> env_ {};
     // The session ID.
     shared_ptr<string> sessionId_ {};
   };

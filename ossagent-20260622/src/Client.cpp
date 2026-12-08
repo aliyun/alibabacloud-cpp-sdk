@@ -2,12 +2,14 @@
 #include <alibabacloud/OssAgent20260622.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -19,6 +21,9 @@ namespace OssAgent20260622
 {
 
 AlibabaCloud::OssAgent20260622::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "OssAgent";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("ossagent", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -38,7 +43,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Initiates a streaming chat session.
+ * @summary Streams chat messages.
  *
  * @param request ChatRequest
  * @param headers map
@@ -47,6 +52,11 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
  */
 FutureGenerator<ChatResponse> Client::chatWithSSE(const ChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   json body = {};
   if (!!request.hasMessages()) {
     body["messages"] = request.getMessages();
@@ -58,6 +68,7 @@ FutureGenerator<ChatResponse> Client::chatWithSSE(const ChatRequest &request, co
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -89,7 +100,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Initiates a streaming chat session.
+ * @summary Streams chat messages.
  *
  * @param request ChatRequest
  * @param headers map
@@ -98,6 +109,11 @@ return Darabonba::FutureGenerator<json>(__retrun);
  */
 ChatResponse Client::chatWithOptions(const ChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   json body = {};
   if (!!request.hasMessages()) {
     body["messages"] = request.getMessages();
@@ -109,6 +125,7 @@ ChatResponse Client::chatWithOptions(const ChatRequest &request, const map<strin
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -126,7 +143,7 @@ ChatResponse Client::chatWithOptions(const ChatRequest &request, const map<strin
 }
 
 /**
- * @summary Initiates a streaming chat session.
+ * @summary Streams chat messages.
  *
  * @param request ChatRequest
  * @return ChatResponse
@@ -138,7 +155,7 @@ ChatResponse Client::chat(const ChatRequest &request) {
 }
 
 /**
- * @summary Confirms a tool calling operation.
+ * @summary Confirms a tool call.
  *
  * @param request ConfirmRequest
  * @param headers map
@@ -147,6 +164,11 @@ ChatResponse Client::chat(const ChatRequest &request) {
  */
 FutureGenerator<ConfirmResponse> Client::confirmWithSSE(const ConfirmRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   json body = {};
   if (!!request.hasConfirmed()) {
     body["confirmed"] = request.getConfirmed();
@@ -170,6 +192,7 @@ FutureGenerator<ConfirmResponse> Client::confirmWithSSE(const ConfirmRequest &re
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -201,7 +224,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Confirms a tool calling operation.
+ * @summary Confirms a tool call.
  *
  * @param request ConfirmRequest
  * @param headers map
@@ -210,6 +233,11 @@ return Darabonba::FutureGenerator<json>(__retrun);
  */
 ConfirmResponse Client::confirmWithOptions(const ConfirmRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   json body = {};
   if (!!request.hasConfirmed()) {
     body["confirmed"] = request.getConfirmed();
@@ -233,6 +261,7 @@ ConfirmResponse Client::confirmWithOptions(const ConfirmRequest &request, const 
 
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
   }));
   Params params = Params(json({
@@ -250,7 +279,7 @@ ConfirmResponse Client::confirmWithOptions(const ConfirmRequest &request, const 
 }
 
 /**
- * @summary Confirms a tool calling operation.
+ * @summary Confirms a tool call.
  *
  * @param request ConfirmRequest
  * @return ConfirmResponse
@@ -262,7 +291,85 @@ ConfirmResponse Client::confirm(const ConfirmRequest &request) {
 }
 
 /**
- * @summary Retrieves the details of a session. You can only query sessions generated by your own account.
+ * @summary Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.
+ *
+ * @param request GetCreditsQuotaRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCreditsQuotaResponse
+ */
+GetCreditsQuotaResponse Client::getCreditsQuotaWithOptions(const GetCreditsQuotaRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCreditsQuota"},
+    {"version" , "2026-06-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/oss/agent/get_credits_quota.json")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCreditsQuotaResponse>();
+}
+
+/**
+ * @summary Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.
+ *
+ * @param request GetCreditsQuotaRequest
+ * @return GetCreditsQuotaResponse
+ */
+GetCreditsQuotaResponse Client::getCreditsQuota(const GetCreditsQuotaRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getCreditsQuotaWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the monthly credits usage of OSS Agent.
+ *
+ * @param request GetCreditsUsageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCreditsUsageResponse
+ */
+GetCreditsUsageResponse Client::getCreditsUsageWithOptions(const GetCreditsUsageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCreditsUsage"},
+    {"version" , "2026-06-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/oss/agent/get_credits_usage.json")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCreditsUsageResponse>();
+}
+
+/**
+ * @summary Retrieves the monthly credits usage of OSS Agent.
+ *
+ * @param request GetCreditsUsageRequest
+ * @return GetCreditsUsageResponse
+ */
+GetCreditsUsageResponse Client::getCreditsUsage(const GetCreditsUsageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getCreditsUsageWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.
  *
  * @param request GetSessionContentRequest
  * @param headers map
@@ -272,6 +379,10 @@ ConfirmResponse Client::confirm(const ConfirmRequest &request) {
 GetSessionContentResponse Client::getSessionContentWithOptions(const GetSessionContentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   if (!!request.hasSessionId()) {
     query["sessionId"] = request.getSessionId();
   }
@@ -295,7 +406,7 @@ GetSessionContentResponse Client::getSessionContentWithOptions(const GetSessionC
 }
 
 /**
- * @summary Retrieves the details of a session. You can only query sessions generated by your own account.
+ * @summary Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.
  *
  * @param request GetSessionContentRequest
  * @return GetSessionContentResponse
@@ -316,8 +427,14 @@ GetSessionContentResponse Client::getSessionContent(const GetSessionContentReque
  */
 InterruptResponse Client::interruptWithOptions(const string &sessionId, const InterruptRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["env"] = request.getEnv();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
   Params params = Params(json({
     {"action" , "Interrupt"},
@@ -343,6 +460,51 @@ InterruptResponse Client::interrupt(const string &sessionId, const InterruptRequ
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return interruptWithOptions(sessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Sets the monthly Credits usage quota for the Alibaba Cloud account.
+ *
+ * @param request SetCreditsQuotaRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetCreditsQuotaResponse
+ */
+SetCreditsQuotaResponse Client::setCreditsQuotaWithOptions(const SetCreditsQuotaRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasQuota()) {
+    body["quota"] = request.getQuota();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SetCreditsQuota"},
+    {"version" , "2026-06-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/oss/agent/set_credits_quota.json")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetCreditsQuotaResponse>();
+}
+
+/**
+ * @summary Sets the monthly Credits usage quota for the Alibaba Cloud account.
+ *
+ * @param request SetCreditsQuotaRequest
+ * @return SetCreditsQuotaResponse
+ */
+SetCreditsQuotaResponse Client::setCreditsQuota(const SetCreditsQuotaRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return setCreditsQuotaWithOptions(request, headers, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace OssAgent20260622

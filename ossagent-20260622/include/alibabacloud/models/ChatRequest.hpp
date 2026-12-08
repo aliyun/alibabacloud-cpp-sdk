@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ChatRequest& obj) { 
       DARABONBA_PTR_TO_JSON(messages, messages_);
       DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
+      DARABONBA_PTR_TO_JSON(env, env_);
     };
     friend void from_json(const Darabonba::Json& j, ChatRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(messages, messages_);
       DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
+      DARABONBA_PTR_FROM_JSON(env, env_);
     };
     ChatRequest() = default ;
     ChatRequest(const ChatRequest &) = default ;
@@ -70,14 +72,14 @@ namespace Models
 
 
     protected:
-      // The conversation text content.
+      // The text content of the conversation.
       shared_ptr<string> content_ {};
       // The role of the message.
       shared_ptr<string> role_ {};
     };
 
     virtual bool empty() const override { return this->messages_ == nullptr
-        && this->sessionId_ == nullptr; };
+        && this->sessionId_ == nullptr && this->env_ == nullptr; };
     // messages Field Functions 
     bool hasMessages() const { return this->messages_ != nullptr;};
     void deleteMessages() { this->messages_ = nullptr;};
@@ -94,11 +96,20 @@ namespace Models
     inline ChatRequest& setSessionId(string sessionId) { DARABONBA_PTR_SET_VALUE(sessionId_, sessionId) };
 
 
+    // env Field Functions 
+    bool hasEnv() const { return this->env_ != nullptr;};
+    void deleteEnv() { this->env_ = nullptr;};
+    inline string getEnv() const { DARABONBA_PTR_GET_DEFAULT(env_, "") };
+    inline ChatRequest& setEnv(string env) { DARABONBA_PTR_SET_VALUE(env_, env) };
+
+
   protected:
     // The messages.
     shared_ptr<vector<ChatRequest::Messages>> messages_ {};
     // The ID of the Q&A session.
     shared_ptr<string> sessionId_ {};
+    // The name of the dedicated environment for the agent.
+    shared_ptr<string> env_ {};
   };
 
   } // namespace Models

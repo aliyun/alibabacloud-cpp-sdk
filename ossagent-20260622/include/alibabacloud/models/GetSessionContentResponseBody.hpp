@@ -15,13 +15,17 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetSessionContentResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(content, content_);
+      DARABONBA_PTR_TO_JSON(contentSync, contentSync_);
       DARABONBA_PTR_TO_JSON(requestId, requestId_);
       DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
+      DARABONBA_PTR_TO_JSON(status, status_);
     };
     friend void from_json(const Darabonba::Json& j, GetSessionContentResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(content, content_);
+      DARABONBA_PTR_FROM_JSON(contentSync, contentSync_);
       DARABONBA_PTR_FROM_JSON(requestId, requestId_);
       DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
+      DARABONBA_PTR_FROM_JSON(status, status_);
     };
     GetSessionContentResponseBody() = default ;
     GetSessionContentResponseBody(const GetSessionContentResponseBody &) = default ;
@@ -97,7 +101,7 @@ namespace Models
 
 
       protected:
-        // The detailed conversation chunk content. All chunks compose the complete response.
+        // The detailed conversation chunk content. All chunks form the complete response.
         shared_ptr<string> agentContent_ {};
         // The time when the content was generated, in the yyyy-MM-dd HH:mm:ss,SSS format.
         shared_ptr<string> timestamp_ {};
@@ -147,7 +151,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->content_ == nullptr
-        && this->requestId_ == nullptr && this->sessionId_ == nullptr; };
+        && this->contentSync_ == nullptr && this->requestId_ == nullptr && this->sessionId_ == nullptr && this->status_ == nullptr; };
     // content Field Functions 
     bool hasContent() const { return this->content_ != nullptr;};
     void deleteContent() { this->content_ = nullptr;};
@@ -155,6 +159,13 @@ namespace Models
     inline vector<GetSessionContentResponseBody::Content> getContent() { DARABONBA_PTR_GET(content_, vector<GetSessionContentResponseBody::Content>) };
     inline GetSessionContentResponseBody& setContent(const vector<GetSessionContentResponseBody::Content> & content) { DARABONBA_PTR_SET_VALUE(content_, content) };
     inline GetSessionContentResponseBody& setContent(vector<GetSessionContentResponseBody::Content> && content) { DARABONBA_PTR_SET_RVALUE(content_, content) };
+
+
+    // contentSync Field Functions 
+    bool hasContentSync() const { return this->contentSync_ != nullptr;};
+    void deleteContentSync() { this->contentSync_ = nullptr;};
+    inline string getContentSync() const { DARABONBA_PTR_GET_DEFAULT(contentSync_, "") };
+    inline GetSessionContentResponseBody& setContentSync(string contentSync) { DARABONBA_PTR_SET_VALUE(contentSync_, contentSync) };
 
 
     // requestId Field Functions 
@@ -171,13 +182,24 @@ namespace Models
     inline GetSessionContentResponseBody& setSessionId(string sessionId) { DARABONBA_PTR_SET_VALUE(sessionId_, sessionId) };
 
 
+    // status Field Functions 
+    bool hasStatus() const { return this->status_ != nullptr;};
+    void deleteStatus() { this->status_ = nullptr;};
+    inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+    inline GetSessionContentResponseBody& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
   protected:
-    // The conversation text content.
+    // The text content of the conversation.
     shared_ptr<vector<GetSessionContentResponseBody::Content>> content_ {};
+    // The synchronization status of the session content. Use this status to determine whether the content returned in the next round of the session is complete.
+    shared_ptr<string> contentSync_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The session ID.
     shared_ptr<string> sessionId_ {};
+    // The session status. Note that the idle status does not indicate that the session content has been completely returned.
+    shared_ptr<string> status_ {};
   };
 
   } // namespace Models
