@@ -102,7 +102,7 @@ namespace Models
         shared_ptr<string> dataRedundancyType_ {};
         // The resource count.
         shared_ptr<int64_t> resourceCount_ {};
-        // The storage class.
+        // The data storage type.
         shared_ptr<string> storageClass_ {};
       };
 
@@ -117,7 +117,7 @@ namespace Models
 
 
     protected:
-      // The list of records returned by the request.
+      // The collection of records returned in this request.
       shared_ptr<vector<Data::Content>> content_ {};
     };
 
@@ -140,9 +140,9 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<DescribeProductDataRedundancyTypeStatResponseBody::Data> data_ {};
-    // The unique request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

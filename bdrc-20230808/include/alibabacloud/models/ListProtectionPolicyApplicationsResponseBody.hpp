@@ -177,26 +177,27 @@ namespace Models
 
 
       protected:
-        // The error details, returned when the application fails.
+        // The error message.
         shared_ptr<string> applyDetail_ {};
-        // The policy application status.
+        // The status of the policy application.
         shared_ptr<string> applyStatus_ {};
-        // The time the policy was applied.
+        // The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> applyTime_ {};
-        // The product type.
+        // The type of the product.
         shared_ptr<string> productType_ {};
-        // The protection policy ID.
+        // The ID of the protection policy.
         shared_ptr<string> protectionPolicyId_ {};
-        // The resource ARN.
+        // The Alibaba Cloud Resource Name (ARN) of the resource.
         shared_ptr<string> resourceArn_ {};
-        // The resource ID.
+        // The ID of the resource.
         shared_ptr<string> resourceId_ {};
+        // The owner of the resource.
         shared_ptr<int64_t> resourceOwnerId_ {};
-        // The resource type.
+        // The type of the resource.
         shared_ptr<string> resourceType_ {};
-        // The sub-protection policy type.
+        // The type of the sub-protection policy.
         shared_ptr<string> subProtectionPolicyType_ {};
-        // The task ID.
+        // The ID of the task.
         shared_ptr<string> taskId_ {};
       };
 
@@ -235,11 +236,11 @@ namespace Models
     protected:
       // The response content.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of results to return.
+      // The maximum number of results requested.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.
+      // The pagination token.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries.
+      // The total number of results.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -264,7 +265,7 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<ListProtectionPolicyApplicationsResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

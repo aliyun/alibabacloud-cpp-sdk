@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The application status.
+    // The application status. Valid values:
     shared_ptr<string> applyStatus_ {};
-    // The maximum number of results to return in a single page.
+    // The maximum number of records to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. The response returns a `NextToken` value only when more results are available. To retrieve the next page, include the `NextToken` from the previous response in your request. If the response does not include a `NextToken` value, all results have been retrieved.
+    // The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.
     shared_ptr<string> nextToken_ {};
-    // The resource type.
+    // The resource type. Valid values:
     shared_ptr<string> resourceType_ {};
-    // The sub-protection policy type.
+    // The type of the sub-protection policy.
     shared_ptr<string> subProtectionPolicyType_ {};
-    // The task ID. You can call the DescribeTasks operation to query task IDs.
+    // The task ID. You can call DescribeTasks to query the task ID.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

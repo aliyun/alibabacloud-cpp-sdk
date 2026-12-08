@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Resource category ID
+    // The ID of the resource category.
     // 
     // This parameter is required.
     shared_ptr<string> resourceCategoryId_ {};

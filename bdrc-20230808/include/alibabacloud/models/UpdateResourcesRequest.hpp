@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The resource type. If this parameter is not specified, all types of resources are updated.
+    // The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).
     shared_ptr<string> resourceType_ {};
   };
 

@@ -162,7 +162,7 @@ namespace Models
         shared_ptr<string> messageSourceRegionId_ {};
         // The message source type.
         shared_ptr<string> messageSourceType_ {};
-        // The message time.
+        // The message time. UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> messageTime_ {};
         // The message type.
         shared_ptr<string> messageType_ {};

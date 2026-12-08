@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The owner of the cross-account management relationship.
     shared_ptr<int64_t> crossAccountOwnerId_ {};
+    // The cross-account management mode.
     shared_ptr<string> managementMode_ {};
+    // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
+    // The ID of the cross-account management target.
     shared_ptr<string> targetId_ {};
+    // The type of the cross-account management target.
     shared_ptr<string> targetType_ {};
   };
 

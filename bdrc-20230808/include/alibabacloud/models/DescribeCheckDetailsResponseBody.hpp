@@ -177,17 +177,22 @@ namespace Models
 
 
       protected:
-        // The check status. Valid values: NOT_CHECKED, PASSED, FAILED, CHECKING, and CHECK_FAILED.
+        // The check status. Valid values:
+        // - NOT_CHECKED: not checked
+        // - PASSED: passed
+        // - FAILED: failed
+        // - CHECKING: checking
+        // - CHECK_FAILED: check failed
         shared_ptr<string> checkStatus_ {};
-        // The time when the check was performed.
+        // The check time, in the format of a UNIX timestamp in seconds.
         shared_ptr<int64_t> checkTime_ {};
         // The check details.
         shared_ptr<string> detail_ {};
         // The type of the cloud service.
         shared_ptr<string> productType_ {};
-        // The globally unique Alibaba Cloud Resource Name (ARN) of the resource.
+        // The ARN of the resource, which is globally unique.
         shared_ptr<string> resourceArn_ {};
-        // The unique ID of the resource.
+        // The unique identifier of the resource.
         shared_ptr<string> resourceId_ {};
         // The name of the resource.
         shared_ptr<string> resourceName_ {};
@@ -195,7 +200,7 @@ namespace Models
         shared_ptr<int64_t> resourceOwnerId_ {};
         // The type of the resource.
         shared_ptr<string> resourceType_ {};
-        // The unique ID of the rule.
+        // The unique identifier of the rule.
         shared_ptr<string> ruleId_ {};
         // The rule template.
         shared_ptr<string> ruleTemplate_ {};
@@ -234,13 +239,13 @@ namespace Models
 
 
     protected:
-      // The collection of records returned by this request.
+      // The collection of records returned by the current request.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of entries returned in this response.
+      // The maximum number of records returned by the current request.
       shared_ptr<int32_t> maxResults_ {};
-      // The token that is used to retrieve the next page of results. If this parameter is empty, it indicates that all data has been retrieved.
+      // The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+      // The total number of records that meet the request conditions. This parameter is optional and is not returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -263,9 +268,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<DescribeCheckDetailsResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

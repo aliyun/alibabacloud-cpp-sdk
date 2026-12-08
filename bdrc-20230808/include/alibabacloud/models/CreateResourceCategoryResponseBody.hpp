@@ -84,7 +84,7 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<CreateResourceCategoryResponseBody::Data> data_ {};
-    // The unique identifier of the request.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

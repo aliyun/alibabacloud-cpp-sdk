@@ -59,6 +59,7 @@ namespace Models
 
 
     protected:
+      // The ID of the asynchronous task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -81,7 +82,9 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<PrecheckResourceCountResponseBody::Data> data_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

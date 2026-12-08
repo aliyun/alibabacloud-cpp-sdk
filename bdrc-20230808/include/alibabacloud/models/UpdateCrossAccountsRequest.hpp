@@ -70,8 +70,12 @@ namespace Models
 
 
     protected:
+      // The ID of the cross-account management target.
+      // 
       // This parameter is required.
       shared_ptr<string> targetId_ {};
+      // The type of the cross-account management target.
+      // 
       // This parameter is required.
       shared_ptr<string> targetType_ {};
     };
@@ -114,8 +118,12 @@ namespace Models
 
 
     protected:
+      // The ID of the cross-account management target.
+      // 
       // This parameter is required.
       shared_ptr<string> targetId_ {};
+      // The type of the cross-account management target.
+      // 
       // This parameter is required.
       shared_ptr<string> targetType_ {};
     };
@@ -141,7 +149,9 @@ namespace Models
 
 
   protected:
+    // The cross-account management relationships to add.
     shared_ptr<vector<UpdateCrossAccountsRequest::CreateTargets>> createTargets_ {};
+    // The cross-account management relationships to remove.
     shared_ptr<vector<UpdateCrossAccountsRequest::DeleteTargets>> deleteTargets_ {};
   };
 

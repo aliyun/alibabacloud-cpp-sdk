@@ -297,53 +297,53 @@ namespace Models
 
 
       protected:
-        // The size of data in the Archive storage class, in bytes.
+        // The data volume of the archive storage type.
         shared_ptr<int64_t> archiveDataSize_ {};
-        // The number of checks that failed.
+        // The number of failed check items.
         shared_ptr<int64_t> checkFailedCount_ {};
-        // The size of data in the Cold Archive storage class, in bytes.
+        // The data volume of the cold archive storage type.
         shared_ptr<int64_t> coldArchiveDataSize_ {};
-        // The timestamp indicating when the resource was created.
+        // The creation time of the resource. This value is a UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> createTime_ {};
-        // The data redundancy type. For example, \\"LRS\\" (locally redundant storage).
+        // The data redundancy type.
         shared_ptr<string> dataRedundancyType_ {};
         // Indicates whether the data protection score assessment is enabled.
         shared_ptr<bool> enableCheck_ {};
-        // The size of data in the Infrequent Access (IA) storage class, in bytes.
+        // The data volume of the infrequent access storage type.
         shared_ptr<int64_t> iaDataSize_ {};
-        // The product type.
+        // The cloud product type.
         shared_ptr<string> productType_ {};
-        // The data protection score of the resource.
+        // The resource protection score.
         shared_ptr<int32_t> protectionScore_ {};
-        // The timestamp when the protection score was last updated.
+        // The time when the protection score was last updated. This value is a UNIX timestamp. Unit: seconds.
         shared_ptr<int64_t> protectionScoreUpdatedTime_ {};
-        // The ID of the region.
+        // The region.
         shared_ptr<string> regionId_ {};
-        // The Alibaba Cloud Resource Name (ARN) of the resource.
+        // The resource ARN (globally unique).
         shared_ptr<string> resourceArn_ {};
-        // The resource ID.
+        // The unique identifier of the resource.
         shared_ptr<string> resourceId_ {};
         // The resource name.
         shared_ptr<string> resourceName_ {};
-        // The ID of the Alibaba Cloud account that owns the resource.
+        // The resource owner ID.
         shared_ptr<int64_t> resourceOwnerId_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The number of identified risks.
+        // The number of check items with risks.
         shared_ptr<int64_t> riskCount_ {};
-        // The size of data in the Standard storage class, in bytes.
+        // The data volume of the standard storage type.
         shared_ptr<int64_t> standardDataSize_ {};
-        // The status of the resource.
+        // The resource status.
         shared_ptr<string> status_ {};
-        // The storage class of the data. For example, \\"Standard\\".
+        // The data storage class.
         shared_ptr<string> storageClass_ {};
-        // The total data size, in bytes.
+        // The data volume.
         shared_ptr<int64_t> totalDataSize_ {};
         // The ID of the vSwitch.
         shared_ptr<string> vSwitchId_ {};
         // The ID of the VPC.
         shared_ptr<string> vpcId_ {};
-        // The ID of the zone.
+        // The zone.
         shared_ptr<string> zoneId_ {};
       };
 
@@ -380,13 +380,13 @@ namespace Models
 
 
     protected:
-      // A list of resource objects.
+      // The collection of records returned in this request.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of entries to return on each page.
+      // The maximum number of records returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that all results have been returned.
+      // The position from which the current call starts reading. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of matching entries. This parameter is optional and might not be returned in the response.
+      // The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -409,9 +409,9 @@ namespace Models
 
 
   protected:
-    // The data returned in the response.
+    // The returned data.
     shared_ptr<DescribeTopRiskyResourcesResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

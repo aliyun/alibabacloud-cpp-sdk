@@ -297,53 +297,53 @@ namespace Models
 
 
       protected:
-        // The amount of data in the Archive storage class.
+        // The data volume of the Archive storage type.
         shared_ptr<int64_t> archiveDataSize_ {};
         // The number of failed check items.
         shared_ptr<int64_t> checkFailedCount_ {};
-        // The amount of data in the Cold Archive storage class.
+        // The data volume of the Cold Archive storage type.
         shared_ptr<int64_t> coldArchiveDataSize_ {};
-        // The UNIX timestamp that indicates when the resource was created.
+        // The creation time of the resource. This value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> createTime_ {};
         // The data redundancy type.
         shared_ptr<string> dataRedundancyType_ {};
-        // Indicates whether data protection scoring is enabled for the resource.
+        // Indicates whether data protection score assessment is enabled.
         shared_ptr<bool> enableCheck_ {};
-        // The amount of data in the Infrequent Access (IA) storage class.
+        // The data volume of the Infrequent Access storage type.
         shared_ptr<int64_t> iaDataSize_ {};
-        // The type of the cloud service.
+        // The cloud product type.
         shared_ptr<string> productType_ {};
-        // The data protection score of the resource.
+        // The resource protection score.
         shared_ptr<int32_t> protectionScore_ {};
-        // The UNIX timestamp that indicates when the score was last updated.
+        // The time when the protection score was last updated. This value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> protectionScoreUpdatedTime_ {};
-        // The region ID.
+        // The region.
         shared_ptr<string> regionId_ {};
-        // The unique resource ARN.
+        // The resource ARN (globally unique).
         shared_ptr<string> resourceArn_ {};
-        // The resource ID.
+        // The unique identifier of the resource.
         shared_ptr<string> resourceId_ {};
-        // The name of the resource.
+        // The resource name.
         shared_ptr<string> resourceName_ {};
         // The resource owner ID.
         shared_ptr<int64_t> resourceOwnerId_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The number of check items with potential risks.
+        // The number of check items with risks.
         shared_ptr<int64_t> riskCount_ {};
-        // The amount of data in the Standard storage class.
+        // The data volume of the Standard storage type.
         shared_ptr<int64_t> standardDataSize_ {};
         // The resource status.
         shared_ptr<string> status_ {};
-        // The storage class of the resource.
+        // The data storage class.
         shared_ptr<string> storageClass_ {};
-        // The total amount of data.
+        // The total data volume.
         shared_ptr<int64_t> totalDataSize_ {};
-        // The vSwitch ID.
+        // The ID of the vSwitch.
         shared_ptr<string> vSwitchId_ {};
-        // The VPC ID.
+        // The ID of the VPC.
         shared_ptr<string> vpcId_ {};
-        // The zone ID.
+        // The zone.
         shared_ptr<string> zoneId_ {};
       };
 
@@ -380,13 +380,13 @@ namespace Models
 
 
     protected:
-      // The list of returned resources.
+      // The collection of records returned in this request.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of resources to return on each page.
+      // The maximum number of records returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination token to retrieve the next page of results. If this parameter is empty, all results have been returned.
+      // The position from which the current call starts reading. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of resources that match the query criteria. This parameter is optional and is not returned by default.
+      // The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -409,9 +409,9 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<DescribeResourcesResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

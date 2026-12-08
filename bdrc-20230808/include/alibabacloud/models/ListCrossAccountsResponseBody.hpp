@@ -122,10 +122,15 @@ namespace Models
 
 
       protected:
+        // The creation time. The value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> createdTime_ {};
+        // The management mode.
         shared_ptr<string> managementMode_ {};
+        // The ID of the parent target that triggers the automatic management of the current target. This parameter takes effect only when ManagementMode is set to AUTO.
         shared_ptr<string> parentTargetId_ {};
+        // The ID of the cross-account management target.
         shared_ptr<string> targetId_ {};
+        // The type of the cross-account management target.
         shared_ptr<string> targetType_ {};
       };
 
@@ -162,9 +167,13 @@ namespace Models
 
 
     protected:
+      // The response content.
       shared_ptr<vector<Data::Content>> content_ {};
+      // The maximum number of results requested.
       shared_ptr<int32_t> maxResults_ {};
+      // The pagination token.
       shared_ptr<string> nextToken_ {};
+      // The total number of results.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -187,7 +196,9 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<ListCrossAccountsResponseBody::Data> data_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

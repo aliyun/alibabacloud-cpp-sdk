@@ -48,7 +48,10 @@ namespace Models
 
 
   protected:
+    // The resource type. Optional. If not specified, no restriction is applied to the resource type.
     shared_ptr<string> resourceType_ {};
+    // The tag resource matchers. Required. The list of rules used to match resources by tag. Each rule includes a key (the tag key), an operator (supports EQUAL for exact match of the tag key and value, KEY_EXIST for the existence of the tag key, and KEY_EXIST_NOT_EQUAL for the existence of the tag key with a mismatched value), and values (the list of tag values).
+    // 
     // This parameter is required.
     shared_ptr<string> tagResourceMatchersShrink_ {};
   };

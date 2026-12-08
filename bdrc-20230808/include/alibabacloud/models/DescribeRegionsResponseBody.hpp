@@ -89,6 +89,7 @@ namespace Models
 
 
       protected:
+        // The region name.
         shared_ptr<string> localName_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -105,7 +106,7 @@ namespace Models
 
 
     protected:
-      // Regions
+      // The list of regions.
       shared_ptr<vector<Data::Regions>> regions_ {};
     };
 
@@ -128,7 +129,7 @@ namespace Models
 
 
   protected:
-    // Response parameters
+    // The response data.
     shared_ptr<DescribeRegionsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

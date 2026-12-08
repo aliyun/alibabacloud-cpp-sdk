@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return in this request.
+    // The maximum number of records returned in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The message level.
     shared_ptr<string> messageLevel_ {};
-    // Filters messages with a time earlier than the specified value.
+    // Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.
     shared_ptr<int64_t> messageTimeEarlierThan_ {};
-    // Filters messages with a time later than the specified value.
+    // Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.
     shared_ptr<int64_t> messageTimeLaterThan_ {};
     // The message type.
     shared_ptr<string> messageType_ {};
-    // The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.
+    // The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.
     shared_ptr<string> nextToken_ {};
   };
 

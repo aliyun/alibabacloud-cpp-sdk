@@ -59,6 +59,7 @@ namespace Models
 
 
     protected:
+      // The ID of the asynchronous task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -81,7 +82,9 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<UpdateCrossAccountsResponseBody::Data> data_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

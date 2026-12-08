@@ -57,12 +57,13 @@ namespace Models
 
 
   protected:
-    // The type of the cloud service.
+    // The cloud service type.
     // 
     // This parameter is required.
     shared_ptr<string> productType_ {};
-    // The resource category ID.
+    // The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).
     shared_ptr<string> resourceCategoryId_ {};
+    // The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data for the current logon account is returned.
     shared_ptr<string> resourceOwnerIdsShrink_ {};
   };
 

@@ -159,22 +159,17 @@ namespace Models
 
 
       protected:
-        // The number of resources for which the check failed.
+        // The number of resources that failed the check.
         shared_ptr<int64_t> checkFailedResourceCount_ {};
-        // The check status. Valid values:
-        // - NOT_CHECKED: not checked.
-        // - PASSED: check passed.
-        // - FAILED: check failed.
-        // - CHECKING: checking in progress.
-        // - CHECK_FAILED: check execution failed.
+        // The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.
         shared_ptr<string> checkStatus_ {};
-        // The check time.
+        // The check time. This value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> checkTime_ {};
         // The applicable product type.
         shared_ptr<string> productType_ {};
         // The applicable resource type.
         shared_ptr<string> resourceType_ {};
-        // The number of resources with risks.
+        // The number of risky resources.
         shared_ptr<int64_t> riskyResourceCount_ {};
         // The unique identifier of the rule.
         shared_ptr<string> ruleId_ {};
@@ -221,7 +216,7 @@ namespace Models
       shared_ptr<vector<Data::Content>> content_ {};
       // The maximum number of records returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // The position from which the current call starts reading. An empty value indicates that all data has been read.
+      // The position from which the current call starts to read. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
       // The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};

@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return on each page. The default value is 10.
+    // The maximum number of entries to return on each page in a paged query. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. Set this parameter to the value of NextToken that is returned from the last API call. For more information about how to set this parameter, see the API description.
+    // The query token. The value is the NextToken parameter value returned by the previous API call. For more information about how to configure the returned data for this operation, see the operation description above.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the resource.
     // 
     // This parameter is required.
     shared_ptr<string> resourceArn_ {};
-    // The unique ID of the data protection rule.
+    // The unique identifier of the data protection rule. This parameter is optional. If you do not specify this parameter, the results are not filtered by rule.
     shared_ptr<string> ruleId_ {};
   };
 

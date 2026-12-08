@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // Resource category ID.
+    // The resource categorization ID.
     // 
     // This parameter is required.
     shared_ptr<string> resourceCategoryId_ {};
-    // Resource category name.
+    // The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.
     shared_ptr<string> resourceCategoryName_ {};
-    // Resource matcher.
+    // The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.
     shared_ptr<string> resourceMatcher_ {};
   };
 

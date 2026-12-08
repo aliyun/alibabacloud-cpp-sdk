@@ -101,9 +101,9 @@ namespace Models
 
 
       protected:
-        // Number of resources by type.
+        // The resource count of each type.
         shared_ptr<int64_t> count_ {};
-        // Resource type.
+        // The type of the resource.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -162,23 +162,21 @@ namespace Models
 
 
     protected:
-      // Applicable product type. If empty, matches all products.
+      // The applicable product type. An empty value indicates that all products are matched.
       shared_ptr<string> productType_ {};
-      // Resource category ID, globally unique.
+      // The globally unique ID of the resource category.
       shared_ptr<string> resourceCategoryId_ {};
-      // Resource name, unique within the namespace.
+      // The name of the resource category. The name is unique within a namespace.
       shared_ptr<string> resourceCategoryName_ {};
-      // Resource category type. Valid values:
-      // 
-      // - DEFAULT: default group, created by the system, cannot be deleted.
-      // 
-      // - CUSTOM: custom group, can be deleted.
+      // The type of the resource category. Valid values:
+      // - DEFAULT: The default group. It is created by the system and cannot be deleted.
+      // - CUSTOM: The custom group. It can be deleted.
       shared_ptr<string> resourceCategoryType_ {};
-      // Number of resources by type.
+      // The resource count of each type.
       shared_ptr<vector<Data::ResourceCount>> resourceCount_ {};
-      // Resource matcher. If empty, no resources are matched.
+      // The resource matcher. An empty value indicates that no resources are matched.
       shared_ptr<string> resourceMatcher_ {};
-      // Applicable resource type. If empty, matches all resources.
+      // The applicable resource type. An empty value indicates that all resources are matched.
       shared_ptr<string> resourceType_ {};
     };
 
@@ -201,7 +199,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<GetResourceCategoryResponseBody::Data> data_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};

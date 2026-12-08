@@ -87,13 +87,13 @@ namespace Models
 
 
     protected:
-      // The time when the service was enabled (UNIX timestamp).
+      // The time when the service was activated. This value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> openTime_ {};
-      // The time when the data protection score was updated (UNIX timestamp).
+      // The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> protectionScoreUpdatedTime_ {};
-      // The initialization status of the service.
+      // The service initialization status.
       shared_ptr<string> serviceInitializeStatus_ {};
-      // The enabling status of the service.
+      // The service enabling status.
       shared_ptr<string> serviceStatus_ {};
     };
 
@@ -116,9 +116,9 @@ namespace Models
 
 
   protected:
-    // The data that is returned if the call is successful.
+    // The data returned when the call is successful.
     shared_ptr<GetBdrcServiceResponseBody::Data> data_ {};
-    // The unique identity of the request.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

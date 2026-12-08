@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Unique resource identity
+    // The unique identifier of the resource.
     // 
     // This parameter is required.
     shared_ptr<string> resourceArn_ {};

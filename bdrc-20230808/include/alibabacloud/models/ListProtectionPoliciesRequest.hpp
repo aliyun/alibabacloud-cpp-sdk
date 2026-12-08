@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The paging token.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The protection policy ID.
+    // The ID of the protection policy.
     shared_ptr<string> protectionPolicyId_ {};
     // The region ID of the protection policy.
     shared_ptr<string> protectionPolicyRegionId_ {};

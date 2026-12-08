@@ -133,23 +133,23 @@ namespace Models
 
 
     protected:
-      // Message content.
+      // The message content.
       shared_ptr<string> messageContent_ {};
-      // Message ID.
+      // The message ID.
       shared_ptr<string> messageId_ {};
-      // Message level.
+      // The message level.
       shared_ptr<string> messageLevel_ {};
-      // Message name.
+      // The message name.
       shared_ptr<string> messageName_ {};
-      // Message source ID.
+      // The message source ID.
       shared_ptr<string> messageSourceId_ {};
-      // Message source region ID.
+      // The message source region ID.
       shared_ptr<string> messageSourceRegionId_ {};
-      // Message source type.
+      // The message source type.
       shared_ptr<string> messageSourceType_ {};
-      // Message time.
+      // The message time. This value is a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> messageTime_ {};
-      // Message type.
+      // The message type.
       shared_ptr<string> messageType_ {};
     };
 
@@ -172,9 +172,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetMessageResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

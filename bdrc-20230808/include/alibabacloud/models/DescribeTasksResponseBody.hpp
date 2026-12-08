@@ -214,19 +214,19 @@ namespace Models
 
 
       protected:
-        // The task\\"s completion time, represented as a Unix timestamp in seconds.
+        // The task completion time in UNIX timestamp format. Unit: seconds.
         shared_ptr<int64_t> completeTime_ {};
-        // The error message returned if the task fails.
+        // The error message returned when the call fails.
         shared_ptr<string> errorMessage_ {};
-        // The execution ID. This parameter is currently unused and returns an empty string.
+        // The execution ID. This field is not currently used and returns an empty value.
         shared_ptr<string> executionId_ {};
-        // The task\\"s expiration time, represented as a Unix timestamp in seconds.
+        // The expiration time in UNIX timestamp format. Unit: seconds.
         shared_ptr<int64_t> expireTime_ {};
-        // The progress of the task, ranging from 0 to 10,000.
+        // The progress (0 to 10000).
         shared_ptr<int32_t> progress_ {};
         // The request ID.
         shared_ptr<string> requestId_ {};
-        // The task\\"s start time, represented as a Unix timestamp in seconds.
+        // The start time in UNIX timestamp format. Unit: seconds.
         shared_ptr<int64_t> startTime_ {};
         // The task description.
         shared_ptr<string> taskDescription_ {};
@@ -236,13 +236,13 @@ namespace Models
         shared_ptr<string> taskId_ {};
         // The task name.
         shared_ptr<string> taskName_ {};
-        // The task priority. Valid values: `HIGH` (high-priority, for user-initiated tasks) and `LOW` (low-priority, for background tasks).
+        // The task priority.
         shared_ptr<string> taskPriority_ {};
-        // The result of the task.
+        // The task execution result.
         shared_ptr<string> taskResult_ {};
-        // The task status. Valid values: `CREATED`, `RUNNING`, `COMPLETE`, `FAILED`, `EXPIRED`, and `CANCELED`.
+        // The task status.
         shared_ptr<string> taskStatus_ {};
-        // The task type. Valid values: `TEST`, `UPDATE_RESOURCES`, and `CHECK_RULES`.
+        // The task type.
         shared_ptr<string> taskType_ {};
       };
 
@@ -279,13 +279,13 @@ namespace Models
 
 
     protected:
-      // The list of tasks.
+      // The collection of records returned in this request.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of entries returned per page.
+      // The maximum number of records returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.
+      // The position to which the current call has read. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries matching the request criteria. This parameter is optional and is not returned by default.
+      // The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -310,7 +310,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<DescribeTasksResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

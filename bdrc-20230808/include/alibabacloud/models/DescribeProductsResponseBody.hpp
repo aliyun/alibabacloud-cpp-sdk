@@ -291,7 +291,7 @@ namespace Models
         shared_ptr<string> productType_ {};
         // The data protection score (0 to 100).
         shared_ptr<int32_t> protectionScore_ {};
-        // The distribution of resources across different score ranges.
+        // The distribution of resource counts by score range.
         shared_ptr<vector<Content::ProtectionScoreDistribution>> protectionScoreDistribution_ {};
         // The time when the data protection score was last updated (UNIX timestamp).
         shared_ptr<int64_t> protectionScoreUpdatedTime_ {};
@@ -342,9 +342,9 @@ namespace Models
       shared_ptr<vector<Data::Content>> content_ {};
       // The maximum number of records returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // The position from which the current call starts reading. An empty value indicates that all data has been read.
+      // The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
+      // The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 

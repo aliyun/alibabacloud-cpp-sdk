@@ -101,9 +101,9 @@ namespace Models
 
 
       protected:
-        // The sub-protection policy configuration.
+        // The configuration of the sub-protection policy.
         shared_ptr<string> config_ {};
-        // The sub-protection policy type.
+        // The type of the sub-protection policy.
         shared_ptr<string> subProtectionPolicyType_ {};
       };
 
@@ -166,13 +166,13 @@ namespace Models
     protected:
       // The list of associated resource category IDs.
       shared_ptr<vector<string>> boundResourceCategoryIds_ {};
-      // The time when the policy was last applied.
+      // The most recent application time. This value is a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> latestApplyTime_ {};
-      // The ID of the latest application task.
+      // The ID of the most recent application task.
       shared_ptr<string> latestTaskId_ {};
       // The protection policy ID.
       shared_ptr<string> protectionPolicyId_ {};
-      // The protection policy name.
+      // The name of the protection policy.
       shared_ptr<string> protectionPolicyName_ {};
       // The region ID of the protection policy.
       shared_ptr<string> protectionPolicyRegionId_ {};
@@ -199,9 +199,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<GetProtectionPolicyResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

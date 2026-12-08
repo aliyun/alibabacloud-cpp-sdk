@@ -2,13 +2,16 @@
 #include <alibabacloud/BDRC20230808.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
+using namespace AlibabaCloud::OpenApi::Models;
 using namespace AlibabaCloud::BDRC20230808::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -18,12 +21,10 @@ namespace BDRC20230808
 {
 
 AlibabaCloud::BDRC20230808::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "BDRC";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"cn-shanghai-finance-1" , "bdrc.cn-shanghai-finance-1.aliyuncs.com"},
-    {"cn-shanghai" , "bdrc.cn-shanghai.aliyuncs.com"},
-    {"ap-southeast-1" , "bdrc.ap-southeast-1.aliyuncs.com"}
-  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("bdrc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -42,7 +43,46 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+ * @summary Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+ *
+ * @param request ArchiveAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ArchiveAgentSessionResponse
+ */
+ArchiveAgentSessionResponse Client::archiveAgentSessionWithOptions(const string &SessionId, const ArchiveAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ArchiveAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/archive")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ArchiveAgentSessionResponse>();
+}
+
+/**
+ * @summary Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+ *
+ * @param request ArchiveAgentSessionRequest
+ * @return ArchiveAgentSessionResponse
+ */
+ArchiveAgentSessionResponse Client::archiveAgentSession(const string &SessionId, const ArchiveAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return archiveAgentSessionWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
  *
  * @param request CheckRulesRequest
  * @param headers map
@@ -79,7 +119,7 @@ CheckRulesResponse Client::checkRulesWithOptions(const CheckRulesRequest &reques
 }
 
 /**
- * @summary Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+ * @summary Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
  *
  * @param request CheckRulesRequest
  * @return CheckRulesResponse
@@ -91,7 +131,7 @@ CheckRulesResponse Client::checkRules(const CheckRulesRequest &request) {
 }
 
 /**
- * @summary Shuts down the Backup and Disaster Recovery Center.
+ * @summary Closes the data disaster recovery center.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -116,7 +156,7 @@ CloseBdrcServiceResponse Client::closeBdrcServiceWithOptions(const map<string, s
 }
 
 /**
- * @summary Shuts down the Backup and Disaster Recovery Center.
+ * @summary Closes the data disaster recovery center.
  *
  * @return CloseBdrcServiceResponse
  */
@@ -124,6 +164,55 @@ CloseBdrcServiceResponse Client::closeBdrcService() {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return closeBdrcServiceWithOptions(headers, runtime);
+}
+
+/**
+ * @summary Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+ *
+ * @param request CreateAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentSessionResponse
+ */
+CreateAgentSessionResponse Client::createAgentSessionWithOptions(const CreateAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasTitle()) {
+    body["Title"] = request.getTitle();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentSessionResponse>();
+}
+
+/**
+ * @summary Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+ *
+ * @param request CreateAgentSessionRequest
+ * @return CreateAgentSessionResponse
+ */
+CreateAgentSessionResponse Client::createAgentSession(const CreateAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createAgentSessionWithOptions(request, headers, runtime);
 }
 
 /**
@@ -251,6 +340,45 @@ CreateResourceCategoryResponse Client::createResourceCategory(const CreateResour
 }
 
 /**
+ * @summary Deletes a specified session and its associated events and file resources. This operation is irreversible.
+ *
+ * @param request DeleteAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAgentSessionResponse
+ */
+DeleteAgentSessionResponse Client::deleteAgentSessionWithOptions(const string &SessionId, const DeleteAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAgentSessionResponse>();
+}
+
+/**
+ * @summary Deletes a specified session and its associated events and file resources. This operation is irreversible.
+ *
+ * @param request DeleteAgentSessionRequest
+ * @return DeleteAgentSessionResponse
+ */
+DeleteAgentSessionResponse Client::deleteAgentSession(const string &SessionId, const DeleteAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteAgentSessionWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
  * @summary Deletes a protection policy.
  *
  * @param request DeleteProtectionPolicyRequest
@@ -335,7 +463,7 @@ DeleteResourceCategoryResponse Client::deleteResourceCategory(const DeleteResour
 }
 
 /**
- * @summary Retrieves the check results for data protection rules.
+ * @summary Queries the check results of data protection rules.
  *
  * @param request DescribeCheckDetailsRequest
  * @param headers map
@@ -380,7 +508,7 @@ DescribeCheckDetailsResponse Client::describeCheckDetailsWithOptions(const Descr
 }
 
 /**
- * @summary Retrieves the check results for data protection rules.
+ * @summary Queries the check results of data protection rules.
  *
  * @param request DescribeCheckDetailsRequest
  * @return DescribeCheckDetailsResponse
@@ -392,7 +520,7 @@ DescribeCheckDetailsResponse Client::describeCheckDetails(const DescribeCheckDet
 }
 
 /**
- * @summary Queries statistics on data redundancy types for a cloud service.
+ * @summary Queries statistics information on data redundancy types for cloud services.
  *
  * @param tmpReq DescribeProductDataRedundancyTypeStatRequest
  * @param headers map
@@ -439,7 +567,7 @@ DescribeProductDataRedundancyTypeStatResponse Client::describeProductDataRedunda
 }
 
 /**
- * @summary Queries statistics on data redundancy types for a cloud service.
+ * @summary Queries statistics information on data redundancy types for cloud services.
  *
  * @param request DescribeProductDataRedundancyTypeStatRequest
  * @return DescribeProductDataRedundancyTypeStatResponse
@@ -514,9 +642,9 @@ DescribeProductsResponse Client::describeProducts(const DescribeProductsRequest 
 }
 
 /**
- * @summary Queries available regions.
+ * @summary Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
  *
- * @description BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+ * @description BDRC is a centralized service. This operation is used for features that are related to specific regions.
  *
  * @param request DescribeRegionsRequest
  * @param headers map
@@ -543,9 +671,9 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
 }
 
 /**
- * @summary Queries available regions.
+ * @summary Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
  *
- * @description BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+ * @description BDRC is a centralized service. This operation is used for features that are related to specific regions.
  *
  * @param request DescribeRegionsRequest
  * @return DescribeRegionsResponse
@@ -557,7 +685,7 @@ DescribeRegionsResponse Client::describeRegions(const DescribeRegionsRequest &re
 }
 
 /**
- * @summary Query resources
+ * @summary Queries a list of resources.
  *
  * @param tmpReq DescribeResourcesRequest
  * @param headers map
@@ -644,7 +772,7 @@ DescribeResourcesResponse Client::describeResourcesWithOptions(const DescribeRes
 }
 
 /**
- * @summary Query resources
+ * @summary Queries a list of resources.
  *
  * @param request DescribeResourcesRequest
  * @return DescribeResourcesResponse
@@ -727,7 +855,7 @@ DescribeRulesResponse Client::describeRules(const DescribeRulesRequest &request)
 }
 
 /**
- * @summary Retrieves the details of an asynchronous task.
+ * @summary Queries the details of an asynchronous task.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -752,7 +880,7 @@ DescribeTaskResponse Client::describeTaskWithOptions(const string &TaskId, const
 }
 
 /**
- * @summary Retrieves the details of an asynchronous task.
+ * @summary Queries the details of an asynchronous task.
  *
  * @return DescribeTaskResponse
  */
@@ -763,7 +891,7 @@ DescribeTaskResponse Client::describeTask(const string &TaskId) {
 }
 
 /**
- * @summary Retrieves asynchronous tasks.
+ * @summary Queries the list of asynchronous tasks.
  *
  * @param request DescribeTasksRequest
  * @param headers map
@@ -808,7 +936,7 @@ DescribeTasksResponse Client::describeTasksWithOptions(const DescribeTasksReques
 }
 
 /**
- * @summary Retrieves asynchronous tasks.
+ * @summary Queries the list of asynchronous tasks.
  *
  * @param request DescribeTasksRequest
  * @return DescribeTasksResponse
@@ -820,7 +948,7 @@ DescribeTasksResponse Client::describeTasks(const DescribeTasksRequest &request)
 }
 
 /**
- * @summary Lists the most threatened resources.
+ * @summary Queries the list of resources with the most risks.
  *
  * @param tmpReq DescribeTopRiskyResourcesRequest
  * @param headers map
@@ -867,7 +995,7 @@ DescribeTopRiskyResourcesResponse Client::describeTopRiskyResourcesWithOptions(c
 }
 
 /**
- * @summary Lists the most threatened resources.
+ * @summary Queries the list of resources with the most risks.
  *
  * @param request DescribeTopRiskyResourcesRequest
  * @return DescribeTopRiskyResourcesResponse
@@ -879,7 +1007,7 @@ DescribeTopRiskyResourcesResponse Client::describeTopRiskyResources(const Descri
 }
 
 /**
- * @summary Disables the data protection score for a cloud service.
+ * @summary Disables the data protection scoring for a cloud service.
  *
  * @param request DisableCheckProductRequest
  * @param headers map
@@ -912,7 +1040,7 @@ DisableCheckProductResponse Client::disableCheckProductWithOptions(const Disable
 }
 
 /**
- * @summary Disables the data protection score for a cloud service.
+ * @summary Disables the data protection scoring for a cloud service.
  *
  * @param request DisableCheckProductRequest
  * @return DisableCheckProductResponse
@@ -924,7 +1052,7 @@ DisableCheckProductResponse Client::disableCheckProduct(const DisableCheckProduc
 }
 
 /**
- * @summary Disables the data protection score for a resource.
+ * @summary Disables the data protection scoring for a resource.
  *
  * @param request DisableCheckResourceRequest
  * @param headers map
@@ -957,7 +1085,7 @@ DisableCheckResourceResponse Client::disableCheckResourceWithOptions(const Disab
 }
 
 /**
- * @summary Disables the data protection score for a resource.
+ * @summary Disables the data protection scoring for a resource.
  *
  * @param request DisableCheckResourceRequest
  * @return DisableCheckResourceResponse
@@ -969,7 +1097,7 @@ DisableCheckResourceResponse Client::disableCheckResource(const DisableCheckReso
 }
 
 /**
- * @summary Enables data protection scoring for an Alibaba Cloud service.
+ * @summary Enables the data protection scoring for an Alibaba Cloud service.
  *
  * @param request EnableCheckProductRequest
  * @param headers map
@@ -1002,7 +1130,7 @@ EnableCheckProductResponse Client::enableCheckProductWithOptions(const EnableChe
 }
 
 /**
- * @summary Enables data protection scoring for an Alibaba Cloud service.
+ * @summary Enables the data protection scoring for an Alibaba Cloud service.
  *
  * @param request EnableCheckProductRequest
  * @return EnableCheckProductResponse
@@ -1014,7 +1142,7 @@ EnableCheckProductResponse Client::enableCheckProduct(const EnableCheckProductRe
 }
 
 /**
- * @summary Enables data protection scoring for a single resource.
+ * @summary Enables the data protection score for a single resource.
  *
  * @param request EnableCheckResourceRequest
  * @param headers map
@@ -1047,7 +1175,7 @@ EnableCheckResourceResponse Client::enableCheckResourceWithOptions(const EnableC
 }
 
 /**
- * @summary Enables data protection scoring for a single resource.
+ * @summary Enables the data protection score for a single resource.
  *
  * @param request EnableCheckResourceRequest
  * @return EnableCheckResourceResponse
@@ -1059,7 +1187,7 @@ EnableCheckResourceResponse Client::enableCheckResource(const EnableCheckResourc
 }
 
 /**
- * @summary 开启跨账号管理
+ * @summary Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
  *
  * @param request EnableCrossAccountManagementRequest
  * @param headers map
@@ -1086,7 +1214,7 @@ EnableCrossAccountManagementResponse Client::enableCrossAccountManagementWithOpt
 }
 
 /**
- * @summary 开启跨账号管理
+ * @summary Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
  *
  * @param request EnableCrossAccountManagementRequest
  * @return EnableCrossAccountManagementResponse
@@ -1098,7 +1226,130 @@ EnableCrossAccountManagementResponse Client::enableCrossAccountManagement(const 
 }
 
 /**
- * @summary Queries the status of the Backup and Disaster Recovery Center.
+ * @summary Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+ *
+ * @param request GenerateAgentFileDownloadLinkRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GenerateAgentFileDownloadLinkResponse
+ */
+GenerateAgentFileDownloadLinkResponse Client::generateAgentFileDownloadLinkWithOptions(const string &FileId, const GenerateAgentFileDownloadLinkRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSessionId()) {
+    query["SessionId"] = request.getSessionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GenerateAgentFileDownloadLink"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/files/" , Darabonba::Encode::Encoder::percentEncode(FileId) , "/generate-download-link")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GenerateAgentFileDownloadLinkResponse>();
+}
+
+/**
+ * @summary Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+ *
+ * @param request GenerateAgentFileDownloadLinkRequest
+ * @return GenerateAgentFileDownloadLinkResponse
+ */
+GenerateAgentFileDownloadLinkResponse Client::generateAgentFileDownloadLink(const string &FileId, const GenerateAgentFileDownloadLinkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return generateAgentFileDownloadLinkWithOptions(FileId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+ *
+ * @param request GetAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentSessionResponse
+ */
+GetAgentSessionResponse Client::getAgentSessionWithOptions(const string &SessionId, const GetAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentSessionResponse>();
+}
+
+/**
+ * @summary Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+ *
+ * @param request GetAgentSessionRequest
+ * @return GetAgentSessionResponse
+ */
+GetAgentSessionResponse Client::getAgentSession(const string &SessionId, const GetAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAgentSessionWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+ *
+ * @param request GetBdrcAgentServiceRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetBdrcAgentServiceResponse
+ */
+GetBdrcAgentServiceResponse Client::getBdrcAgentServiceWithOptions(const GetBdrcAgentServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetBdrcAgentService"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/service")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetBdrcAgentServiceResponse>();
+}
+
+/**
+ * @summary Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+ *
+ * @param request GetBdrcAgentServiceRequest
+ * @return GetBdrcAgentServiceResponse
+ */
+GetBdrcAgentServiceResponse Client::getBdrcAgentService(const GetBdrcAgentServiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getBdrcAgentServiceWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the status of the Data Disaster Recovery center.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1123,7 +1374,7 @@ GetBdrcServiceResponse Client::getBdrcServiceWithOptions(const map<string, strin
 }
 
 /**
- * @summary Queries the status of the Backup and Disaster Recovery Center.
+ * @summary Queries the status of the Data Disaster Recovery center.
  *
  * @return GetBdrcServiceResponse
  */
@@ -1257,7 +1508,197 @@ GetResourceCategoryResponse Client::getResourceCategory(const GetResourceCategor
 }
 
 /**
- * @summary 创建跨账号纳管关系
+ * @summary Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+ *
+ * @param request InterruptAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return InterruptAgentSessionResponse
+ */
+InterruptAgentSessionResponse Client::interruptAgentSessionWithOptions(const string &SessionId, const InterruptAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "InterruptAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/interrupt")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<InterruptAgentSessionResponse>();
+}
+
+/**
+ * @summary Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+ *
+ * @param request InterruptAgentSessionRequest
+ * @return InterruptAgentSessionResponse
+ */
+InterruptAgentSessionResponse Client::interruptAgentSession(const string &SessionId, const InterruptAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return interruptAgentSessionWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+ *
+ * @param request ListAgentEventsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentEventsResponse
+ */
+ListAgentEventsResponse Client::listAgentEventsWithOptions(const string &SessionId, const ListAgentEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasOrder()) {
+    query["Order"] = request.getOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAgentEvents"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/events")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentEventsResponse>();
+}
+
+/**
+ * @summary Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+ *
+ * @param request ListAgentEventsRequest
+ * @return ListAgentEventsResponse
+ */
+ListAgentEventsResponse Client::listAgentEvents(const string &SessionId, const ListAgentEventsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAgentEventsWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+ *
+ * @param request ListAgentSessionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentSessionsResponse
+ */
+ListAgentSessionsResponse Client::listAgentSessionsWithOptions(const ListAgentSessionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAgentSessions"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentSessionsResponse>();
+}
+
+/**
+ * @summary Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+ *
+ * @param request ListAgentSessionsRequest
+ * @return ListAgentSessionsResponse
+ */
+ListAgentSessionsResponse Client::listAgentSessions(const ListAgentSessionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAgentSessionsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+ *
+ * @param request ListAgentSkillsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentSkillsResponse
+ */
+ListAgentSkillsResponse Client::listAgentSkillsWithOptions(const ListAgentSkillsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAgentSkills"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/skills")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentSkillsResponse>();
+}
+
+/**
+ * @summary Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+ *
+ * @param request ListAgentSkillsRequest
+ * @return ListAgentSkillsResponse
+ */
+ListAgentSkillsResponse Client::listAgentSkills(const ListAgentSkillsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAgentSkillsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the list of cross-account management relationships.
  *
  * @param request ListCrossAccountsRequest
  * @param headers map
@@ -1310,7 +1751,7 @@ ListCrossAccountsResponse Client::listCrossAccountsWithOptions(const ListCrossAc
 }
 
 /**
- * @summary 创建跨账号纳管关系
+ * @summary Queries the list of cross-account management relationships.
  *
  * @param request ListCrossAccountsRequest
  * @return ListCrossAccountsResponse
@@ -1444,7 +1885,7 @@ ListProtectionPoliciesResponse Client::listProtectionPolicies(const ListProtecti
 }
 
 /**
- * @summary Retrieves the application history of the protection policy.
+ * @summary Retrieves the application history of a protection policy.
  *
  * @param request ListProtectionPolicyApplicationsRequest
  * @param headers map
@@ -1497,7 +1938,7 @@ ListProtectionPolicyApplicationsResponse Client::listProtectionPolicyApplication
 }
 
 /**
- * @summary Retrieves the application history of the protection policy.
+ * @summary Retrieves the application history of a protection policy.
  *
  * @param request ListProtectionPolicyApplicationsRequest
  * @return ListProtectionPolicyApplicationsResponse
@@ -1509,7 +1950,7 @@ ListProtectionPolicyApplicationsResponse Client::listProtectionPolicyApplication
 }
 
 /**
- * @summary Retrieves a list of resource categories.
+ * @summary Retrieves the list of resource categories.
  *
  * @param request ListResourceCategoriesRequest
  * @param headers map
@@ -1550,7 +1991,7 @@ ListResourceCategoriesResponse Client::listResourceCategoriesWithOptions(const L
 }
 
 /**
- * @summary Retrieves a list of resource categories.
+ * @summary Retrieves the list of resource categories.
  *
  * @param request ListResourceCategoriesRequest
  * @return ListResourceCategoriesResponse
@@ -1562,7 +2003,46 @@ ListResourceCategoriesResponse Client::listResourceCategories(const ListResource
 }
 
 /**
- * @summary Enables the Backup and Disaster Recovery Center.
+ * @summary Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+ *
+ * @param request OpenBdrcAgentServiceRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OpenBdrcAgentServiceResponse
+ */
+OpenBdrcAgentServiceResponse Client::openBdrcAgentServiceWithOptions(const OpenBdrcAgentServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OpenBdrcAgentService"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/service/open")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OpenBdrcAgentServiceResponse>();
+}
+
+/**
+ * @summary Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+ *
+ * @param request OpenBdrcAgentServiceRequest
+ * @return OpenBdrcAgentServiceResponse
+ */
+OpenBdrcAgentServiceResponse Client::openBdrcAgentService(const OpenBdrcAgentServiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return openBdrcAgentServiceWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Enables the data disaster recovery center.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1587,7 +2067,7 @@ OpenBdrcServiceResponse Client::openBdrcServiceWithOptions(const map<string, str
 }
 
 /**
- * @summary Enables the Backup and Disaster Recovery Center.
+ * @summary Enables the data disaster recovery center.
  *
  * @return OpenBdrcServiceResponse
  */
@@ -1598,7 +2078,7 @@ OpenBdrcServiceResponse Client::openBdrcService() {
 }
 
 /**
- * @summary 预检查资源数量
+ * @summary Prechecks the resource count.
  *
  * @param tmpReq PrecheckResourceCountRequest
  * @param headers map
@@ -1641,7 +2121,7 @@ PrecheckResourceCountResponse Client::precheckResourceCountWithOptions(const Pre
 }
 
 /**
- * @summary 预检查资源数量
+ * @summary Prechecks the resource count.
  *
  * @param request PrecheckResourceCountRequest
  * @return PrecheckResourceCountResponse
@@ -1653,7 +2133,246 @@ PrecheckResourceCountResponse Client::precheckResourceCount(const PrecheckResour
 }
 
 /**
- * @summary 更新跨账号纳管关系
+ * @summary Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+ *
+ * @param request SendAgentMessageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SendAgentMessageResponse
+ */
+SendAgentMessageResponse Client::sendAgentMessageWithOptions(const string &SessionId, const SendAgentMessageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMessage()) {
+    body["Message"] = request.getMessage();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SendAgentMessage"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/send-message")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SendAgentMessageResponse>();
+}
+
+/**
+ * @summary Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+ *
+ * @param request SendAgentMessageRequest
+ * @return SendAgentMessageResponse
+ */
+SendAgentMessageResponse Client::sendAgentMessage(const string &SessionId, const SendAgentMessageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return sendAgentMessageWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+ *
+ * @param request StreamAgentEventsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StreamAgentEventsResponse
+ */
+FutureGenerator<StreamAgentEventsResponse> Client::streamAgentEventsWithSSE(const string &SessionId, const StreamAgentEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLastEventId()) {
+    query["LastEventId"] = request.getLastEventId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StreamAgentEvents"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/events/stream")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  FutureGenerator<SSEResponse> sseResp = callSSEApi(params, req, runtime);
+  for (SSEResponse resp : sseResp) {
+    if (!!resp.hasEvent() && !!resp.getEvent().hasData()) {
+      json data = json(json::parse(resp.getEvent().getData()));
+json       __retrun = json(json({
+        {"statusCode" , resp.getStatusCode()},
+        {"headers" , resp.getHeaders()},
+        {"id" , resp.getEvent().getId()},
+        {"event" , resp.getEvent().getEvent()},
+        {"body" , data}
+      })).get<StreamAgentEventsResponse>();
+return Darabonba::FutureGenerator<json>(__retrun);
+    }
+
+  }
+}
+
+/**
+ * @summary Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+ *
+ * @param request StreamAgentEventsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return StreamAgentEventsResponse
+ */
+StreamAgentEventsResponse Client::streamAgentEventsWithOptions(const string &SessionId, const StreamAgentEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLastEventId()) {
+    query["LastEventId"] = request.getLastEventId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "StreamAgentEvents"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/events/stream")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<StreamAgentEventsResponse>();
+}
+
+/**
+ * @summary Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+ *
+ * @param request StreamAgentEventsRequest
+ * @return StreamAgentEventsResponse
+ */
+StreamAgentEventsResponse Client::streamAgentEvents(const string &SessionId, const StreamAgentEventsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return streamAgentEventsWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+ *
+ * @param request SubmitAgentToolResultRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitAgentToolResultResponse
+ */
+SubmitAgentToolResultResponse Client::submitAgentToolResultWithOptions(const string &SessionId, const SubmitAgentToolResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasContent()) {
+    body["Content"] = request.getContent();
+  }
+
+  if (!!request.hasCustomToolUseId()) {
+    body["CustomToolUseId"] = request.getCustomToolUseId();
+  }
+
+  if (!!request.hasIsError()) {
+    body["IsError"] = request.getIsError();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SubmitAgentToolResult"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId) , "/submit-tool-result")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitAgentToolResultResponse>();
+}
+
+/**
+ * @summary Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+ *
+ * @param request SubmitAgentToolResultRequest
+ * @return SubmitAgentToolResultResponse
+ */
+SubmitAgentToolResultResponse Client::submitAgentToolResult(const string &SessionId, const SubmitAgentToolResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return submitAgentToolResultWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+ *
+ * @param request UpdateAgentSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAgentSessionResponse
+ */
+UpdateAgentSessionResponse Client::updateAgentSessionWithOptions(const string &SessionId, const UpdateAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasTitle()) {
+    body["Title"] = request.getTitle();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAgentSession"},
+    {"version" , "2023-08-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/agent/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionId))},
+    {"method" , "PATCH"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAgentSessionResponse>();
+}
+
+/**
+ * @summary Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+ *
+ * @param request UpdateAgentSessionRequest
+ * @return UpdateAgentSessionResponse
+ */
+UpdateAgentSessionResponse Client::updateAgentSession(const string &SessionId, const UpdateAgentSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateAgentSessionWithOptions(SessionId, request, headers, runtime);
+}
+
+/**
+ * @summary Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
  *
  * @param tmpReq UpdateCrossAccountsRequest
  * @param headers map
@@ -1700,7 +2419,7 @@ UpdateCrossAccountsResponse Client::updateCrossAccountsWithOptions(const UpdateC
 }
 
 /**
- * @summary 更新跨账号纳管关系
+ * @summary Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
  *
  * @param request UpdateCrossAccountsRequest
  * @return UpdateCrossAccountsResponse
@@ -1779,7 +2498,7 @@ UpdateProtectionPolicyResponse Client::updateProtectionPolicy(const string &Prot
 }
 
 /**
- * @summary Updates a resource category.
+ * @summary Updates a resource categorization.
  *
  * @param request UpdateResourceCategoryRequest
  * @param headers map
@@ -1820,7 +2539,7 @@ UpdateResourceCategoryResponse Client::updateResourceCategoryWithOptions(const U
 }
 
 /**
- * @summary Updates a resource category.
+ * @summary Updates a resource categorization.
  *
  * @param request UpdateResourceCategoryRequest
  * @return UpdateResourceCategoryResponse
@@ -1832,7 +2551,7 @@ UpdateResourceCategoryResponse Client::updateResourceCategory(const UpdateResour
 }
 
 /**
- * @summary Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+ * @summary Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
  *
  * @param request UpdateResourcesRequest
  * @param headers map
@@ -1865,7 +2584,7 @@ UpdateResourcesResponse Client::updateResourcesWithOptions(const UpdateResources
 }
 
 /**
- * @summary Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+ * @summary Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
  *
  * @param request UpdateResourcesRequest
  * @return UpdateResourcesResponse

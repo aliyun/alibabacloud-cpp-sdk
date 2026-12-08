@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The cross-account management relationships to add.
     shared_ptr<string> createTargetsShrink_ {};
+    // The cross-account management relationships to remove.
     shared_ptr<string> deleteTargetsShrink_ {};
   };
 

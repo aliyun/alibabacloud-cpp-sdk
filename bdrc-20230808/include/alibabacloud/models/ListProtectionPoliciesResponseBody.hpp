@@ -128,9 +128,9 @@ namespace Models
 
 
         protected:
-          // The sub-protection policy configuration.
+          // The configuration of the sub-protection policy.
           shared_ptr<string> config_ {};
-          // The sub-protection policy type.
+          // The type of the sub-protection policy.
           shared_ptr<string> subProtectionPolicyType_ {};
         };
 
@@ -195,7 +195,7 @@ namespace Models
 
 
           protected:
-            // The count of resources by type.
+            // The resource count by type.
             shared_ptr<int64_t> count_ {};
             // The resource type.
             shared_ptr<string> resourceType_ {};
@@ -241,7 +241,7 @@ namespace Models
           protected:
             // The application status.
             shared_ptr<string> applyStatus_ {};
-            // The count of resources by type.
+            // The resource count by type.
             shared_ptr<int64_t> count_ {};
           };
 
@@ -273,11 +273,11 @@ namespace Models
 
 
         protected:
-          // The count statistics of application status.
+          // The count of application statuses.
           shared_ptr<vector<LatestApplySummary::ApplyStatusCount>> applyStatusCount_ {};
-          // The time when the task was completed. Unix timestamp format, in seconds.
+          // The time when the task was completed. This value is a UNIX timestamp in seconds.
           shared_ptr<int64_t> completeTime_ {};
-          // The count of resources by type.
+          // The resource count by type.
           shared_ptr<vector<LatestApplySummary::ResourceCount>> resourceCount_ {};
         };
 
@@ -347,17 +347,17 @@ namespace Models
 
 
       protected:
-        // The attached resource category IDs.
+        // The IDs of the bound resource categories.
         shared_ptr<vector<string>> boundResourceCategoryIds_ {};
-        // The summary of the latest application result.
+        // The summary of the most recent application result.
         shared_ptr<Content::LatestApplySummary> latestApplySummary_ {};
-        // The time when the policy was last applied.
+        // The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.
         shared_ptr<int64_t> latestApplyTime_ {};
-        // The task ID of the latest policy application.
+        // The task ID of the most recent policy application.
         shared_ptr<string> latestTaskId_ {};
-        // The protection policy ID.
+        // The ID of the protection policy.
         shared_ptr<string> protectionPolicyId_ {};
-        // The protection policy name.
+        // The name of the protection policy.
         shared_ptr<string> protectionPolicyName_ {};
         // The region ID of the protection policy.
         shared_ptr<string> protectionPolicyRegionId_ {};
@@ -398,13 +398,13 @@ namespace Models
 
 
     protected:
-      // The response parameters.
+      // The response content.
       shared_ptr<vector<Data::Content>> content_ {};
       // The maximum number of results requested.
       shared_ptr<int32_t> maxResults_ {};
-      // The paging token.
+      // The pagination token.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries returned.
+      // The total number of results.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -427,9 +427,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<ListProtectionPoliciesResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

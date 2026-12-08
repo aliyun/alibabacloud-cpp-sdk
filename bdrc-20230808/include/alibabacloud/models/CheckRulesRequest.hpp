@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the resource.
+    // The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> resourceArn_ {};
-    // The ID of the rule to update. If you do not specify this parameter, all rules are updated.
+    // The ID of the rule to check. If this parameter is not specified, all rules are checked.
     shared_ptr<string> ruleId_ {};
   };
 

@@ -188,35 +188,35 @@ namespace Models
 
 
     protected:
-      // The completion time, formatted as a Unix timestamp in seconds.
+      // The task completion time. This value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> completeTime_ {};
-      // The error message returned if the task fails.
+      // The error message if the task fails.
       shared_ptr<string> errorMessage_ {};
-      // The execution ID. This parameter is deprecated and always returns an empty string.
+      // The execution ID. This parameter is not currently used and returns an empty value.
       shared_ptr<string> executionId_ {};
-      // The expiration time, formatted as a Unix timestamp in seconds.
+      // The expiration time. This value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> expireTime_ {};
-      // The task\\"s progress, measured on a scale of 0 to 10,000.
+      // The progress (0 - 10000).
       shared_ptr<int32_t> progress_ {};
-      // The ID of the request.
+      // The request ID.
       shared_ptr<string> requestId_ {};
-      // The start time, formatted as a Unix timestamp in seconds.
+      // The start time. This value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> startTime_ {};
       // The task description.
       shared_ptr<string> taskDescription_ {};
-      // The details of the task execution.
+      // The detailed information about the task execution.
       shared_ptr<string> taskDetail_ {};
-      // The ID of the task.
+      // The task ID.
       shared_ptr<string> taskId_ {};
       // The task name.
       shared_ptr<string> taskName_ {};
-      // The task priority. Valid values: `HIGH` (typically for user-initiated tasks) and `LOW` (typically for background tasks).
+      // The task priority.
       shared_ptr<string> taskPriority_ {};
-      // The result of the task.
+      // The task execution result.
       shared_ptr<string> taskResult_ {};
-      // The status of the task. Valid values: `CREATED` (Created), `RUNNING` (Running), `COMPLETE` (Completed), `FAILED` (Failed), `EXPIRED` (Expired), and `CANCELED` (Canceled).
+      // The task status.
       shared_ptr<string> taskStatus_ {};
-      // The task type. Valid values: `UPDATE_RESOURCES` (updates resources and their statuses) and `CHECK_RULES`.
+      // The task type.
       shared_ptr<string> taskType_ {};
     };
 
@@ -241,7 +241,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<DescribeTaskResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

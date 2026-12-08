@@ -126,7 +126,7 @@ namespace Models
 
 
         protected:
-          // The number of resources of each type.
+          // The resource count for each resource type.
           shared_ptr<int64_t> count_ {};
           // The resource type.
           shared_ptr<string> resourceType_ {};
@@ -187,23 +187,21 @@ namespace Models
 
 
       protected:
-        // The applicable product type. If this parameter is empty, all products are matched.
+        // The applicable product type. If empty, all products are matched.
         shared_ptr<string> productType_ {};
         // The resource category ID, which is globally unique.
         shared_ptr<string> resourceCategoryId_ {};
         // The resource name, which is unique within the namespace.
         shared_ptr<string> resourceCategoryName_ {};
         // The resource category type. Valid values:
-        // 
-        // - DEFAULT: default group created by the system, cannot be deleted.
-        // 
-        // - CUSTOM: custom group, can be deleted.
+        // - DEFAULT: a default group that is created by the system and cannot be deleted.
+        // - CUSTOM: a custom group that can be deleted.
         shared_ptr<string> resourceCategoryType_ {};
-        // The number of resources of each type.
+        // The resource count for each resource type.
         shared_ptr<vector<Content::ResourceCount>> resourceCount_ {};
-        // The resource matcher. If this parameter is empty, no resources are matched.
+        // The resource matcher. If empty, no resources are matched.
         shared_ptr<string> resourceMatcher_ {};
-        // The applicable resource type. If this parameter is empty, all resources are matched.
+        // The applicable resource type. If empty, all resources are matched.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -242,11 +240,11 @@ namespace Models
     protected:
       // The collection of records returned in this request.
       shared_ptr<vector<Data::Content>> content_ {};
-      // The maximum number of records returned in this request.
+      // The maximum number of records to return in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // Indicates the position where the current call returns data from. An empty value indicates that all data has been read.
+      // The position to which the current call has read. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
-      // The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.
+      // The total number of records that match the request criteria. This parameter is optional and may not be returned by default.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -271,7 +269,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<ListResourceCategoriesResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 
