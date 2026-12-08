@@ -50,6 +50,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(InputParams, inputParams_);
         DARABONBA_PTR_TO_JSON(ProcessStrategyUuid, processStrategyUuid_);
         DARABONBA_PTR_TO_JSON(ProcessTime, processTime_);
+        DARABONBA_PTR_TO_JSON(ProtectionConfig, protectionConfig_);
         DARABONBA_PTR_TO_JSON(RemoveTime, removeTime_);
         DARABONBA_PTR_TO_JSON(ReqUuid, reqUuid_);
         DARABONBA_PTR_TO_JSON(SceneCode, sceneCode_);
@@ -75,6 +76,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(InputParams, inputParams_);
         DARABONBA_PTR_FROM_JSON(ProcessStrategyUuid, processStrategyUuid_);
         DARABONBA_PTR_FROM_JSON(ProcessTime, processTime_);
+        DARABONBA_PTR_FROM_JSON(ProtectionConfig, protectionConfig_);
         DARABONBA_PTR_FROM_JSON(RemoveTime, removeTime_);
         DARABONBA_PTR_FROM_JSON(ReqUuid, reqUuid_);
         DARABONBA_PTR_FROM_JSON(SceneCode, sceneCode_);
@@ -100,9 +102,9 @@ namespace Models
       virtual bool empty() const override { return this->creator_ == nullptr
         && this->entityName_ == nullptr && this->entityType_ == nullptr && this->entityUuid_ == nullptr && this->errCode_ == nullptr && this->errMsg_ == nullptr
         && this->errTip_ == nullptr && this->eventUuid_ == nullptr && this->gmtCreateMillis_ == nullptr && this->gmtModifiedMillis_ == nullptr && this->inputParams_ == nullptr
-        && this->processStrategyUuid_ == nullptr && this->processTime_ == nullptr && this->removeTime_ == nullptr && this->reqUuid_ == nullptr && this->sceneCode_ == nullptr
-        && this->sceneName_ == nullptr && this->scope_ == nullptr && this->source_ == nullptr && this->taskId_ == nullptr && this->taskStatus_ == nullptr
-        && this->triggerSource_ == nullptr && this->yunCode_ == nullptr; };
+        && this->processStrategyUuid_ == nullptr && this->processTime_ == nullptr && this->protectionConfig_ == nullptr && this->removeTime_ == nullptr && this->reqUuid_ == nullptr
+        && this->sceneCode_ == nullptr && this->sceneName_ == nullptr && this->scope_ == nullptr && this->source_ == nullptr && this->taskId_ == nullptr
+        && this->taskStatus_ == nullptr && this->triggerSource_ == nullptr && this->yunCode_ == nullptr; };
       // creator Field Functions 
       bool hasCreator() const { return this->creator_ != nullptr;};
       void deleteCreator() { this->creator_ = nullptr;};
@@ -194,6 +196,13 @@ namespace Models
       inline ProcessTasks& setProcessTime(int64_t processTime) { DARABONBA_PTR_SET_VALUE(processTime_, processTime) };
 
 
+      // protectionConfig Field Functions 
+      bool hasProtectionConfig() const { return this->protectionConfig_ != nullptr;};
+      void deleteProtectionConfig() { this->protectionConfig_ = nullptr;};
+      inline string getProtectionConfig() const { DARABONBA_PTR_GET_DEFAULT(protectionConfig_, "") };
+      inline ProcessTasks& setProtectionConfig(string protectionConfig) { DARABONBA_PTR_SET_VALUE(protectionConfig_, protectionConfig) };
+
+
       // removeTime Field Functions 
       bool hasRemoveTime() const { return this->removeTime_ != nullptr;};
       void deleteRemoveTime() { this->removeTime_ = nullptr;};
@@ -265,11 +274,11 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID that submitted the disposal task.
+      // The ID of the Alibaba Cloud account that submitted the remediation task.
       shared_ptr<string> creator_ {};
-      // The name of the disposed entity.
+      // The name of the remediated entity.
       shared_ptr<string> entityName_ {};
-      // The type of the disposed entity.
+      // The type of the remediated entity.
       shared_ptr<string> entityType_ {};
       // The UUID of the entity.
       shared_ptr<string> entityUuid_ {};
@@ -277,45 +286,47 @@ namespace Models
       shared_ptr<string> errCode_ {};
       // The error message.
       shared_ptr<string> errMsg_ {};
-      // The error tip.
+      // The error hint.
       shared_ptr<string> errTip_ {};
       // The UUID of the event.
       shared_ptr<string> eventUuid_ {};
-      // The creation time of the disposal task. Format: 13-digit timestamp.
+      // The creation time of the remediation task. The value is a 13-digit timestamp.
       shared_ptr<int64_t> gmtCreateMillis_ {};
-      // The modification time of the disposal task. Format: 13-digit timestamp.
+      // The modification time of the remediation task. The value is a 13-digit timestamp.
       shared_ptr<int64_t> gmtModifiedMillis_ {};
-      // The input parameters of the disposal task.
+      // The input parameters of the remediation task.
       shared_ptr<string> inputParams_ {};
-      // The ID of the associated strategy.
+      // The ID of the associated policy.
       shared_ptr<string> processStrategyUuid_ {};
-      // The time when the disposal task was dispatched. Format: 13-digit timestamp.
+      // The dispatch time of the remediation task. The value is a 13-digit timestamp.
       shared_ptr<int64_t> processTime_ {};
-      // The unblocking time of the disposal task. Format: 13-digit timestamp.
+      // The registered protection configuration for the current disposal task. The value is a JSON object string. After parsing, the corresponding location field is retrieved based on the Type. This field is empty if no registered location information is available.
+      shared_ptr<string> protectionConfig_ {};
+      // The unblocking time of the remediation task. The value is a 13-digit timestamp.
       shared_ptr<int64_t> removeTime_ {};
       // The UUID of the playbook execution record.
       shared_ptr<string> reqUuid_ {};
-      // The scene code of the disposal task.
+      // The code of the scenario for the remediation task.
       shared_ptr<string> sceneCode_ {};
-      // The scene name of the disposal task.
+      // The name of the scenario for the remediation task.
       shared_ptr<string> sceneName_ {};
-      // The Alibaba Cloud account ID for the disposal.
+      // The ID of the Alibaba Cloud account for the response task.
       shared_ptr<string> scope_ {};
-      // The submission source of the disposal task.
+      // The submission source of the remediation task.
       shared_ptr<string> source_ {};
-      // The unique identifier of the disposal task.
+      // The unique identifier of the remediation task.
       shared_ptr<string> taskId_ {};
-      // The status of the disposal task.
+      // The status of the remediation task.
       shared_ptr<int32_t> taskStatus_ {};
-      // The trigger source of the disposal task. Valid values:
+      // The trigger source of the response task. Valid values:
       // 
-      // - **system**: Triggered by manual event disposal.
-      // - **custom**: Triggered by an automatic response rule based on an event.
-      // - **custom_alert**: Triggered by an automatic response rule based on an alert.
-      // - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-      // - **soar-mdr**: Triggered by the Managed Security Service.
+      // - **system**: Triggered by manual event response.
+      // - **custom**: Triggered by an event based on an automatic response rule.
+      // - **custom_alert**: Triggered by an alert based on an automatic response rule.
+      // - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+      // - **soar-mdr**: Triggered by Managed Security Service.
       shared_ptr<string> triggerSource_ {};
-      // The code of the cloud product associated with the disposal task.
+      // The code of the cloud service associated with the remediation task.
       shared_ptr<string> yunCode_ {};
     };
 
@@ -366,11 +377,11 @@ namespace Models
 
 
     protected:
-      // The current page number in the paging query.
+      // The current page number for paging in a paged query.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries returned per page in the paging query.
+      // The number of entries per page for paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of queried entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -402,11 +413,11 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The information displayed on the page.
     shared_ptr<DescribeProcessTasksResponseBody::Page> page_ {};
-    // The list of disposal tasks.
+    // The list of remediation tasks.
     shared_ptr<vector<DescribeProcessTasksResponseBody::ProcessTasks>> processTasks_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

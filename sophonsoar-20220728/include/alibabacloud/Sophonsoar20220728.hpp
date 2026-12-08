@@ -21,7 +21,7 @@ namespace Sophonsoar20220728
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Compares the configurations of two published playbook versions.
+       * @summary Compares the configuration information of two published versions of a playbook.
        *
        * @param request ComparePlaybooksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Sophonsoar20220728
       Models::ComparePlaybooksResponse comparePlaybooksWithOptions(const Models::ComparePlaybooksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Compares the configurations of two published playbook versions.
+       * @summary Compares the configuration information of two published versions of a playbook.
        *
        * @param request ComparePlaybooksRequest
        * @return ComparePlaybooksResponse
@@ -38,9 +38,9 @@ namespace Sophonsoar20220728
       Models::ComparePlaybooksResponse comparePlaybooks(const Models::ComparePlaybooksRequest &request);
 
       /**
-       * @summary Convert XML configuration.
+       * @summary Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
        *
-       * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+       * @description Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
        *
        * @param request ConvertPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -49,9 +49,9 @@ namespace Sophonsoar20220728
       Models::ConvertPlaybookResponse convertPlaybookWithOptions(const Models::ConvertPlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Convert XML configuration.
+       * @summary Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
        *
-       * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+       * @description Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
        *
        * @param request ConvertPlaybookRequest
        * @return ConvertPlaybookResponse
@@ -61,7 +61,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Copies a playbook.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request CopyPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -72,7 +72,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Copies a playbook.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request CopyPlaybookRequest
        * @return CopyPlaybookResponse
@@ -80,7 +80,7 @@ namespace Sophonsoar20220728
       Models::CopyPlaybookResponse copyPlaybook(const Models::CopyPlaybookRequest &request);
 
       /**
-       * @summary Creates a new playbook.
+       * @summary Creates an initialized playbook.
        *
        * @param request CreatePlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -89,7 +89,7 @@ namespace Sophonsoar20220728
       Models::CreatePlaybookResponse createPlaybookWithOptions(const Models::CreatePlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a new playbook.
+       * @summary Creates an initialized playbook.
        *
        * @param request CreatePlaybookRequest
        * @return CreatePlaybookResponse
@@ -114,7 +114,7 @@ namespace Sophonsoar20220728
       Models::DebugPlaybookResponse debugPlaybook(const Models::DebugPlaybookRequest &request);
 
       /**
-       * @summary Deletes a component asset.
+       * @summary Deletes the asset information of a component configuration.
        *
        * @param request DeleteComponentAssetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -123,7 +123,7 @@ namespace Sophonsoar20220728
       Models::DeleteComponentAssetResponse deleteComponentAssetWithOptions(const Models::DeleteComponentAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a component asset.
+       * @summary Deletes the asset information of a component configuration.
        *
        * @param request DeleteComponentAssetRequest
        * @return DeleteComponentAssetResponse
@@ -148,7 +148,9 @@ namespace Sophonsoar20220728
       Models::DeletePlaybookResponse deletePlaybook(const Models::DeletePlaybookRequest &request);
 
       /**
-       * @summary Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+       * @summary Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+       *
+       * @description Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
        *
        * @param request DescribeComponentAssetFormRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -157,7 +159,9 @@ namespace Sophonsoar20220728
       Models::DescribeComponentAssetFormResponse describeComponentAssetFormWithOptions(const Models::DescribeComponentAssetFormRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+       * @summary Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+       *
+       * @description Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
        *
        * @param request DescribeComponentAssetFormRequest
        * @return DescribeComponentAssetFormResponse
@@ -165,7 +169,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentAssetFormResponse describeComponentAssetForm(const Models::DescribeComponentAssetFormRequest &request);
 
       /**
-       * @summary Retrieves the asset list for a component.
+       * @summary Retrieves the list of assets for a specified component.
        *
        * @param request DescribeComponentAssetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -174,7 +178,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentAssetsResponse describeComponentAssetsWithOptions(const Models::DescribeComponentAssetsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the asset list for a component.
+       * @summary Retrieves the list of assets for a specified component.
        *
        * @param request DescribeComponentAssetsRequest
        * @return DescribeComponentAssetsResponse
@@ -182,7 +186,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentAssetsResponse describeComponentAssets(const Models::DescribeComponentAssetsRequest &request);
 
       /**
-       * @summary Retrieves a list of standard components that you can use.
+       * @summary Retrieves the list of common components available to the user.
        *
        * @param request DescribeComponentListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -191,7 +195,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentListResponse describeComponentListWithOptions(const Models::DescribeComponentListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of standard components that you can use.
+       * @summary Retrieves the list of common components available to the user.
        *
        * @param request DescribeComponentListRequest
        * @return DescribeComponentListResponse
@@ -199,7 +203,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentListResponse describeComponentList(const Models::DescribeComponentListRequest &request);
 
       /**
-       * @summary Retrieves a list of predefined components.
+       * @summary Retrieves the list of predefined components available to the user.
        *
        * @param request DescribeComponentPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -208,7 +212,7 @@ namespace Sophonsoar20220728
       Models::DescribeComponentPlaybookResponse describeComponentPlaybookWithOptions(const Models::DescribeComponentPlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of predefined components.
+       * @summary Retrieves the list of predefined components available to the user.
        *
        * @param request DescribeComponentPlaybookRequest
        * @return DescribeComponentPlaybookResponse
@@ -216,7 +220,9 @@ namespace Sophonsoar20220728
       Models::DescribeComponentPlaybookResponse describeComponentPlaybook(const Models::DescribeComponentPlaybookRequest &request);
 
       /**
-       * @summary Obtains the JavaScript (JS) file that a component uses to render the page.
+       * @summary Retrieves the JavaScript file of a component for page rendering.
+       *
+       * @description When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
        *
        * @param request DescribeComponentsJsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -225,7 +231,9 @@ namespace Sophonsoar20220728
       Models::DescribeComponentsJsResponse describeComponentsJsWithOptions(const Models::DescribeComponentsJsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the JavaScript (JS) file that a component uses to render the page.
+       * @summary Retrieves the JavaScript file of a component for page rendering.
+       *
+       * @description When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
        *
        * @param request DescribeComponentsJsRequest
        * @return DescribeComponentsJsResponse
@@ -233,7 +241,9 @@ namespace Sophonsoar20220728
       Models::DescribeComponentsJsResponse describeComponentsJs(const Models::DescribeComponentsJsRequest &request);
 
       /**
-       * @summary Retrieves a list of distinct playbook releases.
+       * @summary Retrieves a list of deduplicated published playbook versions.
+       *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
        *
        * @param request DescribeDistinctReleasesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -242,7 +252,9 @@ namespace Sophonsoar20220728
       Models::DescribeDistinctReleasesResponse describeDistinctReleasesWithOptions(const Models::DescribeDistinctReleasesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of distinct playbook releases.
+       * @summary Retrieves a list of deduplicated published playbook versions.
+       *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
        *
        * @param request DescribeDistinctReleasesRequest
        * @return DescribeDistinctReleasesResponse
@@ -250,7 +262,7 @@ namespace Sophonsoar20220728
       Models::DescribeDistinctReleasesResponse describeDistinctReleases(const Models::DescribeDistinctReleasesRequest &request);
 
       /**
-       * @summary Queries the enumeration information for a product.
+       * @summary Retrieves the enumeration information required by the product.
        *
        * @param request DescribeEnumItemsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -259,7 +271,7 @@ namespace Sophonsoar20220728
       Models::DescribeEnumItemsResponse describeEnumItemsWithOptions(const Models::DescribeEnumItemsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the enumeration information for a product.
+       * @summary Retrieves the enumeration information required by the product.
        *
        * @param request DescribeEnumItemsRequest
        * @return DescribeEnumItemsResponse
@@ -267,7 +279,7 @@ namespace Sophonsoar20220728
       Models::DescribeEnumItemsResponse describeEnumItems(const Models::DescribeEnumItemsRequest &request);
 
       /**
-       * @summary Queries a list of executable playbooks that are used to configure automated response plans.
+       * @summary Retrieves a list of executable playbooks for configuring an automatic response plan.
        *
        * @param request DescribeExecutePlaybooksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -276,7 +288,7 @@ namespace Sophonsoar20220728
       Models::DescribeExecutePlaybooksResponse describeExecutePlaybooksWithOptions(const Models::DescribeExecutePlaybooksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of executable playbooks that are used to configure automated response plans.
+       * @summary Retrieves a list of executable playbooks for configuring an automatic response plan.
        *
        * @param request DescribeExecutePlaybooksRequest
        * @return DescribeExecutePlaybooksResponse
@@ -284,7 +296,9 @@ namespace Sophonsoar20220728
       Models::DescribeExecutePlaybooksResponse describeExecutePlaybooks(const Models::DescribeExecutePlaybooksRequest &request);
 
       /**
-       * @summary Retrieves global configuration information for the product.
+       * @summary Retrieves the global and general configuration information for the service.
+       *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
        *
        * @param request DescribeFieldRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -293,7 +307,9 @@ namespace Sophonsoar20220728
       Models::DescribeFieldResponse describeFieldWithOptions(const Models::DescribeFieldRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves global configuration information for the product.
+       * @summary Retrieves the global and general configuration information for the service.
+       *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
        *
        * @param request DescribeFieldRequest
        * @return DescribeFieldResponse
@@ -301,9 +317,9 @@ namespace Sophonsoar20220728
       Models::DescribeFieldResponse describeField(const Models::DescribeFieldRequest &request);
 
       /**
-       * @summary Queries groups of Alibaba Cloud services.
+       * @summary Retrieves the group list of Alibaba Cloud products.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeGroupProductionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -312,9 +328,9 @@ namespace Sophonsoar20220728
       Models::DescribeGroupProductionsResponse describeGroupProductionsWithOptions(const Models::DescribeGroupProductionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries groups of Alibaba Cloud services.
+       * @summary Retrieves the group list of Alibaba Cloud products.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeGroupProductionsRequest
        * @return DescribeGroupProductionsResponse
@@ -322,7 +338,7 @@ namespace Sophonsoar20220728
       Models::DescribeGroupProductionsResponse describeGroupProductions(const Models::DescribeGroupProductionsRequest &request);
 
       /**
-       * @summary Describes the output structure of each node in a playbook based on the latest execution record.
+       * @summary Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
        *
        * @param request DescribeLatestRecordSchemaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -331,7 +347,7 @@ namespace Sophonsoar20220728
       Models::DescribeLatestRecordSchemaResponse describeLatestRecordSchemaWithOptions(const Models::DescribeLatestRecordSchemaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the output structure of each node in a playbook based on the latest execution record.
+       * @summary Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
        *
        * @param request DescribeLatestRecordSchemaRequest
        * @return DescribeLatestRecordSchemaResponse
@@ -356,9 +372,9 @@ namespace Sophonsoar20220728
       Models::DescribeNodeParamTagsResponse describeNodeParamTags(const Models::DescribeNodeParamTagsRequest &request);
 
       /**
-       * @summary Queries notification templates.
+       * @summary Queries the list of notification message templates.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeNotifyTemplateListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -367,9 +383,9 @@ namespace Sophonsoar20220728
       Models::DescribeNotifyTemplateListResponse describeNotifyTemplateListWithOptions(const Models::DescribeNotifyTemplateListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries notification templates.
+       * @summary Queries the list of notification message templates.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeNotifyTemplateListRequest
        * @return DescribeNotifyTemplateListResponse
@@ -377,9 +393,9 @@ namespace Sophonsoar20220728
       Models::DescribeNotifyTemplateListResponse describeNotifyTemplateList(const Models::DescribeNotifyTemplateListRequest &request);
 
       /**
-       * @summary Queries the details of an API operation.
+       * @summary Retrieves the details of a product API.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeOpenApiInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -388,9 +404,9 @@ namespace Sophonsoar20220728
       Models::DescribeOpenApiInfoResponse describeOpenApiInfoWithOptions(const Models::DescribeOpenApiInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an API operation.
+       * @summary Retrieves the details of a product API.
        *
-       * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeOpenApiInfoRequest
        * @return DescribeOpenApiInfoResponse
@@ -398,9 +414,9 @@ namespace Sophonsoar20220728
       Models::DescribeOpenApiInfoResponse describeOpenApiInfo(const Models::DescribeOpenApiInfoRequest &request);
 
       /**
-       * @summary Retrieve the API list for a product.
+       * @summary Retrieves the list of API operations for a product.
        *
-       * @description Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeOpenApiListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -409,9 +425,9 @@ namespace Sophonsoar20220728
       Models::DescribeOpenApiListResponse describeOpenApiListWithOptions(const Models::DescribeOpenApiListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieve the API list for a product.
+       * @summary Retrieves the list of API operations for a product.
        *
-       * @description Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeOpenApiListRequest
        * @return DescribeOpenApiListResponse
@@ -419,7 +435,7 @@ namespace Sophonsoar20220728
       Models::DescribeOpenApiListResponse describeOpenApiList(const Models::DescribeOpenApiListRequest &request);
 
       /**
-       * @summary Retrieves the XML configuration of a playbook.
+       * @summary Retrieves the XML configuration information of a playbook.
        *
        * @param request DescribePlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -428,7 +444,7 @@ namespace Sophonsoar20220728
       Models::DescribePlaybookResponse describePlaybookWithOptions(const Models::DescribePlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the XML configuration of a playbook.
+       * @summary Retrieves the XML configuration information of a playbook.
        *
        * @param request DescribePlaybookRequest
        * @return DescribePlaybookResponse
@@ -436,7 +452,7 @@ namespace Sophonsoar20220728
       Models::DescribePlaybookResponse describePlaybook(const Models::DescribePlaybookRequest &request);
 
       /**
-       * @summary Retrieves the input and output parameter configurations for a playbook.
+       * @summary Retrieves the configuration information of the input and output parameters for a playbook.
        *
        * @param request DescribePlaybookInputOutputRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -445,7 +461,7 @@ namespace Sophonsoar20220728
       Models::DescribePlaybookInputOutputResponse describePlaybookInputOutputWithOptions(const Models::DescribePlaybookInputOutputRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the input and output parameter configurations for a playbook.
+       * @summary Retrieves the configuration information of the input and output parameters for a playbook.
        *
        * @param request DescribePlaybookInputOutputRequest
        * @return DescribePlaybookInputOutputResponse
@@ -521,9 +537,9 @@ namespace Sophonsoar20220728
       Models::DescribePlaybookReleasesResponse describePlaybookReleases(const Models::DescribePlaybookReleasesRequest &request);
 
       /**
-       * @summary Queries a list of playbooks.
+       * @summary Retrieves a list of playbooks.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribePlaybooksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -532,9 +548,9 @@ namespace Sophonsoar20220728
       Models::DescribePlaybooksResponse describePlaybooksWithOptions(const Models::DescribePlaybooksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of playbooks.
+       * @summary Retrieves a list of playbooks.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribePlaybooksRequest
        * @return DescribePlaybooksResponse
@@ -561,7 +577,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Retrieves statistics information.
        *
-       * @description Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeProcessStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -572,7 +588,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Retrieves statistics information.
        *
-       * @description Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeProcessStatisticsRequest
        * @return DescribeProcessStatisticsResponse
@@ -597,9 +613,9 @@ namespace Sophonsoar20220728
       Models::DescribeProcessTaskCountResponse describeProcessTaskCount(const Models::DescribeProcessTaskCountRequest &request);
 
       /**
-       * @summary Retrieves a list of disposal tasks.
+       * @summary Queries the list of response tasks.
        *
-       * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+       * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request DescribeProcessTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -608,9 +624,9 @@ namespace Sophonsoar20220728
       Models::DescribeProcessTasksResponse describeProcessTasksWithOptions(const Models::DescribeProcessTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of disposal tasks.
+       * @summary Queries the list of response tasks.
        *
-       * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+       * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request DescribeProcessTasksRequest
        * @return DescribeProcessTasksResponse
@@ -703,9 +719,9 @@ namespace Sophonsoar20220728
       Models::DescribeSophonCommandsResponse describeSophonCommands(const Models::DescribeSophonCommandsRequest &request);
 
       /**
-       * @summary Queries the API operations of a cloud service provider.
+       * @summary Queries the list of OpenAPIs from cloud vendors.
        *
-       * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeVendorApiListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -714,9 +730,9 @@ namespace Sophonsoar20220728
       Models::DescribeVendorApiListResponse describeVendorApiListWithOptions(const Models::DescribeVendorApiListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the API operations of a cloud service provider.
+       * @summary Queries the list of OpenAPIs from cloud vendors.
        *
-       * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request DescribeVendorApiListRequest
        * @return DescribeVendorApiListResponse
@@ -811,6 +827,8 @@ namespace Sophonsoar20220728
       /**
        * @summary Retrieves a list of all playbooks.
        *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+       *
        * @param request QueryTreeDataRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return QueryTreeDataResponse
@@ -820,13 +838,17 @@ namespace Sophonsoar20220728
       /**
        * @summary Retrieves a list of all playbooks.
        *
+       * @description When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+       *
        * @param request QueryTreeDataRequest
        * @return QueryTreeDataResponse
        */
       Models::QueryTreeDataResponse queryTreeData(const Models::QueryTreeDataRequest &request);
 
       /**
-       * @summary Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+       * @summary Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+       *
+       * @description This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
        *
        * @param request RevertPlaybookReleaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -835,7 +857,9 @@ namespace Sophonsoar20220728
       Models::RevertPlaybookReleaseResponse revertPlaybookReleaseWithOptions(const Models::RevertPlaybookReleaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+       * @summary Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+       *
+       * @description This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
        *
        * @param request RevertPlaybookReleaseRequest
        * @return RevertPlaybookReleaseResponse
@@ -843,9 +867,9 @@ namespace Sophonsoar20220728
       Models::RevertPlaybookReleaseResponse revertPlaybookRelease(const Models::RevertPlaybookReleaseRequest &request);
 
       /**
-       * @summary Runs the notification component to send an email message.
+       * @summary Sends a message by using the email notification component.
        *
-       * @description Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithEmailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -854,9 +878,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithEmailResponse runNotifyComponentWithEmailWithOptions(const Models::RunNotifyComponentWithEmailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Runs the notification component to send an email message.
+       * @summary Sends a message by using the email notification component.
        *
-       * @description Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithEmailRequest
        * @return RunNotifyComponentWithEmailResponse
@@ -864,9 +888,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithEmailResponse runNotifyComponentWithEmail(const Models::RunNotifyComponentWithEmailRequest &request);
 
       /**
-       * @summary Sends a message using the notification component in Message Center.
+       * @summary Executes the notification component to send a message through Message Center.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithMessageCenterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -875,9 +899,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithMessageCenterResponse runNotifyComponentWithMessageCenterWithOptions(const Models::RunNotifyComponentWithMessageCenterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sends a message using the notification component in Message Center.
+       * @summary Executes the notification component to send a message through Message Center.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithMessageCenterRequest
        * @return RunNotifyComponentWithMessageCenterResponse
@@ -885,9 +909,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithMessageCenterResponse runNotifyComponentWithMessageCenter(const Models::RunNotifyComponentWithMessageCenterRequest &request);
 
       /**
-       * @summary Sends a message from a notification component using a webhook.
+       * @summary Sends a message by using the notification component webhook.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithWebhookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -896,9 +920,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithWebhookResponse runNotifyComponentWithWebhookWithOptions(const Models::RunNotifyComponentWithWebhookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sends a message from a notification component using a webhook.
+       * @summary Sends a message by using the notification component webhook.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+       * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
        *
        * @param request RunNotifyComponentWithWebhookRequest
        * @return RunNotifyComponentWithWebhookResponse
@@ -906,9 +930,9 @@ namespace Sophonsoar20220728
       Models::RunNotifyComponentWithWebhookResponse runNotifyComponentWithWebhook(const Models::RunNotifyComponentWithWebhookRequest &request);
 
       /**
-       * @summary Executes a Python 3 code snippet for data processing.
+       * @summary Submits and executes a Python 3 code snippet for data processing only.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+       * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request RunPython3ScriptRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -917,9 +941,9 @@ namespace Sophonsoar20220728
       Models::RunPython3ScriptResponse runPython3ScriptWithOptions(const Models::RunPython3ScriptRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Executes a Python 3 code snippet for data processing.
+       * @summary Submits and executes a Python 3 code snippet for data processing only.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+       * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request RunPython3ScriptRequest
        * @return RunPython3ScriptResponse
@@ -929,7 +953,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Triggers an enabled custom or predefined playbook.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+       * @description Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
        *
        * @param request TriggerPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -940,7 +964,7 @@ namespace Sophonsoar20220728
       /**
        * @summary Triggers an enabled custom or predefined playbook.
        *
-       * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+       * @description Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
        *
        * @param request TriggerPlaybookRequest
        * @return TriggerPlaybookResponse
@@ -965,9 +989,9 @@ namespace Sophonsoar20220728
       Models::TriggerProcessTaskResponse triggerProcessTask(const Models::TriggerProcessTaskRequest &request);
 
       /**
-       * @summary Triggers a playbook or a response command.
+       * @summary Triggers the execution of a playbook or a response command.
        *
-       * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+       * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request TriggerSophonPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -976,9 +1000,9 @@ namespace Sophonsoar20220728
       Models::TriggerSophonPlaybookResponse triggerSophonPlaybookWithOptions(const Models::TriggerSophonPlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Triggers a playbook or a response command.
+       * @summary Triggers the execution of a playbook or a response command.
        *
-       * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+       * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
        *
        * @param request TriggerSophonPlaybookRequest
        * @return TriggerSophonPlaybookResponse
@@ -986,7 +1010,7 @@ namespace Sophonsoar20220728
       Models::TriggerSophonPlaybookResponse triggerSophonPlaybook(const Models::TriggerSophonPlaybookRequest &request);
 
       /**
-       * @summary Verifies that a playbook configuration is correct and its orchestration logic is valid.
+       * @summary Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
        *
        * @param request VerifyPlaybookRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -995,7 +1019,7 @@ namespace Sophonsoar20220728
       Models::VerifyPlaybookResponse verifyPlaybookWithOptions(const Models::VerifyPlaybookRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Verifies that a playbook configuration is correct and its orchestration logic is valid.
+       * @summary Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
        *
        * @param request VerifyPlaybookRequest
        * @return VerifyPlaybookResponse

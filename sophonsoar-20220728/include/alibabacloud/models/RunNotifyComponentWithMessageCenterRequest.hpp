@@ -143,63 +143,53 @@ namespace Models
 
 
   protected:
-    // The name of the playbook action.
+    // The action name of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> actionName_ {};
-    // The ID of the user who receives the message.
+    // The user ID of the message recipient.
     // 
     // This parameter is required.
     shared_ptr<string> aliuid_ {};
-    // The ID of the asset. This parameter is deprecated.
+    // **[Deprecated]** The resource instance ID. This parameter is deprecated and no longer used.
     shared_ptr<string> assetId_ {};
-    // A collection of channel types. If you do not specify this parameter, messages are sent through all channels by default.
+    // The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.
     shared_ptr<vector<string>> channelTypeList_ {};
-    // The name of the playbook component.
+    // The component name of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> componentName_ {};
-    // The ID of the message event in Message Center. Valid values:
-    // 
-    // - yundun_soar_incident_generate: An event is generated.
-    // 
-    // - yundun_soar_alert_generate: An alert is generated.
-    // 
-    // - yundun_soar_incident_update: An event is updated.
+    // The message event ID. Valid values:
+    // - yundun_soar_incident_generate: incident generation
+    // - yundun_soar_alert_generate: alert generation
+    // - yundun_soar_incident_update: incident update
     // 
     // This parameter is required.
     shared_ptr<string> eventId_ {};
-    // The language of the request and response. Valid values:
-    // 
+    // The language type for the request and response messages. Valid values:
     // - **zh** (default): Chinese
-    // 
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The name of the playbook node.
+    // The node name of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> nodeName_ {};
-    // The template parameters for the message event.
-    // 
-    // - Event generation: aliyunUID, incidentName, incidentID, startTime
-    // 
+    // The template parameters of the message event.
+    // - Incident generation: aliyunUID, incidentName, incidentID, startTime
     // - Alert generation: aliyunUID, alertName, alertID, startTime
-    // 
-    // - Event update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
+    // - Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
     shared_ptr<string> params_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
+    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> playbookUuid_ {};
-    // The user ID of the member. This parameter is used when an administrator calls the operation on behalf of a member.
+    // The user ID of the member to which the administrator switches the view.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
     // 
-    // - 0 (default): The view of the current Alibaba Cloud account.
-    // 
-    // - 1: The view of all accounts that belong to the enterprise.
+    // - 0 (default): the view of the current Alibaba Cloud account.
+    // - 1: the view of all accounts within the enterprise.
     shared_ptr<string> roleType_ {};
   };
 

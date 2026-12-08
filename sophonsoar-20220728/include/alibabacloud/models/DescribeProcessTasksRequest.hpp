@@ -259,90 +259,93 @@ namespace Models
 
 
   protected:
+    // The alert ID.
     shared_ptr<string> alertId_ {};
-    // The sort direction. Valid values:
+    // The sort order. Valid values:
     // 
     // - **desc**: Descending (default).
     // - **asc**: Ascending.
     shared_ptr<string> direction_ {};
-    // The name of the entity to be disposed.
+    // The name of the entity.
     shared_ptr<string> entityName_ {};
-    // The type of the entity to be disposed. Valid values:
+    // The type of the entity. Valid values:
     // 
-    // - **ip**: IP address entity.
-    // - **file**: File entity.
-    // - **process**: Process entity.
+    // - **ip**: IP address.
+    // - **file**: File.
+    // - **process**: Process.
     shared_ptr<string> entityType_ {};
     // The UUID of the entity.
     shared_ptr<string> entityUuid_ {};
     // The UUID of the event.
     shared_ptr<string> eventUuid_ {};
+    // The UUID of the workflow task execution record.
     shared_ptr<string> executeUuid_ {};
-    // The field used to sort the results.
+    // The field by which to sort the results.
     // 
-    // > You can obtain the sort field from the response of this operation.
+    // > You can obtain the field name from the response of the relevant operation.
     shared_ptr<string> orderField_ {};
-    // The page number of the page to return. Default value: 1, which indicates the first page.
+    // The page number of the page to return. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The maximum number of entries to return on each page for paging queries. Default value: 20. If the PageSize parameter is left empty, 10 entries are returned by default.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+    // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
-    // The fuzzy match content. This parameter queries the entity, disposal scene, and disposal parameter fields.
+    // Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
     shared_ptr<string> paramContent_ {};
-    // The end time of the query range for the disposal time. Format: 13-digit timestamp.
+    // The end time of the query for the response time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processActionEnd_ {};
-    // The start time of the query range for the disposal time. Format: 13-digit timestamp.
+    // The start time of the query for the response time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processActionStart_ {};
-    // The end time of the query range for the unblocking time. Format: 13-digit timestamp.
+    // The end time of the query for the unblocking time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processRemoveEnd_ {};
-    // The start time of the query range for the unblocking time. Format: 13-digit timestamp.
+    // The start time of the query for the unblocking time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processRemoveStart_ {};
-    // The UUID of the disposal strategy.
-    // >You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
+    // The UUID of the response strategy.
+    // > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
     shared_ptr<string> processStrategyUuid_ {};
-    // The trigger ID of the playbook.
+    // The ID of the playbook trigger.
     shared_ptr<string> reqUuid_ {};
+    // The ID of the response rule.
     shared_ptr<string> responseRuleId_ {};
-    // The scene code of the disposal task.
-    // >You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to obtain this parameter.
+    // The scenario code of the response task.
+    // > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
     shared_ptr<string> sceneCode_ {};
-    // The Alibaba Cloud account ID for the disposal.
+    // The ID of the Alibaba Cloud account for the response task.
     shared_ptr<string> scope_ {};
-    // The trigger source of the disposal task, in array string format. Valid values:
+    // The trigger sources of the response tasks. The value is a string array. Valid values:
     // 
-    // - **system**: Triggered by manual event disposal.
-    // - **custom**: Triggered by an automatic response rule based on an event.
-    // - **custom_alert**: Triggered by an automatic response rule based on an alert.
-    // - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-    // - **soar-mdr**: Triggered by the Managed Security Service.
+    // - **system**: Triggered by manual event response.
+    // - **custom**: Triggered by an event based on an automatic response rule.
+    // - **custom_alert**: Triggered by an alert based on an automatic response rule.
+    // - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+    // - **soar-mdr**: Triggered by Managed Security Service.
     shared_ptr<string> source_ {};
-    // The unique identifier of the disposal task.
+    // The unique identifier of the response task.
     // 
-    // > This parameter is used to query a specific task. You can obtain the value from the response of this operation.
+    // > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
     shared_ptr<string> taskId_ {};
-    // The status list of the disposal task, in data string format. Valid values:
+    // The statuses of the response tasks. The value is a string. Valid values:
     // 
-    // - **11**: Disposing.
+    // - **11**: Processing.
     // - **21**: Blocking.
     // - **22**: Isolating.
-    // - **23**: Ended.
+    // - **23**: Completed.
     // - **24**: Whitelisted.
-    // - **20**: Succeeded.
+    // - **20**: Successful.
     // - **90**: Failed.
     // - **91**: Unblocking failed.
-    // - **92**: Unisolation failed.
+    // - **92**: De-isolation failed.
     shared_ptr<string> taskStatus_ {};
-    // The trigger source of the disposal task. Valid values:
+    // The trigger source of the response task. Valid values:
     // 
-    // - **system**: Triggered by manual event disposal.
-    // - **custom**: Triggered by an automatic response rule based on an event.
-    // - **custom_alert**: Triggered by an automatic response rule based on an alert.
-    // - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-    // - **soar-mdr**: Triggered by the Managed Security Service.
+    // - **system**: Triggered by manual event response.
+    // - **custom**: Triggered by an event based on an automatic response rule.
+    // - **custom_alert**: Triggered by an alert based on an automatic response rule.
+    // - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+    // - **soar-mdr**: Triggered by Managed Security Service.
     shared_ptr<string> triggerSource_ {};
-    // The cloud product associated with the disposal task, in data string format. Valid values:
+    // The cloud service associated with the response tasks. The value is a string. Valid values:
     // 
-    // - **WAF**: Web Application Firewall.
+    // - **WAF**: Web Application Firewall (WAF).
     // - **CFW**: Cloud Firewall.
     // - **Aegis**: Security Center.
     shared_ptr<string> yunCode_ {};

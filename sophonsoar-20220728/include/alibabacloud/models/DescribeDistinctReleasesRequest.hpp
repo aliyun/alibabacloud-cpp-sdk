@@ -64,12 +64,11 @@ namespace Models
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> playbookUuid_ {};
-    // The MD5 value of the playbook\\"s XML configuration.
+    // The MD5 hash value of the playbook XML configuration.
     shared_ptr<string> taskflowMd5_ {};
   };
 

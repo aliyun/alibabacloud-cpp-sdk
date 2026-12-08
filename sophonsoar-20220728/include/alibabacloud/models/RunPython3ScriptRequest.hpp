@@ -75,15 +75,16 @@ namespace Models
 
 
   protected:
-    // The name of the playbook node.
+    // The name of the node in the playbook.
     shared_ptr<string> nodeName_ {};
     // The input parameters for the Python 3 script.
     shared_ptr<string> params_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // > You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // >
+    // > When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The Python 3 script.
+    // The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.
     shared_ptr<string> pythonScript_ {};
     // The Python version.
     shared_ptr<string> pythonVersion_ {};

@@ -49,8 +49,7 @@ namespace Models
 
   protected:
     // The asset ID of the component.
-    // 
-    // > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+    // >Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> assetId_ {};

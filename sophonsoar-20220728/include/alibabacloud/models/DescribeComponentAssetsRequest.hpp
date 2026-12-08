@@ -48,14 +48,12 @@ namespace Models
 
 
   protected:
-    // The component name.
+    // The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> componentName_ {};
-    // The language of the request and response.
-    // 
+    // The language of the request and response. Valid values:
     // - **zh**: Chinese
-    // 
     // - **en**: English
     shared_ptr<string> lang_ {};
   };

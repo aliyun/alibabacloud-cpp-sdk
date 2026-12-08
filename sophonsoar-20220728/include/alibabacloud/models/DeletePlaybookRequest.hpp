@@ -55,8 +55,7 @@ namespace Models
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> playbookUuid_ {};

@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // The name of the Alibaba Cloud product interface, supporting fuzzy search.
+    // The name of the Alibaba Cloud product API. Fuzzy search is supported.
     shared_ptr<string> apiName_ {};
-    // Keyword.
+    // The keyword.
     shared_ptr<string> keyWord_ {};
-    // The current page number for pagination. The default value is 1.
+    // The page number of the current page. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of items per page when displaying paginated results. The default is 10.
+    // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // Vendor\\"s product identifier:
-    // - **waf**: Web Application Firewall.
+    // The product code of the vendor. Valid values:
+    // - **waf**: Web Application Firewall (WAF).
     // - **cfw**: Cloud Firewall.
     shared_ptr<string> productCode_ {};
-    // Vendor code:
+    // The vendor code. Valid values:
     // - **Tencent**: Tencent.
-    // - **HUAWEICLOUD**: Huawei.
+    // - **HUAWEICLOUD:** Huawei.
     // - **Azure**: Microsoft Azure.
     // - **AWS**: Amazon Web Services.
     // - **Chaitin**: Chaitin.

@@ -126,7 +126,7 @@ namespace Models
       shared_ptr<bool> required_ {};
       // The serialization method for an array parameter. Valid values:
       // 
-      // - **repeatList**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&\\&Instance.2=i-instance2.
+      // - **repeatList**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&\&Instance.2=i-instance2.
       // 
       // - **simple**: An array is serialized as a comma-separated string. Example: i-instance1,i-instance2.
       // 
@@ -136,7 +136,7 @@ namespace Models
       // 
       // - **json**: An array is serialized in JSON format. Example: ["i-instance1","i-instance2"].
       // 
-      // - **flat**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\\&Instance.2=i-instance2.
+      // - **flat**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\&Instance.2=i-instance2.
       shared_ptr<string> style_ {};
       // The data type of the parameter. Valid values:
       // 

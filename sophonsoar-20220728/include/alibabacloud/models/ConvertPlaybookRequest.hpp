@@ -66,19 +66,20 @@ namespace Models
 
 
   protected:
-    // Language type for request and response messages. Values:
+    // The language of the request and response. Valid values:
     // 
     // - **zh** (default): Chinese.
+    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // User ID for the administrator to switch to another member\\"s perspective.
+    // The user ID used when an administrator switches to the perspective of another member.
     shared_ptr<int64_t> roleFor_ {};
-    // View type. Values:
+    // The view type. Valid values:
     // 
-    // - 0: Current Alibaba Cloud account view.
-    // - 1: View for all accounts under the enterprise.
+    // - 0: the view of the current Alibaba Cloud account.
+    // - 1: the view of all accounts within the enterprise.
     shared_ptr<string> roleType_ {};
-    // XML configuration information for playbook orchestration.
+    // The XML configuration of the playbook orchestration.
     // 
     // This parameter is required.
     shared_ptr<string> taskflow_ {};

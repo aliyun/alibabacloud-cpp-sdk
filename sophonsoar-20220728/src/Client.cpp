@@ -2,11 +2,13 @@
 #include <alibabacloud/Sophonsoar20220728.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,9 +19,11 @@ namespace Sophonsoar20220728
 {
 
 AlibabaCloud::Sophonsoar20220728::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "sophonsoar";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
-    {"ap-southeast-1" , "sophonsoar.ap-southeast-1.aliyuncs.com"},
     {"public" , "sophonsoar.aliyuncs.com"}
   }).get<map<string, string>>();
   checkConfig(config);
@@ -40,7 +44,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Compares the configurations of two published playbook versions.
+ * @summary Compares the configuration information of two published versions of a playbook.
  *
  * @param request ComparePlaybooksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -83,7 +87,7 @@ ComparePlaybooksResponse Client::comparePlaybooksWithOptions(const ComparePlaybo
 }
 
 /**
- * @summary Compares the configurations of two published playbook versions.
+ * @summary Compares the configuration information of two published versions of a playbook.
  *
  * @param request ComparePlaybooksRequest
  * @return ComparePlaybooksResponse
@@ -94,9 +98,9 @@ ComparePlaybooksResponse Client::comparePlaybooks(const ComparePlaybooksRequest 
 }
 
 /**
- * @summary Convert XML configuration.
+ * @summary Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
  *
- * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+ * @description Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
  *
  * @param request ConvertPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -141,9 +145,9 @@ ConvertPlaybookResponse Client::convertPlaybookWithOptions(const ConvertPlaybook
 }
 
 /**
- * @summary Convert XML configuration.
+ * @summary Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
  *
- * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+ * @description Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
  *
  * @param request ConvertPlaybookRequest
  * @return ConvertPlaybookResponse
@@ -156,7 +160,7 @@ ConvertPlaybookResponse Client::convertPlaybook(const ConvertPlaybookRequest &re
 /**
  * @summary Copies a playbook.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request CopyPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -215,7 +219,7 @@ CopyPlaybookResponse Client::copyPlaybookWithOptions(const CopyPlaybookRequest &
 /**
  * @summary Copies a playbook.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request CopyPlaybookRequest
  * @return CopyPlaybookResponse
@@ -226,7 +230,7 @@ CopyPlaybookResponse Client::copyPlaybook(const CopyPlaybookRequest &request) {
 }
 
 /**
- * @summary Creates a new playbook.
+ * @summary Creates an initialized playbook.
  *
  * @param request CreatePlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -277,7 +281,7 @@ CreatePlaybookResponse Client::createPlaybookWithOptions(const CreatePlaybookReq
 }
 
 /**
- * @summary Creates a new playbook.
+ * @summary Creates an initialized playbook.
  *
  * @param request CreatePlaybookRequest
  * @return CreatePlaybookResponse
@@ -342,7 +346,7 @@ DebugPlaybookResponse Client::debugPlaybook(const DebugPlaybookRequest &request)
 }
 
 /**
- * @summary Deletes a component asset.
+ * @summary Deletes the asset information of a component configuration.
  *
  * @param request DeleteComponentAssetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -377,7 +381,7 @@ DeleteComponentAssetResponse Client::deleteComponentAssetWithOptions(const Delet
 }
 
 /**
- * @summary Deletes a component asset.
+ * @summary Deletes the asset information of a component configuration.
  *
  * @param request DeleteComponentAssetRequest
  * @return DeleteComponentAssetResponse
@@ -434,7 +438,9 @@ DeletePlaybookResponse Client::deletePlaybook(const DeletePlaybookRequest &reque
 }
 
 /**
- * @summary Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+ * @summary Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+ *
+ * @description Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
  *
  * @param request DescribeComponentAssetFormRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -461,7 +467,9 @@ DescribeComponentAssetFormResponse Client::describeComponentAssetFormWithOptions
 }
 
 /**
- * @summary Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+ * @summary Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+ *
+ * @description Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
  *
  * @param request DescribeComponentAssetFormRequest
  * @return DescribeComponentAssetFormResponse
@@ -472,7 +480,7 @@ DescribeComponentAssetFormResponse Client::describeComponentAssetForm(const Desc
 }
 
 /**
- * @summary Retrieves the asset list for a component.
+ * @summary Retrieves the list of assets for a specified component.
  *
  * @param request DescribeComponentAssetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -499,7 +507,7 @@ DescribeComponentAssetsResponse Client::describeComponentAssetsWithOptions(const
 }
 
 /**
- * @summary Retrieves the asset list for a component.
+ * @summary Retrieves the list of assets for a specified component.
  *
  * @param request DescribeComponentAssetsRequest
  * @return DescribeComponentAssetsResponse
@@ -510,7 +518,7 @@ DescribeComponentAssetsResponse Client::describeComponentAssets(const DescribeCo
 }
 
 /**
- * @summary Retrieves a list of standard components that you can use.
+ * @summary Retrieves the list of common components available to the user.
  *
  * @param request DescribeComponentListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -537,7 +545,7 @@ DescribeComponentListResponse Client::describeComponentListWithOptions(const Des
 }
 
 /**
- * @summary Retrieves a list of standard components that you can use.
+ * @summary Retrieves the list of common components available to the user.
  *
  * @param request DescribeComponentListRequest
  * @return DescribeComponentListResponse
@@ -548,7 +556,7 @@ DescribeComponentListResponse Client::describeComponentList(const DescribeCompon
 }
 
 /**
- * @summary Retrieves a list of predefined components.
+ * @summary Retrieves the list of predefined components available to the user.
  *
  * @param request DescribeComponentPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -575,7 +583,7 @@ DescribeComponentPlaybookResponse Client::describeComponentPlaybookWithOptions(c
 }
 
 /**
- * @summary Retrieves a list of predefined components.
+ * @summary Retrieves the list of predefined components available to the user.
  *
  * @param request DescribeComponentPlaybookRequest
  * @return DescribeComponentPlaybookResponse
@@ -586,7 +594,9 @@ DescribeComponentPlaybookResponse Client::describeComponentPlaybook(const Descri
 }
 
 /**
- * @summary Obtains the JavaScript (JS) file that a component uses to render the page.
+ * @summary Retrieves the JavaScript file of a component for page rendering.
+ *
+ * @description When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
  *
  * @param request DescribeComponentsJsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -613,7 +623,9 @@ DescribeComponentsJsResponse Client::describeComponentsJsWithOptions(const Descr
 }
 
 /**
- * @summary Obtains the JavaScript (JS) file that a component uses to render the page.
+ * @summary Retrieves the JavaScript file of a component for page rendering.
+ *
+ * @description When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
  *
  * @param request DescribeComponentsJsRequest
  * @return DescribeComponentsJsResponse
@@ -624,7 +636,9 @@ DescribeComponentsJsResponse Client::describeComponentsJs(const DescribeComponen
 }
 
 /**
- * @summary Retrieves a list of distinct playbook releases.
+ * @summary Retrieves a list of deduplicated published playbook versions.
+ *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
  *
  * @param request DescribeDistinctReleasesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -651,7 +665,9 @@ DescribeDistinctReleasesResponse Client::describeDistinctReleasesWithOptions(con
 }
 
 /**
- * @summary Retrieves a list of distinct playbook releases.
+ * @summary Retrieves a list of deduplicated published playbook versions.
+ *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
  *
  * @param request DescribeDistinctReleasesRequest
  * @return DescribeDistinctReleasesResponse
@@ -662,7 +678,7 @@ DescribeDistinctReleasesResponse Client::describeDistinctReleases(const Describe
 }
 
 /**
- * @summary Queries the enumeration information for a product.
+ * @summary Retrieves the enumeration information required by the product.
  *
  * @param request DescribeEnumItemsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -689,7 +705,7 @@ DescribeEnumItemsResponse Client::describeEnumItemsWithOptions(const DescribeEnu
 }
 
 /**
- * @summary Queries the enumeration information for a product.
+ * @summary Retrieves the enumeration information required by the product.
  *
  * @param request DescribeEnumItemsRequest
  * @return DescribeEnumItemsResponse
@@ -700,7 +716,7 @@ DescribeEnumItemsResponse Client::describeEnumItems(const DescribeEnumItemsReque
 }
 
 /**
- * @summary Queries a list of executable playbooks that are used to configure automated response plans.
+ * @summary Retrieves a list of executable playbooks for configuring an automatic response plan.
  *
  * @param request DescribeExecutePlaybooksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -727,7 +743,7 @@ DescribeExecutePlaybooksResponse Client::describeExecutePlaybooksWithOptions(con
 }
 
 /**
- * @summary Queries a list of executable playbooks that are used to configure automated response plans.
+ * @summary Retrieves a list of executable playbooks for configuring an automatic response plan.
  *
  * @param request DescribeExecutePlaybooksRequest
  * @return DescribeExecutePlaybooksResponse
@@ -738,7 +754,9 @@ DescribeExecutePlaybooksResponse Client::describeExecutePlaybooks(const Describe
 }
 
 /**
- * @summary Retrieves global configuration information for the product.
+ * @summary Retrieves the global and general configuration information for the service.
+ *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
  *
  * @param request DescribeFieldRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -765,7 +783,9 @@ DescribeFieldResponse Client::describeFieldWithOptions(const DescribeFieldReques
 }
 
 /**
- * @summary Retrieves global configuration information for the product.
+ * @summary Retrieves the global and general configuration information for the service.
+ *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
  *
  * @param request DescribeFieldRequest
  * @return DescribeFieldResponse
@@ -776,9 +796,9 @@ DescribeFieldResponse Client::describeField(const DescribeFieldRequest &request)
 }
 
 /**
- * @summary Queries groups of Alibaba Cloud services.
+ * @summary Retrieves the group list of Alibaba Cloud products.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeGroupProductionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -805,9 +825,9 @@ DescribeGroupProductionsResponse Client::describeGroupProductionsWithOptions(con
 }
 
 /**
- * @summary Queries groups of Alibaba Cloud services.
+ * @summary Retrieves the group list of Alibaba Cloud products.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeGroupProductionsRequest
  * @return DescribeGroupProductionsResponse
@@ -818,7 +838,7 @@ DescribeGroupProductionsResponse Client::describeGroupProductions(const Describe
 }
 
 /**
- * @summary Describes the output structure of each node in a playbook based on the latest execution record.
+ * @summary Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
  *
  * @param request DescribeLatestRecordSchemaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -845,7 +865,7 @@ DescribeLatestRecordSchemaResponse Client::describeLatestRecordSchemaWithOptions
 }
 
 /**
- * @summary Describes the output structure of each node in a playbook based on the latest execution record.
+ * @summary Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
  *
  * @param request DescribeLatestRecordSchemaRequest
  * @return DescribeLatestRecordSchemaResponse
@@ -894,9 +914,9 @@ DescribeNodeParamTagsResponse Client::describeNodeParamTags(const DescribeNodePa
 }
 
 /**
- * @summary Queries notification templates.
+ * @summary Queries the list of notification message templates.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeNotifyTemplateListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -923,9 +943,9 @@ DescribeNotifyTemplateListResponse Client::describeNotifyTemplateListWithOptions
 }
 
 /**
- * @summary Queries notification templates.
+ * @summary Queries the list of notification message templates.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeNotifyTemplateListRequest
  * @return DescribeNotifyTemplateListResponse
@@ -936,9 +956,9 @@ DescribeNotifyTemplateListResponse Client::describeNotifyTemplateList(const Desc
 }
 
 /**
- * @summary Queries the details of an API operation.
+ * @summary Retrieves the details of a product API.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeOpenApiInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -965,9 +985,9 @@ DescribeOpenApiInfoResponse Client::describeOpenApiInfoWithOptions(const Describ
 }
 
 /**
- * @summary Queries the details of an API operation.
+ * @summary Retrieves the details of a product API.
  *
- * @description Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeOpenApiInfoRequest
  * @return DescribeOpenApiInfoResponse
@@ -978,9 +998,9 @@ DescribeOpenApiInfoResponse Client::describeOpenApiInfo(const DescribeOpenApiInf
 }
 
 /**
- * @summary Retrieve the API list for a product.
+ * @summary Retrieves the list of API operations for a product.
  *
- * @description Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeOpenApiListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1007,9 +1027,9 @@ DescribeOpenApiListResponse Client::describeOpenApiListWithOptions(const Describ
 }
 
 /**
- * @summary Retrieve the API list for a product.
+ * @summary Retrieves the list of API operations for a product.
  *
- * @description Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeOpenApiListRequest
  * @return DescribeOpenApiListResponse
@@ -1020,7 +1040,7 @@ DescribeOpenApiListResponse Client::describeOpenApiList(const DescribeOpenApiLis
 }
 
 /**
- * @summary Retrieves the XML configuration of a playbook.
+ * @summary Retrieves the XML configuration information of a playbook.
  *
  * @param request DescribePlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1047,7 +1067,7 @@ DescribePlaybookResponse Client::describePlaybookWithOptions(const DescribePlayb
 }
 
 /**
- * @summary Retrieves the XML configuration of a playbook.
+ * @summary Retrieves the XML configuration information of a playbook.
  *
  * @param request DescribePlaybookRequest
  * @return DescribePlaybookResponse
@@ -1058,7 +1078,7 @@ DescribePlaybookResponse Client::describePlaybook(const DescribePlaybookRequest 
 }
 
 /**
- * @summary Retrieves the input and output parameter configurations for a playbook.
+ * @summary Retrieves the configuration information of the input and output parameters for a playbook.
  *
  * @param request DescribePlaybookInputOutputRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1085,7 +1105,7 @@ DescribePlaybookInputOutputResponse Client::describePlaybookInputOutputWithOptio
 }
 
 /**
- * @summary Retrieves the input and output parameter configurations for a playbook.
+ * @summary Retrieves the configuration information of the input and output parameters for a playbook.
  *
  * @param request DescribePlaybookInputOutputRequest
  * @return DescribePlaybookInputOutputResponse
@@ -1248,9 +1268,9 @@ DescribePlaybookReleasesResponse Client::describePlaybookReleases(const Describe
 }
 
 /**
- * @summary Queries a list of playbooks.
+ * @summary Retrieves a list of playbooks.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribePlaybooksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1277,9 +1297,9 @@ DescribePlaybooksResponse Client::describePlaybooksWithOptions(const DescribePla
 }
 
 /**
- * @summary Queries a list of playbooks.
+ * @summary Retrieves a list of playbooks.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribePlaybooksRequest
  * @return DescribePlaybooksResponse
@@ -1342,7 +1362,7 @@ DescribePopApiResponse Client::describePopApi(const DescribePopApiRequest &reque
 /**
  * @summary Retrieves statistics information.
  *
- * @description Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeProcessStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1371,7 +1391,7 @@ DescribeProcessStatisticsResponse Client::describeProcessStatisticsWithOptions(c
 /**
  * @summary Retrieves statistics information.
  *
- * @description Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeProcessStatisticsRequest
  * @return DescribeProcessStatisticsResponse
@@ -1420,9 +1440,9 @@ DescribeProcessTaskCountResponse Client::describeProcessTaskCount(const Describe
 }
 
 /**
- * @summary Retrieves a list of disposal tasks.
+ * @summary Queries the list of response tasks.
  *
- * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request DescribeProcessTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1549,9 +1569,9 @@ DescribeProcessTasksResponse Client::describeProcessTasksWithOptions(const Descr
 }
 
 /**
- * @summary Retrieves a list of disposal tasks.
+ * @summary Queries the list of response tasks.
  *
- * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request DescribeProcessTasksRequest
  * @return DescribeProcessTasksResponse
@@ -1756,9 +1776,9 @@ DescribeSophonCommandsResponse Client::describeSophonCommands(const DescribeSoph
 }
 
 /**
- * @summary Queries the API operations of a cloud service provider.
+ * @summary Queries the list of OpenAPIs from cloud vendors.
  *
- * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeVendorApiListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1809,9 +1829,9 @@ DescribeVendorApiListResponse Client::describeVendorApiListWithOptions(const Des
 }
 
 /**
- * @summary Queries the API operations of a cloud service provider.
+ * @summary Queries the list of OpenAPIs from cloud vendors.
  *
- * @description Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request DescribeVendorApiListRequest
  * @return DescribeVendorApiListResponse
@@ -2074,6 +2094,8 @@ PublishPlaybookResponse Client::publishPlaybook(const PublishPlaybookRequest &re
 /**
  * @summary Retrieves a list of all playbooks.
  *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+ *
  * @param request QueryTreeDataRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return QueryTreeDataResponse
@@ -2101,6 +2123,8 @@ QueryTreeDataResponse Client::queryTreeDataWithOptions(const QueryTreeDataReques
 /**
  * @summary Retrieves a list of all playbooks.
  *
+ * @description When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+ *
  * @param request QueryTreeDataRequest
  * @return QueryTreeDataResponse
  */
@@ -2110,7 +2134,9 @@ QueryTreeDataResponse Client::queryTreeData(const QueryTreeDataRequest &request)
 }
 
 /**
- * @summary Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+ * @summary Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+ *
+ * @description This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
  *
  * @param request RevertPlaybookReleaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2149,7 +2175,9 @@ RevertPlaybookReleaseResponse Client::revertPlaybookReleaseWithOptions(const Rev
 }
 
 /**
- * @summary Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+ * @summary Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+ *
+ * @description This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
  *
  * @param request RevertPlaybookReleaseRequest
  * @return RevertPlaybookReleaseResponse
@@ -2160,9 +2188,9 @@ RevertPlaybookReleaseResponse Client::revertPlaybookRelease(const RevertPlaybook
 }
 
 /**
- * @summary Runs the notification component to send an email message.
+ * @summary Sends a message by using the email notification component.
  *
- * @description Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithEmailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2233,9 +2261,9 @@ RunNotifyComponentWithEmailResponse Client::runNotifyComponentWithEmailWithOptio
 }
 
 /**
- * @summary Runs the notification component to send an email message.
+ * @summary Sends a message by using the email notification component.
  *
- * @description Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithEmailRequest
  * @return RunNotifyComponentWithEmailResponse
@@ -2246,9 +2274,9 @@ RunNotifyComponentWithEmailResponse Client::runNotifyComponentWithEmail(const Ru
 }
 
 /**
- * @summary Sends a message using the notification component in Message Center.
+ * @summary Executes the notification component to send a message through Message Center.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithMessageCenterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2323,9 +2351,9 @@ RunNotifyComponentWithMessageCenterResponse Client::runNotifyComponentWithMessag
 }
 
 /**
- * @summary Sends a message using the notification component in Message Center.
+ * @summary Executes the notification component to send a message through Message Center.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithMessageCenterRequest
  * @return RunNotifyComponentWithMessageCenterResponse
@@ -2336,9 +2364,9 @@ RunNotifyComponentWithMessageCenterResponse Client::runNotifyComponentWithMessag
 }
 
 /**
- * @summary Sends a message from a notification component using a webhook.
+ * @summary Sends a message by using the notification component webhook.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithWebhookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2413,9 +2441,9 @@ RunNotifyComponentWithWebhookResponse Client::runNotifyComponentWithWebhookWithO
 }
 
 /**
- * @summary Sends a message from a notification component using a webhook.
+ * @summary Sends a message by using the notification component webhook.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+ * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
  *
  * @param request RunNotifyComponentWithWebhookRequest
  * @return RunNotifyComponentWithWebhookResponse
@@ -2426,9 +2454,9 @@ RunNotifyComponentWithWebhookResponse Client::runNotifyComponentWithWebhook(cons
 }
 
 /**
- * @summary Executes a Python 3 code snippet for data processing.
+ * @summary Submits and executes a Python 3 code snippet for data processing only.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+ * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request RunPython3ScriptRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2477,9 +2505,9 @@ RunPython3ScriptResponse Client::runPython3ScriptWithOptions(const RunPython3Scr
 }
 
 /**
- * @summary Executes a Python 3 code snippet for data processing.
+ * @summary Submits and executes a Python 3 code snippet for data processing only.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+ * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request RunPython3ScriptRequest
  * @return RunPython3ScriptResponse
@@ -2492,7 +2520,7 @@ RunPython3ScriptResponse Client::runPython3Script(const RunPython3ScriptRequest 
 /**
  * @summary Triggers an enabled custom or predefined playbook.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+ * @description Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
  *
  * @param request TriggerPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2529,7 +2557,7 @@ TriggerPlaybookResponse Client::triggerPlaybookWithOptions(const TriggerPlaybook
 /**
  * @summary Triggers an enabled custom or predefined playbook.
  *
- * @description Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+ * @description Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
  *
  * @param request TriggerPlaybookRequest
  * @return TriggerPlaybookResponse
@@ -2588,9 +2616,9 @@ TriggerProcessTaskResponse Client::triggerProcessTask(const TriggerProcessTaskRe
 }
 
 /**
- * @summary Triggers a playbook or a response command.
+ * @summary Triggers the execution of a playbook or a response command.
  *
- * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request TriggerSophonPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2641,9 +2669,9 @@ TriggerSophonPlaybookResponse Client::triggerSophonPlaybookWithOptions(const Tri
 }
 
 /**
- * @summary Triggers a playbook or a response command.
+ * @summary Triggers the execution of a playbook or a response command.
  *
- * @description Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request TriggerSophonPlaybookRequest
  * @return TriggerSophonPlaybookResponse
@@ -2654,7 +2682,7 @@ TriggerSophonPlaybookResponse Client::triggerSophonPlaybook(const TriggerSophonP
 }
 
 /**
- * @summary Verifies that a playbook configuration is correct and its orchestration logic is valid.
+ * @summary Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
  *
  * @param request VerifyPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2689,7 +2717,7 @@ VerifyPlaybookResponse Client::verifyPlaybookWithOptions(const VerifyPlaybookReq
 }
 
 /**
- * @summary Verifies that a playbook configuration is correct and its orchestration logic is valid.
+ * @summary Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
  *
  * @param request VerifyPlaybookRequest
  * @return VerifyPlaybookResponse

@@ -151,71 +151,52 @@ namespace Models
   protected:
     // The status of the playbook. Valid values:
     // 
-    // - **1**: The playbook is enabled.
-    // 
-    // - **0**: The playbook is disabled.
+    // - **1**: Enabled.
+    // - **0**: Disabled.
     shared_ptr<int32_t> active_ {};
-    // The end of the time range to query. This value is a 13-digit timestamp.
+    // The end time of the query. Format: 13-digit timestamp.
     shared_ptr<int64_t> endMillis_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
+    // The language type of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The name of the playbook.
     shared_ptr<string> name_ {};
     // The sort order. Default value: **desc**. Valid values:
-    // 
-    // - **desc**: descending.
-    // 
-    // - **asc**: ascending.
+    // - **desc**: descending order.
+    // - **asc**: ascending order.
     shared_ptr<string> order_ {};
     // The type of the playbook. Valid values:
     // 
     // - **preset**: predefined playbook.
-    // 
     // - **user**: custom playbook.
     shared_ptr<string> ownType_ {};
-    // The page number of the page to return. Default value: 1.
+    // The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 10 entries are returned by default.
-    // 
-    // > Specify a value for this parameter.
+    // The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
+    // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
-    // The trigger type of the playbook. If you do not specify this parameter, playbooks of all trigger types are queried. Valid values:
-    // 
-    // - **template-incident**: security event.
-    // 
+    // The playbook trigger type. Default value: **query all**. Valid values:
+    // - **template-incident**: security incident.
     // - **template-ip**: IP entity.
-    // 
     // - **template-file**: file entity.
-    // 
     // - **template-process**: process entity.
-    // 
     // - **template-alert**: security alert.
-    // 
-    // - **template-domain**: domain name entity.
-    // 
+    // - **template-domain**: domain entity.
     // - **template-container**: container entity.
-    // 
     // - **template-host**: host entity.
-    // 
     // - **template-custom**: custom.
     shared_ptr<string> paramTypes_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
+    // >You can call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
     shared_ptr<string> playbookUuid_ {};
-    // A comma-separated list of playbook UUIDs. You can specify up to 100 UUIDs.
+    // The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).
     shared_ptr<string> playbookUuids_ {};
-    // The field to sort by. Default value: **1**. Valid values:
-    // 
-    // - **1**: last modification time.
-    // 
-    // - **2**: last running time.
+    // The sorting basis. Default value: **1**. Valid values:
+    // - **1**: last modified time.
+    // - **2**: last execution time.
     shared_ptr<int32_t> sort_ {};
-    // The start of the time range to query. This value is a 13-digit timestamp.
+    // The start time of the query. Format: 13-digit timestamp.
     shared_ptr<int64_t> startMillis_ {};
   };
 

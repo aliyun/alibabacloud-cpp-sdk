@@ -75,37 +75,27 @@ namespace Models
 
 
   protected:
-    // The entity type of the input parameter for the playbook. To query multiple entity types, separate them with commas.
-    // 
+    // The entity types of the playbook input parameters. To query multiple entity types, separate them with commas. Valid values:
     // - **ip**: IP entity.
-    // 
-    // - **file**: file entity.
-    // 
-    // - **process**: process entity.
-    // 
-    // - **incident**: event entity.
+    // - **file**: File entity.
+    // - **process**: Process entity.
+    // - **incident**: Incident entity.
     shared_ptr<string> inputMode_ {};
     // The language of the request and response. Valid values:
     // 
-    // - **zh** (default): Chinese
-    // 
-    // - **en**: English
+    // - **zh** (default): Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The type of the input parameter for the playbook.
-    // 
+    // The input parameter type of the playbook. Valid values:
     // - **template-ip**: IP request template.
-    // 
-    // - **template-file**: file request template.
-    // 
-    // - **template-process**: process request template.
-    // 
-    // - **custom**: custom parameter.
+    // - **template-file**: File request template.
+    // - **template-process**: Process request template.
+    // - **custom**: Custom parameter.
     shared_ptr<string> paramType_ {};
     // The name of the playbook. Fuzzy search is supported.
     shared_ptr<string> playbookName_ {};
     // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     shared_ptr<string> uuid_ {};
   };
 

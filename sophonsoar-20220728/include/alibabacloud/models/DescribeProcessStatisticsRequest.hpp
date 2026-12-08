@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language of the response message. Valid values:
     // 
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The end time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+    // The end time for querying disposal tasks. Format: a 13-digit timestamp.
     shared_ptr<int64_t> processActionEnd_ {};
-    // The start time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+    // The start time for querying disposal tasks. Format: a 13-digit timestamp.
     shared_ptr<int64_t> processActionStart_ {};
-    // The user ID of the member to which the administrator switches the view.
+    // The user ID used when an administrator switches to the perspective of another member.
     shared_ptr<string> roleFor_ {};
     // The view type. Valid values:
     // 
     // - 0 (default): the view of the current Alibaba Cloud account.
-    // - 1: the view of all accounts in the enterprise.
+    // - 1: the view of all accounts within the enterprise.
     shared_ptr<string> roleType_ {};
   };
 

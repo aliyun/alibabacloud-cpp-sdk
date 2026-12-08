@@ -72,17 +72,13 @@ namespace Models
     // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // The UUID of the playbook. You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> playbookUuid_ {};
     // The user-defined input parameters for debugging the playbook.
     shared_ptr<string> record_ {};
-    // The XML configuration of the playbook.
-    // 
-    // > Call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
+    // The XML configuration of the playbook. You can call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
     // 
     // This parameter is required.
     shared_ptr<string> taskflow_ {};

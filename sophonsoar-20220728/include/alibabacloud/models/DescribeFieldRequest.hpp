@@ -48,15 +48,15 @@ namespace Models
 
 
   protected:
-    // The language of the request and response messages. Valid values:
+    // The language of the request and response. Valid values:
     // 
     // - **zh** (default): Chinese.
     // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The key of the global configuration. Valid value:
+    // The key of the global configuration. Valid values:
     // 
-    // - **soar_filed_tags**: Obtains the input field template for a playbook.
+    // - **soar_filed_tags**: retrieves the input template for playbooks.
     // 
     // This parameter is required.
     shared_ptr<string> queryKey_ {};

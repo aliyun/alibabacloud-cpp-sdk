@@ -84,31 +84,30 @@ namespace Models
 
 
   protected:
-    // The operation that you want to perform.
+    // The name of the API.
     // 
     // This parameter is required.
     shared_ptr<string> apiName_ {};
     // The version number of the API.
-    // 
-    // >  You can call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to query version numbers.
+    // >Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> apiVersion_ {};
-    // The language of the content within the response. Valid values:
+    // The language type of the received messages. Valid values:
     // 
-    // *   **zh** (default): Chinese.
-    // *   **en**: English.
+    // - **zh** (default): Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The POP code of the Alibaba Cloud service.
+    // The POP code of the Alibaba Cloud product API.
     // 
     // This parameter is required.
     shared_ptr<string> popCode_ {};
-    // The ID of the user who switches from the current view to the destination view by using the management account.
+    // The user ID used when an administrator switches to the perspective of another member.
     shared_ptr<int64_t> roleFor_ {};
-    // The type of the view. Valid values:
+    // The view type. Valid values:
     // 
-    // *   0 (default): the view of the current Alibaba Cloud account.
-    // *   1: the view of all accounts for the enterprise.
+    // - 0 (default): the view of the current Alibaba Cloud account.
+    // - 1: the view of all accounts within the enterprise.
     shared_ptr<string> roleType_ {};
   };
 

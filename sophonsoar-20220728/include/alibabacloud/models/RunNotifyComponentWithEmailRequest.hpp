@@ -133,51 +133,46 @@ namespace Models
 
 
   protected:
-    // The name of the component action.
+    // The action name of the component.
     // 
     // This parameter is required.
     shared_ptr<string> actionName_ {};
-    // The ID of the asset that is used to send the email.
-    // 
-    // > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+    // The resource instance ID of the email sender.
+    // >You can call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
     shared_ptr<string> assetId_ {};
-    // The name of the playbook component.
+    // The component name of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> componentName_ {};
-    // The body of the email.
+    // The email body.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};
     // The language of the request and response. Valid values:
-    // 
     // - **zh** (default): Chinese
-    // 
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The name of the playbook node.
+    // The node name of the playbook.
     // 
     // This parameter is required.
     shared_ptr<string> nodeName_ {};
-    // The UUID of the playbook.
-    // 
-    // > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // The playbook UUID.
+    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> playbookUuid_ {};
-    // A list of email addresses.
+    // The list of email addresses.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> receivers_ {};
-    // The UID of the member whose data an administrator wants to access.
+    // The user ID of the member to which the administrator switches the view.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
     // 
-    // - 0: The view of the current Alibaba Cloud account.
-    // 
-    // - 1: The view of all accounts that belong to the enterprise.
+    // - 0: the view of the current Alibaba Cloud account.
+    // - 1: the view of all accounts within the enterprise.
     shared_ptr<string> roleType_ {};
-    // The title of the email.
+    // The email subject.
     // 
     // This parameter is required.
     shared_ptr<string> subject_ {};

@@ -84,16 +84,16 @@ namespace Models
 
 
   protected:
-    // The idempotency token.
+    // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The name of the command that you want to trigger.
-    // >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain this parameter.
+    // The name of the command to trigger.
+    // >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain the value of this parameter.
     shared_ptr<string> commandName_ {};
     // The input parameters for triggering the command or playbook.
     // 
     // This parameter is required.
     shared_ptr<string> inputParams_ {};
-    // The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.
+    // The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.
     shared_ptr<string> sophonTaskId_ {};
     // The trigger type. Valid values:
     // 
@@ -101,7 +101,7 @@ namespace Models
     // - **playbook**: Triggers a playbook task.
     shared_ptr<string> triggerType_ {};
     // The UUID of the playbook.
-    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+    // >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
     shared_ptr<string> uuid_ {};
   };
 

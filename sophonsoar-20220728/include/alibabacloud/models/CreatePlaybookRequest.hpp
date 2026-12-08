@@ -92,18 +92,14 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The input configuration of the playbook.
     shared_ptr<string> inputParams_ {};
-    // The language of the messages to receive. Valid values:
-    // 
+    // The language in which messages are received. Valid values:
     // - **zh** (default): Chinese.
-    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The output configuration of the playbook.
     shared_ptr<string> outputParams_ {};
-    // The configuration format of the playbook.
-    // 
+    // The configuration format of the playbook. Valid values:
     // - **xml**: XML format.
-    // 
     // - **x6**: JSON format.
     shared_ptr<string> taskflowType_ {};
   };
