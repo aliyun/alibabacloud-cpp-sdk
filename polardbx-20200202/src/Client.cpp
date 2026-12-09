@@ -5032,9 +5032,9 @@ DescribeContext0ConfigResponse Client::describeContext0Config(const DescribeCont
 }
 
 /**
- * @summary Queries the details of a context service instance.
+ * @summary Queries the details of context service instances.
  *
- * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+ * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data delivery. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
  *
  * @param request DescribeContext0InfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5069,9 +5069,9 @@ DescribeContext0InfoResponse Client::describeContext0InfoWithOptions(const Descr
 }
 
 /**
- * @summary Queries the details of a context service instance.
+ * @summary Queries the details of context service instances.
  *
- * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+ * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data delivery. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
  *
  * @param request DescribeContext0InfoRequest
  * @return DescribeContext0InfoResponse

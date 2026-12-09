@@ -66,6 +66,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(OpenSearchInstanceName, openSearchInstanceName_);
           DARABONBA_PTR_TO_JSON(RegionId, regionId_);
           DARABONBA_PTR_TO_JSON(ReplicaSets, replicaSets_);
+          DARABONBA_PTR_TO_JSON(SSLEnabled, SSLEnabled_);
           DARABONBA_PTR_TO_JSON(Status, status_);
           DARABONBA_PTR_TO_JSON(StorageType, storageType_);
           DARABONBA_PTR_TO_JSON(VPCId, VPCId_);
@@ -83,6 +84,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(OpenSearchInstanceName, openSearchInstanceName_);
           DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
           DARABONBA_PTR_FROM_JSON(ReplicaSets, replicaSets_);
+          DARABONBA_PTR_FROM_JSON(SSLEnabled, SSLEnabled_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
           DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
           DARABONBA_PTR_FROM_JSON(VPCId, VPCId_);
@@ -221,20 +223,20 @@ namespace Models
           protected:
             // The endpoint.
             shared_ptr<string> connectionString_ {};
-            // The type of the target node: service or dashboard.
+            // The target node type. Valid values: service, dashboard.
             shared_ptr<string> nodeType_ {};
-            // The port number.
+            // The port.
             shared_ptr<int32_t> port_ {};
             // The instance type. Valid values:
             // 
-            // - **ReadWrite**: primary instance.
-            // - **ReadOnly**: read-only instance.
+            // - **ReadWrite**: Primary instance.
+            // - **ReadOnly**: Read-only instance.
             shared_ptr<string> type_ {};
             // VPC ID
             shared_ptr<string> VPCId_ {};
             // The vSwitch ID.
             shared_ptr<string> vSwitchId_ {};
-            // The VPC-connected instance ID.
+            // The VPC instance ID.
             shared_ptr<string> vpcInstanceId_ {};
           };
 
@@ -317,17 +319,17 @@ namespace Models
           shared_ptr<string> instanceId_ {};
           // The number of nodes.
           shared_ptr<int32_t> nodeCount_ {};
-          // The type of the target node: service or dashboard.
+          // The target node type. Valid values: service, dashboard.
           shared_ptr<string> nodeType_ {};
           // The node status. Valid values:
           // 
-          // - **0**: running.
-          // - **1**: creating.
-          // - **2**: abnormal.
-          // - **3**: expired.
-          // - **4**: releasing.
-          // - **5**: released.
-          // - **6**: locked.
+          // - **0**: Running.
+          // - **1**: Creating.
+          // - **2**: Abnormal.
+          // - **3**: Expired.
+          // - **4**: Releasing.
+          // - **5**: Released.
+          // - **6**: Locked.
           shared_ptr<string> status_ {};
           // The storage type.
           shared_ptr<string> storageType_ {};
@@ -421,24 +423,24 @@ namespace Models
         protected:
           // The endpoint.
           shared_ptr<string> connectionString_ {};
-          // The type of the target node: service or dashboard.
+          // The target node type. Valid values: service, dashboard.
           shared_ptr<string> nodeType_ {};
-          // The port number.
+          // The port.
           shared_ptr<int32_t> port_ {};
-          // The type of the endpoint.
+          // The endpoint type.
           shared_ptr<string> type_ {};
           // VPC ID
           shared_ptr<string> VPCId_ {};
           // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
-          // The VPC-connected instance ID.
+          // The VPC instance ID.
           shared_ptr<string> vpcInstanceId_ {};
         };
 
         virtual bool empty() const override { return this->classCode_ == nullptr
         && this->connAddrs_ == nullptr && this->createTime_ == nullptr && this->DBInstanceName_ == nullptr && this->instanceId_ == nullptr && this->minorVersion_ == nullptr
-        && this->nodeCount_ == nullptr && this->openSearchInstanceName_ == nullptr && this->regionId_ == nullptr && this->replicaSets_ == nullptr && this->status_ == nullptr
-        && this->storageType_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->nodeCount_ == nullptr && this->openSearchInstanceName_ == nullptr && this->regionId_ == nullptr && this->replicaSets_ == nullptr && this->SSLEnabled_ == nullptr
+        && this->status_ == nullptr && this->storageType_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
         // classCode Field Functions 
         bool hasClassCode() const { return this->classCode_ != nullptr;};
         void deleteClassCode() { this->classCode_ = nullptr;};
@@ -513,6 +515,13 @@ namespace Models
         inline Instance& setReplicaSets(vector<Instance::ReplicaSets> && replicaSets) { DARABONBA_PTR_SET_RVALUE(replicaSets_, replicaSets) };
 
 
+        // SSLEnabled Field Functions 
+        bool hasSSLEnabled() const { return this->SSLEnabled_ != nullptr;};
+        void deleteSSLEnabled() { this->SSLEnabled_ = nullptr;};
+        inline bool getSSLEnabled() const { DARABONBA_PTR_GET_DEFAULT(SSLEnabled_, false) };
+        inline Instance& setSSLEnabled(bool SSLEnabled) { DARABONBA_PTR_SET_VALUE(SSLEnabled_, SSLEnabled) };
+
+
         // status Field Functions 
         bool hasStatus() const { return this->status_ != nullptr;};
         void deleteStatus() { this->status_ = nullptr;};
@@ -551,7 +560,7 @@ namespace Models
       protected:
         // The instance type.
         shared_ptr<string> classCode_ {};
-        // The list of endpoints.
+        // The endpoints.
         shared_ptr<vector<Instance::ConnAddrs>> connAddrs_ {};
         // The creation time.
         shared_ptr<string> createTime_ {};
@@ -559,7 +568,7 @@ namespace Models
         shared_ptr<string> DBInstanceName_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.
+        // The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.
         shared_ptr<string> minorVersion_ {};
         // The number of nodes.
         shared_ptr<int32_t> nodeCount_ {};
@@ -569,6 +578,8 @@ namespace Models
         shared_ptr<string> regionId_ {};
         // The endpoints of the nodes.
         shared_ptr<vector<Instance::ReplicaSets>> replicaSets_ {};
+        // The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.
+        shared_ptr<bool> SSLEnabled_ {};
         // The instance status.
         shared_ptr<string> status_ {};
         // The storage type.
@@ -690,9 +701,9 @@ namespace Models
       shared_ptr<string> authPrincipalType_ {};
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the access denial.
+      // The no-permission type.
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy.
+      // The policy type.
       shared_ptr<string> policyType_ {};
     };
 
@@ -724,9 +735,9 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denied error.
     shared_ptr<DescribeContext0InfoResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The data details.
+    // The parameter details.
     shared_ptr<DescribeContext0InfoResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
