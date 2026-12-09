@@ -1267,6 +1267,8 @@ CreateWorkspaceResponse Client::createWorkspace(const CreateWorkspaceRequest &re
 /**
  * @summary Creates a workspace queue.
  *
+ * @description Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
+ *
  * @param request CreateWorkspaceQueueRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1337,6 +1339,8 @@ CreateWorkspaceQueueResponse Client::createWorkspaceQueueWithOptions(const Creat
 
 /**
  * @summary Creates a workspace queue.
+ *
+ * @description Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
  *
  * @param request CreateWorkspaceQueueRequest
  * @return CreateWorkspaceQueueResponse
@@ -1641,6 +1645,8 @@ DeleteWorkspaceQueueResponse Client::deleteWorkspaceQueue(const string &workspac
 /**
  * @summary Modifies a workspace queue.
  *
+ * @description Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
+ *
  * @param request EditWorkspaceQueueRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1703,6 +1709,8 @@ EditWorkspaceQueueResponse Client::editWorkspaceQueueWithOptions(const EditWorks
 
 /**
  * @summary Modifies a workspace queue.
+ *
+ * @description Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
  *
  * @param request EditWorkspaceQueueRequest
  * @return EditWorkspaceQueueResponse
@@ -3916,7 +3924,9 @@ ListTemplateResponse Client::listTemplate(const string &workspaceBizId, const Li
 }
 
 /**
- * @summary Queries the queues in a workspace.
+ * @summary Queries the list of queues in a workspace.
+ *
+ * @description Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
  *
  * @param request ListWorkspaceQueuesRequest
  * @param headers map
@@ -3953,7 +3963,9 @@ ListWorkspaceQueuesResponse Client::listWorkspaceQueuesWithOptions(const string 
 }
 
 /**
- * @summary Queries the queues in a workspace.
+ * @summary Queries the list of queues in a workspace.
+ *
+ * @description Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
  *
  * @param request ListWorkspaceQueuesRequest
  * @return ListWorkspaceQueuesResponse

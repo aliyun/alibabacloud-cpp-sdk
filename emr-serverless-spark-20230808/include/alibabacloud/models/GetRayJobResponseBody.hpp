@@ -217,7 +217,7 @@ namespace Models
       shared_ptr<string> groupName_ {};
       // The maximum number of worker nodes.
       shared_ptr<int32_t> maxReplica_ {};
-      // The memory size in GiB.
+      // The memory size, in GiB.
       shared_ptr<string> memory_ {};
       // The minimum number of worker nodes.
       shared_ptr<int32_t> minReplica_ {};
@@ -330,7 +330,7 @@ namespace Models
       shared_ptr<string> gpuSpec_ {};
       // The idle time of worker nodes after auto-scaling is enabled.
       shared_ptr<int32_t> idleTimeoutSeconds_ {};
-      // The memory size in GiB.
+      // The memory size, in GiB.
       shared_ptr<string> memory_ {};
       // The name of the queue.
       shared_ptr<string> queueName_ {};
@@ -682,7 +682,7 @@ namespace Models
     shared_ptr<string> clusterState_ {};
     // The nickname of the creator.
     shared_ptr<string> creatorName_ {};
-    // The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.
+    // The consumed CU resources. This value is returned 10 minutes after the cluster is released.
     shared_ptr<double> cuHours_ {};
     // The URL of the Ray cluster dashboard. When the Ray cluster is in the Running state, this is the Runtime UI. When the cluster is in the Deleted state, this is the History UI. The History UI is supported only in err-1.2.0 and later.
     shared_ptr<string> dashboardUrl_ {};
@@ -690,19 +690,19 @@ namespace Models
     shared_ptr<vector<string>> dashboardUrlExtra_ {};
     // The Ray DPI engine version.
     shared_ptr<string> displayReleaseVersion_ {};
-    // The task duration in seconds.
+    // The duration of the job, in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The task end time. It is a UNIX timestamp in milliseconds.
+    // The end time of the job. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The startup command.
+    // The entrypoint command.
     shared_ptr<string> entrypoint_ {};
-    // The memory size requested by the entrypoint task.
+    // The memory size requested by the entrypoint job.
     shared_ptr<string> entrypointMemory_ {};
-    // The number of CPUs requested by the entrypoint task.
+    // The number of CPUs requested by the entrypoint job.
     shared_ptr<string> entrypointNumCpus_ {};
-    // The number of GPUs requested by the entrypoint task.
+    // The number of GPUs requested by the entrypoint job.
     shared_ptr<string> entrypointNumGpus_ {};
-    // The JSON string of custom resource requests for the entrypoint task.
+    // The JSON string of custom resource requests for the entrypoint job.
     shared_ptr<string> entrypointResources_ {};
     // The additional parameters in JSON format.
     shared_ptr<string> extraParam_ {};
@@ -716,47 +716,47 @@ namespace Models
     shared_ptr<string> logPath_ {};
     // The execution message.
     shared_ptr<string> message_ {};
-    // The JSON string of the task metadata.
+    // The JSON string of the job metadata.
     shared_ptr<string> metadataJson_ {};
     // The name of the Ray cluster.
     shared_ptr<string> name_ {};
-    // The name of the network connectivity.
+    // The network connectivity name.
     shared_ptr<string> networkServiceName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The JSON string of the Ray runtime environment.
     shared_ptr<string> runtimeEnvJson_ {};
-    // Specifies whether to automatically destroy the temporary cluster after the task is completed. Default value: true.
+    // Specifies whether to automatically destroy the temporary cluster after the job is completed. Default value: true.
     shared_ptr<bool> shutdownAfterJobFinishes_ {};
-    // The start time. It is a UNIX timestamp in milliseconds.
+    // The start time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The task status. Valid values:
-    // - Submitted: The task is submitted.
+    // The job status. Valid values:
+    // - Submitted: The job is submitted.
     // - Pending: The cluster is being created.
-    // - Running: The task is running.
-    // - Succeeded: The task succeeded.
-    // - Failed: The task failed.
-    // - Cancelling: The task is being cancelled.
-    // - Cancelled: The task is cancelled.
-    // - Timeout: The task is cancelled due to a timeout.
+    // - Running: The job is running.
+    // - Succeeded: The job succeeded.
+    // - Failed: The job failed.
+    // - Cancelling: The job is being cancelled.
+    // - Cancelled: The job is cancelled.
+    // - Timeout: The job is cancelled due to a timeout.
     shared_ptr<string> status_ {};
     // The ID of the Ray job.
     shared_ptr<string> submissionId_ {};
-    // The job submission method.
+    // The method used to submit the job.
     shared_ptr<string> submissionMode_ {};
-    // The task submission time. It is a UNIX timestamp in milliseconds.
+    // The time when the job was submitted. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> submitTime_ {};
     // The tags.
     shared_ptr<vector<Tag>> tags_ {};
     // The ID of the data development task.
     shared_ptr<string> taskBizId_ {};
-    // The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
+    // The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
     shared_ptr<int32_t> ttlSecondsAfterFinished_ {};
     // The list of managed file IDs.
     shared_ptr<vector<string>> volumeIds_ {};
     // The information about worker nodes in the Ray cluster.
     shared_ptr<vector<GetRayJobResponseBody::WorkerSpecs>> workerSpecs_ {};
-    // The URL of the working directory for the task code.
+    // The URL of the working directory for the job code.
     shared_ptr<string> workingDir_ {};
   };
 

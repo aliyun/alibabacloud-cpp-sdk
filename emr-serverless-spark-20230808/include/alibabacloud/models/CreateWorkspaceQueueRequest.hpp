@@ -52,15 +52,19 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const ResourceSpec& obj) { 
         DARABONBA_PTR_TO_JSON(cu, cu_);
+        DARABONBA_PTR_TO_JSON(exclusive, exclusive_);
         DARABONBA_PTR_TO_JSON(gpu, gpu_);
         DARABONBA_PTR_TO_JSON(gpuMachineNum, gpuMachineNum_);
         DARABONBA_PTR_TO_JSON(maxCu, maxCu_);
+        DARABONBA_PTR_TO_JSON(minCu, minCu_);
       };
       friend void from_json(const Darabonba::Json& j, ResourceSpec& obj) { 
         DARABONBA_PTR_FROM_JSON(cu, cu_);
+        DARABONBA_PTR_FROM_JSON(exclusive, exclusive_);
         DARABONBA_PTR_FROM_JSON(gpu, gpu_);
         DARABONBA_PTR_FROM_JSON(gpuMachineNum, gpuMachineNum_);
         DARABONBA_PTR_FROM_JSON(maxCu, maxCu_);
+        DARABONBA_PTR_FROM_JSON(minCu, minCu_);
       };
       ResourceSpec() = default ;
       ResourceSpec(const ResourceSpec &) = default ;
@@ -74,12 +78,19 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->cu_ == nullptr
-        && this->gpu_ == nullptr && this->gpuMachineNum_ == nullptr && this->maxCu_ == nullptr; };
+        && this->exclusive_ == nullptr && this->gpu_ == nullptr && this->gpuMachineNum_ == nullptr && this->maxCu_ == nullptr && this->minCu_ == nullptr; };
       // cu Field Functions 
       bool hasCu() const { return this->cu_ != nullptr;};
       void deleteCu() { this->cu_ = nullptr;};
       inline int64_t getCu() const { DARABONBA_PTR_GET_DEFAULT(cu_, 0L) };
       inline ResourceSpec& setCu(int64_t cu) { DARABONBA_PTR_SET_VALUE(cu_, cu) };
+
+
+      // exclusive Field Functions 
+      bool hasExclusive() const { return this->exclusive_ != nullptr;};
+      void deleteExclusive() { this->exclusive_ = nullptr;};
+      inline bool getExclusive() const { DARABONBA_PTR_GET_DEFAULT(exclusive_, false) };
+      inline ResourceSpec& setExclusive(bool exclusive) { DARABONBA_PTR_SET_VALUE(exclusive_, exclusive) };
 
 
       // gpu Field Functions 
@@ -103,15 +114,26 @@ namespace Models
       inline ResourceSpec& setMaxCu(int64_t maxCu) { DARABONBA_PTR_SET_VALUE(maxCu_, maxCu) };
 
 
+      // minCu Field Functions 
+      bool hasMinCu() const { return this->minCu_ != nullptr;};
+      void deleteMinCu() { this->minCu_ = nullptr;};
+      inline int32_t getMinCu() const { DARABONBA_PTR_GET_DEFAULT(minCu_, 0) };
+      inline ResourceSpec& setMinCu(int32_t minCu) { DARABONBA_PTR_SET_VALUE(minCu_, minCu) };
+
+
     protected:
-      // The resource limit of the workspace.
+      // The upper limit of workspace resources.
       shared_ptr<int64_t> cu_ {};
+      // Specifies whether the CPU sub-queue is declared as exclusive. If set to true, the queue reserves minCu CUs (requires 1 ≤ minCu ≤ cu/maxCu; missing or out-of-bounds values are rejected by the backend with a 400 error), and the corresponding quota is deducted from the minimum quota of the workspace root quota. If set to false or not specified, the minimum quota of the queue is always 0, which is consistent with the historical semantics since version 1.23.0. Only CPU sub-queues participate in this semantics: parent_queue and GPU queues ignore this field, and the minCu value passed for non-exclusive queues is treated as 0. This value is stored in the database as user intent (workspace_queue.exclusive), and the actual reserved capacity is carried by minResource.cpu. The exclusivity flag delivered to the scheduling side is only allowed on the workspace root quota. It is derived by the backend based on whether there is a direct CPU sub-queue declared as exclusive, and is not delivered along with sub-queues.
+      shared_ptr<bool> exclusive_ {};
       // The number of GPUs.
       shared_ptr<int32_t> gpu_ {};
-      // The number of GPU machines. This parameter is valid only when the billing method is set to subscription.
+      // The number of GPU machines. This parameter is valid only for subscription instances.
       shared_ptr<int32_t> gpuMachineNum_ {};
       // The maximum number of CUs.
       shared_ptr<int64_t> maxCu_ {};
+      // The reserved capacity (minimum CUs) for an exclusive queue. The cu and maxCu parameters still represent the upper limit. This parameter is valid only when exclusive is set to true, and must meet the condition 1 ≤ minCu ≤ cu/maxCu. If exclusive is not set to true, this value is ignored and treated as 0. The minimum quota for non-exclusive queues is always 0.
+      shared_ptr<int32_t> minCu_ {};
     };
 
     virtual bool empty() const override { return this->description_ == nullptr
@@ -196,20 +218,20 @@ namespace Models
     shared_ptr<string> description_ {};
     // The list of GPU instance types.
     shared_ptr<vector<string>> gpuSpec_ {};
-    // The instance ID of the Ray cluster.
+    // The Ray cluster instance ID.
     shared_ptr<string> instanceId_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - PayAsYouGo: pay-as-you-go.
-    // - Pre: subscription.
+    // - PayAsYouGo: pay-as-you-go
+    // - Pre: subscription
     shared_ptr<string> paymentType_ {};
     // Specifies whether resource prefetch is enabled.
     shared_ptr<bool> preheat_ {};
-    // The queue type, such as CPU or GPU.
+    // The type of the queue, such as CPU or GPU.
     shared_ptr<string> queueCategory_ {};
     // The resource specifications.
     shared_ptr<CreateWorkspaceQueueRequest::ResourceSpec> resourceSpec_ {};
-    // The ID of the workspace.
+    // The workspace ID.
     shared_ptr<string> workspaceId_ {};
     // The name of the workspace queue.
     shared_ptr<string> workspaceQueueName_ {};

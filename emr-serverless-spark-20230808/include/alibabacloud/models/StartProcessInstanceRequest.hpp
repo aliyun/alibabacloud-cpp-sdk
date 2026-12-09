@@ -149,11 +149,15 @@ namespace Models
 
 
   protected:
+    // The trigger method of the workflow.
     shared_ptr<string> action_ {};
+    // The remarks.
     shared_ptr<string> comments_ {};
+    // The email address for receiving alert notifications.
     shared_ptr<string> email_ {};
     // The expected concurrency.
     shared_ptr<int32_t> expectedParallelismNumber_ {};
+    // The business time range for data backfill.
     shared_ptr<string> interval_ {};
     // Specifies whether the workflow runs in the production environment.
     shared_ptr<bool> isProd_ {};
@@ -167,7 +171,7 @@ namespace Models
     shared_ptr<string> productNamespace_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The execution policy.
+    // The execution strategy.
     shared_ptr<string> runMode_ {};
     // The runtime queue.
     shared_ptr<string> runtimeQueue_ {};

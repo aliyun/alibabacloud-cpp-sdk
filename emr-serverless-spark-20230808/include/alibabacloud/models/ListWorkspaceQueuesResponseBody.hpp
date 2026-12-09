@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(creator, creator_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(environments, environments_);
+        DARABONBA_PTR_TO_JSON(exclusive, exclusive_);
         DARABONBA_PTR_TO_JSON(gpuMachineNum, gpuMachineNum_);
         DARABONBA_PTR_TO_JSON(gpuSpec, gpuSpec_);
         DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
@@ -69,6 +70,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(creator, creator_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(environments, environments_);
+        DARABONBA_PTR_FROM_JSON(exclusive, exclusive_);
         DARABONBA_PTR_FROM_JSON(gpuMachineNum, gpuMachineNum_);
         DARABONBA_PTR_FROM_JSON(gpuSpec, gpuSpec_);
         DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
@@ -166,7 +168,7 @@ namespace Models
       protected:
         // The ARN of the action.
         shared_ptr<string> actionArn_ {};
-        // The permission name.
+        // The name of the permission.
         shared_ptr<string> actionName_ {};
         // The list of dependencies for the action.
         shared_ptr<vector<string>> dependencies_ {};
@@ -177,10 +179,11 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->allowActions_ == nullptr
-        && this->createTime_ == nullptr && this->creator_ == nullptr && this->description_ == nullptr && this->environments_ == nullptr && this->gpuMachineNum_ == nullptr
-        && this->gpuSpec_ == nullptr && this->instanceId_ == nullptr && this->maxResource_ == nullptr && this->minResource_ == nullptr && this->paymentType_ == nullptr
-        && this->preheat_ == nullptr && this->properties_ == nullptr && this->queueCategory_ == nullptr && this->queueName_ == nullptr && this->queueScope_ == nullptr
-        && this->queueStatus_ == nullptr && this->queueType_ == nullptr && this->regionId_ == nullptr && this->usedResource_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->createTime_ == nullptr && this->creator_ == nullptr && this->description_ == nullptr && this->environments_ == nullptr && this->exclusive_ == nullptr
+        && this->gpuMachineNum_ == nullptr && this->gpuSpec_ == nullptr && this->instanceId_ == nullptr && this->maxResource_ == nullptr && this->minResource_ == nullptr
+        && this->paymentType_ == nullptr && this->preheat_ == nullptr && this->properties_ == nullptr && this->queueCategory_ == nullptr && this->queueName_ == nullptr
+        && this->queueScope_ == nullptr && this->queueStatus_ == nullptr && this->queueType_ == nullptr && this->regionId_ == nullptr && this->usedResource_ == nullptr
+        && this->workspaceId_ == nullptr; };
       // allowActions Field Functions 
       bool hasAllowActions() const { return this->allowActions_ != nullptr;};
       void deleteAllowActions() { this->allowActions_ = nullptr;};
@@ -218,6 +221,13 @@ namespace Models
       inline vector<string> getEnvironments() { DARABONBA_PTR_GET(environments_, vector<string>) };
       inline Queues& setEnvironments(const vector<string> & environments) { DARABONBA_PTR_SET_VALUE(environments_, environments) };
       inline Queues& setEnvironments(vector<string> && environments) { DARABONBA_PTR_SET_RVALUE(environments_, environments) };
+
+
+      // exclusive Field Functions 
+      bool hasExclusive() const { return this->exclusive_ != nullptr;};
+      void deleteExclusive() { this->exclusive_ = nullptr;};
+      inline bool getExclusive() const { DARABONBA_PTR_GET_DEFAULT(exclusive_, false) };
+      inline Queues& setExclusive(bool exclusive) { DARABONBA_PTR_SET_VALUE(exclusive_, exclusive) };
 
 
       // gpuMachineNum Field Functions 
@@ -339,12 +349,14 @@ namespace Models
       shared_ptr<vector<Queues::AllowActions>> allowActions_ {};
       // The time when the workspace was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The UID of the creator.
+      // The UID of the user who created the queue.
       shared_ptr<string> creator_ {};
       // The description.
       shared_ptr<string> description_ {};
       // The list of environment types for the queue.
       shared_ptr<vector<string>> environments_ {};
+      // Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.
+      shared_ptr<bool> exclusive_ {};
       // The number of GPU machines.
       shared_ptr<int32_t> gpuMachineNum_ {};
       // The list of GPU instance types.
@@ -362,17 +374,17 @@ namespace Models
       shared_ptr<string> paymentType_ {};
       // Specifies whether resource prefetching is performed.
       shared_ptr<bool> preheat_ {};
-      // The queue label.
+      // The labels of the queue.
       shared_ptr<string> properties_ {};
-      // The queue category, such as CPU or GPU.
+      // The category of the queue, such as CPU or GPU.
       shared_ptr<string> queueCategory_ {};
-      // The queue name.
+      // The name of the queue.
       shared_ptr<string> queueName_ {};
-      // The queue architecture.
+      // The architecture of the queue.
       shared_ptr<string> queueScope_ {};
-      // The queue status.
+      // The status of the queue.
       shared_ptr<string> queueStatus_ {};
-      // The queue type. Valid values:
+      // The type of the queue. Valid values:
       // 
       // - instance: single task type
       // - instanceChildren: parent task type
@@ -425,13 +437,13 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return per request.
+    // The maximum number of records returned per request.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.
     shared_ptr<string> nextToken_ {};
     // The list of queues.
     shared_ptr<vector<ListWorkspaceQueuesResponseBody::Queues>> queues_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

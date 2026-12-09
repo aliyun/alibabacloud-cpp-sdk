@@ -96,15 +96,15 @@ namespace Models
 
 
   protected:
-    // The backend return code for the API request.
+    // The backend return code of the API request.
     shared_ptr<int32_t> code_ {};
     // The returned data.
     Darabonba::Json data_ {};
-    // Specifies whether the manual workflow run failed.
+    // Indicates whether the workflow failed to run manually.
     shared_ptr<bool> failed_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The detailed description corresponding to the return code.
+    // The detailed description corresponding to the request code.
     shared_ptr<string> msg_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

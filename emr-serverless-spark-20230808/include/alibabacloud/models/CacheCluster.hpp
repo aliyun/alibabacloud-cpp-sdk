@@ -376,9 +376,9 @@ namespace Models
 
 
     protected:
-      // The name of the cache set.
+      // The cacheset name.
       shared_ptr<string> name_ {};
-      // The path of the cache set.
+      // The cacheset path.
       shared_ptr<string> path_ {};
     };
 
@@ -564,16 +564,17 @@ namespace Models
 
 
   protected:
-    // The associated workspaces.
+    // The bound workspaces.
     shared_ptr<vector<string>> bindedWorkspaces_ {};
     // The cache cluster ID.
     shared_ptr<string> cacheClusterId_ {};
     // The cache cluster name.
     shared_ptr<string> cacheClusterName_ {};
-    // The list of cache sets associated with the cache cluster.
+    // The list of cachesets associated with the cache cluster.
     shared_ptr<vector<CacheCluster::Cachesets>> cachesets_ {};
     // The cache cluster ID.
     shared_ptr<string> clusterId_ {};
+    // The cacheset configuration, represented as a JSON string.
     shared_ptr<string> configuration_ {};
     // The list of configuration files for the cache cluster.
     shared_ptr<vector<CacheCluster::Configurations>> configurations_ {};
@@ -586,7 +587,7 @@ namespace Models
     shared_ptr<int64_t> gmtCreated_ {};
     // The modification time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> gmtModified_ {};
-    // The modifier UID.
+    // The updater UID.
     shared_ptr<string> modifier_ {};
     // The cache cluster name.
     shared_ptr<string> name_ {};
@@ -604,7 +605,7 @@ namespace Models
     shared_ptr<vector<CacheCluster::Tables>> tables_ {};
     // The list of tags for the cache cluster.
     shared_ptr<vector<CacheCluster::Tags>> tags_ {};
-    // The resource specifications used by the cache cluster.
+    // The used resource specifications of the cache cluster.
     shared_ptr<CacheCluster::UsedResourceSpec> usedResourceSpec_ {};
     // The cache cluster version.
     shared_ptr<string> version_ {};

@@ -108,10 +108,11 @@ namespace Models
 
 
       protected:
-        // The query data, formatted as a string serialized in JSON.
+        // The query data, formatted as a JSON-serialized string.
         shared_ptr<string> rows_ {};
+        // The full path of the file that contains the query result data. You can call the ListSqlStatementContents operation to read the query results from this file.
         shared_ptr<string> rowsFilePath_ {};
-        // The detailed schema information, formatted as a string serialized in JSON.
+        // The detailed schema information, formatted as a JSON-serialized string.
         shared_ptr<string> schema_ {};
       };
 
@@ -164,17 +165,17 @@ namespace Models
 
 
     protected:
-      // The list of SQL query execution durations.
+      // The list of execution durations for the SQL query.
       shared_ptr<vector<int64_t>> executionTime_ {};
-      // The SQL query error code.
+      // The error code of the SQL query.
       shared_ptr<string> sqlErrorCode_ {};
-      // The SQL query error message.
+      // The error message of the SQL query.
       shared_ptr<string> sqlErrorMessage_ {};
       // The list of SQL query results.
       shared_ptr<vector<Data::SqlOutputs>> sqlOutputs_ {};
-      // The query status.
+      // The query state.
       shared_ptr<string> state_ {};
-      // The query ID.
+      // The interactive query ID.
       shared_ptr<string> statementId_ {};
     };
 

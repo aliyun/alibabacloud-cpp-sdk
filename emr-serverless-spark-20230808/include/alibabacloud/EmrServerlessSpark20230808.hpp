@@ -329,6 +329,8 @@ namespace EmrServerlessSpark20230808
       /**
        * @summary Creates a workspace queue.
        *
+       * @description Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
+       *
        * @param request CreateWorkspaceQueueRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -338,6 +340,8 @@ namespace EmrServerlessSpark20230808
 
       /**
        * @summary Creates a workspace queue.
+       *
+       * @description Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
        *
        * @param request CreateWorkspaceQueueRequest
        * @return CreateWorkspaceQueueResponse
@@ -469,6 +473,8 @@ namespace EmrServerlessSpark20230808
       /**
        * @summary Modifies a workspace queue.
        *
+       * @description Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
+       *
        * @param request EditWorkspaceQueueRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -478,6 +484,8 @@ namespace EmrServerlessSpark20230808
 
       /**
        * @summary Modifies a workspace queue.
+       *
+       * @description Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
        *
        * @param request EditWorkspaceQueueRequest
        * @return EditWorkspaceQueueResponse
@@ -1237,7 +1245,9 @@ namespace EmrServerlessSpark20230808
       Models::ListTemplateResponse listTemplate(const string &workspaceBizId, const Models::ListTemplateRequest &request);
 
       /**
-       * @summary Queries the queues in a workspace.
+       * @summary Queries the list of queues in a workspace.
+       *
+       * @description Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
        *
        * @param request ListWorkspaceQueuesRequest
        * @param headers map
@@ -1247,7 +1257,9 @@ namespace EmrServerlessSpark20230808
       Models::ListWorkspaceQueuesResponse listWorkspaceQueuesWithOptions(const string &workspaceId, const Models::ListWorkspaceQueuesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the queues in a workspace.
+       * @summary Queries the list of queues in a workspace.
+       *
+       * @description Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
        *
        * @param request ListWorkspaceQueuesRequest
        * @return ListWorkspaceQueuesResponse
