@@ -440,7 +440,7 @@ namespace Models
       shared_ptr<string> amountAfterSavingPlanDeduction_ {};
       // The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.
       shared_ptr<string> billingDate_ {};
-      // The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
+      // The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
       shared_ptr<string> billingFormula_ {};
       // The billing item code, which identifies the billing item to which the fee belongs.
       shared_ptr<string> billingItemCode_ {};
@@ -448,21 +448,21 @@ namespace Models
       shared_ptr<string> billingItemName_ {};
       // The billing month, which represents the billing month to which the fee belongs, in the format of yyyy-MM.
       shared_ptr<string> billingMonth_ {};
-      // The usage that is ultimately used for fee calculation. If usage deduction is applied, this value is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
+      // The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
       shared_ptr<string> billingQuantity_ {};
       // The usage unit, used in conjunction with BillingQuantity.
       shared_ptr<string> billingQuantityUnit_ {};
-      // The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this value is the duration before deduction minus the deducted duration.
+      // The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.
       shared_ptr<string> chargeDuration_ {};
       // The duration unit, used in conjunction with ChargeDuration.
       shared_ptr<string> chargeDurationUnit_ {};
-      // The billing method. The display name such as prepaid or pay-as-you-go is returned.
+      // The billing method. Returns the display name such as subscription or pay-as-you-go.
       shared_ptr<string> chargeType_ {};
       // The commodity code, used to uniquely identify a specific commodity under a cloud product.
       shared_ptr<string> commodityCode_ {};
       // The commodity name, which is the display name of a specific commodity under a cloud product.
       shared_ptr<string> commodityName_ {};
-      // The transaction type, which describes the transaction behavior that generated the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. The display name is returned.
+      // The transaction type, which describes the transaction behavior that generated the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. Returns the display name.
       shared_ptr<string> consumeType_ {};
       // The coupon deduction amount, which is the fee covered by coupons. This amount cannot be used for invoicing.
       shared_ptr<string> couponAmount_ {};
@@ -470,19 +470,19 @@ namespace Models
       shared_ptr<string> currency_ {};
       // The summary record identifier, used as an opaque string. It can be empty.
       shared_ptr<string> hashKey_ {};
-      // The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud product generates a bill. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
+      // The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
       shared_ptr<string> instanceId_ {};
       // The resource name, which is the name set by the user for the cloud resource. Whether it is returned depends on whether the product supports querying and whether the resource information is available.
       shared_ptr<string> instanceName_ {};
-      // The specification, used to describe the specification information corresponding to the billing item.
+      // The specifications, used to describe the specification information corresponding to the billing item.
       shared_ptr<string> instanceSpec_ {};
-      // The line item type, which describes the nature of the fee, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. The display name is returned.
+      // The line item type, which describes the nature of the fee, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.
       shared_ptr<string> lineItemType_ {};
-      // The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the list unit price, see ListUnitPrice.
+      // The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.
       shared_ptr<string> listPrice_ {};
-      // The price unit, which is the unit corresponding to the list unit price ListUnitPrice, such as CNY/GB.
+      // The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.
       shared_ptr<string> listPriceUnit_ {};
-      // The list price on the Alibaba Cloud website, which is the list unit price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
+      // The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
       shared_ptr<string> listUnitPrice_ {};
       // The product code, used to uniquely identify a specific cloud product.
       shared_ptr<string> productCode_ {};
@@ -496,21 +496,21 @@ namespace Models
       shared_ptr<string> regionCode_ {};
       // The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.
       shared_ptr<string> regionName_ {};
-      // The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) definition. For fee verification, refer to the actual return value of this field.
+      // The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the "payable amount (tax inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
       shared_ptr<string> requireAmount_ {};
-      // The resource ID, used to uniquely identify a cloud resource in the corresponding cloud product or service.
+      // The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.
       shared_ptr<string> resourceId_ {};
       // The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
       shared_ptr<string> resourceOwnerAccountId_ {};
-      // The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+      // The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
       shared_ptr<string> resourceOwnerAccountName_ {};
-      // The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.
+      // The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.
       shared_ptr<string> resourcePurchaseAccountId_ {};
-      // The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.
+      // The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.
       shared_ptr<string> resourcePurchaseAccountName_ {};
-      // The savings plan deduction amount, which is the committed spend of the savings plan consumed to complete this deduction. It is not the list price amount of the deducted resource and cannot replace SavingPlanDeductListPrice for deduction from the total list price.
+      // The savings plan deduction amount, which is the committed spend of the savings plan consumed to complete this deduction. It is not the list price amount of the deducted resource and cannot replace SavingPlanDeductListPrice when deducting from the total list price.
       shared_ptr<string> savingPlanDeductAmount_ {};
-      // The savings plan deduction list price, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
+      // The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
       shared_ptr<string> savingPlanDeductListPrice_ {};
       // The service entity, which is the name of the company that actually provides the product or service. Different products may correspond to different companies.
       shared_ptr<string> serviceEntity_ {};
@@ -555,7 +555,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The query token for the next page. If a non-empty value is returned, pass it as is to the next request and keep other query conditions unchanged. If it is not returned or is empty, pagination ends.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request, used for troubleshooting.
+    // The unique identifier of this request, used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

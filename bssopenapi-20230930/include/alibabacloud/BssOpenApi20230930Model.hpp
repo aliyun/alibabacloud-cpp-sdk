@@ -124,6 +124,10 @@
 #include <alibabacloud/models/GetSavingPlanUserDeductRuleShrinkRequest.hpp>
 #include <alibabacloud/models/GetSavingPlanUserDeductRuleResponseBody.hpp>
 #include <alibabacloud/models/GetSavingPlanUserDeductRuleResponse.hpp>
+#include <alibabacloud/models/ListConsumeDetailSummaryRequest.hpp>
+#include <alibabacloud/models/ListConsumeDetailSummaryShrinkRequest.hpp>
+#include <alibabacloud/models/ListConsumeDetailSummaryResponseBody.hpp>
+#include <alibabacloud/models/ListConsumeDetailSummaryResponse.hpp>
 #include <alibabacloud/models/ListConsumeSummaryRequest.hpp>
 #include <alibabacloud/models/ListConsumeSummaryShrinkRequest.hpp>
 #include <alibabacloud/models/ListConsumeSummaryResponseBody.hpp>
@@ -147,6 +151,10 @@
 #include <alibabacloud/models/ListReportDefinitionsRequest.hpp>
 #include <alibabacloud/models/ListReportDefinitionsResponseBody.hpp>
 #include <alibabacloud/models/ListReportDefinitionsResponse.hpp>
+#include <alibabacloud/models/ListSplitDetailSummaryRequest.hpp>
+#include <alibabacloud/models/ListSplitDetailSummaryShrinkRequest.hpp>
+#include <alibabacloud/models/ListSplitDetailSummaryResponseBody.hpp>
+#include <alibabacloud/models/ListSplitDetailSummaryResponse.hpp>
 #include <alibabacloud/models/ListSplitSummaryRequest.hpp>
 #include <alibabacloud/models/ListSplitSummaryShrinkRequest.hpp>
 #include <alibabacloud/models/ListSplitSummaryResponseBody.hpp>

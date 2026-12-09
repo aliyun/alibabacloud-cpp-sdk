@@ -74,11 +74,11 @@ namespace Models
 
 
     protected:
-      // List of Alibaba Cloud accounts for delegated payment.
+      // The list of Alibaba Cloud accounts to be paid on behalf.
       // 
       // This parameter is required.
       shared_ptr<vector<int64_t>> accountIds_ {};
-      // Enterprise entity ID.
+      // The enterprise entity ID.
       shared_ptr<string> ecId_ {};
     };
 
@@ -108,15 +108,15 @@ namespace Models
 
 
   protected:
-    // List of enterprises and accounts.
+    // The list of enterprises and accounts.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateFundAccountPayRelationRequest::EcIdAccountIds>> ecIdAccountIds_ {};
-    // Fund account ID.
+    // The fund account ID.
     // 
     // This parameter is required.
     shared_ptr<string> fundAccountId_ {};
-    // Primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
+    // The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
     shared_ptr<string> nbid_ {};
   };
 

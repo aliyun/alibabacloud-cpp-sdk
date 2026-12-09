@@ -87,15 +87,15 @@ namespace Models
 
 
     protected:
-      // For monthly queries, only one month is supported at a time. The value must be the same as the start month, and the format is `yyyy-MM`.
+      // The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`.
       // 
-      // For daily queries, this parameter is required. The format is `yyyy-MM-dd`. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.
+      // For a daily query, this parameter is required and formatted as `yyyy-MM-dd`. It cannot be earlier than the start date, and the start and end dates must be in the same month.
       shared_ptr<string> endTime_ {};
-      // `MONTHLY`: aggregates by month. `DAILY`: aggregates by day.
+      // The time granularity. Valid values: `MONTHLY`: Summarizes by month. `DAILY`: Summarizes by day.
       shared_ptr<string> granularity_ {};
-      // For monthly queries, the format is `yyyy-MM`.
+      // The start time. Format for monthly query: `yyyy-MM`.
       // 
-      // For daily queries, the format is `yyyy-MM-dd`.
+      // Format for daily query: `yyyy-MM-dd`.
       shared_ptr<string> startTime_ {};
     };
 
@@ -196,9 +196,9 @@ namespace Models
     protected:
       // The name of the filter field. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
       shared_ptr<string> filterField_ {};
-      // The operator. Default value: `IN`. `IN` indicates inclusion or exact match, `NOT` indicates exclusion, and `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
+      // The operator. Default value: `IN`. `IN` indicates inclusion or exact match. `NOT` indicates exclusion. `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
       shared_ptr<string> operation_ {};
-      // The filter values always use a string array, including single values, Boolean values, and account IDs.
+      // The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.
       shared_ptr<vector<string>> values_ {};
     };
 
@@ -255,21 +255,21 @@ namespace Models
   protected:
     // The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
     shared_ptr<vector<ListConsumeSummaryRequest::CommonFilters>> commonFilters_ {};
-    // The aggregation dimension.
+    // The summary dimension. Valid values:
     // 
-    // `BILLING_ITEM`: aggregates by billing item. This is the default value.
+    // `BILLING_ITEM`: Summarizes by billing item. This is the default value.
     // 
-    // `RESOURCE`: aggregates by resource.
+    // `RESOURCE`: Summarizes by resource.
     // 
-    // `PRODUCT`: aggregates by product.
+    // `PRODUCT`: Summarizes by product.
     // 
-    // `ACCOUNT`: aggregates by account.
+    // `ACCOUNT`: Summarizes by account.
     shared_ptr<string> dimensionType_ {};
-    // The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. Only one enterprise object can be specified per request, and the actual scope is limited by permissions.
+    // The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
     shared_ptr<vector<ListConsumeSummaryRequest::EcIdAccountIds>> ecIdAccountIds_ {};
-    // The maximum number of records expected to be returned for a single query. Specify a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+    // The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
     shared_ptr<int32_t> maxResults_ {};
-    // The query token for the next page. Do not specify this parameter for the first request. For subsequent requests, pass the value returned in the previous response.
+    // The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
     shared_ptr<string> nextToken_ {};
     // The query time range, which specifies the time granularity, start time, and end time.
     shared_ptr<ListConsumeSummaryRequest::Period> period_ {};

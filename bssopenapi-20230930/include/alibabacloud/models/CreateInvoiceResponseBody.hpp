@@ -105,7 +105,7 @@ namespace Models
       shared_ptr<string> amount_ {};
       // The error code.
       shared_ptr<string> errorCode_ {};
-      // The invoicing entity.
+      // The invoice issuer.
       shared_ptr<string> invoiceIssuer_ {};
       // The error message.
       shared_ptr<string> message_ {};
@@ -141,7 +141,7 @@ namespace Models
   protected:
     // The data list.
     shared_ptr<vector<CreateInvoiceResponseBody::Data>> data_ {};
-    // The metadata of the response structure.
+    // The response structure metadata.
     Darabonba::Json metadata_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

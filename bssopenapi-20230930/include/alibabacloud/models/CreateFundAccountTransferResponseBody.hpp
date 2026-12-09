@@ -50,7 +50,7 @@ namespace Models
 
 
   protected:
-    // The metadata of the response struct.
+    // The metadata of the response structure.
     Darabonba::Json metadata_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

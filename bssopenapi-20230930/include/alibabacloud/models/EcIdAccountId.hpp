@@ -51,7 +51,9 @@ namespace Models
 
 
   protected:
+    // The list of accessed accounts. An empty value indicates that all accounts under the current entity ID are selected.
     shared_ptr<vector<int64_t>> accountIds_ {};
+    // The enterprise entity ID.
     shared_ptr<string> ecId_ {};
   };
 

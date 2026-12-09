@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The transfer amount.
+    // The transfer amount. The value must be greater than 0.
     // 
     // This parameter is required.
     shared_ptr<string> amount_ {};

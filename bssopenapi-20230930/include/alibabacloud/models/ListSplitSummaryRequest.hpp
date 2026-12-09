@@ -82,11 +82,11 @@ namespace Models
 
 
     protected:
-      // The tag key. It cannot be empty or a string of only whitespace characters.
+      // The tag key. It cannot be empty or contain only whitespace characters.
       // 
       // This parameter is required.
       shared_ptr<string> tagKey_ {};
-      // The list of tag values. Matches any given value under the specified tag key. If this parameter is not passed or an empty array is passed, it only requires the existence of the tag key.
+      // The list of tag values. The system matches any given value under the specified tag key. If this parameter is not specified or an empty array is passed, only the existence of the tag key is required.
       shared_ptr<vector<string>> tagValues_ {};
     };
 
@@ -137,13 +137,11 @@ namespace Models
 
 
     protected:
-      // The end time. It is inclusive. It is required for `DAILY` and the format is `yyyy-MM-dd`. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. It is optional for `MONTHLY`, but if passed, it must be the same as `StartTime`.
+      // The end time, which is inclusive. This parameter is required for `DAILY` and must be in the `yyyy-MM-dd` format. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. For `MONTHLY`, this parameter is optional. If specified, it must be the same as `StartTime`.
       shared_ptr<string> endTime_ {};
-      // The time granularity. This parameter is required for business logic and is case-insensitive. Valid values:
-      // - DAILY: aggregates by day
-      // - MONTHLY: aggregates by month
+      // The time granularity. This parameter is required for business logic and is case-insensitive. Valid values: DAILY (aggregates by day) and MONTHLY (aggregates by month).
       shared_ptr<string> granularity_ {};
-      // The start time. It is required for business logic and is inclusive. The format is yyyy-MM for MONTHLY and yyyy-MM-dd for DAILY.
+      // The start time. This parameter is required for business logic and is inclusive. The format is yyyy-MM for MONTHLY and yyyy-MM-dd for DAILY.
       shared_ptr<string> startTime_ {};
     };
 
@@ -187,7 +185,7 @@ namespace Models
 
 
     protected:
-      // The list of account IDs to access. If it is empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
+      // The list of account IDs to access. If this parameter is empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
       shared_ptr<vector<int64_t>> accountIds_ {};
       // The enterprise entity ID.
       shared_ptr<string> ecId_ {};
@@ -233,11 +231,11 @@ namespace Models
 
 
     protected:
-      // The cost category name. It cannot be empty or a string of only whitespace characters.
+      // The cost category name. It cannot be empty or contain only whitespace characters.
       // 
       // This parameter is required.
       shared_ptr<string> costCategoriesKey_ {};
-      // The list of cost category values. Matches any given value under the specified cost category. If this parameter is not passed or an empty array is passed, it only requires the existence of the cost category.
+      // The list of cost category values. The system matches any given value under the specified cost category. If this parameter is not specified or an empty array is passed, only the existence of the cost category is required.
       shared_ptr<vector<string>> costCategoriesValues_ {};
     };
 
@@ -290,15 +288,11 @@ namespace Models
 
 
     protected:
-      // The name of the filter field. It is required when setting conditions. For supported fields and matching rules, see the supplementary description of request parameters.
+      // The name of the filter field. This parameter is required when setting conditions. For supported fields and matching rules, see the supplementary description of request parameters.
       shared_ptr<string> filterField_ {};
-      // The matching method. This parameter is case-insensitive and defaults to IN if it is not specified or is empty. Valid values:
-      // - IN: includes
-      // - NOT: excludes
-      // - PREFIX: literal prefix match
-      // For the supported scope of each field, refer to the supplementary description of the request parameters.
+      // The matching method, which is case-insensitive. If this parameter is not specified or is empty, the default value is IN. Valid values: IN (includes), NOT (excludes), and PREFIX (literal prefix match). For the supported scope of each field, see the supplementary description of request parameters.
       shared_ptr<string> operation_ {};
-      // The filter values. It is always an array of strings. Arrays are also used for single values, Boolean values, and account IDs.
+      // The filter values. This parameter is always a string array. Use an array even for a single value, a Boolean value, or an account ID.
       shared_ptr<vector<string>> values_ {};
     };
 
@@ -365,19 +359,19 @@ namespace Models
 
 
   protected:
-    // The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by AND. Only one object can be passed for the same field. For more information, see the supplementary description of request parameters.
+    // The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
     shared_ptr<vector<ListSplitSummaryRequest::CommonFilters>> commonFilters_ {};
-    // The cost category filter conditions. Different objects in the list and multiple values of the same cost category are matched by OR. The overall cost category filter is combined with the tag filter and CommonFilters by AND.
+    // The cost category filter conditions. Different objects in the list and multiple values of the same cost category are matched by using the OR operator. The cost category filters are combined with the tag filters and CommonFilters by using the AND operator.
     shared_ptr<vector<ListSplitSummaryRequest::CostCategoriesFilters>> costCategoriesFilters_ {};
-    // The query scope for enterprises and accounts. If not passed, the bill scope of the current account is queried. Only one enterprise object can be specified per request. The actual accessible scope is limited by permissions.
+    // The query scope for enterprises and accounts. If this parameter is not specified, the billing scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
     shared_ptr<vector<ListSplitSummaryRequest::EcIdAccountIds>> ecIdAccountIds_ {};
-    // The maximum number of records expected to be returned per page. It is used in conjunction with `NextToken`. Pass a positive integer. We recommend that you explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
+    // The maximum number of records expected to return per page. This parameter is used together with `NextToken`. Pass a positive integer. Explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page of query results. Do not pass this parameter for the first query. For subsequent queries, pass the `NextToken` returned in the previous response as is. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
+    // The token for querying the next page. Do not specify this parameter for the first query. For subsequent queries, pass the `NextToken` value returned in the previous response. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
     shared_ptr<string> nextToken_ {};
-    // The query time range. It is required for business logic and includes Granularity, StartTime, and EndTime. Only one billing month can be queried per request. If passed, it overrides the legacy flat time parameters.
+    // The query time range. This parameter is required for business logic and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If specified, this parameter overrides the legacy flat time parameters.
     shared_ptr<ListSplitSummaryRequest::Period> period_ {};
-    // The resource tag filter conditions. Different objects in the list and multiple values of the same tag key are matched by OR. The overall tag filter is combined with the cost category filter and CommonFilters by AND.
+    // The resource tag filter conditions. Different objects in the list and multiple values of the same tag key are matched by using the OR operator. The tag filters are combined with the cost category filters and CommonFilters by using the AND operator.
     shared_ptr<vector<ListSplitSummaryRequest::TagFilters>> tagFilters_ {};
   };
 

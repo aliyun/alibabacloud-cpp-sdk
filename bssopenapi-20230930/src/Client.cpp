@@ -579,7 +579,7 @@ CreateCreditSeatResponse Client::createCreditSeat(const CreateCreditSeatRequest 
 }
 
 /**
- * @summary Create payment relationships for a fund account
+ * @summary Creates the payment relationship for a fund account.
  *
  * @param tmpReq CreateFundAccountPayRelationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -626,7 +626,7 @@ CreateFundAccountPayRelationResponse Client::createFundAccountPayRelationWithOpt
 }
 
 /**
- * @summary Create payment relationships for a fund account
+ * @summary Creates the payment relationship for a fund account.
  *
  * @param request CreateFundAccountPayRelationRequest
  * @return CreateFundAccountPayRelationResponse
@@ -2009,7 +2009,7 @@ GetOrderDetailResponse Client::getOrderDetail(const GetOrderDetailRequest &reque
 }
 
 /**
- * @summary Queries the order list of a user or a distribution customer. By default, this operation queries orders created within the last hour. To query orders within a longer time range, specify the CreateTimeStart and CreateTimeEnd parameters.
+ * @summary Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
  *
  * @param request GetOrdersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2080,7 +2080,7 @@ GetOrdersResponse Client::getOrdersWithOptions(const GetOrdersRequest &request, 
 }
 
 /**
- * @summary Queries the order list of a user or a distribution customer. By default, this operation queries orders created within the last hour. To query orders within a longer time range, specify the CreateTimeStart and CreateTimeEnd parameters.
+ * @summary Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
  *
  * @param request GetOrdersRequest
  * @return GetOrdersResponse
@@ -2273,13 +2273,109 @@ GetSavingPlanUserDeductRuleResponse Client::getSavingPlanUserDeductRule(const Ge
 /**
  * @summary Queries the consumption summary for a specified billing month or billing date, and supports viewing expenses by dimensions such as billing item, resource, product, and account.
  *
- * @description 1. The final billing details for the current month will be issued at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and should not be used as a basis for reconciliation (minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs).
- * 2. Billing details are updated with a 24-hour delay compared to actual expense consumption, and information related to instance IDs (resource names) is updated with a 48-hour delay.
- * 3. Billing data does not support providing specific expenses for each attached resource (such as domain names, buckets, and EIPs) of split-type cloud products (such as CDN, OSS, and Internet Shared Bandwidth). To view data including attached resources, go to split bills.
+ * @description 1. The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.
+ * 2. Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.
+ * 3. Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.
+ * 4. Data for the last 18 months is supported.
+ * 5. Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 6. Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.
+ * 7. This operation uses the field glossary of the new version of bills. For related concepts, refer to [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.
+ *
+ * @param tmpReq ListConsumeDetailSummaryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListConsumeDetailSummaryResponse
+ */
+ListConsumeDetailSummaryResponse Client::listConsumeDetailSummaryWithOptions(const ListConsumeDetailSummaryRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListConsumeDetailSummaryShrinkRequest request = ListConsumeDetailSummaryShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommonFilters()) {
+    request.setCommonFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommonFilters(), "CommonFilters", "json"));
+  }
+
+  if (!!tmpReq.hasEcIdAccountIds()) {
+    request.setEcIdAccountIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getEcIdAccountIds(), "EcIdAccountIds", "json"));
+  }
+
+  if (!!tmpReq.hasPeriod()) {
+    request.setPeriodShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPeriod(), "Period", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCommonFiltersShrink()) {
+    query["CommonFilters"] = request.getCommonFiltersShrink();
+  }
+
+  if (!!request.hasDimensionType()) {
+    query["DimensionType"] = request.getDimensionType();
+  }
+
+  if (!!request.hasEcIdAccountIdsShrink()) {
+    query["EcIdAccountIds"] = request.getEcIdAccountIdsShrink();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNbid()) {
+    query["Nbid"] = request.getNbid();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPeriodShrink()) {
+    query["Period"] = request.getPeriodShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListConsumeDetailSummary"},
+    {"version" , "2023-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListConsumeDetailSummaryResponse>();
+}
+
+/**
+ * @summary Queries the consumption summary for a specified billing month or billing date, and supports viewing expenses by dimensions such as billing item, resource, product, and account.
+ *
+ * @description 1. The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.
+ * 2. Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.
+ * 3. Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.
+ * 4. Data for the last 18 months is supported.
+ * 5. Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 6. Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.
+ * 7. This operation uses the field glossary of the new version of bills. For related concepts, refer to [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.
+ *
+ * @param request ListConsumeDetailSummaryRequest
+ * @return ListConsumeDetailSummaryResponse
+ */
+ListConsumeDetailSummaryResponse Client::listConsumeDetailSummary(const ListConsumeDetailSummaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listConsumeDetailSummaryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.
+ *
+ * @description 1. The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.
+ * 2. Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.
+ * 3. Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.
  * 4. Data for the last 18 months is supported.
  * 5. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
- * 6. Whether a field has a value depends on the aggregation dimension, product Billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.
- * 7. This operation uses the field Glossary of the new version of bills. For related concepts, see [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English paths in the help documentation are OSS subscribe fields. The parameter names, field names, and return structures of this operation are subject to this topic.
+ * 6. Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.
+ * 7. This operation uses the field glossary of the new billing version. For related concepts, see [Differences and field descriptions of the new billing version](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.
  *
  * @param tmpReq ListConsumeSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2344,15 +2440,15 @@ ListConsumeSummaryResponse Client::listConsumeSummaryWithOptions(const ListConsu
 }
 
 /**
- * @summary Queries the consumption summary for a specified billing month or billing date, and supports viewing expenses by dimensions such as billing item, resource, product, and account.
+ * @summary Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.
  *
- * @description 1. The final billing details for the current month will be issued at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and should not be used as a basis for reconciliation (minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs).
- * 2. Billing details are updated with a 24-hour delay compared to actual expense consumption, and information related to instance IDs (resource names) is updated with a 48-hour delay.
- * 3. Billing data does not support providing specific expenses for each attached resource (such as domain names, buckets, and EIPs) of split-type cloud products (such as CDN, OSS, and Internet Shared Bandwidth). To view data including attached resources, go to split bills.
+ * @description 1. The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.
+ * 2. Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.
+ * 3. Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.
  * 4. Data for the last 18 months is supported.
  * 5. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
- * 6. Whether a field has a value depends on the aggregation dimension, product Billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.
- * 7. This operation uses the field Glossary of the new version of bills. For related concepts, see [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English paths in the help documentation are OSS subscribe fields. The parameter names, field names, and return structures of this operation are subject to this topic.
+ * 6. Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.
+ * 7. This operation uses the field glossary of the new billing version. For related concepts, see [Differences and field descriptions of the new billing version](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.
  *
  * @param request ListConsumeSummaryRequest
  * @return ListConsumeSummaryResponse
@@ -2713,13 +2809,117 @@ ListReportDefinitionsResponse Client::listReportDefinitions(const ListReportDefi
 }
 
 /**
- * @summary Queries the split bill summary for a specified billing month or date. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.
+ * @summary Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.
  *
- * @description 1. This operation aggregates split bill records by day or month. It can be used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
- * 2. The final split bill data for the current month is generated at 12:00 on the fourth day of the next month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of costs for attached resources is delayed. If the data is incomplete, query again after the update.
- * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts and avoid precision loss caused by binary floating-point numbers.
- * 4. Whether a field has a value depends on the product billing method, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP, private IP, and resource names also depends on the resource information query capabilities of the product.
- * 5. This operation uses the field terminology of the new bill version. For related concepts, refer to [Differences and field descriptions of the new bill version](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
+ * @description 1. This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
+ * 2. The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.
+ * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 4. Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.
+ * 5. This operation uses the field glossary of the new version of bills. For related concepts, refer to [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
+ *
+ * @param tmpReq ListSplitDetailSummaryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSplitDetailSummaryResponse
+ */
+ListSplitDetailSummaryResponse Client::listSplitDetailSummaryWithOptions(const ListSplitDetailSummaryRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListSplitDetailSummaryShrinkRequest request = ListSplitDetailSummaryShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommonFilters()) {
+    request.setCommonFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommonFilters(), "CommonFilters", "json"));
+  }
+
+  if (!!tmpReq.hasCostCategoriesFilters()) {
+    request.setCostCategoriesFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCostCategoriesFilters(), "CostCategoriesFilters", "json"));
+  }
+
+  if (!!tmpReq.hasEcIdAccountIds()) {
+    request.setEcIdAccountIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getEcIdAccountIds(), "EcIdAccountIds", "json"));
+  }
+
+  if (!!tmpReq.hasPeriod()) {
+    request.setPeriodShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPeriod(), "Period", "json"));
+  }
+
+  if (!!tmpReq.hasTagFilters()) {
+    request.setTagFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTagFilters(), "TagFilters", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCommonFiltersShrink()) {
+    query["CommonFilters"] = request.getCommonFiltersShrink();
+  }
+
+  if (!!request.hasCostCategoriesFiltersShrink()) {
+    query["CostCategoriesFilters"] = request.getCostCategoriesFiltersShrink();
+  }
+
+  if (!!request.hasEcIdAccountIdsShrink()) {
+    query["EcIdAccountIds"] = request.getEcIdAccountIdsShrink();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNbid()) {
+    query["Nbid"] = request.getNbid();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPeriodShrink()) {
+    query["Period"] = request.getPeriodShrink();
+  }
+
+  if (!!request.hasTagFiltersShrink()) {
+    query["TagFilters"] = request.getTagFiltersShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSplitDetailSummary"},
+    {"version" , "2023-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSplitDetailSummaryResponse>();
+}
+
+/**
+ * @summary Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.
+ *
+ * @description 1. This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
+ * 2. The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.
+ * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 4. Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.
+ * 5. This operation uses the field glossary of the new version of bills. For related concepts, refer to [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
+ *
+ * @param request ListSplitDetailSummaryRequest
+ * @return ListSplitDetailSummaryResponse
+ */
+ListSplitDetailSummaryResponse Client::listSplitDetailSummary(const ListSplitDetailSummaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listSplitDetailSummaryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.
+ *
+ * @description 1. This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
+ * 2. The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.
+ * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 4. Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.
+ * 5. This operation uses the field glossary of the new version of bills. For related concepts, see [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
  *
  * @param tmpReq ListSplitSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2796,13 +2996,13 @@ ListSplitSummaryResponse Client::listSplitSummaryWithOptions(const ListSplitSumm
 }
 
 /**
- * @summary Queries the split bill summary for a specified billing month or date. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.
+ * @summary Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.
  *
- * @description 1. This operation aggregates split bill records by day or month. It can be used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
- * 2. The final split bill data for the current month is generated at 12:00 on the fourth day of the next month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of costs for attached resources is delayed. If the data is incomplete, query again after the update.
- * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts and avoid precision loss caused by binary floating-point numbers.
- * 4. Whether a field has a value depends on the product billing method, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP, private IP, and resource names also depends on the resource information query capabilities of the product.
- * 5. This operation uses the field terminology of the new bill version. For related concepts, refer to [Differences and field descriptions of the new bill version](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
+ * @description 1. This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in [Split bill details](https://www.alibabacloud.com/help/en/user-center/splitting-bill).
+ * 2. The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.
+ * 3. Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.
+ * 4. Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.
+ * 5. This operation uses the field glossary of the new version of bills. For related concepts, see [Differences and field descriptions of the new version of bills](https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description). The parameter names and response structure of this operation are subject to this topic.
  *
  * @param request ListSplitSummaryRequest
  * @return ListSplitSummaryResponse

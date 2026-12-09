@@ -99,15 +99,15 @@ namespace Models
 
 
     protected:
-      // AccountId of the user who pays with the account.
+      // The account ID of the user who uses the account for payment.
       shared_ptr<string> accountId_ {};
-      // Name of the user who pays with the account.
+      // The name of the user who uses the account for payment.
       shared_ptr<string> accountName_ {};
-      // Account ID.
+      // The fund account ID.
       shared_ptr<string> fundAccountId_ {};
-      // Result code.
+      // The result code.
       shared_ptr<string> resultCode_ {};
-      // Result message.
+      // The result message.
       shared_ptr<string> resultMessage_ {};
     };
 
@@ -139,11 +139,11 @@ namespace Models
 
 
   protected:
-    // Data list.
+    // The data list.
     shared_ptr<vector<CreateFundAccountPayRelationResponseBody::Data>> data_ {};
-    // Response metadata.
+    // The metadata of the response structure.
     Darabonba::Json metadata_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 
